@@ -1,14 +1,12 @@
 using System.Collections;
 using System.Diagnostics;
-using System.IO.Compression;
+using System.Net.Http;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Text;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
+using System.Text.Json;
 using NuGet.Versioning;
 using UnityEngine;
-using UnityEngine.Networking;
 using Verse;
 
 namespace AICore;
@@ -25,7 +23,7 @@ namespace AICore;
 // ./models/Phi-3-mini-128k-instruct.Q4_K_M.gguf
 // ./AIServer.pyz
 // ./.version
-public static class BootstrapTool // : IDisposable
+public static class BootstrapTool
 {
     public static CancellationTokenSource onQuit = new();
     public static bool Running => !onQuit.IsCancellationRequested;
@@ -55,6 +53,8 @@ public static class BootstrapTool // : IDisposable
     private const string bootstrapString =
         "https://github.com/igoforth/RWAILib/releases/latest/download/bootstrap.py";
     private const string pythonString = "https://cosmo.zip/pub/cosmos/v/3.9.2/bin/python";
+    private const string userAgent = "igoforth/RWAILib";
+    private static readonly HttpClient http = CreateHttpClient();
     private static AICoreSettings.ModelSize modelPreference = AICoreSettings.ModelSize.MINI;
     private static bool? isConfigured;
     private static SemanticVersion? serverVersion;
@@ -66,20 +66,13 @@ public static class BootstrapTool // : IDisposable
     private static string? pythonPath;
     private static string? scriptPath;
     private static string? llamaPath;
-    private static readonly object lockObject = new();
+    private static readonly Lock lockObject = new();
     private static Process? bootstrapProcess;
-
-    private enum ContentType
-    {
-        File,
-        Content
-    }
 
     public static void Init()
     {
         // hardware detection
         (platform, arch, VRAM) = GetSystemInfo();
-        SetGrpcOverrideLocation(platform, arch);
 
         // modPath related settings
         modPath = Path.Combine(
@@ -87,7 +80,6 @@ public static class BootstrapTool // : IDisposable
             "RWAI"
         );
         if (!Directory.Exists(modPath)) _ = Directory.CreateDirectory(modPath);
-
 
         // bin paths
         shellBin = platform == OSPlatform.Windows ? "powershell.exe" : "sh";
@@ -107,6 +99,12 @@ public static class BootstrapTool // : IDisposable
         isConfigured = CheckConfigured();
     }
 
+    private static HttpClient CreateHttpClient()
+    {
+        HttpClient client = new() { Timeout = Timeout.InfiniteTimeSpan };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
+        return client;
+    }
 
     // Check for internet access
     public static bool CheckInternet()
@@ -114,13 +112,13 @@ public static class BootstrapTool // : IDisposable
         // Google DNS and Alibaba Cloud DNS
         string[] dnsAddresses = ["8.8.8.8", "100.100.2.136"];
 
-        using var pingSender = new System.Net.NetworkInformation.Ping();
+        using var pingSender = new Ping();
         foreach (var address in dnsAddresses)
         {
             try
             {
                 var pingReply = pingSender.Send(address);
-                if (pingReply.Status == System.Net.NetworkInformation.IPStatus.Success)
+                if (pingReply.Status == IPStatus.Success)
                     return true;
             }
             catch (PingException)
@@ -152,12 +150,11 @@ public static class BootstrapTool // : IDisposable
             // DELETE RUNTIME FOLDER
             try
             {
-                if (Directory.Exists(modPath)) Directory.Delete(modPath, true);  // Ensure recursive deletion
+                if (Directory.Exists(modPath)) Directory.Delete(modPath, true);
             }
             catch (IOException ex)
             {
                 LogTool.Error($"Failed to delete runtime folder: {ex.Message}");
-                // Consider how to handle failure: retry, abort, inform user, etc.
             }
 
             // Restart the bootstrap process
@@ -165,9 +162,10 @@ public static class BootstrapTool // : IDisposable
         }
     }
 
-
     public static bool CheckConfigured()
     {
+        if (modPath == null || llamaPath == null || pythonPath == null) return false;
+
         var directoryPathList = new[]
         {
             Path.Combine(modPath, "bin"),
@@ -205,7 +203,6 @@ public static class BootstrapTool // : IDisposable
         var tempModelName = modelPreference.ToString().ToLowerInvariant();
 #pragma warning restore CA1308 // Normalize strings to uppercase
         if (tempModelName == "small") tempModelName = "medium"; // temporary because there is no Phi-3-small gguf yet
-        // if (tempModelName == "any") tempModelName = "mini"; // If wildcard "any" model name, check for mini
 
         // Get all files in models directory
         var files = Directory.GetFiles(modelsPath);
@@ -225,11 +222,11 @@ public static class BootstrapTool // : IDisposable
         {
             FileInfo fileInfo = new(file);
             if (fileInfo.Length < (long)modelSizeBytes)
-                return false; // If any file is below the size threshold, return false
+                return false;
         }
 
         LogTool.Message($"You are running version {serverVersion}");
-        return true; // All checks passed
+        return true;
     }
 
     private static void Start()
@@ -244,7 +241,7 @@ public static class BootstrapTool // : IDisposable
             onQuit = new CancellationTokenSource();
 
             // Turn off client and server so they don't interrupt update
-            AICoreMod.Client.UpdateRunningStateAsync(false).Wait();
+            AICoreMod.Client.UpdateRunningStateAsync(false).GetAwaiter().GetResult();
             ServerManager.UpdateRunningState(false);
 
             // Start the bootstrap process
@@ -259,7 +256,6 @@ public static class BootstrapTool // : IDisposable
             // Avoid stopping if cancellation is not requested
             if (!Running) return;
 
-            // Properly dispose of our master CancellationTokenSource
             onQuit.Cancel();
             onQuit.Dispose();
         }
@@ -280,7 +276,6 @@ public static class BootstrapTool // : IDisposable
             Architecture.X64 => Architecture.X64,
             Architecture.X86 => Architecture.X86,
             Architecture.Arm64 => Architecture.Arm64,
-            Architecture.Arm => throw new NotImplementedException(),
             _ => throw new PlatformNotSupportedException("Unsupported architecture.")
         };
 
@@ -293,98 +288,19 @@ public static class BootstrapTool // : IDisposable
     {
         version = version.Trim();
         // Strip "v" from the beginning of the version if it exists
-        if (version.StartsWith("v"))
+        if (version.StartsWith('v'))
         {
             version = version[1..];
         }
         return SemanticVersion.Parse(version);
     }
 
-    private static void SetGrpcOverrideLocation(OSPlatform platform, Architecture arch)
-    {
-        // determine correct lib
-        var libBaseDir = Path.GetFullPath(Path.Combine(AICoreMod.self?.Content.RootDir, "Libraries"));
-        var libraryMapping = new Dictionary<
-            (OSPlatform, Architecture),
-            (string libraryName, string dstName)
-        >
-        {
-            {
-                (OSPlatform.Windows, Architecture.X64),
-                ("grpc_csharp_ext.x64.dll.gz", "grpc_csharp_ext.dll")
-            },
-            {
-                (OSPlatform.Windows, Architecture.X86),
-                ("grpc_csharp_ext.x86.dll.gz", "grpc_csharp_ext.dll")
-            },
-            {
-                (OSPlatform.Linux, Architecture.X64),
-                ("libgrpc_csharp_ext.x64.so.gz", "libgrpc_csharp_ext.so")
-            },
-            {
-                (OSPlatform.Linux, Architecture.Arm64),
-                ("libgrpc_csharp_ext.arm64.so.gz", "libgrpc_csharp_ext.so")
-            },
-            {
-                (OSPlatform.OSX, Architecture.Arm64),
-                ("libgrpc_csharp_ext.arm64.dylib.gz", "libgrpc_csharp_ext.dylib")
-            },
-            {
-                (OSPlatform.OSX, Architecture.X64),
-                ("libgrpc_csharp_ext.x64.dylib.gz", "libgrpc_csharp_ext.dylib")
-            }
-        };
-
-        // set load path
-        if (libraryMapping.TryGetValue((platform, arch), out var value))
-        {
-            string libraryName = value.libraryName;
-            string dstName = value.dstName;
-
-            var libPath = Path.Combine(libBaseDir, libraryName);
-            var dllLoadDir = Path.Combine(Application.dataPath, "Mono");
-            var dstPath = Path.Combine(dllLoadDir, dstName);
-
-            if (!Directory.Exists(dllLoadDir))
-                _ = Directory.CreateDirectory(dllLoadDir);
-
-            // backup: copy lib into search path
-            // `Fallback handler could not load library`
-            // %USERPROFILE%/scoop/apps/steam/current/steamapps/common/RimWorld/RimWorldWin64_Data/Mono/grpc_csharp_ext.dll
-            // $HOME/snap/steam/common/.local/share/Steam/steamapps/common/RimWorld/Mono/grpc_csharp_ext.dll
-            // Check if the destination file already exists
-            if (!File.Exists(dstPath))
-            {
-                using (FileStream gzStream = new(libPath, FileMode.Open, FileAccess.Read))
-                {
-                    using (GZipStream decompressionStream = new(gzStream, CompressionMode.Decompress))
-                    {
-                        using (FileStream outputFileStream = new(dstPath, FileMode.Create, FileAccess.Write))
-                        {
-                            decompressionStream.CopyTo(outputFileStream);
-                        }
-                    }
-                }
-            }
-
-            // TODO: Fix, or something. gRPC doesn't listen
-            Environment.SetEnvironmentVariable("GRPC_CSHARP_EXT_OVERRIDE_LOCATION", dstPath);
-        }
-        else throw new NotSupportedException("Unsupported OS and Architecture combination.");
-    }
-
     private static void Run(CancellationToken token)
     {
-        // This should never be hit, because Settings is always instantiated in Main with Init()
         if (AICoreMod.Settings == null) return;
-
-        // I'm commenting this out because Init() is always called in Main
-        // if (isConfigured == null) Init();
 
         try
         {
-            // Start the asynchronous operation for checking and applying updates,
-            // then bootstrapping, and finally additional configurations.
             _ = Task.Run(async () => await ManageBootstrapAsync(token).ConfigureAwait(false), token);
         }
         catch (Exception ex)
@@ -409,7 +325,7 @@ public static class BootstrapTool // : IDisposable
     private static async Task ManageBootstrapAsync(CancellationToken token)
     {
         // Check for updates and decide if an update should be applied
-        var (update, version) = await CheckServerUpdateAsync().ConfigureAwait(false);
+        var (update, version) = await CheckServerUpdateAsync(token).ConfigureAwait(false);
         if (token.IsCancellationRequested) return;
         if (!update && isConfigured == true)
         {
@@ -425,34 +341,24 @@ public static class BootstrapTool // : IDisposable
 
         LogTool.Message("RWAI has begun bootstrapping!");
 
-        string? pythonPath;
-        string? scriptContent;
-
         // Fetch the bootstrap script required to update
-        var result = await FetchBootstrapperAsync().ConfigureAwait(false);
+        var result = await FetchBootstrapperAsync(token).ConfigureAwait(false);
         if (!result.HasValue || token.IsCancellationRequested)
         {
             LogTool.Error("Update failed or was cancelled.");
             return;
         }
-        else (pythonPath, scriptContent) = result.Value;
+        var (pythonPath, scriptContent) = result.Value;
 
         // Initialize placeholders in script
         scriptContent = InitializePlaceholders(scriptContent);
-        File.WriteAllText(scriptPath, scriptContent);
+        await File.WriteAllTextAsync(scriptPath!, scriptContent, token).ConfigureAwait(false);
 
         // Run bootstrapper only if the update was successful or not needed
-        bool bootstrapResult = PerformBootstrap(pythonPath, scriptContent, token);
-        // If the bootstrap or update failed, do not attempt to start
+        bool bootstrapResult = PerformBootstrap(pythonPath, token);
         if (!bootstrapResult && token.IsCancellationRequested)
         {
             LogTool.Error("Bootstrap process failed or was cancelled in a way that made it close unexpectedly.");
-            if (bootstrapProcess != null)
-            {
-                bootstrapProcess.Dispose();
-                bootstrapProcess = null;
-            }
-            return;
         }
 
         if (bootstrapProcess != null)
@@ -461,12 +367,10 @@ public static class BootstrapTool // : IDisposable
             bootstrapProcess = null;
         }
 
-        // If Enabled is set in settings, server should automatically start
-        // isConfigured is updated to reflect the new state
-        // so that any extra checks not performed at startup are true
-        // and if isConfigured is false, it serves as a safety check
-        // where even if the bootstrap process returned exit code 0
-        // the safety will not be risked
+        if (!bootstrapResult) return;
+
+        // If Enabled is set in settings, server should automatically start.
+        // isConfigured is re-checked so a bootstrap that exited 0 but left files missing still refuses to start.
         if (AICoreMod.Settings!.Enabled && (isConfigured = CheckConfigured()) == true)
         {
             ServerManager.UpdateRunningState(AICoreMod.Settings.Enabled);
@@ -475,30 +379,29 @@ public static class BootstrapTool // : IDisposable
     }
 
     // compare github api against pinned "./.version"
-    private static async Task<(bool shouldUpdate, SemanticVersion? version)> CheckServerUpdateAsync()
+    private static async Task<(bool shouldUpdate, SemanticVersion? version)> CheckServerUpdateAsync(CancellationToken token)
     {
         SemanticVersion? oldVersion = null;
 
         try
         {
             // check for ".version" file
-            var versionPath = Path.Combine(modPath, ".version");
+            var versionPath = Path.Combine(modPath!, ".version");
             if (!File.Exists(versionPath)) return (true, oldVersion);
-            oldVersion = serverVersion ?? ParseVersion(File.ReadAllText(versionPath));
+            oldVersion = serverVersion ?? ParseVersion(await File.ReadAllTextAsync(versionPath, token).ConfigureAwait(false));
 
             // check for internet
             internetAccess = CheckInternet();
             if (internetAccess == false) return (false, oldVersion);
 
             // compare ".version" file with latest
-            var releaseUrl = new Uri(releaseString);
-            var userAgent = "igoforth/RWAILib";
+            string apiContent = await DownloadStringAsync(new Uri(releaseString), token).ConfigureAwait(false);
 
-            string apiContent = await Download(ContentType.Content, releaseUrl, userAgent).ConfigureAwait(false);
-
-            var json = JObject.Parse(apiContent);
-            SemanticVersion newVersion = ParseVersion((string)json["tag_name"]);
-            return newVersion > oldVersion ? ((bool shouldUpdate, SemanticVersion version))(true, newVersion) : ((bool shouldUpdate, SemanticVersion version))(false, oldVersion);
+            using var json = JsonDocument.Parse(apiContent);
+            var tagName = json.RootElement.GetProperty("tag_name").GetString()
+                ?? throw new JsonException("GitHub release has no tag_name");
+            SemanticVersion newVersion = ParseVersion(tagName);
+            return newVersion > oldVersion ? (true, newVersion) : (false, oldVersion);
         }
         catch (FileNotFoundException ex)
         {
@@ -510,7 +413,7 @@ public static class BootstrapTool // : IDisposable
             LogTool.Error($"Invalid URI format: {ex}");
             return (false, oldVersion);
         }
-        catch (UnityWebRequestException ex)
+        catch (HttpRequestException ex)
         {
             LogTool.Error($"HTTP request error: {ex}");
             return (false, oldVersion);
@@ -527,29 +430,31 @@ public static class BootstrapTool // : IDisposable
         }
     }
 
-    private static async Task<(string binPath, string scriptContent)?> FetchBootstrapperAsync()
+    private static async Task<(string binPath, string scriptContent)?> FetchBootstrapperAsync(CancellationToken token)
     {
         if (pythonPath == null) return null;
 
-        var bootstrapUrl = new Uri(bootstrapString);
-        var pythonUrl = new Uri(pythonString);
-        var binPath = Directory.GetParent(pythonPath).FullName;
-
-        // Create the bin directory if it doesn't exist
+        var binPath = Directory.GetParent(pythonPath)!.FullName;
         if (!Directory.Exists(binPath)) _ = Directory.CreateDirectory(binPath);
 
         try
         {
-            Task<string> pythonDownload = Download(ContentType.File, pythonUrl, null, pythonPath);
-            Task<string> scriptDownload = Download(ContentType.Content, bootstrapUrl);
-            var result = await Task.WhenAll(pythonDownload, scriptDownload).ConfigureAwait(false);
-            return (pythonPath, result[1]);
+            Task pythonDownload = DownloadFileAsync(new Uri(pythonString), pythonPath, token);
+            Task<string> scriptDownload = DownloadStringAsync(new Uri(bootstrapString), token);
+            await Task.WhenAll(pythonDownload, scriptDownload).ConfigureAwait(false);
+            return (pythonPath, await scriptDownload.ConfigureAwait(false));
         }
-        catch (UnityWebRequestException ex)
+        catch (HttpRequestException ex)
         {
             ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
             LogTool.Error("HTTP Error when downloading script or Python binary");
             LogTool.Error($"{ex.Message}");
+            return null;
+        }
+        catch (IOException ex)
+        {
+            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
+            LogTool.Error($"IO error when downloading script or Python binary: {ex.Message}");
             return null;
         }
     }
@@ -559,79 +464,47 @@ public static class BootstrapTool // : IDisposable
         // Modify language placeholder
         string placeholder = "PLACEHOLDER_STRING_LANGUAGE";
         string languageValue = LanguageMapping.FindKeyByValue(UpdateLanguage.activeLanguage);
-        script = script.Replace(placeholder, languageValue);
+        script = script.Replace(placeholder, languageValue, StringComparison.Ordinal);
 
         // Modify model size placeholder
         placeholder = "PLACEHOLDER_STRING_MODELSIZE";
         string modelSize = AICoreMod.Settings!.ActiveModelSize.ToString();
-        script = script.Replace(placeholder, modelSize);
+        script = script.Replace(placeholder, modelSize, StringComparison.Ordinal);
 
         return script;
     }
 
-    private static async Task<string> Download(
-        ContentType content,
-        Uri fileUrl,
-        string? userAgent = null,
-        string? destination = null
-    )
+    private static async Task<string> DownloadStringAsync(Uri url, CancellationToken token)
     {
-        string? filePath = null;
-        using var request = UnityWebRequest.Get(fileUrl);
-        request.method = "GET";
+        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        _ = response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
+    }
 
-        switch (content)
+    // Streams to a temporary sibling and renames on success, so a cancelled download never leaves a partial file behind.
+    private static async Task DownloadFileAsync(Uri url, string destination, CancellationToken token)
+    {
+        var temp = destination + ".part";
+        try
         {
-            case ContentType.File:
-#if DEBUG
-                System.Diagnostics.Debug.Assert(destination != null, "Destination cannot be null");
-#endif
-
-                if (Directory.Exists(destination))
-                    filePath = Path.Combine(destination, Path.GetFileName(fileUrl.LocalPath));
-                else
-                {
-                    if (File.Exists(destination)) File.Delete(destination);
-                    filePath = destination;
-                }
-
-                break;
-            case ContentType.Content:
-            default:
-                break;
+            using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+            _ = response.EnsureSuccessStatusCode();
+            using (var source = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false))
+            using (var target = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16, useAsync: true))
+            {
+                await source.CopyToAsync(target, token).ConfigureAwait(false);
+            }
+            File.Move(temp, destination, overwrite: true);
         }
-
-        if (filePath == null && destination != null) throw new ArgumentException("filePath cannot be null. Does destination exist?");
-
-        using DownloadHandler downloadHandler =
-            destination != null ? new DownloadHandlerFile(filePath) : new DownloadHandlerBuffer();
-
-        if (downloadHandler is DownloadHandlerFile fileHandler)
-            fileHandler.removeFileOnAbort = true;
-
-        request.downloadHandler = downloadHandler;
-        if (userAgent != null)
-            request.SetRequestHeader("User-Agent", userAgent);
-
-        var asyncOperation = request.SendWebRequest();
-        while (!asyncOperation.isDone && AICoreMod.Running)
-            await Tools.SafeWait(200).ConfigureAwait(false);
-
-        return request.error != null
-            ? throw new UnityWebRequestException(request.error)
-            : downloadHandler is DownloadHandlerFile
-                ? ""
-                : await Main.Perform(() =>
-                    {
-                        var result = downloadHandler.text;
-                        return result;
-                    })
-                    .ConfigureAwait(false);
+        finally
+        {
+            if (File.Exists(temp)) File.Delete(temp);
+        }
     }
 
     private static bool ExecuteCommand(string command, string arguments, string successMessage)
     {
-        using (var process = new Process
+        using var process = new Process
         {
             StartInfo = new ProcessStartInfo
             {
@@ -642,26 +515,24 @@ public static class BootstrapTool // : IDisposable
                 RedirectStandardError = true,
                 CreateNoWindow = true
             }
-        })
+        };
+        _ = process.Start();
+        process.WaitForExit();
+        if (process.ExitCode != 0)
         {
-            process.Start();
-            process.WaitForExit();
-            if (process.ExitCode != 0)
-            {
-                ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
-                LogTool.Error($"Failed to execute command: {process.StandardError.ReadToEnd()}");
-                return false;
-            }
-#if DEBUG
-            LogTool.Debug(successMessage);
-#endif
-            return true;
+            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
+            LogTool.Error($"Failed to execute command: {process.StandardError.ReadToEnd()}");
+            return false;
         }
+#if DEBUG
+        LogTool.Debug(successMessage);
+#endif
+        return true;
     }
 
     private static bool PrepareExecutable(string executablePath)
     {
-        if (shellBin == null) throw new ArgumentException("Shell path must be parsed before running commands!");
+        if (shellBin == null) throw new InvalidOperationException("Shell path must be parsed before running commands!");
 
         if (platform == OSPlatform.Windows)
         {
@@ -679,26 +550,23 @@ public static class BootstrapTool // : IDisposable
         }
     }
 
-    private static bool PerformBootstrap(string pythonPath, string scriptContent, CancellationToken token)
+    private static bool PerformBootstrap(string pythonPath, CancellationToken token)
     {
         const int SHUTDOWN_TIMEOUT_MS = 1000; // 1 second
 
         try
         {
-            PrepareExecutable(pythonPath);
+            _ = PrepareExecutable(pythonPath);
 
             using (bootstrapProcess = new Process
             {
                 EnableRaisingEvents = true,
                 StartInfo = {
                     FileName = shellBin,
-                    Arguments = $"bin/python -u bootstrap.py",
+                    Arguments = "bin/python -u bootstrap.py",
                     WorkingDirectory = modPath,
-                    // RedirectStandardInput = false,
                     RedirectStandardOutput = true,
                     StandardOutputEncoding = Encoding.UTF8,
-                    // RedirectStandardError = true,
-                    // StandardErrorEncoding = Encoding.UTF8,
                     UseShellExecute = false,
                     CreateNoWindow = true
                 }
@@ -706,102 +574,91 @@ public static class BootstrapTool // : IDisposable
             {
                 // Copy existing environment variables
                 foreach (DictionaryEntry de in Environment.GetEnvironmentVariables())
-                    bootstrapProcess.StartInfo.EnvironmentVariables[de.Key.ToString()] = de.Value.ToString();
+                    bootstrapProcess.StartInfo.EnvironmentVariables[de.Key.ToString()!] = de.Value?.ToString();
 
                 // Add STEAM_RUNTIME=0 to the environment variables
                 bootstrapProcess.StartInfo.EnvironmentVariables["STEAM_RUNTIME"] = "0";
                 if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-                    // Add LD_LIBRARY_PATH to the environment variables
-                    if (RuntimeInformation.OSArchitecture == Architecture.X86)
-                        bootstrapProcess.StartInfo.EnvironmentVariables["LD_LIBRARY_PATH"] = "/usr/lib/i386-linux-gnu";
-                    else bootstrapProcess.StartInfo.EnvironmentVariables["LD_LIBRARY_PATH"] = "/usr/lib/x86_64-linux-gnu";
+                    bootstrapProcess.StartInfo.EnvironmentVariables["LD_LIBRARY_PATH"] =
+                        RuntimeInformation.OSArchitecture == Architecture.X86 ? "/usr/lib/i386-linux-gnu" : "/usr/lib/x86_64-linux-gnu";
 
-                bootstrapProcess.Start();
+                _ = bootstrapProcess.Start();
                 ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Busy);
 #if DEBUG
                 LogTool.Debug("Process started.");
 #endif
-                // Handling cancellation
-                using (var registration = token.Register(() =>
+                using var registration = token.Register(() =>
                 {
                     try
                     {
-                        if (!bootstrapProcess.HasExited)
-                        {
-                            // Step 1: Try graceful SIGINT
-                            if (ProcessInterruptHelper.SendSigINT(bootstrapProcess))
-                            {
-                                // Wait to see if graceful shutdown works
-                                if (bootstrapProcess.WaitForExit(SHUTDOWN_TIMEOUT_MS))
-                                {
-                                    LogTool.Message("Process terminated gracefully");
-                                    return;
-                                }
-                                LogTool.Warning("Process did not exit after SIGINT within timeout");
-                            }
-                            else
-                            {
-                                LogTool.Warning("Failed to send interrupt signal");
-                            }
+                        if (bootstrapProcess.HasExited) return;
 
-                            // Step 2: Force kill as last resort
-                            LogTool.Warning("Attempting force kill");
-                            ProcessTerminationHelper.ForceKillProcess(bootstrapProcess);
+                        if (ProcessInterruptHelper.SendSigINT(bootstrapProcess))
+                        {
+                            if (bootstrapProcess.WaitForExit(SHUTDOWN_TIMEOUT_MS))
+                            {
+                                LogTool.Message("Process terminated gracefully");
+                                return;
+                            }
+                            LogTool.Warning("Process did not exit after SIGINT within timeout");
                         }
+                        else
+                        {
+                            LogTool.Warning("Failed to send interrupt signal");
+                        }
+
+                        LogTool.Warning("Attempting force kill");
+                        bootstrapProcess.Kill(entireProcessTree: true);
                     }
                     catch (Exception ex)
                     {
                         LogTool.Error($"Error during process shutdown: {ex}");
                     }
-                }))
+                });
+
+                using (StreamReader reader = bootstrapProcess.StandardOutput)
                 {
-                    using (StreamReader reader = bootstrapProcess.StandardOutput)
+                    string? outputLine;
+                    // bootstrap.py prints bare integer percentages as it downloads
+                    while ((outputLine = reader.ReadLine()) != null)
                     {
-                        string outputLine;
-                        // Read output line by line synchronously
-                        while ((outputLine = reader.ReadLine()) != null)
-                        {
 #if DEBUG
-                            LogTool.Debug($"Output received: {outputLine}");
+                        LogTool.Debug($"Output received: {outputLine}");
 #endif
-                            var success = int.TryParse(outputLine, out PercentComplete);
-                            if (success)
-                                ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Busy);
-                            else
-                            {
-
-                            }
-                        }
+                        if (int.TryParse(outputLine, out PercentComplete))
+                            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Busy);
                     }
-
-#if DEBUG
-                    LogTool.Debug("Finished reading output stream.");
-#endif
-
-                    bootstrapProcess.WaitForExit();
-
-                    serverVersion = ParseVersion(File.ReadAllText(Path.Combine(modPath, ".version")));
-
-#if DEBUG
-                    var elapsedTime = Math.Round(
-                        (bootstrapProcess.ExitTime - bootstrapProcess.StartTime).TotalMilliseconds
-                    );
-                    LogTool.Debug($"Exit time    : {bootstrapProcess.ExitTime}");
-                    LogTool.Debug($"Exit code    : {bootstrapProcess.ExitCode}");
-                    LogTool.Debug($"Elapsed time : {elapsedTime}");
-#endif
-
-                    if (bootstrapProcess.ExitCode is not 0 and not 1)
-                    {
-                        LogTool.Warning($"Bootstrap process exited with non-zero code: {bootstrapProcess.ExitCode}");
-                        ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
-                    }
-                    else
-                    {
-                        ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
-                    }
-                    return bootstrapProcess.ExitCode is 0 or 1;
                 }
+
+#if DEBUG
+                LogTool.Debug("Finished reading output stream.");
+#endif
+
+                bootstrapProcess.WaitForExit();
+
+                var versionFile = Path.Combine(modPath!, ".version");
+                if (File.Exists(versionFile))
+                    serverVersion = ParseVersion(File.ReadAllText(versionFile));
+
+#if DEBUG
+                var elapsedTime = Math.Round(
+                    (bootstrapProcess.ExitTime - bootstrapProcess.StartTime).TotalMilliseconds
+                );
+                LogTool.Debug($"Exit time    : {bootstrapProcess.ExitTime}");
+                LogTool.Debug($"Exit code    : {bootstrapProcess.ExitCode}");
+                LogTool.Debug($"Elapsed time : {elapsedTime}");
+#endif
+
+                if (bootstrapProcess.ExitCode is not 0 and not 1)
+                {
+                    LogTool.Warning($"Bootstrap process exited with non-zero code: {bootstrapProcess.ExitCode}");
+                    ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
+                }
+                else
+                {
+                    ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
+                }
+                return bootstrapProcess.ExitCode is 0 or 1;
             }
         }
         catch (InvalidOperationException ex)

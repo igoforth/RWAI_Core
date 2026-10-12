@@ -1,199 +1,143 @@
 using System.Collections.Concurrent;
-using Google.Protobuf.WellKnownTypes;
-using Grpc.Core;
-using Verse;
 
 namespace AICore;
 
-public class JobClient : IDisposable
+public sealed class JobClient : IAsyncDisposable
 {
-    private Lazy<JobManager.JobManagerClient>? _lazyClient;
-    private Channel? _channel;
-    private static string _address = "127.0.0.1:50051";
-    private static int jobCounter;
-    private static readonly ConcurrentBag<JobTask> _taskList = [];
     private static readonly Lazy<JobClient> _instance = new(() => new JobClient());
-    private static readonly SemaphoreSlim _monitorActive = new(1, 1);
+    private static int jobCounter;
+    private readonly SemaphoreSlim _stateLock = new(1, 1);
+    private readonly ConcurrentQueue<PendingJob> _pending = new();
+    private readonly ConcurrentDictionary<uint, InFlightJob> _inFlight = new();
+    private CancellationTokenSource _lifetime = new();
+    private IJobTransport? _transport;
     private bool _disposed;
+    private bool _warnedNoTransport;
 
     private JobClient() { }
 
     public static JobClient Instance => _instance.Value;
 
-    public static void Start(string ip, int port)
+    public bool IsConnected => _transport?.IsConnected == true;
+
+    // Installed by whoever owns the server connection; null until a transport exists.
+    public IJobTransport? Transport
     {
-        UpdateRunningState(true, $"{ip}:{port}");
+        get => _transport;
+        set => _transport = value;
     }
 
-    public static void UpdateRunningState(bool enabled, string? newAddress = null)
+    public static void UpdateRunningState(bool enabled)
     {
-        _address = newAddress ?? _address;
-        Tools.SafeAsync(async () =>
-        {
-            await Instance.UpdateRunningStateAsync(enabled).ConfigureAwait(false);
-        });
+        Tools.SafeAsync(() => Instance.UpdateRunningStateAsync(enabled));
     }
 
     public async Task UpdateRunningStateAsync(bool enabled)
     {
-        // Lock to ensure single operation at a time
-        await _monitorActive.WaitAsync().ConfigureAwait(false);
+        await _stateLock.WaitAsync().ConfigureAwait(false);
         try
         {
             if (enabled)
             {
-                // Ensure the channel is ready or try to reconnect
-                if (_channel == null || _channel.State == ChannelState.Shutdown || _channel.State == ChannelState.TransientFailure)
+                if (_lifetime.IsCancellationRequested)
                 {
-#if DEBUG
-                    LogTool.Debug("Checking channel state and reconnecting if necessary...");
-#endif
-                    await ReinitializeChannelAsync().ConfigureAwait(false);
+                    _lifetime.Dispose();
+                    _lifetime = new CancellationTokenSource();
                 }
-                if (_lazyClient == null || !_lazyClient.IsValueCreated)
+
+                if (_transport == null)
                 {
-                    _lazyClient = new Lazy<JobManager.JobManagerClient>(() => new JobManager.JobManagerClient(_channel));
+                    if (!_warnedNoTransport)
+                    {
+                        LogTool.Warning("JobClient has no transport; jobs will queue until one is installed.");
+                        _warnedNoTransport = true;
+                    }
+                    return;
                 }
+
+                if (!_transport.IsConnected)
+                    await _transport.ConnectAsync(_lifetime.Token).ConfigureAwait(false);
+
+                FlushPending();
             }
             else
             {
-                // Should not run, so ensure resources are gracefully shutdown
-                if (_channel != null)
-                {
-                    await ShutdownChannelAsync().ConfigureAwait(false);
-                }
+                await _lifetime.CancelAsync().ConfigureAwait(false);
+                if (_transport != null)
+                    await _transport.DisconnectAsync().ConfigureAwait(false);
             }
         }
         finally
         {
-            _monitorActive.Release();
+            _ = _stateLock.Release();
         }
     }
 
-    private async Task ReinitializeChannelAsync()
+    public void AddJob(JobRequest request, Func<JobResponse, Task> callback)
     {
-        if (_channel != null && _address != null)
-            await _channel.ShutdownAsync().ConfigureAwait(false);
-        _channel = new Channel(_address, ChannelCredentials.Insecure);
+        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(callback);
+
+        if (request.JobId == 0)
+            request.JobId = (uint)Interlocked.Increment(ref jobCounter);
+        request.Time = DateTime.UtcNow;
+        request.Language = UpdateLanguage.activeLanguage;
+
+        _pending.Enqueue(new PendingJob(request, callback));
+        if (IsConnected) FlushPending();
     }
 
-    private async Task ShutdownChannelAsync()
-    {
-        if (_channel != null)
-            await _channel.ShutdownAsync().ConfigureAwait(false);
-        _channel = null;
-#if DEBUG
-        LogTool.Debug("Channel has been shutdown.");
-#endif
-    }
-
-    public void AddJob(JobRequest jobRequest, Func<JobResponse, Task> callback)
-    {
-        if (_channel == null || _lazyClient == null)
-            return;
-        if (jobRequest == null)
-            return;
-
-        if (jobRequest.JobId == 0)
-        {
-            jobRequest.JobId = (uint)jobCounter;
-            Interlocked.Increment(ref jobCounter);
-        }
-
-        jobRequest.Time = Timestamp.FromDateTime(DateTime.UtcNow);
-        jobRequest.Language = UpdateLanguage.activeLanguage;
-
-        try
-        {
-            CallOptions callOptions = new(deadline: DateTime.UtcNow.AddMinutes(30));
-            AsyncUnaryCall<JobResponse> jobCall = _lazyClient.Value.JobServiceAsync(
-                jobRequest,
-                callOptions
-            );
-            JobTask jobTask = new(jobCall, callback);
-            _taskList.Add(jobTask);
-#if DEBUG
-            LogTool.Debug("JobClient sent job!");
-#endif
-        }
-        catch (Exception ex)
-        {
-            LogTool.Error($"Error adding job: {ex.Message}");
-        }
-    }
-
+    // Called periodically from the game thread scheduler: delivers finished responses to their callbacks.
     public async Task MonitorJobsAsync()
     {
-        if (_channel == null || _lazyClient == null)
-            return;
-        if (_monitorActive.CurrentCount == 0)
-            return;
-
-        await _monitorActive.WaitAsync().ConfigureAwait(false);
-        try
+        foreach (var (jobId, job) in _inFlight)
         {
-            while (!_taskList.IsEmpty)
+            if (!job.Call.IsCompleted) continue;
+            if (!_inFlight.TryRemove(jobId, out _)) continue;
+
+            try
             {
-                JobTask[] jobTasks = [.. _taskList];
-                Task<JobResponse> completedTask = await Task.WhenAny(
-                        jobTasks.Select(t => t.AsyncCall.ResponseAsync)
-                    )
-                    .ConfigureAwait(false);
-                JobTask completedJobTask = jobTasks.FirstOrDefault(t =>
-                    t.AsyncCall.ResponseAsync == completedTask
-                );
-
-                if (completedJobTask == null) continue;
-
-                try
-                {
-                    JobResponse jobResponse =
-                        await completedJobTask.AsyncCall.ResponseAsync.ConfigureAwait(false);
-                    await completedJobTask.Callback(jobResponse).ConfigureAwait(false);
-                }
-                catch (Exception ex)
-                {
-                    LogTool.Error($"Error processing job: {ex.Message}");
-                }
-                finally
-                {
-                    _ = _taskList.TryTake(out _); // Remove the completed task
-                }
+                var response = await job.Call.ConfigureAwait(false);
+                await job.Callback(response).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                // shutting down; the job is dropped
+            }
+            catch (Exception ex)
+            {
+                LogTool.Error($"Error processing job {jobId}: {ex.Message}");
             }
         }
-        finally
+    }
+
+    private void FlushPending()
+    {
+        var transport = _transport;
+        if (transport == null || !transport.IsConnected) return;
+
+        while (_pending.TryDequeue(out var pending))
         {
-            _ = _monitorActive.Release();
+            var call = transport.SendAsync(pending.Request, _lifetime.Token);
+            _inFlight[pending.Request.JobId] = new InFlightJob(call, pending.Callback);
+#if DEBUG
+            LogTool.Debug($"JobClient sent job {pending.Request.JobId}");
+#endif
         }
     }
 
-    protected virtual void Dispose(bool disposing)
+    public async ValueTask DisposeAsync()
     {
         if (_disposed) return;
-
-        if (disposing)
-        {
-            _channel?.ShutdownAsync().Wait();
-            _channel = null;
-        }
-
         _disposed = true;
+        await _lifetime.CancelAsync().ConfigureAwait(false);
+        if (_transport != null)
+            await _transport.DisposeAsync().ConfigureAwait(false);
+        _lifetime.Dispose();
+        _stateLock.Dispose();
     }
 
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
+    private sealed record PendingJob(JobRequest Request, Func<JobResponse, Task> Callback);
 
-    ~JobClient()
-    {
-        Dispose(false);
-    }
-}
-
-public class JobTask(AsyncUnaryCall<JobResponse> asyncCall, Func<JobResponse, Task> callback)
-{
-    public AsyncUnaryCall<JobResponse> AsyncCall { get; } = asyncCall;
-    public Func<JobResponse, Task> Callback { get; } = callback;
+    private sealed record InFlightJob(Task<JobResponse> Call, Func<JobResponse, Task> Callback);
 }

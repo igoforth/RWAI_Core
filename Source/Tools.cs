@@ -179,10 +179,8 @@ public static class Tools
 
     public static string? ToGameStringFromPOVWithType(this LogEntry entry, Pawn pawn)
     {
-        if (pawn == null)
-            throw new ArgumentNullException(nameof(pawn));
-        if (entry == null)
-            throw new ArgumentNullException(nameof(entry));
+        ArgumentNullException.ThrowIfNull(pawn);
+        ArgumentNullException.ThrowIfNull(entry);
         if (!pawn.IsColonist)
             return null;
 
@@ -192,7 +190,7 @@ public static class Tools
         {
             Pawn p = pawns[i];
             if (p.RaceProps.Humanlike)
-                result = result.Replace(p.LabelShortCap, p.NameAndType());
+                result = result.Replace(p.LabelShortCap, p.NameAndType(), StringComparison.Ordinal);
         }
         return result;
     }
@@ -270,24 +268,24 @@ public static class Tools
         // Basic pluralization rule: add 's' or 'es'
         // Note: This does not cover all English language special cases.
         if (
-            noun.EndsWith("s")
-            || noun.EndsWith("sh")
-            || noun.EndsWith("ch")
-            || noun.EndsWith("x")
-            || noun.EndsWith("z")
+            noun.EndsWith('s')
+            || noun.EndsWith("sh", StringComparison.Ordinal)
+            || noun.EndsWith("ch", StringComparison.Ordinal)
+            || noun.EndsWith('x')
+            || noun.EndsWith('z')
         )
         {
             return $"{noun}es";
         }
-        else if (noun.EndsWith("y") && noun.Length > 1 && !"aeiou".Contains(noun[^2]))
+        else if (noun.EndsWith('y') && noun.Length > 1 && !"aeiou".Contains(noun[^2], StringComparison.Ordinal))
         {
             // Words ending in 'y' following a consonant should change the 'y' to 'ies'
             return $"{noun[..^1]}ies";
         }
-        else if (noun.EndsWith("f") || noun.EndsWith("fe"))
+        else if (noun.EndsWith('f') || noun.EndsWith("fe", StringComparison.Ordinal))
         {
             // Words ending in 'f' or 'fe' may change to "ves" in the plural form
-            return noun.EndsWith("fe") ? $"{noun[..^2]}ves" : $"{noun[..^1]}ves";
+            return noun.EndsWith("fe", StringComparison.Ordinal) ? $"{noun[..^2]}ves" : $"{noun[..^1]}ves";
         }
         // Default pluralization
         else
@@ -307,7 +305,7 @@ public static class Tools
         try
         {
             char firstLetter = noun.TrimStart()[0];
-            bool isVowel = "aeiouAEIOU".IndexOf(firstLetter) >= 0;
+            bool isVowel = "aeiouAEIOU".Contains(firstLetter, StringComparison.Ordinal);
             return isVowel ? "an" : "a";
         }
         catch

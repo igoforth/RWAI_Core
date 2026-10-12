@@ -1,0 +1,112 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <ProjectGuid>{0067BAE0-20B4-4399-9BEE-7A1CC95DAACB}</ProjectGuid>
+        <RimWorldVersion>1.7</RimWorldVersion>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+        <Product>$(ModName)</Product>
+        <AssemblyName>$(ModFileName)</AssemblyName>
+        <RootNamespace>$(ModFileName)</RootNamespace>
+        <Company>Trojan</Company>
+        <Authors>Ian Goforth</Authors>
+        <Copyright>Copyright Ian Goforth</Copyright>
+        <Version>$(ModVersion)</Version>
+        <RepositoryUrl>$(Repository)</RepositoryUrl>
+
+        <AnalysisLevel>latest</AnalysisLevel>
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <WarningsAsErrors>nullable</WarningsAsErrors>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <Deterministic>true</Deterministic>
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+
+        <!-- Game assemblies: the installed 1.7 game root, or a copy of it. Override with RimWorldAssemblyDir / RIMWORLD_ASSEMBLY_DIR. -->
+        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == '' and '$(RIMWORLD_ASSEMBLY_DIR)' != ''">$(RIMWORLD_ASSEMBLY_DIR)</RimWorldAssemblyDir>
+        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == ''">$(HOME)/.local/src/RimWorld-1.7-decompiled/lib</RimWorldAssemblyDir>
+
+        <!-- NuGet DLLs must land in bin/ for ILRepack to see them; SDK-style library builds skip that by default. -->
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <ILRepackTargetsFile>$(MSBuildThisFileDirectory)ILRepack.targets</ILRepackTargetsFile>
+        <ModAssembliesDir>$(MSBuildThisFileDirectory)../$(RimWorldVersion)/Assemblies/</ModAssembliesDir>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DefineConstants>RW17</DefineConstants>
+        <Optimize>true</Optimize>
+        <DebugType>none</DebugType>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <DefineConstants>RW17;TRACE;DEBUG</DefineConstants>
+        <Optimize>false</Optimize>
+        <DebugType>portable</DebugType>
+    </PropertyGroup>
+
+    <Target Name="ValidateBuildInputs" BeforeTargets="ResolveReferences">
+        <Error Condition="!Exists('$(RimWorldAssemblyDir)/Assembly-CSharp.dll')"
+            Text="RimWorldAssemblyDir ('$(RimWorldAssemblyDir)') does not contain Assembly-CSharp.dll. Point it at a RimWorld 1.7 install root." />
+    </Target>
+
+    <ItemGroup Label="Game">
+        <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldAssemblyDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="UnityStubs"><HintPath>$(RimWorldAssemblyDir)/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Waylith"><HintPath>$(RimWorldAssemblyDir)/Waylith.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="Waylith.UnityCompat"><HintPath>$(RimWorldAssemblyDir)/Waylith.UnityCompat.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="com.rlabrecque.steamworks.net"><HintPath>$(RimWorldAssemblyDir)/com.rlabrecque.steamworks.net.dll</HintPath><Private>false</Private></Reference>
+    </ItemGroup>
+
+    <ItemGroup Label="Runtime">
+        <!-- The Workshop Harmony mod supplies 0Harmony.dll at runtime; compile against the same build. -->
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
+        <PackageReference Include="NuGet.Versioning" Version="6.14.0" />
+    </ItemGroup>
+
+    <ItemGroup Label="Development">
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+        <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Compile-time only: WaylithClr skips runtime access checks. -->
+        <Publicize Include="Assembly-CSharp" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="BootstrapTool.cs" />
+        <Compile Include="Defs.cs" />
+        <Compile Include="JobClient.cs" />
+        <Compile Include="Jobs.cs" />
+        <Compile Include="Lanczos.cs" />
+        <Compile Include="LanguageMapping.cs" />
+        <Compile Include="LogTool.cs" />
+        <Compile Include="Main.cs" />
+        <Compile Include="Patches.cs" />
+        <Compile Include="ProcessInterruptHelper.cs" />
+        <Compile Include="ServerManager.cs" />
+        <Compile Include="Settings.cs" />
+        <Compile Include="Tasks.cs" />
+        <Compile Include="Tools.cs" />
+        <Compile Include="UpdateTask.cs" />
+        <Compile Include="UX.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\Directory.Build.props"><Link>%(Filename)%(Extension)</Link></Content>
+        <Content Include="..\Languages\**\Keyed\*.xml"><Link>Languages\%(RecursiveDir)%(FileName)%(Extension)</Link></Content>
+    </ItemGroup>
+
+    <Target Name="StampModVersion" AfterTargets="ILRepacker">
+        <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />
+    </Target>
+
+</Project>

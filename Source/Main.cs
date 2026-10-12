@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using HarmonyLib;
@@ -7,102 +6,70 @@ using Verse;
 
 namespace AICore;
 
-[HarmonyPatch(typeof(Current), nameof(Current.Notify_LoadedSceneChanged))]
-[StaticConstructorOnStartup]
+// Game-thread dispatcher. Work queued here runs on the next UIRootUpdate (see GenerallTimeUpdates_Patch).
 public static class Main
 {
     private static readonly ConcurrentQueue<Action> actions = new();
 
-    static Main()
+    public static Task Perform(Action action)
     {
-        Postfix();
-    }
-
-    public static void Postfix()
-    {
-        if (GenScene.InEntryScene)
+        ArgumentNullException.ThrowIfNull(action);
+        if (UnityData.IsInMainThread)
         {
-            _ = Current.Root_Entry.StartCoroutine(Process());
+            action();
+            return Task.CompletedTask;
         }
 
-        if (GenScene.InPlayScene)
-        {
-            _ = Current.Root_Play.StartCoroutine(Process());
-        }
-    }
-
-    private static IEnumerator Process()
-    {
-        while (true)
-        {
-            yield return null;
-            if (actions.TryDequeue(out Action? action))
-            {
-                action?.Invoke();
-            }
-        }
-    }
-
-    public static async Task Perform(Action action)
-    {
-        TaskCompletionSource<bool> tcs = new();
-
+        TaskCompletionSource tcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
         actions.Enqueue(() =>
         {
             try
             {
                 action();
-                tcs.SetResult(true);
+                tcs.SetResult();
             }
             catch (Exception ex)
             {
                 tcs.SetException(ex);
             }
         });
-
-        // Process the actions in the queue
-        while (!tcs.Task.IsCompleted)
-        {
-            if (actions.TryDequeue(out Action? queuedAction))
-            {
-                queuedAction();
-            }
-
-            await Task.Delay(200).ConfigureAwait(false);
-        }
-
-        _ = await tcs.Task.ConfigureAwait(false);
+        return tcs.Task;
     }
 
-    public static async Task<T> Perform<T>(Func<T> action)
+    public static Task<T> Perform<T>(Func<T> action)
     {
-        TaskCompletionSource<T> tcs = new();
+        ArgumentNullException.ThrowIfNull(action);
+        if (UnityData.IsInMainThread)
+            return Task.FromResult(action());
 
+        TaskCompletionSource<T> tcs = new(TaskCreationOptions.RunContinuationsAsynchronously);
         actions.Enqueue(() =>
         {
             try
             {
-                T? result = action();
-                tcs.SetResult(result);
+                tcs.SetResult(action());
             }
             catch (Exception ex)
             {
                 tcs.SetException(ex);
             }
         });
+        return tcs.Task;
+    }
 
-        // Process the actions in the queue
-        while (!tcs.Task.IsCompleted)
+    internal static void Drain()
+    {
+        while (actions.TryDequeue(out var action))
         {
-            if (actions.TryDequeue(out Action? queuedAction))
+            try
             {
-                queuedAction();
+                action();
             }
-
-            await Task.Delay(200).ConfigureAwait(false);
+            catch (Exception ex)
+            {
+                LogTool.Error($"Queued game-thread action failed: {ex}");
+            }
         }
-
-        return await tcs.Task.ConfigureAwait(false);
     }
 }
 
@@ -118,8 +85,6 @@ public class AICoreMod : Mod
     private static readonly Lazy<ServerManager> _lazyServerManager =
         new(() => ServerManager.Instance);
 
-    static AICoreMod() { }
-
     public AICoreMod(ModContentPack content)
         : base(content)
     {
@@ -129,9 +94,7 @@ public class AICoreMod : Mod
 
         self = this;
 
-        // Get HW info and ensure native gRPC libraries are in place
-        // this must happen before Settings is initialized
-        // else consider different check in MainMenu patch
+        // Hardware detection and install check; must precede Settings, whose constructor reads VRAM.
         BootstrapTool.Init();
 
         Settings = GetSettings<AICoreSettings>();
@@ -141,26 +104,16 @@ public class AICoreMod : Mod
 
         LongEventHandler.ExecuteWhenFinished(() =>
         {
-            // we have two major settings that determine state
-            // BootstrapTool.isConfigured is true when all files are present in "RWAI", else false
-            // Settings.Enabled is true when Welcome.Ok or Settings.Start, else false by default
-            // Settings.IsConfigured is a logical AND between these two, and when active
-            // means that we are good to go
-
-            // if settings are configured, process settings
-            // this always means BootstrapTool.isConfigured is not null and true
-            // therefore, the user has already seen the welcome message
+            // Settings.IsConfigured is Enabled && BootstrapTool.IsConfigured: the user has been through
+            // the welcome dialog and every runtime file is present.
             if (Settings.IsConfigured)
             {
-                // if AutoUpdateCheck is enabled, check for updates
-                // the update process will always start the server and client at the end
+                // The update check starts the server and client itself once it finishes,
+                // so only start them directly when no check is running.
                 if (Settings.AutoUpdateCheck)
                 {
                     BootstrapTool.UpdateRunningState(Settings.AutoUpdateCheck);
                 }
-                // if BootstrapTool update process is not activated, it is safe to start immediately
-                // this needs to stay in a conditional because if BootstrapTool were checking for updates,
-                // it starts an asynchronous process, so we would be accidentally interrupting it
                 else
                 {
                     JobClient.UpdateRunningState(Settings.Enabled);

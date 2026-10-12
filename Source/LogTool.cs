@@ -1,116 +1,57 @@
-using System.Collections.Concurrent;
-
 namespace AICore;
 
+// Verse.Log is thread-safe on 1.7, so messages go straight through; sinks get the same formatted line.
 public static class LogTool
 {
-    private sealed class Msg
-    {
-        internal required string txt;
-        internal int level;
-        internal string? sinkName;
-    }
-
-    private static readonly ConcurrentQueue<Msg> log = new();
-    private static readonly List<ISink> sinks = []; // List of log sinks
+    private static readonly List<ISink> sinks = [];
+    private static readonly Lock sinkLock = new();
 
     public static void AddSink(ISink sink)
     {
-        sinks.Add(sink);
+        lock (sinkLock) sinks.Add(sink);
     }
 
     public static void RemoveSink(ISink sink)
     {
-        _ = sinks.Remove(sink);
+        lock (sinkLock) _ = sinks.Remove(sink);
     }
 
-    public static void Message(string txt, string? sinkName = null)
-    {
-        log.Enqueue(
-            new Msg()
-            {
-                txt = txt,
-                level = 0,
-                sinkName = sinkName
-            }
-        );
-    }
+    public static void Message(string txt, string? sinkName = null) => Write(0, txt, sinkName);
 
-    public static void Warning(string txt, string? sinkName = null)
-    {
-        log.Enqueue(
-            new Msg()
-            {
-                txt = txt,
-                level = 1,
-                sinkName = sinkName
-            }
-        );
-    }
+    public static void Warning(string txt, string? sinkName = null) => Write(1, txt, sinkName);
 
-    public static void Error(string txt, string? sinkName = null)
-    {
-        log.Enqueue(
-            new Msg()
-            {
-                txt = txt,
-                level = 2,
-                sinkName = sinkName
-            }
-        );
-    }
+    public static void Error(string txt, string? sinkName = null) => Write(2, txt, sinkName);
 
 #if DEBUG
-    public static void Debug(string txt, string? sinkName = null)
-    {
-        log.Enqueue(
-            new Msg()
-            {
-                txt = txt,
-                level = 0,
-                sinkName = sinkName
-            }
-        );
-    }
+    public static void Debug(string txt, string? sinkName = null) => Write(0, txt, sinkName);
 #endif
 
-    internal static void Log()
+    private static void Write(int level, string txt, string? sinkName)
     {
-        while (!log.IsEmpty && AICoreMod.Running)
+        string formatted = FormatMessage(level, txt);
+
+        if (sinkName == null)
         {
-            if (!log.TryDequeue(out Msg? msg))
+            switch (level)
             {
-                continue;
+                case 0:
+                    Verse.Log.Message(formatted);
+                    break;
+                case 1:
+                    Verse.Log.Warning(formatted);
+                    break;
+                default:
+                    Verse.Log.Error(formatted);
+                    break;
             }
+        }
 
-            string formattedMessage = FormatMessage(msg.level, msg.txt);
-
-            // Write to Verse.Log if no specific sink is targeted
-            if (msg.sinkName == null)
-            {
-                switch (msg.level)
-                {
-                    case 0:
-                        Verse.Log.Message(formattedMessage);
-                        break;
-                    case 1:
-                        Verse.Log.Warning(formattedMessage);
-                        break;
-                    case 2:
-                        Verse.Log.Error(formattedMessage);
-                        break;
-                    default:
-                        break;
-                }
-            }
-
-            // Write to all registered sinks
+        lock (sinkLock)
+        {
             foreach (ISink sink in sinks)
             {
-                if (msg.sinkName == null || sink.Name == msg.sinkName)
-                {
-                    sink.Write(formattedMessage, msg.level);
-                }
+                if (sinkName == null || sink.Name == sinkName)
+                    sink.Write(formatted, level);
             }
         }
     }
@@ -128,7 +69,6 @@ public static class LogTool
     }
 }
 
-// Interface for sinks to implement
 public interface ISink : IDisposable
 {
     string Name { get; }

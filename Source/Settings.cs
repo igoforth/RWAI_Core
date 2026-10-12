@@ -281,7 +281,7 @@ public partial class AICoreSettings : ModSettings
                 LogTool.Debug($"Attempting to load preview for mod: {mod.Content.ModMetaData.Name}");
 #endif
 
-                var fullScalePreviewPath = Path.Combine(Directory.GetParent(mod.Content.ModMetaData.PreviewImagePath).FullName, "PreviewBanner.jpg");
+                var fullScalePreviewPath = Path.Combine(Directory.GetParent(mod.Content.ModMetaData.PreviewImagePath)!.FullName, "PreviewBanner.jpg");
                 if (!File.Exists(fullScalePreviewPath))
                 {
 #if DEBUG
@@ -291,7 +291,7 @@ public partial class AICoreSettings : ModSettings
                     continue;
                 }
 
-                Texture2D modPreview = new(0, 0);
+                using Texture2D modPreview = new(0, 0);
                 modPreview.LoadImage(File.ReadAllBytes(fullScalePreviewPath));
 
                 if (modPreview.isReadable)
@@ -306,7 +306,7 @@ public partial class AICoreSettings : ModSettings
                         continue;
                     }
 
-                    var modPreviewDownsampled = LanczosResize.DownsampleImage(modPreview, scaleDivisor);
+                    using var modPreviewDownsampled = LanczosResize.DownsampleImage(modPreview, scaleDivisor);
                     if (modPreviewDownsampled == null)
                     {
 #if DEBUG

@@ -1,0 +1,22 @@
+<Project>
+    <!-- Merge the mod's NuGet dependencies into one assembly and stage it in <RimWorldVersion>/Assemblies.
+         Inputs are listed explicitly; game assemblies and Harmony are resolved from LibraryPath and never merged. -->
+    <Target Name="ILRepacker" AfterTargets="Build">
+        <ItemGroup>
+            <ILRepackInput Include="$(OutputPath)$(AssemblyName).dll" />
+            <ILRepackInput Include="$(OutputPath)NuGet.Versioning.dll" />
+            <ILRepackLib Include="$(OutputPath)" />
+            <ILRepackLib Include="$(RimWorldAssemblyDir)" />
+            <ILRepackLib Include="$(PkgLib_Harmony)/lib/$(TargetFramework)" Condition="'$(PkgLib_Harmony)' != ''" />
+        </ItemGroup>
+        <MakeDir Directories="$(ModAssembliesDir)" />
+        <ILRepack
+            Parallel="true"
+            Internalize="true"
+            InputAssemblies="@(ILRepackInput)"
+            LibraryPath="@(ILRepackLib)"
+            TargetKind="SameAsPrimaryAssembly"
+            OutputFile="$(ModAssembliesDir)$(AssemblyName).dll" />
+        <Message Importance="high" Text="Merged $(AssemblyName).dll -> $(ModAssembliesDir)" />
+    </Target>
+</Project>

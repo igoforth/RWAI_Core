@@ -7,17 +7,6 @@ using Verse;
 
 namespace AICore;
 
-// LogTool
-//
-[HarmonyPatch(typeof(LongEventHandler), nameof(LongEventHandler.LongEventsOnGUI))]
-public static class LongEventHandler_LongEventsOnGUI_Patch
-{
-    public static void Postfix()
-    {
-        LogTool.Log();
-    }
-}
-
 // Display AI Server status or welcome message at main menu
 //
 [StaticConstructorOnStartup]
@@ -47,7 +36,7 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
     private static void LoadBanner(out Texture2D Banner)
     {
         Banner = new(1, 1);
-        var bannerPath = Path.Combine(Directory.GetParent(AICoreMod.self!.Content.ModMetaData.PreviewImagePath).FullName, "WelcomeBanner.jpg");
+        var bannerPath = Path.Combine(Directory.GetParent(AICoreMod.self!.Content.ModMetaData.PreviewImagePath)!.FullName, "WelcomeBanner.jpg");
         if (File.Exists(bannerPath))
         {
             var imageData = File.ReadAllBytes(bannerPath);
@@ -225,7 +214,7 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
             );
 
         // Draw the status texture based on the server status
-        Texture2D statusTexture = Graphics.ButtonServerStatus[
+        Texture2D statusTexture = StatusTextures.ButtonServerStatus[
             (int)UpdateServerStatus.serverStatusEnum
         ];
         if (statusTexture != null)
@@ -409,7 +398,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
             );
 
         // Draw the status texture based on the server status
-        Texture2D statusTexture = Graphics.ButtonServerStatus[
+        Texture2D statusTexture = StatusTextures.ButtonServerStatus[
             (int)UpdateServerStatus.serverStatusEnum
         ];
         if (statusTexture != null)
@@ -478,6 +467,8 @@ public static partial class GenerallTimeUpdates_Patch
 
     public static void Postfix()
     {
+        Main.Drain();
+
         float currentTime = Time.realtimeSinceStartup;
 
         foreach (KeyValuePair<string, UpdateTaskTime> taskEntry in updateTasks.ToList())

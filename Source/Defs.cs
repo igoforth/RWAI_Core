@@ -4,7 +4,7 @@ using Verse;
 namespace AICore;
 
 [StaticConstructorOnStartup]
-public static class Graphics
+public static class StatusTextures
 {
     // ServerStatus
     //     Online,

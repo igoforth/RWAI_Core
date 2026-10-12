@@ -18,7 +18,7 @@ public class ServerManager : IDisposable
     public static string currentServerStatus = ("RWAI_" + ServerStatus.Offline.ToString()).Translate();
     private static readonly PlatformID platform = Environment.OSVersion.Platform;
     private static ServerManager? instance;
-    private static readonly object lockObject = new();
+    private static readonly Lock lockObject = new();
     private static Process? serverProcess;
 
     public enum ServerStatus
@@ -206,7 +206,7 @@ public class ServerManager : IDisposable
 
                             // Step 2: Force kill as last resort
                             LogTool.Warning("Attempting force kill");
-                            ProcessTerminationHelper.ForceKillProcess(serverProcess);
+                            serverProcess.Kill(entireProcessTree: true);
                         }
                     }
                     catch (Exception ex)
