@@ -14,7 +14,7 @@ public sealed class JobClient : IAsyncDisposable
     private bool _disposed;
     private bool _warnedNoTransport;
 
-    private JobClient() { }
+    internal JobClient() { }
 
     public static JobClient Instance => _instance.Value;
 

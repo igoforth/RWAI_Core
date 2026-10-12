@@ -284,7 +284,7 @@ public static class BootstrapTool
         return (platform, arch, vram);
     }
 
-    private static SemanticVersion ParseVersion(string version)
+    internal static SemanticVersion ParseVersion(string version)
     {
         version = version.Trim();
         // Strip "v" from the beginning of the version if it exists

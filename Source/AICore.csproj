@@ -79,6 +79,7 @@
     <ItemGroup>
         <!-- Compile-time only: WaylithClr skips runtime access checks. -->
         <Publicize Include="Assembly-CSharp" />
+        <InternalsVisibleTo Include="AICore.Tests" />
     </ItemGroup>
 
     <ItemGroup>
