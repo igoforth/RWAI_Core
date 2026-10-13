@@ -10,6 +10,7 @@ public sealed record GitHubRelease(string TagName, IReadOnlyList<GitHubAsset> As
 {
     public Uri ResolveAsset(Regex namePattern)
     {
+        ArgumentNullException.ThrowIfNull(namePattern);
         foreach (var asset in Assets)
             if (namePattern.IsMatch(asset.Name)) return asset.DownloadUrl;
         throw new ReleaseAssetNotFoundException(TagName, namePattern.ToString());
@@ -29,9 +30,12 @@ public sealed class GitHubReleaseClient(HttpClient http)
     {
         using var response = await http.GetAsync(LatestReleaseUrl(repo), HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
         _ = response.EnsureSuccessStatusCode();
-        using var stream = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
-        using var json = await JsonDocument.ParseAsync(stream, cancellationToken: token).ConfigureAwait(false);
-        return Parse(json.RootElement);
+        var stream = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+        await using (stream.ConfigureAwait(false))
+        {
+            using var json = await JsonDocument.ParseAsync(stream, cancellationToken: token).ConfigureAwait(false);
+            return Parse(json.RootElement);
+        }
     }
 
     public static GitHubRelease Parse(JsonElement release)

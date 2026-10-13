@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -49,11 +48,6 @@ public partial class AICoreSettings : ModSettings
             OnActiveModelSizeSet();
         }
     }
-    public AICoreSettings()
-    {
-        UpdateAvailableModelSizes(ref AvailableModelSizes);
-    }
-
     private void OnEnableSet(bool value)
     {
         // Turning the service off stops any bootstrap; turning it on from the welcome dialog installs,
@@ -87,41 +81,23 @@ public partial class AICoreSettings : ModSettings
         MINI,
         SMALL,
         MEDIUM,
-        CUSTOM
+        CUSTOM,
     }
-    public static Dictionary<ModelSize, (string name, int size)> AvailableModelSizes = new()
-    {
-        { ModelSize.CUSTOM, ("Custom", 0) },
-        { ModelSize.MINI, ("Mini", 2000) }
-    };
-    public static readonly Collection<ModelSize> ModelSizeOrder =
+    public static readonly IReadOnlyList<ModelSize> ModelSizeOrder =
     [
         ModelSize.MEDIUM,
         ModelSize.SMALL,
         ModelSize.MINI,
-        ModelSize.CUSTOM
+        ModelSize.CUSTOM,
     ];
-    public static void UpdateAvailableModelSizes(ref Dictionary<ModelSize, (string name, int size)> availableModelSizes)
-    {
-        // china does not have access to huggingface.co, and only Mini is on modelscope.cn
-        if (UpdateLanguage.activeLanguage is not SupportedLanguage.ChineseSimplified and not SupportedLanguage.ChineseTraditional)
-        {
-            if (BootstrapTool.VRAM > 4000 && !availableModelSizes.ContainsKey(ModelSize.SMALL)) availableModelSizes.Add(ModelSize.SMALL, ("Small", 4000));
-            if (BootstrapTool.VRAM > 8000 && !availableModelSizes.ContainsKey(ModelSize.MEDIUM)) availableModelSizes.Add(ModelSize.MEDIUM, ("Medium", 8000));
-        }
-        else
-        {
-            _ = availableModelSizes.Remove(ModelSize.SMALL);
-            _ = availableModelSizes.Remove(ModelSize.MEDIUM);
-        }
-    }
 
     private IEnumerable<Mod>? expansionMods;
     private const int cardSize = 90;
-    private readonly Dictionary<string, Texture2D> previewImageCache = [];
-    private readonly HashSet<string> attemptedPreviews = [];
-    private static SupportedLanguage activeLanguage = UpdateLanguage.activeLanguage;
-    public Vector2 scrollPosition = Vector2.zero;
+    private readonly Dictionary<string, Texture2D> previewImageCache = new(StringComparer.Ordinal);
+    private readonly HashSet<string> attemptedPreviews = new(StringComparer.Ordinal);
+    private IReadOnlyDictionary<ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
+    private SupportedLanguage activeLanguage = UpdateLanguage.activeLanguage;
+    private Vector2 scrollPosition = Vector2.zero;
 
     public void DoWindowContents(Rect inRect)
     {
@@ -139,17 +115,20 @@ public partial class AICoreSettings : ModSettings
 
     private void DrawSettings(Rect rect)
     {
-        expansionMods = (from mod in LoadedModManager.ModHandles
-                         where mod.Content != null &&
-                               mod.Content.ModMetaData != null &&
-                               AICoreMod.expansionList.Contains(mod.Content.ModMetaData.Name) &&
-                               mod.Content.ModMetaData.Active
-                         select mod).ToList();
+        expansionMods =
+        [
+            .. from mod in LoadedModManager.ModHandles
+               where mod.Content != null &&
+                     mod.Content.ModMetaData != null &&
+                     AICoreMod.expansionList.Contains(mod.Content.ModMetaData.Name, StringComparer.Ordinal) &&
+                     mod.Content.ModMetaData.Active
+               select mod,
+        ];
 
         if (activeLanguage != UpdateLanguage.activeLanguage)
         {
             activeLanguage = UpdateLanguage.activeLanguage;
-            UpdateAvailableModelSizes(ref AvailableModelSizes);
+            availableTiers = ModelTiers.AvailableNow();
         }
 
 
@@ -166,12 +145,12 @@ public partial class AICoreSettings : ModSettings
 
         // MODEL SIZE SELECTION
 
-        if (listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), AvailableModelSizes.TryGetValue(activeModelSize).name, 0.8f, TextAnchor.MiddleLeft, null, null, null))
+        if (listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), ModelTiers.NameOf(availableTiers, activeModelSize), 0.8f, TextAnchor.MiddleLeft, null, null, null))
         {
             List<FloatMenuOption> options = [];
             foreach (ModelSize size in ModelSizeOrder)
             {
-                if (AvailableModelSizes.TryGetValue(size, out (string name, int vram) value))  // Check if the size is actually in the dictionary
+                if (availableTiers.TryGetValue(size, out (string name, int vram) value))
                 {
                     var (name, vram) = value;
                     options.Add(new FloatMenuOption(("RWAI_Model" + name).Translate(), delegate

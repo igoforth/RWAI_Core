@@ -6,6 +6,8 @@
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <!-- LibraryImport (ProcessInterruptHelper) generates unsafe marshalling stubs. -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
         <Product>$(ModName)</Product>
         <AssemblyName>$(ModFileName)</AssemblyName>
@@ -19,6 +21,7 @@
         <AnalysisLevel>latest</AnalysisLevel>
         <EnableNETAnalyzers>true</EnableNETAnalyzers>
         <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <WarningsAsErrors>nullable</WarningsAsErrors>
         <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -70,11 +73,12 @@
 
     <ItemGroup Label="Development">
         <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+        <PackageReference Include="Meziantou.Analyzer" Version="2.0.302" PrivateAssets="all" />
         <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
-        <!-- Compile-time only: WaylithClr skips runtime access checks. -->
+        <!-- Compile-time only: WaylithClr skips runtime access checks. Nothing in AICore needs it today; kept so a patch can reach a private member without build changes. -->
         <Publicize Include="Assembly-CSharp" />
         <InternalsVisibleTo Include="AICore.Tests" />
     </ItemGroup>
@@ -90,14 +94,16 @@
         <Compile Include="Jobs.cs" />
         <Compile Include="LanczosResize.cs" />
         <Compile Include="LanguageMapping.cs" />
+        <Compile Include="ModelTiers.cs" />
         <Compile Include="ModLog.cs" />
         <Compile Include="Patches.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstaller.cs" />
+        <Compile Include="RuntimeLayout.cs" />
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="ServerManager.cs" />
-        <Compile Include="Settings.cs" />
+        <Compile Include="AICoreSettings.cs" />
         <Compile Include="StatusChip.cs" />
         <Compile Include="StatusTextures.cs" />
         <Compile Include="Tools.cs" />

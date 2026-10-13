@@ -13,6 +13,7 @@ public sealed record ModelSpec(Uri Url, string FileName, AICoreSettings.ModelSiz
 public static class RuntimeCatalog
 {
     public const string UserAgent = "igoforth/RWAILib";
+    private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
     public const string ServerRepo = "igoforth/RWAILib";
     public const string LlamafileRepo = "mozilla-ai/llamafile"; // Mozilla-Ocho/llamafile redirects here since 2026
 
@@ -23,13 +24,13 @@ public static class RuntimeCatalog
 
     public static readonly ReleaseAsset Llamafile = new(
         LlamafileRepo,
-        new Regex(@"^llamafile-\d+\.\d+\.\d+", RegexOptions.CultureInvariant),
+        new Regex(@"^llamafile-\d+\.\d+\.\d+", RegexOptions.CultureInvariant, RegexTimeout),
         OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile",
         370_000_000);
 
     public static readonly ReleaseAsset Server = new(
         ServerRepo,
-        new Regex(@"^AIServer\.pyz", RegexOptions.CultureInvariant),
+        new Regex(@"^AIServer\.pyz", RegexOptions.CultureInvariant, RegexTimeout),
         "AIServer.pyz",
         103_300_000);
 
@@ -73,7 +74,7 @@ public static class RuntimeCatalog
         {
             AICoreSettings.ModelSize.MEDIUM => Medium,
             AICoreSettings.ModelSize.SMALL => Small,
-            _ => Mini
+            _ => Mini,
         };
     }
 }

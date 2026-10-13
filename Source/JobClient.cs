@@ -37,7 +37,7 @@ public sealed class JobClient : IAsyncDisposable
 
     public async Task UpdateRunningStateAsync(bool enabled)
     {
-        await _stateLock.WaitAsync().ConfigureAwait(false);
+        await _stateLock.WaitAsync(CancellationToken.None).ConfigureAwait(false);
         try
         {
             if (enabled)

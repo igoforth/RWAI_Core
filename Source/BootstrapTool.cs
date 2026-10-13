@@ -20,7 +20,7 @@ public static class BootstrapTool
                 isConfigured = CheckConfigured();
                 return (bool)isConfigured;
             }
-            else if (AICoreMod.Settings != null && modelPreference != AICoreMod.Settings.ActiveModelSize)
+            if (AICoreMod.Settings != null && modelPreference != AICoreMod.Settings.ActiveModelSize)
             {
                 modelPreference = AICoreMod.Settings.ActiveModelSize;
                 isConfigured = CheckConfigured();

@@ -16,7 +16,7 @@ public static class StatusTextures
         ContentFinder<Texture2D>.Get("ButtonOnline", true),
         ContentFinder<Texture2D>.Get("ButtonBusy", true),
         ContentFinder<Texture2D>.Get("ButtonError", true),
-        ContentFinder<Texture2D>.Get("ButtonOffline", true)
+        ContentFinder<Texture2D>.Get("ButtonOffline", true),
     ];
 
 }

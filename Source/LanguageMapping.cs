@@ -6,8 +6,8 @@ namespace AICore;
 
 public static class LanguageMapping
 {
-    public static readonly Dictionary<string, SupportedLanguage> LanguageMap =
-        new(StringComparer.Ordinal)
+    public static readonly IReadOnlyDictionary<string, SupportedLanguage> LanguageMap =
+        new Dictionary<string, SupportedLanguage>(StringComparer.Ordinal)
         {
             { "Arabic", SupportedLanguage.Arabic },
             { "ChineseSimplified", SupportedLanguage.ChineseSimplified },
@@ -35,7 +35,7 @@ public static class LanguageMapping
             { "SpanishLatin", SupportedLanguage.SpanishLatin },
             { "Swedish", SupportedLanguage.Swedish },
             { "Turkish", SupportedLanguage.Turkish },
-            { "Ukrainian", SupportedLanguage.Ukrainian }
+            { "Ukrainian", SupportedLanguage.Ukrainian },
         };
 
     // The game's active language wins; Steam's game language is the fallback.

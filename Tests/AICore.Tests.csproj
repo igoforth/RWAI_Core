@@ -7,6 +7,8 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <RootNamespace>AICore.Tests</RootNamespace>
         <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == '' and '$(RIMWORLD_ASSEMBLY_DIR)' != ''">$(RIMWORLD_ASSEMBLY_DIR)</RimWorldAssemblyDir>
         <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == ''">$(HOME)/.local/src/RimWorld-1.7-decompiled/lib</RimWorldAssemblyDir>
@@ -17,6 +19,7 @@
         <PackageReference Include="xunit" Version="2.9.3" />
         <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
         <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" />
+        <PackageReference Include="Meziantou.Analyzer" Version="2.0.302" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>

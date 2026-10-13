@@ -40,16 +40,20 @@ public sealed class HttpDownloader(HttpClient http)
                 progress?.SetItemSize(progressItem, existing + remaining.Value);
 
             long written = existing;
-            using (var source = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false))
-            using (var target = new FileStream(partial, append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None, BufferSize, useAsync: true))
+            var source = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+            await using (source.ConfigureAwait(false))
             {
-                var buffer = new byte[BufferSize];
-                int read;
-                while ((read = await source.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
+                var target = new FileStream(partial, append ? FileMode.Append : FileMode.Create, FileAccess.Write, FileShare.None, BufferSize, useAsync: true);
+                await using (target.ConfigureAwait(false))
                 {
-                    await target.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);
-                    written += read;
-                    progress?.Report(progressItem, written);
+                    var buffer = new byte[BufferSize];
+                    int read;
+                    while ((read = await source.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
+                    {
+                        await target.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);
+                        written += read;
+                        progress?.Report(progressItem, written);
+                    }
                 }
             }
 

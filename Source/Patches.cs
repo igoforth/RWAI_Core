@@ -16,7 +16,7 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
     public static bool ShowWelcome => showWelcome;
     private static bool autoUpdate = AICoreMod.Settings != null && AICoreMod.Settings.AutoUpdateCheck;
     private static AICoreSettings.ModelSize activeModelSize = AICoreMod.Settings != null ? AICoreMod.Settings.ActiveModelSize : AICoreSettings.ModelSize.MINI;
-    private static Dictionary<AICoreSettings.ModelSize, (string name, int size)> availableModelSizes;
+    private static IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
     private static SupportedLanguage activeLanguage = UpdateLanguage.activeLanguage;
     private static bool showWelcome;
     private static bool userOverride; // one-time decision per session if !isConfigured
@@ -25,7 +25,6 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
     static MainMenuDrawer_MainMenuOnGUI_Patch()
     {
         LoadBanner(out Banner);
-        GetModelSizes(out availableModelSizes);
     }
     public static void Postfix()
     {
@@ -43,12 +42,6 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
             _ = Banner.LoadImage(imageData);
         }
         else LogTool.Error("Banner image not found at: " + bannerPath);
-    }
-
-    private static void GetModelSizes(out Dictionary<AICoreSettings.ModelSize, (string name, int size)> availableModelSizes)
-    {
-        availableModelSizes = AICoreSettings.AvailableModelSizes;
-        AICoreSettings.UpdateAvailableModelSizes(ref availableModelSizes);
     }
 
     public static int DownscaleBanner(int targetWidth)
@@ -72,7 +65,7 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
         if (activeLanguage != UpdateLanguage.activeLanguage)
         {
             activeLanguage = UpdateLanguage.activeLanguage;
-            AICoreSettings.UpdateAvailableModelSizes(ref availableModelSizes);
+            availableTiers = ModelTiers.AvailableNow();
         }
 
         var background = new Color(0f, 0f, 0f, 0.8f);
@@ -113,12 +106,12 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
         listing.Gap(4);
 
         // Dropdown for AI Size
-        if (listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), availableModelSizes.TryGetValue(activeModelSize).name, 0.8f, TextAnchor.MiddleLeft, null, null, null))
+        if (listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), ModelTiers.NameOf(availableTiers, activeModelSize), 0.8f, TextAnchor.MiddleLeft, null, null, null))
         {
             List<FloatMenuOption> options = [];
             foreach (AICoreSettings.ModelSize size in AICoreSettings.ModelSizeOrder)
             {
-                if (availableModelSizes.TryGetValue(size, out (string name, int vram) value))  // Check if the size is actually in the dictionary
+                if (availableTiers.TryGetValue(size, out (string name, int vram) value))
                 {
                     var (name, vram) = value;
                     options.Add(new FloatMenuOption(("RWAI_Model" + name).Translate(), delegate
@@ -208,7 +201,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
 
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
-        List<CodeInstruction> codes = new(instructions);
+        List<CodeInstruction> codes = [.. instructions];
 
         // first find `GenUI.DrawTextWinterShadow`
         // then insert after `stloc.1`
@@ -255,7 +248,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
                     OpCodes.Ldloc_0,
                     OpCodes.Ldloc_1,
                     OpCodes.Ldloc_2,
-                    OpCodes.Ldloc_3
+                    OpCodes.Ldloc_3,
                 }.Contains(codes[i + 1].opcode)
                 && codes[i + 2].opcode == OpCodes.Ldc_R4
                 && codes[i + 3].opcode == OpCodes.Sub
@@ -265,7 +258,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
                     OpCodes.Stloc_0,
                     OpCodes.Stloc_1,
                     OpCodes.Stloc_2,
-                    OpCodes.Stloc_3
+                    OpCodes.Stloc_3,
                 }.Contains(codes[i + 4].opcode)
             )
                 ?
@@ -273,7 +266,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
                     codes[i + 1].Clone(),
                     codes[i + 2].Clone(),
                     codes[i + 3].Clone(),
-                    codes[i + 4].Clone()
+                    codes[i + 4].Clone(),
                 ]
                 : null;
         if (gadget_ScreenHeightDecrement is null)
@@ -308,7 +301,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
             LogTool.Debug(instruction.ToString());
 #endif
 
-        transpiler_return:
+    transpiler_return:
         return codes.AsEnumerable();
 
     transpiler_error:
@@ -334,7 +327,7 @@ public static partial class GenerallTimeUpdates_Patch
 {
     // Dictionary to keep our tasks
     private static readonly Dictionary<string, UpdateTaskTime> updateTasks =
-        new()
+        new(StringComparer.Ordinal)
         {
             { "ServerStatus", new UpdateTaskTime(() => 2.0f, UpdateServerStatus.Task, false) },
             { "MonitorJobs", new UpdateTaskTime(() => 5.0f, MonitorJobStatus.Task, false) },
@@ -347,18 +340,13 @@ public static partial class GenerallTimeUpdates_Patch
 
         float currentTime = Time.realtimeSinceStartup;
 
-        foreach (KeyValuePair<string, UpdateTaskTime> taskEntry in updateTasks.ToList())
+        foreach (UpdateTaskTime task in updateTasks.Values)
         {
-            string key = taskEntry.Key;
-            UpdateTaskTime task = taskEntry.Value;
-
-            if (currentTime >= task.nextUpdateTime)
+            if (currentTime >= task.NextUpdateTime)
             {
-                task.nextUpdateTime = currentTime + task.updateIntervalFunc();
-                task.action();
+                task.NextUpdateTime = currentTime + task.UpdateIntervalFunc();
+                task.Action();
             }
-
-            updateTasks[key] = task;
         }
     }
 }

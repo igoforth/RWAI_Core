@@ -31,7 +31,7 @@ public enum SupportedLanguage
     SpanishLatin,
     Swedish,
     Turkish,
-    Ukrainian
+    Ukrainian,
 }
 
 public sealed record ArtDescriptionJob(int ThingHash, string XmlDef, string Title, string Description);

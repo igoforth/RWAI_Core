@@ -55,7 +55,7 @@ public sealed class ModLog(string prefix)
         {
             foreach (ISink sink in sinks)
             {
-                if (sinkName == null || sink.Name == sinkName)
+                if (sinkName == null || string.Equals(sink.Name, sinkName, StringComparison.Ordinal))
                     sink.Write(formatted, level);
             }
         }
@@ -68,7 +68,7 @@ public sealed class ModLog(string prefix)
             0 => "Message",
             1 => "Warning",
             2 => "Error",
-            _ => "Unknown"
+            _ => "Unknown",
         };
         return $"[{Prefix}] [{kind}] {txt}";
     }
