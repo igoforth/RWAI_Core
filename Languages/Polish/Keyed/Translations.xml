@@ -22,5 +22,30 @@ Szczęśliwego tworzenia opowieści i niech Twoja kolonia prosperuje!</RWAI_Welc
     <RWAI_Busy>Serwer AI zajęty</RWAI_Busy>
     <RWAI_Error>Błąd serwera AI</RWAI_Error>
     <RWAI_Offline>Serwer AI jest offline.</RWAI_Offline>
+    <RWAI_Install>Zainstaluj</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Zatrzymaj</RWAI_Stop>
+    <RWAI_Restart>Uruchom ponownie</RWAI_Restart>
+    <RWAI_Update>Sprawdź aktualizacje</RWAI_Update>
+    <RWAI_ResetButton>Zresetuj</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Otwórz folder dziennika</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Więcej akcji</RWAI_MoreActions>
+    <RWAI_Back>Wstecz</RWAI_Back>
+    <RWAI_RuntimeCard>Czas działania</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Serwer {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatyczne aktualizacje włączone</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatyczne aktualizacje wyłączone</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Nie zainstalowano</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Serwer {0}, {1} plików w {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Brak plików wykonywalnych. Są one instalowane w {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Więcej modów RimWorldAI pojawi się tutaj po ich zainstalowaniu.</RWAI_MoreModsHint>
     <RWAI_Reset>Spróbuje to naprawić problemy poprzez usunięcie i ponowne pobranie plików AI.</RWAI_Reset>
+    <RWAI_ResetTitle>Zresetować środowisko uruchomieniowe SI?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Zresetuj</RWAI_ResetConfirm>
+    <RWAI_Continue>Kontynuuj</RWAI_Continue>
+    <RWAI_Cancel>Anuluj</RWAI_Cancel>
+    <RWAI_Close>Zamknij</RWAI_Close>
+    <RWAI_Info>Więcej informacji</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Gdy ta opcja jest włączona, RimWorldAI sprawdza najnowsze wydanie na GitHubie podczas uruchamiania i pobiera nowsze środowisko uruchomieniowe AI, jeśli jest dostępne. Serwer zatrzymuje się podczas sprawdzania i wznawia działanie po jego zakończeniu. Wyłącz tę opcję, aby gra działała całkowicie offline; nadal możesz ręcznie sprawdzić dostępność aktualizacji za pomocą przycisku Aktualizuj.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Rozmiar SI określa, który model językowy uruchamia serwer. Mini wymaga około 2 GB pamięci wideo, Small około 4 GB, Medium około 8 GB, a Large około 20 GB; większe modele tworzą lepszy tekst i pobierają się dłużej. Oferowane są tylko te rozmiary, które pomieści Twoja karta graficzna. Opcja Niestandardowy uruchamia dowolny plik modelu .gguf umieszczony w folderze models w katalogu uruchomieniowym.</RWAI_ModelSizeInfo>
 </LanguageData>

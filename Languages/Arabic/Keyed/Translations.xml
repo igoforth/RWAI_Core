@@ -22,5 +22,30 @@
     <RWAI_Busy>خادم الذكاء الاصطناعي مشغول</RWAI_Busy>
     <RWAI_Error>خطأ في خادم الذكاء الاصطناعي</RWAI_Error>
     <RWAI_Offline>خادم الذكاء الاصطناعي غير متصل بالإنترنت</RWAI_Offline>
+    <RWAI_Install>تثبيت</RWAI_Install>
+    <RWAI_Start>بدء</RWAI_Start>
+    <RWAI_Stop>إيقاف</RWAI_Stop>
+    <RWAI_Restart>إعادة التشغيل</RWAI_Restart>
+    <RWAI_Update>التحقق من وجود تحديثات</RWAI_Update>
+    <RWAI_ResetButton>إعادة ضبط</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>فتح مجلد السجل</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>المزيد من الإجراءات</RWAI_MoreActions>
+    <RWAI_Back>رجوع</RWAI_Back>
+    <RWAI_RuntimeCard>وقت التشغيل</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>الخادم {0}، {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>التحديثات التلقائية مفعّلة</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>التحديثات التلقائية متوقفة</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>غير مثبت</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>الخادم {0}، {1} من الملفات في {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>لا توجد ملفات تشغيل حتى الآن. يتم تثبيتها في {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>ستظهر المزيد من تعديلات RimWorldAI هنا عند تثبيتها.</RWAI_MoreModsHint>
     <RWAI_Reset>سيحاول ذلك إصلاح المشكلات عن طريق حذف ملفات الذكاء الاصطناعي وإعادة تنزيلها.</RWAI_Reset>
+    <RWAI_ResetTitle>هل تريد إعادة ضبط وقت تشغيل الذكاء الاصطناعي؟</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>إعادة ضبط</RWAI_ResetConfirm>
+    <RWAI_Continue>متابعة</RWAI_Continue>
+    <RWAI_Cancel>إلغاء</RWAI_Cancel>
+    <RWAI_Close>إغلاق</RWAI_Close>
+    <RWAI_Info>المزيد من المعلومات</RWAI_Info>
+    <RWAI_AutoUpdateInfo>عند التمكين، سيتحقق RimWorldAI من أحدث إصدار على GitHub عند بدء التشغيل وسيُنزّل بيئة تشغيل ذكاء اصطناعي أحدث إن أُتيحت. سيتوقف الخادم أثناء التحقق ثم يعود للعمل بعد ذلك. قم بتعطيل هذا الخيار لإبقاء اللعبة غير متصلة بالإنترنت تمامًا؛ حيث لا يزال بإمكانك التحقق يدويًا باستخدام زر التحديث.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>يحدد حجم الذكاء الاصطناعي نموذج اللغة الذي يشغله الخادم. يحتاج النموذج المصغر (Mini) إلى حوالي 2 جيجابايت من ذاكرة الفيديو، والصغير (Small) إلى حوالي 4 جيجابايت، والمتوسط (Medium) إلى حوالي 8 جيجابايت، والكبير (Large) إلى حوالي 20 جيجابايت؛ وتكتب النماذج الأكبر نصوصاً أفضل ولكنها تستغرق وقتاً أطول في التنزيل. يتم عرض الأحجام التي يمكن لبطاقة الرسوميات الخاصة بك تحملها فقط. الخيار المخصص (Custom) يشغل أي ملف نموذج بنسق ‎.gguf تضعه في مجلد النماذج (models) ضمن دليل التشغيل.</RWAI_ModelSizeInfo>
 </LanguageData>

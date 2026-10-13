@@ -14,7 +14,8 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
 {
     public static void Postfix()
     {
-        Welcome.ShowIfNeeded(AICoreMod.Settings!);
+        if (AICoreMod.Settings is { } settings && AICoreMod.Runtime is { } runtime)
+            Welcome.ShowIfNeeded(settings, runtime);
         StatusChip.DrawMainMenu();
     }
 }
@@ -161,8 +162,6 @@ public static class UIRoot_UIRootUpdate_Patch
     private static readonly Dictionary<string, UpdateTaskTime> updateTasks =
         new(StringComparer.Ordinal)
         {
-            { "ServerStatus", new UpdateTaskTime(() => 2.0f, UpdateServerStatus.Task, false) },
-            { "MonitorJobs", new UpdateTaskTime(() => 5.0f, MonitorJobStatus.Task, false) },
             { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Task, true) },
         };
 

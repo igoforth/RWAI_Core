@@ -27,6 +27,33 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_Error>AI Server Error</RWAI_Error>
     <RWAI_Offline>AI Server Offline</RWAI_Offline>
 
+    <RWAI_Install>Install</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Stop</RWAI_Stop>
+    <RWAI_Restart>Restart</RWAI_Restart>
+    <RWAI_Update>Check for updates</RWAI_Update>
+    <RWAI_ResetButton>Reset</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Open log folder</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>More actions</RWAI_MoreActions>
+    <RWAI_Back>Back</RWAI_Back>
+
+    <RWAI_RuntimeCard>Runtime</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatic updates on</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatic updates off</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Not installed</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} of files at {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>No runtime files yet. They are installed to {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>More RimWorldAI mods appear here when installed.</RWAI_MoreModsHint>
+
     <RWAI_Reset>This will attempt to fix issues by deleting and redownloading the AI files.</RWAI_Reset>
+    <RWAI_ResetTitle>Reset the AI runtime?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Reset</RWAI_ResetConfirm>
+    <RWAI_Continue>Continue</RWAI_Continue>
+    <RWAI_Cancel>Cancel</RWAI_Cancel>
+    <RWAI_Close>Close</RWAI_Close>
+    <RWAI_Info>More information</RWAI_Info>
+    <RWAI_AutoUpdateInfo>When enabled, RimWorldAI checks the latest release on GitHub at startup and downloads a newer AI runtime when there is one. The server stops during the check and comes back afterwards. Disable this to keep the game fully offline; you can still check manually with the Update button.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>The AI size picks which language model the server runs. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>
 
 </LanguageData>

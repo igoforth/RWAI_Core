@@ -22,5 +22,30 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_Busy>Servidor de IA Ocupado</RWAI_Busy>
     <RWAI_Error>Erro de Servidor de IA</RWAI_Error>
     <RWAI_Offline>Servidor de IA offline</RWAI_Offline>
+    <RWAI_Install>Instalar</RWAI_Install>
+    <RWAI_Start>Iniciar</RWAI_Start>
+    <RWAI_Stop>Parar</RWAI_Stop>
+    <RWAI_Restart>Reiniciar</RWAI_Restart>
+    <RWAI_Update>Verificar se há atualizações</RWAI_Update>
+    <RWAI_ResetButton>Redefinir</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Abrir pasta de registros</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Mais ações</RWAI_MoreActions>
+    <RWAI_Back>Voltar</RWAI_Back>
+    <RWAI_RuntimeCard>Tempo de execução</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Servidor {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>atualizações automáticas ativadas</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>atualizações automáticas desativadas</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Não instalado</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Servidor {0}, {1} de arquivos em {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Nenhum arquivo de tempo de execução ainda. Eles são instalados em {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Mais mods do RimWorldAI aparecerão aqui quando instalados.</RWAI_MoreModsHint>
     <RWAI_Reset>Isso tentará corrigir problemas excluindo e baixando novamente os arquivos de IA.</RWAI_Reset>
+    <RWAI_ResetTitle>Redefinir o tempo de execução da IA?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Redefinir</RWAI_ResetConfirm>
+    <RWAI_Continue>Continuar</RWAI_Continue>
+    <RWAI_Cancel>Cancelar</RWAI_Cancel>
+    <RWAI_Close>Fechar</RWAI_Close>
+    <RWAI_Info>Mais informações</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Quando ativado, o RimWorldAI verifica a versão mais recente no GitHub ao iniciar e baixa um runtime de IA mais novo, se houver. O servidor para durante a verificação e retorna depois. Desative isso para manter o jogo totalmente offline; você ainda poderá verificar manualmente com o botão Atualizar.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual modelo de linguagem o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Pequeno cerca de 4 GB, o Médio cerca de 8 GB e o Grande cerca de 20 GB; modelos maiores escrevem textos melhores e demoram mais para baixar. Apenas os tamanhos que sua placa de vídeo suporta são oferecidos. O Personalizado executa qualquer arquivo de modelo .gguf que você colocar na pasta models do diretório do runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

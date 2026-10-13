@@ -22,5 +22,30 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_Busy>AI-palvelin varattu</RWAI_Busy>
     <RWAI_Error>AI-palvelinvirhe</RWAI_Error>
     <RWAI_Offline>AI-palvelin offline-tilassa</RWAI_Offline>
+    <RWAI_Install>Asenna</RWAI_Install>
+    <RWAI_Start>Aloita</RWAI_Start>
+    <RWAI_Stop>Pysäytä</RWAI_Stop>
+    <RWAI_Restart>Käynnistä uudelleen</RWAI_Restart>
+    <RWAI_Update>Tarkista päivitykset</RWAI_Update>
+    <RWAI_ResetButton>Nollaa</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Avaa lokikansio</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Lisää toimintoja</RWAI_MoreActions>
+    <RWAI_Back>Takaisin</RWAI_Back>
+    <RWAI_RuntimeCard>Ajoaika</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Palvelin {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automaattiset päivitykset käytössä</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automaattiset päivitykset pois päältä</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Ei asennettu</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Palvelin {0}, {1} tiedostoista sijainnissa {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Ajoaikatiedostoja ei vielä ole. Ne asennetaan kohteeseen {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Lisää RimWorldAI-modeja ilmestyy tähän, kun ne on asennettu.</RWAI_MoreModsHint>
     <RWAI_Reset>Tämä yrittää korjata ongelmat poistamalla ja lataamalla AI-tiedostot uudelleen.</RWAI_Reset>
+    <RWAI_ResetTitle>Nollataanko tekoälyn suoritusaika?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Nollaa</RWAI_ResetConfirm>
+    <RWAI_Continue>Jatka</RWAI_Continue>
+    <RWAI_Cancel>Peruuta</RWAI_Cancel>
+    <RWAI_Close>Sulje</RWAI_Close>
+    <RWAI_Info>Lisätietoja</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Kun tämä on käytössä, RimWorldAI tarkistaa uusimman julkaisun GitHubissa käynnistyksen yhteydessä ja lataa uudemman AI-suoritusympäristön, jos sellainen on saatavilla. Palvelin pysähtyy tarkistuksen ajaksi ja käynnistyy sen jälkeen uudelleen. Ota tämä pois käytöstä pätäksesi pelin täysin offline-tilassa; voit silti tarkistaa päivitykset manuaalisesti Päivitä-painikkeella.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
 </LanguageData>

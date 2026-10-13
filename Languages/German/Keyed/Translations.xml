@@ -22,5 +22,30 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_Busy>KI-Server beschäftigt</RWAI_Busy>
     <RWAI_Error>AI-Serverfehler</RWAI_Error>
     <RWAI_Offline>AI-Server offline</RWAI_Offline>
+    <RWAI_Install>Installieren</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Stopp</RWAI_Stop>
+    <RWAI_Restart>Neustart</RWAI_Restart>
+    <RWAI_Update>Nach Updates suchen</RWAI_Update>
+    <RWAI_ResetButton>Zurücksetzen</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Log-Ordner öffnen</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Mehr Aktionen</RWAI_MoreActions>
+    <RWAI_Back>Zurück</RWAI_Back>
+    <RWAI_RuntimeCard>Laufzeit</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>Automatische Updates an</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>Automatische Updates aus</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Nicht installiert</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} Dateien unter {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Noch keine Laufzeitdateien vorhanden. Sie werden nach {0} installiert.</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Weitere RimWorldAI-Mods erscheinen hier, wenn sie installiert sind.</RWAI_MoreModsHint>
     <RWAI_Reset>Dabei wird versucht, Probleme zu beheben, indem die AI-Dateien gelöscht und erneut heruntergeladen werden.</RWAI_Reset>
+    <RWAI_ResetTitle>KI-Laufzeit zurücksetzen?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Zurücksetzen</RWAI_ResetConfirm>
+    <RWAI_Continue>Fortfahren</RWAI_Continue>
+    <RWAI_Cancel>Abbrechen</RWAI_Cancel>
+    <RWAI_Close>Schließen</RWAI_Close>
+    <RWAI_Info>Mehr Informationen</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Wenn aktiviert, prüft RimWorldAI beim Start auf die neueste Version auf GitHub und lädt eine neuere KI-Laufzeitumgebung herunter, falls vorhanden. Der Server stoppt während der Prüfung und wird danach wieder gestartet. Deaktivieren Sie dies, um das Spiel vollständig offline zu halten; Sie können weiterhin manuell über die Schaltfläche Aktualisieren prüfen.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Die KI-Größe bestimmt, welches Sprachmodell der Server ausführt. Mini benötigt etwa 2 GB Videospeicher, Small etwa 4 GB, Medium etwa 8 GB und Large etwa 20 GB; größere Modelle schreiben bessere Texte und dauern länger beim Herunterladen. Es werden nur die Größen angeboten, die deine Grafikkarte fassen kann. Benutzerdefiniert führt jede .gguf-Modelldatei aus, die du im Ordner "models" des Laufzeitverzeichnisses ablegst.</RWAI_ModelSizeInfo>
 </LanguageData>

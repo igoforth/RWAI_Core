@@ -22,5 +22,30 @@
     <RWAI_Busy>AI服务器繁忙</RWAI_Busy>
     <RWAI_Error>AI服务器错误</RWAI_Error>
     <RWAI_Offline>AI服务器离线</RWAI_Offline>
+    <RWAI_Install>安装</RWAI_Install>
+    <RWAI_Start>开始</RWAI_Start>
+    <RWAI_Stop>停止</RWAI_Stop>
+    <RWAI_Restart>重新开始</RWAI_Restart>
+    <RWAI_Update>检查更新</RWAI_Update>
+    <RWAI_ResetButton>重置</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>打开日志文件夹</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>更多操作</RWAI_MoreActions>
+    <RWAI_Back>返回</RWAI_Back>
+    <RWAI_RuntimeCard>运行时</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>服务器 {0}，{1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>自动更新已开启</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>自动更新已关闭</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>未安装</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>服务器 {0}，文件 {1}，位于 {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>尚无运行时文件。它们会被安装至 {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>安装后，此处将显示更多 RimWorldAI 模组。</RWAI_MoreModsHint>
     <RWAI_Reset>这将尝试通过删除并重新下载AI文件来解决问题。</RWAI_Reset>
+    <RWAI_ResetTitle>重置 AI 运行时？</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>重置</RWAI_ResetConfirm>
+    <RWAI_Continue>继续</RWAI_Continue>
+    <RWAI_Cancel>取消</RWAI_Cancel>
+    <RWAI_Close>关闭</RWAI_Close>
+    <RWAI_Info>更多信息</RWAI_Info>
+    <RWAI_AutoUpdateInfo>启用后，RimWorldAI 会在启动时检查 GitHub 上的最新版本，并在有更新时下载新的 AI 运行时。服务器会在检查期间暂停，并在完成后恢复。禁用此选项可使游戏保持完全离线；您仍可以通过“更新”按钮进行手动检查。</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>AI 大小决定了服务器运行的语言模型。微型（Mini）需要约 2 GB 显存，小型（Small）需要约 4 GB，中型（Medium）需要约 8 GB，大型（Large）需要约 20 GB；模型越大，生成的文本质量越高，但下载时间也越长。系统仅提供显卡能容纳的模型大小。自定义（Custom）可以运行任何放置在运行时目录 models 文件夹中的 .gguf 模型文件。</RWAI_ModelSizeInfo>
 </LanguageData>

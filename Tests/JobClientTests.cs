@@ -36,7 +36,7 @@ public class JobClientTests
         public int Disconnects { get; private set; }
         public bool IsConnected { get; private set; }
         public Func<JobRequest, JobResponse> Reply { get; set; } =
-            r => new JobResponse { JobId = r.JobId, Language = r.Language, ArtDescription = new ArtDescriptionResult(r.ArtDescription!.ThingHash, r.ArtDescription.XmlDef, "Named", "Story") };
+            r => new JobResponse(r.JobId, TimeSpan.Zero, r.Language, new JobResult.ArtDescription(((Job.ArtDescription)r.Job).ThingHash, ((Job.ArtDescription)r.Job).XmlDef, "Named", "Story"));
 
         public Task ConnectAsync(CancellationToken token) { Connects++; IsConnected = true; return Task.CompletedTask; }
         public Task DisconnectAsync() { Disconnects++; IsConnected = false; return Task.CompletedTask; }
@@ -44,28 +44,26 @@ public class JobClientTests
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 
-    private static JobRequest ArtJob(int hash = 7) => new() { ArtDescription = new ArtDescriptionJob(hash, "<xml/>", "Untitled", "Plain") };
+    private static Job ArtJob(int hash = 7) => new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain");
 
     [Fact]
     public async Task Jobs_queue_until_a_transport_is_connected()
     {
         await using var client = new JobClient();
-        var delivered = new List<JobResponse>();
-        client.AddJob(ArtJob(), r => { delivered.Add(r); return Task.CompletedTask; });
+        var delivered = new TaskCompletionSource<JobResponse>(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(), r => { delivered.SetResult(r); return Task.CompletedTask; });
         await client.UpdateRunningStateAsync(true);
-        await client.MonitorJobsAsync();
-        Assert.Empty(delivered);
+        await Task.Delay(50);
+        Assert.False(delivered.Task.IsCompleted);
 
         var transport = new FakeTransport();
         client.Transport = transport;
         await client.UpdateRunningStateAsync(true);
+        var response = await delivered.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.Equal(1, transport.Connects);
         Assert.Single(transport.Sent);
-
-        await client.MonitorJobsAsync();
-        var response = Assert.Single(delivered);
-        Assert.Equal("Named", response.ArtDescription!.Title);
-        Assert.Equal(7, response.ArtDescription.ThingHash);
+        Assert.Equal("Named", ((JobResult.ArtDescription)response.Result).Title);
+        Assert.Equal(7, ((JobResult.ArtDescription)response.Result).ThingHash);
     }
 
     [Fact]
@@ -76,14 +74,16 @@ public class JobClientTests
         var transport = (FakeTransport)client.Transport!;
 
         var before = DateTime.UtcNow;
+        var second = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         client.AddJob(ArtJob(1), _ => Task.CompletedTask);
-        client.AddJob(ArtJob(2), _ => Task.CompletedTask);
+        client.AddJob(ArtJob(2), _ => { second.SetResult(); return Task.CompletedTask; });
+        await second.Task.WaitAsync(TimeSpan.FromSeconds(5));
 
         Assert.Equal(2, transport.Sent.Count);
         Assert.All(transport.Sent, r => Assert.NotEqual(0u, r.JobId));
         Assert.NotEqual(transport.Sent[0].JobId, transport.Sent[1].JobId);
         Assert.All(transport.Sent, r => Assert.InRange(r.Time, before, DateTime.UtcNow));
-        Assert.All(transport.Sent, r => Assert.Equal(UpdateLanguage.activeLanguage, r.Language));
+        Assert.All(transport.Sent, r => Assert.Equal(UpdateLanguage.ActiveLanguage, r.Language));
     }
 
     [Fact]
@@ -92,10 +92,10 @@ public class JobClientTests
         await using var client = new JobClient { Transport = new FakeTransport() };
         await client.UpdateRunningStateAsync(true);
         var calls = 0;
-        client.AddJob(ArtJob(), _ => { calls++; return Task.CompletedTask; });
-
-        await client.MonitorJobsAsync();
-        await client.MonitorJobsAsync();
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(), _ => { calls++; done.TrySetResult(); return Task.CompletedTask; });
+        await done.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await Task.Delay(50);
         Assert.Equal(1, calls);
     }
 
@@ -104,8 +104,10 @@ public class JobClientTests
     {
         await using var client = new JobClient { Transport = new FakeTransport() };
         await client.UpdateRunningStateAsync(true);
+        var after = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         client.AddJob(ArtJob(), _ => throw new InvalidOperationException("boom"));
-        var exception = await Record.ExceptionAsync(client.MonitorJobsAsync);
+        client.AddJob(ArtJob(2), _ => { after.SetResult(); return Task.CompletedTask; });
+        var exception = await Record.ExceptionAsync(() => after.Task.WaitAsync(TimeSpan.FromSeconds(5)));
         Assert.Null(exception);
     }
 
@@ -120,6 +122,7 @@ public class JobClientTests
         await client.UpdateRunningStateAsync(false);
         Assert.Equal(1, transport.Disconnects);
         Assert.False(client.IsConnected);
+        Assert.True(client.Delivery.IsCompleted);
 
         await client.UpdateRunningStateAsync(true);
         Assert.Equal(2, transport.Connects);
@@ -141,5 +144,59 @@ public class JobClientTests
         var client = new JobClient();
         Assert.Throws<ArgumentNullException>(() => client.AddJob(null!, _ => Task.CompletedTask));
         Assert.Throws<ArgumentNullException>(() => client.AddJob(ArtJob(), null!));
+    }
+}
+
+public class JobClientDeliveryTests
+{
+    private sealed class FlakyTransport : IJobTransport
+    {
+        public bool IsConnected { get; set; } = true;
+        public int Sends { get; private set; }
+        public Task ConnectAsync(CancellationToken token) { IsConnected = true; return Task.CompletedTask; }
+        public Task DisconnectAsync() { IsConnected = false; return Task.CompletedTask; }
+        public Task<JobResponse> SendAsync(JobRequest request, CancellationToken token)
+        {
+            Sends++;
+            var art = (Job.ArtDescription)request.Job;
+            if (art.ThingHash == 1) throw new IOException("lost");
+            return Task.FromResult(new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(art.ThingHash, "", "t", "d")));
+        }
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    private static Job ArtJob(int hash) => new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain");
+
+    [Fact]
+    public async Task A_failed_send_on_a_live_connection_drops_that_job_and_continues()
+    {
+        var transport = new FlakyTransport();
+        await using var client = new JobClient { Transport = transport };
+        var delivered = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(1), _ => Task.CompletedTask);
+        client.AddJob(ArtJob(2), r => { delivered.SetResult(((JobResult.ArtDescription)r.Result).ThingHash); return Task.CompletedTask; });
+
+        await client.UpdateRunningStateAsync(true);
+
+        Assert.Equal(2, await delivered.Task.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.Equal(2, transport.Sends);
+    }
+
+    [Fact]
+    public async Task A_lost_connection_ends_delivery_and_keeps_the_rest_queued()
+    {
+        var transport = new FlakyTransport();
+        await using var client = new JobClient { Transport = transport };
+        await client.UpdateRunningStateAsync(true);
+        transport.IsConnected = false;
+        var delivered = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(1), _ => Task.CompletedTask);
+        client.AddJob(ArtJob(2), r => { delivered.SetResult(((JobResult.ArtDescription)r.Result).ThingHash); return Task.CompletedTask; });
+        await client.Delivery.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.False(delivered.Task.IsCompleted);
+
+        await client.UpdateRunningStateAsync(true); // reconnect: the untouched job is still queued
+
+        Assert.Equal(2, await delivered.Task.WaitAsync(TimeSpan.FromSeconds(5)));
     }
 }

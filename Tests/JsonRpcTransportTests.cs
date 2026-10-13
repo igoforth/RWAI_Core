@@ -8,12 +8,8 @@ public class JsonRpcTransportTests
         HeartbeatInterval: TimeSpan.FromMilliseconds(100),
         RequestTimeout: TimeSpan.FromSeconds(5));
 
-    private static JobRequest ArtJob(int hash = 7) => new()
-    {
-        JobId = 3,
-        Language = SupportedLanguage.German,
-        ArtDescription = new ArtDescriptionJob(hash, "<xml/>", "Untitled", "Plain"),
-    };
+    private static JobRequest ArtJob(int hash = 7) =>
+        new(3, DateTime.UtcNow, SupportedLanguage.German, new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain"));
 
     [Fact]
     public async Task Connect_shakes_hands_and_reports_the_server()
@@ -68,9 +64,10 @@ public class JsonRpcTransportTests
         Assert.Equal(3u, response.JobId);
         Assert.Equal(SupportedLanguage.German, response.Language);
         Assert.True(response.Duration > TimeSpan.Zero);
-        Assert.Equal(42, response.ArtDescription!.ThingHash);
-        Assert.Equal("Named", response.ArtDescription.Title);
-        Assert.Equal("Story in language 10", response.ArtDescription.Description);
+        var art = Assert.IsType<JobResult.ArtDescription>(response.Result);
+        Assert.Equal(42, art.ThingHash);
+        Assert.Equal("Named", art.Title);
+        Assert.Equal("Story in language 10", art.Description);
         var wire = Assert.Single(server.Requests, r => r.Method == "art_description").Params!.Value;
         Assert.Equal("Untitled", wire.GetProperty("title").GetString());
     }
@@ -150,15 +147,11 @@ public class JsonRpcTransportTests
         await client.UpdateRunningStateAsync(true);
         var delivered = new TaskCompletionSource<JobResponse>(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        Assert.True(client.AddJob(ArtJob(9), r => { delivered.SetResult(r); return Task.CompletedTask; }));
-        for (int i = 0; i < 100 && !delivered.Task.IsCompleted; i++)
-        {
-            await client.MonitorJobsAsync();
-            await Task.Delay(20);
-        }
+        Assert.True(client.AddJob(ArtJob(9).Job, r => { delivered.SetResult(r); return Task.CompletedTask; }));
 
         var response = await delivered.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        Assert.Equal(9, response.ArtDescription!.ThingHash);
-        Assert.Equal("Named", response.ArtDescription.Title);
+        var art = Assert.IsType<JobResult.ArtDescription>(response.Result);
+        Assert.Equal(9, art.ThingHash);
+        Assert.Equal("Named", art.Title);
     }
 }

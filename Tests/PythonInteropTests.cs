@@ -36,11 +36,12 @@ public class PythonInteropTests
             Assert.Equal(1, transport.Server!.ProtocolVersion);
             Assert.Equal("mini", transport.Server.ModelSize);
 
-            var request = new JobRequest { JobId = 1, Language = SupportedLanguage.Japanese, ArtDescription = new ArtDescriptionJob(123, "<saveable/>", "Untitled", "Plain") };
+            var request = new JobRequest(1, DateTime.UtcNow, SupportedLanguage.Japanese, new Job.ArtDescription(123, "<saveable/>", "Untitled", "Plain"));
             var response = await transport.SendAsync(request, CancellationToken.None);
-            Assert.Equal(123, response.ArtDescription!.ThingHash);
-            Assert.Equal("Named Untitled", response.ArtDescription.Title);
-            Assert.Equal("Plain (language 13)", response.ArtDescription.Description);
+            var art = Assert.IsType<JobResult.ArtDescription>(response.Result);
+            Assert.Equal(123, art.ThingHash);
+            Assert.Equal("Named Untitled", art.Title);
+            Assert.Equal("Plain (language 13)", art.Description);
 
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);

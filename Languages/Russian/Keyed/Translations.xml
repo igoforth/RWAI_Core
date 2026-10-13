@@ -22,5 +22,30 @@
     <RWAI_Busy>Сервер ИИ занят</RWAI_Busy>
     <RWAI_Error>Ошибка сервера ИИ</RWAI_Error>
     <RWAI_Offline>Сервер ИИ недоступен</RWAI_Offline>
+    <RWAI_Install>Установить</RWAI_Install>
+    <RWAI_Start>Старт</RWAI_Start>
+    <RWAI_Stop>Остановить</RWAI_Stop>
+    <RWAI_Restart>Перезапуск</RWAI_Restart>
+    <RWAI_Update>Проверить обновления</RWAI_Update>
+    <RWAI_ResetButton>Сбросить</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Открыть папку журналов</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Больше действий</RWAI_MoreActions>
+    <RWAI_Back>Назад</RWAI_Back>
+    <RWAI_RuntimeCard>Время работы</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Сервер {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>автоматические обновления включены</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>автоматические обновления выкл.</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Не установлено</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Сервер {0}, {1} из файлов в {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Файлы среды выполнения пока отсутствуют. Они устанавливаются в {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Здесь будут отображаться другие установленные моды RimWorldAI.</RWAI_MoreModsHint>
     <RWAI_Reset>Это попытается исправить проблемы, удалив и повторно загрузив файлы ИИ.</RWAI_Reset>
+    <RWAI_ResetTitle>Сбросить время выполнения ИИ?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Сброс</RWAI_ResetConfirm>
+    <RWAI_Continue>Продолжить</RWAI_Continue>
+    <RWAI_Cancel>Отмена</RWAI_Cancel>
+    <RWAI_Close>Закрыть</RWAI_Close>
+    <RWAI_Info>Подробности</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Если эта функция включена, RimWorldAI проверяет наличие последнего релиза на GitHub при запуске и скачивает более новую версию среды выполнения ИИ, если она доступна. На время проверки сервер останавливается, а затем возобновляет работу. Отключите эту функцию, чтобы игра оставалась полностью в автономном режиме; вы все равно сможете проверить наличие обновлений вручную с помощью кнопки «Обновить».</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Размер ИИ определяет, какую языковую модель использует сервер. Для Mini требуется около 2 ГБ видеопамяти, для Small — около 4 ГБ, для Medium — около 8 ГБ и для Large — около 20 ГБ; более крупные модели пишут текст качественнее, но их скачивание занимает больше времени. Доступны только те размеры, которые вмещает ваша видеокарта. Параметр Custom запускает любой файл модели в формате .gguf, помещенный в папку models в директории среды выполнения.</RWAI_ModelSizeInfo>
 </LanguageData>

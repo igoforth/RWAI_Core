@@ -22,5 +22,30 @@ God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_Busy>AI-serveren er optaget.</RWAI_Busy>
     <RWAI_Error>AI Serverfejl</RWAI_Error>
     <RWAI_Offline>AI-server offline</RWAI_Offline>
+    <RWAI_Install>Installer</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Stop</RWAI_Stop>
+    <RWAI_Restart>Genstart</RWAI_Restart>
+    <RWAI_Update>Søg efter opdateringer</RWAI_Update>
+    <RWAI_ResetButton>Nulstil</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Åbn logmappe</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Flere handlinger</RWAI_MoreActions>
+    <RWAI_Back>Tilbage</RWAI_Back>
+    <RWAI_RuntimeCard>Kørselstid</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatiske opdateringer til</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatiske opdateringer fra</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Ikke installeret</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} af filer på {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Ingen afviklingsfiler endnu. De installeres til {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Flere RimWorldAI-mods vises her, når de er installeret.</RWAI_MoreModsHint>
     <RWAI_Reset>Dette vil forsøge at løse problemer ved at slette og gen-downloade AI-filerne.</RWAI_Reset>
+    <RWAI_ResetTitle>Nulstil AI-kørselstiden?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Nulstil</RWAI_ResetConfirm>
+    <RWAI_Continue>Fortsæt</RWAI_Continue>
+    <RWAI_Cancel>Annuller</RWAI_Cancel>
+    <RWAI_Close>Luk</RWAI_Close>
+    <RWAI_Info>Mere information</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Når aktiveret, tjekker RimWorldAI den seneste udgivelse på GitHub ved opstart og downloader en nyere AI-kørselstid, hvis der er en. Serveren stopper under tjekket og vender tilbage bagefter. Deaktiver dette for at holde spillet helt offline; du kan stadig tjekke manuelt med Opdater-knappen.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>AI-størrelsen vælger, hvilken sprogmodel serveren kører. Mini kræver ca. 2 GB videohukommelse, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tager længere tid at downloade. Kun de størrelser, dit grafikkort kan trække, er tilgængelige. Custom kører enhver .gguf-modelfil, du placerer i models-mappen i runtime-biblioteket.</RWAI_ModelSizeInfo>
 </LanguageData>

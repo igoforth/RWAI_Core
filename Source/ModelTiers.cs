@@ -18,7 +18,7 @@ public static class ModelTiers
     }
 
     public static IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> AvailableNow() =>
-        Available(BootstrapTool.VRAM);
+        Available(AICoreMod.VramMb);
 
     public static string NameOf(IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> tiers, AICoreSettings.ModelSize size)
     {

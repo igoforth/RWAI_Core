@@ -22,5 +22,30 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_Busy>Server AI je zaneprázdněn</RWAI_Busy>
     <RWAI_Error>Chyba serveru AI</RWAI_Error>
     <RWAI_Offline>AI server offline</RWAI_Offline>
+    <RWAI_Install>Nainstalovat</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Zastavit</RWAI_Stop>
+    <RWAI_Restart>Restartovat</RWAI_Restart>
+    <RWAI_Update>Zkontrolovat aktualizace</RWAI_Update>
+    <RWAI_ResetButton>Obnovit</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Otevřít složku s protokoly</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Další akce</RWAI_MoreActions>
+    <RWAI_Back>Zpět</RWAI_Back>
+    <RWAI_RuntimeCard>Doba běhu</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatické aktualizace zapnuty</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatické aktualizace vypnuty</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Není nainstalováno</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} souborů na {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Zatím žádné soubory pro spuštění. Jsou nainstalovány do {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Po nainstalování se zde zobrazí více módů RimWorldAI.</RWAI_MoreModsHint>
     <RWAI_Reset>Tím se pokusí vyřešit problémy odstraněním a opětovným stažením souborů AI.</RWAI_Reset>
+    <RWAI_ResetTitle>Resetovat běhové prostředí UI?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Resetovat</RWAI_ResetConfirm>
+    <RWAI_Continue>Pokračovat</RWAI_Continue>
+    <RWAI_Cancel>Zrušit</RWAI_Cancel>
+    <RWAI_Close>Zavřít</RWAI_Close>
+    <RWAI_Info>Více informací</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Pokud je tato možnost povolena, RimWorldAI při spuštění zkontroluje nejnovější verzi na GitHubu a v případě potřeby stáhne novější AI runtime. Server se během kontroly pozastaví a poté se opět spustí. Zakázáním této možnosti udržíte hru zcela offline; ruční kontrolu můžete stále provést pomocí tlačítka Aktualizovat.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Velikost UI určuje, který jazykový model server spouští. Verze Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou do vaší grafické karty. Možnost Custom spustí jakýkoli soubor modelu .gguf, který vložíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

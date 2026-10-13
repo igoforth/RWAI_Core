@@ -22,5 +22,30 @@ Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini diler
     <RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy>
     <RWAI_Error>Yapay Zeka Sunucu Hatası</RWAI_Error>
     <RWAI_Offline>AI Sunucusu Çevrimdışı</RWAI_Offline>
+    <RWAI_Install>Yükle</RWAI_Install>
+    <RWAI_Start>Başla</RWAI_Start>
+    <RWAI_Stop>Durdur</RWAI_Stop>
+    <RWAI_Restart>Yeniden Başlat</RWAI_Restart>
+    <RWAI_Update>Güncellemeleri kontrol et</RWAI_Update>
+    <RWAI_ResetButton>Sıfırla</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Günlük klasörünü aç</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Daha fazla eylem</RWAI_MoreActions>
+    <RWAI_Back>Geri</RWAI_Back>
+    <RWAI_RuntimeCard>Çalışma Zamanı</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Sunucu {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>otomatik güncellemeler açık</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>otomatik güncellemeler kapalı</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Yüklü değil</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Sunucu {0}, dosyalardan {1} / {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Henüz çalışma zamanı dosyası yok. {0} konumuna yüklendiler.</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Yüklendiğinde daha fazla RimWorldAI modu burada görünür.</RWAI_MoreModsHint>
     <RWAI_Reset>Bu, sorunları çözmek için AI dosyalarını silip yeniden indirerek deneme yapacak.</RWAI_Reset>
+    <RWAI_ResetTitle>Yapay zeka çalışma zamanı sıfırlansın mı?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Sıfırla</RWAI_ResetConfirm>
+    <RWAI_Continue>Devam Et</RWAI_Continue>
+    <RWAI_Cancel>İptal</RWAI_Cancel>
+    <RWAI_Close>Kapat</RWAI_Close>
+    <RWAI_Info>Daha fazla bilgi</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Etkinleştirildiğinde, RimWorldAI başlangıçta GitHub'daki en son sürümü kontrol eder ve daha yeni bir yapay zeka çalışma zamanı (runtime) varsa indirir. Kontrol sırasında sunucu durur ve sonrasında tekrar açılır. Oyunu tamamen çevrimdışı tutmak için bunu devre dışı bırakın; Güncelle butonunu kullanarak manuel olarak da kontrol edebilirsiniz.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>YAZI boyutu, sunucunun çalıştırdığı dil modelini seçer. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleğine ihtiyaç duyar; daha büyük modeller daha iyi metinler yazar ve indirilmeleri daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel, çalışma zamanı dizininin models klasörüne yerleştirdiğiniz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
 </LanguageData>

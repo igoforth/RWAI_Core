@@ -27,7 +27,7 @@ public class LiveEndpointTests
         var serverUrl = server.ResolveAsset(RuntimeCatalog.Server.NamePattern);
         Assert.EndsWith(RuntimeCatalog.Llamafile.FileName.Replace(".exe", "", StringComparison.Ordinal) + "-" + llamafile.TagName, llamafileUrl.AbsolutePath, StringComparison.Ordinal);
         Assert.EndsWith("/AIServer.pyz", serverUrl.AbsolutePath, StringComparison.Ordinal);
-        Assert.NotNull(BootstrapTool.ParseVersion(server.TagName));
+        Assert.NotNull(RuntimeInstall.ParseVersion(server.TagName));
     }
 
     [Fact]

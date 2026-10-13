@@ -1,7 +1,6 @@
 namespace AICore;
 
-// The job contract shared with AIServer. One optional payload per job kind on each side,
-// so new kinds can be added without touching existing ones.
+// The job contract shared with AIServer; the Python side mirrors it in jobs.py.
 
 public enum SupportedLanguage
 {
@@ -34,25 +33,21 @@ public enum SupportedLanguage
     Ukrainian,
 }
 
-public sealed record ArtDescriptionJob(int ThingHash, string XmlDef, string Title, string Description);
-
-public sealed record ArtDescriptionResult(int ThingHash, string XmlDef, string Title, string Description);
-
-public sealed class JobRequest
+// A closed set of job kinds: each case is one RPC method on the server. Adding a kind means adding a
+// case here and in JobResult, and one arm in JsonRpcTransport.SendAsync.
+public abstract record Job
 {
-    public uint JobId { get; set; }
-    public DateTime Time { get; set; }
-    public SupportedLanguage Language { get; set; }
-    public ArtDescriptionJob? ArtDescription { get; set; }
+    public sealed record ArtDescription(int ThingHash, string XmlDef, string Title, string Description) : Job;
 }
 
-public sealed class JobResponse
+public abstract record JobResult
 {
-    public uint JobId { get; set; }
-    public TimeSpan Duration { get; set; }
-    public SupportedLanguage Language { get; set; }
-    public ArtDescriptionResult? ArtDescription { get; set; }
+    public sealed record ArtDescription(int ThingHash, string XmlDef, string Title, string Description) : JobResult;
 }
+
+public sealed record JobRequest(uint JobId, DateTime Time, SupportedLanguage Language, Job Job);
+
+public sealed record JobResponse(uint JobId, TimeSpan Duration, SupportedLanguage Language, JobResult Result);
 
 // The wire transport between the mod and AIServer. JobClient owns connection state and
 // job bookkeeping; implementations only move one request to one response.

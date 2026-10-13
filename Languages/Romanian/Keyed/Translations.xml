@@ -22,5 +22,30 @@ Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_Busy>Server AI ocupat</RWAI_Busy>
     <RWAI_Error>Eroare server AI</RWAI_Error>
     <RWAI_Offline>Serverul AI nu este disponibil.</RWAI_Offline>
+    <RWAI_Install>Instalează</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Oprește</RWAI_Stop>
+    <RWAI_Restart>Repornire</RWAI_Restart>
+    <RWAI_Update>Caută actualizări</RWAI_Update>
+    <RWAI_ResetButton>Resetează</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Deschide folderul de jurnale</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Mai multe acțiuni</RWAI_MoreActions>
+    <RWAI_Back>Înapoi</RWAI_Back>
+    <RWAI_RuntimeCard>Timp de rulare</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>actualizări automate activate</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>actualizări automate dezactivate</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Neinstalat</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Serverul {0}, {1} din fișiere la {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Niciun fișier de runtime încă. Acestea sunt instalate în {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Mai multe moduri RimWorldAI vor apărea aici când sunt instalate.</RWAI_MoreModsHint>
     <RWAI_Reset>Aceasta va încerca să remedieze problemele prin ștergerea și descărcarea din nou a fișierelor AI.</RWAI_Reset>
+    <RWAI_ResetTitle>Resetați timpul de execuție al IA?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Resetează</RWAI_ResetConfirm>
+    <RWAI_Continue>Continuă</RWAI_Continue>
+    <RWAI_Cancel>Anulează</RWAI_Cancel>
+    <RWAI_Close>Închide</RWAI_Close>
+    <RWAI_Info>Mai multe informații</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Când este activată, RimWorldAI verifică cea mai recentă versiune pe GitHub la pornire și descarcă un AI runtime mai nou dacă există unul. Serverul se oprește în timpul verificării și repornește după aceea. Dezactivează această opțiune pentru a păstra jocul complet offline; poți verifica totuși manual folosind butonul Actualizare.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Dimensiunea IA alege ce model de limbaj rulează serverul. Mini necesită aproximativ 2 GB de memorie video, Small aproximativ 4 GB, Medium aproximativ 8 GB, iar Large aproximativ 20 GB; modelele mai mari scriu text mai bun și durează mai mult să fie descărcate. Sunt oferite doar dimensiunile pe care le poate suporta placa ta grafică. Opțiunea Custom rulează orice fișier de model .gguf pe care îl pui în folderul models din directorul runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

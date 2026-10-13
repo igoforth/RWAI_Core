@@ -22,5 +22,30 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_Busy>AI szerver foglalt</RWAI_Busy>
     <RWAI_Error>Mesterséges intelligencia szerverhiba</RWAI_Error>
     <RWAI_Offline>AI Szerver Nem Elérhető</RWAI_Offline>
+    <RWAI_Install>Telepítés</RWAI_Install>
+    <RWAI_Start>Indítás</RWAI_Start>
+    <RWAI_Stop>Leállítás</RWAI_Stop>
+    <RWAI_Restart>Újraindítás</RWAI_Restart>
+    <RWAI_Update>Frissítések keresése</RWAI_Update>
+    <RWAI_ResetButton>Visszaállítás</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Naplófájlok mappájának megnyitása</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>További műveletek</RWAI_MoreActions>
+    <RWAI_Back>Vissza</RWAI_Back>
+    <RWAI_RuntimeCard>Futásidő</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Szerver {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatikus frissítések bekapcsolva</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatikus frissítések kikapcsolva</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Nincs telepítve</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>{0} szerver, a fájlok {1}-a/e itt: {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Még nincsenek futtatási fájlok. Telepítésük helye: {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>A telepített RimWorldAI módok itt fognak megjelenni.</RWAI_MoreModsHint>
     <RWAI_Reset>Ez megpróbálja kijavítani a problémákat azáltal, hogy törli és újratölti az AI fájlokat.</RWAI_Reset>
+    <RWAI_ResetTitle>Visszaállítod az MI futtatókörnyezetet?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Visszaállítás</RWAI_ResetConfirm>
+    <RWAI_Continue>Folytatás</RWAI_Continue>
+    <RWAI_Cancel>Mégse</RWAI_Cancel>
+    <RWAI_Close>Bezárás</RWAI_Close>
+    <RWAI_Info>További információ</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Ha engedélyezve van, a RimWorldAI az indításkor ellenőrzi a legújabb kiadást a GitHubon, és letölti az újabb AI-futtatókörnyezetet, ha van ilyen. A szerver az ellenőrzés idejére leáll, majd utána újraindul. Tiltsd le ezt, ha a játékot teljesen offline szeretnéd tartani; a manuális ellenőrzést továbbra is elvégezheted a Frissítés gombbal.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy a szerver melyik nyelvi modellt futtatja. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak a videokártyád által elbírt méretek érhetők el. A Custom opció bármilyen .gguf modellfájlt futtat, amelyet a futtatókörnyezet models mappájába helyezel.</RWAI_ModelSizeInfo>
 </LanguageData>

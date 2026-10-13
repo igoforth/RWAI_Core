@@ -2,13 +2,13 @@ using Verse;
 
 namespace AICore;
 
+// Persisted data only. Starting and stopping the runtime is the job of the page or dialog that changes it.
 public class AICoreSettings : ModSettings
 {
     private bool enabled;
     private bool autoUpdateCheck;
     private ModelSize activeModelSize;
 
-    // The user's switch. Starting and stopping the managers is the job of the page or dialog that flips it.
     public bool Enabled
     {
         get => enabled;
@@ -27,9 +27,7 @@ public class AICoreSettings : ModSettings
         set => activeModelSize = value;
     }
 
-    public bool IsConfigured => Enabled && BootstrapTool.IsConfigured;
-
-    // The welcome dialog's answer. Continue installs right away, whether or not Enabled changed.
+    // The welcome dialog's answer.
     public void ApplyFirstRun(FirstRunResult result)
     {
         ArgumentNullException.ThrowIfNull(result);
@@ -37,7 +35,6 @@ public class AICoreSettings : ModSettings
         autoUpdateCheck = result.AutoUpdate;
         activeModelSize = result.ModelSize;
         Write();
-        BootstrapTool.UpdateRunningState(result.Enabled);
     }
 
     public override void ExposeData()

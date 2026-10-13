@@ -130,24 +130,23 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         var connection = _connection ?? throw new InvalidOperationException("transport is not connected");
         var clock = Stopwatch.StartNew();
 
-        if (request.ArtDescription is { } job)
+        JobResult result = request.Job switch
         {
-            var wire = await connection.InvokeAsync(
-                "art_description",
-                new ArtDescriptionParams(job.ThingHash, job.XmlDef, job.Title, job.Description, request.Language),
-                RpcJsonContext.Default.ArtDescriptionParams,
-                RpcJsonContext.Default.ArtDescriptionWireResult,
-                token).ConfigureAwait(false);
-            return new JobResponse
-            {
-                JobId = request.JobId,
-                Language = request.Language,
-                Duration = clock.Elapsed,
-                ArtDescription = new ArtDescriptionResult(wire.ThingHash, wire.XmlDef, wire.Title, wire.Description),
-            };
-        }
+            Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
+            _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
+        };
+        return new JobResponse(request.JobId, clock.Elapsed, request.Language, result);
+    }
 
-        throw new ArgumentException("job request carries no payload", nameof(request));
+    private static async Task<JobResult.ArtDescription> SendAsync(JsonRpcConnection connection, Job.ArtDescription job, SupportedLanguage language, CancellationToken token)
+    {
+        var wire = await connection.InvokeAsync(
+            "art_description",
+            new ArtDescriptionParams(job.ThingHash, job.XmlDef, job.Title, job.Description, language),
+            RpcJsonContext.Default.ArtDescriptionParams,
+            RpcJsonContext.Default.ArtDescriptionWireResult,
+            token).ConfigureAwait(false);
+        return new JobResult.ArtDescription(wire.ThingHash, wire.XmlDef, wire.Title, wire.Description);
     }
 
     // Asks the server to exit on its own; the caller still owns the process and falls back to signals.

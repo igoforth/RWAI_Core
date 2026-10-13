@@ -22,5 +22,30 @@ Povoľte automatické aktualizácie, aby vaša AI bola v najlepšom stave a mali
     <RWAI_Busy>Server umelou inteligenciou je zaneprázdnený</RWAI_Busy>
     <RWAI_Error>Chyba AI servera</RWAI_Error>
     <RWAI_Offline>Server AI je offline</RWAI_Offline>
+    <RWAI_Install>Nainštalovať</RWAI_Install>
+    <RWAI_Start>Štart</RWAI_Start>
+    <RWAI_Stop>Zastaviť</RWAI_Stop>
+    <RWAI_Restart>Reštartovať</RWAI_Restart>
+    <RWAI_Update>Skontrolovať aktualizácie</RWAI_Update>
+    <RWAI_ResetButton>Resetovať</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Otvoriť priečinok s denníkom</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Viac akcií</RWAI_MoreActions>
+    <RWAI_Back>Späť</RWAI_Back>
+    <RWAI_RuntimeCard>Čas spustenia</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatické aktualizácie zapnuté</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatické aktualizácie vypnuté</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Nenainštalované</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} zo súborov v {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Zatiaľ žiadne súbory runtime. Sú nainštalované do {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Po nainštalovaní sa tu zobrazí viac módov RimWorldAI.</RWAI_MoreModsHint>
     <RWAI_Reset>Týmto sa pokúsi vyriešiť problémy zmazaním a opätovným stiahnutím súborov AI.</RWAI_Reset>
+    <RWAI_ResetTitle>Resetovať runtime AI?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Reštartovať</RWAI_ResetConfirm>
+    <RWAI_Continue>Pokračovať</RWAI_Continue>
+    <RWAI_Cancel>Zrušiť</RWAI_Cancel>
+    <RWAI_Close>Zatvoriť</RWAI_Close>
+    <RWAI_Info>Viac informácií</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Keď je táto možnosť povolená, RimWorldAI pri spustení skontroluje najnovšiu verziu na GitHub-e a v prípade dostupnosti stiahne novšie AI prostredie. Server sa počas kontroly pozastaví a potom sa znova spustí. Zakážte túto možnosť, ak chcete hru udržiavať úplne offline; ručnú kontrolu môžete stále vykonať pomocou tlačidla Aktualizovať.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Veľkosť AI určuje, ktorý jazykový model server spúšťa. Verzia Mini vyžaduje približne 2 GB grafickej pamäte, Small približne 4 GB, Medium približne 8 GB a Large približne 20 GB; väčšie modely píšu lepší text a ich sťahovanie trvá dlhšie. Ponúkajú sa len veľkosti, ktoré sa zmestia do vašej grafickej karty. Možnosť Vlastné spustí akýkoľvek súbor modelu .gguf, ktorý umiestnite do priečinka models v spúšťacom adresári.</RWAI_ModelSizeInfo>
 </LanguageData>

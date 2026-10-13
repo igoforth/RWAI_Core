@@ -22,5 +22,30 @@ Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
     <RWAI_Busy>AI-servern är upptagen</RWAI_Busy>
     <RWAI_Error>AI-serverfel</RWAI_Error>
     <RWAI_Offline>AI-servern är offline</RWAI_Offline>
+    <RWAI_Install>Installera</RWAI_Install>
+    <RWAI_Start>Starta</RWAI_Start>
+    <RWAI_Stop>Stoppa</RWAI_Stop>
+    <RWAI_Restart>Starta om</RWAI_Restart>
+    <RWAI_Update>Sök efter uppdateringar</RWAI_Update>
+    <RWAI_ResetButton>Återställ</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Öppna loggmapp</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Fler åtgärder</RWAI_MoreActions>
+    <RWAI_Back>Tillbaka</RWAI_Back>
+    <RWAI_RuntimeCard>Körtid</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatiska uppdateringar på</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatiska uppdateringar av</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Inte installerat</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} av filer på {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Inga körkörningsfiler ännu. De installeras till {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Fler RimWorldAI-moddar visas här när de är installerade.</RWAI_MoreModsHint>
     <RWAI_Reset>Detta kommer att försöka åtgärda problem genom att radera och ladda ner AI-filerna på nytt.</RWAI_Reset>
+    <RWAI_ResetTitle>Återställ AI-körtidsmiljön?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Återställ</RWAI_ResetConfirm>
+    <RWAI_Continue>Fortsätt</RWAI_Continue>
+    <RWAI_Cancel>Avbryt</RWAI_Cancel>
+    <RWAI_Close>Stäng</RWAI_Close>
+    <RWAI_Info>Mer information</RWAI_Info>
+    <RWAI_AutoUpdateInfo>När detta är aktiverat kontrollerar RimWorldAI den senaste releasen på GitHub vid uppstart och laddar ner en nyare AI-körtid om det finns en. Servern stoppas under kontrollen och startar igen efteråt. Inaktivera detta för att hålla spelet helt offline; du kan fortfarande kontrollera manuellt med Uppdatera-knappen.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>AI-storleken väljer vilken språkmodell servern kör. Mini kräver cirka 2 GB grafikminne, Small cirka 4 GB, Medium cirka 8 GB och Large cirka 20 GB; större modeller skriver bättre text och tar längre tid att ladda ner. Endast de storlekar som ditt grafikkort klarar av erbjuds. Custom kör valfri .gguf-modellfil som du placerar i mappen models i körkatalogens mapp.</RWAI_ModelSizeInfo>
 </LanguageData>

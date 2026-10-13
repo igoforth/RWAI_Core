@@ -22,5 +22,30 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_Busy>AI-server bezig</RWAI_Busy>
     <RWAI_Error>AI Serverfout</RWAI_Error>
     <RWAI_Offline>AI-server offline</RWAI_Offline>
+    <RWAI_Install>Installeren</RWAI_Install>
+    <RWAI_Start>Starten</RWAI_Start>
+    <RWAI_Stop>Stop</RWAI_Stop>
+    <RWAI_Restart>Opnieuw starten</RWAI_Restart>
+    <RWAI_Update>Controleren op updates</RWAI_Update>
+    <RWAI_ResetButton>Resetten</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Logmap openen</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Meer acties</RWAI_MoreActions>
+    <RWAI_Back>Terug</RWAI_Back>
+    <RWAI_RuntimeCard>Runtime</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatische updates aan</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatische updates uit</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Niet geïnstalleerd</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} van bestanden op {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Nog geen runtime-bestanden. Ze zijn geïnstalleerd in {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Meer RimWorldAI-mods verschijnen hier wanneer ze geïnstalleerd zijn.</RWAI_MoreModsHint>
     <RWAI_Reset>Dit zal proberen problemen op te lossen door de AI-bestanden te verwijderen en opnieuw te downloaden.</RWAI_Reset>
+    <RWAI_ResetTitle>AI-runtime resetten?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Resetten</RWAI_ResetConfirm>
+    <RWAI_Continue>Doorgaan</RWAI_Continue>
+    <RWAI_Cancel>Annuleren</RWAI_Cancel>
+    <RWAI_Close>Sluiten</RWAI_Close>
+    <RWAI_Info>Meer informatie</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Wanneer dit is ingeschakeld, controleert RimWorldAI bij het opstarten de nieuwste release op GitHub en downloadt een nieuwere AI-runtime als die er is. De server stopt tijdens de controle en komt daarna weer online. Schakel dit uit om het spel volledig offline te houden; je kunt nog steeds handmatig controleren met de Update-knop.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel de server uitvoert. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en duren langer om te downloaden. Alleen de groottes die je videokaart aankan worden aangeboden. Custom voert elk .gguf-modelbestand uit dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
 </LanguageData>

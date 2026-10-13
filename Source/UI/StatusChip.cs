@@ -38,7 +38,7 @@ public static class StatusChipLayout
 [StaticConstructorOnStartup]
 public static class StatusChip
 {
-    // Indexed by ServerManager.ServerStatus.
+    // Indexed by ServerStatus.
     private static readonly Texture2D[] icons =
     [
         ContentFinder<Texture2D>.Get("ButtonOnline", true),
@@ -47,9 +47,14 @@ public static class StatusChip
         ContentFinder<Texture2D>.Get("ButtonOffline", true),
     ];
 
+    public static Texture2D? Icon(ServerStatus status) => icons[(int)status];
+
+    private static ServerStatusSnapshot Current =>
+        AICoreMod.Runtime?.Snapshot ?? ServerStatusSnapshot.From(RuntimeState.Disabled, 0, status => ("RWAI_" + status).Translate());
+
     public static void DrawMainMenu()
     {
-        var status = UpdateServerStatus.Current;
+        var status = Current;
         var size = StatusChipLayout.Size(status.ShowsProgress);
         Draw(StatusChipLayout.MainMenuRect(new Vector2(UI.screenWidth, UI.screenHeight), size), status, backgroundAlpha: 0.8f);
     }
@@ -57,7 +62,7 @@ public static class StatusChip
     // The controls column grows upward; y is its running top edge and moves up by the chip's height.
     public static void DrawPlayScreen(ref float y)
     {
-        var status = UpdateServerStatus.Current;
+        var status = Current;
         var size = StatusChipLayout.Size(status.ShowsProgress);
         y -= size.y;
         Draw(StatusChipLayout.PlayScreenRect(UI.screenWidth, y, size), status, backgroundAlpha: 0.4f);
@@ -72,8 +77,7 @@ public static class StatusChip
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleCenter;
 
-        var icon = icons[(int)status.Status];
-        if (icon != null)
+        if (Icon(status.Status) is { } icon)
             GUI.DrawTexture(StatusChipLayout.IconRect(rect), icon);
 
         Widgets.Label(StatusChipLayout.TextRect(rect), status.Text);

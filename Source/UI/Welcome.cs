@@ -31,6 +31,7 @@ public sealed class FirstRunChoices
 }
 
 // About/WelcomeBanner.jpg, downsampled once to the width the dialog draws it at.
+[StaticConstructorOnStartup]
 public static class WelcomeBanner
 {
     private static Texture2D? texture;
@@ -38,7 +39,7 @@ public static class WelcomeBanner
     public static Texture2D? Get(int targetWidth)
     {
         if (texture != null) return texture;
-        if (AICoreMod.self is not { } mod) return null;
+        if (AICoreMod.Instance is not { } mod) return null;
 
         var path = Path.Combine(Directory.GetParent(mod.Content.ModMetaData.PreviewImagePath)!.FullName, "WelcomeBanner.jpg");
         if (!File.Exists(path))
@@ -59,28 +60,33 @@ public static class WelcomeBanner
 public sealed class Welcome : Notice
 {
     private readonly AICoreSettings settings;
+    private readonly RuntimeSupervisor runtime;
     private readonly FirstRunChoices choices;
     private readonly string body = "RWAI_Welcome".Translate();
     private Texture2D? banner;
 
-    public Welcome(AICoreSettings settings)
+    public Welcome(AICoreSettings settings, RuntimeSupervisor runtime)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(runtime);
         this.settings = settings;
+        this.runtime = runtime;
         choices = new FirstRunChoices(settings.AutoUpdateCheck, settings.ActiveModelSize, ModelTiers.AvailableNow());
-        Buttons = [new NoticeButton("Continue", Enable), new NoticeButton("Cancel", Dismiss)];
+        Buttons = [new NoticeButton("RWAI_Continue".Translate(), Enable), new NoticeButton("RWAI_Cancel".Translate(), Dismiss)];
     }
 
     private static bool offered;
 
     // Called from the first main-menu frame: the window stack does not exist yet when the mods'
     // post-load callbacks run (the UI root is created by a later "InitializingInterface" long event).
-    public static void ShowIfNeeded(AICoreSettings settings)
+    public static void ShowIfNeeded(AICoreSettings settings, RuntimeSupervisor runtime)
     {
+        ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(runtime);
         if (offered) return;
         offered = true;
-        if (BootstrapTool.IsConfigured) return;
-        Find.WindowStack.Add(new Welcome(settings));
+        if (runtime.IsInstalled(settings.ActiveModelSize)) return;
+        Find.WindowStack.Add(new Welcome(settings, runtime));
     }
 
     public override Vector2 InitialSize => new(540f, 630f);
@@ -112,7 +118,16 @@ public sealed class Welcome : Notice
         listing.End();
     }
 
-    private void Enable() => settings.ApplyFirstRun(choices.Enable());
+    private void Enable()
+    {
+        var result = choices.Enable();
+        settings.ApplyFirstRun(result);
+        runtime.Enable(result.ModelSize, result.AutoUpdate);
+    }
 
-    private void Dismiss() => settings.ApplyFirstRun(choices.Dismiss());
+    private void Dismiss()
+    {
+        settings.ApplyFirstRun(choices.Dismiss());
+        runtime.Disable();
+    }
 }

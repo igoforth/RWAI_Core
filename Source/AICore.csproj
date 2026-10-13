@@ -85,7 +85,6 @@
 
     <ItemGroup>
         <Compile Include="AICoreMod.cs" />
-        <Compile Include="BootstrapTool.cs" />
         <Compile Include="DownloadProgress.cs" />
         <Compile Include="GameThread.cs" />
         <Compile Include="GitHubReleases.cs" />
@@ -101,18 +100,26 @@
         <Compile Include="Patches.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="RuntimeCatalog.cs" />
+        <Compile Include="RuntimeInstall.cs" />
         <Compile Include="RuntimeInstaller.cs" />
         <Compile Include="RuntimeLayout.cs" />
+        <Compile Include="RuntimeSupervisor.cs" />
         <Compile Include="ScheduledTasks.cs" />
-        <Compile Include="ServerManager.cs" />
+        <Compile Include="ServerProcess.cs" />
         <Compile Include="AICoreSettings.cs" />
-        <Compile Include="UI\ExpansionModList.cs" />
+        <Compile Include="UI\CardShelf.cs" />
+        <Compile Include="UI\Confirmation.cs" />
+        <Compile Include="UI\InfoNotice.cs" />
         <Compile Include="UI\ModelSizePicker.cs" />
         <Compile Include="UI\Notice.cs" />
+        <Compile Include="UI\RuntimeActions.cs" />
+        <Compile Include="UI\RuntimeCard.cs" />
+        <Compile Include="UI\SettingsCard.cs" />
         <Compile Include="UI\SettingsPage.cs" />
+        <Compile Include="UI\ShelfLayout.cs" />
+        <Compile Include="UI\StatusBar.cs" />
         <Compile Include="UI\StatusChip.cs" />
         <Compile Include="UI\Welcome.cs" />
-        <Compile Include="Tools.cs" />
         <Compile Include="UpdateTaskTime.cs" />
     </ItemGroup>
 

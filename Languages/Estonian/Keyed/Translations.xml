@@ -22,5 +22,30 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
     <RWAI_Error>AI serveri viga</RWAI_Error>
     <RWAI_Offline>AI server on ühenduseta</RWAI_Offline>
+    <RWAI_Install>Paigalda</RWAI_Install>
+    <RWAI_Start>Alusta</RWAI_Start>
+    <RWAI_Stop>Peata</RWAI_Stop>
+    <RWAI_Restart>Taaskäivita</RWAI_Restart>
+    <RWAI_Update>Otsi uuendusi</RWAI_Update>
+    <RWAI_ResetButton>Lähtesta</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Ava logikaust</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Rohkem toiminguid</RWAI_MoreActions>
+    <RWAI_Back>Tagasi</RWAI_Back>
+    <RWAI_RuntimeCard>Täitmisaeg</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automaatsed uuendused sees</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automaatsed uuendused väljas</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Pole installitud</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Server {0}, {1} failidest asukohas {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Käitusfaile pole veel. Need installitakse asukohta {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Rohkem RimWorldAI mode ilmuvad siia, kui need on installitud.</RWAI_MoreModsHint>
     <RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset>
+    <RWAI_ResetTitle>Kas taaskäivitada AI käituskeskkond?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Lähtesta</RWAI_ResetConfirm>
+    <RWAI_Continue>Jätka</RWAI_Continue>
+    <RWAI_Cancel>Tühista</RWAI_Cancel>
+    <RWAI_Close>Sulge</RWAI_Close>
+    <RWAI_Info>Rohkem teavet</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Kui see on sisse lülitatud, kontrollib RimWorldAI käivitamisel GitHubis uusimat versiooni ja laadib uuema AI käituskeskkonna olemasolul selle alla. Server peatub kontrolli ajaks ja käivitub pärast seda uuesti. Keela see funktsioon, et hoida mäng täielikult võrguühenduseta; saad siiski käsitsi värskendusi kontrollida nupuga Uuenda.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>Tekoäly suurus määrab, millist keelemudelit server käitab. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ja nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart suudab mahutada. Valik Kohandatud (Custom) käitab ükskõik millist .gguf mudelifaili, mille asetad käitusaaja kataloogi kausta models.</RWAI_ModelSizeInfo>
 </LanguageData>

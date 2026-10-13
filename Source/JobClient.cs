@@ -1,18 +1,25 @@
-using System.Collections.Concurrent;
+using System.Threading.Channels;
 
 namespace AICore;
 
+// Queues jobs until a transport is connected, then a single delivery loop sends them in order and hands
+// each response to its callback as soon as it arrives. The server runs one job at a time, so sending
+// sequentially costs nothing and keeps the ordering and the failure handling simple.
 public sealed class JobClient : IAsyncDisposable
 {
-    // Jobs wait here until a transport exists; past this many the oldest are dropped so an
-    // Online-but-transportless session cannot grow the queue for as long as the player inspects art.
+    // Past this many queued jobs new ones are refused, so an Online-but-transportless session cannot grow
+    // the queue for as long as the player inspects art.
     public const int MaxPending = 256;
     private static readonly Lazy<JobClient> _instance = new(() => new JobClient());
     private static int jobCounter;
     private readonly SemaphoreSlim _stateLock = new(1, 1);
-    private readonly ConcurrentQueue<PendingJob> _pending = new();
-    private readonly ConcurrentDictionary<uint, InFlightJob> _inFlight = new();
+    private readonly Channel<PendingJob> _queue = Channel.CreateBounded<PendingJob>(new BoundedChannelOptions(MaxPending)
+    {
+        SingleReader = true,
+        FullMode = BoundedChannelFullMode.Wait,
+    });
     private CancellationTokenSource _lifetime = new();
+    private Task _delivery = Task.CompletedTask;
     private IJobTransport? _transport;
     private bool _disposed;
     private bool _warnedNoTransport;
@@ -30,10 +37,8 @@ public sealed class JobClient : IAsyncDisposable
         set => _transport = value;
     }
 
-    public static void UpdateRunningState(bool enabled)
-    {
-        Tools.SafeAsync(() => Instance.UpdateRunningStateAsync(enabled));
-    }
+    // Completes when the current delivery loop has stopped; tests and the stop path await it.
+    public Task Delivery => _delivery;
 
     public async Task UpdateRunningStateAsync(bool enabled)
     {
@@ -65,11 +70,18 @@ public sealed class JobClient : IAsyncDisposable
                 if (!_transport.IsConnected)
                     await _transport.ConnectAsync(_lifetime.Token).ConfigureAwait(false);
 
-                FlushPending();
+                if (_delivery.IsCompleted)
+                {
+                    var transport = _transport;
+                    var token = _lifetime.Token;
+                    _delivery = Task.Run(() => DeliverAsync(transport, token), CancellationToken.None);
+                }
             }
-            else if (_transport != null)
+            else
             {
-                await _transport.DisconnectAsync().ConfigureAwait(false);
+                await _delivery.ConfigureAwait(false);
+                if (_transport != null)
+                    await _transport.DisconnectAsync().ConfigureAwait(false);
             }
         }
         finally
@@ -78,62 +90,67 @@ public sealed class JobClient : IAsyncDisposable
         }
     }
 
-    // Returns false when the job was dropped because the backlog is full; it will not be delivered.
-    public bool AddJob(JobRequest request, Func<JobResponse, Task> callback)
+    // Returns false when the job was refused because the backlog is full; it will not be delivered.
+    public bool AddJob(Job job, Func<JobResponse, Task> callback)
     {
-        ArgumentNullException.ThrowIfNull(request);
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(callback);
 
-        if (request.JobId == 0)
-            request.JobId = (uint)Interlocked.Increment(ref jobCounter);
-        request.Time = DateTime.UtcNow;
-        request.Language = UpdateLanguage.activeLanguage;
-
-        if (!IsConnected && _pending.Count >= MaxPending)
-        {
-            LogTool.Warning($"JobClient backlog is full ({MaxPending}); dropping job {request.JobId}.");
-            return false;
-        }
-
-        _pending.Enqueue(new PendingJob(request, callback));
-        if (IsConnected) FlushPending();
-        return true;
+        var request = new JobRequest((uint)Interlocked.Increment(ref jobCounter), DateTime.UtcNow, UpdateLanguage.ActiveLanguage, job);
+        if (_queue.Writer.TryWrite(new PendingJob(request, callback))) return true;
+        LogTool.Warning($"JobClient backlog is full ({MaxPending}); dropping job {request.JobId}.");
+        return false;
     }
 
-    // Called periodically from the game thread scheduler: delivers finished responses to their callbacks.
-    public async Task MonitorJobsAsync()
+    // The typed form: the callback receives the result case that matches the job kind.
+    public bool AddJob<TResult>(Job job, Func<TResult, Task> callback) where TResult : JobResult
     {
-        foreach (var (jobId, job) in _inFlight)
-        {
-            if (!job.Call.IsCompleted) continue;
-            if (!_inFlight.TryRemove(jobId, out _)) continue;
-
-            try
-            {
-                var response = await job.Call.ConfigureAwait(false);
-                await job.Callback(response).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-                // shutting down; the job is dropped
-            }
-            catch (Exception ex)
-            {
-                LogTool.Error($"Error processing job {jobId}: {ex.Message}");
-            }
-        }
+        ArgumentNullException.ThrowIfNull(callback);
+        return AddJob(job, response => response.Result is TResult result
+            ? callback(result)
+            : throw new InvalidOperationException($"job {response.JobId} answered with {response.Result.GetType().Name}, not {typeof(TResult).Name}"));
     }
 
-    private void FlushPending()
+    // Runs for the life of one connection. A send that fails while the transport is still connected
+    // drops that job and carries on; a lost connection ends the loop and leaves the rest queued for
+    // the next one.
+    private async Task DeliverAsync(IJobTransport transport, CancellationToken token)
     {
-        var transport = _transport;
-        if (transport == null || !transport.IsConnected) return;
-
-        while (_pending.TryDequeue(out var pending))
+        try
         {
-            var call = transport.SendAsync(pending.Request, _lifetime.Token);
-            _inFlight[pending.Request.JobId] = new InFlightJob(call, pending.Callback);
-            LogTool.Debug($"JobClient sent job {pending.Request.JobId}");
+            while (await _queue.Reader.WaitToReadAsync(token).ConfigureAwait(false))
+            {
+                if (!_queue.Reader.TryPeek(out var job)) continue;
+                if (!transport.IsConnected) return;
+
+                JobResponse response;
+                try
+                {
+                    LogTool.Debug($"JobClient sending job {job.Request.JobId}");
+                    response = await transport.SendAsync(job.Request, token).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    LogTool.Error($"Error sending job {job.Request.JobId}: {ex.Message}");
+                    if (!transport.IsConnected) return;
+                    _ = _queue.Reader.TryRead(out _);
+                    continue;
+                }
+                _ = _queue.Reader.TryRead(out _);
+
+                try
+                {
+                    await job.Callback(response).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    LogTool.Error($"Error processing job {job.Request.JobId}: {ex.Message}");
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // disabled; whatever is still queued waits for the next connection
         }
     }
 
@@ -142,6 +159,7 @@ public sealed class JobClient : IAsyncDisposable
         if (_disposed) return;
         _disposed = true;
         await _lifetime.CancelAsync().ConfigureAwait(false);
+        await _delivery.ConfigureAwait(false);
         if (_transport != null)
             await _transport.DisposeAsync().ConfigureAwait(false);
         _lifetime.Dispose();
@@ -149,6 +167,4 @@ public sealed class JobClient : IAsyncDisposable
     }
 
     private sealed record PendingJob(JobRequest Request, Func<JobResponse, Task> Callback);
-
-    private sealed record InFlightJob(Task<JobResponse> Call, Func<JobResponse, Task> Callback);
 }

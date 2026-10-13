@@ -22,5 +22,30 @@ God fortelling, og måtte kolonien din blomstre!</RWAI_Welcome>
     <RWAI_Busy>AI-server opptatt</RWAI_Busy>
     <RWAI_Error>AI-serverfeil</RWAI_Error>
     <RWAI_Offline>AI-server frakoblet</RWAI_Offline>
+    <RWAI_Install>Installer</RWAI_Install>
+    <RWAI_Start>Start</RWAI_Start>
+    <RWAI_Stop>Stopp</RWAI_Stop>
+    <RWAI_Restart>Start på nytt</RWAI_Restart>
+    <RWAI_Update>Søk etter oppdateringer</RWAI_Update>
+    <RWAI_ResetButton>Tilbakestill</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Åpne loggmappe</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Flere handlinger</RWAI_MoreActions>
+    <RWAI_Back>Tilbake</RWAI_Back>
+    <RWAI_RuntimeCard>Kjøretid</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Tjener {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>automatiske oppdateringer på</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>automatiske oppdateringer av</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Ikke installert</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Tjener {0}, {1} av filer på {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Ingen kjøretidsfiler ennå. De installeres i {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Flere RimWorldAI-moder vises her når de er installert.</RWAI_MoreModsHint>
     <RWAI_Reset>Dette vil forsøke å fikse problemer ved å slette og laste ned AI-filene på nytt.</RWAI_Reset>
+    <RWAI_ResetTitle>Tilbakestille AI-kjøremiljøet?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Tilbakestill</RWAI_ResetConfirm>
+    <RWAI_Continue>Fortsett</RWAI_Continue>
+    <RWAI_Cancel>Avbryt</RWAI_Cancel>
+    <RWAI_Close>Lukk</RWAI_Close>
+    <RWAI_Info>Mer informasjon</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Når den er aktivert, sjekker RimWorldAI etter den nyeste versjonen på GitHub ved oppstart og laster ned en nyere AI-kjøretid hvis det finnes en. Tjeneren stopper under sjekken og kommer tilbake etterpå. Deaktiver dette for å holde spillet helt frakoblet; du kan fortsatt sjekke manuelt med Oppdater-knappen.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>AI-størrelsen velger hvilken språkmodell tjeneren kjører. Mini krever ca. 2 GB videominne, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tar lengre tid å laste ned. Kun størrelsene skjermkortet ditt har plass til tilbys. Tilpasset kjører enhver .gguf-modellfil du plasserer i models-mappen i kjøremiljøkatalogen.</RWAI_ModelSizeInfo>
 </LanguageData>

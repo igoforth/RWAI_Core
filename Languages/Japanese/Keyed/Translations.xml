@@ -22,5 +22,30 @@
     <RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy>
     <RWAI_Error>AIサーバーエラー</RWAI_Error>
     <RWAI_Offline>AIサーバーがオフラインです</RWAI_Offline>
+    <RWAI_Install>インストール</RWAI_Install>
+    <RWAI_Start>開始</RWAI_Start>
+    <RWAI_Stop>停止</RWAI_Stop>
+    <RWAI_Restart>リスタート</RWAI_Restart>
+    <RWAI_Update>更新を確認</RWAI_Update>
+    <RWAI_ResetButton>リセット</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>ログフォルダを開く</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>その他のアクション</RWAI_MoreActions>
+    <RWAI_Back>戻る</RWAI_Back>
+    <RWAI_RuntimeCard>ランタイム</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>サーバー {0}、{1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>自動更新オン</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>自動更新オフ</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>インストールされていません</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>サーバー {0}、{2} のファイルの {1}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>ランタイムファイルはまだありません。これらは {0} にインストールされます</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>RimWorldAIのモッドをインストールすると、ここに表示されます。</RWAI_MoreModsHint>
     <RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset>
+    <RWAI_ResetTitle>AIランタイムをリセットしますか？</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>リセット</RWAI_ResetConfirm>
+    <RWAI_Continue>続行</RWAI_Continue>
+    <RWAI_Cancel>キャンセル</RWAI_Cancel>
+    <RWAI_Close>閉じる</RWAI_Close>
+    <RWAI_Info>詳細情報</RWAI_Info>
+    <RWAI_AutoUpdateInfo>有効にすると、RimWorldAIは起動時にGitHub上の最新リリースを確認し、新しいAIランタイムがある場合はダウンロードします。確認中、サーバーは停止し、完了後に再開します。ゲームを完全なオフライン状態に維持したい場合は、この設定を無効にしてください。その場合でも、「更新」ボタンから手動で確認できます。</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>AIサイズは、サーバーが実行する言語モデルを選択します。Miniは約2 GB、Smallは約4 GB、Mediumは約8 GB、Largeは約20 GBのビデオメモリを必要とします。モデルが大きいほど優れたテキストを作成しますが、ダウンロードに時間がかかります。お使いのグラフィックボードで処理可能なサイズのみが表示されます。Customは、ランタイムディレクトリのmodelsフォルダーに配置した任意の.ggufモデルファイルを実行します。</RWAI_ModelSizeInfo>
 </LanguageData>

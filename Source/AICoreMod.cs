@@ -1,62 +1,85 @@
-using System.Collections.ObjectModel;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
 
 namespace AICore;
 
-public class AICoreMod : Mod
+public class AICoreMod : Mod, ISettingsCardProvider
 {
-    public static Mod? self;
-    public static AICoreSettings? Settings;
-    public static readonly ReadOnlyCollection<string> expansionList = new(["RimWorldAI Core", "RimWorldAI Items"]);
-    public static JobClient Client => JobClient.Instance;
+    private readonly RuntimeInstall install;
+    private readonly RuntimeCommands commands;
     private SettingsPage? settingsPage;
+    private SettingsCard? runtimeCard;
+
+    public static AICoreMod? Instance { get; private set; }
+    public static AICoreSettings? Settings { get; private set; }
+    public static RuntimeSupervisor? Runtime { get; private set; }
+    public static JobClient Client => JobClient.Instance;
+
+    // Graphics memory in MB, read once at startup; decides which model tiers the UI offers.
+    public static int VramMb { get; private set; }
 
     public AICoreMod(ModContentPack content)
         : base(content)
     {
         LogTool.Debug("AICoreMod: Constructor called");
 
-        self = this;
-
-        // Hardware detection and install check; must precede Settings, whose constructor reads VRAM.
-        BootstrapTool.Init();
-
+        Instance = this;
+        VramMb = DetectVram();
         Settings = GetSettings<AICoreSettings>();
+
+        var layout = new RuntimeLayout(Path.Combine(Directory.GetParent(GenFilePaths.ConfigFolderPath).ToStringSafe(), "RWAI"));
+        _ = Directory.CreateDirectory(layout.Root);
+        install = new RuntimeInstall(layout);
+        var runtime = new RuntimeSupervisor(
+            install,
+            new ServerProcess(layout, Client, () => install.ServerVersion),
+            status => ("RWAI_" + status).Translate());
+        Runtime = runtime;
+        commands = new RuntimeCommands(Settings, runtime, layout);
 
         Harmony harmony = new("net.trojan.rimworld.mod.AICore");
         harmony.PatchAll();
 
         LongEventHandler.ExecuteWhenFinished(() =>
         {
-            // Settings.IsConfigured is Enabled && BootstrapTool.IsConfigured: the user has been through
-            // the welcome dialog and every runtime file is present.
-            if (Settings.IsConfigured)
-            {
-                // The update check starts the server and client itself once it finishes,
-                // so only start them directly when no check is running.
-                if (Settings.AutoUpdateCheck)
-                {
-                    BootstrapTool.UpdateRunningState(Settings.AutoUpdateCheck);
-                }
-                else
-                {
-                    ServerManager.UpdateRunningState(Settings.Enabled);
-                }
-            }
+            // Only a finished install starts on its own; otherwise the welcome dialog offers to install.
+            if (Settings.Enabled && runtime.IsInstalled(Settings.ActiveModelSize))
+                runtime.Enable(Settings.ActiveModelSize, Settings.AutoUpdateCheck);
         });
 
         Application.wantsToQuit += () =>
         {
-            BootstrapTool.UpdateRunningState(false);
-            ServerManager.StopAndWait(TimeSpan.FromSeconds(4));
+            _ = runtime.DisableAndWait(TimeSpan.FromSeconds(4));
             return true;
         };
     }
 
+    // Core's own card on the shelf, found by the same scan as every other provider's.
+    public SettingsCard SettingsCard => runtimeCard ??= RuntimeCardPage.Card(Content, Settings!, Runtime!, install, commands);
+
     public override void DoSettingsWindowContents(Rect inRect) =>
-        (settingsPage ??= new SettingsPage(Settings!)).Draw(inRect);
+        (settingsPage ??= new SettingsPage(Settings!, Runtime!, commands, LoadedModManager.ModHandles.OfType<ISettingsCardProvider>)).Draw(inRect);
+
+    // Called by the hosting dialog as it closes.
+    public override void WriteSettings()
+    {
+        base.WriteSettings();
+        settingsPage?.Close();
+    }
 
     public override string SettingsCategory() => "RimWorldAI";
+
+    private static int DetectVram()
+    {
+        try
+        {
+            return SystemInfo.graphicsMemorySize;  // Already returns in MB
+        }
+        catch (Exception ex)
+        {
+            LogTool.Error($"Error getting VRAM info: {ex.Message}");
+            return 0;
+        }
+    }
 }

@@ -22,5 +22,30 @@ Bonne narration et que votre colonie prospère !</RWAI_Welcome>
     <RWAI_Busy>Serveur AI occupé</RWAI_Busy>
     <RWAI_Error>Erreur du serveur d'IA</RWAI_Error>
     <RWAI_Offline>Serveur IA hors ligne</RWAI_Offline>
+    <RWAI_Install>Installer</RWAI_Install>
+    <RWAI_Start>Démarrer</RWAI_Start>
+    <RWAI_Stop>Arrêter</RWAI_Stop>
+    <RWAI_Restart>Redémarrer</RWAI_Restart>
+    <RWAI_Update>Vérifier les mises à jour</RWAI_Update>
+    <RWAI_ResetButton>Réinitialiser</RWAI_ResetButton>
+    <RWAI_OpenLogFolder>Ouvrir le dossier des journaux</RWAI_OpenLogFolder>
+    <RWAI_MoreActions>Plus d'actions</RWAI_MoreActions>
+    <RWAI_Back>Retour</RWAI_Back>
+    <RWAI_RuntimeCard>Durée d'exécution</RWAI_RuntimeCard>
+    <RWAI_RuntimeStatus>Serveur {0}, {1}</RWAI_RuntimeStatus>
+    <RWAI_AutoUpdateOn>Mises à jour automatiques activées</RWAI_AutoUpdateOn>
+    <RWAI_AutoUpdateOff>Mises à jour automatiques désactivées</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeNotInstalled>Non installé</RWAI_RuntimeNotInstalled>
+    <RWAI_RuntimeFiles>Serveur {0}, {1} des fichiers sur {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFilesMissing>Aucun fichier d'exécution pour le moment. Ils sont installés dans {0}</RWAI_RuntimeFilesMissing>
+    <RWAI_MoreModsHint>Plus de mods RimWorldAI apparaîtront ici lorsqu'ils seront installés.</RWAI_MoreModsHint>
     <RWAI_Reset>Cela tentera de résoudre les problèmes en supprimant et en retéléchargeant les fichiers d'IA.</RWAI_Reset>
+    <RWAI_ResetTitle>Réinitialiser l'exécution de l'IA ?</RWAI_ResetTitle>
+    <RWAI_ResetConfirm>Réinitialiser</RWAI_ResetConfirm>
+    <RWAI_Continue>Continuer</RWAI_Continue>
+    <RWAI_Cancel>Annuler</RWAI_Cancel>
+    <RWAI_Close>Fermer</RWAI_Close>
+    <RWAI_Info>Plus d'informations</RWAI_Info>
+    <RWAI_AutoUpdateInfo>Lorsqu'elle est activée, RimWorldAI vérifie la dernière version sur GitHub au démarrage et télécharge un nouvel exécuteur IA s'il y en a un. Le serveur s'arrête pendant la vérification et redémarre ensuite. Désactivez cette option pour garder le jeu totalement hors ligne ; vous pouvez toujours vérifier manuellement avec le bouton Mettre à jour.</RWAI_AutoUpdateInfo>
+    <RWAI_ModelSizeInfo>La taille de l'IA détermine le modèle linguistique exécuté par le serveur. Mini nécessite environ 2 Go de mémoire vidéo, Small environ 4 Go, Medium environ 8 Go et Large environ 20 Go ; les modèles plus grands rédigent un meilleur texte et sont plus longs à télécharger. Seules les tailles que votre carte graphique peut prendre en charge sont proposées. Personnalisé exécute n'importe quel fichier de modèle .gguf placé dans le dossier models du répertoire d'exécution.</RWAI_ModelSizeInfo>
 </LanguageData>

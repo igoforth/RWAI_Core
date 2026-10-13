@@ -12,7 +12,7 @@ OpenRouter (``OPENROUTER_API_KEY``) through its Python SDK.
 Run from the mod root (the directory holding ``Languages/``)::
 
     uv run Tools/translate.py                 # translate what is missing
-    uv run Tools/translate.py --no-translate  # only sync keys, leave English text in place
+    uv run Tools/translate.py --no-translate  # report what is missing, drop stale keys, write nothing new
     uv run Tools/translate.py --all           # redo every string
     uv run Tools/translate.py --all --key RWAI_ModelLarge   # redo one string everywhere
     uv run Tools/translate.py --language German --language Japanese
@@ -204,12 +204,14 @@ async def process_language(
             current = existing.get(key)
             selected = keys is None or key in keys
             stale = selected and (redo_all or current is None or not current.strip())
-            result[key] = current if current is not None and not stale else text
-            if stale:
-                if translator is None:
-                    pending += 1
-                else:
-                    jobs[key] = asyncio.create_task(translator.translate(text, LANGUAGE_NAMES[language]))
+            if not stale:
+                result[key] = current if current is not None else text
+                continue
+            if translator is None:
+                pending += 1  # a dry run leaves the key out rather than planting English text
+                continue
+            result[key] = text
+            jobs[key] = asyncio.create_task(translator.translate(text, LANGUAGE_NAMES[language]))
         for key, job in jobs.items():
             try:
                 result[key] = await job
