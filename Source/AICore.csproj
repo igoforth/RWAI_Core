@@ -106,8 +106,12 @@
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="ServerManager.cs" />
         <Compile Include="AICoreSettings.cs" />
-        <Compile Include="StatusChip.cs" />
-        <Compile Include="StatusTextures.cs" />
+        <Compile Include="UI\ExpansionModList.cs" />
+        <Compile Include="UI\ModelSizePicker.cs" />
+        <Compile Include="UI\Notice.cs" />
+        <Compile Include="UI\SettingsPage.cs" />
+        <Compile Include="UI\StatusChip.cs" />
+        <Compile Include="UI\Welcome.cs" />
         <Compile Include="Tools.cs" />
         <Compile Include="UpdateTaskTime.cs" />
     </ItemGroup>

@@ -11,6 +11,7 @@ public class AICoreMod : Mod
     public static AICoreSettings? Settings;
     public static readonly ReadOnlyCollection<string> expansionList = new(["RimWorldAI Core", "RimWorldAI Items"]);
     public static JobClient Client => JobClient.Instance;
+    private SettingsPage? settingsPage;
 
     public AICoreMod(ModContentPack content)
         : base(content)
@@ -55,7 +56,7 @@ public class AICoreMod : Mod
     }
 
     public override void DoSettingsWindowContents(Rect inRect) =>
-        Settings!.DoWindowContents(inRect);
+        (settingsPage ??= new SettingsPage(Settings!)).Draw(inRect);
 
     public override string SettingsCategory() => "RimWorldAI";
 }

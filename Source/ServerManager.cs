@@ -69,7 +69,7 @@ public static class ServerManager
             task = serverTask;
         }
         if (task is null || task.IsCompleted) return;
-        if (!task.Wait(timeout))
+        if (!task.Wait(timeout, CancellationToken.None))
             LogTool.Warning($"AI Server was still shutting down after {timeout.TotalSeconds:0}s; it exits on its own once the game is gone.");
     }
 
@@ -226,7 +226,7 @@ public static class ServerManager
 
         try
         {
-            using (var process = new Process
+            using var process = new Process
             {
                 StartInfo =
                 {
@@ -243,62 +243,60 @@ public static class ServerManager
                     UseShellExecute = false,
                     CreateNoWindow = true,
                 },
-            })
+            };
+            process.ErrorDataReceived += (sender, args) =>
             {
-                process.ErrorDataReceived += (sender, args) =>
-                {
-                    // the python logger writes to stderr
-                    if (!string.IsNullOrEmpty(args.Data)) LogTool.Message(args.Data);
-                };
+                // the python logger writes to stderr
+                if (!string.IsNullOrEmpty(args.Data)) LogTool.Message(args.Data);
+            };
 #if DEBUG
-                process.OutputDataReceived += (sender, args) =>
-                {
-                    if (!string.IsNullOrEmpty(args.Data)) LogTool.Debug(args.Data);
-                };
+            process.OutputDataReceived += (sender, args) =>
+            {
+                if (!string.IsNullOrEmpty(args.Data)) LogTool.Debug(args.Data);
+            };
 #endif
 
-                _ = process.Start();
+            _ = process.Start();
 #if DEBUG
-                process.BeginOutputReadLine();
+            process.BeginOutputReadLine();
 #endif
-                process.BeginErrorReadLine();
+            process.BeginErrorReadLine();
 
-                // Online only once the server reports llamafile ready; until then the chip shows Busy.
-                UpdateServerStatus(ServerStatus.Busy);
-                LogTool.Message("AI Server started.");
+            // Online only once the server reports llamafile ready; until then the chip shows Busy.
+            UpdateServerStatus(ServerStatus.Busy);
+            LogTool.Message("AI Server started.");
 
-                transport = new JsonRpcTransport(endpoint, BootstrapTool.ServerVersion.ToString());
-                transport.ReadyChanged += ready => UpdateServerStatus(ready ? ServerStatus.Online : ServerStatus.Busy);
-                transport.Faulted += ex =>
-                {
-                    LogTool.Warning($"AI Server connection lost: {ex.Message}");
-                    UpdateServerStatus(ServerStatus.Error);
-                };
-                AICoreMod.Client.Transport = transport;
-                _ = Task.Run(ConnectClientAsync, CancellationToken.None);
+            transport = new JsonRpcTransport(endpoint, BootstrapTool.ServerVersion.ToString());
+            transport.ReadyChanged += ready => UpdateServerStatus(ready ? ServerStatus.Online : ServerStatus.Busy);
+            transport.Faulted += ex =>
+            {
+                LogTool.Warning($"AI Server connection lost: {ex.Message}");
+                UpdateServerStatus(ServerStatus.Error);
+            };
+            AICoreMod.Client.Transport = transport;
+            _ = Task.Run(ConnectClientAsync, CancellationToken.None);
 
-                // Awaiting the exit directly (rather than an Exited event subscribed after Start)
-                // means an immediate crash is never missed and the status always leaves Online.
-                try
-                {
-                    await process.WaitForExitAsync(token).ConfigureAwait(false);
-                }
-                catch (OperationCanceledException)
-                {
-                    // Stop was requested. This runs on the thread pool, so nothing here blocks the game thread.
-                    await StopAsync(process, transport).ConfigureAwait(false);
-                }
+            // Awaiting the exit directly (rather than an Exited event subscribed after Start)
+            // means an immediate crash is never missed and the status always leaves Online.
+            try
+            {
+                await process.WaitForExitAsync(token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                // Stop was requested. This runs on the thread pool, so nothing here blocks the game thread.
+                await StopAsync(process, transport).ConfigureAwait(false);
+            }
 
-                if (process.HasExited && !token.IsCancellationRequested && process.ExitCode != 0)
-                {
-                    LogTool.Warning($"AI Server exited with non-zero code: {process.ExitCode}");
-                    UpdateServerStatus(ServerStatus.Error);
-                }
-                else
-                {
-                    LogTool.Message("AI Server shutdown.");
-                    UpdateServerStatus(ServerStatus.Offline);
-                }
+            if (process.HasExited && !token.IsCancellationRequested && process.ExitCode != 0)
+            {
+                LogTool.Warning($"AI Server exited with non-zero code: {process.ExitCode}");
+                UpdateServerStatus(ServerStatus.Error);
+            }
+            else
+            {
+                LogTool.Message("AI Server shutdown.");
+                UpdateServerStatus(ServerStatus.Offline);
             }
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or PlatformNotSupportedException)

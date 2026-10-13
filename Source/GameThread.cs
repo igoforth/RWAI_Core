@@ -3,7 +3,7 @@ using Verse;
 
 namespace AICore;
 
-// Game-thread dispatcher. Work queued here runs on the next UIRootUpdate (see GenerallTimeUpdates_Patch).
+// Game-thread dispatcher. Work queued here runs on the next UIRootUpdate (see UIRoot_UIRootUpdate_Patch).
 public static class GameThread
 {
     private static readonly ConcurrentQueue<Action> actions = new();

@@ -64,7 +64,7 @@ public sealed class JsonRpcConnection : IAsyncDisposable
     {
         _stream = stream;
         _reader = new StreamReader(stream, new UTF8Encoding(false), detectEncodingFromByteOrderMarks: false, bufferSize: 1 << 16);
-        _readLoop = Task.Run(ReadLoopAsync);
+        _readLoop = Task.Run(ReadLoopAsync, CancellationToken.None);
     }
 
     // Completes when the server closes the connection or the read loop fails; faulted with the cause.
@@ -139,11 +139,11 @@ public sealed class JsonRpcConnection : IAsyncDisposable
                 writer.WriteEndObject();
             }, token).ConfigureAwait(false);
 
-            using var registration = token.Register(() =>
+            await using var registration = token.Register(() =>
             {
                 _ = SendCancelAsync(id);
                 pending.Completion.TrySetCanceled(token);
-            });
+            }).ConfigureAwait(false);
 
             var result = await pending.Completion.Task.ConfigureAwait(false);
             return result.ValueKind == JsonValueKind.Undefined
@@ -189,7 +189,8 @@ public sealed class JsonRpcConnection : IAsyncDisposable
     private async Task WriteAsync(Action<Utf8JsonWriter> write, CancellationToken token)
     {
         using var buffer = new MemoryStream();
-        using (var writer = new Utf8JsonWriter(buffer))
+        var writer = new Utf8JsonWriter(buffer);
+        await using (writer.ConfigureAwait(false))
         {
             write(writer);
         }
@@ -281,7 +282,7 @@ public sealed class JsonRpcConnection : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         if (!_lifetime.IsCancellationRequested) await _lifetime.CancelAsync().ConfigureAwait(false);
-        _stream.Dispose();
+        await _stream.DisposeAsync().ConfigureAwait(false);
         try
         {
             await _readLoop.ConfigureAwait(false);

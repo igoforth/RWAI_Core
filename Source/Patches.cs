@@ -7,171 +7,15 @@ using Verse;
 
 namespace AICore;
 
-// Display AI Server status or welcome message at main menu
+// The status chip in the bottom-right corner of the main menu.
 //
-[StaticConstructorOnStartup]
 [HarmonyPatch(typeof(MainMenuDrawer), nameof(MainMenuDrawer.MainMenuOnGUI))]
 public static class MainMenuDrawer_MainMenuOnGUI_Patch
 {
-    public static bool ShowWelcome => showWelcome;
-    private static bool autoUpdate = AICoreMod.Settings != null && AICoreMod.Settings.AutoUpdateCheck;
-    private static AICoreSettings.ModelSize activeModelSize = AICoreMod.Settings != null ? AICoreMod.Settings.ActiveModelSize : AICoreSettings.ModelSize.MINI;
-    private static readonly IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
-    private static bool showWelcome;
-    private static bool userOverride; // one-time decision per session if !isConfigured
-    private static Texture2D Banner;
-    private static bool attemptedDownscale;
-    static MainMenuDrawer_MainMenuOnGUI_Patch()
-    {
-        LoadBanner(out Banner);
-    }
     public static void Postfix()
     {
-        Welcome();
-        ShowStatus();
-    }
-
-    private static void LoadBanner(out Texture2D Banner)
-    {
-        Banner = new(1, 1);
-        var bannerPath = Path.Combine(Directory.GetParent(AICoreMod.self!.Content.ModMetaData.PreviewImagePath)!.FullName, "WelcomeBanner.jpg");
-        if (File.Exists(bannerPath))
-        {
-            var imageData = File.ReadAllBytes(bannerPath);
-            _ = Banner.LoadImage(imageData);
-        }
-        else LogTool.Error("Banner image not found at: " + bannerPath);
-    }
-
-    public static int DownscaleBanner(int targetWidth)
-    {
-        var scaleDivisor = (double)Banner.width / targetWidth;
-        Banner = LanczosResize.DownsampleImage(Banner, scaleDivisor) ?? new(1, targetWidth);
-        return Banner.height;
-    }
-
-    public static void Welcome()
-    {
-        if (AICoreMod.self == null) return;
-        if (AICoreMod.Settings == null) return;
-        if (activeModelSize != AICoreMod.Settings.ActiveModelSize) userOverride = false;
-        if (userOverride) return;
-        // only show the welcome message if required files are missing or corrupted
-        showWelcome = !BootstrapTool.IsConfigured;
-        if (!showWelcome) return;
-
-        var background = new Color(0f, 0f, 0f, 0.8f);
-        var screen = new Vector2(UI.screenWidth, UI.screenHeight);
-        var dialogSize = new Vector2(540, 630);
-        var rect = new Rect((screen.x - dialogSize.x) / 2, (screen.y - dialogSize.y) / 2, dialogSize.x, dialogSize.y);
-        var welcome = "RWAI_Welcome".Translate();
-
-        Widgets.DrawBoxSolidWithOutline(rect, background, Color.white);
-
-        // Initialize and draw the banner if not already done
-        int rectWidth = Mathf.FloorToInt(rect.width); // Cast rect.width to int for comparison
-        if (!attemptedDownscale)
-        {
-            _ = DownscaleBanner(rectWidth);
-            attemptedDownscale = true;
-        }
-        float imageHeight = Banner.height * (rect.width / Banner.width);
-        var imageRect = new Rect(rect.x, rect.y, rect.width, imageHeight);
-        var uvRect = new Rect(0f, 0f, 1f, 1f);
-        Widgets.DrawTexturePart(imageRect, uvRect, Banner);
-        rect.y += imageHeight;
-        rect.height -= imageHeight;
-
-        var anchor = Text.Anchor;
-        var font = Text.Font;
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.UpperLeft;
-        Widgets.Label(rect.ExpandedBy(-20, -30), welcome);
-
-        var listing = new Listing_Standard();
-
-        // Checkbox for automatic updates
-        var listingRect = new Rect(rect.x + 20, rect.yMax - 120, rect.width - 40, 80);
-        listing.Begin(listingRect);
-        listing.CheckboxLabeled("RWAI_AutoUpdate".Translate(), ref autoUpdate);
-
-        listing.Gap(4);
-
-        // Dropdown for AI Size
-        if (listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), ModelTiers.NameOf(availableTiers, activeModelSize), 0.8f, TextAnchor.MiddleLeft, null, null, null))
-        {
-            List<FloatMenuOption> options = [];
-            foreach (AICoreSettings.ModelSize size in AICoreSettings.ModelSizeOrder)
-            {
-                if (availableTiers.TryGetValue(size, out (string name, int vram) value))
-                {
-                    var (name, vram) = value;
-                    options.Add(new FloatMenuOption(("RWAI_Model" + name).Translate(), delegate
-                    {
-                        activeModelSize = size;
-                    }, MenuOptionPriority.Default, null, null, 0f, null, null, true, 0));
-                }
-            }
-            Find.WindowStack.Add(new FloatMenu(options));
-        }
-
-        listing.End();
-
-        // Buttons for Continue and Cancel
-        var buttonWidth = 80;
-        var spacing = 10;
-        var buttonRectContinue = new Rect(rect.x + rect.width - (2 * buttonWidth) - spacing - 20, rect.yMax - 40, buttonWidth, 30);
-        var buttonRectCancel = new Rect(rect.x + rect.width - buttonWidth - 20, rect.yMax - 40, buttonWidth, 30);
-
-        // BootstrapTool's state is only modified when the Enabled setter is activated
-
-        // BootstrapTool will only activate in two situations:
-        // Enabled is true and showWelcome is true
-        // AutoUpdateCheck is true and showWelcome is false
-
-        // This means that BootstrapTool will still install
-        // if Continue is pressed
-        // even if AutoUpdateCheck is false
-        // But won't if Cancel is pressed
-        // and won't on subsequent restarts
-        // even if AutoUpdateCheck is true
-        // until Enabled is set to true with Continue sometime in the future
-
-        if (Widgets.ButtonText(buttonRectContinue, "Continue"))
-        {
-            AICoreMod.Settings.AutoUpdateCheck = autoUpdate;
-            AICoreMod.Settings.ActiveModelSize = activeModelSize;
-            AICoreMod.Settings.Enabled = true;
-            AICoreMod.Settings.Write();
-
-            // Continue means "install": start the bootstrap directly rather than through the Enabled
-            // setter, which only reacts to a change and is a no-op when Enabled was already saved as true.
-            BootstrapTool.UpdateRunningState(true);
-
-            // Dismiss dialog
-            userOverride = true;
-        }
-
-        if (Widgets.ButtonText(buttonRectCancel, "Cancel"))
-        {
-            AICoreMod.Settings.AutoUpdateCheck = false;
-            AICoreMod.Settings.Enabled = false;
-            AICoreMod.Settings.Write();
-
-            // Dismiss dialog
-            activeModelSize = AICoreMod.Settings.ActiveModelSize;
-            userOverride = true;
-        }
-
-        Text.Anchor = anchor;
-        Text.Font = font;
-    }
-
-    public static void ShowStatus()
-    {
-        var size = StatusChip.Size;
-        Rect rect = new(UI.screenWidth - size.x - 10, UI.screenHeight - size.y - 10, size.x, size.y);
-        StatusChip.Draw(rect, backgroundAlpha: 0.8f);
+        Welcome.ShowIfNeeded(AICoreMod.Settings!);
+        StatusChip.DrawMainMenu();
     }
 }
 
@@ -305,19 +149,13 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
         goto transpiler_return;
     }
 
-    private static void PlayGUIServerStatusPatch(ref float num2)
-    {
-        var size = StatusChip.Size;
-        num2 -= size.y;
-        Rect rect = new(UI.screenWidth - size.x - 2, num2, size.x, size.y);
-        StatusChip.Draw(rect, backgroundAlpha: 0.4f);
-    }
+    private static void PlayGUIServerStatusPatch(ref float num2) => StatusChip.DrawPlayScreen(ref num2);
 }
 
 // anything that requires the map to be defined that we update on periodically
 //
 [HarmonyPatch(typeof(UIRoot), nameof(UIRoot.UIRootUpdate))]
-public static partial class GenerallTimeUpdates_Patch
+public static class UIRoot_UIRootUpdate_Patch
 {
     // Dictionary to keep our tasks
     private static readonly Dictionary<string, UpdateTaskTime> updateTasks =
