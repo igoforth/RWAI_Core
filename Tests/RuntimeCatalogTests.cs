@@ -68,8 +68,9 @@ public class RuntimeCatalogTests
         Assert.Equal(Path.Combine(layout.Root, "models", "Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf"), layout.ModelPath(RuntimeCatalog.Mini));
     }
 
+    // AIServer picks the model to load by globbing models/ for the tier name (config.get_extreme_file).
     [Fact]
-    public void Model_file_names_contain_their_tier_for_CheckConfigured_globbing()
+    public void Model_file_names_contain_their_tier_for_the_servers_model_glob()
     {
         Assert.Contains("mini", RuntimeCatalog.Mini.FileName, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("mini", RuntimeCatalog.MiniChina.FileName, StringComparison.OrdinalIgnoreCase);

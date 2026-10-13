@@ -80,26 +80,28 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="AICoreMod.cs" />
         <Compile Include="BootstrapTool.cs" />
-        <Compile Include="Defs.cs" />
         <Compile Include="DownloadProgress.cs" />
+        <Compile Include="GameThread.cs" />
         <Compile Include="GitHubReleases.cs" />
         <Compile Include="HttpDownloader.cs" />
         <Compile Include="JobClient.cs" />
         <Compile Include="Jobs.cs" />
-        <Compile Include="Lanczos.cs" />
+        <Compile Include="LanczosResize.cs" />
         <Compile Include="LanguageMapping.cs" />
-        <Compile Include="Main.cs" />
         <Compile Include="ModLog.cs" />
         <Compile Include="Patches.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstaller.cs" />
+        <Compile Include="ScheduledTasks.cs" />
         <Compile Include="ServerManager.cs" />
         <Compile Include="Settings.cs" />
-        <Compile Include="Tasks.cs" />
+        <Compile Include="StatusChip.cs" />
+        <Compile Include="StatusTextures.cs" />
         <Compile Include="Tools.cs" />
-        <Compile Include="UpdateTask.cs" />
+        <Compile Include="UpdateTaskTime.cs" />
     </ItemGroup>
 
     <ItemGroup>

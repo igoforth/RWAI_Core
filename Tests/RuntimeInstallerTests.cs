@@ -34,7 +34,8 @@ public class RuntimeInstallerTests : IDisposable
     [Fact]
     public async Task Installs_the_full_layout_and_pins_the_server_version()
     {
-        var model = RuntimeCatalog.SelectModel(AICoreSettings.ModelSize.MINI, useChineseDomains: false);
+        // the fake payload stands in for a multi-gigabyte model, so the spec's expected size follows it
+        var model = RuntimeCatalog.SelectModel(AICoreSettings.ModelSize.MINI, useChineseDomains: false) with { ExpectedBytes = _model.Length };
         var handler = Routes(model);
         using var http = handler.CreateClient();
         var layout = new RuntimeLayout(_root);
@@ -49,6 +50,7 @@ public class RuntimeInstallerTests : IDisposable
         Assert.Equal(_model, await File.ReadAllBytesAsync(layout.ModelPath(model)));
         Assert.Equal("v0.9.0-alpha", await File.ReadAllTextAsync(layout.Version));
         Assert.Empty(Directory.GetFiles(_root, "*.part", SearchOption.AllDirectories));
+        Assert.True(layout.IsComplete(model));
 
         Assert.Equal(100, percents[^1]);
         Assert.True(percents.Zip(percents.Skip(1)).All(pair => pair.Second > pair.First), "percent must only increase");

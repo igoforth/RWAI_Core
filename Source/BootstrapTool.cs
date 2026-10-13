@@ -41,8 +41,6 @@ public static class BootstrapTool
     private static bool? isConfigured;
     private static SemanticVersion? serverVersion;
     private static string? modPath;
-    private static string? pythonPath;
-    private static string? llamaPath;
     private static RuntimeLayout? layout;
     private static readonly Lock lockObject = new();
     private static int bootstrapping; // 1 while ManageBootstrapAsync runs
@@ -59,8 +57,6 @@ public static class BootstrapTool
         if (!Directory.Exists(modPath)) _ = Directory.CreateDirectory(modPath);
 
         layout = new RuntimeLayout(modPath);
-        pythonPath = layout.Python;
-        llamaPath = layout.Llamafile;
 
         // check if all files/folders are present
         isConfigured = CheckConfigured();
@@ -107,67 +103,13 @@ public static class BootstrapTool
 
     public static bool CheckConfigured()
     {
-        if (modPath == null || llamaPath == null || pythonPath == null) return false;
+        if (layout == null) return false;
 
-        var directoryPathList = new[]
-        {
-            Path.Combine(modPath, "bin"),
-            Path.Combine(modPath, "models")
-        };
+        var model = RuntimeCatalog.SelectModel(modelPreference, RuntimeCatalog.UsesChineseDomains(UpdateLanguage.activeLanguage));
+        if (modelPreference == AICoreSettings.ModelSize.CUSTOM) model = model with { Size = AICoreSettings.ModelSize.CUSTOM };
+        if (!layout.IsComplete(model)) return false;
 
-        // Check if directories exist
-        foreach (var filePath in directoryPathList)
-            if (!Directory.Exists(filePath))
-                return false;
-
-        var filePathList = new[]
-        {
-            llamaPath,
-            pythonPath,
-            Path.Combine(modPath, "AIServer.pyz"),
-            Path.Combine(modPath, ".version")
-        };
-
-        // Check if files exist
-        foreach (var filePath in filePathList)
-            if (!File.Exists(filePath))
-                return false;
-
-        // Get current version
-        serverVersion = ParseVersion(File.ReadAllText(Path.Combine(modPath, ".version")));
-
-        // Get model size details from settings
-        var modelsPath = Path.Combine(modPath, "models");
-        var (_, size) = AICoreSettings.AvailableModelSizes.TryGetValue(modelPreference);
-        ulong modelSizeBytes = ((ulong)size) * 1000 * 1000;
-
-        // temporary fixes
-#pragma warning disable CA1308 // Normalize strings to uppercase
-        var tempModelName = modelPreference.ToString().ToLowerInvariant();
-#pragma warning restore CA1308 // Normalize strings to uppercase
-        if (tempModelName == "small") tempModelName = "medium"; // temporary because there is no Phi-3-small gguf yet
-
-        // Get all files in models directory
-        var files = Directory.GetFiles(modelsPath);
-        if (files.Length == 0)
-            return false;
-        // if "custom" and directory is not empty
-        else if (tempModelName == "custom")
-            return true;
-
-        // Get files that match the model size name pattern
-        files = Directory.GetFiles(modelsPath, "*" + tempModelName + "*");
-        if (files.Length == 0)
-            return false;
-
-        // Ensure each file in "files" is at least above modelSizeBytes
-        foreach (var file in files)
-        {
-            FileInfo fileInfo = new(file);
-            if (fileInfo.Length < (long)modelSizeBytes)
-                return false;
-        }
-
+        serverVersion = ParseVersion(File.ReadAllText(layout.Version));
         LogTool.Message($"You are running version {serverVersion}");
         return true;
     }

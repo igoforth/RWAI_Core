@@ -182,51 +182,9 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
 
     public static void ShowStatus()
     {
-        Color background = new(0f, 0f, 0f, 0.8f);
-        (int sw, int sh) = (UI.screenWidth, UI.screenHeight);
-        float statusWidth = 160f;
-        if (UpdateServerStatus.serverStatusEnum == ServerManager.ServerStatus.Busy) statusWidth = 180f;
-        float statusHeight = 30f;
-        float iconSize = 11f; // Size of the status icon
-        float iconPadding = 10f; // Padding between icon and text
-
-        Rect rect = new(sw - statusWidth - 10, sh - statusHeight - 10, statusWidth, statusHeight);
-
-        // Draw semi-transparent background
-        Widgets.DrawBoxSolid(rect, background);
-
-        // Prepare to draw the text and icon
-        TextAnchor anchor = Text.Anchor;
-        GameFont font = Text.Font;
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleCenter;
-
-        // Calculate icon and text positions
-        Rect iconRect =
-            new(rect.x + iconPadding, rect.y + ((rect.height - iconSize) / 2), iconSize, iconSize);
-        Rect textRect =
-            new(
-                iconRect.xMax + iconPadding,
-                rect.y + 1, // lower just a tiny bit
-                rect.width - iconRect.width - (3 * iconPadding),
-                rect.height
-            );
-
-        // Draw the status texture based on the server status
-        Texture2D statusTexture = StatusTextures.ButtonServerStatus[
-            (int)UpdateServerStatus.serverStatusEnum
-        ];
-        if (statusTexture != null)
-        {
-            GUI.DrawTexture(iconRect, statusTexture);
-        }
-
-        // Draw the server status text
-        Widgets.Label(textRect, UpdateServerStatus.serverStatus);
-
-        // Restore text settings
-        Text.Anchor = anchor;
-        Text.Font = font;
+        var size = StatusChip.Size;
+        Rect rect = new(UI.screenWidth - size.x - 10, UI.screenHeight - size.y - 10, size.x, size.y);
+        StatusChip.Draw(rect, backgroundAlpha: 0.8f);
     }
 }
 
@@ -362,55 +320,10 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
 
     private static void PlayGUIServerStatusPatch(ref float num2)
     {
-        Color background = new(0f, 0f, 0f, 0.4f);
-        float sw = UI.screenWidth;
-        float statusWidth = 160f;
-        if (UpdateServerStatus.serverStatusEnum == ServerManager.ServerStatus.Busy) statusWidth = 180f;
-        float statusHeight = 30f;
-        float iconSize = 11f; // Size of the status icon
-        float iconPadding = 10f; // Padding between icon and text
-
-        // patch num2 with our height
-        num2 -= statusHeight;
-
-        // position rect on screen
-        Rect rect = new(sw - statusWidth - 2, num2, statusWidth, statusHeight);
-
-        // Draw semi-transparent background
-        Widgets.DrawBoxSolid(rect, background);
-
-        // Prepare to draw the text and icon
-        TextAnchor anchor = Text.Anchor;
-        GameFont font = Text.Font;
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.MiddleCenter;
-
-        // Calculate icon and text positions
-        Rect iconRect =
-            new(rect.x + iconPadding, rect.y + ((rect.height - iconSize) / 2), iconSize, iconSize);
-        Rect textRect =
-            new(
-                iconRect.xMax + iconPadding,
-                rect.y + 1, // lower just a tiny bit
-                rect.width - iconRect.width - (3 * iconPadding),
-                rect.height
-            );
-
-        // Draw the status texture based on the server status
-        Texture2D statusTexture = StatusTextures.ButtonServerStatus[
-            (int)UpdateServerStatus.serverStatusEnum
-        ];
-        if (statusTexture != null)
-        {
-            GUI.DrawTexture(iconRect, statusTexture);
-        }
-
-        // Draw the server status text
-        Widgets.Label(textRect, UpdateServerStatus.serverStatus);
-
-        // Restore text settings
-        Text.Anchor = anchor;
-        Text.Font = font;
+        var size = StatusChip.Size;
+        num2 -= size.y;
+        Rect rect = new(UI.screenWidth - size.x - 2, num2, size.x, size.y);
+        StatusChip.Draw(rect, backgroundAlpha: 0.4f);
     }
 }
 
@@ -430,7 +343,7 @@ public static partial class GenerallTimeUpdates_Patch
 
     public static void Postfix()
     {
-        Main.Drain();
+        GameThread.Drain();
 
         float currentTime = Time.realtimeSinceStartup;
 
