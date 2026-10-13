@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>Tere tulemast RimWorldAI-sse!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>Tere tulemast RimWorldAI-sse!
 
 Olete alla laadinud mooduli, nüüd laseme AI käivitada! "Jätka" laadib vajalikud AI failid taustal alla. See võib natuke aega võtta, kuna AI suurus on valitud suuruse põhjal 2 kuni 8 GB - tänud kannatlikkuse eest!
 
@@ -9,4 +10,17 @@ Eelistate värskendusi kontrollida oma graafiku järgi? Lihtsalt minge seadetess
 
 Lubage automaatsed värskendused, et hoida oma AI probleemideta töökorras, tagades, et teil on alati parimad ja uusimad funktsioonid.
 
-Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome><RWAI_AutoUpdate>Kontrolli värskendusi automaatselt:</RWAI_AutoUpdate><RWAI_Online>Tehisintellekti server on veebis</RWAI_Online><RWAI_Busy>AI server on hõivatud</RWAI_Busy><RWAI_Error>AI serveri viga</RWAI_Error><RWAI_Offline>AI server on ühenduseta</RWAI_Offline><RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset><RWAI_ModelSize>Tehisintellekti suurus:</RWAI_ModelSize><RWAI_ModelMedium>Keskmine (8 GB)</RWAI_ModelMedium><RWAI_ModelSmall>Väike (4GB)</RWAI_ModelSmall><RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini><RWAI_ModelCustom>Kohandatud (Täpsem)</RWAI_ModelCustom></LanguageData>
+Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Kontrolli värskendusi automaatselt:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>Tehisintellekti suurus:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Suur (20 GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Keskmine (8 GB)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Väike (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Kohandatud (Täpsem)</RWAI_ModelCustom>
+    <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
+    <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
+    <RWAI_Error>AI serveri viga</RWAI_Error>
+    <RWAI_Offline>AI server on ühenduseta</RWAI_Offline>
+    <RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset>
+</LanguageData>

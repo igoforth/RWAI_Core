@@ -37,6 +37,10 @@ public sealed class JobClient : IAsyncDisposable
 
     public async Task UpdateRunningStateAsync(bool enabled)
     {
+        // Cancel before taking the lock: a connect in progress holds the lock while it retries,
+        // and the cancellation is what makes it let go.
+        if (!enabled) await _lifetime.CancelAsync().ConfigureAwait(false);
+
         await _stateLock.WaitAsync(CancellationToken.None).ConfigureAwait(false);
         try
         {
@@ -63,11 +67,9 @@ public sealed class JobClient : IAsyncDisposable
 
                 FlushPending();
             }
-            else
+            else if (_transport != null)
             {
-                await _lifetime.CancelAsync().ConfigureAwait(false);
-                if (_transport != null)
-                    await _transport.DisconnectAsync().ConfigureAwait(false);
+                await _transport.DisconnectAsync().ConfigureAwait(false);
             }
         }
         finally

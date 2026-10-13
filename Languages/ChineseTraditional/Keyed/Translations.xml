@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>歡迎來到 RimWorldAI！
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>歡迎來到 RimWorldAI！
 
 您已下載模組，現在讓我們開始運行AI！點擊「繼續」以在背景下載必要的AI文件。根據所選AI大小的不同，這可能需要一些時間，因為AI的大小在2到8 GB之間——感謝您的耐心等待！
 
@@ -9,4 +10,17 @@
 
 啟用自動更新，以輕鬆保持您的AI在最佳狀態，確保您始終擁有最新和最佳的功能。
 
-祝您講故事愉快，願您的殖民地繁榮昌盛！</RWAI_Welcome><RWAI_AutoUpdate>自動檢查更新：</RWAI_AutoUpdate><RWAI_Online>AI伺服器在線</RWAI_Online><RWAI_Busy>AI 伺服器繁忙</RWAI_Busy><RWAI_Error>AI 伺服器錯誤</RWAI_Error><RWAI_Offline>人工智慧伺服器離線</RWAI_Offline><RWAI_Reset>此操作將嘗試通過刪除並重新下載AI文件來修復問題。</RWAI_Reset><RWAI_ModelSize>人工智慧大小：</RWAI_ModelSize><RWAI_ModelMedium>中等 (8GB)</RWAI_ModelMedium><RWAI_ModelSmall>小 (4GB)</RWAI_ModelSmall><RWAI_ModelMini>Mini（2GB）</RWAI_ModelMini><RWAI_ModelCustom>自定義（高級）</RWAI_ModelCustom></LanguageData>
+祝您講故事愉快，願您的殖民地繁榮昌盛！</RWAI_Welcome>
+    <RWAI_AutoUpdate>自動檢查更新：</RWAI_AutoUpdate>
+    <RWAI_ModelSize>人工智慧大小：</RWAI_ModelSize>
+    <RWAI_ModelLarge>大型 (20GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>中等 (8GB)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>小 (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Mini（2GB）</RWAI_ModelMini>
+    <RWAI_ModelCustom>自定義（高級）</RWAI_ModelCustom>
+    <RWAI_Online>AI伺服器在線</RWAI_Online>
+    <RWAI_Busy>AI 伺服器繁忙</RWAI_Busy>
+    <RWAI_Error>AI 伺服器錯誤</RWAI_Error>
+    <RWAI_Offline>人工智慧伺服器離線</RWAI_Offline>
+    <RWAI_Reset>此操作將嘗試通過刪除並重新下載AI文件來修復問題。</RWAI_Reset>
+</LanguageData>

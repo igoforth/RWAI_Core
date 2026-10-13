@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>Ласкаво просимо до RimWorldAI!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>Ласкаво просимо до RimWorldAI!
 
 Ви завантажили мод, тепер давайте запустимо штучний інтелект! Натискання кнопки «Продовжити» розпочне завантаження необхідних файлів ШІ у фоновому режимі. Це може зайняти деякий час, оскільки ШІ, залежно від вибраного розміру, займає від 2 до 8 ГБ - дякуємо за ваше терпіння!
 
@@ -9,4 +10,17 @@
 
 Увімкніть автоматичні оновлення, щоб без зайвих зусиль підтримувати ваш ШІ у відмінному стані, забезпечуючи вас найкращими і найновішими функціями.
 
-Щасливих історій і нехай ваша колонія процвітає!</RWAI_Welcome><RWAI_AutoUpdate>Автоматично перевіряти оновлення:</RWAI_AutoUpdate><RWAI_Online>AI сервер онлайн</RWAI_Online><RWAI_Busy>Сервер ШІ зайнятий</RWAI_Busy><RWAI_Error>Помилка сервера AI</RWAI_Error><RWAI_Offline>Сервер ШІ не працює.</RWAI_Offline><RWAI_Reset>Це спробує виправити проблеми шляхом видалення та повторного завантаження файлів ШІ.</RWAI_Reset><RWAI_ModelSize>Розмір AI:</RWAI_ModelSize><RWAI_ModelMedium>Середній (8 ГБ)</RWAI_ModelMedium><RWAI_ModelSmall>Малий (4 ГБ)</RWAI_ModelSmall><RWAI_ModelMini>Міні (2 ГБ)</RWAI_ModelMini><RWAI_ModelCustom>Нестандартний (Поглиблений)</RWAI_ModelCustom></LanguageData>
+Щасливих історій і нехай ваша колонія процвітає!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Автоматично перевіряти оновлення:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>Розмір AI:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Великий (20 ГБ)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Середній (8 ГБ)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Малий (4 ГБ)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Міні (2 ГБ)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Нестандартний (Поглиблений)</RWAI_ModelCustom>
+    <RWAI_Online>AI сервер онлайн</RWAI_Online>
+    <RWAI_Busy>Сервер ШІ зайнятий</RWAI_Busy>
+    <RWAI_Error>Помилка сервера AI</RWAI_Error>
+    <RWAI_Offline>Сервер ШІ не працює.</RWAI_Offline>
+    <RWAI_Reset>Це спробує виправити проблеми шляхом видалення та повторного завантаження файлів ШІ.</RWAI_Reset>
+</LanguageData>

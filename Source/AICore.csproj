@@ -92,6 +92,8 @@
         <Compile Include="HttpDownloader.cs" />
         <Compile Include="JobClient.cs" />
         <Compile Include="Jobs.cs" />
+        <Compile Include="JsonRpc.cs" />
+        <Compile Include="JsonRpcTransport.cs" />
         <Compile Include="LanczosResize.cs" />
         <Compile Include="LanguageMapping.cs" />
         <Compile Include="ModelTiers.cs" />

@@ -2,6 +2,33 @@ namespace AICore.Tests;
 
 public class JobClientTests
 {
+    private sealed class ConnectingForeverTransport : IJobTransport
+    {
+        public TaskCompletionSource ConnectStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public bool IsConnected => false;
+        public async Task ConnectAsync(CancellationToken token)
+        {
+            ConnectStarted.TrySetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, token);
+        }
+        public Task DisconnectAsync() => Task.CompletedTask;
+        public Task<JobResponse> SendAsync(JobRequest request, CancellationToken token) => throw new InvalidOperationException();
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    [Fact]
+    public async Task Disabling_interrupts_a_connect_that_is_still_retrying()
+    {
+        var transport = new ConnectingForeverTransport();
+        await using var client = new JobClient { Transport = transport };
+        var connecting = client.UpdateRunningStateAsync(true);
+        await transport.ConnectStarted.Task;
+
+        await client.UpdateRunningStateAsync(false).WaitAsync(TimeSpan.FromSeconds(5));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => connecting.WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
     private sealed class FakeTransport : IJobTransport
     {
         public List<JobRequest> Sent { get; } = [];

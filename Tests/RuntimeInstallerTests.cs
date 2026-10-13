@@ -85,7 +85,7 @@ public class RuntimeInstallerTests : IDisposable
 
         _ = await new RuntimeInstaller(http).InstallAsync(layout, model, null, CancellationToken.None);
 
-        Assert.True(File.Exists(Path.Combine(layout.Models, "Phi-3-mini-4k-instruct-q4.gguf")));
+        Assert.True(File.Exists(Path.Combine(layout.Models, "Qwen3.5-9B-Q4_K_M.gguf")));
         Assert.Contains(handler.Requests, r => r.RequestUri!.Host == "modelscope.cn");
         Assert.DoesNotContain(handler.Requests, r => r.RequestUri!.Host == "huggingface.co");
     }

@@ -16,6 +16,7 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_AutoUpdate>Check for Updates Automatically:</RWAI_AutoUpdate>
 
     <RWAI_ModelSize>AI Size:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Large (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medium (8GB)</RWAI_ModelMedium>
     <RWAI_ModelSmall>Small (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>

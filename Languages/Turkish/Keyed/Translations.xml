@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>RimWorldAI'ye hoş geldiniz!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>RimWorldAI'ye hoş geldiniz!
 
 Modu indirdiniz, şimdi AI'yi çalıştırmaya başlayalım! "Devam et" gerekli AI dosyalarını arka planda indirecek. AI'nın büyüklüğüne bağlı olarak bu biraz zaman alabilir, çünkü dosyalar 2 ile 8 GB arasında değişmektedir - sabrınız için teşekkür ederiz!
 
@@ -9,4 +10,17 @@ Güncellemeleri kendi programınıza göre kontrol etmek mi istiyorsunuz? Ayarla
 
 AI'nizi her zaman en iyi ve en yeni özelliklerle tutmak için otomatik güncellemeleri etkinleştirin, böylece AI'niz her zaman en iyi durumda kalır.
 
-Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini dileriz!</RWAI_Welcome><RWAI_AutoUpdate>Güncellemeleri Otomatik Olarak Kontrol Et:</RWAI_AutoUpdate><RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online><RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy><RWAI_Error>Yapay Zeka Sunucu Hatası</RWAI_Error><RWAI_Offline>AI Sunucusu Çevrimdışı</RWAI_Offline><RWAI_Reset>Bu, sorunları çözmek için AI dosyalarını silip yeniden indirerek deneme yapacak.</RWAI_Reset><RWAI_ModelSize>Yapay Zeka Boyutu:</RWAI_ModelSize><RWAI_ModelMedium>Orta (8GB)</RWAI_ModelMedium><RWAI_ModelSmall>Küçük (4GB)</RWAI_ModelSmall><RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini><RWAI_ModelCustom>Özel (Gelişmiş)</RWAI_ModelCustom></LanguageData>
+Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini dileriz!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Güncellemeleri Otomatik Olarak Kontrol Et:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>Yapay Zeka Boyutu:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Büyük (20 GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Orta (8GB)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Küçük (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Özel (Gelişmiş)</RWAI_ModelCustom>
+    <RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online>
+    <RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy>
+    <RWAI_Error>Yapay Zeka Sunucu Hatası</RWAI_Error>
+    <RWAI_Offline>AI Sunucusu Çevrimdışı</RWAI_Offline>
+    <RWAI_Reset>Bu, sorunları çözmek için AI dosyalarını silip yeniden indirerek deneme yapacak.</RWAI_Reset>
+</LanguageData>

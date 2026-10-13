@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>Добро пожаловать в RimWorldAI!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>Добро пожаловать в RimWorldAI!
 
 Вы скачали мод, теперь давайте запустим ИИ! Нажмите "Продолжить", чтобы скачать необходимые файлы ИИ в фоновом режиме. Это может занять некоторое время, так как размер ИИ, в зависимости от выбранного объема, составляет от 2 до 8 ГБ - спасибо за ваше терпение!
 
@@ -9,4 +10,17 @@
 
 Включите автоматические обновления, чтобы без усилий поддерживать ваш ИИ в отличном состоянии, обеспечивая вас самыми лучшими и новейшими функциями.
 
-Счастливого рассказывания историй и пусть ваша колония процветает!</RWAI_Welcome><RWAI_AutoUpdate>Проверять обновления автоматически:</RWAI_AutoUpdate><RWAI_Online>Сервер ИИ в сети</RWAI_Online><RWAI_Busy>Сервер ИИ занят</RWAI_Busy><RWAI_Error>Ошибка сервера ИИ</RWAI_Error><RWAI_Offline>Сервер ИИ недоступен</RWAI_Offline><RWAI_Reset>Это попытается исправить проблемы, удалив и повторно загрузив файлы ИИ.</RWAI_Reset><RWAI_ModelSize>Размер ИИ:</RWAI_ModelSize><RWAI_ModelMedium>Средний (8 ГБ)</RWAI_ModelMedium><RWAI_ModelSmall>Маленький (4 ГБ)</RWAI_ModelSmall><RWAI_ModelMini>Мини (2 ГБ)</RWAI_ModelMini><RWAI_ModelCustom>Пользовательский (Расширенный)</RWAI_ModelCustom></LanguageData>
+Счастливого рассказывания историй и пусть ваша колония процветает!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Проверять обновления автоматически:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>Размер ИИ:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Большой (20 ГБ)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Средний (8 ГБ)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Маленький (4 ГБ)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Мини (2 ГБ)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Пользовательский (Расширенный)</RWAI_ModelCustom>
+    <RWAI_Online>Сервер ИИ в сети</RWAI_Online>
+    <RWAI_Busy>Сервер ИИ занят</RWAI_Busy>
+    <RWAI_Error>Ошибка сервера ИИ</RWAI_Error>
+    <RWAI_Offline>Сервер ИИ недоступен</RWAI_Offline>
+    <RWAI_Reset>Это попытается исправить проблемы, удалив и повторно загрузив файлы ИИ.</RWAI_Reset>
+</LanguageData>

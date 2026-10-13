@@ -41,7 +41,8 @@ public class RuntimeLayoutTests : IDisposable
         WriteModel(RuntimeCatalog.Mini);
         Assert.True(_layout.IsComplete(RuntimeCatalog.Mini));
         Assert.False(_layout.IsComplete(RuntimeCatalog.Medium));
-        Assert.False(_layout.IsComplete(RuntimeCatalog.MiniChina));
+        Assert.False(_layout.IsComplete(RuntimeCatalog.Small));
+        Assert.False(_layout.IsComplete(RuntimeCatalog.Large));
     }
 
     [Fact]

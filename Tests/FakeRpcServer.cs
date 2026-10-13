@@ -1,0 +1,169 @@
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+
+namespace AICore.Tests;
+
+// A scriptable newline-delimited JSON-RPC server on loopback TCP. Handlers return the raw JSON of the
+// result, or throw RpcFailure to answer with an error object.
+internal sealed class FakeRpcServer : IAsyncDisposable
+{
+    public sealed class RpcFailure(int code, string message) : Exception(message)
+    {
+        public int Code { get; } = code;
+    }
+
+    public sealed record Received(string Method, long? Id, JsonElement? Params);
+
+    private readonly TcpListener _listener;
+    private readonly Func<Received, Task<string>> _handle;
+    private readonly CancellationTokenSource _lifetime = new();
+    private readonly List<Task> _clients = [];
+    private readonly Lock _clientsLock = new();
+
+    public List<Received> Requests { get; } = [];
+    public List<long> Cancelled { get; } = [];
+    public int Connections { get; private set; }
+    public TaskCompletionSource FirstClientConnected { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    public StreamWriter? Writer { get; private set; }
+
+    private FakeRpcServer(TcpListener listener, Func<Received, Task<string>> handle)
+    {
+        _listener = listener;
+        _handle = handle;
+    }
+
+    public RpcEndpoint.Tcp Endpoint => new("127.0.0.1", ((IPEndPoint)_listener.LocalEndpoint).Port);
+
+    public static FakeRpcServer Start(Func<Received, Task<string>> handle, int port = 0)
+    {
+        var listener = new TcpListener(IPAddress.Loopback, port);
+        listener.Start();
+        var server = new FakeRpcServer(listener, handle);
+        _ = Task.Run(server.AcceptLoopAsync);
+        return server;
+    }
+
+    // A free port nobody listens on yet, for connect-retry tests.
+    public static RpcEndpoint.Tcp FreeEndpoint()
+    {
+        var probe = new TcpListener(IPAddress.Loopback, 0);
+        probe.Start();
+        var port = ((IPEndPoint)probe.LocalEndpoint).Port;
+        probe.Stop();
+        return new RpcEndpoint.Tcp("127.0.0.1", port);
+    }
+
+    public static string Json<T>(T value) => JsonSerializer.Serialize(value);
+
+    // Answers hello/ping/shutdown the way the real server does; art_description echoes with a fixed title.
+    public static Task<string> Standard(Received request, bool ready = true) => Task.FromResult(request.Method switch
+    {
+        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini" }),
+        "ping" => Json(new { ready }),
+        "shutdown" => "{}",
+        "art_description" => Json(new
+        {
+            thing_hash = request.Params!.Value.GetProperty("thing_hash").GetInt32(),
+            xml_def = request.Params.Value.GetProperty("xml_def").GetString(),
+            title = "Named",
+            description = "Story in language " + request.Params.Value.GetProperty("language").GetInt32(),
+        }),
+        _ => throw new RpcFailure(-32601, "unknown method " + request.Method),
+    });
+
+    private async Task AcceptLoopAsync()
+    {
+        try
+        {
+            while (!_lifetime.IsCancellationRequested)
+            {
+                var client = await _listener.AcceptTcpClientAsync(_lifetime.Token);
+                Connections++;
+                _ = FirstClientConnected.TrySetResult();
+                var task = Task.Run(() => ServeAsync(client));
+                lock (_clientsLock) _clients.Add(task);
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (ObjectDisposedException) { }
+    }
+
+    private async Task ServeAsync(TcpClient client)
+    {
+        using (client)
+        {
+            var stream = client.GetStream();
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            var writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = true };
+            Writer = writer;
+            var writeLock = new SemaphoreSlim(1, 1);
+            try
+            {
+                while (await reader.ReadLineAsync(_lifetime.Token) is { } line)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    using var doc = JsonDocument.Parse(line);
+                    var root = doc.RootElement;
+                    var method = root.GetProperty("method").GetString()!;
+                    long? id = root.TryGetProperty("id", out var idEl) ? idEl.GetInt64() : null;
+                    JsonElement? parameters = root.TryGetProperty("params", out var p) ? p.Clone() : null;
+                    var received = new Received(method, id, parameters);
+
+                    if (method == "$/cancelRequest")
+                    {
+                        Cancelled.Add(parameters!.Value.GetProperty("id").GetInt64());
+                        continue;
+                    }
+                    Requests.Add(received);
+                    if (id is null) continue;
+
+                    _ = Task.Run(async () =>
+                    {
+                        string response;
+                        try
+                        {
+                            var result = await _handle(received);
+                            response = $"{{\"jsonrpc\":\"2.0\",\"id\":{id},\"result\":{result}}}";
+                        }
+                        catch (RpcFailure f)
+                        {
+                            response = $"{{\"jsonrpc\":\"2.0\",\"id\":{id},\"error\":{{\"code\":{f.Code},\"message\":{Json(f.Message)}}}}}";
+                        }
+                        catch (OperationCanceledException)
+                        {
+                            response = $"{{\"jsonrpc\":\"2.0\",\"id\":{id},\"error\":{{\"code\":-32800,\"message\":\"cancelled\"}}}}";
+                        }
+                        await writeLock.WaitAsync();
+                        try
+                        {
+                            await writer.WriteLineAsync(response);
+                        }
+                        catch (IOException) { }
+                        finally
+                        {
+                            writeLock.Release();
+                        }
+                    });
+                }
+            }
+            catch (OperationCanceledException) { }
+            catch (IOException) { }
+        }
+    }
+
+    private bool _disposed;
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        await _lifetime.CancelAsync();
+        _listener.Stop();
+        Task[] clients;
+        lock (_clientsLock) clients = [.. _clients];
+        await Task.WhenAll(clients.Select(t => t.ContinueWith(_ => { }, TaskScheduler.Default)));
+        _lifetime.Dispose();
+    }
+}

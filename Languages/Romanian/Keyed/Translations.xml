@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>Bine ați venit la RimWorldAI!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>Bine ați venit la RimWorldAI!
 
 Ați descărcat mod-ul, acum să facem AI-ul să funcționeze! „Continuă” va descărca fișierele necesare AI-ului în fundal. Acest proces poate dura ceva timp, deoarece AI-ul, în funcție de dimensiunea selectată, are între 2 și 8 GB - mulțumim pentru răbdare!
 
@@ -9,4 +10,17 @@ Preferi să verifici actualizările pe cont propriu? Pur și simplu accesați se
 
 Activează actualizările automate pentru a menține AI-ul mereu la zi, asigurându-te că ai întotdeauna cele mai bune și mai recente funcționalități.
 
-Povești fericite și să înflorească colonia voastră!</RWAI_Welcome><RWAI_AutoUpdate>Verifică automat pentru actualizări:</RWAI_AutoUpdate><RWAI_Online>Server AI Online</RWAI_Online><RWAI_Busy>Server AI ocupat</RWAI_Busy><RWAI_Error>Eroare server AI</RWAI_Error><RWAI_Offline>Serverul AI nu este disponibil.</RWAI_Offline><RWAI_Reset>Aceasta va încerca să remedieze problemele prin ștergerea și descărcarea din nou a fișierelor AI.</RWAI_Reset><RWAI_ModelSize>Dimensiune AI:</RWAI_ModelSize><RWAI_ModelMedium>Medie (8GB)</RWAI_ModelMedium><RWAI_ModelSmall>Mic (4GB)</RWAI_ModelSmall><RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini><RWAI_ModelCustom>Personalizat (Avansat)</RWAI_ModelCustom></LanguageData>
+Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Verifică automat pentru actualizări:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>Dimensiune AI:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Mare (20 GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Medie (8GB)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Mic (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Personalizat (Avansat)</RWAI_ModelCustom>
+    <RWAI_Online>Server AI Online</RWAI_Online>
+    <RWAI_Busy>Server AI ocupat</RWAI_Busy>
+    <RWAI_Error>Eroare server AI</RWAI_Error>
+    <RWAI_Offline>Serverul AI nu este disponibil.</RWAI_Offline>
+    <RWAI_Reset>Aceasta va încerca să remedieze problemele prin ștergerea și descărcarea din nou a fișierelor AI.</RWAI_Reset>
+</LanguageData>

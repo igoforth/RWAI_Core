@@ -10,10 +10,8 @@ public static class StatusChip
     private const float IconSize = 11f;
     private const float IconPadding = 10f;
 
-    // Wider while Busy so the percentage fits.
-    public static Vector2 Size => new(
-        UpdateServerStatus.serverStatusEnum == ServerManager.ServerStatus.Busy ? 180f : 160f,
-        Height);
+    // Wider only while a download percentage is part of the text.
+    public static Vector2 Size => new(UpdateServerStatus.showsProgress ? 180f : 160f, Height);
 
     public static void Draw(Rect rect, float backgroundAlpha)
     {

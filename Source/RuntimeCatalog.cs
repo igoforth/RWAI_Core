@@ -6,7 +6,20 @@ namespace AICore;
 // start, like Python's re.match, and the first matching asset of the latest release wins.
 public sealed record ReleaseAsset(string Repo, Regex NamePattern, string FileName, long ExpectedBytes);
 
-public sealed record ModelSpec(Uri Url, string FileName, AICoreSettings.ModelSize Size, long ExpectedBytes);
+public enum ModelHub
+{
+    HuggingFace,
+    ModelScope,
+}
+
+// A GGUF published under the same repo and file name on HuggingFace and on ModelScope; Hub picks which
+// one Url points at. Every pick is a vision model, so the mmproj-*.gguf sidecars are never downloaded.
+public sealed record ModelSpec(string Repo, string FileName, AICoreSettings.ModelSize Size, long ExpectedBytes, ModelHub Hub = ModelHub.HuggingFace)
+{
+    public Uri HuggingFaceUrl => new($"https://huggingface.co/{Repo}/resolve/main/{FileName}");
+    public Uri ModelScopeUrl => new($"https://modelscope.cn/api/v1/models/{Repo}/repo?Revision=master&FilePath={FileName}");
+    public Uri Url => Hub == ModelHub.ModelScope ? ModelScopeUrl : HuggingFaceUrl;
+}
 
 // Everything the mod downloads into the RWAI runtime directory, with the sizes used for progress
 // estimates until Content-Length is known.
@@ -36,45 +49,52 @@ public static class RuntimeCatalog
 
     public const string VersionFileName = ".version";
 
+    // Tiers by the GPU memory they need at an 8k context: file size plus KV cache plus about half a
+    // gigabyte. Qwen3.5 covers 100+ languages; the large tier is a mixture-of-experts Gemma 4 with
+    // 3.8B active parameters, so it runs faster than its file size suggests.
     public static readonly ModelSpec Mini = new(
-        new Uri("https://huggingface.co/bartowski/Phi-3-mini-4k-instruct-v0.3-GGUF/resolve/main/Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf"),
-        "Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf",
+        "unsloth/Qwen3.5-2B-GGUF",
+        "Qwen3.5-2B-Q4_K_M.gguf",
         AICoreSettings.ModelSize.MINI,
-        2_390_000_000);
+        1_280_835_840);
 
-    // HuggingFace is unreachable from mainland China; ModelScope mirrors the mini model only.
-    public static readonly ModelSpec MiniChina = new(
-        new Uri("https://modelscope.cn/api/v1/models/OllmOne/Phi-3-mini-4k-instruct-gguf/repo?Revision=master&FilePath=Phi-3-mini-4k-instruct-q4.gguf"),
-        "Phi-3-mini-4k-instruct-q4.gguf",
-        AICoreSettings.ModelSize.MINI,
-        2_320_000_000);
-
-    // There is no Phi-3-small GGUF, so the small tier is a heavily quantized medium.
     public static readonly ModelSpec Small = new(
-        new Uri("https://huggingface.co/bartowski/Phi-3-medium-128k-instruct-GGUF/resolve/main/Phi-3-medium-128k-instruct-IQ2_XS.gguf"),
-        "Phi-3-medium-128k-instruct-IQ2_XS.gguf",
+        "unsloth/Qwen3.5-4B-GGUF",
+        "Qwen3.5-4B-Q4_K_M.gguf",
         AICoreSettings.ModelSize.SMALL,
-        4_130_000_000);
+        2_740_937_888);
 
     public static readonly ModelSpec Medium = new(
-        new Uri("https://huggingface.co/bartowski/Phi-3-medium-128k-instruct-GGUF/resolve/main/Phi-3-medium-128k-instruct-Q4_K_M.gguf"),
-        "Phi-3-medium-128k-instruct-Q4_K_M.gguf",
+        "unsloth/Qwen3.5-9B-GGUF",
+        "Qwen3.5-9B-Q4_K_M.gguf",
         AICoreSettings.ModelSize.MEDIUM,
-        8_570_000_000);
+        5_680_522_464);
+
+    public static readonly ModelSpec Large = new(
+        "google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
+        "gemma-4-26B_q4_0-it.gguf",
+        AICoreSettings.ModelSize.LARGE,
+        14_439_363_584);
 
     public static bool UsesChineseDomains(SupportedLanguage language) =>
         language is SupportedLanguage.ChineseSimplified or SupportedLanguage.ChineseTraditional;
 
-    // Chinese-language players always get the ModelScope mini model; everyone else gets the tier they
-    // chose. CUSTOM downloads the mini model so a working runtime exists until a custom file is dropped in.
+    // HuggingFace is unreachable from mainland China, so Chinese UI languages download the same file from
+    // ModelScope. CUSTOM downloads the mini model so a working runtime exists until a custom file is dropped in.
     public static ModelSpec SelectModel(AICoreSettings.ModelSize size, bool useChineseDomains)
     {
-        if (useChineseDomains) return MiniChina;
-        return size switch
+        var model = size switch
         {
+            AICoreSettings.ModelSize.LARGE => Large,
             AICoreSettings.ModelSize.MEDIUM => Medium,
             AICoreSettings.ModelSize.SMALL => Small,
             _ => Mini,
         };
+        return useChineseDomains ? model with { Hub = ModelHub.ModelScope } : model;
     }
+
+    // The file the server loads for a tier. CUSTOM returns null: the server then takes the largest .gguf
+    // under models/, which is whatever the player dropped in.
+    public static string? ModelFileFor(AICoreSettings.ModelSize size) =>
+        size == AICoreSettings.ModelSize.CUSTOM ? null : SelectModel(size, useChineseDomains: false).FileName;
 }

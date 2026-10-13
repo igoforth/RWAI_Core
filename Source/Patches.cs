@@ -16,8 +16,7 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
     public static bool ShowWelcome => showWelcome;
     private static bool autoUpdate = AICoreMod.Settings != null && AICoreMod.Settings.AutoUpdateCheck;
     private static AICoreSettings.ModelSize activeModelSize = AICoreMod.Settings != null ? AICoreMod.Settings.ActiveModelSize : AICoreSettings.ModelSize.MINI;
-    private static IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
-    private static SupportedLanguage activeLanguage = UpdateLanguage.activeLanguage;
+    private static readonly IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
     private static bool showWelcome;
     private static bool userOverride; // one-time decision per session if !isConfigured
     private static Texture2D Banner;
@@ -60,13 +59,6 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
         // only show the welcome message if required files are missing or corrupted
         showWelcome = !BootstrapTool.IsConfigured;
         if (!showWelcome) return;
-
-        // update any needed fields
-        if (activeLanguage != UpdateLanguage.activeLanguage)
-        {
-            activeLanguage = UpdateLanguage.activeLanguage;
-            availableTiers = ModelTiers.AvailableNow();
-        }
 
         var background = new Color(0f, 0f, 0f, 0.8f);
         var screen = new Vector2(UI.screenWidth, UI.screenHeight);
@@ -147,12 +139,14 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
 
         if (Widgets.ButtonText(buttonRectContinue, "Continue"))
         {
-            // when Continue is pressed, Enabled is set to true
-
             AICoreMod.Settings.AutoUpdateCheck = autoUpdate;
             AICoreMod.Settings.ActiveModelSize = activeModelSize;
             AICoreMod.Settings.Enabled = true;
             AICoreMod.Settings.Write();
+
+            // Continue means "install": start the bootstrap directly rather than through the Enabled
+            // setter, which only reacts to a change and is a no-op when Enabled was already saved as true.
+            BootstrapTool.UpdateRunningState(true);
 
             // Dismiss dialog
             userOverride = true;

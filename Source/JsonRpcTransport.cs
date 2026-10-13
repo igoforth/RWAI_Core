@@ -1,0 +1,214 @@
+using System.Diagnostics;
+using System.Net.Sockets;
+
+namespace AICore;
+
+// The mod's side of the server protocol: connect (retrying while the server is still starting),
+// shake hands, forward jobs, keep a heartbeat going, and ask the server to shut down.
+public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion, JsonRpcTransport.Options? options = null) : IJobTransport
+{
+    public const int ProtocolVersion = 1;
+
+    public sealed record Options(TimeSpan ConnectTimeout, TimeSpan ConnectRetry, TimeSpan HeartbeatInterval, TimeSpan RequestTimeout)
+    {
+        public static Options Default { get; } = new(TimeSpan.FromSeconds(30), TimeSpan.FromMilliseconds(500), TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10));
+    }
+
+    private readonly Options _options = options ?? Options.Default;
+    private readonly Lock _gate = new();
+    private JsonRpcConnection? _connection;
+    private CancellationTokenSource? _heartbeat;
+    private bool _ready;
+
+    public RpcEndpoint Endpoint { get; } = endpoint;
+
+    public HelloResult? Server { get; private set; }
+
+    public bool IsConnected => _connection?.IsOpen == true;
+
+    // True once the server reports llamafile healthy; jobs sent before that wait on the server side.
+    public bool Ready
+    {
+        get => _ready;
+        private set
+        {
+            if (_ready == value) return;
+            _ready = value;
+            ReadyChanged?.Invoke(value);
+        }
+    }
+
+    // Called on the thread pool whenever Ready flips.
+    public Action<bool>? ReadyChanged { get; set; }
+
+    // Called once when the connection is lost outside of DisconnectAsync.
+    public Action<Exception>? Faulted { get; set; }
+
+#pragma warning disable CA2000 // the connection is disposed in the finally unless ownership passed to the transport; the analyzer does not follow awaited DisposeAsync
+    public async Task ConnectAsync(CancellationToken token)
+    {
+        if (IsConnected) return;
+
+        JsonRpcConnection? connection = await ConnectWithRetryAsync(token).ConfigureAwait(false);
+        try
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+            timeout.CancelAfter(_options.RequestTimeout);
+            var hello = await connection.InvokeAsync(
+                "hello",
+                new HelloParams(ProtocolVersion, clientVersion),
+                RpcJsonContext.Default.HelloParams,
+                RpcJsonContext.Default.HelloResult,
+                timeout.Token).ConfigureAwait(false);
+            if (hello.ProtocolVersion != ProtocolVersion)
+                throw new JsonRpcException(-32602, $"server speaks protocol {hello.ProtocolVersion}, this client speaks {ProtocolVersion}");
+
+            var heartbeat = new CancellationTokenSource();
+            var live = connection;
+            lock (_gate)
+            {
+                _connection = live;
+                Server = hello;
+                _heartbeat = heartbeat;
+            }
+            connection = null; // owned by the transport now
+            _ = Task.Run(() => HeartbeatAsync(live, heartbeat.Token), CancellationToken.None);
+            Ready = hello.Ready;
+        }
+        finally
+        {
+            if (connection is not null)
+                await connection.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+#pragma warning restore CA2000
+
+    // The server binds its socket a moment after launch; keep trying until it does or the timeout passes.
+    private async Task<JsonRpcConnection> ConnectWithRetryAsync(CancellationToken token)
+    {
+        var deadline = Stopwatch.StartNew();
+        while (true)
+        {
+            token.ThrowIfCancellationRequested();
+            try
+            {
+                return await JsonRpcConnection.ConnectAsync(Endpoint, token).ConfigureAwait(false);
+            }
+            catch (SocketException) when (deadline.Elapsed < _options.ConnectTimeout)
+            {
+                await Task.Delay(_options.ConnectRetry, token).ConfigureAwait(false);
+            }
+        }
+    }
+
+    public async Task DisconnectAsync()
+    {
+        JsonRpcConnection? connection;
+        CancellationTokenSource? heartbeat;
+        lock (_gate)
+        {
+            connection = _connection;
+            heartbeat = _heartbeat;
+            _connection = null;
+            _heartbeat = null;
+            Server = null;
+        }
+        Ready = false;
+        if (heartbeat is not null)
+        {
+            await heartbeat.CancelAsync().ConfigureAwait(false);
+            heartbeat.Dispose();
+        }
+        if (connection is not null)
+            await connection.DisposeAsync().ConfigureAwait(false);
+    }
+
+    public async Task<JobResponse> SendAsync(JobRequest request, CancellationToken token)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        var connection = _connection ?? throw new InvalidOperationException("transport is not connected");
+        var clock = Stopwatch.StartNew();
+
+        if (request.ArtDescription is { } job)
+        {
+            var wire = await connection.InvokeAsync(
+                "art_description",
+                new ArtDescriptionParams(job.ThingHash, job.XmlDef, job.Title, job.Description, request.Language),
+                RpcJsonContext.Default.ArtDescriptionParams,
+                RpcJsonContext.Default.ArtDescriptionWireResult,
+                token).ConfigureAwait(false);
+            return new JobResponse
+            {
+                JobId = request.JobId,
+                Language = request.Language,
+                Duration = clock.Elapsed,
+                ArtDescription = new ArtDescriptionResult(wire.ThingHash, wire.XmlDef, wire.Title, wire.Description),
+            };
+        }
+
+        throw new ArgumentException("job request carries no payload", nameof(request));
+    }
+
+    // Asks the server to exit on its own; the caller still owns the process and falls back to signals.
+    public async Task<bool> ShutdownServerAsync(TimeSpan timeout)
+    {
+        var connection = _connection;
+        if (connection is null || !connection.IsOpen) return false;
+        try
+        {
+            using var cts = new CancellationTokenSource(timeout);
+            _ = await connection.InvokeAsync("shutdown", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.EmptyResult, cts.Token).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or JsonRpcException or IOException or InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
+    private async Task HeartbeatAsync(JsonRpcConnection connection, CancellationToken token)
+    {
+        try
+        {
+            while (!token.IsCancellationRequested)
+            {
+                await Task.Delay(_options.HeartbeatInterval, token).ConfigureAwait(false);
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+                timeout.CancelAfter(_options.RequestTimeout);
+                var ping = await connection.InvokeAsync("ping", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.PingResult, timeout.Token).ConfigureAwait(false);
+                Ready = ping.Ready;
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // disconnecting
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or IOException or JsonRpcException or InvalidOperationException or ObjectDisposedException)
+        {
+            await FaultAsync(connection, ex).ConfigureAwait(false);
+        }
+    }
+
+    private async Task FaultAsync(JsonRpcConnection connection, Exception cause)
+    {
+        bool mine;
+        lock (_gate)
+        {
+            mine = ReferenceEquals(_connection, connection);
+            if (mine)
+            {
+                _connection = null;
+                _heartbeat?.Dispose();
+                _heartbeat = null;
+                Server = null;
+            }
+        }
+        if (!mine) return;
+        Ready = false;
+        await connection.DisposeAsync().ConfigureAwait(false);
+        Faulted?.Invoke(cause);
+    }
+
+    public async ValueTask DisposeAsync() => await DisconnectAsync().ConfigureAwait(false);
+}

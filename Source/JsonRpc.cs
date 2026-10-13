@@ -1,0 +1,328 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
+
+namespace AICore;
+
+// Where the server listens: a Unix domain socket on Linux and macOS, localhost TCP on Windows.
+public abstract record RpcEndpoint
+{
+    public sealed record Unix(string Path) : RpcEndpoint
+    {
+        public override string ToString() => "unix:" + Path;
+    }
+
+    public sealed record Tcp(string Host, int Port) : RpcEndpoint
+    {
+        public override string ToString() => $"tcp:{Host}:{Port}";
+    }
+
+    public static RpcEndpoint Parse(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        if (text.StartsWith("unix:", StringComparison.Ordinal) && text.Length > 5)
+            return new Unix(text[5..]);
+        if (text.StartsWith("tcp:", StringComparison.Ordinal))
+        {
+            var rest = text[4..];
+            var colon = rest.LastIndexOf(':');
+            if (colon > 0 && int.TryParse(rest[(colon + 1)..], NumberStyles.Integer, CultureInfo.InvariantCulture, out var port))
+                return new Tcp(rest[..colon], port);
+        }
+        throw new FormatException($"unsupported rpc endpoint: {text}");
+    }
+}
+
+#pragma warning disable CA1032 // always constructed from a wire error: code and message are mandatory
+public sealed class JsonRpcException(int code, string message, JsonElement? errorData = null) : Exception(message)
+{
+    public const int RequestCancelled = -32800;
+    public int Code { get; } = code;
+    public JsonElement? ErrorData { get; } = errorData;
+}
+#pragma warning restore CA1032
+
+// A newline-delimited JSON-RPC 2.0 client: one JSON object per line, requests correlated by id,
+// cancellation forwarded as a "$/cancelRequest" notification. Owns the socket.
+public sealed class JsonRpcConnection : IAsyncDisposable
+{
+    private readonly Stream _stream;
+    private readonly StreamReader _reader;
+    private readonly SemaphoreSlim _writeLock = new(1, 1);
+    private readonly ConcurrentDictionary<long, Pending> _pending = new();
+    private readonly CancellationTokenSource _lifetime = new();
+    private readonly TaskCompletionSource _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly Task _readLoop;
+    private long _nextId;
+
+    private JsonRpcConnection(Stream stream)
+    {
+        _stream = stream;
+        _reader = new StreamReader(stream, new UTF8Encoding(false), detectEncodingFromByteOrderMarks: false, bufferSize: 1 << 16);
+        _readLoop = Task.Run(ReadLoopAsync);
+    }
+
+    // Completes when the server closes the connection or the read loop fails; faulted with the cause.
+    public Task Closed => _closed.Task;
+
+    public bool IsOpen => !_closed.Task.IsCompleted && !_lifetime.IsCancellationRequested;
+
+    public static async Task<JsonRpcConnection> ConnectAsync(RpcEndpoint endpoint, CancellationToken token)
+    {
+        ArgumentNullException.ThrowIfNull(endpoint);
+        Socket? socket = null;
+        try
+        {
+            switch (endpoint)
+            {
+                case RpcEndpoint.Unix unix:
+                    socket = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
+                    await socket.ConnectAsync(new UnixDomainSocketEndPoint(unix.Path), token).ConfigureAwait(false);
+                    break;
+                case RpcEndpoint.Tcp tcp:
+                    socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+                    await socket.ConnectAsync(IPAddress.Parse(tcp.Host), tcp.Port, token).ConfigureAwait(false);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(endpoint));
+            }
+            var stream = new NetworkStream(socket, ownsSocket: true);
+            socket = null; // the stream owns it now
+            return new JsonRpcConnection(stream);
+        }
+        finally
+        {
+            socket?.Dispose();
+        }
+    }
+
+    // For tests and in-process servers: any duplex stream.
+    public static JsonRpcConnection Attach(Stream stream)
+    {
+        ArgumentNullException.ThrowIfNull(stream);
+        return new JsonRpcConnection(stream);
+    }
+
+    public async Task<TResult> InvokeAsync<TParams, TResult>(
+        string method,
+        TParams parameters,
+        JsonTypeInfo<TParams> paramsInfo,
+        JsonTypeInfo<TResult> resultInfo,
+        CancellationToken token)
+    {
+        ArgumentNullException.ThrowIfNull(method);
+        ArgumentNullException.ThrowIfNull(resultInfo);
+        if (!IsOpen) throw new InvalidOperationException("connection is closed");
+
+        var id = Interlocked.Increment(ref _nextId);
+        var pending = new Pending();
+        _pending[id] = pending;
+
+        try
+        {
+            await WriteAsync(writer =>
+            {
+                writer.WriteStartObject();
+                writer.WriteString("jsonrpc", "2.0");
+                writer.WriteNumber("id", id);
+                writer.WriteString("method", method);
+                if (parameters is not null)
+                {
+                    writer.WritePropertyName("params");
+                    JsonSerializer.Serialize(writer, parameters, paramsInfo);
+                }
+                writer.WriteEndObject();
+            }, token).ConfigureAwait(false);
+
+            using var registration = token.Register(() =>
+            {
+                _ = SendCancelAsync(id);
+                pending.Completion.TrySetCanceled(token);
+            });
+
+            var result = await pending.Completion.Task.ConfigureAwait(false);
+            return result.ValueKind == JsonValueKind.Undefined
+                ? throw new JsonRpcException(-32603, "response carried no result")
+                : JsonSerializer.Deserialize(result, resultInfo)
+                    ?? throw new JsonRpcException(-32603, "response result was null");
+        }
+        finally
+        {
+            _ = _pending.TryRemove(id, out _);
+        }
+    }
+
+    public Task NotifyAsync<TParams>(string method, TParams parameters, JsonTypeInfo<TParams> paramsInfo, CancellationToken token)
+    {
+        ArgumentNullException.ThrowIfNull(method);
+        return WriteAsync(writer =>
+        {
+            writer.WriteStartObject();
+            writer.WriteString("jsonrpc", "2.0");
+            writer.WriteString("method", method);
+            if (parameters is not null)
+            {
+                writer.WritePropertyName("params");
+                JsonSerializer.Serialize(writer, parameters, paramsInfo);
+            }
+            writer.WriteEndObject();
+        }, token);
+    }
+
+    private async Task SendCancelAsync(long id)
+    {
+        try
+        {
+            await NotifyAsync("$/cancelRequest", new CancelParams(id), RpcJsonContext.Default.CancelParams, CancellationToken.None).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException or SocketException)
+        {
+            // the connection is going away; the server will drop the request with it
+        }
+    }
+
+    private async Task WriteAsync(Action<Utf8JsonWriter> write, CancellationToken token)
+    {
+        using var buffer = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(buffer))
+        {
+            write(writer);
+        }
+        buffer.WriteByte((byte)'\n');
+
+        await _writeLock.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            await _stream.WriteAsync(buffer.GetBuffer().AsMemory(0, (int)buffer.Length), token).ConfigureAwait(false);
+            await _stream.FlushAsync(token).ConfigureAwait(false);
+        }
+        finally
+        {
+            _ = _writeLock.Release();
+        }
+    }
+
+    private async Task ReadLoopAsync()
+    {
+        Exception? cause = null;
+        try
+        {
+            while (!_lifetime.IsCancellationRequested)
+            {
+                var line = await _reader.ReadLineAsync(_lifetime.Token).ConfigureAwait(false);
+                if (line is null) break;
+                if (string.IsNullOrWhiteSpace(line)) continue;
+                Dispatch(line);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // disposed
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException or SocketException)
+        {
+            cause = ex;
+        }
+        finally
+        {
+            var closed = cause ?? new IOException("connection closed");
+            foreach (var (id, pending) in _pending)
+            {
+                _ = pending.Completion.TrySetException(closed);
+                _ = _pending.TryRemove(id, out _);
+            }
+            if (cause is null) _ = _closed.TrySetResult();
+            else _ = _closed.TrySetException(cause);
+        }
+    }
+
+    private void Dispatch(string line)
+    {
+        JsonDocument document;
+        try
+        {
+            document = JsonDocument.Parse(line);
+        }
+        catch (JsonException)
+        {
+            return; // not ours to answer; a malformed line from the server is ignored
+        }
+
+        using (document)
+        {
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object) return;
+            if (!root.TryGetProperty("id", out var idElement) || !idElement.TryGetInt64(out var id)) return;
+            if (!_pending.TryGetValue(id, out var pending)) return;
+
+            if (root.TryGetProperty("error", out var error))
+            {
+                var code = error.TryGetProperty("code", out var c) && c.TryGetInt32(out var ci) ? ci : -32603;
+                var message = error.TryGetProperty("message", out var m) ? m.GetString() ?? "" : "";
+                var data = error.TryGetProperty("data", out var d) ? d.Clone() : (JsonElement?)null;
+                _ = pending.Completion.TrySetException(new JsonRpcException(code, message, data));
+            }
+            else if (root.TryGetProperty("result", out var result))
+            {
+                _ = pending.Completion.TrySetResult(result.Clone());
+            }
+            else
+            {
+                _ = pending.Completion.TrySetResult(default);
+            }
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (!_lifetime.IsCancellationRequested) await _lifetime.CancelAsync().ConfigureAwait(false);
+        _stream.Dispose();
+        try
+        {
+            await _readLoop.ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is IOException or ObjectDisposedException or OperationCanceledException)
+        {
+            // closing
+        }
+        _reader.Dispose();
+        _writeLock.Dispose();
+        _lifetime.Dispose();
+    }
+
+    private sealed class Pending
+    {
+        public TaskCompletionSource<JsonElement> Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    }
+}
+
+// Wire shapes. Property names are snake_case on the wire; SupportedLanguage travels as its number,
+// which matches the server's enum order.
+public sealed record CancelParams(long Id);
+
+public sealed record HelloParams(int ProtocolVersion, string ClientVersion);
+
+public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize);
+
+public sealed record PingResult(bool Ready);
+
+public sealed record EmptyResult;
+
+public sealed record ArtDescriptionParams(int ThingHash, string XmlDef, string Title, string Description, SupportedLanguage Language);
+
+public sealed record ArtDescriptionWireResult(int ThingHash, string XmlDef, string Title, string Description);
+
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
+[JsonSerializable(typeof(CancelParams))]
+[JsonSerializable(typeof(HelloParams))]
+[JsonSerializable(typeof(HelloResult))]
+[JsonSerializable(typeof(PingResult))]
+[JsonSerializable(typeof(EmptyResult))]
+[JsonSerializable(typeof(ArtDescriptionParams))]
+[JsonSerializable(typeof(ArtDescriptionWireResult))]
+public sealed partial class RpcJsonContext : JsonSerializerContext;

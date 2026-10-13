@@ -33,6 +33,7 @@ public static class BootstrapTool
     public static int VRAM;
     internal static SemanticVersion ServerVersion => serverVersion ?? SemanticVersion.Parse("0.1.0-alpha");
     internal static RuntimeLayout? Layout => layout;
+    internal static bool IsBootstrapping => Volatile.Read(ref bootstrapping) == 1;
     private static readonly TimeSpan updateCheckTimeout = TimeSpan.FromSeconds(15);
     private static readonly HttpClient http = CreateHttpClient();
     private static readonly GitHubReleaseClient releases = new(http);
@@ -82,8 +83,7 @@ public static class BootstrapTool
             // Stop only if the bootstrap is ongoing
             if (Running) Stop();
 
-            // Stop client and server
-            JobClient.UpdateRunningState(false);
+            // Stop the server (and with it the job client)
             ServerManager.UpdateRunningState(false);
 
             // DELETE RUNTIME FOLDER
@@ -125,8 +125,7 @@ public static class BootstrapTool
             onQuit.Dispose();
             onQuit = new CancellationTokenSource();
 
-            // Turn off client and server so they don't interrupt update
-            JobClient.UpdateRunningState(false);
+            // Turn off the server (and with it the job client) so it does not interrupt the update
             ServerManager.UpdateRunningState(false);
 
             Run(onQuit.Token);
@@ -198,8 +197,6 @@ public static class BootstrapTool
         }
         finally
         {
-            if (ServerManager.currentServerStatusEnum == ServerManager.ServerStatus.Busy)
-                ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
             Volatile.Write(ref bootstrapping, 0);
         }
     }
@@ -212,7 +209,6 @@ public static class BootstrapTool
         if (!update && isConfigured == true)
         {
             ServerManager.UpdateRunningState(AICoreMod.Settings!.Enabled);
-            await AICoreMod.Client.UpdateRunningStateAsync(AICoreMod.Settings!.Enabled).ConfigureAwait(false);
             return;
         }
 
@@ -237,10 +233,7 @@ public static class BootstrapTool
 
         // Re-check the layout so a download that completed but left something missing still refuses to start.
         if (AICoreMod.Settings.Enabled && (isConfigured = CheckConfigured()) == true)
-        {
             ServerManager.UpdateRunningState(AICoreMod.Settings.Enabled);
-            await AICoreMod.Client.UpdateRunningStateAsync(AICoreMod.Settings.Enabled).ConfigureAwait(false);
-        }
     }
 
     // compare github api against pinned "./.version"; the check itself is bounded so a hung

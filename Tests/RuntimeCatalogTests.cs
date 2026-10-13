@@ -1,30 +1,63 @@
 namespace AICore.Tests;
 
-// Regression against bootstrap.py's main(): the same (language, size) inputs must pick the same model.
 public class RuntimeCatalogTests
 {
+    private static readonly ModelSpec[] Tiers = [RuntimeCatalog.Mini, RuntimeCatalog.Small, RuntimeCatalog.Medium, RuntimeCatalog.Large];
+
     // Sizes are passed as names: xunit reflects over attribute arguments before the game assembly
     // resolver is installed, and AICoreSettings.ModelSize lives on a type that derives from Verse.ModSettings.
     [Theory]
-    [InlineData("MEDIUM", false, "Phi-3-medium-128k-instruct-Q4_K_M.gguf")]
-    [InlineData("SMALL", false, "Phi-3-medium-128k-instruct-IQ2_XS.gguf")]
-    [InlineData("MINI", false, "Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf")]
-    [InlineData("CUSTOM", false, "Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf")]
-    [InlineData("MEDIUM", true, "Phi-3-mini-4k-instruct-q4.gguf")]
-    [InlineData("SMALL", true, "Phi-3-mini-4k-instruct-q4.gguf")]
-    [InlineData("MINI", true, "Phi-3-mini-4k-instruct-q4.gguf")]
-    public void SelectModel_matches_bootstrap_py(string size, bool chinese, string expectedFile)
+    [InlineData("LARGE", "gemma-4-26B_q4_0-it.gguf")]
+    [InlineData("MEDIUM", "Qwen3.5-9B-Q4_K_M.gguf")]
+    [InlineData("SMALL", "Qwen3.5-4B-Q4_K_M.gguf")]
+    [InlineData("MINI", "Qwen3.5-2B-Q4_K_M.gguf")]
+    [InlineData("CUSTOM", "Qwen3.5-2B-Q4_K_M.gguf")]
+    public void SelectModel_picks_the_same_file_on_both_hubs(string size, string expectedFile)
     {
         var modelSize = Enum.Parse<AICoreSettings.ModelSize>(size);
-        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(modelSize, chinese).FileName);
+        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(modelSize, useChineseDomains: false).FileName);
+        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(modelSize, useChineseDomains: true).FileName);
+    }
+
+    [Theory]
+    [InlineData("LARGE", "gemma-4-26B_q4_0-it.gguf")]
+    [InlineData("MEDIUM", "Qwen3.5-9B-Q4_K_M.gguf")]
+    [InlineData("SMALL", "Qwen3.5-4B-Q4_K_M.gguf")]
+    [InlineData("MINI", "Qwen3.5-2B-Q4_K_M.gguf")]
+    [InlineData("CUSTOM", null)]
+    public void ModelFileFor_names_the_tier_file_and_leaves_custom_to_the_server(string size, string? expectedFile)
+    {
+        Assert.Equal(expectedFile, RuntimeCatalog.ModelFileFor(Enum.Parse<AICoreSettings.ModelSize>(size)));
     }
 
     [Fact]
-    public void Chinese_models_come_from_modelscope_and_others_from_huggingface()
+    public void Chinese_ui_languages_download_from_modelscope_and_others_from_huggingface()
     {
-        Assert.Equal("modelscope.cn", RuntimeCatalog.MiniChina.Url.Host);
-        foreach (var model in new[] { RuntimeCatalog.Mini, RuntimeCatalog.Small, RuntimeCatalog.Medium })
-            Assert.Equal("huggingface.co", model.Url.Host);
+        foreach (var size in Enum.GetValues<AICoreSettings.ModelSize>())
+        {
+            Assert.Equal("huggingface.co", RuntimeCatalog.SelectModel(size, useChineseDomains: false).Url.Host);
+            Assert.Equal("modelscope.cn", RuntimeCatalog.SelectModel(size, useChineseDomains: true).Url.Host);
+        }
+    }
+
+    [Fact]
+    public void Hub_urls_follow_each_hubs_download_form()
+    {
+        var mini = RuntimeCatalog.Mini;
+        Assert.Equal("https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf", mini.HuggingFaceUrl.ToString());
+        Assert.Equal("https://modelscope.cn/api/v1/models/unsloth/Qwen3.5-2B-GGUF/repo?Revision=master&FilePath=Qwen3.5-2B-Q4_K_M.gguf", mini.ModelScopeUrl.ToString());
+        Assert.Equal(mini.HuggingFaceUrl, mini.Url);
+        Assert.Equal(mini.ModelScopeUrl, (mini with { Hub = ModelHub.ModelScope }).Url);
+    }
+
+    [Fact]
+    public void Tiers_grow_with_their_size_and_never_point_at_a_vision_sidecar()
+    {
+        for (var i = 1; i < Tiers.Length; i++)
+            Assert.True(Tiers[i].ExpectedBytes > Tiers[i - 1].ExpectedBytes, $"{Tiers[i].FileName} should be larger than {Tiers[i - 1].FileName}");
+        Assert.All(Tiers, tier => Assert.EndsWith(".gguf", tier.FileName, StringComparison.Ordinal));
+        Assert.All(Tiers, tier => Assert.DoesNotContain("mmproj", tier.FileName, StringComparison.OrdinalIgnoreCase));
+        Assert.Equal([AICoreSettings.ModelSize.MINI, AICoreSettings.ModelSize.SMALL, AICoreSettings.ModelSize.MEDIUM, AICoreSettings.ModelSize.LARGE], Tiers.Select(tier => tier.Size));
     }
 
     [Theory]
@@ -65,16 +98,6 @@ public class RuntimeCatalogTests
         Assert.Equal(Path.Combine(layout.Root, "bin", OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile"), layout.Llamafile);
         Assert.Equal(Path.Combine(layout.Root, "AIServer.pyz"), layout.Server);
         Assert.Equal(Path.Combine(layout.Root, ".version"), layout.Version);
-        Assert.Equal(Path.Combine(layout.Root, "models", "Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf"), layout.ModelPath(RuntimeCatalog.Mini));
-    }
-
-    // AIServer picks the model to load by globbing models/ for the tier name (config.get_extreme_file).
-    [Fact]
-    public void Model_file_names_contain_their_tier_for_the_servers_model_glob()
-    {
-        Assert.Contains("mini", RuntimeCatalog.Mini.FileName, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("mini", RuntimeCatalog.MiniChina.FileName, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("medium", RuntimeCatalog.Small.FileName, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("medium", RuntimeCatalog.Medium.FileName, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(Path.Combine(layout.Root, "models", "Qwen3.5-2B-Q4_K_M.gguf"), layout.ModelPath(RuntimeCatalog.Mini));
     }
 }

@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>Velkommen til RimWorldAI!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>Velkommen til RimWorldAI!
 
 Du har downloadet modulet, nu lad os få AI'en i gang! "Fortsæt" vil downloade de nødvendige AI-filer i baggrunden. Dette kan tage lidt tid, da AI'en, afhængigt af den valgte størrelse, er mellem 2 til 8 GB – tak for din tålmodighed!
 
@@ -9,4 +10,17 @@ Foretrækker du at tjekke for opdateringer efter din egen tidsplan? Gå blot til
 
 Aktivér automatiske opdateringer for ubesværet at holde din AI i topform, og sikre at du altid har de bedste og nyeste funktioner.
 
-God historiefortælling og må din koloni blomstre!</RWAI_Welcome><RWAI_AutoUpdate>Kontroller for opdateringer automatisk:</RWAI_AutoUpdate><RWAI_Online>AI-server online</RWAI_Online><RWAI_Busy>AI-serveren er optaget.</RWAI_Busy><RWAI_Error>AI Serverfejl</RWAI_Error><RWAI_Offline>AI-server offline</RWAI_Offline><RWAI_Reset>Dette vil forsøge at løse problemer ved at slette og gen-downloade AI-filerne.</RWAI_Reset><RWAI_ModelSize>AI Størrelse:</RWAI_ModelSize><RWAI_ModelMedium>Mellem (8GB)</RWAI_ModelMedium><RWAI_ModelSmall>Lille (4GB)</RWAI_ModelSmall><RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini><RWAI_ModelCustom>Brugerdefineret (Avanceret)</RWAI_ModelCustom></LanguageData>
+God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Kontroller for opdateringer automatisk:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>AI Størrelse:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Stor (20 GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Mellem (8GB)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Lille (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Brugerdefineret (Avanceret)</RWAI_ModelCustom>
+    <RWAI_Online>AI-server online</RWAI_Online>
+    <RWAI_Busy>AI-serveren er optaget.</RWAI_Busy>
+    <RWAI_Error>AI Serverfejl</RWAI_Error>
+    <RWAI_Offline>AI-server offline</RWAI_Offline>
+    <RWAI_Reset>Dette vil forsøge at løse problemer ved at slette og gen-downloade AI-filerne.</RWAI_Reset>
+</LanguageData>

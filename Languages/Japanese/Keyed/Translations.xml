@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>RimWorldAIへようこそ！
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>RimWorldAIへようこそ！
 
 モッドをダウンロードしていただきありがとうございます。次に、AIを起動してみましょう！「続ける」をクリックすると、必要なAIファイルがバックグラウンドでダウンロードされます。AIのサイズによっては2〜8GBかかるため、少々お時間をいただく場合があります。ご理解とご協力に感謝します！
 
@@ -9,4 +10,17 @@
 
 自動更新を有効にして、常に最新で最高の機能を備えたAIを簡単に保ちましょう。
 
-ストーリーテリングを楽しみ、あなたのコロニーが繁栄しますように！</RWAI_Welcome><RWAI_AutoUpdate>自動的に更新を確認:</RWAI_AutoUpdate><RWAI_Online>AIサーバーオンライン</RWAI_Online><RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy><RWAI_Error>AIサーバーエラー</RWAI_Error><RWAI_Offline>AIサーバーがオフラインです</RWAI_Offline><RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset><RWAI_ModelSize>AIサイズ:</RWAI_ModelSize><RWAI_ModelMedium>ミディアム（8GB）</RWAI_ModelMedium><RWAI_ModelSmall>小 (4GB)</RWAI_ModelSmall><RWAI_ModelMini>ミニ（2GB）</RWAI_ModelMini><RWAI_ModelCustom>カスタム（高度）</RWAI_ModelCustom></LanguageData>
+ストーリーテリングを楽しみ、あなたのコロニーが繁栄しますように！</RWAI_Welcome>
+    <RWAI_AutoUpdate>自動的に更新を確認:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>AIサイズ:</RWAI_ModelSize>
+    <RWAI_ModelLarge>大 (20GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>ミディアム（8GB）</RWAI_ModelMedium>
+    <RWAI_ModelSmall>小 (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>ミニ（2GB）</RWAI_ModelMini>
+    <RWAI_ModelCustom>カスタム（高度）</RWAI_ModelCustom>
+    <RWAI_Online>AIサーバーオンライン</RWAI_Online>
+    <RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy>
+    <RWAI_Error>AIサーバーエラー</RWAI_Error>
+    <RWAI_Offline>AIサーバーがオフラインです</RWAI_Offline>
+    <RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset>
+</LanguageData>

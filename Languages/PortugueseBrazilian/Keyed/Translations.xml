@@ -1,5 +1,6 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LanguageData><RWAI_Welcome>Bem-vindo ao RimWorldAI!
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_Welcome>Bem-vindo ao RimWorldAI!
 
 Você baixou o mod, agora vamos colocar a IA para funcionar! "Continuar" irá baixar os arquivos necessários da IA em segundo plano. Isso pode levar algum tempo, pois a IA, dependendo do tamanho selecionado, fica entre 2 a 8 GB - obrigado pela paciência!
 
@@ -9,4 +10,17 @@ Prefere verificar as atualizações no seu próprio ritmo? Basta ir às configur
 
 Habilite as atualizações automáticas para manter sua IA em excelente forma, garantindo que você sempre tenha os melhores e mais recentes recursos.
 
-Feliz narrativa e que sua colônia prospere!</RWAI_Welcome><RWAI_AutoUpdate>Verificar atualizações automaticamente:</RWAI_AutoUpdate><RWAI_Online>Servidor de IA Online</RWAI_Online><RWAI_Busy>Servidor de IA Ocupado</RWAI_Busy><RWAI_Error>Erro de Servidor de IA</RWAI_Error><RWAI_Offline>Servidor de IA offline</RWAI_Offline><RWAI_Reset>Isso tentará corrigir problemas excluindo e baixando novamente os arquivos de IA.</RWAI_Reset><RWAI_ModelSize>Tamanho da IA:</RWAI_ModelSize><RWAI_ModelMedium>Médio (8GB)</RWAI_ModelMedium><RWAI_ModelSmall>Pequeno (4GB)</RWAI_ModelSmall><RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini><RWAI_ModelCustom>Personalizado (Avançado)</RWAI_ModelCustom></LanguageData>
+Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
+    <RWAI_AutoUpdate>Verificar atualizações automaticamente:</RWAI_AutoUpdate>
+    <RWAI_ModelSize>Tamanho da IA:</RWAI_ModelSize>
+    <RWAI_ModelLarge>Grande (20GB)</RWAI_ModelLarge>
+    <RWAI_ModelMedium>Médio (8GB)</RWAI_ModelMedium>
+    <RWAI_ModelSmall>Pequeno (4GB)</RWAI_ModelSmall>
+    <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
+    <RWAI_ModelCustom>Personalizado (Avançado)</RWAI_ModelCustom>
+    <RWAI_Online>Servidor de IA Online</RWAI_Online>
+    <RWAI_Busy>Servidor de IA Ocupado</RWAI_Busy>
+    <RWAI_Error>Erro de Servidor de IA</RWAI_Error>
+    <RWAI_Offline>Servidor de IA offline</RWAI_Offline>
+    <RWAI_Reset>Isso tentará corrigir problemas excluindo e baixando novamente os arquivos de IA.</RWAI_Reset>
+</LanguageData>

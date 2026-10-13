@@ -23,10 +23,7 @@ public partial class AICoreSettings : ModSettings
                 // this will not trigger as a result of setting Enabled in Welcome
                 // as isConfigured should be false
                 if (BootstrapTool.IsConfigured)
-                {
-                    JobClient.UpdateRunningState(value);
                     ServerManager.UpdateRunningState(value);
-                }
             }
         }
     }
@@ -57,6 +54,14 @@ public partial class AICoreSettings : ModSettings
         else BootstrapTool.UpdateRunningState(AutoUpdateCheck);
     }
 
+    // Start while Enabled is already saved as true (after an error, or a server that exited on its own):
+    // the Enabled setter only reacts to a change, so drive the managers directly.
+    private static void Resume()
+    {
+        if (BootstrapTool.IsConfigured) ServerManager.UpdateRunningState(true);
+        else BootstrapTool.UpdateRunningState(true);
+    }
+
     private static void OnActiveModelSizeSet()
     {
         // calling the getter will check that the model exists
@@ -81,10 +86,12 @@ public partial class AICoreSettings : ModSettings
         MINI,
         SMALL,
         MEDIUM,
+        LARGE,
         CUSTOM,
     }
     public static readonly IReadOnlyList<ModelSize> ModelSizeOrder =
     [
+        ModelSize.LARGE,
         ModelSize.MEDIUM,
         ModelSize.SMALL,
         ModelSize.MINI,
@@ -95,8 +102,7 @@ public partial class AICoreSettings : ModSettings
     private const int cardSize = 90;
     private readonly Dictionary<string, Texture2D> previewImageCache = new(StringComparer.Ordinal);
     private readonly HashSet<string> attemptedPreviews = new(StringComparer.Ordinal);
-    private IReadOnlyDictionary<ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
-    private SupportedLanguage activeLanguage = UpdateLanguage.activeLanguage;
+    private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> availableTiers = ModelTiers.AvailableNow();
     private Vector2 scrollPosition = Vector2.zero;
 
     public void DoWindowContents(Rect inRect)
@@ -124,13 +130,6 @@ public partial class AICoreSettings : ModSettings
                      mod.Content.ModMetaData.Active
                select mod,
         ];
-
-        if (activeLanguage != UpdateLanguage.activeLanguage)
-        {
-            activeLanguage = UpdateLanguage.activeLanguage;
-            availableTiers = ModelTiers.AvailableNow();
-        }
-
 
         Listing_Standard listing = new();
         listing.Begin(rect);
@@ -191,7 +190,8 @@ public partial class AICoreSettings : ModSettings
         serverListing.ColumnWidth = colWidth;
         if (serverListing.ButtonText("Start"))
         {
-            Enabled = true;
+            if (Enabled) Resume();
+            else Enabled = true;
             Write();
         }
 

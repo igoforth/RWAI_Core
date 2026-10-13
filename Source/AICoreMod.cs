@@ -41,7 +41,6 @@ public class AICoreMod : Mod
                 }
                 else
                 {
-                    JobClient.UpdateRunningState(Settings.Enabled);
                     ServerManager.UpdateRunningState(Settings.Enabled);
                 }
             }
@@ -50,8 +49,7 @@ public class AICoreMod : Mod
         Application.wantsToQuit += () =>
         {
             BootstrapTool.UpdateRunningState(false);
-            JobClient.UpdateRunningState(false);
-            ServerManager.UpdateRunningState(false);
+            ServerManager.StopAndWait(TimeSpan.FromSeconds(4));
             return true;
         };
     }
