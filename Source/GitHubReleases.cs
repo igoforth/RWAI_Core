@@ -16,13 +16,10 @@ public sealed record GitHubRelease(string TagName, IReadOnlyList<GitHubAsset> As
     }
 }
 
+#pragma warning disable CA1032 // the only way to construct this is with the release and pattern that failed
 public sealed class ReleaseAssetNotFoundException(string tagName, string pattern)
-    : Exception($"Release {tagName} has no asset matching {pattern}")
-{
-    public ReleaseAssetNotFoundException() : this("?", "?") { }
-    public ReleaseAssetNotFoundException(string message) : this(message, "?") { }
-    public ReleaseAssetNotFoundException(string message, Exception inner) : this(message, "?") { _ = inner; }
-}
+    : Exception($"Release {tagName} has no asset matching {pattern}");
+#pragma warning restore CA1032
 
 public sealed class GitHubReleaseClient(HttpClient http)
 {

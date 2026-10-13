@@ -110,14 +110,6 @@ public class HttpDownloaderTests : IDisposable
         Assert.False(File.Exists(Destination + ".part"));
     }
 
-    [Fact]
-    public async Task GetStringAsync_returns_the_body()
-    {
-        var handler = new FakeHttpHandler().Json(Url, "{\"ok\":true}");
-        using var http = handler.CreateClient();
-        Assert.Equal("{\"ok\":true}", await new HttpDownloader(http).GetStringAsync(Url, CancellationToken.None));
-    }
-
     public void Dispose()
     {
         if (Directory.Exists(_dir)) Directory.Delete(_dir, recursive: true);

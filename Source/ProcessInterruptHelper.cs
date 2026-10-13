@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 namespace AICore;
 
@@ -12,13 +13,11 @@ public static class ProcessInterruptHelper
 
         try
         {
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            if (OperatingSystem.IsWindows())
                 return WindowsProcessHelper.SendCtrlC(process);
-            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)
-                     || RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+            if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
                 return UnixProcessHelper.SendSigINT(process);
-            else
-                throw new PlatformNotSupportedException("Unsupported platform");
+            throw new PlatformNotSupportedException("Unsupported platform");
         }
         catch (Exception ex)
         {
@@ -28,6 +27,8 @@ public static class ProcessInterruptHelper
     }
 }
 
+[SupportedOSPlatform("linux")]
+[SupportedOSPlatform("macos")]
 public static partial class UnixProcessHelper
 {
     [LibraryImport("libc", SetLastError = true)]
@@ -37,10 +38,6 @@ public static partial class UnixProcessHelper
     public static bool SendSigINT(Process process)
     {
         ArgumentNullException.ThrowIfNull(process);
-
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Linux)
-            && !RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-            throw new PlatformNotSupportedException("This method is for Unix-like systems only");
 
         // Send to process group to ensure child processes are signaled
         int result = kill(-process.Id, SIGINT);
@@ -53,6 +50,7 @@ public static partial class UnixProcessHelper
     }
 }
 
+[SupportedOSPlatform("windows")]
 public static partial class WindowsProcessHelper
 {
     private const int CTRL_C_EVENT = 0;
@@ -69,18 +67,14 @@ public static partial class WindowsProcessHelper
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool FreeConsole();
 
-    [DllImport("kernel32.dll")]
+    // The handler is always null here (disable our own Ctrl-C handling), so a plain pointer suffices.
+    [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetConsoleCtrlHandler(ConsoleCtrlDelegate? handlerRoutine, [MarshalAs(UnmanagedType.Bool)] bool add);
-
-    private delegate bool ConsoleCtrlDelegate(uint ctrlType);
+    private static partial bool SetConsoleCtrlHandler(nint handlerRoutine, [MarshalAs(UnmanagedType.Bool)] bool add);
 
     public static bool SendCtrlC(Process process)
     {
         ArgumentNullException.ThrowIfNull(process);
-
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            throw new PlatformNotSupportedException("This method is for Windows systems only");
 
         bool attached = false;
         try
@@ -90,7 +84,7 @@ public static partial class WindowsProcessHelper
             attached = true;
 
             // Disable Ctrl+C handling for our process
-            if (!SetConsoleCtrlHandler(null, true))
+            if (!SetConsoleCtrlHandler(0, true))
                 return false;
 
             return GenerateConsoleCtrlEvent(CTRL_C_EVENT, 0);
@@ -100,7 +94,7 @@ public static partial class WindowsProcessHelper
             if (attached)
             {
                 _ = FreeConsole();
-                _ = SetConsoleCtrlHandler(null, false);
+                _ = SetConsoleCtrlHandler(0, false);
             }
         }
     }

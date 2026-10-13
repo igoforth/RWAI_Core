@@ -38,13 +38,6 @@ public static class LanguageMapping
             { "Ukrainian", SupportedLanguage.Ukrainian }
         };
 
-    public static string FindKeyByValue(SupportedLanguage value)
-    {
-        foreach (var pair in LanguageMap)
-            if (pair.Value == value) return pair.Key;
-        return "English";
-    }
-
     // The game's active language wins; Steam's game language is the fallback.
     // (Application.systemLanguage is hard-coded to English on 1.7, so it is not consulted.)
     public static SupportedLanguage GetLanguage()

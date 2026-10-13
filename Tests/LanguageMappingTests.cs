@@ -17,16 +17,6 @@ public class LanguageMappingTests
         Assert.Equal(SupportedLanguage.SpanishLatin, LanguageMapping.LanguageMap["SpanishLatin"]);
     }
 
-    [Theory]
-    [InlineData(SupportedLanguage.English, "English")]
-    [InlineData(SupportedLanguage.ChineseTraditional, "ChineseTraditional")]
-    [InlineData(SupportedLanguage.Ukrainian, "Ukrainian")]
-    public void FindKeyByValue_round_trips(SupportedLanguage language, string folder)
-    {
-        Assert.Equal(folder, LanguageMapping.FindKeyByValue(language));
-        Assert.Equal(language, LanguageMapping.LanguageMap[LanguageMapping.FindKeyByValue(language)]);
-    }
-
     [Fact]
     public void GetLanguage_defaults_to_English_without_a_loaded_language()
     {

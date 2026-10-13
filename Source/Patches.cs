@@ -53,7 +53,7 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
 
     public static int DownscaleBanner(int targetWidth)
     {
-        var scaleDivisor = (double)(Banner.width / targetWidth);
+        var scaleDivisor = (double)Banner.width / targetWidth;
         Banner = LanczosResize.DownsampleImage(Banner, scaleDivisor) ?? new(1, targetWidth);
         return Banner.height;
     }
@@ -74,7 +74,6 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
             activeLanguage = UpdateLanguage.activeLanguage;
             AICoreSettings.UpdateAvailableModelSizes(ref availableModelSizes);
         }
-        // availableModelSizes = AICoreSettings.AvailableModelSizes;
 
         var background = new Color(0f, 0f, 0f, 0.8f);
         var screen = new Vector2(UI.screenWidth, UI.screenHeight);
@@ -414,42 +413,6 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
         Text.Font = font;
     }
 }
-
-// // Token: 0x0600A8B8 RID: 43192 RVA: 0x003C014C File Offset: 0x003BE34C
-// public static void DoPlaySettings(WidgetRow rowVisibility, bool worldView, ref float curBaseY)
-// {
-//     float num = curBaseY - TimeControls.TimeButSize.y;
-//     rowVisibility.Init((float)UI.screenWidth, num, UIDirection.LeftThenUp, 141f, 4f);
-//     Find.PlaySettings.DoPlaySettingsGlobalControls(rowVisibility, worldView);
-//     curBaseY = rowVisibility.FinalY;
-// }
-
-// // add toggle button to play settings
-// //
-// [StaticConstructorOnStartup]
-// [HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls))]
-// public static class PlaySettings_DoPlaySettingsGlobalControls_Patch
-// {
-//     static readonly Texture2D icon = ContentFinder<Texture2D>.Get("ToggleRWAI");
-//     public static void Postfix(WidgetRow row, bool worldView)
-//     {
-//         if (worldView)
-//             return;
-//         var previousState = AICoreMod.Settings.enabled;
-//         row.ToggleableIcon(ref AICoreMod.Settings.enabled, icon, $"RWAI is {(AICoreMod.Settings.enabled ? "ON" : "OFF")}".Translate(), SoundDefOf.Mouseover_ButtonToggle);
-//         if (previousState != AICoreMod.Settings.enabled)
-//             AICoreMod.Settings.Write();
-//     }
-// }
-
-// // Token: 0x0600A8B8 RID: 43192 RVA: 0x003C014C File Offset: 0x003BE34C
-// public static void DoPlaySettings(WidgetRow rowVisibility, bool worldView, ref float curBaseY)
-// {
-//     float num = curBaseY - TimeControls.TimeButSize.y;
-//     rowVisibility.Init((float)UI.screenWidth, num, UIDirection.LeftThenUp, 141f, 4f);
-//     Find.PlaySettings.DoPlaySettingsGlobalControls(rowVisibility, worldView);
-//     curBaseY = rowVisibility.FinalY;
-// }
 
 // anything that requires the map to be defined that we update on periodically
 //

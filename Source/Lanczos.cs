@@ -16,13 +16,11 @@ public static class LanczosResize
 
     public static Texture2D? DownsampleImage(Texture2D image, double divisor)
     {
-#if DEBUG
-        LogTool.Debug($"Downsampling image with original dimensions: {image.width}x{image.height}, divisor: {divisor}");
-#endif
-
         if (image == null) return null;
         if (image.width <= 0) return null;
         if (image.height <= 0) return null;
+
+        LogTool.Debug($"Downsampling image with original dimensions: {image.width}x{image.height}, divisor: {divisor}");
 
         Color[] oldPixels = image.GetPixels();
         uint oldColCnt = (uint)image.width;
@@ -39,9 +37,7 @@ public static class LanczosResize
         if (newRowCnt <= A + 1) return null;
         if (newColCnt <= A + 1) return null;
 
-#if DEBUG
         LogTool.Debug($"Calculated new dimensions: {newColCnt}x{newRowCnt}");
-#endif
 
         Texture2D newImage = new((int)newColCnt, (int)newRowCnt);
         Color[] newPixels = new Color[(int)newColCnt * (int)newRowCnt];
@@ -62,8 +58,8 @@ public static class LanczosResize
                 for (uint i = (uint)x1 - A + 1; i <= (uint)x1 + A; i++)
                     for (uint j = (uint)y1 - A + 1; j < (uint)y1 + A; j++)
                     {
-                        if (i < 0 || i >= oldColCnt) continue;
-                        if (j < 0 || j >= oldRowCnt) continue;
+                        if (i >= oldColCnt) continue;
+                        if (j >= oldRowCnt) continue;
 
                         double lanczosFactorX = LanczosFilter(x - i, A);
                         double lanczosFactorY = LanczosFilter(y - j, A);

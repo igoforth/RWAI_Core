@@ -78,19 +78,12 @@ public class AICoreMod : Mod
     public static Mod? self;
     public static AICoreSettings? Settings;
     public static readonly ReadOnlyCollection<string> expansionList = new(["RimWorldAI Core", "RimWorldAI Items"]);
-    public static CancellationTokenSource onQuit = new();
-    public static ServerManager Server => _lazyServerManager.Value;
-    public static JobClient Client => _lazyClient.Value;
-    private static readonly Lazy<JobClient> _lazyClient = new(() => JobClient.Instance);
-    private static readonly Lazy<ServerManager> _lazyServerManager =
-        new(() => ServerManager.Instance);
+    public static JobClient Client => JobClient.Instance;
 
     public AICoreMod(ModContentPack content)
         : base(content)
     {
-#if DEBUG
         LogTool.Debug("AICoreMod: Constructor called");
-#endif
 
         self = this;
 
@@ -124,15 +117,12 @@ public class AICoreMod : Mod
 
         Application.wantsToQuit += () =>
         {
-            onQuit.Cancel();
             BootstrapTool.UpdateRunningState(false);
             JobClient.UpdateRunningState(false);
             ServerManager.UpdateRunningState(false);
             return true;
         };
     }
-
-    public static bool Running => !onQuit.IsCancellationRequested;
 
     public override void DoSettingsWindowContents(Rect inRect) =>
         Settings!.DoWindowContents(inRect);

@@ -8,13 +8,6 @@ public sealed class HttpDownloader(HttpClient http)
 {
     private const int BufferSize = 1 << 16;
 
-    public async Task<string> GetStringAsync(Uri url, CancellationToken token)
-    {
-        using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
-        _ = response.EnsureSuccessStatusCode();
-        return await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
-    }
-
     // Streams to "<destination>.part" and renames on success. With resume, an existing .part is
     // continued with a Range request and kept on failure; without it, any partial file is discarded.
     public async Task DownloadFileAsync(

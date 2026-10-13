@@ -1,13 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <ProjectGuid>{0067BAE0-20B4-4399-9BEE-7A1CC95DAACB}</ProjectGuid>
         <RimWorldVersion>1.7</RimWorldVersion>
         <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
         <Product>$(ModName)</Product>
         <AssemblyName>$(ModFileName)</AssemblyName>
@@ -41,13 +39,12 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-        <DefineConstants>RW17</DefineConstants>
         <Optimize>true</Optimize>
         <DebugType>none</DebugType>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-        <DefineConstants>RW17;TRACE;DEBUG</DefineConstants>
+        <DefineConstants>TRACE;DEBUG</DefineConstants>
         <Optimize>false</Optimize>
         <DebugType>portable</DebugType>
     </PropertyGroup>
@@ -92,8 +89,8 @@
         <Compile Include="Jobs.cs" />
         <Compile Include="Lanczos.cs" />
         <Compile Include="LanguageMapping.cs" />
-        <Compile Include="LogTool.cs" />
         <Compile Include="Main.cs" />
+        <Compile Include="ModLog.cs" />
         <Compile Include="Patches.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="RuntimeCatalog.cs" />
@@ -103,7 +100,6 @@
         <Compile Include="Tasks.cs" />
         <Compile Include="Tools.cs" />
         <Compile Include="UpdateTask.cs" />
-        <Compile Include="UX.cs" />
     </ItemGroup>
 
     <ItemGroup>

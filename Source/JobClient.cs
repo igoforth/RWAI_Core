@@ -4,6 +4,9 @@ namespace AICore;
 
 public sealed class JobClient : IAsyncDisposable
 {
+    // Jobs wait here until a transport exists; past this many the oldest are dropped so an
+    // Online-but-transportless session cannot grow the queue for as long as the player inspects art.
+    public const int MaxPending = 256;
     private static readonly Lazy<JobClient> _instance = new(() => new JobClient());
     private static int jobCounter;
     private readonly SemaphoreSlim _stateLock = new(1, 1);
@@ -73,7 +76,8 @@ public sealed class JobClient : IAsyncDisposable
         }
     }
 
-    public void AddJob(JobRequest request, Func<JobResponse, Task> callback)
+    // Returns false when the job was dropped because the backlog is full; it will not be delivered.
+    public bool AddJob(JobRequest request, Func<JobResponse, Task> callback)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(callback);
@@ -83,8 +87,15 @@ public sealed class JobClient : IAsyncDisposable
         request.Time = DateTime.UtcNow;
         request.Language = UpdateLanguage.activeLanguage;
 
+        if (!IsConnected && _pending.Count >= MaxPending)
+        {
+            LogTool.Warning($"JobClient backlog is full ({MaxPending}); dropping job {request.JobId}.");
+            return false;
+        }
+
         _pending.Enqueue(new PendingJob(request, callback));
         if (IsConnected) FlushPending();
+        return true;
     }
 
     // Called periodically from the game thread scheduler: delivers finished responses to their callbacks.
@@ -120,9 +131,7 @@ public sealed class JobClient : IAsyncDisposable
         {
             var call = transport.SendAsync(pending.Request, _lifetime.Token);
             _inFlight[pending.Request.JobId] = new InFlightJob(call, pending.Callback);
-#if DEBUG
             LogTool.Debug($"JobClient sent job {pending.Request.JobId}");
-#endif
         }
     }
 

@@ -12,11 +12,11 @@ public partial class AICoreSettings : ModSettings
         get => enabled;
         set
         {
+            if (enabled == value) return;
+            enabled = value;
             OnEnableSet(value);
 
-            if (enabled != value)
             {
-                enabled = value;
 
                 // Only modify state (as a function of the buttons in Settings) if
                 // isConfigured is true, meaning Welcome and Startup have had their opportunities
@@ -56,7 +56,10 @@ public partial class AICoreSettings : ModSettings
 
     private void OnEnableSet(bool value)
     {
-        if (MainMenuDrawer_MainMenuOnGUI_Patch.ShowWelcome) BootstrapTool.UpdateRunningState(value);
+        // Turning the service off stops any bootstrap; turning it on from the welcome dialog installs,
+        // and from the settings window runs the update check only if the user asked for one.
+        if (!value) BootstrapTool.UpdateRunningState(false);
+        else if (MainMenuDrawer_MainMenuOnGUI_Patch.ShowWelcome) BootstrapTool.UpdateRunningState(true);
         else BootstrapTool.UpdateRunningState(AutoUpdateCheck);
     }
 
@@ -132,8 +135,6 @@ public partial class AICoreSettings : ModSettings
         // Draw mods list section
         DrawModsList(modsListRect);
 
-        // Show server status in bottom right
-        // MainMenuDrawer_MainMenuOnGUI_Patch.ShowStatus();
     }
 
     private void DrawSettings(Rect rect)
@@ -249,22 +250,13 @@ public partial class AICoreSettings : ModSettings
 
     private void DrawModsList(Rect rect)
     {
-        // #if DEBUG
-        //         LogTool.Debug("Entering DrawModsList method.");
-        // #endif
         if (AICoreMod.self == null || expansionMods == null || !expansionMods.Any())
         {
-#if DEBUG
             LogTool.Debug("AICoreMod.self is null or no expansion mods available.");
-#endif
 
             Widgets.Label(rect, "No expansion mods detected.");
             return;
         }
-
-        // #if DEBUG
-        //         LogTool.Debug($"Found {expansionMods.Count()} expansion mods.");
-        // #endif
 
         Widgets.DrawBoxSolid(rect, new Color(0.05f, 0.05f, 0.05f, 0.75f));
         Rect scrollContentRect = new(0f, 0f, rect.width - 16, expansionMods.Count() * (cardSize + 10));
@@ -277,16 +269,12 @@ public partial class AICoreSettings : ModSettings
 
             if (!previewImageCache.TryGetValue(mod.Content.ModMetaData.Name, out Texture2D? modPreviewCropped) && !attemptedPreviews.Contains(mod.Content.ModMetaData.Name))
             {
-#if DEBUG
                 LogTool.Debug($"Attempting to load preview for mod: {mod.Content.ModMetaData.Name}");
-#endif
 
                 var fullScalePreviewPath = Path.Combine(Directory.GetParent(mod.Content.ModMetaData.PreviewImagePath)!.FullName, "PreviewBanner.jpg");
                 if (!File.Exists(fullScalePreviewPath))
                 {
-#if DEBUG
                     LogTool.Debug("Cannot find full resolution image for mod: " + mod.Content.ModMetaData.Name);
-#endif
                     _ = attemptedPreviews.Add(mod.Content.ModMetaData.Name);
                     continue;
                 }
@@ -299,9 +287,7 @@ public partial class AICoreSettings : ModSettings
                     var scaleDivisor = (double)(modPreview.width / modRect.width);
                     if (scaleDivisor < 1)
                     {
-#if DEBUG
                         LogTool.Debug("Scale divisor was less than 1 for mod: " + mod.Content.ModMetaData.Name);
-#endif
                         _ = attemptedPreviews.Add(mod.Content.ModMetaData.Name);
                         continue;
                     }
@@ -309,9 +295,7 @@ public partial class AICoreSettings : ModSettings
                     using var modPreviewDownsampled = LanczosResize.DownsampleImage(modPreview, scaleDivisor);
                     if (modPreviewDownsampled == null)
                     {
-#if DEBUG
                         LogTool.Debug("Downsampling failed for mod: " + mod.Content.ModMetaData.Name);
-#endif
                         _ = attemptedPreviews.Add(mod.Content.ModMetaData.Name);
                         continue;
                     }
@@ -319,15 +303,11 @@ public partial class AICoreSettings : ModSettings
                     var cropX = Mathf.FloorToInt(Mathf.Min(modPreviewDownsampled.width, modRect.width));
                     var cropY = Mathf.FloorToInt(Mathf.Min(modPreviewDownsampled.height, modRect.height));
 
-#if DEBUG
                     LogTool.Debug($"Attempting to crop with dimensions: {cropX}x{cropY} for mod: {mod.Content.ModMetaData.Name}");
-#endif
                     modPreviewCropped = LanczosResize.CropImage(modPreviewDownsampled, cropX, cropY, "left", offset: 0);
                     if (modPreviewCropped == null)
                     {
-#if DEBUG
                         LogTool.Debug("Cropping failed for mod: " + mod.Content.ModMetaData.Name);
-#endif
                         _ = attemptedPreviews.Add(mod.Content.ModMetaData.Name);
                         continue;
                     }
@@ -336,9 +316,7 @@ public partial class AICoreSettings : ModSettings
                 }
                 else
                 {
-#if DEBUG
                     LogTool.Debug($"No preview image found for mod: {mod.Content.ModMetaData.Name}");
-#endif
                 }
 
                 _ = attemptedPreviews.Add(mod.Content.ModMetaData.Name);
@@ -346,9 +324,7 @@ public partial class AICoreSettings : ModSettings
 
             if (modPreviewCropped != null && Widgets.ButtonImage(modRect, modPreviewCropped, tooltip: mod.Content.ModMetaData.Name))
             {
-#if DEBUG
                 LogTool.Debug($"Opening settings for mod: {mod.Content.ModMetaData.Name}");
-#endif
                 Find.WindowStack.Add(new Dialog_ModSettings(mod));
             }
 
@@ -356,9 +332,5 @@ public partial class AICoreSettings : ModSettings
         }
 
         Widgets.EndScrollView();
-
-        // #if DEBUG
-        //         LogTool.Debug("Exiting DrawModsList method.");
-        // #endif
     }
 }

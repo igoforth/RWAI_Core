@@ -1,23 +1,16 @@
-// asynchronous
-// manages the python process (which manages the AI Server)
-// sends gRPC to ai server to get generation
-// updates the server status
-//
+// Launches and supervises the AIServer python process and publishes its status.
 using System.Diagnostics;
 using System.Text;
-using NuGet.Versioning;
 using Verse;
 
 namespace AICore;
 
-public class ServerManager : IDisposable
+public static class ServerManager
 {
     public static CancellationTokenSource onQuit = new();
     public static bool Running => !onQuit.IsCancellationRequested;
     public static ServerStatus currentServerStatusEnum = ServerStatus.Offline;
     public static string currentServerStatus = ("RWAI_" + ServerStatus.Offline.ToString()).Translate();
-    private static readonly PlatformID platform = Environment.OSVersion.Platform;
-    private static ServerManager? instance;
     private static readonly Lock lockObject = new();
     private static Process? serverProcess;
 
@@ -27,18 +20,6 @@ public class ServerManager : IDisposable
         Busy,
         Error,
         Offline
-    }
-
-    private ServerManager() { }
-
-    // singleton pattern
-    public static ServerManager Instance
-    {
-        get
-        {
-            instance ??= new ServerManager();
-            return instance;
-        }
     }
 
     public static void UpdateRunningState(bool enabled)
@@ -54,8 +35,6 @@ public class ServerManager : IDisposable
         {
             // Avoid starting if already running
             if (Running && currentServerStatusEnum == ServerStatus.Online) return;
-
-            // logSink = FileSink.Instance;
 
             // Reset the CancellationTokenSource when starting
             onQuit.Dispose();
@@ -88,39 +67,29 @@ public class ServerManager : IDisposable
 
     private static void StartProcess(CancellationToken token)
     {
-        var shellBin =
-            platform == PlatformID.Win32NT ? "powershell.exe" : "sh";
+        // bin/python is a cosmopolitan APE binary: the kernel cannot execve it directly, so it
+        // has to go through a shell (sh on Unix, powershell on Windows), which understands the format.
+        var shellBin = OperatingSystem.IsWindows() ? "powershell.exe" : "sh";
 #if DEBUG
-        var shellArgs = "bin/python AIServer.pyz --loglevel DEBUG";
+        var shellArgs = $"bin/python AIServer.pyz --loglevel DEBUG --modelsize {AICoreMod.Settings!.ActiveModelSize}";
 #else
-        var shellArgs = "bin/python AIServer.pyz --loglevel INFO";
+        var shellArgs = $"bin/python AIServer.pyz --loglevel INFO --modelsize {AICoreMod.Settings!.ActiveModelSize}";
 #endif
-        if (BootstrapTool.ServerVersion > SemanticVersion.Parse("0.2.0-alpha"))
-        {
-            shellArgs += $" --modelsize {AICoreMod.Settings!.ActiveModelSize}";
-        }
-#if DEBUG
         LogTool.Debug($"Server args: {shellArgs}");
-#endif
-        var modPath = Path.Combine(
-            Directory.GetParent(GenFilePaths.ConfigFolderPath).ToStringSafe(),
-            "RWAI"
-        );
+        var modPath = BootstrapTool.Layout?.Root
+            ?? throw new InvalidOperationException("BootstrapTool.Init must run before the server starts");
 
-        _ = Task.Run(async () => await ManageServerAsync(shellBin, shellArgs, modPath, token).ConfigureAwait(false), token);
+        _ = Task.Run(() => ManageServerAsync(shellBin, shellArgs, modPath, token), CancellationToken.None);
     }
 
     private static async Task ManageServerAsync(string shellBin, string shellArgs, string modPath, CancellationToken token)
     {
         const int SHUTDOWN_TIMEOUT_MS = 1000; // 1 second
 
-        // Run the server process
         try
         {
-            // UpdateServerStatus(ServerStatus.Busy);
             using (serverProcess = new Process
             {
-                EnableRaisingEvents = true,
                 StartInfo =
                 {
                     FileName = shellBin,
@@ -138,39 +107,11 @@ public class ServerManager : IDisposable
                 }
             })
             {
-                serverProcess.Start();
-
-#if DEBUG
-                serverProcess.BeginOutputReadLine();
-#endif
-                serverProcess.BeginErrorReadLine();
-
-                serverProcess.Exited += (sender, e) =>
-                {
-                    if (serverProcess == null) return;
-                    lock (lockObject)
-                    {
-                        if (!serverProcess.HasExited) return;
-#if DEBUG
-                        var elapsedTime = Math.Round(
-                            (serverProcess.ExitTime - serverProcess.StartTime).TotalMilliseconds
-                        );
-                        LogTool.Debug($"Exit time    : {serverProcess.ExitTime}");
-                        LogTool.Debug($"Exit code    : {serverProcess.ExitCode}");
-                        LogTool.Debug($"Elapsed time : {elapsedTime}");
-#endif
-                        if (serverProcess.ExitCode != 0) LogTool.Warning($"AI Server exited with non-zero code: {serverProcess.ExitCode}");
-                        else LogTool.Message("AI Server shutdown.");
-                        UpdateServerStatus(ServerStatus.Offline);
-                    }
-                };
-
                 serverProcess.ErrorDataReceived += (sender, args) =>
                 {
-                    // currently server stdout goes to stderr... idk why
+                    // the python logger writes to stderr
                     if (!string.IsNullOrEmpty(args.Data)) LogTool.Message(args.Data);
                 };
-
 #if DEBUG
                 serverProcess.OutputDataReceived += (sender, args) =>
                 {
@@ -178,72 +119,77 @@ public class ServerManager : IDisposable
                 };
 #endif
 
-                UpdateServerStatus(ServerStatus.Online);
-                LogTool.Message("AI Server started! OMG it actually started, whattttttt");
+                _ = serverProcess.Start();
+#if DEBUG
+                serverProcess.BeginOutputReadLine();
+#endif
+                serverProcess.BeginErrorReadLine();
 
-                // Handling cancellation
-                using (var registration = token.Register(() =>
+                UpdateServerStatus(ServerStatus.Online);
+                LogTool.Message("AI Server started.");
+
+                using var registration = token.Register(() =>
                 {
                     try
                     {
-                        if (!serverProcess.HasExited)
-                        {
-                            // Step 1: Try graceful SIGINT
-                            if (ProcessInterruptHelper.SendSigINT(serverProcess))
-                            {
-                                // Wait to see if graceful shutdown works
-                                if (serverProcess.WaitForExit(SHUTDOWN_TIMEOUT_MS))
-                                {
-                                    LogTool.Message("Process terminated gracefully");
-                                    return;
-                                }
-                                LogTool.Warning("Process did not exit after SIGINT within timeout");
-                            }
-                            else
-                            {
-                                LogTool.Warning("Failed to send interrupt signal");
-                            }
+                        if (serverProcess.HasExited) return;
 
-                            // Step 2: Force kill as last resort
-                            LogTool.Warning("Attempting force kill");
-                            serverProcess.Kill(entireProcessTree: true);
+                        if (ProcessInterruptHelper.SendSigINT(serverProcess))
+                        {
+                            if (serverProcess.WaitForExit(SHUTDOWN_TIMEOUT_MS))
+                            {
+                                LogTool.Message("Process terminated gracefully");
+                                return;
+                            }
+                            LogTool.Warning("Process did not exit after SIGINT within timeout");
                         }
+                        else
+                        {
+                            LogTool.Warning("Failed to send interrupt signal");
+                        }
+
+                        LogTool.Warning("Attempting force kill");
+                        serverProcess.Kill(entireProcessTree: true);
                     }
                     catch (Exception ex)
                     {
                         LogTool.Error($"Error during process shutdown: {ex}");
                     }
-                }))
+                });
+
+                // Awaiting the exit directly (rather than an Exited event subscribed after Start)
+                // means an immediate crash is never missed and the status always leaves Online.
+                try
                 {
-                    await Task.Run(serverProcess.WaitForExit, token).ConfigureAwait(false);
+                    await serverProcess.WaitForExitAsync(token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    // the registration above is stopping the process; wait for it to finish
+                    await serverProcess.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
+                }
+
+                LogTool.Debug($"Exit code    : {serverProcess.ExitCode}");
+                if (!token.IsCancellationRequested && serverProcess.ExitCode != 0)
+                {
+                    LogTool.Warning($"AI Server exited with non-zero code: {serverProcess.ExitCode}");
+                    UpdateServerStatus(ServerStatus.Error);
+                }
+                else
+                {
+                    LogTool.Message("AI Server shutdown.");
+                    UpdateServerStatus(ServerStatus.Offline);
                 }
             }
         }
-        catch (InvalidOperationException ex)
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or PlatformNotSupportedException)
         {
-            LogTool.Error($"Invalid operation error starting process: {ex}");
+            LogTool.Error($"Could not start the AI Server: {ex}");
             UpdateServerStatus(ServerStatus.Error);
         }
-        catch (System.ComponentModel.Win32Exception ex)
+        finally
         {
-            LogTool.Error($"Win32 error starting process: {ex}");
-            UpdateServerStatus(ServerStatus.Error);
+            serverProcess = null;
         }
-        catch (PlatformNotSupportedException ex)
-        {
-            LogTool.Error($"Platform not supported error starting process: {ex}");
-            UpdateServerStatus(ServerStatus.Error);
-        }
-    }
-
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected virtual void Dispose(bool disposing)
-    {
-        if (disposing) Stop();
     }
 }

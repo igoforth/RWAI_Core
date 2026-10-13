@@ -1,6 +1,3 @@
-using System.Net.Http;
-using System.Net.NetworkInformation;
-using System.Runtime.InteropServices;
 using System.Text.Json;
 using NuGet.Versioning;
 using UnityEngine;
@@ -8,18 +5,8 @@ using Verse;
 
 namespace AICore;
 
-// once configured, layout should look like this:
-// root:
-//   Darwin  - ~/Library/Application Support/RimWorld/RWAI/
-//   Windows - %USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\RWAI\
-//   Linux   - ~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/RWAI/
-// files:
-// ./bin/curl (win curl.exe)
-// ./bin/llamafile (win llamafile.exe)
-// ./bin/python (win python.exe)
-// ./models/Phi-3-mini-128k-instruct.Q4_K_M.gguf
-// ./AIServer.pyz
-// ./.version
+// Owns the RWAI runtime directory beside the game's Config folder (see RuntimeLayout for its contents):
+// checks whether it is complete, checks GitHub for a newer server, and runs RuntimeInstaller when needed.
 public static class BootstrapTool
 {
     public static CancellationTokenSource onQuit = new();
@@ -44,25 +31,25 @@ public static class BootstrapTool
     }
     public static int PercentComplete;
     public static int VRAM;
-    public static SemanticVersion ServerVersion => serverVersion ?? SemanticVersion.Parse("0.1.0-alpha");
+    internal static SemanticVersion ServerVersion => serverVersion ?? SemanticVersion.Parse("0.1.0-alpha");
+    internal static RuntimeLayout? Layout => layout;
+    private static readonly TimeSpan updateCheckTimeout = TimeSpan.FromSeconds(15);
     private static readonly HttpClient http = CreateHttpClient();
     private static readonly GitHubReleaseClient releases = new(http);
     private static readonly RuntimeInstaller installer = new(http);
     private static AICoreSettings.ModelSize modelPreference = AICoreSettings.ModelSize.MINI;
     private static bool? isConfigured;
     private static SemanticVersion? serverVersion;
-    private static bool? internetAccess;
-    private static OSPlatform platform;
-    private static Architecture arch;
     private static string? modPath;
     private static string? pythonPath;
     private static string? llamaPath;
+    private static RuntimeLayout? layout;
     private static readonly Lock lockObject = new();
+    private static int bootstrapping; // 1 while ManageBootstrapAsync runs
 
     public static void Init()
     {
-        // hardware detection
-        (platform, arch, VRAM) = GetSystemInfo();
+        VRAM = GetVRAM();
 
         // modPath related settings
         modPath = Path.Combine(
@@ -71,8 +58,7 @@ public static class BootstrapTool
         );
         if (!Directory.Exists(modPath)) _ = Directory.CreateDirectory(modPath);
 
-        // bin paths
-        var layout = new RuntimeLayout(modPath);
+        layout = new RuntimeLayout(modPath);
         pythonPath = layout.Python;
         llamaPath = layout.Llamafile;
 
@@ -85,30 +71,6 @@ public static class BootstrapTool
         HttpClient client = new() { Timeout = Timeout.InfiniteTimeSpan };
         client.DefaultRequestHeaders.UserAgent.ParseAdd(RuntimeCatalog.UserAgent);
         return client;
-    }
-
-    // Check for internet access
-    public static bool CheckInternet()
-    {
-        // Google DNS and Alibaba Cloud DNS
-        string[] dnsAddresses = ["8.8.8.8", "100.100.2.136"];
-
-        using var pingSender = new Ping();
-        foreach (var address in dnsAddresses)
-        {
-            try
-            {
-                var pingReply = pingSender.Send(address);
-                if (pingReply.Status == IPStatus.Success)
-                    return true;
-            }
-            catch (PingException)
-            {
-                // Continue to the next address
-            }
-        }
-
-        return false;
     }
 
     public static void UpdateRunningState(bool enabled)
@@ -214,18 +176,17 @@ public static class BootstrapTool
     {
         lock (lockObject)
         {
-            // Avoid starting if already running
-            if (Running && ServerManager.currentServerStatusEnum == ServerManager.ServerStatus.Busy) return;
+            // one bootstrap at a time; a second request while one runs is a no-op
+            if (Interlocked.CompareExchange(ref bootstrapping, 1, 0) != 0) return;
 
-            // Reset the CancellationTokenSource when starting
+            if (!onQuit.IsCancellationRequested) onQuit.Cancel();
             onQuit.Dispose();
             onQuit = new CancellationTokenSource();
 
             // Turn off client and server so they don't interrupt update
-            AICoreMod.Client.UpdateRunningStateAsync(false).GetAwaiter().GetResult();
+            JobClient.UpdateRunningState(false);
             ServerManager.UpdateRunningState(false);
 
-            // Start the bootstrap process
             Run(onQuit.Token);
         }
     }
@@ -242,29 +203,6 @@ public static class BootstrapTool
         }
     }
 
-    private static (OSPlatform, Architecture, int) GetSystemInfo()
-    {
-        var platform = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
-            ? OSPlatform.Windows
-            : RuntimeInformation.IsOSPlatform(OSPlatform.Linux)
-                ? OSPlatform.Linux
-                : RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-                    ? OSPlatform.OSX
-                    : throw new PlatformNotSupportedException("Unsupported OS platform.");
-
-        var arch = RuntimeInformation.OSArchitecture switch
-        {
-            Architecture.X64 => Architecture.X64,
-            Architecture.X86 => Architecture.X86,
-            Architecture.Arm64 => Architecture.Arm64,
-            _ => throw new PlatformNotSupportedException("Unsupported architecture.")
-        };
-
-        var vram = GetVRAM();
-
-        return (platform, arch, vram);
-    }
-
     internal static SemanticVersion ParseVersion(string version)
     {
         version = version.Trim();
@@ -278,16 +216,13 @@ public static class BootstrapTool
 
     private static void Run(CancellationToken token)
     {
-        if (AICoreMod.Settings == null) return;
+        if (AICoreMod.Settings == null)
+        {
+            Volatile.Write(ref bootstrapping, 0);
+            return;
+        }
 
-        try
-        {
-            _ = Task.Run(async () => await ManageBootstrapAsync(token).ConfigureAwait(false), token);
-        }
-        catch (Exception ex)
-        {
-            LogTool.Error("Error during bootstrap process:" + ex.Message);
-        }
+        _ = Task.Run(() => ManageBootstrapAsync(token), CancellationToken.None);
     }
 
     private static int GetVRAM()
@@ -305,53 +240,58 @@ public static class BootstrapTool
 
     private static async Task ManageBootstrapAsync(CancellationToken token)
     {
+        try
+        {
+            await BootstrapCoreAsync(token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            LogTool.Warning("RWAI bootstrap was cancelled.");
+            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
+        }
+        catch (Exception ex)
+        {
+            LogTool.Error($"RWAI bootstrap failed: {ex}");
+            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
+        }
+        finally
+        {
+            if (ServerManager.currentServerStatusEnum == ServerManager.ServerStatus.Busy)
+                ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
+            Volatile.Write(ref bootstrapping, 0);
+        }
+    }
+
+    private static async Task BootstrapCoreAsync(CancellationToken token)
+    {
         // Check for updates and decide if an update should be applied
         var (update, version) = await CheckServerUpdateAsync(token).ConfigureAwait(false);
-        if (token.IsCancellationRequested) return;
+        token.ThrowIfCancellationRequested();
         if (!update && isConfigured == true)
         {
             ServerManager.UpdateRunningState(AICoreMod.Settings!.Enabled);
             await AICoreMod.Client.UpdateRunningStateAsync(AICoreMod.Settings!.Enabled).ConfigureAwait(false);
             return;
         }
-        else
-        {
-            if (version == null) LogTool.Message("RWAI files haven't been found!");
-            else LogTool.Message($"RWAI has found a new version: {version}");
-        }
 
+        if (version == null) LogTool.Message("RWAI files haven't been found!");
+        else LogTool.Message($"RWAI has found a new version: {version}");
         LogTool.Message("RWAI has begun bootstrapping!");
 
-        var layout = new RuntimeLayout(modPath!);
         var model = RuntimeCatalog.SelectModel(
             AICoreMod.Settings!.ActiveModelSize,
             RuntimeCatalog.UsesChineseDomains(UpdateLanguage.activeLanguage));
 
         PercentComplete = 0;
         ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Busy);
-        try
+        var tag = await installer.InstallAsync(layout!, model, percent =>
         {
-            var tag = await installer.InstallAsync(layout, model, percent =>
-            {
-                PercentComplete = percent;
-                ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Busy);
-            }, token).ConfigureAwait(false);
-            serverVersion = ParseVersion(tag);
-            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
-            LogTool.Message($"RWAI bootstrap complete: server {serverVersion}, model {model.FileName}");
-        }
-        catch (OperationCanceledException)
-        {
-            LogTool.Warning("RWAI bootstrap was cancelled.");
-            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
-            return;
-        }
-        catch (Exception ex) when (ex is HttpRequestException or IOException or ReleaseAssetNotFoundException or JsonException)
-        {
-            LogTool.Error($"RWAI bootstrap failed: {ex.Message}");
-            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Error);
-            return;
-        }
+            PercentComplete = percent;
+            ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Busy);
+        }, token).ConfigureAwait(false);
+        serverVersion = ParseVersion(tag);
+        ServerManager.UpdateServerStatus(ServerManager.ServerStatus.Offline);
+        LogTool.Message($"RWAI bootstrap complete: server {serverVersion}, model {model.FileName}");
 
         // Re-check the layout so a download that completed but left something missing still refuses to start.
         if (AICoreMod.Settings.Enabled && (isConfigured = CheckConfigured()) == true)
@@ -361,50 +301,32 @@ public static class BootstrapTool
         }
     }
 
-    // compare github api against pinned "./.version"
+    // compare github api against pinned "./.version"; the check itself is bounded so a hung
+    // connection cannot hold up startup when the auto update check is on
     private static async Task<(bool shouldUpdate, SemanticVersion? version)> CheckServerUpdateAsync(CancellationToken token)
     {
-        SemanticVersion? oldVersion = null;
+        var versionPath = layout!.Version;
+        if (!File.Exists(versionPath)) return (true, null);
 
+        SemanticVersion? oldVersion = null;
         try
         {
-            // check for ".version" file
-            var versionPath = Path.Combine(modPath!, ".version");
-            if (!File.Exists(versionPath)) return (true, oldVersion);
             oldVersion = serverVersion ?? ParseVersion(await File.ReadAllTextAsync(versionPath, token).ConfigureAwait(false));
 
-            // check for internet
-            internetAccess = CheckInternet();
-            if (internetAccess == false) return (false, oldVersion);
-
-            // compare ".version" file with latest
-            var latest = await releases.GetLatestAsync(RuntimeCatalog.ServerRepo, token).ConfigureAwait(false);
+            using var bounded = CancellationTokenSource.CreateLinkedTokenSource(token);
+            bounded.CancelAfter(updateCheckTimeout);
+            var latest = await releases.GetLatestAsync(RuntimeCatalog.ServerRepo, bounded.Token).ConfigureAwait(false);
             SemanticVersion newVersion = ParseVersion(latest.TagName);
             return newVersion > oldVersion ? (true, newVersion) : (false, oldVersion);
         }
-        catch (FileNotFoundException ex)
+        catch (OperationCanceledException) when (!token.IsCancellationRequested)
         {
-            LogTool.Warning($"File not found: {ex}");
-            return (true, oldVersion);
-        }
-        catch (UriFormatException ex)
-        {
-            LogTool.Error($"Invalid URI format: {ex}");
+            LogTool.Warning($"RWAI update check timed out after {updateCheckTimeout.TotalSeconds:0}s; keeping {oldVersion}.");
             return (false, oldVersion);
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or IOException or ArgumentException)
         {
-            LogTool.Error($"HTTP request error: {ex}");
-            return (false, oldVersion);
-        }
-        catch (JsonException ex)
-        {
-            LogTool.Error($"JSON parsing error: {ex}");
-            return (false, oldVersion);
-        }
-        catch (IOException ex)
-        {
-            LogTool.Error($"IO error: {ex}");
+            LogTool.Error($"RWAI update check failed: {ex.Message}");
             return (false, oldVersion);
         }
     }

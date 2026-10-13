@@ -99,6 +99,16 @@ public class JobClientTests
     }
 
     [Fact]
+    public void Backlog_is_bounded_while_no_transport_exists()
+    {
+        var client = new JobClient();
+        for (int i = 0; i < JobClient.MaxPending; i++)
+            Assert.True(client.AddJob(ArtJob(i), _ => Task.CompletedTask));
+
+        Assert.False(client.AddJob(ArtJob(JobClient.MaxPending), _ => Task.CompletedTask));
+    }
+
+    [Fact]
     public void AddJob_rejects_null_arguments()
     {
         var client = new JobClient();
