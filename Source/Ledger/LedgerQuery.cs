@@ -10,8 +10,10 @@ public sealed class LedgerQuery : IDisposable
 {
     private const string ChainOnEvents = "json_each(@chain) c ON e.timeline_id = json_extract(c.value, '$[0]') AND e.seq <= json_extract(c.value, '$[1]')";
     private const string ChainOnState = "json_each(@chain) c ON s.timeline_id = json_extract(c.value, '$[0]') AND s.seq <= json_extract(c.value, '$[1]')";
-    private const string EventColumns = "e.seq, e.timeline_id, e.tick, e.kind, e.severity, e.score, e.fmt, e.payload";
+    private const string ChainOnSalience = "json_each(@chain) c ON v.timeline_id = json_extract(c.value, '$[0]') AND v.seq <= json_extract(c.value, '$[1]')";
+    private const string EventColumns = "e.seq, e.timeline_id, e.tick, e.kind, e.severity, e.fmt, e.payload";
     private const string StateColumns = "s.seq, s.timeline_id, s.kind, s.key, s.payload";
+    private const string SalienceColumns = "v.seq, v.timeline_id, v.pawn, v.event_seq, v.score, v.reason";
 
     private readonly SqliteConnection connection;
     private readonly Lock gate = new();
@@ -188,6 +190,113 @@ public sealed class LedgerQuery : IDisposable
         }
     }
 
+    // The visible salience of one event for one pawn: the latest row along the chain, so a re-score on this branch
+    // wins over its ancestors' and a score written on a sibling branch is never seen.
+    public SalienceRow? LatestSalience(int pawn, long eventSeq)
+    {
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {SalienceColumns} FROM salience v CROSS JOIN {ChainOnSalience} WHERE v.pawn = @pawn AND v.event_seq = @event ORDER BY v.seq DESC LIMIT 1;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            _ = command.Parameters.AddWithValue("@event", eventSeq);
+            using var reader = command.ExecuteReader();
+            return reader.Read() ? ReadSalience(reader, 0) : null;
+        }
+    }
+
+    // The visible salience of every event after sinceSeq that the pawn has a score for, one row per event, newest
+    // event first. Passing the seq a consolidation went through resumes exactly after it.
+    public IReadOnlyList<SalienceRow> SalienceForPawn(int pawn, long sinceSeq = 0)
+    {
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {SalienceColumns} FROM salience v CROSS JOIN {ChainOnSalience} WHERE v.pawn = @pawn AND v.event_seq > @since ORDER BY v.event_seq DESC, v.seq DESC;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            _ = command.Parameters.AddWithValue("@since", sinceSeq);
+            using var reader = command.ExecuteReader();
+            var rows = new List<SalienceRow>();
+            while (reader.Read())
+            {
+                var row = ReadSalience(reader, 0);
+                if (rows.Count > 0 && rows[^1].EventSeq == row.EventSeq) continue;
+                rows.Add(row);
+            }
+            return rows;
+        }
+    }
+
+    // The visible salience of every (pawn, event), in pawn then event order: what a snapshot carries.
+    public IReadOnlyList<SalienceRow> AllLatestSalience()
+    {
+        lock (gate)
+        {
+            using var command = Command($"SELECT {SalienceColumns} FROM salience v CROSS JOIN {ChainOnSalience} ORDER BY v.pawn, v.event_seq, v.seq DESC;");
+            using var reader = command.ExecuteReader();
+            var rows = new List<SalienceRow>();
+            while (reader.Read())
+            {
+                var row = ReadSalience(reader, 0);
+                if (rows.Count > 0 && rows[^1].Pawn == row.Pawn && rows[^1].EventSeq == row.EventSeq) continue;
+                rows.Add(row);
+            }
+            return rows;
+        }
+    }
+
+    // A pawn's top memories: the visible salience of each event the pawn has a score for, weighted by
+    // PawnMemory.Decay (score halved every halfLifeTicks of the event's age), heaviest first, ties to the newer event.
+    // The weight is computed here rather than in SQL because SQLite's pow/exp exist only in builds compiled with
+    // SQLITE_ENABLE_MATH_FUNCTIONS, which the server's system SQLite need not be, and both sides must rank alike.
+    // The fetch is one walk of the pawn's (pawn, event_seq, seq) index range, so it is bounded by how many events
+    // the pawn has been scored on, not by the size of the ledger; a score of 0 never ranks.
+    public IReadOnlyList<PawnMemory> TopMemories(int pawn, int limit, long nowTick, long halfLifeTicks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(halfLifeTicks);
+        if (limit <= 0) return [];
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {SalienceColumns}, {EventColumns} FROM salience v CROSS JOIN {ChainOnSalience} CROSS JOIN events e ON e.seq = v.event_seq " +
+                "WHERE v.pawn = @pawn ORDER BY v.event_seq DESC, v.seq DESC;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            var candidates = new List<PawnMemory>();
+            using (var reader = command.ExecuteReader())
+            {
+                long lastEvent = 0;
+                while (reader.Read())
+                {
+                    var salience = ReadSalience(reader, 0);
+                    if (salience.EventSeq == lastEvent) continue;
+                    lastEvent = salience.EventSeq;
+                    if (salience.Score == 0) continue;
+                    var stored = ReadEvent(reader, 6);
+                    candidates.Add(new PawnMemory(stored, salience, PawnMemory.Decay(salience.Score, stored.Tick, nowTick, halfLifeTicks)));
+                }
+            }
+            var top = candidates.OrderByDescending(m => m.Weight).ThenByDescending(m => m.Event.Seq).Take(limit).ToList();
+            var pawns = PawnsOf(top.Select(m => m.Event.Seq));
+            return [.. top.Select(m => m with { Event = m.Event with { Pawns = pawns[m.Event.Seq] } })];
+        }
+    }
+
+    // The visible events with the given seqs, with their pawns, oldest first.
+    public IReadOnlyList<StoredEvent> EventsBySeq(IEnumerable<long> seqs)
+    {
+        ArgumentNullException.ThrowIfNull(seqs);
+        var json = SeqJson(seqs);
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {EventColumns} FROM events e CROSS JOIN {ChainOnEvents} WHERE e.seq IN (SELECT value FROM json_each(@seqs)) ORDER BY e.seq;");
+            _ = command.Parameters.AddWithValue("@seqs", json);
+            var events = ReadEvents(command);
+            var pawns = PawnsOf(events.Select(e => e.Seq));
+            return [.. events.Select(e => e with { Pawns = pawns[e.Seq] })];
+        }
+    }
+
     // Every caller passes SQL assembled from this file's constants; values travel as parameters.
     private SqliteCommand Command(string sql)
     {
@@ -204,18 +313,44 @@ public sealed class LedgerQuery : IDisposable
         using var reader = command.ExecuteReader();
         var events = new List<StoredEvent>();
         while (reader.Read())
-        {
-            events.Add(new StoredEvent(
-                reader.GetInt64(0),
-                reader.GetString(1),
-                reader.GetInt64(2),
-                (EventKind)reader.GetInt32(3),
-                reader.GetInt32(4),
-                reader.IsDBNull(5) ? null : reader.GetInt32(5),
-                reader.GetInt32(6),
-                reader.GetString(7)));
-        }
+            events.Add(ReadEvent(reader, 0));
         return events;
+    }
+
+    private static StoredEvent ReadEvent(SqliteDataReader reader, int at) =>
+        new(reader.GetInt64(at),
+            reader.GetString(at + 1),
+            reader.GetInt64(at + 2),
+            (EventKind)reader.GetInt32(at + 3),
+            reader.GetInt32(at + 4),
+            reader.GetInt32(at + 5),
+            reader.GetString(at + 6));
+
+    private static SalienceRow ReadSalience(SqliteDataReader reader, int at) =>
+        new(reader.GetInt64(at),
+            reader.GetString(at + 1),
+            reader.GetInt32(at + 2),
+            reader.GetInt64(at + 3),
+            reader.GetInt32(at + 4),
+            reader.IsDBNull(at + 5) ? null : reader.GetString(at + 5));
+
+    private static string SeqJson(IEnumerable<long> seqs) =>
+        "[" + string.Join(',', seqs.Select(seq => seq.ToString(CultureInfo.InvariantCulture))) + "]";
+
+    // The pawns of scattered events, looked up through (seq) one event at a time rather than as a seq range.
+    private Dictionary<long, IReadOnlyList<EventPawn>> PawnsOf(IEnumerable<long> seqs)
+    {
+        var bySeq = seqs.Distinct().ToDictionary(seq => seq, _ => new List<EventPawn>());
+        if (bySeq.Count > 0)
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = "SELECT seq, pawn, role FROM event_pawns WHERE seq IN (SELECT value FROM json_each(@seqs)) ORDER BY seq, pawn;";
+            _ = command.Parameters.AddWithValue("@seqs", SeqJson(bySeq.Keys));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+                bySeq[reader.GetInt64(0)].Add(new EventPawn(reader.GetInt32(1), (PawnRole)reader.GetInt32(2)));
+        }
+        return bySeq.ToDictionary(pair => pair.Key, pair => (IReadOnlyList<EventPawn>)pair.Value);
     }
 
     private static StateRow ReadState(SqliteDataReader reader) =>

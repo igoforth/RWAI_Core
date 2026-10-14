@@ -44,7 +44,11 @@ public class LedgerBenchmarkTests(ITestOutputHelper output) : LedgerTest
             for (var i = 0; i < EventsPerTimeline; i++)
             {
                 tick += random.Next(1, 20);
-                _ = session.Append(Generate(random, i, tick));
+                var envelope = Generate(random, i, tick);
+                var seq = session.Append(envelope);
+                // a third of the events matter to their first pawn, as the scoring job would record
+                if (random.Next(0, 3) == 0)
+                    _ = session.SetSalience(envelope.Pawns[0].Pawn, seq, random.Next(0, 11), "bench");
                 if (i + 1 == savedAt)
                     watermark = session.SavePoint($"save {t}", DateTime.UtcNow, TimeSpan.FromMinutes(1));
             }
@@ -99,6 +103,17 @@ public class LedgerBenchmarkTests(ITestOutputHelper output) : LedgerTest
         memLatencies.Sort();
         Report($"(pawn, tick) from the projection: median {memLatencies[memLatencies.Count / 2] * 1000:0} us, max {memLatencies[^1] * 1000:0} us");
 
+        var memoryLatencies = new List<double>();
+        for (var i = 0; i < 50; i++)
+        {
+            var pawn = random.Next(1, Pawns + 1);
+            var sw = Stopwatch.StartNew();
+            _ = query.TopMemories(pawn, 20, 3_000_000, 900_000);
+            memoryLatencies.Add(sw.Elapsed.TotalMilliseconds);
+        }
+        memoryLatencies.Sort();
+        Report($"top 20 memories per pawn (decay over the pawn's scored events): median {memoryLatencies[memoryLatencies.Count / 2]:0.00} ms, max {memoryLatencies[^1]:0.00} ms");
+
         _ = Time(() => { leaf.EnsurePayloadIndexAsync(EventKind.ArtDescribed, "$.thing_id").GetAwaiter().GetResult(); return 0; }, out var indexMs);
         var hits = Time(() => query.EventsWhere(EventKind.ArtDescribed, "$.thing_id", "Sculpture40").Count, out var whereMs);
         Report($"json_extract index on ArtDescribed.$.thing_id: built in {indexMs:0} ms; lookup {hits} rows in {whereMs:0.00} ms");
@@ -107,7 +122,7 @@ public class LedgerBenchmarkTests(ITestOutputHelper output) : LedgerTest
         Report($"file after the payload index: {sizeAfter / 1024.0 / 1024.0:0.0} MB");
 
         var snapshot = Time(() => leaf.BuildSnapshot("bench", "seed", leaf.Head), out var snapshotMs);
-        Report($"snapshot: {snapshot.Manifest.EventCount:N0} events, {snapshot.RawBytes / 1024.0:0} KB raw, {snapshot.Encode().Length / 1024.0:0} KB base64, built in {snapshotMs:0} ms");
+        Report($"snapshot: {snapshot.Manifest.EventCount:N0} events, {snapshot.Manifest.SalienceCount:N0} salience rows, {snapshot.RawBytes / 1024.0:0} KB raw, {snapshot.Encode().Length / 1024.0:0} KB base64, built in {snapshotMs:0} ms");
     }
 
     private static EventEnvelope Generate(Random random, int i, long tick)
@@ -119,7 +134,7 @@ public class LedgerBenchmarkTests(ITestOutputHelper output) : LedgerTest
         EventPayload payload = i % 4 == 0
             ? new EventPayload.ArtDescribed($"Sculpture{i % 5000}", $"Title {i}")
             : new EventPayload.Note($"Event {i}: " + new string('x', 120 + random.Next(0, 80)));
-        return new EventEnvelope(tick, random.Next(0, 4), payload, pawns, random.Next(0, 3) == 0 ? random.Next(0, 11) : null);
+        return new EventEnvelope(tick, random.Next(0, 4), payload, pawns);
     }
 
     private static T Time<T>(Func<T> action, out double milliseconds)

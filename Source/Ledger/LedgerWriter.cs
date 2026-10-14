@@ -6,7 +6,7 @@ namespace AICore.Ledger;
 
 // The single writer for one ledger file. Producers on any thread hand over rows through a bounded channel and get
 // the row's seq back at once; one task drains the channel into batched transactions. Sequence numbers are one
-// counter for the whole file (events and state share it), assigned under a lock in enqueue order, so a watermark
+// counter for the whole file (events, state and salience share it), assigned under a lock in enqueue order, so a watermark
 // taken by SavePoint covers every row enqueued before it. A writer that hits a database error stops writing and
 // discards what follows, reporting Faulted, so producers never block on a dead writer.
 public sealed class LedgerWriter : IAsyncDisposable
@@ -18,6 +18,7 @@ public sealed class LedgerWriter : IAsyncDisposable
     private readonly SqliteCommand insertEvent;
     private readonly SqliteCommand insertPawn;
     private readonly SqliteCommand insertState;
+    private readonly SqliteCommand insertSalience;
     private readonly SqliteCommand insertSavePoint;
     private readonly Channel<Command> queue = Channel.CreateBounded<Command>(new BoundedChannelOptions(QueueCapacity)
     {
@@ -36,12 +37,14 @@ public sealed class LedgerWriter : IAsyncDisposable
         this.connection = connection;
         TimelineId = timelineId;
         this.head = head;
-        insertEvent = Prepare("INSERT INTO events(seq, timeline_id, tick, kind, severity, score, fmt, payload) VALUES (@seq, @timeline, @tick, @kind, @severity, @score, @fmt, @payload);",
-            "@seq", "@timeline", "@tick", "@kind", "@severity", "@score", "@fmt", "@payload");
+        insertEvent = Prepare("INSERT INTO events(seq, timeline_id, tick, kind, severity, fmt, payload) VALUES (@seq, @timeline, @tick, @kind, @severity, @fmt, @payload);",
+            "@seq", "@timeline", "@tick", "@kind", "@severity", "@fmt", "@payload");
         // one row per pawn and event: a pawn listed twice (doer and witness, say) keeps the first role
         insertPawn = Prepare("INSERT OR IGNORE INTO event_pawns(pawn, seq, role) VALUES (@pawn, @seq, @role);", "@pawn", "@seq", "@role");
         insertState = Prepare("INSERT INTO state(seq, timeline_id, kind, key, payload) VALUES (@seq, @timeline, @kind, @key, @payload);",
             "@seq", "@timeline", "@kind", "@key", "@payload");
+        insertSalience = Prepare("INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, reason) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @reason);",
+            "@seq", "@timeline", "@pawn", "@event_seq", "@score", "@reason");
         insertSavePoint = Prepare("INSERT INTO save_points(timeline_id, seq, saved_at, save_name) VALUES (@timeline, @seq, @saved_at, @save_name);",
             "@timeline", "@seq", "@saved_at", "@save_name");
         drain = Task.Run(DrainAsync);
@@ -59,7 +62,7 @@ public sealed class LedgerWriter : IAsyncDisposable
     public long Append(EventEnvelope envelope)
     {
         ArgumentNullException.ThrowIfNull(envelope);
-        return Enqueue(seq => new Command.Event(seq, envelope.Tick, envelope.Kind, envelope.Severity, envelope.Score, envelope.Payload.ToJson(), envelope.Pawns));
+        return Enqueue(seq => new Command.Event(seq, envelope.Tick, envelope.Kind, envelope.Severity, envelope.Payload.ToJson(), envelope.Pawns));
     }
 
     public long SetState(string kind, string key, string payloadJson)
@@ -68,6 +71,15 @@ public sealed class LedgerWriter : IAsyncDisposable
         ArgumentNullException.ThrowIfNull(key);
         ArgumentNullException.ThrowIfNull(payloadJson);
         return Enqueue(seq => new Command.State(seq, kind, key, payloadJson));
+    }
+
+    // How much an event matters to one pawn; a later call for the same (pawn, event) supersedes this one.
+    public long Salience(int pawn, long eventSeq, int score, string? reason)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(score, SalienceRow.MinScore);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(score, SalienceRow.MaxScore);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(eventSeq);
+        return Enqueue(seq => new Command.Salience(seq, pawn, eventSeq, score, reason));
     }
 
     // Records that a save was written at the current head and returns that head: the save's watermark.
@@ -173,6 +185,7 @@ public sealed class LedgerWriter : IAsyncDisposable
         insertEvent.Transaction = transaction;
         insertPawn.Transaction = transaction;
         insertState.Transaction = transaction;
+        insertSalience.Transaction = transaction;
         insertSavePoint.Transaction = transaction;
         foreach (var command in batch)
         {
@@ -184,7 +197,6 @@ public sealed class LedgerWriter : IAsyncDisposable
                     insertEvent.Parameters["@tick"].Value = e.Tick;
                     insertEvent.Parameters["@kind"].Value = (int)e.Kind;
                     insertEvent.Parameters["@severity"].Value = e.Severity;
-                    insertEvent.Parameters["@score"].Value = e.Score.HasValue ? e.Score.Value : DBNull.Value;
                     insertEvent.Parameters["@fmt"].Value = EventPayload.Format;
                     insertEvent.Parameters["@payload"].Value = e.PayloadJson;
                     _ = insertEvent.ExecuteNonQuery();
@@ -203,6 +215,15 @@ public sealed class LedgerWriter : IAsyncDisposable
                     insertState.Parameters["@key"].Value = s.Key;
                     insertState.Parameters["@payload"].Value = s.PayloadJson;
                     _ = insertState.ExecuteNonQuery();
+                    break;
+                case Command.Salience v:
+                    insertSalience.Parameters["@seq"].Value = v.Seq;
+                    insertSalience.Parameters["@timeline"].Value = TimelineId;
+                    insertSalience.Parameters["@pawn"].Value = v.Pawn;
+                    insertSalience.Parameters["@event_seq"].Value = v.EventSeq;
+                    insertSalience.Parameters["@score"].Value = v.Score;
+                    insertSalience.Parameters["@reason"].Value = v.Reason is null ? DBNull.Value : v.Reason;
+                    _ = insertSalience.ExecuteNonQuery();
                     break;
                 case Command.Index x:
                     LedgerSchema.EnsurePayloadIndex(connection, transaction, x.Kind, x.JsonPath);
@@ -233,7 +254,7 @@ public sealed class LedgerWriter : IAsyncDisposable
         }
     }
 
-    // The four INSERT statements above, prepared once; values travel as parameters.
+    // The INSERT statements above, prepared once; values travel as parameters.
     private SqliteCommand Prepare(string sql, params string[] parameters)
     {
         var command = connection.CreateCommand();
@@ -258,15 +279,18 @@ public sealed class LedgerWriter : IAsyncDisposable
         insertEvent.Dispose();
         insertPawn.Dispose();
         insertState.Dispose();
+        insertSalience.Dispose();
         insertSavePoint.Dispose();
         connection.Dispose();
     }
 
     private abstract record Command
     {
-        public sealed record Event(long Seq, long Tick, EventKind Kind, int Severity, int? Score, string PayloadJson, IReadOnlyList<EventPawn> Pawns) : Command;
+        public sealed record Event(long Seq, long Tick, EventKind Kind, int Severity, string PayloadJson, IReadOnlyList<EventPawn> Pawns) : Command;
 
         public sealed record State(long Seq, string Kind, string Key, string PayloadJson) : Command;
+
+        public sealed record Salience(long Seq, int Pawn, long EventSeq, int Score, string? Reason) : Command;
 
         public sealed record SavePoint(long Seq, DateTime SavedAt, string? SaveName) : Command;
 

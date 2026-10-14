@@ -54,7 +54,7 @@ public abstract record EventPayload
 }
 
 // What a producer hands to the writer: the fixed envelope plus the payload and the pawns it concerns.
-public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload, IReadOnlyList<EventPawn> Pawns, int? Score = null)
+public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload, IReadOnlyList<EventPawn> Pawns)
 {
     public EventEnvelope(long tick, int severity, EventPayload payload, params EventPawn[] pawns)
         : this(tick, severity, payload, (IReadOnlyList<EventPawn>)pawns)
@@ -65,7 +65,7 @@ public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload
 }
 
 // An event row as the ledger holds it. The payload stays JSON until a reader asks for the typed form.
-public sealed record StoredEvent(long Seq, string TimelineId, long Tick, EventKind Kind, int Severity, int? Score, int Fmt, string PayloadJson)
+public sealed record StoredEvent(long Seq, string TimelineId, long Tick, EventKind Kind, int Severity, int Fmt, string PayloadJson)
 {
     public IReadOnlyList<EventPawn> Pawns { get; init; } = [];
 
@@ -75,10 +75,35 @@ public sealed record StoredEvent(long Seq, string TimelineId, long Tick, EventKi
 // A versioned state row: the latest visible row for (kind, key) along the timeline chain is the current value.
 public sealed record StateRow(long Seq, string TimelineId, string Kind, string Key, string PayloadJson);
 
+// How much one event matters to one pawn, 0 to 10, with the model's one-clause reason. Rows are append-only: a
+// re-score is another row, and the latest row for (pawn, event) along the timeline chain is the visible one.
+public sealed record SalienceRow(long Seq, string TimelineId, int Pawn, long EventSeq, int Score, string? Reason)
+{
+    public const int MinScore = 0;
+    public const int MaxScore = 10;
+}
+
+// One of a pawn's top memories: the event, its visible salience for the pawn, and the score decayed by the
+// event's age, which is what the ranking orders by.
+public sealed record PawnMemory(StoredEvent Event, SalienceRow Salience, double Weight)
+{
+    // 15 in-game days (60,000 ticks per day).
+    public const long DefaultHalfLifeTicks = 15 * 60_000;
+
+    // score * 2^(-age / halfLife); an event from the future (a clock that went back) counts as age 0.
+    public static double Decay(int score, long eventTick, long nowTick, long halfLifeTicks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(halfLifeTicks);
+        var age = Math.Max(0, nowTick - eventTick);
+        return score * Math.Pow(2, -(double)age / halfLifeTicks);
+    }
+}
+
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(EventPayload))]
 [JsonSerializable(typeof(SnapshotManifest))]
 [JsonSerializable(typeof(SnapshotRecord))]
 [JsonSerializable(typeof(SnapshotState))]
 [JsonSerializable(typeof(SnapshotEvent))]
+[JsonSerializable(typeof(SnapshotSalience))]
 public sealed partial class LedgerJsonContext : JsonSerializerContext;

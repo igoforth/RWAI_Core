@@ -64,6 +64,10 @@ public sealed class LedgerSession : IAsyncDisposable
         return seq;
     }
 
+    // How much an event matters to one pawn (0 to 10) and why; a later call for the same pair supersedes it on
+    // this timeline and its descendants. Readable through Query once the writer commits.
+    public long SetSalience(int pawn, long eventSeq, int score, string? reason) => writer.Salience(pawn, eventSeq, score, reason);
+
     public StateRow? LatestState(string kind, string key)
     {
         ArgumentNullException.ThrowIfNull(kind);
@@ -114,8 +118,8 @@ public sealed class LedgerSession : IAsyncDisposable
         return watermark;
     }
 
-    public LedgerSnapshot BuildSnapshot(string modVersion, string worldSeed, long watermark, int budgetBytes = LedgerSnapshot.DefaultBudgetBytes) =>
-        LedgerSnapshot.Build(query, modVersion, worldSeed, watermark, budgetBytes);
+    public LedgerSnapshot BuildSnapshot(string modVersion, string worldSeed, long watermark, int budgetBytes = LedgerSnapshot.DefaultBudgetBytes, int memoriesPerPawn = LedgerSnapshot.DefaultMemoriesPerPawn) =>
+        LedgerSnapshot.Build(query, modVersion, worldSeed, watermark, budgetBytes, memoriesPerPawn: memoriesPerPawn);
 
     public async ValueTask DisposeAsync()
     {

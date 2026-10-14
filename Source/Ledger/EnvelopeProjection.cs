@@ -8,7 +8,7 @@ namespace AICore.Ledger;
 public sealed class EnvelopeProjection
 {
     [StructLayout(LayoutKind.Auto)]
-    public readonly record struct Entry(long Seq, long Tick, EventKind Kind, int Severity, int? Score);
+    public readonly record struct Entry(long Seq, long Tick, EventKind Kind, int Severity);
 
     public const int DefaultCapacity = 100_000;
 
@@ -32,7 +32,7 @@ public sealed class EnvelopeProjection
         for (var i = recent.Count - 1; i >= 0; i--)
         {
             var e = recent[i];
-            projection.Add(new Entry(e.Seq, e.Tick, e.Kind, e.Severity, e.Score), e.Pawns);
+            projection.Add(new Entry(e.Seq, e.Tick, e.Kind, e.Severity), e.Pawns);
         }
         return projection;
     }
@@ -40,7 +40,7 @@ public sealed class EnvelopeProjection
     public void Add(long seq, EventEnvelope envelope)
     {
         ArgumentNullException.ThrowIfNull(envelope);
-        Add(new Entry(seq, envelope.Tick, envelope.Kind, envelope.Severity, envelope.Score), envelope.Pawns);
+        Add(new Entry(seq, envelope.Tick, envelope.Kind, envelope.Severity), envelope.Pawns);
     }
 
     // Newest first.

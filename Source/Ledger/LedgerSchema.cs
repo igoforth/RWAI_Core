@@ -36,13 +36,11 @@ public static class LedgerSchema
             tick        INTEGER NOT NULL,
             kind        INTEGER NOT NULL,
             severity    INTEGER NOT NULL,
-            score       INTEGER,
             fmt         INTEGER NOT NULL,
             payload     TEXT NOT NULL
         ) STRICT;
         CREATE INDEX ix_events_timeline_seq ON events(timeline_id, seq);
         CREATE INDEX ix_events_kind_tick ON events(kind, tick);
-        CREATE INDEX ix_events_score_tick ON events(score, tick) WHERE score IS NOT NULL;
 
         CREATE TABLE event_pawns (
             pawn INTEGER NOT NULL,
@@ -61,6 +59,17 @@ public static class LedgerSchema
         ) STRICT;
         CREATE INDEX ix_state_lookup ON state(kind, key, timeline_id, seq);
         CREATE INDEX ix_state_timeline_seq ON state(timeline_id, seq);
+
+        CREATE TABLE salience (
+            seq         INTEGER PRIMARY KEY,
+            timeline_id TEXT NOT NULL,
+            pawn        INTEGER NOT NULL,
+            event_seq   INTEGER NOT NULL,
+            score       INTEGER NOT NULL CHECK (score BETWEEN 0 AND 10),
+            reason      TEXT
+        ) STRICT;
+        CREATE INDEX ix_salience_pawn_event ON salience(pawn, event_seq, seq);
+        CREATE INDEX ix_salience_timeline_seq ON salience(timeline_id, seq);
         """;
 
     private static readonly IDataMigration<SchemaStore>[] migrations = [new CreateTables()];

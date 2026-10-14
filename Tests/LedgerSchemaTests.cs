@@ -23,7 +23,9 @@ public class LedgerSchemaTests : LedgerTest
         using var connection = file.OpenConnection(readOnly: false, LedgerSchema.WriterCacheKib);
         Assert.Equal(LedgerSchema.CurrentVersion, LedgerSchema.UserVersion(connection));
         Assert.Equal("wal", Scalar(connection, "PRAGMA journal_mode;"));
-        Assert.Equal("5", Scalar(connection, "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('timelines', 'save_points', 'events', 'event_pawns', 'state');"));
+        Assert.Equal("6", Scalar(connection, "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('timelines', 'save_points', 'events', 'event_pawns', 'state', 'salience');"));
+        Assert.Equal("2", Scalar(connection, "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name IN ('ix_salience_pawn_event', 'ix_salience_timeline_seq');"));
+        Assert.Equal("0", Scalar(connection, "SELECT COUNT(*) FROM pragma_table_info('events') WHERE name = 'score';"));
         Assert.Equal("1", Scalar(connection, "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'ix_state_lookup';"));
         Assert.Equal("1", Scalar(connection, "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'ix_events_timeline_seq';"));
         Assert.True(LedgerSchema.QuickCheck(connection));

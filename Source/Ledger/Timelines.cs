@@ -147,7 +147,7 @@ public static class Timelines
         return command.ExecuteScalar() is not null;
     }
 
-    // The last seq written on one timeline, events and state together; 0 for an empty one.
+    // The last seq written on one timeline, events, state and salience together; 0 for an empty one.
     internal static long Head(SqliteConnection connection, string timelineId)
     {
         using var command = connection.CreateCommand();
@@ -156,6 +156,8 @@ public static class Timelines
                 SELECT MAX(seq) AS seq FROM events WHERE timeline_id = @id
                 UNION ALL
                 SELECT MAX(seq) AS seq FROM state WHERE timeline_id = @id
+                UNION ALL
+                SELECT MAX(seq) AS seq FROM salience WHERE timeline_id = @id
             );
             """;
         _ = command.Parameters.AddWithValue("@id", timelineId);
@@ -166,7 +168,7 @@ public static class Timelines
     internal static long GlobalHead(SqliteConnection connection)
     {
         using var command = connection.CreateCommand();
-        command.CommandText = "SELECT MAX(seq) FROM (SELECT MAX(seq) AS seq FROM events UNION ALL SELECT MAX(seq) AS seq FROM state);";
+        command.CommandText = "SELECT MAX(seq) FROM (SELECT MAX(seq) AS seq FROM events UNION ALL SELECT MAX(seq) AS seq FROM state UNION ALL SELECT MAX(seq) AS seq FROM salience);";
         return command.ExecuteScalar() is long seq ? seq : 0;
     }
 

@@ -24,7 +24,7 @@ public class LedgerSnapshotTests : LedgerTest
         await using var session = await Populated(OpenFile());
         var built = session.BuildSnapshot("0.0.1.0", "Seed", watermark: 13);
 
-        Assert.Equal(new SnapshotManifest(LedgerSnapshot.Version, "0.0.1.0", session.TimelineId, 13, "Seed", 2, 10), built.Manifest);
+        Assert.Equal(new SnapshotManifest(LedgerSnapshot.Version, "0.0.1.0", session.TimelineId, 13, "Seed", 2, 10, 0), built.Manifest);
         Assert.Equal([("art", "S1"), ("memory", "P7")], built.States.Select(s => (s.Kind, s.Key)));
         Assert.Equal("{\"title\":\"new\"}", built.States[0].Payload.GetRawText());
         Assert.Equal(Enumerable.Range(1, 10).Select(i => i * 10L), built.Events.Select(e => e.Tick));
