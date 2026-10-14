@@ -12,6 +12,7 @@
 
 祝你讲故事愉快，愿你的殖民地繁荣昌盛！</RWAI_Welcome>
     <RWAI_AutoUpdate>自动检查更新:</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>在存档中包含AI记忆：</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>AI大小:</RWAI_ModelSize>
     <RWAI_ModelLarge>大 (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>中等 (8GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@
     <RWAI_Close>关闭</RWAI_Close>
     <RWAI_Info>更多信息</RWAI_Info>
     <RWAI_AutoUpdateInfo>启用后，RimWorldAI 会在启动时检查 GitHub 上的最新版本，并在有更新时下载新的 AI 运行时。服务器会在检查期间暂停，并在完成后恢复。禁用此选项可使游戏保持完全离线；您仍可以通过“更新”按钮进行手动检查。</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>RimWorldAI 会将其生成的内容和记忆保存在游戏配置文件夹旁边的账本中，而非存档内。开启此功能后，每个存档还会附带一份当前状态和最新事件的紧凑副本（最多约 2 MB），方便殖民地在另一台电脑上或通过云存档继续游戏。关闭此功能可减小存档体积；本台电脑上的账本不受影响。</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>AI 大小决定了服务器运行的语言模型。微型（Mini）需要约 2 GB 显存，小型（Small）需要约 4 GB，中型（Medium）需要约 8 GB，大型（Large）需要约 20 GB；模型越大，生成的文本质量越高，但下载时间也越长。系统仅提供显卡能容纳的模型大小。自定义（Custom）可以运行任何放置在运行时目录 models 文件夹中的 .gguf 模型文件。</RWAI_ModelSizeInfo>
 </LanguageData>

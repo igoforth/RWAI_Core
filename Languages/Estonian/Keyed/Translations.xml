@@ -12,6 +12,7 @@ Lubage automaatsed värskendused, et hoida oma AI probleemideta töökorras, tag
 
 Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_AutoUpdate>Kontrolli värskendusi automaatselt:</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>Kaasa tehisintellekti mälu salvestustesse:</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>Tehisintellekti suurus:</RWAI_ModelSize>
     <RWAI_ModelLarge>Suur (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Keskmine (8 GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_Close>Sulge</RWAI_Close>
     <RWAI_Info>Rohkem teavet</RWAI_Info>
     <RWAI_AutoUpdateInfo>Kui see on sisse lülitatud, kontrollib RimWorldAI käivitamisel GitHubis uusimat versiooni ja laadib uuema AI käituskeskkonna olemasolul selle alla. Server peatub kontrolli ajaks ja käivitub pärast seda uuesti. Keela see funktsioon, et hoida mäng täielikult võrguühenduseta; saad siiski käsitsi värskendusi kontrollida nupuga Uuenda.</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>RimWorldAI säilitab oma genereeritud andmed ja mälestused žurnaalis, mis asub mängu konfiguratsioonikausta kõrval, mitte salvestusfailis. Kui see on sisse lülitatud, kannab iga salvestus kaasas ka praeguse oleku ja viimaste sündmuste kompaktset koopiat (kuni 2 MB), et koloonia saaks jätkata teises arvutis või pilvesalvestusest. Lülita see välja, et hoida salvestusfailid väiksemana; selle arvuti žurnaali see ei mõjuta.</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>Tekoäly suurus määrab, millist keelemudelit server käitab. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ja nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart suudab mahutada. Valik Kohandatud (Custom) käitab ükskõik millist .gguf mudelifaili, mille asetad käitusaaja kataloogi kausta models.</RWAI_ModelSizeInfo>
 </LanguageData>

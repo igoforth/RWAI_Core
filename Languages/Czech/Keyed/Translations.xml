@@ -12,6 +12,7 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
 
 Šťastné vyprávění a ať vaše kolonie prosperuje!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automaticky kontrolovat aktualizace:</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>Zahrnout paměť AI do uložených pozic:</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>Velikost AI:</RWAI_ModelSize>
     <RWAI_ModelLarge>Velká (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Střední (8GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_Close>Zavřít</RWAI_Close>
     <RWAI_Info>Více informací</RWAI_Info>
     <RWAI_AutoUpdateInfo>Pokud je tato možnost povolena, RimWorldAI při spuštění zkontroluje nejnovější verzi na GitHubu a v případě potřeby stáhne novější AI runtime. Server se během kontroly pozastaví a poté se opět spustí. Zakázáním této možnosti udržíte hru zcela offline; ruční kontrolu můžete stále provést pomocí tlačítka Aktualizovat.</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>RimWorldAI si to, co vygeneruje a zapamatuje, ukládá do hlavní knihy vedle složky s konfigurací hry, nikoli do pozice uložené hry. Je-li tato možnost zapnutá, každá uložená pozice s sebou nese také kompaktní kopii aktuálního stavu a nejnovějších událostí (nejvýše cca 2 MB), takže kolonie může pokračovat na jiném počítači nebo z cloudového uložení. Vypnutím zmenšíte velikost uložených pozic; hlavní kniha v tomto počítači zůstane nedotčena.</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>Velikost UI určuje, který jazykový model server spouští. Verze Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou do vaší grafické karty. Možnost Custom spustí jakýkoli soubor modelu .gguf, který vložíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

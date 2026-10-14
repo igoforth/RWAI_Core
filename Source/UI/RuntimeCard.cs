@@ -52,6 +52,13 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         settings.AutoUpdateCheck = autoUpdate;
         InfoNotice.ButtonAfterLabel(autoUpdateRow, autoUpdateLabel, autoUpdateLabel, "RWAI_AutoUpdateInfo".Translate());
 
+        var includeSnapshot = settings.IncludeSnapshotInSaves;
+        var snapshotLabel = "RWAI_IncludeSnapshot".Translate();
+        Rect snapshotRow = new(0f, listing.CurHeight, listing.ColumnWidth, Text.LineHeight);
+        listing.CheckboxLabeled(snapshotLabel, ref includeSnapshot);
+        settings.IncludeSnapshotInSaves = includeSnapshot;
+        InfoNotice.ButtonAfterLabel(snapshotRow, snapshotLabel, snapshotLabel, "RWAI_IncludeSnapshotInfo".Translate());
+
         listing.Gap(4f);
         var sizeLabel = "RWAI_ModelSize".Translate();
         Rect sizeRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);

@@ -12,6 +12,7 @@ Engedélyezd az automatikus frissítéseket, hogy erőfeszítés nélkül tartsd
 
 Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automatikus frissítések keresése:</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>AI-memória megmentése a mentésekben:</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>AI méret:</RWAI_ModelSize>
     <RWAI_ModelLarge>Nagy (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Közepes (8 GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_Close>Bezárás</RWAI_Close>
     <RWAI_Info>További információ</RWAI_Info>
     <RWAI_AutoUpdateInfo>Ha engedélyezve van, a RimWorldAI az indításkor ellenőrzi a legújabb kiadást a GitHubon, és letölti az újabb AI-futtatókörnyezetet, ha van ilyen. A szerver az ellenőrzés idejére leáll, majd utána újraindul. Tiltsd le ezt, ha a játékot teljesen offline szeretnéd tartani; a manuális ellenőrzést továbbra is elvégezheted a Frissítés gombbal.</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>A RimWorldAI a generált és megjegyzett adatokat a játék konfigurációs mappája melletti főkönyvben tárolja, nem a mentésben. Ha ez be van kapcsolva, minden mentés tartalmazza a jelenlegi állapot és a legutóbbi események tömörített másolatát is (legfeljebb kb. 2 MB), így a kolónia egy másik számítógépen vagy felhőalapú mentésből is folytatható. Kapcsold ki, ha kisebb mentési fájlokat szeretnél; ez a számítógépen lévő főkönyvet nem érinti.</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy a szerver melyik nyelvi modellt futtatja. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak a videokártyád által elbírt méretek érhetők el. A Custom opció bármilyen .gguf modellfájlt futtat, amelyet a futtatókörnyezet models mappájába helyezel.</RWAI_ModelSizeInfo>
 </LanguageData>

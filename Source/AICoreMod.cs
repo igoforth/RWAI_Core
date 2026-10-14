@@ -1,3 +1,4 @@
+using AICore.Ledger;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -14,6 +15,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static AICoreMod? Instance { get; private set; }
     public static AICoreSettings? Settings { get; private set; }
     public static RuntimeSupervisor? Runtime { get; private set; }
+    public static LedgerHost? Ledger { get; private set; }
     public static JobClient Client => JobClient.Instance;
 
     // Graphics memory in MB, read once at startup; decides which model tiers the UI offers.
@@ -22,6 +24,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public AICoreMod(ModContentPack content)
         : base(content)
     {
+        ArgumentNullException.ThrowIfNull(content);
         LogTool.Debug("AICoreMod: Constructor called");
 
         Instance = this;
@@ -38,6 +41,11 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Runtime = runtime;
         commands = new RuntimeCommands(Settings, runtime, layout);
 
+        // The native SQLite is loaded once here, before any game can attach a ledger session.
+        _ = SqliteNative.Initialize(SqliteNative.ModLibraryPath(content.RootDir));
+        var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
+        Ledger = ledger;
+
         Harmony harmony = new("net.trojan.rimworld.mod.AICore");
         harmony.PatchAll();
 
@@ -51,6 +59,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Application.wantsToQuit += () =>
         {
             _ = runtime.DisableAndWait(TimeSpan.FromSeconds(4));
+            ledger.Close(TimeSpan.FromSeconds(3));
             return true;
         };
     }

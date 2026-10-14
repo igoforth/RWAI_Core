@@ -5,6 +5,9 @@
         <ItemGroup>
             <ILRepackInput Include="$(OutputPath)$(AssemblyName).dll" />
             <ILRepackInput Include="$(OutputPath)NuGet.Versioning.dll" />
+            <ILRepackInput Include="$(OutputPath)Microsoft.Data.Sqlite.dll" />
+            <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.core.dll" />
+            <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.provider.dynamic_cdecl.dll" />
             <ILRepackLib Include="$(OutputPath)" />
             <ILRepackLib Include="$(RimWorldAssemblyDir)" />
             <ILRepackLib Include="$(PkgLib_Harmony)/lib/$(TargetFramework)" Condition="'$(PkgLib_Harmony)' != ''" />

@@ -12,6 +12,7 @@ Habilita las actualizaciones automáticas para mantener tu IA en perfecto estado
 
 ¡Feliz narración y que tu colonia prospere!</RWAI_Welcome>
     <RWAI_AutoUpdate>Buscar actualizaciones automáticamente.</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>Incluir memoria de IA en las partidas guardadas:</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>Tamaño de la IA:</RWAI_ModelSize>
     <RWAI_ModelLarge>Grande (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medio (8GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@ Habilita las actualizaciones automáticas para mantener tu IA en perfecto estado
     <RWAI_Close>Cerrar</RWAI_Close>
     <RWAI_Info>Más información</RWAI_Info>
     <RWAI_AutoUpdateInfo>Cuando está activado, RimWorldAI busca la última versión en GitHub al iniciar y descarga un entorno de ejecución de IA más reciente si hay uno disponible. El servidor se detiene durante la comprobación y vuelve a activarse después. Desactívalo para mantener el juego totalmente fuera de línea; aún puedes buscar actualizaciones manualmente con el botón Actualizar.</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>RimWorldAI conserva lo que genera y recuerda en un libro mayor junto a la carpeta de configuración del juego, no en la partida guardada. Con esto activado, cada partida guardada también lleva una copia compacta del estado actual y de los eventos más recientes (alrededor de 2 MB como máximo), para que la colonia pueda continuar en otra computadora o desde un guardado en la nube. Desactívalo para mantener las partidas guardadas más pequeñas; el libro mayor en esta computadora no se verá afectado.</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>El tamaño de la IA elige qué modelo de lenguaje ejecuta el servidor. Mini necesita unos 2 GB de memoria de video, Small unos 4 GB, Medium unos 8 GB y Large unos 20 GB; los modelos más grandes escriben mejor texto y tardan más en descargarse. Solo se ofrecen los tamaños que tu tarjeta gráfica pueda soportar. Personalizado ejecuta cualquier archivo de modelo .gguf que coloques en la carpeta models del directorio de ejecución.</RWAI_ModelSizeInfo>
 </LanguageData>

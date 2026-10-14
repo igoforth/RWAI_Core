@@ -1,12 +1,13 @@
 namespace AICore;
 
 // Paths inside the RWAI runtime directory:
-//   bin/python, bin/llamafile, models/<model>.gguf, AIServer.pyz, .version
+//   bin/python, bin/llamafile, models/<model>.gguf, AIServer.pyz, .version, ledgers/<world>.db
 public sealed class RuntimeLayout(string root)
 {
     public string Root { get; } = Path.GetFullPath(root);
     public string Bin => Path.Combine(Root, "bin");
     public string Models => Path.Combine(Root, "models");
+    public string Ledgers => Path.Combine(Root, "ledgers");
     public string Python => Path.Combine(Bin, RuntimeCatalog.PythonFileName);
     public string Llamafile => Path.Combine(Bin, RuntimeCatalog.Llamafile.FileName);
     public string Server => Path.Combine(Root, RuntimeCatalog.Server.FileName);

@@ -8,6 +8,7 @@ public class AICoreSettings : ModSettings
     private bool enabled;
     private bool autoUpdateCheck;
     private ModelSize activeModelSize;
+    private bool includeSnapshotInSaves = true;
 
     public bool Enabled
     {
@@ -27,6 +28,13 @@ public class AICoreSettings : ModSettings
         set => activeModelSize = value;
     }
 
+    // Whether a save carries the portable ledger snapshot (state and recent events, bounded) for play on another machine.
+    public bool IncludeSnapshotInSaves
+    {
+        get => includeSnapshotInSaves;
+        set => includeSnapshotInSaves = value;
+    }
+
     // The welcome dialog's answer.
     public void ApplyFirstRun(FirstRunResult result)
     {
@@ -44,6 +52,7 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref enabled, "enabled", false);
         Scribe_Values.Look(ref autoUpdateCheck, "autoUpdateCheck", false);
         Scribe_Values.Look(ref activeModelSize, "activeModelSize", ModelSize.MINI);
+        Scribe_Values.Look(ref includeSnapshotInSaves, "includeSnapshotInSaves", true);
     }
 
     public enum ModelSize

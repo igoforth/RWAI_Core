@@ -153,6 +153,23 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
     private static void PlayGUIServerStatusPatch(ref float num2) => StatusChip.DrawPlayScreen(ref num2);
 }
 
+// Every save goes through SaveGame (manual, autosave, permadeath). The file name is held for the duration so the
+// ledger's save point, taken in GameComponent_RWAI.ExposeData while the file is written, can record it.
+//
+[HarmonyPatch(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.SaveGame))]
+public static class GameDataSaveLoader_SaveGame_Patch
+{
+    public static void Prefix(string fileName)
+    {
+        if (AICoreMod.Ledger is { } ledger) ledger.PendingSaveName = fileName;
+    }
+
+    public static void Finalizer()
+    {
+        if (AICoreMod.Ledger is { } ledger) ledger.PendingSaveName = null;
+    }
+}
+
 // anything that requires the map to be defined that we update on periodically
 //
 [HarmonyPatch(typeof(UIRoot), nameof(UIRoot.UIRootUpdate))]
@@ -163,6 +180,7 @@ public static class UIRoot_UIRootUpdate_Patch
         new(StringComparer.Ordinal)
         {
             { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Task, true) },
+            { "LedgerIdle", new UpdateTaskTime(() => 5.0f, LedgerIdle.Task, false) },
         };
 
     public static void Postfix()

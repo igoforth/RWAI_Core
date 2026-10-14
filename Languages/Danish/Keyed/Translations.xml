@@ -12,6 +12,7 @@ Aktivér automatiske opdateringer for ubesværet at holde din AI i topform, og s
 
 God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_AutoUpdate>Kontroller for opdateringer automatisk:</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>Inkluder AI-hukommelse i gemte spil:</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>AI Størrelse:</RWAI_ModelSize>
     <RWAI_ModelLarge>Stor (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Mellem (8GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@ God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_Close>Luk</RWAI_Close>
     <RWAI_Info>Mere information</RWAI_Info>
     <RWAI_AutoUpdateInfo>Når aktiveret, tjekker RimWorldAI den seneste udgivelse på GitHub ved opstart og downloader en nyere AI-kørselstid, hvis der er en. Serveren stopper under tjekket og vender tilbage bagefter. Deaktiver dette for at holde spillet helt offline; du kan stadig tjekke manuelt med Opdater-knappen.</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>RimWorldAI gemmer sine genereringer og sin hukommelse i et kartotek ved siden af spillets konfigurationsmappe, ikke i gemmefilen. Når dette er slået til, indeholder hver gemmefil også en kompakt kopi af den nuværende tilstand og de seneste hændelser (højst ca. 2 MB), så kolonien kan fortsætte på en anden computer eller fra en skygemning. Slå det fra for at holde gemmefilerne mindre; kartoteket på denne computer påvirkes ikke.</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>AI-størrelsen vælger, hvilken sprogmodel serveren kører. Mini kræver ca. 2 GB videohukommelse, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tager længere tid at downloade. Kun de størrelser, dit grafikkort kan trække, er tilgængelige. Custom kører enhver .gguf-modelfil, du placerer i models-mappen i runtime-biblioteket.</RWAI_ModelSizeInfo>
 </LanguageData>

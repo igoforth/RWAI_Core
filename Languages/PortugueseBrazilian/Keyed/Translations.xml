@@ -12,6 +12,7 @@ Habilite as atualizações automáticas para manter sua IA em excelente forma, g
 
 Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_AutoUpdate>Verificar atualizações automaticamente:</RWAI_AutoUpdate>
+    <RWAI_IncludeSnapshot>Incluir memória da IA nos salvamentos:</RWAI_IncludeSnapshot>
     <RWAI_ModelSize>Tamanho da IA:</RWAI_ModelSize>
     <RWAI_ModelLarge>Grande (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Médio (8GB)</RWAI_ModelMedium>
@@ -47,5 +48,6 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_Close>Fechar</RWAI_Close>
     <RWAI_Info>Mais informações</RWAI_Info>
     <RWAI_AutoUpdateInfo>Quando ativado, o RimWorldAI verifica a versão mais recente no GitHub ao iniciar e baixa um runtime de IA mais novo, se houver. O servidor para durante a verificação e retorna depois. Desative isso para manter o jogo totalmente offline; você ainda poderá verificar manualmente com o botão Atualizar.</RWAI_AutoUpdateInfo>
+    <RWAI_IncludeSnapshotInfo>O RimWorldAI mantém o que gera e lembra em um registro ao lado da pasta de configurações do jogo, não no arquivo de salvamento. Com isso ativado, cada salvamento também carrega uma cópia compacta do estado atual e dos eventos mais recentes (no máximo cerca de 2 MB), para que a colônia possa continuar em outro computador ou a partir de um salvamento na nuvem. Desative para manter os salvamentos menores; o registro neste computador não é afetado.</RWAI_IncludeSnapshotInfo>
     <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual modelo de linguagem o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Pequeno cerca de 4 GB, o Médio cerca de 8 GB e o Grande cerca de 20 GB; modelos maiores escrevem textos melhores e demoram mais para baixar. Apenas os tamanhos que sua placa de vídeo suporta são oferecidos. O Personalizado executa qualquer arquivo de modelo .gguf que você colocar na pasta models do diretório do runtime.</RWAI_ModelSizeInfo>
 </LanguageData>
