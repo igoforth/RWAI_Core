@@ -66,6 +66,7 @@ public static class LedgerSchema
             pawn        INTEGER NOT NULL,
             event_seq   INTEGER NOT NULL,
             score       INTEGER NOT NULL CHECK (score BETWEEN 0 AND 10),
+            decay       INTEGER NOT NULL DEFAULT 1 CHECK (decay BETWEEN 0 AND 3),
             reason      TEXT
         ) STRICT;
         CREATE INDEX ix_salience_pawn_event ON salience(pawn, event_seq, seq);

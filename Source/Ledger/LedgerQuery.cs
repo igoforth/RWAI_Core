@@ -13,7 +13,7 @@ public sealed class LedgerQuery : IDisposable
     private const string ChainOnSalience = "json_each(@chain) c ON v.timeline_id = json_extract(c.value, '$[0]') AND v.seq <= json_extract(c.value, '$[1]')";
     private const string EventColumns = "e.seq, e.timeline_id, e.tick, e.kind, e.severity, e.fmt, e.payload";
     private const string StateColumns = "s.seq, s.timeline_id, s.kind, s.key, s.payload";
-    private const string SalienceColumns = "v.seq, v.timeline_id, v.pawn, v.event_seq, v.score, v.reason";
+    private const string SalienceColumns = "v.seq, v.timeline_id, v.pawn, v.event_seq, v.score, v.decay, v.reason";
 
     private readonly SqliteConnection connection;
     private readonly Lock gate = new();
@@ -246,14 +246,15 @@ public sealed class LedgerQuery : IDisposable
     }
 
     // A pawn's top memories: the visible salience of each event the pawn has a score for, weighted by
-    // PawnMemory.Decay (score halved every halfLifeTicks of the event's age), heaviest first, ties to the newer event.
+    // PawnMemory.Decay (score halved every half-life of the event's age, the half-life taken from the policy for the
+    // row's decay class, a Permanent row keeping its score), heaviest first, ties to the newer event.
     // The weight is computed here rather than in SQL because SQLite's pow/exp exist only in builds compiled with
     // SQLITE_ENABLE_MATH_FUNCTIONS, which the server's system SQLite need not be, and both sides must rank alike.
     // The fetch is one walk of the pawn's (pawn, event_seq, seq) index range, so it is bounded by how many events
     // the pawn has been scored on, not by the size of the ledger; a score of 0 never ranks.
-    public IReadOnlyList<PawnMemory> TopMemories(int pawn, int limit, long nowTick, long halfLifeTicks)
+    public IReadOnlyList<PawnMemory> TopMemories(int pawn, int limit, long nowTick, DecayPolicy? policy = null)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(halfLifeTicks);
+        policy ??= DecayPolicy.Default;
         if (limit <= 0) return [];
         lock (gate)
         {
@@ -271,8 +272,8 @@ public sealed class LedgerQuery : IDisposable
                     if (salience.EventSeq == lastEvent) continue;
                     lastEvent = salience.EventSeq;
                     if (salience.Score == 0) continue;
-                    var stored = ReadEvent(reader, 6);
-                    candidates.Add(new PawnMemory(stored, salience, PawnMemory.Decay(salience.Score, stored.Tick, nowTick, halfLifeTicks)));
+                    var stored = ReadEvent(reader, 7);
+                    candidates.Add(new PawnMemory(stored, salience, PawnMemory.Decay(salience.Score, salience.Decay, stored.Tick, nowTick, policy)));
                 }
             }
             var top = candidates.OrderByDescending(m => m.Weight).ThenByDescending(m => m.Event.Seq).Take(limit).ToList();
@@ -332,7 +333,8 @@ public sealed class LedgerQuery : IDisposable
             reader.GetInt32(at + 2),
             reader.GetInt64(at + 3),
             reader.GetInt32(at + 4),
-            reader.IsDBNull(at + 5) ? null : reader.GetString(at + 5));
+            (MemoryDecay)reader.GetInt32(at + 5),
+            reader.IsDBNull(at + 6) ? null : reader.GetString(at + 6));
 
     private static string SeqJson(IEnumerable<long> seqs) =>
         "[" + string.Join(',', seqs.Select(seq => seq.ToString(CultureInfo.InvariantCulture))) + "]";

@@ -19,7 +19,7 @@ public sealed record SnapshotPawn(int Pawn, int Role);
 // import maps it to the seq the event gets there.
 public sealed record SnapshotEvent(long Seq, long Tick, int Kind, int Severity, int Fmt, JsonElement Payload, IReadOnlyList<SnapshotPawn> Pawns);
 
-public sealed record SnapshotSalience(int Pawn, long EventSeq, int Score, string? Reason);
+public sealed record SnapshotSalience(int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason);
 
 // The portable part of a timeline, carried in the save for the case where its ledger is not at hand (another
 // machine, cloud sync): every current state row, every visible salience row with the events it scores, and a
@@ -60,10 +60,11 @@ public sealed class LedgerSnapshot
     // In pawn then event order.
     public IReadOnlyList<SnapshotSalience> Salience { get; }
 
-    // Each pawn's latest visible salience rows ranked by decayed weight, the top memoriesPerPawn kept, plus the events
-    // they score. "Now" is the newest visible event's tick. A zero score never ranks.
+    // Each pawn's latest visible salience rows ranked by decayed weight under the policy (as LedgerQuery.TopMemories
+    // ranks them), the top memoriesPerPawn kept, plus the events they score. "Now" is the newest visible event's
+    // tick. A zero score never ranks.
     private static (List<SnapshotSalience> Salience, List<SnapshotEvent> Scored) TopMemories(
-        LedgerQuery query, IReadOnlyList<StoredEvent> recent, int memoriesPerPawn, long halfLifeTicks)
+        LedgerQuery query, IReadOnlyList<StoredEvent> recent, int memoriesPerPawn, DecayPolicy policy)
     {
         if (memoriesPerPawn <= 0) return ([], []);
         var rows = query.AllLatestSalience().Where(v => v.Score > 0).ToList();
@@ -73,12 +74,12 @@ public sealed class LedgerSnapshot
             .Where(v => events.ContainsKey(v.EventSeq))
             .GroupBy(v => v.Pawn)
             .SelectMany(pawn => pawn
-                .OrderByDescending(v => PawnMemory.Decay(v.Score, events[v.EventSeq].Tick, nowTick, halfLifeTicks))
+                .OrderByDescending(v => PawnMemory.Decay(v.Score, v.Decay, events[v.EventSeq].Tick, nowTick, policy))
                 .ThenByDescending(v => v.EventSeq)
                 .Take(memoriesPerPawn))
             .OrderBy(v => v.Pawn).ThenBy(v => v.EventSeq)
             .ToList();
-        var salience = kept.Select(v => new SnapshotSalience(v.Pawn, v.EventSeq, v.Score, v.Reason)).ToList();
+        var salience = kept.Select(v => new SnapshotSalience(v.Pawn, v.EventSeq, v.Score, v.Decay, v.Reason)).ToList();
         var scored = kept.Select(v => v.EventSeq).Distinct().Order().Select(seq => ToSnapshot(events[seq])).ToList();
         return (salience, scored);
     }
@@ -97,12 +98,12 @@ public sealed class LedgerSnapshot
         int budgetBytes = DefaultBudgetBytes,
         int eventWindow = DefaultEventWindow,
         int memoriesPerPawn = DefaultMemoriesPerPawn,
-        long halfLifeTicks = PawnMemory.DefaultHalfLifeTicks)
+        DecayPolicy? decayPolicy = null)
     {
         ArgumentNullException.ThrowIfNull(query);
         var states = query.AllLatestStates().Select(s => new SnapshotState(s.Kind, s.Key, ParseElement(s.PayloadJson))).ToList();
         var recent = query.RecentEvents(eventWindow);
-        var (salience, scored) = TopMemories(query, recent, memoriesPerPawn, halfLifeTicks);
+        var (salience, scored) = TopMemories(query, recent, memoriesPerPawn, decayPolicy ?? DecayPolicy.Default);
 
         // the manifest is measured with the widest event count it can end up with, so the budget holds whatever is kept
         var widest = scored.Count + eventWindow;
@@ -263,7 +264,7 @@ public sealed class LedgerSnapshot
         using (var insertSalience = connection.CreateCommand())
         {
             insertSalience.Transaction = transaction;
-            insertSalience.CommandText = "INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, reason) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @reason);";
+            insertSalience.CommandText = "INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, decay, reason) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @decay, @reason);";
             foreach (var row in Salience)
             {
                 if (!imported.TryGetValue(row.EventSeq, out var eventSeq)) continue;
@@ -273,6 +274,7 @@ public sealed class LedgerSnapshot
                 _ = insertSalience.Parameters.AddWithValue("@pawn", row.Pawn);
                 _ = insertSalience.Parameters.AddWithValue("@event_seq", eventSeq);
                 _ = insertSalience.Parameters.AddWithValue("@score", row.Score);
+                _ = insertSalience.Parameters.AddWithValue("@decay", (int)row.Decay);
                 _ = insertSalience.Parameters.AddWithValue("@reason", row.Reason is null ? DBNull.Value : row.Reason);
                 _ = insertSalience.ExecuteNonQuery();
             }

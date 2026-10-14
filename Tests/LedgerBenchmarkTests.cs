@@ -48,7 +48,7 @@ public class LedgerBenchmarkTests(ITestOutputHelper output) : LedgerTest
                 var seq = session.Append(envelope);
                 // a third of the events matter to their first pawn, as the scoring job would record
                 if (random.Next(0, 3) == 0)
-                    _ = session.SetSalience(envelope.Pawns[0].Pawn, seq, random.Next(0, 11), "bench");
+                    _ = session.SetSalience(envelope.Pawns[0].Pawn, seq, random.Next(0, 11), (MemoryDecay)random.Next(0, 4), "bench");
                 if (i + 1 == savedAt)
                     watermark = session.SavePoint($"save {t}", DateTime.UtcNow, TimeSpan.FromMinutes(1));
             }
@@ -108,7 +108,7 @@ public class LedgerBenchmarkTests(ITestOutputHelper output) : LedgerTest
         {
             var pawn = random.Next(1, Pawns + 1);
             var sw = Stopwatch.StartNew();
-            _ = query.TopMemories(pawn, 20, 3_000_000, 900_000);
+            _ = query.TopMemories(pawn, 20, 3_000_000);
             memoryLatencies.Add(sw.Elapsed.TotalMilliseconds);
         }
         memoryLatencies.Sort();

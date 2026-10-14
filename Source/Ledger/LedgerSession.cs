@@ -64,9 +64,9 @@ public sealed class LedgerSession : IAsyncDisposable
         return seq;
     }
 
-    // How much an event matters to one pawn (0 to 10) and why; a later call for the same pair supersedes it on
-    // this timeline and its descendants. Readable through Query once the writer commits.
-    public long SetSalience(int pawn, long eventSeq, int score, string? reason) => writer.Salience(pawn, eventSeq, score, reason);
+    // How much an event matters to one pawn (0 to 10), how long that lasts and why; a later call for the same pair
+    // supersedes it, class included, on this timeline and its descendants. Readable through Query once the writer commits.
+    public long SetSalience(int pawn, long eventSeq, int score, MemoryDecay decay, string? reason) => writer.Salience(pawn, eventSeq, score, decay, reason);
 
     public StateRow? LatestState(string kind, string key)
     {

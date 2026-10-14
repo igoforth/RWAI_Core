@@ -75,27 +75,73 @@ public sealed record StoredEvent(long Seq, string TimelineId, long Tick, EventKi
 // A versioned state row: the latest visible row for (kind, key) along the timeline chain is the current value.
 public sealed record StateRow(long Seq, string TimelineId, string Kind, string Key, string PayloadJson);
 
-// How much one event matters to one pawn, 0 to 10, with the model's one-clause reason. Rows are append-only: a
-// re-score is another row, and the latest row for (pawn, event) along the timeline chain is the visible one.
-public sealed record SalienceRow(long Seq, string TimelineId, int Pawn, long EventSeq, int Score, string? Reason)
+// How long a memory lasts, chosen by the model when it scores an event for a pawn; DecayPolicy maps each class to a
+// half-life, so the scale stays tunable policy. Stable numbering, shortest-lived first: the ledger stores the number
+// (salience.decay, CHECK 0 to 3), so a class is never renumbered or reused.
+public enum MemoryDecay
+{
+    Fleeting = 0,
+    Ordinary = 1,
+    Lasting = 2,
+    Permanent = 3,
+}
+
+// How much one event matters to one pawn, 0 to 10, how long that lasts, and the model's one-clause reason. Rows are
+// append-only: a re-score (which may change the class as well as the score) is another row, and the latest row for
+// (pawn, event) along the timeline chain is the visible one.
+public sealed record SalienceRow(long Seq, string TimelineId, int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason)
 {
     public const int MinScore = 0;
     public const int MaxScore = 10;
 }
 
+// The half-life of each decay class in ticks; Permanent has none and keeps its score. The default scale is a day for
+// Fleeting, 15 days for Ordinary and a season (60 days) for Lasting, at 60,000 ticks per in-game day.
+public sealed class DecayPolicy
+{
+    public const long TicksPerDay = 60_000;
+
+    public DecayPolicy(long fleetingTicks, long ordinaryTicks, long lastingTicks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(fleetingTicks);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(ordinaryTicks);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(lastingTicks);
+        FleetingTicks = fleetingTicks;
+        OrdinaryTicks = ordinaryTicks;
+        LastingTicks = lastingTicks;
+    }
+
+    public static DecayPolicy Default { get; } = new(TicksPerDay, 15 * TicksPerDay, 60 * TicksPerDay);
+
+    public long FleetingTicks { get; }
+
+    public long OrdinaryTicks { get; }
+
+    public long LastingTicks { get; }
+
+    // The class's half-life, or null for Permanent.
+    public long? HalfLifeTicks(MemoryDecay decay) => decay switch
+    {
+        MemoryDecay.Fleeting => FleetingTicks,
+        MemoryDecay.Ordinary => OrdinaryTicks,
+        MemoryDecay.Lasting => LastingTicks,
+        MemoryDecay.Permanent => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(decay), decay, "unknown decay class"),
+    };
+}
+
 // One of a pawn's top memories: the event, its visible salience for the pawn, and the score decayed by the
-// event's age, which is what the ranking orders by.
+// event's age at its class's half-life, which is what the ranking orders by.
 public sealed record PawnMemory(StoredEvent Event, SalienceRow Salience, double Weight)
 {
-    // 15 in-game days (60,000 ticks per day).
-    public const long DefaultHalfLifeTicks = 15 * 60_000;
-
-    // score * 2^(-age / halfLife); an event from the future (a clock that went back) counts as age 0.
-    public static double Decay(int score, long eventTick, long nowTick, long halfLifeTicks)
+    // score * 2^(-age / halfLife) with the class's half-life from the policy; a Permanent memory keeps its score, and
+    // an event from the future (a clock that went back) counts as age 0.
+    public static double Decay(int score, MemoryDecay decay, long eventTick, long nowTick, DecayPolicy policy)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(halfLifeTicks);
+        ArgumentNullException.ThrowIfNull(policy);
+        if (policy.HalfLifeTicks(decay) is not { } halfLife) return score;
         var age = Math.Max(0, nowTick - eventTick);
-        return score * Math.Pow(2, -(double)age / halfLifeTicks);
+        return score * Math.Pow(2, -(double)age / halfLife);
     }
 }
 
