@@ -1,3 +1,5 @@
+using AICore.Diagnostics;
+
 namespace AICore;
 
 // What the chip's icon shows. The order indexes StatusChip's textures.
@@ -262,6 +264,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         lock (_gate)
         {
             _installed = null;
+            if (_snapshot.State != state) DevLog.Runtime.Info($"{_snapshot.State} -> {state}");
             var snapshot = ServerStatusSnapshot.From(state, percent, statusText);
             Volatile.Write(ref _snapshot, snapshot);
             Published?.Invoke(snapshot);

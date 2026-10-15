@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Reflection.Emit;
+using AICore.Diagnostics;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -134,11 +135,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
         // Insert new instructions after the found index `j`
         codes.InsertRange(j + 1, newInstructions);
 
-        // print new codes to log
-#if DEBUG
-        foreach (CodeInstruction instruction in codes.GetRange(i, 15))
-            LogTool.Debug(instruction.ToString());
-#endif
+        DevLog.UI.Trace($"GlobalControlsOnGUI around the chip call:\n{string.Join('\n', codes.GetRange(i, 15))}");
 
     transpiler_return:
         return codes.AsEnumerable();
@@ -186,6 +183,9 @@ public static class UIRoot_UIRootUpdate_Patch
 
     public static void Postfix()
     {
+        // The feed stamps every record with the game thread and the tick; this runs on that thread each frame.
+        if (DevLog.MainThreadId < 0) DevLog.MainThreadId = Environment.CurrentManagedThreadId;
+        DevLog.Tick = Current.Game?.tickManager?.TicksGame ?? -1;
         GameThread.Drain();
 
         float currentTime = Time.realtimeSinceStartup;

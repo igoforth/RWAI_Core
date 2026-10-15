@@ -45,7 +45,7 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-        <DefineConstants>TRACE;DEBUG</DefineConstants>
+        <DefineConstants>TRACE;DEBUG;DEVLOG</DefineConstants>
         <Optimize>false</Optimize>
         <DebugType>portable</DebugType>
     </PropertyGroup>
@@ -87,6 +87,7 @@
     <ItemGroup>
         <Compile Include="AICoreMod.cs" />
         <Compile Include="AICoreSettings.cs" />
+        <Compile Include="DevLogDebugActions.cs" />
         <Compile Include="GameComponent_RWAI.cs" />
         <Compile Include="GameLog.cs" />
         <Compile Include="GameThread.cs" />
@@ -99,6 +100,10 @@
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="UI\CardShelf.cs" />
         <Compile Include="UI\Confirmation.cs" />
+        <Compile Include="UI\DevLog\DevLogBundle.cs" />
+        <Compile Include="UI\DevLog\DevLogLayout.cs" />
+        <Compile Include="UI\DevLog\DevLogWindow.cs" />
+        <Compile Include="UI\DevLog\MainButtonWorker_DevLog.cs" />
         <Compile Include="UI\InfoNotice.cs" />
         <Compile Include="UI\ModelSizePicker.cs" />
         <Compile Include="UI\Notice.cs" />

@@ -87,6 +87,95 @@ public class JobClientTests
         Assert.All(transport.Sent, r => Assert.Equal(UpdateLanguage.ActiveLanguage, r.Language));
     }
 
+    private sealed class HangingTransport : IJobTransport
+    {
+        public TaskCompletionSource SendStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public bool Hang { get; set; } = true;
+        public bool IsConnected { get; private set; }
+        public Task ConnectAsync(CancellationToken token) { IsConnected = true; return Task.CompletedTask; }
+        public Task DisconnectAsync() { IsConnected = false; return Task.CompletedTask; }
+        public async Task<JobResponse> SendAsync(JobRequest request, CancellationToken token)
+        {
+            if (Hang)
+            {
+                SendStarted.TrySetResult();
+                await Task.Delay(Timeout.InfiniteTimeSpan, token);
+            }
+            return new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(1, "<xml/>", "Named", "Story"));
+        }
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+
+    [Fact]
+    public async Task The_monitor_follows_a_job_through_to_its_result()
+    {
+        await using var client = new JobClient { Transport = new FakeTransport() };
+        await client.UpdateRunningStateAsync(true);
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(), _ => { done.SetResult(); return Task.CompletedTask; });
+        await done.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await Task.Delay(20);
+
+        var board = client.Monitor.Board;
+        Assert.Empty(board.Queued);
+        Assert.Null(board.InFlight);
+        var entry = Assert.Single(board.History);
+        Assert.Equal(JobOutcome.Ok, entry.Outcome);
+        Assert.Equal("Named", entry.Summary);
+        Assert.Equal("Untitled", entry.Subject);
+    }
+
+    [Fact]
+    public async Task A_queued_job_cancelled_before_it_is_sent_is_dropped_without_its_callback()
+    {
+        await using var client = new JobClient();
+        var first = false;
+        var second = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(1), _ => { first = true; return Task.CompletedTask; });
+        client.AddJob(ArtJob(2), _ => { second.SetResult(); return Task.CompletedTask; });
+        var queued = client.Monitor.Board.Queued[0].JobId;
+
+        client.Cancel(queued);
+        var transport = new FakeTransport();
+        client.Transport = transport;
+        await client.UpdateRunningStateAsync(true);
+        await second.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await Task.Delay(20);
+
+        Assert.False(first);
+        Assert.Single(transport.Sent);
+        var board = client.Monitor.Board;
+        Assert.Equal([JobOutcome.Ok, JobOutcome.Cancelled], board.History.Select(e => e.Outcome));
+        Assert.Equal(queued, board.History[1].JobId);
+    }
+
+    [Fact]
+    public async Task The_job_in_flight_is_cancelled_through_the_transport_token()
+    {
+        var transport = new HangingTransport();
+        await using var client = new JobClient { Transport = transport };
+        await client.UpdateRunningStateAsync(true);
+        var hungCallback = false;
+        var next = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        client.AddJob(ArtJob(1), _ => { hungCallback = true; return Task.CompletedTask; });
+        await transport.SendStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        var flying = client.Monitor.Board.InFlight;
+        Assert.NotNull(flying);
+
+        transport.Hang = false;
+        client.AddJob(ArtJob(2), _ => { next.SetResult(); return Task.CompletedTask; });
+        client.Cancel(flying.JobId);
+        await next.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await Task.Delay(20);
+
+        Assert.False(hungCallback);
+        var board = client.Monitor.Board;
+        Assert.Null(board.InFlight);
+        Assert.Equal([JobOutcome.Ok, JobOutcome.Cancelled], board.History.Select(e => e.Outcome));
+        Assert.Equal("cancelled on the server", board.History[1].Summary);
+        Assert.True(client.IsConnected);
+    }
+
     [Fact]
     public async Task Each_response_is_delivered_once()
     {

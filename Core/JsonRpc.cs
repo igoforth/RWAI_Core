@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
+using AICore.Diagnostics;
 
 namespace AICore;
 
@@ -132,6 +133,7 @@ public sealed class JsonRpcConnection : IAsyncDisposable
         var id = Interlocked.Increment(ref _nextId);
         var pending = new Pending();
         _pending[id] = pending;
+        using var span = DevLog.Rpc.Method($"{method} #{id}");
 
         try
         {
@@ -158,8 +160,12 @@ public sealed class JsonRpcConnection : IAsyncDisposable
             var result = await pending.Completion.Task.ConfigureAwait(false);
             return result.ValueKind == JsonValueKind.Undefined
                 ? throw new JsonRpcException(-32603, "response carried no result")
-                : JsonSerializer.Deserialize(result, resultInfo)
-                    ?? throw new JsonRpcException(-32603, "response result was null");
+                : span.Return(JsonSerializer.Deserialize(result, resultInfo)
+                    ?? throw new JsonRpcException(-32603, "response result was null"));
+        }
+        catch (Exception ex) when (span.Fail(ex))
+        {
+            throw;
         }
         finally
         {

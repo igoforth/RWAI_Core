@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using AICore.Diagnostics;
 
 namespace AICore;
 
@@ -23,10 +24,17 @@ public sealed class JobClient : IAsyncDisposable
     private IJobTransport? _transport;
     private bool _disposed;
     private bool _warnedNoTransport;
+    private readonly Lock _cancelGate = new();
+    private readonly HashSet<uint> _cancelled = [];
+    private CancellationTokenSource? _inFlight;
+    private uint _inFlightId;
 
     internal JobClient() { }
 
     public static JobClient Instance => _instance.Value;
+
+    // What is queued, in flight and recently finished, for the Server jobs tab.
+    public JobMonitor Monitor { get; } = new();
 
     public bool IsConnected => _transport?.IsConnected == true;
 
@@ -97,9 +105,49 @@ public sealed class JobClient : IAsyncDisposable
         ArgumentNullException.ThrowIfNull(callback);
 
         var request = new JobRequest((uint)Interlocked.Increment(ref jobCounter), DateTime.UtcNow, UpdateLanguage.ActiveLanguage, job);
-        if (_queue.Writer.TryWrite(new PendingJob(request, callback))) return true;
+        if (_queue.Writer.TryWrite(new PendingJob(request, callback)))
+        {
+            Monitor.Enqueued(request);
+            return true;
+        }
         LogTool.Warning($"JobClient backlog is full ({MaxPending}); dropping job {request.JobId}.");
         return false;
+    }
+
+    // Cancels one job: a queued job is dropped when its turn comes, the job in flight is cancelled on the
+    // server through $/cancelRequest. Its callback is never run.
+    public void Cancel(uint jobId)
+    {
+        lock (_cancelGate)
+        {
+            if (_inFlightId == jobId) _inFlight?.Cancel();
+            else _ = _cancelled.Add(jobId);
+        }
+    }
+
+    private bool TakeCancelled(uint jobId)
+    {
+        lock (_cancelGate) return _cancelled.Remove(jobId);
+    }
+
+    private CancellationToken BeginFlight(uint jobId, CancellationToken lifetime)
+    {
+        lock (_cancelGate)
+        {
+            _inFlight = CancellationTokenSource.CreateLinkedTokenSource(lifetime);
+            _inFlightId = jobId;
+            return _inFlight.Token;
+        }
+    }
+
+    private void EndFlight()
+    {
+        lock (_cancelGate)
+        {
+            _inFlight?.Dispose();
+            _inFlight = null;
+            _inFlightId = 0;
+        }
     }
 
     // The typed form: the callback receives the result case that matches the job kind.
@@ -122,28 +170,51 @@ public sealed class JobClient : IAsyncDisposable
             {
                 if (!_queue.Reader.TryPeek(out var job)) continue;
                 if (!transport.IsConnected) return;
+                var jobId = job.Request.JobId;
+                if (TakeCancelled(jobId))
+                {
+                    _ = _queue.Reader.TryRead(out _);
+                    Monitor.Finished(jobId, JobOutcome.Cancelled, "cancelled before it was sent");
+                    continue;
+                }
 
                 JobResponse response;
+                var flight = BeginFlight(jobId, token);
                 try
                 {
-                    LogTool.Debug($"JobClient sending job {job.Request.JobId}");
-                    response = await transport.SendAsync(job.Request, token).ConfigureAwait(false);
+                    LogTool.Debug($"JobClient sending job {jobId}");
+                    Monitor.Sent(jobId);
+                    response = await transport.SendAsync(job.Request, flight).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException) when (!token.IsCancellationRequested)
+                {
+                    _ = _queue.Reader.TryRead(out _);
+                    Monitor.Finished(jobId, JobOutcome.Cancelled, "cancelled on the server");
+                    continue;
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    LogTool.Error($"Error sending job {job.Request.JobId}: {ex.Message}");
+                    LogTool.Error($"Error sending job {jobId}: {ex.Message}");
+                    Monitor.Finished(jobId, JobOutcome.Failed, JobSummary.Clip(ex.Message));
                     if (!transport.IsConnected) return;
                     _ = _queue.Reader.TryRead(out _);
                     continue;
                 }
+                finally
+                {
+                    EndFlight();
+                }
                 _ = _queue.Reader.TryRead(out _);
+                Monitor.Finished(jobId, JobOutcome.Ok, JobSummary.Result(response.Result));
 
+                using var span = DevLog.Rpc.Method($"callback {job.Request.JobId}");
                 try
                 {
                     await job.Callback(response).ConfigureAwait(false);
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
+                    _ = span.Fail(ex);
                     LogTool.Error($"Error processing job {job.Request.JobId}: {ex.Message}");
                 }
             }
@@ -151,6 +222,10 @@ public sealed class JobClient : IAsyncDisposable
         catch (OperationCanceledException)
         {
             // disabled; whatever is still queued waits for the next connection
+        }
+        finally
+        {
+            EndFlight();
         }
     }
 
@@ -164,6 +239,7 @@ public sealed class JobClient : IAsyncDisposable
             await _transport.DisposeAsync().ConfigureAwait(false);
         _lifetime.Dispose();
         _stateLock.Dispose();
+        EndFlight();
     }
 
     private sealed record PendingJob(JobRequest Request, Func<JobResponse, Task> Callback);

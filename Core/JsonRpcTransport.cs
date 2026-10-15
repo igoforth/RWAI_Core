@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text.Json;
+using AICore.Diagnostics;
 
 namespace AICore;
 
@@ -56,6 +57,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     {
         if (IsConnected) return;
 
+        using var span = DevLog.Rpc.Operation($"{Endpoint}");
         JsonRpcConnection? connection = await ConnectWithRetryAsync(token).ConfigureAwait(false);
         try
         {
@@ -82,6 +84,11 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             _ = Task.Run(() => HeartbeatAsync(live, heartbeat.Token), CancellationToken.None);
             PublishProvider(hello.ProviderStatus);
             Ready = hello.Ready;
+            _ = span.Return(hello);
+        }
+        catch (Exception ex) when (span.Fail(ex))
+        {
+            throw;
         }
         finally
         {
@@ -137,14 +144,22 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         ArgumentNullException.ThrowIfNull(request);
         var connection = _connection ?? throw new InvalidOperationException("transport is not connected");
         var clock = Stopwatch.StartNew();
+        using var span = DevLog.Rpc.Operation($"job {request.JobId} {request.Job.GetType().Name}");
 
-        JobResult result = request.Job switch
+        try
         {
-            Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
-            Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
-            _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
-        };
-        return new JobResponse(request.JobId, clock.Elapsed, request.Language, result);
+            JobResult result = request.Job switch
+            {
+                Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
+                Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
+                _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
+            };
+            return span.Return(new JobResponse(request.JobId, clock.Elapsed, request.Language, result));
+        }
+        catch (Exception ex) when (span.Fail(ex))
+        {
+            throw;
+        }
     }
 
     private static async Task<JobResult.ArtDescription> SendAsync(JsonRpcConnection connection, Job.ArtDescription job, SupportedLanguage language, CancellationToken token)
@@ -176,14 +191,16 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     {
         var connection = _connection;
         if (connection is null || !connection.IsOpen) return false;
+        using var span = DevLog.Rpc.Operation($"{timeout}");
         try
         {
             using var cts = new CancellationTokenSource(timeout);
             _ = await connection.InvokeAsync("shutdown", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.EmptyResult, cts.Token).ConfigureAwait(false);
-            return true;
+            return span.Return(true);
         }
         catch (Exception ex) when (ex is OperationCanceledException or JsonRpcException or IOException or InvalidOperationException)
         {
+            _ = span.Fail(ex);
             return false;
         }
     }

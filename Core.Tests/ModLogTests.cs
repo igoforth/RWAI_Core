@@ -1,62 +1,109 @@
+using System.Collections.Concurrent;
+using AICore.Diagnostics;
+
 namespace AICore.Tests;
 
+// ModLog.Output is process-wide, so these tests install a recording output for their own prefix and restore it.
+[Collection("ModLog.Output")]
 public class ModLogTests
 {
-    private sealed class RecordingSink(string name) : ISink
+    private sealed class RecordingOutput(string prefix) : ILogOutput
     {
-        public string Name { get; } = name;
-        public List<(string Text, int Level)> Written { get; } = [];
-        public void Write(string formattedLogMessage, int level) => Written.Add((formattedLogMessage, level));
-        public void Dispose() { }
+        public ConcurrentQueue<(LogLevel Level, string Text)> Written { get; } = new();
+
+        public void Write(LogLevel level, string formattedLogMessage)
+        {
+            if (formattedLogMessage.StartsWith($"[{prefix}]", StringComparison.Ordinal)) Written.Enqueue((level, formattedLogMessage));
+        }
+    }
+
+    private static (ModLog Log, RecordingOutput Output, long Since) Arrange(string prefix)
+    {
+        var log = new ModLog(prefix);
+        log.Category.MinLevel = LogLevel.Trace;
+        return (log, new RecordingOutput(prefix), DevLog.Ring.Head);
+    }
+
+    private static List<TraceRecord> Feed(ModLog log, long since) =>
+        [.. DevLog.Ring.ReadSince(since).Where(r => ReferenceEquals(r.Category, log.Category))];
+
+    [Fact]
+    public void Message_warning_and_error_reach_the_output_with_prefix_and_level()
+    {
+        var (log, output, _) = Arrange("RWAI Test Output");
+        var previous = ModLog.Output;
+        ModLog.Output = output;
+        try
+        {
+            log.Message("hello");
+            log.Warning("careful");
+            log.Error("broken");
+        }
+        finally
+        {
+            ModLog.Output = previous;
+        }
+
+        Assert.Equal(
+            [(LogLevel.Info, "[RWAI Test Output] [Message] hello"), (LogLevel.Warning, "[RWAI Test Output] [Warning] careful"), (LogLevel.Error, "[RWAI Test Output] [Error] broken")],
+            output.Written);
     }
 
     [Fact]
-    public void Message_reaches_every_sink_with_prefix_and_level()
+    public void Every_line_also_reaches_the_feed_under_the_prefix_category()
     {
-        var log = new ModLog("RWAI Test");
-        var a = new RecordingSink("a");
-        var b = new RecordingSink("b");
-        log.AddSink(a);
-        log.AddSink(b);
+        var (log, output, since) = Arrange("RWAI Test Feed");
+        var previous = ModLog.Output;
+        ModLog.Output = output;
+        try
+        {
+            log.Message("hello");
+            log.Warning("careful");
+            log.Error("broken");
+        }
+        finally
+        {
+            ModLog.Output = previous;
+        }
 
-        log.Message("hello");
-
-        Assert.Equal([("[RWAI Test] [Message] hello", 0)], a.Written);
-        Assert.Equal(a.Written, b.Written);
+        Assert.Equal("RWAI Test Feed", log.Category.Name);
+        Assert.Same(DevLog.Category("RWAI Test Feed"), log.Category);
+        Assert.Equal(
+            [(LogLevel.Info, "hello"), (LogLevel.Warning, "careful"), (LogLevel.Error, "broken")],
+            Feed(log, since).Select(r => (r.Level, r.Message)));
     }
 
     [Fact]
-    public void Targeted_message_reaches_only_the_named_sink()
+    public void Debug_goes_to_the_feed_only()
     {
-        var log = new ModLog("RWAI Test");
-        var server = new RecordingSink("server");
-        var other = new RecordingSink("other");
-        log.AddSink(server);
-        log.AddSink(other);
+        var (log, output, since) = Arrange("RWAI Test Debug");
+        var previous = ModLog.Output;
+        ModLog.Output = output;
+        try
+        {
+            log.Debug("quiet");
+        }
+        finally
+        {
+            ModLog.Output = previous;
+        }
 
-        log.Message("line", sinkName: "server");
-
-        Assert.Single(server.Written);
-        Assert.Empty(other.Written);
+        Assert.Empty(output.Written);
+#if DEBUG
+        Assert.Equal([(LogLevel.Debug, "quiet")], Feed(log, since).Select(r => (r.Level, r.Message)));
+#else
+        Assert.Empty(Feed(log, since));
+#endif
     }
 
     [Fact]
-    public void Removed_sink_stops_receiving()
-    {
-        var log = new ModLog("RWAI Test");
-        var sink = new RecordingSink("gone");
-        log.AddSink(sink);
-        log.RemoveSink(sink);
-
-        log.Message("after removal");
-
-        Assert.Empty(sink.Written);
-    }
+    public void Output_rejects_null() => Assert.Throws<ArgumentNullException>(() => ModLog.Output = null!);
 
     [Fact]
     public void Each_mod_has_its_own_prefix()
     {
         Assert.Equal("RWAI Core", LogTool.Core.Prefix);
         Assert.Equal("RWAI Other", new ModLog("RWAI Other").Prefix);
+        Assert.Same(DevLog.Category("RWAI Core"), LogTool.Core.Category);
     }
 }

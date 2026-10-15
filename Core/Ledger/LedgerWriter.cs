@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Threading.Channels;
+using AICore.Diagnostics;
 using Microsoft.Data.Sqlite;
 
 namespace AICore.Ledger;
@@ -183,6 +184,7 @@ public sealed class LedgerWriter : IAsyncDisposable
 
     private void Commit(List<Command> batch)
     {
+        using var span = DevLog.Ledger.Method($"{batch.Count} rows");
         using var transaction = connection.BeginTransaction();
         insertEvent.Transaction = transaction;
         insertPawn.Transaction = transaction;

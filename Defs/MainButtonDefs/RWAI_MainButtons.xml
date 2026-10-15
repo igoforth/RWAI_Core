@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The bottom-row tab that opens the diagnostics feed. Its worker shows it in dev mode only, so players never see
+       it; it floats the feed window rather than docking a tab. -->
+  <MainButtonDef>
+    <defName>RWAI_Diagnostics</defName>
+    <label>RWAI</label>
+    <description>The RWAI diagnostics feed: the mods' log lines and timed calls, and the AI server's jobs. Shown in dev mode.</description>
+    <workerClass>AICore.MainButtonWorker_DevLog</workerClass>
+    <order>95</order>
+    <validWithoutMap>true</validWithoutMap>
+    <minimized>True</minimized>
+    <iconPath>UI/RWAI/Diagnostics</iconPath>
+  </MainButtonDef>
+</Defs>

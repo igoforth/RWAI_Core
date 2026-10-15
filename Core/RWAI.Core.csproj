@@ -48,7 +48,7 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-        <DefineConstants>TRACE;DEBUG</DefineConstants>
+        <DefineConstants>TRACE;DEBUG;DEVLOG</DefineConstants>
         <Optimize>false</Optimize>
         <DebugType>portable</DebugType>
     </PropertyGroup>
@@ -78,10 +78,20 @@
 
     <ItemGroup>
         <Compile Include="DataMigrations.cs" />
+        <Compile Include="Diagnostics\DevLog.cs" />
+        <Compile Include="Diagnostics\DevLogExport.cs" />
+        <Compile Include="Diagnostics\DevLogView.cs" />
+        <Compile Include="Diagnostics\TraceCategory.cs" />
+        <Compile Include="Diagnostics\TraceFormat.cs" />
+        <Compile Include="Diagnostics\TraceMessage.cs" />
+        <Compile Include="Diagnostics\TraceRecord.cs" />
+        <Compile Include="Diagnostics\TraceRing.cs" />
+        <Compile Include="Diagnostics\TraceSpan.cs" />
         <Compile Include="DownloadProgress.cs" />
         <Compile Include="GitHubReleases.cs" />
         <Compile Include="HttpDownloader.cs" />
         <Compile Include="JobClient.cs" />
+        <Compile Include="JobMonitor.cs" />
         <Compile Include="Jobs.cs" />
         <Compile Include="JsonRpc.cs" />
         <Compile Include="JsonRpcTransport.cs" />

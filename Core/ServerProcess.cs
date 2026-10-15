@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text;
+using AICore.Diagnostics;
 
 namespace AICore;
 
@@ -43,6 +44,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
         }
 
         JsonRpcTransport? transport = null;
+        var launch = DevLog.Process.Operation($"{size} {endpoint.Listen}");
         try
         {
             using var process = new Process { StartInfo = BuildStartInfo(shellBin, shellArgs, layout.Root) };
@@ -64,6 +66,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
 #endif
             process.BeginErrorReadLine();
             LogTool.Message("AI Server started.");
+            _ = launch.Return(process.Id);
 
             transport = new JsonRpcTransport(endpoint.Connect, serverVersion())
             {
@@ -105,11 +108,13 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or PlatformNotSupportedException)
         {
+            _ = launch.Fail(ex);
             LogTool.Error($"Could not start the AI Server: {ex}");
             return ServerExit.Failed;
         }
         finally
         {
+            launch.Dispose();
             if (transport is not null)
             {
                 if (ReferenceEquals(Transport, transport)) Transport = null;
@@ -146,6 +151,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     // orphaned child could hold open, so every wait here is bounded.
     private static async Task StopAsync(Process process, JsonRpcTransport transport)
     {
+        using var span = DevLog.Process.Operation($"pid {process.Id}");
         try
         {
             if (process.HasExited) return;
@@ -161,6 +167,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
                 {
                     await process.WaitForExitAsync(polite.Token).ConfigureAwait(false);
                     LogTool.Message("AI Server exited on request");
+                    _ = span.Return("exited on request");
                     return;
                 }
                 catch (OperationCanceledException)
@@ -176,6 +183,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
                 {
                     await process.WaitForExitAsync(grace.Token).ConfigureAwait(false);
                     LogTool.Message("Process terminated gracefully");
+                    _ = span.Return("exited on SIGINT");
                     return;
                 }
                 catch (OperationCanceledException)
@@ -194,14 +202,17 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
             try
             {
                 await process.WaitForExitAsync(orphan.Token).ConfigureAwait(false);
+                _ = span.Return("killed");
             }
             catch (OperationCanceledException)
             {
                 LogTool.Warning("AI Server did not release its output after being killed; it is treated as gone anyway.");
+                _ = span.Return("killed, output still open");
             }
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
+            _ = span.Fail(ex);
             LogTool.Error($"Error during process shutdown: {ex}");
         }
     }

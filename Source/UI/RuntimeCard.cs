@@ -111,6 +111,14 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         listing.GapLine();
         DrawAdvanced(listing);
 
+        if (Prefs.DevMode)
+        {
+            listing.GapLine();
+            _ = listing.Label("Diagnostics");
+            listing.Gap(4f);
+            if (Button(listing, "Open diagnostics feed", active: true)) DevLogWindow.Toggle();
+        }
+
         listing.GapLine();
         _ = listing.Label("RWAI_Reset".Translate());
         listing.Gap(4f);

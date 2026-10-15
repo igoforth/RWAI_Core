@@ -19,6 +19,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
     // The server process, for the settings UI's account requests on its live transport.
     public static ServerProcess? Server { get; private set; }
     public static LedgerHost? Ledger { get; private set; }
+    // The RWAI/ directory beside the game's config folder, where the runtime files, ledgers and exported bundles live.
+    public static RuntimeLayout? Layout { get; private set; }
     public static EventFeed? Events { get; private set; }
     public static Consolidator? Consolidator { get; private set; }
     public static JobClient Client => JobClient.Instance;
@@ -41,6 +43,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
 
         var layout = new RuntimeLayout(Path.Combine(Directory.GetParent(GenFilePaths.ConfigFolderPath).ToStringSafe(), "RWAI"));
         _ = Directory.CreateDirectory(layout.Root);
+        Layout = layout;
         install = new RuntimeInstall(layout, () => settings.Provider, () => settings.IncludePrereleases);
         var server = new ServerProcess(
             layout, Client,

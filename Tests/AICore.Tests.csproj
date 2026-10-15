@@ -9,6 +9,8 @@
         <IsTestProject>true</IsTestProject>
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!-- The feed's Trace and Debug writes are conditional on DEVLOG; the tests exercise them in every configuration. -->
+        <DefineConstants>$(DefineConstants);DEVLOG</DefineConstants>
         <RootNamespace>AICore.Tests</RootNamespace>
     </PropertyGroup>
 

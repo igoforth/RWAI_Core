@@ -1,27 +1,25 @@
 using System.Diagnostics;
+using AICore.Diagnostics;
 
 namespace AICore;
 
-// Where every log line ends up when no sink was named: the game's log in the mod (AICore installs it), the trace
+// Where a ModLog line ends up besides the feed: the game's log in the mod (AICore installs GameLogOutput), the trace
 // listeners anywhere else.
 public interface ILogOutput
 {
-    // level is 0 for a message, 1 for a warning, 2 for an error, as ISink.Write receives it.
-    void Write(int level, string formattedLogMessage);
+    void Write(LogLevel level, string formattedLogMessage);
 }
 
 public sealed class TraceLogOutput : ILogOutput
 {
-    public void Write(int level, string formattedLogMessage) => Trace.WriteLine(formattedLogMessage);
+    public void Write(LogLevel level, string formattedLogMessage) => Trace.WriteLine(formattedLogMessage);
 }
 
-// A prefixed logger that writes to ModLog.Output and to any registered sinks.
-// Debug compiles away in Release builds, arguments included.
+// A prefixed logger. Message, Warning and Error go to ModLog.Output and to the feed under the category named after
+// the prefix; Debug goes to the feed only, and compiles away in Release builds, arguments included.
 public sealed class ModLog(string prefix)
 {
     private static ILogOutput output = new TraceLogOutput();
-    private readonly List<ISink> sinks = [];
-    private readonly Lock sinkLock = new();
 
     // Shared by every ModLog; set once by the host before anything logs.
     public static ILogOutput Output
@@ -32,59 +30,33 @@ public sealed class ModLog(string prefix)
 
     public string Prefix { get; } = prefix;
 
-    public void AddSink(ISink sink)
-    {
-        lock (sinkLock) sinks.Add(sink);
-    }
+    public TraceCategory Category { get; } = DevLog.Category(prefix);
 
-    public void RemoveSink(ISink sink)
-    {
-        lock (sinkLock) _ = sinks.Remove(sink);
-    }
+    public void Message(string txt) => Write(LogLevel.Info, txt);
 
-    public void Message(string txt, string? sinkName = null) => Write(0, txt, sinkName);
+    public void Warning(string txt) => Write(LogLevel.Warning, txt);
 
-    public void Warning(string txt, string? sinkName = null) => Write(1, txt, sinkName);
-
-    public void Error(string txt, string? sinkName = null) => Write(2, txt, sinkName);
+    public void Error(string txt) => Write(LogLevel.Error, txt);
 
     [Conditional("DEBUG")]
-    public void Debug(string txt, string? sinkName = null) => Write(0, txt, sinkName);
+    public void Debug(string txt) => _ = Category.Write(LogLevel.Debug, txt);
 
-    private void Write(int level, string txt, string? sinkName)
+    private void Write(LogLevel level, string txt)
     {
-        string formatted = Format(level, txt);
-
-        // a named sink gets the line exclusively; otherwise the output and every sink get it
-        if (sinkName == null) output.Write(level, formatted);
-
-        lock (sinkLock)
-        {
-            foreach (ISink sink in sinks)
-            {
-                if (sinkName == null || string.Equals(sink.Name, sinkName, StringComparison.Ordinal))
-                    sink.Write(formatted, level);
-            }
-        }
+        _ = Category.Write(level, txt);
+        output.Write(level, Format(level, txt));
     }
 
-    private string Format(int level, string txt)
+    private string Format(LogLevel level, string txt)
     {
-        string kind = level switch
+        var kind = level switch
         {
-            0 => "Message",
-            1 => "Warning",
-            2 => "Error",
-            _ => "Unknown",
+            LogLevel.Warning => "Warning",
+            LogLevel.Error => "Error",
+            _ => "Message",
         };
         return $"[{Prefix}] [{kind}] {txt}";
     }
-}
-
-public interface ISink : IDisposable
-{
-    string Name { get; }
-    void Write(string formattedLogMessage, int level);
 }
 
 // AICore's own logger, kept as a static facade because almost every file in the mod logs.
@@ -92,16 +64,12 @@ public static class LogTool
 {
     public static ModLog Core { get; } = new("RWAI Core");
 
-    public static void AddSink(ISink sink) => Core.AddSink(sink);
+    public static void Message(string txt) => Core.Message(txt);
 
-    public static void RemoveSink(ISink sink) => Core.RemoveSink(sink);
+    public static void Warning(string txt) => Core.Warning(txt);
 
-    public static void Message(string txt, string? sinkName = null) => Core.Message(txt, sinkName);
-
-    public static void Warning(string txt, string? sinkName = null) => Core.Warning(txt, sinkName);
-
-    public static void Error(string txt, string? sinkName = null) => Core.Error(txt, sinkName);
+    public static void Error(string txt) => Core.Error(txt);
 
     [Conditional("DEBUG")]
-    public static void Debug(string txt, string? sinkName = null) => Core.Debug(txt, sinkName);
+    public static void Debug(string txt) => Core.Debug(txt);
 }

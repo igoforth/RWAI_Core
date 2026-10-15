@@ -1,4 +1,5 @@
 using System.Globalization;
+using AICore.Diagnostics;
 using Microsoft.Data.Sqlite;
 
 namespace AICore.Ledger;
@@ -29,6 +30,7 @@ public sealed class LedgerQuery : IDisposable
 
     public StateRow? LatestState(string kind, string key)
     {
+        using var span = DevLog.Ledger.Method($"{kind} {key}");
         ArgumentNullException.ThrowIfNull(kind);
         ArgumentNullException.ThrowIfNull(key);
         lock (gate)
@@ -45,6 +47,7 @@ public sealed class LedgerQuery : IDisposable
     // The current value of every key of one kind, in key order.
     public IReadOnlyList<StateRow> LatestStates(string kind)
     {
+        using var span = DevLog.Ledger.Method($"{kind}");
         ArgumentNullException.ThrowIfNull(kind);
         lock (gate)
         {
@@ -68,6 +71,7 @@ public sealed class LedgerQuery : IDisposable
     // The current value of every (kind, key), in kind then key order: what a snapshot carries.
     public IReadOnlyList<StateRow> AllLatestStates()
     {
+        using var span = DevLog.Ledger.Method($"");
         lock (gate)
         {
             using var command = Command($"SELECT {StateColumns} FROM state s CROSS JOIN {ChainOnState} ORDER BY s.kind, s.key, s.seq DESC;");
@@ -87,6 +91,7 @@ public sealed class LedgerQuery : IDisposable
 
     public int CountStateKeys(string kind)
     {
+        using var span = DevLog.Ledger.Method($"{kind}");
         ArgumentNullException.ThrowIfNull(kind);
         lock (gate)
         {
@@ -100,6 +105,7 @@ public sealed class LedgerQuery : IDisposable
     // the planner walk (pawn, seq) backwards and stop at the limit instead of sorting the pawn's whole history.
     public IReadOnlyList<StoredEvent> EventsForPawn(int pawn, long sinceTick, int limit = 50)
     {
+        using var span = DevLog.Ledger.Method($"{pawn} since tick {sinceTick} limit {limit}");
         lock (gate)
         {
             using var command = Command(
@@ -114,6 +120,7 @@ public sealed class LedgerQuery : IDisposable
 
     public IReadOnlyList<StoredEvent> EventsByKind(EventKind kind, int limit = 50)
     {
+        using var span = DevLog.Ledger.Method($"{kind} limit {limit}");
         lock (gate)
         {
             using var command = Command(
@@ -128,6 +135,7 @@ public sealed class LedgerQuery : IDisposable
     // index walk and the results merged, so the cost is depth times limit rather than a sort of the whole history.
     public IReadOnlyList<StoredEvent> RecentEvents(int limit)
     {
+        using var span = DevLog.Ledger.Method($"limit {limit}");
         lock (gate)
         {
             var merged = new List<StoredEvent>();
@@ -147,6 +155,7 @@ public sealed class LedgerQuery : IDisposable
 
     public IReadOnlyDictionary<EventKind, long> CountByKind()
     {
+        using var span = DevLog.Ledger.Method($"");
         lock (gate)
         {
             using var command = Command($"SELECT e.kind, COUNT(*) FROM json_each(@chain) c CROSS JOIN events e ON e.timeline_id = json_extract(c.value, '$[0]') AND e.seq <= json_extract(c.value, '$[1]') GROUP BY e.kind;");
@@ -161,6 +170,7 @@ public sealed class LedgerQuery : IDisposable
     // Every event the chain can see: the ancestry predicate on its own.
     public long CountVisibleEvents()
     {
+        using var span = DevLog.Ledger.Method($"");
         lock (gate)
         {
             using var command = Command("SELECT COUNT(*) FROM json_each(@chain) c CROSS JOIN events e ON e.timeline_id = json_extract(c.value, '$[0]') AND e.seq <= json_extract(c.value, '$[1]');");
@@ -173,6 +183,7 @@ public sealed class LedgerQuery : IDisposable
     // statistics the planner would take the (kind, tick) index for the ORDER BY and test every row of the kind.
     public IReadOnlyList<StoredEvent> EventsWhere(EventKind kind, string jsonPath, string value, int limit = 50)
     {
+        using var span = DevLog.Ledger.Method($"{kind} {jsonPath} = {value} limit {limit}");
         ArgumentNullException.ThrowIfNull(value);
         var index = LedgerSchema.PayloadIndexName(kind, jsonPath);
         var expression = LedgerSchema.PayloadIndexExpression(jsonPath);
@@ -194,6 +205,7 @@ public sealed class LedgerQuery : IDisposable
     // wins over its ancestors' and a score written on a sibling branch is never seen.
     public SalienceRow? LatestSalience(int pawn, long eventSeq)
     {
+        using var span = DevLog.Ledger.Method($"{pawn} event {eventSeq}");
         lock (gate)
         {
             using var command = Command(
@@ -209,6 +221,7 @@ public sealed class LedgerQuery : IDisposable
     // event first. Passing the seq a consolidation went through resumes exactly after it.
     public IReadOnlyList<SalienceRow> SalienceForPawn(int pawn, long sinceSeq = 0)
     {
+        using var span = DevLog.Ledger.Method($"{pawn} since {sinceSeq}");
         lock (gate)
         {
             using var command = Command(
@@ -230,6 +243,7 @@ public sealed class LedgerQuery : IDisposable
     // The visible salience of every (pawn, event), in pawn then event order: what a snapshot carries.
     public IReadOnlyList<SalienceRow> AllLatestSalience()
     {
+        using var span = DevLog.Ledger.Method($"");
         lock (gate)
         {
             using var command = Command($"SELECT {SalienceColumns} FROM salience v CROSS JOIN {ChainOnSalience} ORDER BY v.pawn, v.event_seq, v.seq DESC;");
@@ -254,6 +268,7 @@ public sealed class LedgerQuery : IDisposable
     // the pawn has been scored on, not by the size of the ledger; a score of 0 never ranks.
     public IReadOnlyList<PawnMemory> TopMemories(int pawn, int limit, long nowTick, DecayPolicy? policy = null)
     {
+        using var span = DevLog.Ledger.Method($"{pawn} limit {limit} tick {nowTick}");
         policy ??= DecayPolicy.Default;
         if (limit <= 0) return [];
         lock (gate)
@@ -286,6 +301,7 @@ public sealed class LedgerQuery : IDisposable
     // consolidation sorts. Walks the pawn's (pawn, seq) range once.
     public PawnWindow PawnWindow(int pawn, long sinceSeq)
     {
+        using var span = DevLog.Ledger.Method($"{pawn} since {sinceSeq}");
         lock (gate)
         {
             using var command = Command(
@@ -302,6 +318,7 @@ public sealed class LedgerQuery : IDisposable
     // The visible events with the given seqs, with their pawns, oldest first.
     public IReadOnlyList<StoredEvent> EventsBySeq(IEnumerable<long> seqs)
     {
+        using var span = DevLog.Ledger.Method($"");
         ArgumentNullException.ThrowIfNull(seqs);
         var json = SeqJson(seqs);
         lock (gate)
