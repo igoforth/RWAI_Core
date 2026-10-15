@@ -10,7 +10,8 @@ namespace AICore.Perception;
 // and the ideoligion's funeral letter, TryStartMentalState its letter, message and tale, TryExecute the incident's letter
 // and tale. Inside an Event scope those letters, messages and tales are folded into the hook's own event instead of
 // written beside it (the first letter is kept for the incident's text). Inside a CriticalAlert scope a message is the
-// alert announcing itself and is written at EventSeverity.CriticalAlertMessage.
+// alert announcing itself and is written at EventSeverity.CriticalAlertMessage, throttled by its text over
+// EventThrottle.CriticalAlertWindow.
 public enum CaptureScope
 {
     Event,
@@ -72,10 +73,10 @@ public sealed class EventFeed(Func<LedgerSession?> session, Func<bool> enabled, 
         {
             if (envelope.Payload is EventPayload.Letter letter) foldedLetter ??= letter;
             Folded++;
-            LogTool.Debug($"Event folded into its hook's event: {envelope.Kind} '{subject}' at tick {envelope.Tick}");
             return 0;
         }
-        if (alertDepth > 0 && envelope.Kind == EventKind.Message) envelope = envelope with { Severity = EventSeverity.CriticalAlertMessage };
+        var criticalAlert = alertDepth > 0 && envelope.Kind == EventKind.Message;
+        if (criticalAlert) envelope = envelope with { Severity = EventSeverity.CriticalAlertMessage };
         var current = session();
         if (current is null) return 0;
         if (!ReferenceEquals(current, lastSession))
@@ -83,10 +84,12 @@ public sealed class EventFeed(Func<LedgerSession?> session, Func<bool> enabled, 
             throttle.Clear();
             lastSession = current;
         }
-        if (!throttle.Admit(envelope.Kind, subject, envelope.Tick))
+        var admitted = criticalAlert
+            ? throttle.Admit(envelope.Kind, subject, envelope.Tick, EventThrottle.CriticalAlertWindow)
+            : throttle.Admit(envelope.Kind, subject, envelope.Tick);
+        if (!admitted)
         {
             Throttled++;
-            LogTool.Debug($"Event throttled: {envelope.Kind} '{subject}' at tick {envelope.Tick}");
             return 0;
         }
         var seq = current.Append(envelope);

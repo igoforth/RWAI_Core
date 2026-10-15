@@ -6,20 +6,18 @@ namespace AICore.Perception;
 // one. The subject is the hook's key for "the same thing happening again" (a letter's label, a pawn and a thought
 // def, a mental state over a pack of animals), so a raid that triggers twenty identical messages costs one row.
 // A rejected event does not extend the window. Game thread only.
-public sealed class EventThrottle
+public sealed class EventThrottle(Func<EventKind, long>? window = null)
 {
     // Past this many remembered subjects the expired ones are dropped.
     public const int PruneAbove = 4096;
 
-    private readonly Dictionary<(EventKind Kind, string Subject), long> lastAdmitted = [];
-    private readonly Func<EventKind, long> window;
-    private readonly long longestWindow;
+    // A critical alert's own message ("Critical alert: Major break risk") repeats each time the alert re-arms, which
+    // on a bad day is every few hours; one row a day per alert text says the condition held.
+    public const long CriticalAlertWindow = 60_000;
 
-    public EventThrottle(Func<EventKind, long>? window = null)
-    {
-        this.window = window ?? DefaultWindow;
-        longestWindow = Enum.GetValues<EventKind>().Max(this.window);
-    }
+    // Each admitted subject remembers its own window, so pruning expires it on its own terms.
+    private readonly Dictionary<(EventKind Kind, string Subject), (long Tick, long Window)> lastAdmitted = [];
+    private readonly Func<EventKind, long> window = window ?? DefaultWindow;
 
     public int Count => lastAdmitted.Count;
 
@@ -41,12 +39,15 @@ public sealed class EventThrottle
         _ => 0,
     };
 
-    public bool Admit(EventKind kind, string subject, long tick)
+    public bool Admit(EventKind kind, string subject, long tick) => Admit(kind, subject, tick, window(kind));
+
+    // The same subject key with a window of the caller's choosing instead of the kind's.
+    public bool Admit(EventKind kind, string subject, long tick, long windowTicks)
     {
         ArgumentNullException.ThrowIfNull(subject);
         var key = (kind, subject);
-        if (lastAdmitted.TryGetValue(key, out var last) && tick >= last && tick - last < window(kind)) return false;
-        lastAdmitted[key] = tick;
+        if (lastAdmitted.TryGetValue(key, out var last) && tick >= last.Tick && tick - last.Tick < windowTicks) return false;
+        lastAdmitted[key] = (tick, windowTicks);
         if (lastAdmitted.Count > PruneAbove) Prune(tick);
         return true;
     }
@@ -55,7 +56,7 @@ public sealed class EventThrottle
 
     private void Prune(long tick)
     {
-        foreach (var key in lastAdmitted.Where(pair => tick - pair.Value >= longestWindow).Select(pair => pair.Key).ToList())
+        foreach (var key in lastAdmitted.Where(pair => tick - pair.Value.Tick >= pair.Value.Window).Select(pair => pair.Key).ToList())
             _ = lastAdmitted.Remove(key);
     }
 }

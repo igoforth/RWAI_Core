@@ -1,5 +1,3 @@
-using System.Diagnostics;
-using System.Globalization;
 using AICore.Ledger;
 using RimWorld;
 using Verse;
@@ -10,7 +8,9 @@ namespace AICore.Perception;
 // sight, and GenClamor's region walk for earshot. Game thread only, called from a hook's postfix.
 internal static class Witnesses
 {
-    // GenClamor.DoClamor's cap on the regions a sound walks through.
+    // GenClamor.DoClamor's cap on the regions a sound walks through. RegionTraverser counts only regions that are not
+    // doorways toward it (ShouldCountRegion), the origin included, so the reached set holds up to this many room
+    // regions plus every door region crossed on the way.
     public const int MaxEarshotRegions = 15;
 
     public static IReadOnlyList<EventPawn> Around(Map? map, IntVec3 cell, PerceptionKind kind, IReadOnlyCollection<int> involved)
@@ -25,24 +25,16 @@ internal static class Witnesses
             byId[pawn.thingIDNumber] = pawn;
             observers.Add(Read(pawn));
         }
+        // the walk runs once, and only when an observer is inside the hearing radius
         HashSet<int>? earshot = null;
-        var started = Stopwatch.GetTimestamp();
-        var sightChecks = 0;
-        var found = Perceivers.Of(
+        return Perceivers.Of(
             cell.x,
             cell.z,
             range,
             observers,
-            observer =>
-            {
-                sightChecks++;
-                return GenSight.LineOfSight(cell, byId[observer.Pawn].Position, map, skipFirstCell: true);
-            },
+            observer => GenSight.LineOfSight(cell, byId[observer.Pawn].Position, map, skipFirstCell: true),
             observer => (earshot ??= Earshot(map, cell)).Contains(byId[observer.Pawn].GetRegion()?.id ?? -1),
             involved);
-        LogTool.Debug($"Perceivers {kind} at {cell}: {observers.Count} observers, {found.Count} perceived ({found.Count(p => p.Role == PawnRole.Witness)} saw, {found.Count(p => p.Role == PawnRole.Heard)} heard), "
-            + $"{sightChecks} sight checks, {earshot?.Count.ToString(CultureInfo.InvariantCulture) ?? "no"} earshot regions, {Stopwatch.GetElapsedTime(started).TotalMilliseconds:0.###} ms");
-        return found;
     }
 
     // Appends the perceivers of an event at the cell to its pawns, skipping those already involved.
@@ -59,7 +51,8 @@ internal static class Witnesses
     }
 
     // The regions a sound from the cell reaches: GenClamor's breadth-first walk, entering a region only through an
-    // open door or none, at most MaxEarshotRegions.
+    // open door or none, at most MaxEarshotRegions. A door cell has a region of its own (RegionType.Portal is in
+    // Set_Passable); only an impassable cell has none, and a pawn never stands in one, so an empty set means no one.
     private static HashSet<int> Earshot(Map map, IntVec3 cell)
     {
         var reached = new HashSet<int>();

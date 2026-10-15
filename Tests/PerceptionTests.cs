@@ -203,6 +203,23 @@ public class EventThrottleTests
     }
 
     [Fact]
+    public void A_window_of_the_callers_choosing_overrides_the_kinds_and_survives_pruning()
+    {
+        const string alert = "Critical alert: Major break risk";
+        var throttle = new EventThrottle(_ => 10);
+        Assert.True(throttle.Admit(EventKind.Message, alert, 0, EventThrottle.CriticalAlertWindow));
+        Assert.False(throttle.Admit(EventKind.Message, alert, 6_500, EventThrottle.CriticalAlertWindow));
+        Assert.True(throttle.Admit(EventKind.Message, "other", 100, 50));
+        Assert.False(throttle.Admit(EventKind.Message, "other", 140, 50));
+        Assert.True(throttle.Admit(EventKind.Message, "other", 150, 50));
+        for (var i = 0; i <= EventThrottle.PruneAbove; i++)
+            _ = throttle.Admit(EventKind.Tale, "t" + i, 200 + i);
+        Assert.True(throttle.Count < EventThrottle.PruneAbove);
+        Assert.False(throttle.Admit(EventKind.Message, alert, EventThrottle.CriticalAlertWindow - 1, EventThrottle.CriticalAlertWindow));
+        Assert.True(throttle.Admit(EventKind.Message, alert, EventThrottle.CriticalAlertWindow, EventThrottle.CriticalAlertWindow));
+    }
+
+    [Fact]
     public void Default_windows_cover_every_hooked_kind()
     {
         foreach (var kind in Enum.GetValues<EventKind>().Where(k => k is not (EventKind.Note or EventKind.ArtDescribed)))
@@ -315,5 +332,28 @@ public class EventFeedScopeTests : LedgerTest
 
         var stored = session.Query.EventsBySeq([seq, letter]);
         Assert.Equal([EventSeverity.CriticalAlertMessage, 8], stored.Select(e => e.Severity));
+    }
+
+    [Fact]
+    public async Task A_critical_alert_that_re_arms_is_one_row_a_day()
+    {
+        await using var session = OpenSession(OpenFile());
+        var feed = new EventFeed(() => session, () => true);
+        long Alert(long tick)
+        {
+            feed.Enter(CaptureScope.CriticalAlert);
+            var seq = feed.Record(Message(tick, "Critical alert: Major break risk"), "Critical alert: Major break risk");
+            feed.Exit(CaptureScope.CriticalAlert);
+            return seq;
+        }
+
+        Assert.True(Alert(1_000) > 0);
+        Assert.Equal(0, Alert(1_000 + 6_500));
+        Assert.Equal(0, Alert(1_000 + 42_000));
+        Assert.True(Alert(1_000 + EventThrottle.CriticalAlertWindow) > 0);
+        // the same text outside an alert scope is an ordinary message under the message window
+        Assert.Equal(0, feed.Record(Message(1_000 + EventThrottle.CriticalAlertWindow + 100, "Critical alert: Major break risk"), "Critical alert: Major break risk"));
+        Assert.True(feed.Record(Message(1_000 + EventThrottle.CriticalAlertWindow + 600, "Critical alert: Major break risk"), "Critical alert: Major break risk") > 0);
+        Assert.Equal((3, 3), (feed.Recorded, feed.Throttled));
     }
 }
