@@ -67,7 +67,7 @@
 
     <ItemGroup Label="Runtime">
         <!-- The Workshop Harmony mod supplies 0Harmony.dll at runtime; compile against the same build. -->
-        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" ExcludeAssets="runtime" />
         <!-- RWAI.Core.dll ships as its own file beside AICore.dll (staged by its own ILRepack target); it is never merged here. -->
         <ProjectReference Include="..\Core\RWAI.Core.csproj" />
     </ItemGroup>
