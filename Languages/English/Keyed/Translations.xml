@@ -116,6 +116,17 @@ Memories are sorted while colonists sleep, so RimWorldAI sends requests on its o
     <RWAI_EndpointInfo>How the mod and the AI server talk to each other. Pipe lets the mod pick a private channel on this computer each time the server starts, which is right for almost everyone. TCP address starts the server listening on the host and port you enter, so the connection can later be reached from another computer; use 0.0.0.0 to listen on every network interface. A change takes effect the next time the server starts or restarts.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>The address the server listens on: an IPv4 or IPv6 address or a host name. 127.0.0.1 keeps it on this computer; 0.0.0.0 accepts connections from the network.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>The port the server listens on, 1 to 65535. Pick one no other program on this computer uses; ports below 1024 may need extra permissions.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profile</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} has no profile yet.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>A profile is a short portrait of this person: where they come from, what they are like and who matters to them. You can write one now.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Written by you, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Written by the storyteller, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Edit</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Write</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Save</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profile of {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>The profile cannot be saved right now; the colony's records are not open.</RWAI_ProfileUnavailable>
+
     <RWAI_ModelSizeInfo>The AI size picks which language model the server runs. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>
 
 </LanguageData>

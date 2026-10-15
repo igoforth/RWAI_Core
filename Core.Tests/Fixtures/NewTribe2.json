@@ -1,0 +1,3558 @@
+{
+ "ticksGame": 149331,
+ "gameStartAbsTick": 17500,
+ "playerFaction": "Faction_16",
+ "playerFactionName": "New Tribe",
+ "defs": {
+  "AmbrosiaAddiction": [
+   {
+    "label": "ambrosia addiction",
+    "description": "A chemical addiction to ambrosia. Long-term presence of ambrosia has caused neurological adaptations at the cellular level, so the brain can no longer function properly without the drug.\n\\nWithout regular doses of ambrosia, withdrawal symptoms will begin. However, extended abstinence will force the brain to adapt back to its normal state, resolving the addiction.",
+    "stages": [
+     {},
+     {
+      "label": "withdrawal"
+     }
+    ],
+    "hediffClass": "Hediff_Addiction",
+    "_type": "HediffDef"
+   }
+  ],
+  "AmbrosiaTolerance": [
+   {
+    "label": "ambrosia tolerance",
+    "description": "A built-up tolerance to ambrosia. The more severe this tolerance is, the more ambrosia it takes to get the same effect.",
+    "stages": [
+     {
+      "label": "small",
+      "minSeverity": "0"
+     },
+     {
+      "label": "large",
+      "minSeverity": "0.50"
+     },
+     {
+      "label": "massive",
+      "minSeverity": "0.80"
+     }
+    ],
+    "isBad": "false",
+    "hediffClass": "HediffWithComps",
+    "_type": "HediffDef"
+   }
+  ],
+  "Animals": [
+   {
+    "_type": "GenStepDef"
+   },
+   {
+    "label": "animals",
+    "description": "Configure how the colony's tame animals should be treated.",
+    "_type": "MainButtonDef"
+   },
+   {
+    "_type": "PawnTableDef"
+   },
+   {
+    "description": "Taming, training, and controlling animals.",
+    "skillLabel": "animals",
+    "_type": "SkillDef"
+   },
+   {
+    "label": "animal",
+    "_type": "StatCategoryDef"
+   },
+   {
+    "label": "animals",
+    "_type": "ThingCategoryDef"
+   }
+  ],
+  "ApparelPolicy_Anything_1": null,
+  "Apparel_BasicShirt": [
+   {
+    "label": "T-shirt",
+    "description": "A simple T-shirt.",
+    "statBases": {
+     "MaxHitPoints": "100",
+     "Beauty": "-3",
+     "Mass": "0.25"
+    },
+    "category": "Item",
+    "apparel": {
+     "bodyPartGroups": [
+      "Torso",
+      "Shoulders"
+     ],
+     "wornGraphicPath": "Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic",
+     "layers": [
+      "OnSkin"
+     ],
+     "tags": [
+      "IndustrialBasic"
+     ],
+     "defaultOutfitTags": [
+      "Worker",
+      "Soldier",
+      "Spacefarer"
+     ],
+     "canBeDesiredForIdeo": "false"
+    },
+    "costStuffCount": "40",
+    "stuffCategories": [
+     "Fabric",
+     "Leathery"
+    ],
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Apparel_Duster": [
+   {
+    "label": "duster",
+    "description": "A long duster coat for blocking the sun and grit of the outdoors.",
+    "statBases": {
+     "MaxHitPoints": "200",
+     "Beauty": "-3",
+     "Mass": "2"
+    },
+    "category": "Item",
+    "apparel": {
+     "bodyPartGroups": [
+      "Torso",
+      "Neck",
+      "Shoulders",
+      "Arms",
+      "Legs"
+     ],
+     "wornGraphicPath": "Things/Pawn/Humanlike/Apparel/Duster/Duster",
+     "layers": [
+      "Shell"
+     ],
+     "tags": [
+      "IndustrialAdvanced"
+     ],
+     "defaultOutfitTags": [
+      "Worker"
+     ],
+     "canBeDesiredForIdeo": "false"
+    },
+    "equippedStatOffsets": {
+     "SlaveSuppressionOffset": "-0.05"
+    },
+    "costStuffCount": "80",
+    "stuffCategories": [
+     "Fabric",
+     "Leathery"
+    ],
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Apparel_FlakPants": [
+   {
+    "label": "flak pants",
+    "description": "A pair of pants with armor plates sewn in. While it's not as good as solid armor, it offers effective protection against all manner of attacks while remaining quite comfortable.",
+    "statBases": {
+     "MaxHitPoints": "200",
+     "Beauty": "-3",
+     "Mass": "4"
+    },
+    "category": "Item",
+    "apparel": {
+     "bodyPartGroups": [
+      "Legs"
+     ],
+     "layers": [
+      "OnSkin",
+      "Middle"
+     ],
+     "tags": [
+      "IndustrialMilitaryBasic"
+     ],
+     "defaultOutfitTags": [
+      "Soldier"
+     ]
+    },
+    "equippedStatOffsets": {
+     "MoveSpeed": "-0.12"
+    },
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Apparel_TribalA": [
+   {
+    "label": "tribalwear",
+    "description": "A full-body garment crafted using neolithic tools. While it may look primitive, it is effective at insulating the wearer.",
+    "statBases": {
+     "MaxHitPoints": "100",
+     "Beauty": "-3",
+     "Mass": "0.5"
+    },
+    "category": "Item",
+    "apparel": {
+     "bodyPartGroups": [
+      "Torso",
+      "Legs"
+     ],
+     "wornGraphicPath": "Things/Pawn/Humanlike/Apparel/TribalA/TribalA",
+     "layers": [
+      "OnSkin"
+     ],
+     "tags": [
+      "Neolithic"
+     ],
+     "canBeDesiredForIdeo": "false",
+     "defaultOutfitTags": [
+      "Worker",
+      "Soldier",
+      "Spacefarer"
+     ]
+    },
+    "costStuffCount": "60",
+    "stuffCategories": [
+     "Fabric",
+     "Leathery"
+    ],
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Apparel_Tuque": [
+   {
+    "label": "tuque",
+    "description": "A soft, thick cap. Great for keeping warm in winter.",
+    "statBases": {
+     "MaxHitPoints": "80",
+     "Beauty": "-3",
+     "Mass": "0.07"
+    },
+    "category": "Item",
+    "apparel": {
+     "parentTagDef": "ApparelHead",
+     "countsAsClothingForNudity": "false",
+     "developmentalStageFilter": "Child, Adult",
+     "bodyPartGroups": [
+      "UpperHead"
+     ],
+     "wornGraphicPath": "Things/Pawn/Humanlike/Apparel/Tuque/Tuque",
+     "layers": [
+      "Overhead"
+     ],
+     "tags": [
+      "IndustrialBasic"
+     ],
+     "defaultOutfitTags": [
+      "Worker",
+      "Soldier"
+     ]
+    },
+    "costStuffCount": "20",
+    "stuffCategories": [
+     "Fabric"
+    ],
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "AptitudePoor_Animals": null,
+  "AptitudePoor_Plants": null,
+  "Artistic": [
+   {
+    "label": "artistic",
+    "_type": "MeditationFocusDef"
+   },
+   {
+    "description": "Crafting art.",
+    "skillLabel": "artistic",
+    "_type": "SkillDef"
+   }
+  ],
+  "Asthma": [
+   {
+    "label": "asthma",
+    "description": "A long-term inflammatory disease of the airways in the lungs. It requires regular tending to prevent symptoms.",
+    "stages": [
+     {
+      "label": "minor"
+     },
+     {
+      "label": "major",
+      "minSeverity": "0.3"
+     },
+     {
+      "label": "major",
+      "minSeverity": "0.45"
+     }
+    ],
+    "minSeverity": "0.001",
+    "chronic": "true",
+    "tendable": "true",
+    "hediffClass": "HediffWithComps",
+    "_type": "HediffDef"
+   }
+  ],
+  "AteWithoutTable": [
+   {
+    "stages": [
+     {
+      "label": "ate without table",
+      "description": "I had to eat a meal off the ground. Can't we get a table around here?",
+      "baseMoodEffect": "-3"
+     }
+    ],
+    "stackLimit": "1",
+    "durationDays": "1",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Baseliner": [
+   {
+    "label": "baseliner",
+    "description": "A naturally-evolved human with no major significant genetic modifications.",
+    "_type": "XenotypeDef"
+   }
+  ],
+  "Beard_NoBeardOnly": [
+   {
+    "label": "beardless",
+    "description": "Carriers of this gene grow no facial hair.",
+    "displayCategory": "Cosmetic",
+    "biostatCpx": "0",
+    "exclusionTags": [
+     "BeardStyle"
+    ],
+    "symbolPack": {
+     "wholeNameSymbols": [
+      {
+       "symbol": "smoothchin"
+      }
+     ],
+     "prefixSymbols": [
+      {
+       "symbol": "smooth"
+      },
+      {
+       "symbol": "bare"
+      },
+      {
+       "symbol": "clean"
+      }
+     ],
+     "suffixSymbols": [
+      {
+       "symbol": "chin"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Beauty": [
+   {
+    "label": "beauty",
+    "description": "Beauty reflects how visually pleasing a person has found their surroundings recently. Beautiful things like art improve beauty when viewed, while ugly things like filth and rough stone surfaces reduce it.",
+    "_type": "NeedDef"
+   },
+   {
+    "label": "beauty",
+    "_type": "RoomStatDef"
+   },
+   {
+    "label": "beauty",
+    "description": "How enjoyable an object is to look at.\\n\\nBeautiful objects fulfill characters' need for beauty.",
+    "category": "BasicsNonPawn",
+    "_type": "StatDef"
+   },
+   {
+    "degreeDatas": [
+     {
+      "label": "beautiful",
+      "description": "[PAWN_nameDef] is exceptionally beautiful, with an exotic-yet-familiar facial structure and an arresting gaze. People are attracted to [PAWN_objective] before [PAWN_pronoun] even opens [PAWN_possessive] mouth.",
+      "degree": "2",
+      "statOffsets": {
+       "PawnBeauty": "2"
+      }
+     },
+     {
+      "label": "pretty",
+      "description": "[PAWN_nameDef] has a pretty face, which predisposes people to like [PAWN_objective].",
+      "degree": "1",
+      "statOffsets": {
+       "PawnBeauty": "1"
+      }
+     },
+     {
+      "label": "ugly",
+      "description": "[PAWN_nameDef] is somewhat ugly. This subtly repels others during social interactions.",
+      "degree": "-1",
+      "statOffsets": {
+       "PawnBeauty": "-1"
+      }
+     },
+     {
+      "label": "staggeringly ugly",
+      "description": "[PAWN_nameDef] is staggeringly ugly. [PAWN_possessive] face looks like a cross between a drawing by an untalented child, a malformed fetus in a jar of formaldehyde, and a piece of modern art. Others must exert conscious effort to look at [PAWN_objective] while conversing.",
+      "degree": "-2",
+      "statOffsets": {
+       "PawnBeauty": "-2"
+      }
+     }
+    ],
+    "_type": "TraitDef"
+   },
+   {
+    "label": "beauty",
+    "_type": "GeneCategoryDef"
+   }
+  ],
+  "BloodLoss": [
+   {
+    "label": "blood loss",
+    "description": "A reduction in the normal blood volume. Minor blood loss has relatively mild effects, but when blood loss becomes severe, oxygen transport becomes badly impaired and the victim loses the ability to move. Extreme blood loss leads to death.\n\\nBlood loss naturally recovers over time as the body slowly regenerates its blood supply.",
+    "stages": [
+     {
+      "label": "minor",
+      "becomeVisible": "false"
+     },
+     {
+      "label": "minor",
+      "minSeverity": "0.15"
+     },
+     {
+      "label": "moderate",
+      "minSeverity": "0.30"
+     },
+     {
+      "label": "severe",
+      "minSeverity": "0.45"
+     },
+     {
+      "label": "extreme",
+      "minSeverity": "0.60"
+     }
+    ],
+    "lethalSeverity": "1",
+    "_type": "HediffDef"
+   }
+  ],
+  "Body_Buttons": [
+   {
+    "label": "buttons",
+    "category": "Tribal",
+    "_type": "TattooDef"
+   }
+  ],
+  "Body_Moon": [
+   {
+    "label": "moon",
+    "category": "Punk",
+    "_type": "TattooDef"
+   }
+  ],
+  "Body_Tiger": [
+   {
+    "label": "tiger",
+    "category": "Tribal",
+    "_type": "TattooDef"
+   }
+  ],
+  "Bow_Short": [
+   {
+    "label": "short bow",
+    "description": "A simple short selfbow made from a single piece of wood.",
+    "statBases": {
+     "MaxHitPoints": "100",
+     "Beauty": "-3",
+     "Mass": "0.8"
+    },
+    "category": "Item",
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Bruise": [
+   {
+    "label": "bruise",
+    "description": "A bruise.",
+    "injuryProps": {
+     "painPerSeverity": "0.0125",
+     "averagePainPerSeverityPermanent": "0.00625",
+     "canMerge": "false",
+     "destroyedLabel": "Destroyed"
+    },
+    "tendable": "true",
+    "hediffClass": "Hediff_Injury",
+    "displayWound": "true",
+    "labelNoun": "a bruise",
+    "_type": "HediffDef",
+    "stages": []
+   }
+  ],
+  "Cannibal": [
+   {
+    "label": "cannibal",
+    "_type": "StyleItemCategoryDef"
+   },
+   {
+    "degreeDatas": [
+     {
+      "label": "cannibal",
+      "description": "{PAWN_nameDef} was taught that eating human meat is wrong and horrible. But one time, long ago, {PAWN_pronoun} tried it... and {PAWN_pronoun} liked it."
+     }
+    ],
+    "_type": "TraitDef"
+   },
+   {
+    "label": "cannibal",
+    "description": "We must consume human flesh.",
+    "_type": "MemeDef"
+   }
+  ],
+  "Catharsis": [
+   {
+    "stages": [
+     {
+      "label": "catharsis",
+      "description": "It felt good to finally unbottle my feelings.",
+      "baseMoodEffect": "40"
+     }
+    ],
+    "stackLimit": "5",
+    "durationDays": "3",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Chitchat": [
+   {
+    "label": "chitchat",
+    "_type": "InteractionDef"
+   },
+   {
+    "stages": [
+     {
+      "label": "chitchat",
+      "baseOpinionOffset": "0.66"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocialCumulative",
+    "stackLimit": "300",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Cloth": [
+   {
+    "label": "cloth",
+    "description": "Cloth woven from organic fibers.",
+    "statBases": {
+     "Beauty": "-4",
+     "MaxHitPoints": "80",
+     "Mass": "0.026"
+    },
+    "stuffProps": {
+     "statFactors": {
+      "Flammability": "1.2",
+      "Beauty": "1"
+     },
+     "stuffAdjective": null
+    },
+    "stackLimit": "75",
+    "category": "Item",
+    "_type": "ThingDef"
+   }
+  ],
+  "ColonistLost": [
+   {
+    "stages": [
+     {
+      "label": "colonist lost",
+      "description": "We just lost someone of our colony in a tragic way.",
+      "baseMoodEffect": "-6"
+     }
+    ],
+    "stackLimit": "5",
+    "durationDays": "6",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Comfort": [
+   {
+    "label": "comfort",
+    "description": "Comfort is gained by sitting in or sleeping on comfortable furniture. It is acquired while laying in bed, sitting in a chair while working, or other times.",
+    "_type": "NeedDef"
+   },
+   {
+    "label": "comfort",
+    "description": "How comfortable an object is to sit or lay on.\\n\\nUsing comfortable objects fulfills a character's need for comfort.",
+    "category": "BasicsNonPawn",
+    "_type": "StatDef"
+   },
+   {
+    "label": "comfort",
+    "_type": "IssueDef"
+   },
+   {
+    "label": "comfort",
+    "description": "The animal will be more emotionally supportive. It will nuzzle more often, and make your colonists happier when it does so.",
+    "_type": "TrainableDef"
+   }
+  ],
+  "Construction": [
+   {
+    "_type": "ClamorDef"
+   },
+   {
+    "description": "Constructing and deconstructing structures and furniture.",
+    "skillLabel": "construction",
+    "_type": "SkillDef"
+   },
+   {
+    "description": "Build things that you've designated, and fix damaged or broken-down buildings.",
+    "labelShort": "construct",
+    "workTags": [
+     "ManualSkilled",
+     "Commoner",
+     "Constructing",
+     "AllWork"
+    ],
+    "_type": "WorkTypeDef"
+   }
+  ],
+  "Cooking": [
+   {
+    "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+    "skillLabel": "cooking",
+    "_type": "SkillDef"
+   },
+   {
+    "description": "Prepare meals and butcher meat.",
+    "labelShort": "cook",
+    "workTags": [
+     "Cooking",
+     "ManualSkilled",
+     "Commoner",
+     "AllWork"
+    ],
+    "_type": "WorkTypeDef"
+   }
+  ],
+  "Crack": [
+   {
+    "label": "crack",
+    "description": "A crack.",
+    "injuryProps": {
+     "painPerSeverity": "0.01",
+     "averagePainPerSeverityPermanent": "0.00625",
+     "destroyedLabel": "Shattered"
+    },
+    "tendable": "true",
+    "hediffClass": "Hediff_Injury",
+    "displayWound": "true",
+    "labelNoun": "a crack wound",
+    "_type": "HediffDef",
+    "stages": []
+   }
+  ],
+  "Crafting": [
+   {
+    "description": "Crafting general items including weapons, components, and refined resources.",
+    "skillLabel": "crafting",
+    "_type": "SkillDef"
+   },
+   {
+    "description": "Do general low-skilled labor at work stations. This includes stonecutting, smelting, and more.",
+    "labelShort": "craft",
+    "workTags": [
+     "Crafting",
+     "ManualSkilled",
+     "Commoner",
+     "AllWork"
+    ],
+    "_type": "WorkTypeDef"
+   }
+  ],
+  "Cut": [
+   {
+    "label": "cut",
+    "_type": "DamageDef"
+   },
+   {
+    "label": "cut",
+    "description": "A cut.",
+    "injuryProps": {
+     "painPerSeverity": "0.0125",
+     "averagePainPerSeverityPermanent": "0.00625",
+     "bleedRate": "0.06",
+     "canMerge": "false",
+     "destroyedLabel": "Cut off",
+     "destroyedOutLabel": "Cut out"
+    },
+    "tendable": "true",
+    "hediffClass": "Hediff_Injury",
+    "displayWound": "true",
+    "labelNoun": "a cut",
+    "_type": "HediffDef",
+    "stages": []
+   },
+   {
+    "label": "cut",
+    "_type": "ToolCapacityDef"
+   }
+  ],
+  "DarkPink": [
+   {
+    "_type": "IdeoColorDef"
+   },
+   {
+    "label": "dark pink",
+    "color": "(148, 67, 115)",
+    "_type": "ColorDef"
+   }
+  ],
+  "DeepTalk": [
+   {
+    "label": "deep talk",
+    "_type": "InteractionDef"
+   },
+   {
+    "stages": [
+     {
+      "label": "deep talk",
+      "baseOpinionOffset": "15"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "300",
+    "durationDays": "20",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "DrugDesire": [
+   {
+    "label": "chemical",
+    "description": "Chemical expresses the desire to ingest drugs. When above a certain level it will create good mood, but when below a certain level it will create increasingly bad mood.",
+    "_type": "NeedDef"
+   },
+   {
+    "degreeDatas": [
+     {
+      "label": "chemical fascination",
+      "description": "[PAWN_nameDef] is utterly fascinated with chemical sources of enjoyment. Consuming recreational drugs will create a good mood, while abstaining will lead to increasing frustration over time and possibly drug binges. [PAWN_pronoun] will ignore directives to not use recreational drugs, and will consume more than a normal person.",
+      "degree": "2"
+     },
+     {
+      "label": "chemical interest",
+      "description": "[PAWN_nameDef] has an unusual interest in chemical sources of enjoyment. Consuming recreational drugs will create a good mood, while abstaining will lead to increasing frustration over time and possible drug binges. [PAWN_pronoun] will ignore directives to not use recreational drugs, and will consume more than a normal person.",
+      "degree": "1"
+     },
+     {
+      "label": "teetotaler",
+      "description": "[PAWN_nameDef] abhors the idea of gaining pleasure from chemicals. [PAWN_pronoun] strictly avoids alcohol and recreational drugs.",
+      "degree": "-1"
+     }
+    ],
+    "_type": "TraitDef"
+   }
+  ],
+  "Elder": [
+   {
+    "label": "elder",
+    "category": "Tribal",
+    "_type": "HairDef"
+   }
+  ],
+  "Face_Cobweb": [
+   {
+    "label": "cobweb",
+    "category": "Tribal",
+    "_type": "TattooDef"
+   }
+  ],
+  "Face_Love": [
+   {
+    "label": "love",
+    "category": "Punk",
+    "_type": "TattooDef"
+   }
+  ],
+  "Face_Warpaint": [
+   {
+    "label": "war paint",
+    "category": "Tribal",
+    "_type": "TattooDef"
+   }
+  ],
+  "Female": [
+   {
+    "_type": "BodyTypeDef"
+   }
+  ],
+  "Female_NarrowWide": [
+   {
+    "_type": "HeadTypeDef"
+   }
+  ],
+  "Filth_Dirt": [
+   {
+    "label": "dirt",
+    "statBases": {
+     "Beauty": "-15"
+    },
+    "category": "Filth",
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "FireResistant": [
+   {
+    "label": "fire resistant",
+    "description": "Carriers of this gene have special fast-acting sweat glands and heat-resistant skin. They only take 25% of the normal damage from fire. The chance of them catching on fire is also drastically reduced.",
+    "displayCategory": "ResistanceAndWeakness",
+    "biostatMet": "-2",
+    "exclusionTags": [
+     "FireDamage"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "foam"
+      },
+      {
+       "symbol": "wet"
+      }
+     ],
+     "suffixSymbols": [
+      {
+       "symbol": "foam"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "FireSpew": [
+   {
+    "label": "fire spew",
+    "description": "Spit a stream of sticky, flammable bile from the mouth. The bile can ignite anything or anyone it hits, and also form flaming pools on the ground.\\n\\nThe bile is generated and stored by an organ in the neck, along with a separate pouch of hypergolic reactant for ignition.",
+    "comps": [
+     {
+      "range": "7.9",
+      "lineWidthEnd": "3",
+      "filthDef": "Filth_FlammableBile",
+      "effecterDef": "Fire_Spew",
+      "canHitFilledCells": "true"
+     }
+    ],
+    "_type": "AbilityDef"
+   },
+   {
+    "label": "fire spew",
+    "description": "Carriers are able to spew flammable bile generated by a special organ in their neck. The bile sticks to anything in a small area and can ignite people, objects, and the ground.",
+    "displayCategory": "Ability",
+    "biostatMet": "-2",
+    "symbolPack": {
+     "wholeNameSymbols": [
+      {
+       "symbol": "burner"
+      },
+      {
+       "symbol": "igniter"
+      }
+     ],
+     "prefixSymbols": [
+      {
+       "symbol": "fire"
+      },
+      {
+       "symbol": "flame"
+      },
+      {
+       "symbol": "pyre"
+      },
+      {
+       "symbol": "pyro"
+      },
+      {
+       "symbol": "spark"
+      },
+      {
+       "symbol": "ember"
+      },
+      {
+       "symbol": "spew"
+      },
+      {
+       "symbol": "burn"
+      },
+      {
+       "symbol": "incendi"
+      },
+      {
+       "symbol": "cinder"
+      },
+      {
+       "symbol": "ash"
+      }
+     ],
+     "suffixSymbols": [
+      {
+       "symbol": "light"
+      },
+      {
+       "symbol": "burner"
+      },
+      {
+       "symbol": "pyro"
+      },
+      {
+       "symbol": "ash"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Food": [
+   {
+    "label": "food",
+    "description": "Food is the amount of nutrition a creature has consumed recently. If it is at zero, a creature will become increasingly malnourished and eventually die.",
+    "_type": "NeedDef"
+   }
+  ],
+  "Forester96": [
+   {
+    "description": "[PAWN_nameDef] grew and harvested forests. [PAWN_pronoun] understood both the practical challenges of soil types, wind, and rain, as well as the long-term planning of forest growth.",
+    "title": "forester",
+    "titleShort": "forester",
+    "slot": "Adulthood",
+    "skillGains": {
+     "Plants": "6",
+     "Intellectual": "2"
+    },
+    "_type": "BackstoryDef"
+   }
+  ],
+  "Gourmand": [
+   {
+    "degreeDatas": [
+     {
+      "label": "gourmand",
+      "description": "{PAWN_nameDef}'s life revolves around food. {PAWN_pronoun} gets hungry quickly, and will occasionally be overcome with the urge to eat ravenously, even when not hungry.",
+      "skillGains": {
+       "Cooking": "4"
+      }
+     }
+    ],
+    "_type": "TraitDef"
+   }
+  ],
+  "Grenadier_Tox": [
+   {
+    "label": "waster grenadier",
+    "_type": "PawnKindDef"
+   }
+  ],
+  "HadAngeringFight": [
+   {
+    "stages": [
+     {
+      "label": "angering fight",
+      "baseOpinionOffset": "-22"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "300",
+    "durationDays": "20",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "HadCatharticFight": [
+   {
+    "stages": [
+     {
+      "label": "cathartic fight",
+      "baseOpinionOffset": "38"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "300",
+    "durationDays": "20",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Hair_DarkSaturatedReddish": [
+   {
+    "label": "dark-brown hair",
+    "description": "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Hair",
+    "selectionWeight": "1.5",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "HairColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "Hair_LightOrange": [
+   {
+    "label": "orange hair",
+    "description": "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Hair",
+    "selectionWeight": "0.05",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "HairColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "Hair_MidBlack": [
+   {
+    "label": "mid-black hair",
+    "description": "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Hair",
+    "selectionWeight": "1.5",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "HairColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "Hair_SandyBlonde": [
+   {
+    "label": "sandy-blonde hair",
+    "description": "Carriers of this gene have a particular hair color. With multiple hair color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Hair",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "HairColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "HarmedMe": [
+   {
+    "stages": [
+     {
+      "label": "harmed me",
+      "baseOpinionOffset": "-15"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "300",
+    "durationDays": "10",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Headbone_MiniHorns": [
+   {
+    "label": "mini-horns",
+    "description": "Carriers of this gene grow two small horns protruding from the forehead.",
+    "displayCategory": "Cosmetic",
+    "biostatCpx": "0",
+    "exclusionTags": [
+     "Headbone"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "horn"
+      },
+      {
+       "symbol": "knob"
+      },
+      {
+       "symbol": "spike"
+      },
+      {
+       "symbol": "devil"
+      },
+      {
+       "symbol": "demon"
+      },
+      {
+       "symbol": "luci"
+      },
+      {
+       "symbol": "beelze"
+      },
+      {
+       "symbol": "hell"
+      }
+     ],
+     "suffixSymbols": [
+      {
+       "symbol": "horn"
+      },
+      {
+       "symbol": "spike"
+      },
+      {
+       "symbol": "vil"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Herder33": [
+   {
+    "description": "[PAWN_nameDef] herded a variety of animals to help feed and clothe [PAWN_possessive] tribe while on the move. [PAWN_nameDef] learned how to calm and direct the beasts, and how to hunt [PAWN_possessive] own meals on the trail.",
+    "title": "herder",
+    "titleShort": "herder",
+    "slot": "Adulthood",
+    "skillGains": {
+     "Shooting": "3",
+     "Animals": "5"
+    },
+    "_type": "BackstoryDef"
+   }
+  ],
+  "Human": [
+   {
+    "label": "human",
+    "_type": "BodyDef"
+   },
+   {
+    "_type": "HediffGiverSetDef"
+   },
+   {
+    "label": "human",
+    "description": "A baseline human, mostly unmodified by gene engineering and mostly unchanged by evolutionary pressures on non-Earth planets.",
+    "statBases": {
+     "Mass": "60"
+    },
+    "category": "Pawn",
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Humanlike": [
+   {
+    "_type": "PawnRenderTreeDef"
+   },
+   {
+    "_type": "ThinkTreeDef"
+   }
+  ],
+  "Immunity_Weak": [
+   {
+    "label": "weak immunity",
+    "description": "Carriers of this gene gain immunity to diseases more slowly than normal. They may die from infections that others would survive.",
+    "displayCategory": "Healing",
+    "biostatMet": "2",
+    "exclusionTags": [
+     "Immunity"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "sick",
+       "weight": "3"
+      },
+      {
+       "symbol": "frail"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Impid": [
+   {
+    "label": "impid",
+    "description": "Made for desert life, impid cultures live on many rimworlds and dry deathworlds. Impids are extremely fast-moving, easily tolerate high temperatures, and can spew fire from their mouths. Though they are masters on the sand, impids struggle in other environments. They are terrible with farming. They fight well at range, but in close combat their physical weakness becomes apparent.\\n\\nOutlanders call them dustrunners because of their speed over open terrain and resistance to heat. Some tribes call them devils because of their horns and because they burn their enemies. Impid tribes' combat tactics usually center on rapid-approach incendiary attacks using both handheld fire weapons and their fire spew ability.",
+    "_type": "XenotypeDef"
+   }
+  ],
+  "IngestedDrug_Know_Horrible": [
+   {
+    "stages": [
+     {
+      "label": "used drug",
+      "baseOpinionOffset": "-3"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "100",
+    "durationDays": "5",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Insulted": [
+   {
+    "stages": [
+     {
+      "label": "insulted",
+      "baseOpinionOffset": "-15"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "300",
+    "durationDays": "20",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "InsultedMood": [
+   {
+    "stages": [
+     {
+      "label": "insulted",
+      "description": "I've been directly insulted! What an awful person!",
+      "baseMoodEffect": "-5"
+     }
+    ],
+    "stackLimit": "10",
+    "durationDays": "2",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Intellectual": [
+   {
+    "description": "Researching and drug synthesis.",
+    "skillLabel": "intellectual",
+    "_type": "SkillDef"
+   }
+  ],
+  "Jealous": [
+   {
+    "stages": [
+     {
+      "label": "jealous of {0}'s bedroom",
+      "description": "I need to have the best one!",
+      "baseMoodEffect": "-8"
+     }
+    ],
+    "_type": "ThoughtDef"
+   },
+   {
+    "degreeDatas": [
+     {
+      "label": "jealous",
+      "description": "For {PAWN_nameDef}, it's degrading to have a less impressive bedroom than someone else. {PAWN_pronoun} gets a mood loss if any colonist has a more impressive bedroom."
+     }
+    ],
+    "_type": "TraitDef"
+   },
+   {
+    "label": "jealous",
+    "description": "This weapon's persona becomes angry when the bonded individual uses another weapon, thus reducing their mood.",
+    "exclusionTags": [
+     "NeverBond"
+    ],
+    "_type": "WeaponTraitDef"
+   }
+  ],
+  "Joy": [
+   {
+    "label": "recreation",
+    "_type": "DesignationCategoryDef"
+   },
+   {
+    "label": "recreation",
+    "color": "(115, 74, 138)",
+    "_type": "TimeAssignmentDef"
+   },
+   {
+    "label": "recreation",
+    "description": "Recreation is the need to have fun. Repeating the same kind of activity makes it less fun, so variety is necessary.",
+    "_type": "NeedDef"
+   }
+  ],
+  "KnowColonistDied": [
+   {
+    "stages": [
+     {
+      "label": "colonist died",
+      "description": "One of our people died. We should be able to take care of our people.",
+      "baseMoodEffect": "-3"
+     }
+    ],
+    "stackLimit": "5",
+    "durationDays": "6",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Leather_Dog": [
+   {
+    "label": "dog leather",
+    "description": "Tanned, dried, scraped skin. A good traditional material for making clothes and bags.",
+    "statBases": {
+     "Beauty": "-4",
+     "MaxHitPoints": "60",
+     "Mass": "0.03"
+    },
+    "stuffProps": {
+     "statFactors": {
+      "MaxHitPoints": "1.3"
+     },
+     "stuffAdjective": null
+    },
+    "stackLimit": "75",
+    "category": "Item",
+    "_type": "ThingDef"
+   }
+  ],
+  "LightRed": [
+   {
+    "_type": "IdeoColorDef"
+   },
+   {
+    "label": "light red",
+    "color": "(255, 115, 115)",
+    "_type": "ColorDef"
+   }
+  ],
+  "Male": [
+   {
+    "_type": "BodyTypeDef"
+   }
+  ],
+  "Male_AverageNormal": [
+   {
+    "_type": "HeadTypeDef"
+   }
+  ],
+  "MaxTemp_LargeIncrease": [
+   {
+    "label": "heat super-tolerant",
+    "description": "Carriers of this gene are more comfortable in warm temperatures.",
+    "displayCategory": "Temperature",
+    "biostatMet": "-2",
+    "exclusionTags": [
+     "MaxTemperature"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "hot"
+      },
+      {
+       "symbol": "heat"
+      },
+      {
+       "symbol": "sun"
+      },
+      {
+       "symbol": "sweat"
+      },
+      {
+       "symbol": "bake"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Medicine": [
+   {
+    "_type": "InventoryStockGroupDef"
+   },
+   {
+    "label": "medicine",
+    "_type": "OrderedTakeGroupDef"
+   },
+   {
+    "description": "Tending wounds and diseases and performing surgery.",
+    "skillLabel": "medical",
+    "_type": "SkillDef"
+   },
+   {
+    "label": "medicine",
+    "_type": "ThingCategoryDef"
+   }
+  ],
+  "MedicineIndustrial": [
+   {
+    "label": "medicine",
+    "description": "A kit of industrial-era medical equipment. It contains basic drugs, tools for suturing and bone setting, diagnostic devices, and various pads and fluids.",
+    "statBases": {
+     "Beauty": "-4",
+     "MaxHitPoints": "60",
+     "Mass": "0.50"
+    },
+    "stackLimit": "25",
+    "category": "Item",
+    "_type": "ThingDef",
+    "stuffProps": null
+   }
+  ],
+  "Melee": [
+   {
+    "description": "Melee combat, both armed and unarmed.",
+    "skillLabel": "melee",
+    "disablingWorkTags": "Violent",
+    "_type": "SkillDef"
+   },
+   {
+    "label": "melee",
+    "_type": "WeaponClassDef"
+   }
+  ],
+  "MeleeDamage_Weak": [
+   {
+    "label": "weak melee damage",
+    "description": "Carriers of this gene do less damage in close-quarters combat. Weak fast-twitch muscle fibers make their strikes shaky and weak.",
+    "displayCategory": "Violence",
+    "biostatMet": "1",
+    "exclusionTags": [
+     "MeleeDamage"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "puno"
+      },
+      {
+       "symbol": "weak"
+      },
+      {
+       "symbol": "poke"
+      },
+      {
+       "symbol": "flab"
+      },
+      {
+       "symbol": "anemo"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "MinTemp_SmallIncrease": [
+   {
+    "label": "cold weakness",
+    "description": "Carriers of this gene are slightly less comfortable in cold temperatures.",
+    "displayCategory": "Temperature",
+    "biostatMet": "1",
+    "exclusionTags": [
+     "MinTemperature"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "warm"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Mining": [
+   {
+    "label": "mining",
+    "_type": "DamageDef"
+   },
+   {
+    "description": "Digging tunnels and extracting buried resources.",
+    "skillLabel": "mining",
+    "_type": "SkillDef"
+   },
+   {
+    "label": "Mining",
+    "_type": "ConceptDef"
+   },
+   {
+    "description": "Digging and drilling.",
+    "labelShort": "mine",
+    "workTags": [
+     "ManualSkilled",
+     "Mining",
+     "Commoner",
+     "AllWork"
+    ],
+    "_type": "WorkTypeDef"
+   },
+   {
+    "label": "mining",
+    "_type": "IssueDef"
+   }
+  ],
+  "MonitorLizard": [
+   {
+    "label": "monitor lizard",
+    "description": "A large venomous lizard. They secrete toxins from venom glands in their lower jaw to neutralize their prey.",
+    "statBases": {
+     "Mass": "60"
+    },
+    "category": "Pawn",
+    "_type": "ThingDef",
+    "stuffProps": null
+   },
+   {
+    "label": "monitor lizard",
+    "_type": "PawnKindDef"
+   }
+  ],
+  "Mood": [
+   {
+    "label": "mood",
+    "description": "Mood represents how happy or stressed someone is. If mood gets too low, the person may suffer a mental break. Depending on how low their mood is, someone who has a mental break may have a minor breaks like hiding in their room for a day, or a major break like going on a murder spree.",
+    "_type": "NeedDef"
+   },
+   {
+    "label": "mood",
+    "_type": "GeneCategoryDef"
+   }
+  ],
+  "Mood_Pessimist": [
+   {
+    "label": "unhappy",
+    "description": "Carriers of this gene are predisposed to pessimistic perceptions. They'll tend to interpret things negatively and have lower mood than others.",
+    "displayCategory": "Mood",
+    "biostatMet": "3",
+    "exclusionTags": [
+     "Mood"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "sad"
+      },
+      {
+       "symbol": "gray"
+      },
+      {
+       "symbol": "rain"
+      },
+      {
+       "symbol": "lachry"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "MoveSpeed_VeryQuick": [
+   {
+    "label": "very fast runner",
+    "description": "Carriers of this gene move much more quickly than normal.",
+    "displayCategory": "Movement",
+    "biostatMet": "-5",
+    "exclusionTags": [
+     "MoveSpeed"
+    ],
+    "symbolPack": {
+     "wholeNameSymbols": [
+      {
+       "symbol": "speeder"
+      }
+     ],
+     "prefixSymbols": [
+      {
+       "symbol": "speed"
+      },
+      {
+       "symbol": "fast"
+      },
+      {
+       "symbol": "quick"
+      },
+      {
+       "symbol": "agi"
+      },
+      {
+       "symbol": "nimb"
+      },
+      {
+       "symbol": "swift"
+      },
+      {
+       "symbol": "flash"
+      }
+     ],
+     "suffixSymbols": [
+      {
+       "symbol": "flash"
+      },
+      {
+       "symbol": "runner"
+      },
+      {
+       "symbol": "sprinter"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "MyBrotherLost": [
+   {
+    "stages": [
+     {
+      "label": "my brother {0} lost",
+      "description": "My brother has gone lost. I hope he will get back to us someday.",
+      "baseMoodEffect": "-14"
+     }
+    ],
+    "stackLimit": "10",
+    "durationDays": "30.0",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "NewColonyOptimism": [
+   {
+    "stages": [
+     {
+      "label": "initial optimism",
+      "description": "It's a tough situation, but I'm excited to be founding a new settlement.",
+      "baseMoodEffect": "10"
+     }
+    ],
+    "durationDays": "8",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "NoBeard": [
+   {
+    "label": "no beard",
+    "category": "Minimal",
+    "_type": "BeardDef"
+   }
+  ],
+  "ObservedLayingCorpse": [
+   {
+    "label": "observed corpse",
+    "_type": "HistoryEventDef"
+   },
+   {
+    "stages": [
+     {
+      "label": "observed corpse",
+      "description": "I saw a dead body laying on the ground. It was disturbing.",
+      "baseMoodEffect": "-4"
+     }
+    ],
+    "thoughtClass": "Thought_MemoryObservation",
+    "stackLimit": "3",
+    "durationDays": "0.5",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Outdoors": [
+   {
+    "label": "outdoors",
+    "description": "Outdoors expresses the need not to be cooped up inside. It is harmed by long periods inside, especially underground. It improves when someone spends time under the sky, especially outdoors. It's not about the size of the rooms, but the need to be outside from time to time. Lack of outdoors time is a significant challenge for people who dwell in underground bases.",
+    "_type": "NeedDef"
+   }
+  ],
+  "Parent": [
+   {
+    "label": "father",
+    "labelFemale": "mother",
+    "importance": "195",
+    "familyByBloodRelation": "true",
+    "opinionOffset": "30",
+    "implied": "false",
+    "_type": "PawnRelationDef"
+   }
+  ],
+  "PawnWithGoodOpinionDied": [
+   {
+    "stages": [
+     {
+      "label": "my friend {0} died",
+      "description": "Such a wonderful person, gone forever. The universe gets darker every day.",
+      "baseMoodEffect": "-10"
+     }
+    ],
+    "stackLimit": "5",
+    "durationDays": "20",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Plants": [
+   {
+    "_type": "DrawStyleCategoryDef"
+   },
+   {
+    "_type": "GenStepDef"
+   },
+   {
+    "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+    "skillLabel": "plants",
+    "_type": "SkillDef"
+   },
+   {
+    "label": "plants",
+    "_type": "ThingCategoryDef"
+   }
+  ],
+  "PsychicSensitivity": [
+   {
+    "label": "psychic sensitivity",
+    "description": "More sensitive people suffer more from negative psychic effects, and benefit more from positive ones. Higher psychic sensitivity also increases neural heat limit.",
+    "scenarioRandomizable": "true",
+    "category": "PawnResistances",
+    "_type": "StatDef"
+   },
+   {
+    "degreeDatas": [
+     {
+      "label": "psychically hypersensitive",
+      "description": "[PAWN_nameDef]'s mind is like a psychic tuning fork. [PAWN_pronoun] is extremely sensitive to psychic phenomena.",
+      "degree": "2",
+      "statOffsets": {
+       "PsychicSensitivity": "0.8"
+      }
+     },
+     {
+      "label": "psychically sensitive",
+      "description": "[PAWN_nameDef]'s mind is unusually sensitive to psychic phenomena.",
+      "degree": "1",
+      "statOffsets": {
+       "PsychicSensitivity": "0.4"
+      }
+     },
+     {
+      "label": "psychically dull",
+      "description": "[PAWN_nameDef]'s mind is psychically out of tune with others. [PAWN_pronoun] isn't as affected by psychic phenomena.",
+      "degree": "-1",
+      "statOffsets": {
+       "PsychicSensitivity": "-0.5"
+      }
+     },
+     {
+      "label": "psychically deaf",
+      "description": "[PAWN_nameDef]'s mind works on a psychic frequency different from everyone else. [PAWN_pronoun] just isn't affected by psychic phenomena.",
+      "degree": "-2",
+      "statOffsets": {
+       "PsychicSensitivity": "-1"
+      }
+     }
+    ],
+    "_type": "TraitDef"
+   }
+  ],
+  "Psychopath": [
+   {
+    "degreeDatas": [
+     {
+      "label": "psychopath",
+      "description": "{PAWN_nameDef} has no empathy. The suffering of others doesn't bother {PAWN_objective} at all. {PAWN_pronoun} doesn't mind if others are butchered, left unburied, imprisoned, or sold to slavery - unless it affects {PAWN_objective}. {PAWN_pronoun} also feels no mood boost from socializing."
+     }
+    ],
+    "_type": "TraitDef"
+   }
+  ],
+  "ReddishBrown": [
+   {
+    "color": "(132, 83, 47)",
+    "_type": "ColorDef"
+   }
+  ],
+  "Rest": [
+   {
+    "label": "sleep",
+    "description": "Sleep is how much time a creature has spent sleeping recently. If it is at zero, a creature will eventually fall asleep on the spot.",
+    "_type": "NeedDef"
+   }
+  ],
+  "RoomSize": [
+   {
+    "label": "room size",
+    "_type": "NeedDef"
+   }
+  ],
+  "Scavenger22": [
+   {
+    "description": "[PAWN_nameDef] spent [PAWN_possessive] childhood escaping grunt work to go digging through wrecks and ruins for treasures. [PAWN_possessive] natural curiosity got [PAWN_objective] into a lot of trouble, but it also yielded many interesting finds.",
+    "title": "scavenger",
+    "titleShort": "scavenger",
+    "slot": "Childhood",
+    "workDisables": [
+     "ManualDumb"
+    ],
+    "skillGains": {
+     "Mining": "3",
+     "Intellectual": "3"
+    },
+    "_type": "BackstoryDef"
+   }
+  ],
+  "ScorpionTail": [
+   {
+    "label": "scorpion tail",
+    "category": "Tribal",
+    "_type": "HairDef"
+   }
+  ],
+  "Scratch": [
+   {
+    "label": "scratch",
+    "_type": "DamageDef"
+   },
+   {
+    "label": "scratch",
+    "description": "A scratch or tear.",
+    "injuryProps": {
+     "painPerSeverity": "0.0125",
+     "averagePainPerSeverityPermanent": "0.00625",
+     "bleedRate": "0.06",
+     "canMerge": "false",
+     "destroyedLabel": "Torn off",
+     "destroyedOutLabel": "Torn out"
+    },
+    "tendable": "true",
+    "hediffClass": "Hediff_Injury",
+    "displayWound": "true",
+    "labelNoun": "a scratch",
+    "_type": "HediffDef",
+    "stages": []
+   },
+   {
+    "_type": "ManeuverDef"
+   },
+   {
+    "label": "scratch",
+    "_type": "ToolCapacityDef"
+   }
+  ],
+  "Shooting": [
+   {
+    "description": "Ranged combat, with both high-tech and low-tech weapons.",
+    "skillLabel": "shooting",
+    "disablingWorkTags": "Violent",
+    "_type": "SkillDef"
+   }
+  ],
+  "Skin_DeepRed": [
+   {
+    "label": "deep red skin",
+    "description": "Carriers of this gene produce a deep-red pigment that gives their skin an almost bloody appearance.",
+    "displayCategory": "Cosmetic_Skin",
+    "biostatCpx": "0",
+    "exclusionTags": [
+     "SkinColorOverride"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "red"
+      },
+      {
+       "symbol": "crim"
+      },
+      {
+       "symbol": "fire"
+      },
+      {
+       "symbol": "rose"
+      },
+      {
+       "symbol": "wine"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Skin_Melanin3": [
+   {
+    "label": "skin color",
+    "description": "Carriers of this gene have a particular skin color. With multiple skin color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Skin",
+    "selectionWeight": "0.5",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "SkinColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "Skin_Melanin6": [
+   {
+    "label": "skin color",
+    "description": "Carriers of this gene have a particular skin color. With multiple skin color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Skin",
+    "selectionWeight": "0",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "SkinColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "Skin_Melanin8": [
+   {
+    "label": "skin color",
+    "description": "Carriers of this gene have a particular skin color. With multiple skin color genes, one is randomly selected.",
+    "displayCategory": "Cosmetic_Skin",
+    "selectionWeight": "0.5",
+    "biostatCpx": "0",
+    "passOnDirectly": "false",
+    "canGenerateInGeneSet": "false",
+    "exclusionTags": [
+     "SkinColor"
+    ],
+    "_type": "GeneDef"
+   }
+  ],
+  "Skin_Orange": [
+   {
+    "label": "orange skin",
+    "description": "Carriers of this gene produce a pigment that gives their skin an orange color.",
+    "displayCategory": "Cosmetic_Skin",
+    "biostatCpx": "0",
+    "exclusionTags": [
+     "SkinColorOverride"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "orange"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "Skin_PaleYellow": [
+   {
+    "label": "pale yellow skin",
+    "description": "Carriers of this gene produce a pigment that turns their skin a grayish yellow color.",
+    "displayCategory": "Cosmetic_Skin",
+    "biostatCpx": "0",
+    "exclusionTags": [
+     "SkinColorOverride"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "yellow"
+      },
+      {
+       "symbol": "banana"
+      },
+      {
+       "symbol": "cream"
+      }
+     ],
+     "suffixSymbols": [
+      {
+       "symbol": "banana"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "SleptInCold": [
+   {
+    "stages": [
+     {
+      "label": "slept in the cold",
+      "description": "I had to sleep in the cold. We really need some heaters.",
+      "baseMoodEffect": "-4"
+     }
+    ],
+    "stackLimit": "1",
+    "durationDays": "1",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "SleptOnGround": [
+   {
+    "stages": [
+     {
+      "label": "slept on ground",
+      "description": "I had to sleep on the ground like an animal.",
+      "baseMoodEffect": "-4"
+     }
+    ],
+    "stackLimit": "1",
+    "durationDays": "1",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "SleptOutside": [
+   {
+    "stages": [
+     {
+      "label": "slept outside",
+      "description": "I had to sleep outdoors without any protection from the elements.",
+      "baseMoodEffect": "-4"
+     }
+    ],
+    "stackLimit": "1",
+    "durationDays": "1",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Slighted": [
+   {
+    "stages": [
+     {
+      "label": "slighted",
+      "baseOpinionOffset": "-5"
+     }
+    ],
+    "thoughtClass": "Thought_MemorySocial",
+    "stackLimit": "300",
+    "durationDays": "20",
+    "_type": "ThoughtDef"
+   }
+  ],
+  "Social": [
+   {
+    "label": "social interaction",
+    "_type": "JoyKindDef"
+   },
+   {
+    "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+    "skillLabel": "social",
+    "_type": "SkillDef"
+   }
+  ],
+  "Soil": [
+   {
+    "label": "soil",
+    "statBases": {
+     "Beauty": "-3",
+     "BeautyOutdoors": "0",
+     "Cleanliness": "-1"
+    },
+    "_type": "TerrainDef"
+   }
+  ],
+  "SoleSurvivor21": [
+   {
+    "description": "[PAWN_nameDef]'s entire tribe was wiped out in a raid. Though [PAWN_pronoun] was adopted by another group, [PAWN_pronoun] was emotionally scarred, and preferred to stay near home, cooking and tending crops.",
+    "title": "sole survivor",
+    "titleShort": "survivor",
+    "slot": "Childhood",
+    "workDisables": [
+     "Violent"
+    ],
+    "skillGains": {
+     "Plants": "3",
+     "Cooking": "3"
+    },
+    "_type": "BackstoryDef"
+   }
+  ],
+  "Stab": [
+   {
+    "label": "stab",
+    "_type": "DamageDef"
+   },
+   {
+    "label": "stab",
+    "description": "A stab wound.",
+    "injuryProps": {
+     "painPerSeverity": "0.0125",
+     "averagePainPerSeverityPermanent": "0.00625",
+     "bleedRate": "0.06",
+     "canMerge": "false",
+     "destroyedLabel": "Cut off",
+     "destroyedOutLabel": "Cut out"
+    },
+    "tendable": "true",
+    "hediffClass": "Hediff_Injury",
+    "displayWound": "true",
+    "labelNoun": "a stab wound",
+    "_type": "HediffDef",
+    "stages": []
+   },
+   {
+    "_type": "ManeuverDef"
+   },
+   {
+    "label": "stab",
+    "_type": "ToolCapacityDef"
+   }
+  ],
+  "StewKeeper95": [
+   {
+    "description": "[PAWN_nameDef] prepared meals from the plants and animals brought in by gatherers, farmers, and hunters of [PAWN_possessive] tribe. [PAWN_pronoun] had to make sure it was calorie-efficient, long-lasting, and healthy. [PAWN_pronoun] often processed and sometime gathered plants [PAWN_objective]self.",
+    "title": "stew keeper",
+    "titleShort": "stewkeeper",
+    "slot": "Adulthood",
+    "skillGains": {
+     "Cooking": "6",
+     "Plants": "2"
+    },
+    "_type": "BackstoryDef"
+   }
+  ],
+  "Thin": [
+   {
+    "_type": "BodyTypeDef"
+   }
+  ],
+  "ToxGasExposure": [
+   {
+    "label": "tox gas",
+    "description": "Aftereffects of exposure to tox gas, a poisonous chemical gas. It burns the lungs and eyes, causing a temporary shortness of breath and reduction in sight. Continued exposure to tox gas results in toxic buildup and eventually death.",
+    "stages": [
+     {
+      "label": "mild",
+      "minSeverity": "1"
+     },
+     {
+      "label": "moderate",
+      "minSeverity": "2"
+     },
+     {
+      "label": "severe",
+      "minSeverity": "3"
+     }
+    ],
+    "hediffClass": "HediffWithComps",
+    "_type": "HediffDef"
+   }
+  ],
+  "ToxicBuildup": [
+   {
+    "label": "toxic buildup",
+    "description": "Poison in the bloodstream. This can come from various sources, including environmental toxins, venomous bites, or poisoned weapons.\n\\nAt high doses, toxic buildup is lethal. Even at low doses, it can generate cancers.\n\\nIf a creature dies with toxic buildup, there's a chance that they cannot be eaten. The higher the toxic buildup, the higher the chance.",
+    "stages": [
+     {
+      "label": "initial",
+      "becomeVisible": "false"
+     },
+     {
+      "label": "initial",
+      "minSeverity": "0.04"
+     },
+     {
+      "label": "minor",
+      "minSeverity": "0.2"
+     },
+     {
+      "label": "moderate",
+      "minSeverity": "0.40"
+     },
+     {
+      "label": "serious",
+      "minSeverity": "0.60"
+     },
+     {
+      "label": "extreme",
+      "minSeverity": "0.80"
+     }
+    ],
+    "hediffClass": "HediffWithComps",
+    "lethalSeverity": "1",
+    "makesSickThought": "true",
+    "_type": "HediffDef"
+   }
+  ],
+  "Transhumanist": [
+   {
+    "degreeDatas": [
+     {
+      "label": "body modder",
+      "description": "{PAWN_nameDef} feels limited in {PAWN_possessive} feeble human body. {PAWN_pronoun} often dreams of being enhanced with artificial body parts or xenogenetics."
+     }
+    ],
+    "_type": "TraitDef"
+   },
+   {
+    "label": "transhumanist",
+    "description": "Human progress means merging with technology.",
+    "exclusionTags": [
+     "FleshAugmentation"
+    ],
+    "_type": "MemeDef"
+   }
+  ],
+  "Tribesperson": [
+   {
+    "label": "member",
+    "_type": "PawnKindDef"
+   }
+  ],
+  "Tuft": [
+   {
+    "label": "tuft",
+    "category": "Tribal",
+    "_type": "HairDef"
+   }
+  ],
+  "UrbworldUrchin61": [
+   {
+    "description": "The urbworlds - ancient and deep industrial cityscapes bursting with humanity and poison. [PAWN_nameDef] grew up in the dark, unwanted reaches of such a place. [PAWN_pronoun] had to fight for every scrap of food.",
+    "title": "urbworld urchin",
+    "titleShort": "urchin",
+    "slot": "Childhood",
+    "skillGains": {
+     "Melee": "4",
+     "Shooting": "2"
+    },
+    "_type": "BackstoryDef"
+   }
+  ],
+  "Wait_Downed": [
+   {
+    "reportString": "downed.",
+    "_type": "JobDef"
+   }
+  ],
+  "WoundHealing_Slow": [
+   {
+    "label": "slow wound healing",
+    "description": "Carriers of this gene heal from wounds half as fast as normal.",
+    "displayCategory": "Healing",
+    "biostatMet": "2",
+    "exclusionTags": [
+     "WoundHealingRate"
+    ],
+    "symbolPack": {
+     "prefixSymbols": [
+      {
+       "symbol": "soft"
+      }
+     ]
+    },
+    "_type": "GeneDef"
+   }
+  ],
+  "null": null
+ },
+ "issues": {},
+ "bodies": {
+  "Human": [
+   {
+    "def": "Torso",
+    "label": "torso",
+    "customLabel": null
+   },
+   {
+    "def": "Ribcage",
+    "label": "ribcage",
+    "customLabel": null
+   },
+   {
+    "def": "Sternum",
+    "label": "sternum",
+    "customLabel": null
+   },
+   {
+    "def": "Pelvis",
+    "label": "pelvis",
+    "customLabel": null
+   },
+   {
+    "def": "Spine",
+    "label": "spine",
+    "customLabel": null
+   },
+   {
+    "def": "Stomach",
+    "label": "stomach",
+    "customLabel": null
+   },
+   {
+    "def": "Heart",
+    "label": "heart",
+    "customLabel": null
+   },
+   {
+    "def": "Lung",
+    "label": "lung",
+    "customLabel": "left lung"
+   },
+   {
+    "def": "Lung",
+    "label": "lung",
+    "customLabel": "right lung"
+   },
+   {
+    "def": "Kidney",
+    "label": "kidney",
+    "customLabel": "left kidney"
+   },
+   {
+    "def": "Kidney",
+    "label": "kidney",
+    "customLabel": "right kidney"
+   },
+   {
+    "def": "Liver",
+    "label": "liver",
+    "customLabel": null
+   },
+   {
+    "def": "Neck",
+    "label": "neck",
+    "customLabel": null
+   },
+   {
+    "def": "Head",
+    "label": "head",
+    "customLabel": null
+   },
+   {
+    "def": "Skull",
+    "label": "skull",
+    "customLabel": null
+   },
+   {
+    "def": "Brain",
+    "label": "brain",
+    "customLabel": null
+   },
+   {
+    "def": "Eye",
+    "label": "eye",
+    "customLabel": "left eye"
+   },
+   {
+    "def": "Eye",
+    "label": "eye",
+    "customLabel": "right eye"
+   },
+   {
+    "def": "Ear",
+    "label": "ear",
+    "customLabel": "left ear"
+   },
+   {
+    "def": "Ear",
+    "label": "ear",
+    "customLabel": "right ear"
+   },
+   {
+    "def": "Nose",
+    "label": "nose",
+    "customLabel": null
+   },
+   {
+    "def": "Jaw",
+    "label": "jaw",
+    "customLabel": null
+   },
+   {
+    "def": "Tongue",
+    "label": "tongue",
+    "customLabel": null
+   },
+   {
+    "def": "Shoulder",
+    "label": "shoulder",
+    "customLabel": "left shoulder"
+   },
+   {
+    "def": "Clavicle",
+    "label": "clavicle",
+    "customLabel": "left clavicle"
+   },
+   {
+    "def": "Arm",
+    "label": "arm",
+    "customLabel": "left arm"
+   },
+   {
+    "def": "Humerus",
+    "label": "humerus",
+    "customLabel": "left humerus"
+   },
+   {
+    "def": "Radius",
+    "label": "radius",
+    "customLabel": "left radius"
+   },
+   {
+    "def": "Hand",
+    "label": "hand",
+    "customLabel": "left hand"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "left pinky"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "left ring finger"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "left middle finger"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "left index finger"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "left thumb"
+   },
+   {
+    "def": "Shoulder",
+    "label": "shoulder",
+    "customLabel": "right shoulder"
+   },
+   {
+    "def": "Clavicle",
+    "label": "clavicle",
+    "customLabel": "right clavicle"
+   },
+   {
+    "def": "Arm",
+    "label": "arm",
+    "customLabel": "right arm"
+   },
+   {
+    "def": "Humerus",
+    "label": "humerus",
+    "customLabel": "right humerus"
+   },
+   {
+    "def": "Radius",
+    "label": "radius",
+    "customLabel": "right radius"
+   },
+   {
+    "def": "Hand",
+    "label": "hand",
+    "customLabel": "right hand"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "right pinky"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "right ring finger"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "right middle finger"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "right index finger"
+   },
+   {
+    "def": "Finger",
+    "label": "finger",
+    "customLabel": "right thumb"
+   },
+   {
+    "def": "Waist",
+    "label": "utility slot",
+    "customLabel": null
+   },
+   {
+    "def": "Leg",
+    "label": "leg",
+    "customLabel": "left leg"
+   },
+   {
+    "def": "Femur",
+    "label": "femur",
+    "customLabel": "left femur"
+   },
+   {
+    "def": "Tibia",
+    "label": "tibia",
+    "customLabel": "left tibia"
+   },
+   {
+    "def": "Foot",
+    "label": "foot",
+    "customLabel": "left foot"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "left little toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "left fourth toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "left middle toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "left second toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "left big toe"
+   },
+   {
+    "def": "Leg",
+    "label": "leg",
+    "customLabel": "right leg"
+   },
+   {
+    "def": "Femur",
+    "label": "femur",
+    "customLabel": "right femur"
+   },
+   {
+    "def": "Tibia",
+    "label": "tibia",
+    "customLabel": "right tibia"
+   },
+   {
+    "def": "Foot",
+    "label": "foot",
+    "customLabel": "right foot"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "right little toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "right fourth toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "right middle toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "right second toe"
+   },
+   {
+    "def": "Toe",
+    "label": "toe",
+    "customLabel": "right big toe"
+   }
+  ]
+ },
+ "records": {
+  "Kills": {
+   "label": "kills",
+   "type": "Int"
+  },
+  "KillsHumanlikes": {
+   "label": "kills (humanlikes)",
+   "type": "Int"
+  },
+  "KillsAnimals": {
+   "label": "kills (animals)",
+   "type": "Int"
+  },
+  "KillsMechanoids": {
+   "label": "kills (mechanoids)",
+   "type": "Int"
+  },
+  "PawnsDowned": {
+   "label": "enemies downed",
+   "type": "Int"
+  },
+  "PawnsDownedHumanlikes": {
+   "label": "enemies downed (humanlikes)",
+   "type": "Int"
+  },
+  "PawnsDownedAnimals": {
+   "label": "enemies downed (animals)",
+   "type": "Int"
+  },
+  "PawnsDownedMechanoids": {
+   "label": "enemies downed (mechanoids)",
+   "type": "Int"
+  },
+  "ShotsFired": {
+   "label": "shots fired",
+   "type": "Int"
+  },
+  "Headshots": {
+   "label": "headshots",
+   "type": "Int"
+  },
+  "DamageDealt": {
+   "label": "damage dealt",
+   "type": "Int"
+  },
+  "DamageTaken": {
+   "label": "damage taken",
+   "type": "Int"
+  },
+  "TimesInMentalState": {
+   "label": "times in mental state",
+   "type": "Int"
+  },
+  "TimesOnFire": {
+   "label": "times on fire",
+   "type": "Int"
+  },
+  "FiresExtinguished": {
+   "label": "fires extinguished",
+   "type": "Int"
+  },
+  "OperationsReceived": {
+   "label": "operations received",
+   "type": "Int"
+  },
+  "OperationsPerformed": {
+   "label": "operations performed",
+   "type": "Int"
+  },
+  "TimesTendedTo": {
+   "label": "tends received",
+   "type": "Int"
+  },
+  "TimesTendedOther": {
+   "label": "tends given",
+   "type": "Int"
+  },
+  "PeopleCaptured": {
+   "label": "people captured",
+   "type": "Int"
+  },
+  "PrisonersRecruited": {
+   "label": "prisoners recruited",
+   "type": "Int"
+  },
+  "PrisonersChatted": {
+   "label": "prisoners chatted",
+   "type": "Int"
+  },
+  "AnimalsTamed": {
+   "label": "animals tamed",
+   "type": "Int"
+  },
+  "AnimalsSlaughtered": {
+   "label": "animals slaughtered",
+   "type": "Int"
+  },
+  "MealsCooked": {
+   "label": "meals cooked",
+   "type": "Int"
+  },
+  "ThingsConstructed": {
+   "label": "things constructed",
+   "type": "Int"
+  },
+  "ThingsInstalled": {
+   "label": "things installed",
+   "type": "Int"
+  },
+  "ThingsRepaired": {
+   "label": "things repaired",
+   "type": "Int"
+  },
+  "ThingsCrafted": {
+   "label": "things crafted",
+   "type": "Int"
+  },
+  "ThingsHauled": {
+   "label": "things hauled",
+   "type": "Int"
+  },
+  "PlantsSown": {
+   "label": "plants sown",
+   "type": "Int"
+  },
+  "PlantsHarvested": {
+   "label": "plants harvested",
+   "type": "Int"
+  },
+  "CellsMined": {
+   "label": "cells mined",
+   "type": "Int"
+  },
+  "MessesCleaned": {
+   "label": "messes cleaned",
+   "type": "Int"
+  },
+  "ResearchPointsResearched": {
+   "label": "research points researched",
+   "type": "Float"
+  },
+  "CorpsesBuried": {
+   "label": "corpses buried",
+   "type": "Int"
+  },
+  "NutritionEaten": {
+   "label": "nutrition eaten",
+   "type": "Float"
+  },
+  "BodiesStripped": {
+   "label": "bodies stripped",
+   "type": "Int"
+  },
+  "ThingsUninstalled": {
+   "label": "things uninstalled",
+   "type": "Int"
+  },
+  "ThingsDeconstructed": {
+   "label": "things deconstructed",
+   "type": "Int"
+  },
+  "ArtifactsActivated": {
+   "label": "artifacts activated",
+   "type": "Int"
+  },
+  "ContainersOpened": {
+   "label": "containers opened",
+   "type": "Int"
+  },
+  "SwitchesFlicked": {
+   "label": "switches flicked",
+   "type": "Int"
+  },
+  "TimeAsColonistOrColonyAnimal": {
+   "label": "time as a colonist",
+   "type": "Time"
+  },
+  "TimeAsQuestLodger": {
+   "label": "time hosted",
+   "type": "Time"
+  },
+  "TimeAsPrisoner": {
+   "label": "time as a prisoner",
+   "type": "Time"
+  },
+  "TimeInBed": {
+   "label": "time in a bed",
+   "type": "Time"
+  },
+  "TimeInBedForMedicalReasons": {
+   "label": "time in a bed for medical reasons",
+   "type": "Time"
+  },
+  "TimeDowned": {
+   "label": "time downed",
+   "type": "Time"
+  },
+  "TimeGettingFood": {
+   "label": "time finding food and eating",
+   "type": "Time"
+  },
+  "TimeGettingJoy": {
+   "label": "time spent on entertainment",
+   "type": "Time"
+  },
+  "TimeUnderRoof": {
+   "label": "time under a roof",
+   "type": "Time"
+  },
+  "TimeDrafted": {
+   "label": "time drafted",
+   "type": "Time"
+  },
+  "TimeOnFire": {
+   "label": "time on fire",
+   "type": "Time"
+  },
+  "TimeInMentalState": {
+   "label": "time in mental state",
+   "type": "Time"
+  },
+  "TimeHauling": {
+   "label": "time hauling",
+   "type": "Time"
+  },
+  "TimeHandlingAnimals": {
+   "label": "time handling animals",
+   "type": "Time"
+  },
+  "TimeFirefighting": {
+   "label": "time firefighting",
+   "type": "Time"
+  },
+  "TimeWardening": {
+   "label": "time wardening",
+   "type": "Time"
+  },
+  "TimeHunting": {
+   "label": "time hunting",
+   "type": "Time"
+  },
+  "TimeConstructing": {
+   "label": "time constructing",
+   "type": "Time"
+  },
+  "TimeTreatingAndFeeding": {
+   "label": "time treating and feeding",
+   "type": "Time"
+  },
+  "TimeResearching": {
+   "label": "time researching",
+   "type": "Time"
+  },
+  "TimeCleaning": {
+   "label": "time cleaning",
+   "type": "Time"
+  },
+  "TimeRepairing": {
+   "label": "time repairing",
+   "type": "Time"
+  },
+  "TimeMining": {
+   "label": "time mining",
+   "type": "Time"
+  },
+  "TimeSowingAndHarvesting": {
+   "label": "time sowing and harvesting",
+   "type": "Time"
+  },
+  "TimeAsChildInColony": {
+   "label": "time as child in community",
+   "type": "Time"
+  },
+  "KillsEntities": {
+   "label": "kills (entities)",
+   "type": "Int"
+  },
+  "PawnsDownedEntities": {
+   "label": "enemies downed (entities)",
+   "type": "Int"
+  }
+ },
+ "recordOrder": [
+  "Kills",
+  "KillsHumanlikes",
+  "KillsAnimals",
+  "KillsMechanoids",
+  "PawnsDowned",
+  "PawnsDownedHumanlikes",
+  "PawnsDownedAnimals",
+  "PawnsDownedMechanoids",
+  "ShotsFired",
+  "Headshots",
+  "DamageDealt",
+  "DamageTaken",
+  "TimesInMentalState",
+  "TimesOnFire",
+  "FiresExtinguished",
+  "OperationsReceived",
+  "OperationsPerformed",
+  "TimesTendedTo",
+  "TimesTendedOther",
+  "PeopleCaptured",
+  "PrisonersRecruited",
+  "PrisonersChatted",
+  "AnimalsTamed",
+  "AnimalsSlaughtered",
+  "MealsCooked",
+  "ThingsConstructed",
+  "ThingsInstalled",
+  "ThingsRepaired",
+  "ThingsCrafted",
+  "ThingsHauled",
+  "PlantsSown",
+  "PlantsHarvested",
+  "CellsMined",
+  "MessesCleaned",
+  "ResearchPointsResearched",
+  "CorpsesBuried",
+  "NutritionEaten",
+  "BodiesStripped",
+  "ThingsUninstalled",
+  "ThingsDeconstructed",
+  "ArtifactsActivated",
+  "ContainersOpened",
+  "SwitchesFlicked",
+  "TimeAsColonistOrColonyAnimal",
+  "TimeAsQuestLodger",
+  "TimeAsPrisoner",
+  "TimeInBed",
+  "TimeInBedForMedicalReasons",
+  "TimeDowned",
+  "TimeGettingFood",
+  "TimeGettingJoy",
+  "TimeUnderRoof",
+  "TimeDrafted",
+  "TimeOnFire",
+  "TimeInMentalState",
+  "TimeHauling",
+  "TimeHandlingAnimals",
+  "TimeFirefighting",
+  "TimeWardening",
+  "TimeHunting",
+  "TimeConstructing",
+  "TimeTreatingAndFeeding",
+  "TimeResearching",
+  "TimeCleaning",
+  "TimeRepairing",
+  "TimeMining",
+  "TimeSowingAndHarvesting",
+  "TimeAsChildInColony",
+  "KillsEntities",
+  "PawnsDownedEntities"
+ ],
+ "relations": {
+  "Parent": {
+   "label": "father",
+   "labelFemale": "mother",
+   "importance": "195",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "30"
+  },
+  "Child": {
+   "label": "son",
+   "labelFemale": "daughter",
+   "importance": "190",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "30"
+  },
+  "Sibling": {
+   "label": "brother",
+   "labelFemale": "sister",
+   "importance": "185",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "20"
+  },
+  "HalfSibling": {
+   "label": "brother",
+   "labelFemale": "sister",
+   "importance": "180",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "15"
+  },
+  "Grandparent": {
+   "label": "grandfather",
+   "labelFemale": "grandmother",
+   "importance": "175",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "15"
+  },
+  "Grandchild": {
+   "label": "grandson",
+   "labelFemale": "granddaughter",
+   "importance": "170",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "15"
+  },
+  "NephewOrNiece": {
+   "label": "nephew",
+   "labelFemale": "niece",
+   "importance": "165",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "10"
+  },
+  "UncleOrAunt": {
+   "label": "uncle",
+   "labelFemale": "aunt",
+   "importance": "160",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "10"
+  },
+  "Cousin": {
+   "label": "cousin",
+   "labelFemale": null,
+   "importance": "155",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "10"
+  },
+  "GreatGrandparent": {
+   "label": "great grandfather",
+   "labelFemale": "great grandmother",
+   "importance": "120",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "GreatGrandchild": {
+   "label": "great grandson",
+   "labelFemale": "great granddaughter",
+   "importance": "115",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "GranduncleOrGrandaunt": {
+   "label": "granduncle",
+   "labelFemale": "grandaunt",
+   "importance": "110",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "GrandnephewOrGrandniece": {
+   "label": "grandnephew",
+   "labelFemale": "grandniece",
+   "importance": "105",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "CousinOnceRemoved": {
+   "label": "cousin once removed",
+   "labelFemale": null,
+   "importance": "100",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "SecondCousin": {
+   "label": "second cousin",
+   "labelFemale": null,
+   "importance": "95",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "Kin": {
+   "label": "kin",
+   "labelFemale": null,
+   "importance": "90",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "5"
+  },
+  "Spouse": {
+   "label": "husband",
+   "labelFemale": "wife",
+   "importance": "210",
+   "familyByBloodRelation": null,
+   "opinionOffset": "30"
+  },
+  "Fiance": {
+   "label": "fiance",
+   "labelFemale": "fiancée",
+   "importance": "205",
+   "familyByBloodRelation": null,
+   "opinionOffset": "35"
+  },
+  "Lover": {
+   "label": "lover",
+   "labelFemale": null,
+   "importance": "200",
+   "familyByBloodRelation": null,
+   "opinionOffset": "35"
+  },
+  "Stepparent": {
+   "label": "stepfather",
+   "labelFemale": "stepmother",
+   "importance": "150",
+   "familyByBloodRelation": null,
+   "opinionOffset": "5"
+  },
+  "Stepchild": {
+   "label": "stepson",
+   "labelFemale": "stepdaughter",
+   "importance": "145",
+   "familyByBloodRelation": null,
+   "opinionOffset": "5"
+  },
+  "ParentInLaw": {
+   "label": "father-in-law",
+   "labelFemale": "mother-in-law",
+   "importance": "140",
+   "familyByBloodRelation": null,
+   "opinionOffset": "5"
+  },
+  "ChildInLaw": {
+   "label": "son-in-law",
+   "labelFemale": "daughter-in-law",
+   "importance": "135",
+   "familyByBloodRelation": null,
+   "opinionOffset": "5"
+  },
+  "ExSpouse": {
+   "label": "ex-husband",
+   "labelFemale": "ex-wife",
+   "importance": "130",
+   "familyByBloodRelation": null,
+   "opinionOffset": "-15"
+  },
+  "ExLover": {
+   "label": "ex-lover",
+   "labelFemale": null,
+   "importance": "125",
+   "familyByBloodRelation": null,
+   "opinionOffset": "-15"
+  },
+  "Bond": {
+   "label": "bond",
+   "labelFemale": null,
+   "importance": "85",
+   "familyByBloodRelation": null,
+   "opinionOffset": "50"
+  },
+  "ParentBirth": {
+   "label": "birth father",
+   "labelFemale": "birth mother",
+   "importance": "190",
+   "familyByBloodRelation": "true",
+   "opinionOffset": "30"
+  },
+  "Overseer": {
+   "label": "overseer",
+   "labelFemale": null,
+   "importance": "100",
+   "familyByBloodRelation": null,
+   "opinionOffset": null
+  }
+ },
+ "skills": {
+  "Shooting": {
+   "skillLabel": "shooting",
+   "disablingWorkTags": "Violent"
+  },
+  "Melee": {
+   "skillLabel": "melee",
+   "disablingWorkTags": "Violent"
+  },
+  "Construction": {
+   "skillLabel": "construction",
+   "disablingWorkTags": null
+  },
+  "Mining": {
+   "skillLabel": "mining",
+   "disablingWorkTags": null
+  },
+  "Cooking": {
+   "skillLabel": "cooking",
+   "disablingWorkTags": null
+  },
+  "Plants": {
+   "skillLabel": "plants",
+   "disablingWorkTags": null
+  },
+  "Animals": {
+   "skillLabel": "animals",
+   "disablingWorkTags": null
+  },
+  "Crafting": {
+   "skillLabel": "crafting",
+   "disablingWorkTags": null
+  },
+  "Artistic": {
+   "skillLabel": "artistic",
+   "disablingWorkTags": null
+  },
+  "Medicine": {
+   "skillLabel": "medical",
+   "disablingWorkTags": null
+  },
+  "Social": {
+   "skillLabel": "social",
+   "disablingWorkTags": null
+  },
+  "Intellectual": {
+   "skillLabel": "intellectual",
+   "disablingWorkTags": null
+  }
+ },
+ "pawns": {
+  "Thing_Human717": {
+   "def": "Human",
+   "faction": "Faction_16",
+   "gender": "Male",
+   "name": {
+    "first": "Treseapeco",
+    "last": "Lavexaga"
+   },
+   "healthState": "Down",
+   "kindDef": "Tribesperson",
+   "becameWorldPawnTickAbs": "91990",
+   "ageBiologicalTicks": "188442425",
+   "hostFaction": "null",
+   "directRelations": [
+    {
+     "def": "Parent",
+     "otherPawn": "Thing_Human718"
+    }
+   ],
+   "virtualRelations": [
+    {
+     "def": "Parent",
+     "record": "RelationshipRecord_720"
+    }
+   ],
+   "despawnedTick": "72526",
+   "spawnedTick": null,
+   "mothballed": false,
+   "inWorldDead": false
+  },
+  "Thing_Human718": {
+   "def": "Human",
+   "faction": "Faction_1",
+   "gender": "Female",
+   "name": {
+    "first": "Basil",
+    "nick": "BB",
+    "last": "Batter"
+   },
+   "healthState": null,
+   "kindDef": "Tribesperson",
+   "becameWorldPawnTickAbs": "17500",
+   "ageBiologicalTicks": "97488702",
+   "hostFaction": "null",
+   "directRelations": [],
+   "virtualRelations": [],
+   "despawnedTick": "-1",
+   "spawnedTick": null,
+   "mothballed": true,
+   "inWorldDead": false
+  },
+  "Thing_Human38921": {
+   "def": "Human",
+   "faction": "Faction_6",
+   "gender": "Female",
+   "name": {
+    "first": "Sjoerd",
+    "nick": "Bowman",
+    "last": "Lukas"
+   },
+   "healthState": null,
+   "kindDef": "Grenadier_Tox",
+   "becameWorldPawnTickAbs": "91990",
+   "ageBiologicalTicks": "120206917",
+   "hostFaction": "null",
+   "directRelations": [],
+   "virtualRelations": [],
+   "despawnedTick": "74490",
+   "spawnedTick": null,
+   "mothballed": true,
+   "inWorldDead": false
+  },
+  "Thing_Human709": {
+   "def": "Human",
+   "faction": "Faction_16",
+   "gender": "Male",
+   "name": {
+    "first": "Gray",
+    "last": "Goshawk"
+   },
+   "healthState": "Dead",
+   "kindDef": "Tribesperson",
+   "becameWorldPawnTickAbs": "97146",
+   "ageBiologicalTicks": "137205742",
+   "hostFaction": "null",
+   "directRelations": [],
+   "virtualRelations": [],
+   "despawnedTick": "79646",
+   "spawnedTick": null,
+   "mothballed": false,
+   "inWorldDead": true
+  },
+  "Thing_Human38925": {
+   "def": "Human",
+   "faction": "Faction_6",
+   "gender": "Female",
+   "name": {
+    "first": "Roznovo",
+    "last": "Lavivon"
+   },
+   "healthState": "Dead",
+   "kindDef": "Grenadier_Tox",
+   "becameWorldPawnTickAbs": "89455",
+   "ageBiologicalTicks": "165622863",
+   "hostFaction": "null",
+   "directRelations": [],
+   "virtualRelations": [],
+   "despawnedTick": "71955",
+   "spawnedTick": null,
+   "mothballed": false,
+   "inWorldDead": true
+  },
+  "Thing_Human713": {
+   "def": "Human",
+   "faction": "Faction_16",
+   "gender": "Male",
+   "name": {
+    "first": "Comareiro",
+    "last": "Zebra"
+   },
+   "healthState": "Dead",
+   "kindDef": "Tribesperson",
+   "becameWorldPawnTickAbs": "89868",
+   "ageBiologicalTicks": "83644712",
+   "hostFaction": "null",
+   "directRelations": [],
+   "virtualRelations": [],
+   "despawnedTick": "72368",
+   "spawnedTick": null,
+   "mothballed": false,
+   "inWorldDead": true
+  },
+  "Thing_Human715": {
+   "def": "Human",
+   "faction": "Faction_16",
+   "gender": "Female",
+   "name": {
+    "first": "Légua",
+    "last": "Tolcroi"
+   },
+   "healthState": "Dead",
+   "kindDef": "Tribesperson",
+   "becameWorldPawnTickAbs": "137233",
+   "ageBiologicalTicks": "69063764",
+   "hostFaction": "null",
+   "directRelations": [
+    {
+     "def": "Parent",
+     "otherPawn": "Thing_Human709"
+    },
+    {
+     "def": "Bond",
+     "otherPawn": "Thing_LabradorRetriever4361"
+    }
+   ],
+   "virtualRelations": [],
+   "despawnedTick": "119733",
+   "spawnedTick": null,
+   "mothballed": false,
+   "inWorldDead": true
+  },
+  "Thing_Human711": {
+   "def": "Human",
+   "faction": "Faction_16",
+   "gender": "Male",
+   "name": {
+    "first": "Cheda",
+    "last": "Hummingbird"
+   },
+   "healthState": "Down",
+   "kindDef": "Tribesperson",
+   "becameWorldPawnTickAbs": null,
+   "ageBiologicalTicks": "141059602",
+   "hostFaction": "null",
+   "directRelations": [
+    {
+     "def": "Parent",
+     "otherPawn": "Thing_Human718"
+    }
+   ],
+   "virtualRelations": [
+    {
+     "def": "Parent",
+     "record": "RelationshipRecord_720"
+    }
+   ],
+   "despawnedTick": "-1",
+   "spawnedTick": "0",
+   "mothballed": false,
+   "inWorldDead": false
+  },
+  "Thing_MonitorLizard4360": {
+   "def": "MonitorLizard",
+   "faction": "Faction_16",
+   "gender": "Female",
+   "name": {
+    "name": "Coquette"
+   },
+   "healthState": null,
+   "kindDef": "MonitorLizard",
+   "becameWorldPawnTickAbs": null,
+   "ageBiologicalTicks": "13270480",
+   "hostFaction": null,
+   "directRelations": [],
+   "virtualRelations": [],
+   "despawnedTick": "-1",
+   "spawnedTick": "0",
+   "mothballed": false,
+   "inWorldDead": false
+  }
+ },
+ "corpses": {
+  "Corpse_Human39102": {
+   "thingIdNumber": 39102,
+   "timeOfDeath": "71955",
+   "innerPawn": "Thing_Human38925"
+  },
+  "Corpse_Human39110": {
+   "thingIdNumber": 39110,
+   "timeOfDeath": "72368",
+   "innerPawn": "Thing_Human713"
+  },
+  "Corpse_Human39190": {
+   "thingIdNumber": 39190,
+   "timeOfDeath": "79646",
+   "innerPawn": "Thing_Human709"
+  },
+  "Corpse_Human39584": {
+   "thingIdNumber": 39584,
+   "timeOfDeath": "119733",
+   "innerPawn": "Thing_Human715"
+  }
+ },
+ "logEntries": {
+  "LogEntry_166819_231": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_MonitorLizard4360",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "166819"
+  },
+  "LogEntry_101872_214": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "101872"
+  },
+  "LogEntry_101632_212": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "101632"
+  },
+  "LogEntry_101080_208": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "101080"
+  },
+  "LogEntry_100936_207": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "100936"
+  },
+  "LogEntry_100696_205": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "100696"
+  },
+  "LogEntry_100576_204": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "100576"
+  },
+  "LogEntry_100456_203": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human715",
+   "recipient": "Thing_Human711",
+   "ticksAbs": "100456"
+  },
+  "LogEntry_89455_179": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human38921",
+   "recipient": "Thing_Human38925",
+   "ticksAbs": "89455"
+  },
+  "LogEntry_89215_171": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human38921",
+   "recipient": "Thing_Human38925",
+   "ticksAbs": "89215"
+  },
+  "LogEntry_89095_168": {
+   "class": "BattleLogEntry_MeleeCombat",
+   "initiator": "Thing_Human38921",
+   "recipient": "Thing_Human38925",
+   "ticksAbs": "89095"
+  },
+  "LogEntry_86746_73": {
+   "class": "BattleLogEntry_RangedImpact",
+   "initiator": null,
+   "recipient": "Thing_Human38925",
+   "ticksAbs": "86746"
+  },
+  "LogEntry_86200_55": {
+   "class": "BattleLogEntry_RangedImpact",
+   "initiator": null,
+   "recipient": "Thing_Human38925",
+   "ticksAbs": "86200"
+  },
+  "LogEntry_85442_36": {
+   "class": "BattleLogEntry_RangedImpact",
+   "initiator": null,
+   "recipient": "Thing_Human38925",
+   "ticksAbs": "85442"
+  }
+ },
+ "factions": {
+  "Faction_1": {
+   "def": "OutlanderRoughPig",
+   "defLabel": "rough pig union",
+   "name": "Wi-Lom",
+   "toPlayer": {
+    "kind": "Hostile",
+    "goodwill": "-80"
+   },
+   "leader": "Thing_Human647",
+   "isPlayer": false
+  },
+  "Faction_6": {
+   "def": "PirateWaster",
+   "defLabel": "waster pirates",
+   "name": "Filth Army",
+   "toPlayer": {
+    "kind": "Hostile",
+    "goodwill": "-100"
+   },
+   "leader": "Thing_Human681",
+   "isPlayer": false
+  },
+  "Faction_16": {
+   "def": "PlayerTribe",
+   "defLabel": "New Tribe",
+   "name": "New Tribe",
+   "toPlayer": null,
+   "leader": "null",
+   "isPlayer": true
+  }
+ },
+ "ideos": {
+  "Ideo_6": {
+   "name": "Plunderism",
+   "memes": [
+    "Structure_Ideological",
+    "Supremacist",
+    "Raider"
+   ],
+   "memeLabels": [
+    "ideological",
+    "supremacist",
+    "raider"
+   ]
+  },
+  "Ideo_13": {
+   "name": "Chelisi Doctrine",
+   "memes": [
+    "Structure_Ideological",
+    "Collectivist"
+   ],
+   "memeLabels": [
+    "ideological",
+    "collectivist"
+   ]
+  }
+ },
+ "precepts": {
+  "Precept_710": {
+   "def": "DrugUse_Prohibited",
+   "label": "prohibited",
+   "issue": "DrugUse",
+   "issueLabel": "drug use",
+   "ideo": "Ideo_13"
+  },
+  "Precept_724": {
+   "def": "Corpses_Ugly",
+   "label": "ugly",
+   "issue": "Corpses",
+   "issueLabel": "corpses",
+   "ideo": "Ideo_13"
+  }
+ },
+ "relationshipRecords": {
+  "RelationshipRecord_720": {
+   "name": "Hummingbird",
+   "gender": "Male",
+   "references": [
+    "Thing_Human711",
+    "Thing_Human717"
+   ]
+  }
+ }
+}

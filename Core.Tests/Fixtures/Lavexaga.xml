@@ -1,0 +1,718 @@
+<saveable Class="Pawn">
+  <def>Human</def>
+  <tickDelta>11</tickDelta>
+  <id>Human717</id>
+  <pos>(112, 0, 99)</pos>
+  <rot>3</rot>
+  <faction>Faction_16</faction>
+  <questTags IsNull="True" />
+  <despawnedTick>72526</despawnedTick>
+  <beenRevealed>True</beenRevealed>
+  <targetHolder>null</targetHolder>
+  <lastStudiedTick>-9999999</lastStudiedTick>
+  <kindDef>Tribesperson</kindDef>
+  <becameWorldPawnTickAbs>91990</becameWorldPawnTickAbs>
+  <lastSleepDisturbedTick>54621</lastSleepDisturbedTick>
+  <name Class="NameTriple">
+    <first>Treseapeco</first>
+    <last>Lavexaga</last>
+  </name>
+  <deadlifeDustFaction>null</deadlifeDustFaction>
+  <mindState>
+    <meleeThreat>null</meleeThreat>
+    <enemyTarget>null</enemyTarget>
+    <knownExploder>null</knownExploder>
+    <lastMannedThing>null</lastMannedThing>
+    <droppedWeapon>null</droppedWeapon>
+    <thinkData>
+      <keys />
+      <values />
+    </thinkData>
+    <lastEngageTargetTick>-99999</lastEngageTargetTick>
+    <lastAttackTargetTick>-99999</lastAttackTargetTick>
+    <canFleeIndividual>True</canFleeIndividual>
+    <lastMeleeThreatHarmTick>-99999</lastMeleeThreatHarmTick>
+    <duty IsNull="True" />
+    <mentalStateHandler>
+      <curState IsNull="True" />
+    </mentalStateHandler>
+    <mentalBreaker />
+    <mentalFitGenerator />
+    <inspirationHandler>
+      <curState IsNull="True" />
+    </inspirationHandler>
+    <priorityWork>
+      <prioritizedCell>(-1000, -1000, -1000)</prioritizedCell>
+    </priorityWork>
+    <applyBedThoughtsOnLeave>True</applyBedThoughtsOnLeave>
+    <lastSelfTendTick>-99999</lastSelfTendTick>
+    <breachingTarget IsNull="True" />
+    <babyAutoBreastfeedMoms>
+      <keys />
+      <values />
+    </babyAutoBreastfeedMoms>
+    <babyCaravanBreastfeed>
+      <keys />
+      <values />
+    </babyCaravanBreastfeed>
+    <resurrectTarget IsNull="True" />
+    <lastCombatantTick>71408</lastCombatantTick>
+    <lastDayInteractionTick>46820</lastDayInteractionTick>
+  </mindState>
+  <jobs>
+    <curJob IsNull="True" />
+    <curDriver IsNull="True" />
+    <jobQueue>
+      <jobs />
+    </jobQueue>
+    <formingCaravanTick>-1</formingCaravanTick>
+  </jobs>
+  <stances>
+    <stunner>
+      <showStunMote>True</showStunMote>
+      <adaptationTicksLeft>
+        <keys />
+        <values />
+      </adaptationTicksLeft>
+    </stunner>
+    <stagger />
+    <curStance Class="Stance_Mobile" />
+    <lastTickFullBodyBusy>71359</lastTickFullBodyBusy>
+  </stances>
+  <infectionVectors>
+    <givenPrearrival>True</givenPrearrival>
+    <pathways>
+      <keys />
+      <values />
+    </pathways>
+  </infectionVectors>
+  <verbTracker>
+    <verbs>
+      <li Class="Verb_MeleeAttackDamage">
+        <loadID>Thing_Human717_0_Smash</loadID>
+        <currentTarget>(0, 0, 0)</currentTarget>
+        <currentDestination>(0, 0, 0)</currentDestination>
+        <lastShotTick>-999999</lastShotTick>
+        <canHitNonTargetPawnsNow>True</canHitNonTargetPawnsNow>
+      </li>
+      <li Class="Verb_MeleeAttackDamage">
+        <loadID>Thing_Human717_1_Smash</loadID>
+        <currentTarget>(0, 0, 0)</currentTarget>
+        <currentDestination>(0, 0, 0)</currentDestination>
+        <lastShotTick>-999999</lastShotTick>
+        <canHitNonTargetPawnsNow>True</canHitNonTargetPawnsNow>
+      </li>
+      <li Class="Verb_MeleeAttackDamage">
+        <loadID>Thing_Human717_2_Bite</loadID>
+        <currentTarget>(0, 0, 0)</currentTarget>
+        <currentDestination>(0, 0, 0)</currentDestination>
+        <lastShotTick>-999999</lastShotTick>
+        <canHitNonTargetPawnsNow>True</canHitNonTargetPawnsNow>
+      </li>
+      <li Class="Verb_MeleeAttackDamage">
+        <loadID>Thing_Human717_3_Smash</loadID>
+        <currentTarget>(0, 0, 0)</currentTarget>
+        <currentDestination>(0, 0, 0)</currentDestination>
+        <lastShotTick>-999999</lastShotTick>
+        <canHitNonTargetPawnsNow>True</canHitNonTargetPawnsNow>
+      </li>
+    </verbs>
+  </verbTracker>
+  <natives IsNull="True" />
+  <meleeVerbs>
+    <curMeleeVerb>null</curMeleeVerb>
+    <curMeleeVerbUpdateTick>72526</curMeleeVerbUpdateTick>
+    <terrainVerbs IsNull="True" />
+  </meleeVerbs>
+  <rotationTracker IsNull="True" />
+  <pather IsNull="True" />
+  <carryTracker>
+    <innerContainer>
+      <maxStacks>1</maxStacks>
+      <innerList />
+    </innerContainer>
+  </carryTracker>
+  <apparel>
+    <wornApparel>
+      <innerList>
+        <li>
+          <def>Apparel_TribalA</def>
+          <id>Apparel_TribalA722</id>
+          <health>100</health>
+          <stackCount>1</stackCount>
+          <stuff>Cloth</stuff>
+          <questTags IsNull="True" />
+          <despawnedTick>-1</despawnedTick>
+          <color>RGBA(0.800, 0.600, 0.230, 1.000)</color>
+          <colorActive>True</colorActive>
+          <quality>Normal</quality>
+          <sourcePrecept>null</sourcePrecept>
+          <everSeenByPlayer>True</everSeenByPlayer>
+          <abilities />
+        </li>
+      </innerList>
+    </wornApparel>
+    <lockedApparel />
+    <lastApparelWearoutTick>120060</lastApparelWearoutTick>
+  </apparel>
+  <story>
+    <bodyType>Thin</bodyType>
+    <hairDef>Elder</hairDef>
+    <hairColor>RGBA(0.334, 0.302, 0.280, 1.000)</hairColor>
+    <traits>
+      <allTraits>
+        <li>
+          <def>PsychicSensitivity</def>
+          <sourceGene>null</sourceGene>
+          <degree>2</degree>
+          <suppressedBy>null</suppressedBy>
+        </li>
+        <li>
+          <def>Gourmand</def>
+          <sourceGene>null</sourceGene>
+          <suppressedBy>null</suppressedBy>
+        </li>
+        <li>
+          <def>Jealous</def>
+          <sourceGene>null</sourceGene>
+          <suppressedBy>null</suppressedBy>
+        </li>
+      </allTraits>
+    </traits>
+    <birthLastName>Lavexaga</birthLastName>
+    <favoriteColorDef>ReddishBrown</favoriteColorDef>
+    <headType>Male_AverageNormal</headType>
+    <childhood>Scavenger22</childhood>
+    <adulthood>Herder33</adulthood>
+  </story>
+  <equipment>
+    <equipment>
+      <innerList />
+    </equipment>
+    <bondedWeapon>null</bondedWeapon>
+  </equipment>
+  <drafter IsNull="True" />
+  <ageTracker>
+    <ageBiologicalTicks>188442425</ageBiologicalTicks>
+    <birthAbsTicks>-188275604</birthAbsTicks>
+    <growth>1</growth>
+    <nextGrowthCheckTick>9223372036854775807</nextGrowthCheckTick>
+    <ageReversalDemandedAtAgeTicks>190649164</ageReversalDemandedAtAgeTicks>
+    <initializedAgeReversalDemand>True</initializedAgeReversalDemand>
+  </ageTracker>
+  <healthTracker>
+    <healthState>Down</healthState>
+    <hediffSet>
+      <hediffs>
+        <li Class="Hediff_Injury">
+          <loadID>135</loadID>
+          <ageTicks>149321</ageTicks>
+          <visible>True</visible>
+          <severity>5</severity>
+          <canBeThreateningToPart>True</canBeThreateningToPart>
+          <def>Stab</def>
+          <part>
+            <body>Human</body>
+            <index>55</index>
+          </part>
+          <combatLogEntry>null</combatLogEntry>
+          <abilities IsNull="True" />
+          <infectionChanceFactor>1</infectionChanceFactor>
+          <isPermanent>True</isPermanent>
+        </li>
+        <li Class="HediffWithComps">
+          <loadID>222</loadID>
+          <ageTicks>80812</ageTicks>
+          <tickAdded>68509</tickAdded>
+          <visible>True</visible>
+          <severity>0.83062768</severity>
+          <canBeThreateningToPart>True</canBeThreateningToPart>
+          <def>ToxicBuildup</def>
+          <combatLogEntry>null</combatLogEntry>
+          <abilities IsNull="True" />
+        </li>
+      </hediffs>
+    </hediffSet>
+    <surgeryBills>
+      <bills />
+    </surgeryBills>
+    <immunity>
+      <imList />
+    </immunity>
+  </healthTracker>
+  <records>
+    <records>
+      <vals>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>15</li>
+        <li>0</li>
+        <li>87</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>2.6500001</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>149360</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>78000</li>
+        <li>2080</li>
+        <li>9120</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>1680</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+      </vals>
+    </records>
+    <battleActive>null</battleActive>
+    <battleExitTick>76491</battleExitTick>
+  </records>
+  <inventory>
+    <itemsNotForSale />
+    <unpackedCaravanItems />
+    <innerContainer>
+      <innerList />
+    </innerContainer>
+  </inventory>
+  <filth IsNull="True" />
+  <roping IsNull="True" />
+  <needs>
+    <needs>
+      <li Class="Need_Mood">
+        <def>Mood</def>
+        <curLevel>0.358800143</curLevel>
+        <thoughts>
+          <memories>
+            <memories>
+              <li>
+                <def>NewColonyOptimism</def>
+                <sourcePrecept>null</sourcePrecept>
+                <otherPawn>null</otherPawn>
+                <age>149550</age>
+              </li>
+              <li Class="Thought_MemorySocialCumulative">
+                <def>Chitchat</def>
+                <sourcePrecept>null</sourcePrecept>
+                <otherPawn>Thing_Human711</otherPawn>
+                <moodPowerFactor>0.831442118</moodPowerFactor>
+                <age>12000</age>
+                <opinionOffset>0.205605507</opinionOffset>
+              </li>
+              <li Class="Thought_MemorySocial">
+                <def>Slighted</def>
+                <sourcePrecept>null</sourcePrecept>
+                <otherPawn>Thing_Human709</otherPawn>
+                <moodPowerFactor>0.875</moodPowerFactor>
+                <age>119550</age>
+                <opinionOffset>-4.375</opinionOffset>
+              </li>
+              <li Class="Thought_MemorySocialCumulative">
+                <def>Chitchat</def>
+                <sourcePrecept>null</sourcePrecept>
+                <otherPawn>Thing_Human713</otherPawn>
+                <moodPowerFactor>0.875</moodPowerFactor>
+                <age>54600</age>
+                <opinionOffset>1.24981856</opinionOffset>
+              </li>
+              <li Class="Thought_MemorySocial">
+                <def>IngestedDrug_Know_Horrible</def>
+                <sourcePrecept>Precept_710</sourcePrecept>
+                <otherPawn>Thing_Human38921</otherPawn>
+                <age>83550</age>
+                <opinionOffset>-3</opinionOffset>
+              </li>
+              <li>
+                <def>KnowColonistDied</def>
+                <sourcePrecept>null</sourcePrecept>
+                <otherPawn>Thing_Human713</otherPawn>
+                <age>76950</age>
+              </li>
+            </memories>
+          </memories>
+        </thoughts>
+        <recentMemory>
+          <lastLightTick>72460</lastLightTick>
+          <lastOutdoorTick>72460</lastOutdoorTick>
+        </recentMemory>
+      </li>
+      <li Class="Need_Food">
+        <def>Food</def>
+        <curLevel>0.104500711</curLevel>
+        <lastNonStarvingTick>149260</lastNonStarvingTick>
+      </li>
+      <li Class="Need_Rest">
+        <def>Rest</def>
+        <curLevel>0.809999466</curLevel>
+      </li>
+      <li Class="Need_Joy">
+        <def>Joy</def>
+        <curLevel>0.945223629</curLevel>
+        <tolerances>
+          <vals>
+            <li>0.44762519</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+            <li>0</li>
+          </vals>
+        </tolerances>
+        <bored>
+          <vals>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+            <li>False</li>
+          </vals>
+        </bored>
+      </li>
+      <li Class="Need_Beauty">
+        <def>Beauty</def>
+        <curLevel>0.362312347</curLevel>
+      </li>
+      <li Class="Need_Comfort">
+        <def>Comfort</def>
+      </li>
+      <li Class="Need_Outdoors">
+        <def>Outdoors</def>
+        <curLevel>1</curLevel>
+      </li>
+      <li Class="Need_Chemical_Any">
+        <def>DrugDesire</def>
+        <curLevel>0.5</curLevel>
+      </li>
+      <li Class="Need_RoomSize">
+        <def>RoomSize</def>
+        <curLevel>1</curLevel>
+      </li>
+    </needs>
+  </needs>
+  <guest>
+    <hostFaction>null</hostFaction>
+    <slaveFaction>null</slaveFaction>
+    <joinStatus>JoinAsSlave</joinStatus>
+    <interactionMode>MaintainOnly</interactionMode>
+    <slaveInteractionMode>NoInteraction</slaveInteractionMode>
+    <spotToWaitInsteadOfEscaping>(-1000, -1000, -1000)</spotToWaitInsteadOfEscaping>
+    <lastPrisonBreakTicks>-1</lastPrisonBreakTicks>
+    <ideoForConversion>null</ideoForConversion>
+    <enabledNonExclusiveInteractions />
+    <lastResistanceInteractionData IsNull="True" />
+    <finalResistanceInteractionData IsNull="True" />
+  </guest>
+  <guilt />
+  <royalty>
+    <titles />
+    <favor>
+      <keys />
+      <values />
+    </favor>
+    <highestTitles>
+      <keys />
+      <values />
+    </highestTitles>
+    <heirs>
+      <keys />
+      <values />
+    </heirs>
+    <permits />
+    <abilities />
+  </royalty>
+  <social>
+    <directRelations>
+      <li>
+        <def>Parent</def>
+        <otherPawn>Thing_Human718</otherPawn>
+      </li>
+    </directRelations>
+    <virtualRelations>
+      <li>
+        <def>Parent</def>
+        <record>RelationshipRecord_720</record>
+      </li>
+    </virtualRelations>
+    <relativeInvolvedInRescueQuest>null</relativeInvolvedInRescueQuest>
+    <pregnancyApproaches>
+      <keys />
+      <values />
+    </pregnancyApproaches>
+    <romanceEnableTick>-1</romanceEnableTick>
+  </social>
+  <psychicEntropy>
+    <currentPsyfocus>0.75</currentPsyfocus>
+    <limitEntropyAmount>True</limitEntropyAmount>
+  </psychicEntropy>
+  <shambler IsNull="True" />
+  <ownership>
+    <ownedBed>null</ownedBed>
+    <assignedMeditationSpot>null</assignedMeditationSpot>
+    <assignedGrave>null</assignedGrave>
+    <assignedThrone>null</assignedThrone>
+    <assignedDeathrestCasket>null</assignedDeathrestCasket>
+  </ownership>
+  <interactions IsNull="True" />
+  <skills>
+    <skills>
+      <li>
+        <def>Shooting</def>
+        <level>4</level>
+        <xpSinceLastLevel>2677.5</xpSinceLastLevel>
+      </li>
+      <li>
+        <def>Melee</def>
+      </li>
+      <li>
+        <def>Construction</def>
+        <level>1</level>
+      </li>
+      <li>
+        <def>Mining</def>
+        <level>9</level>
+        <passion>Major</passion>
+      </li>
+      <li>
+        <def>Cooking</def>
+        <level>7</level>
+        <passion>Minor</passion>
+      </li>
+      <li>
+        <def>Plants</def>
+        <level>5</level>
+      </li>
+      <li>
+        <def>Animals</def>
+        <level>8</level>
+        <passion>Major</passion>
+      </li>
+      <li>
+        <def>Crafting</def>
+        <level>3</level>
+      </li>
+      <li>
+        <def>Artistic</def>
+        <level>1</level>
+      </li>
+      <li>
+        <def>Medicine</def>
+        <level>6</level>
+        <passion>Minor</passion>
+      </li>
+      <li>
+        <def>Social</def>
+        <level>4</level>
+        <xpSinceLastLevel>7</xpSinceLastLevel>
+      </li>
+      <li>
+        <def>Intellectual</def>
+        <level>5</level>
+      </li>
+    </skills>
+    <lastXpSinceMidnightResetTimestamp>102655</lastXpSinceMidnightResetTimestamp>
+  </skills>
+  <abilities>
+    <abilities />
+  </abilities>
+  <ideo>
+    <ideo>Ideo_13</ideo>
+    <previousIdeos />
+    <certainty>0.888772964</certainty>
+    <babyIdeoExposure IsNull="True" />
+  </ideo>
+  <workSettings>
+    <priorities>
+      <vals>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>0</li>
+        <li>0</li>
+        <li>3</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>0</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+        <li>3</li>
+      </vals>
+    </priorities>
+  </workSettings>
+  <trader IsNull="True" />
+  <outfits>
+    <curOutfit>ApparelPolicy_Anything_1</curOutfit>
+    <overrideHandler>
+      <forcedAps />
+    </overrideHandler>
+  </outfits>
+  <drugs>
+    <curAssignedDrugs>DrugPolicy_No drugs_2</curAssignedDrugs>
+    <drugTakeRecords />
+  </drugs>
+  <foodRestriction>
+    <curRestriction>FoodPolicy_Lavish_1</curRestriction>
+    <allowedBabyFoodTypes IsNull="True" />
+  </foodRestriction>
+  <timetable>
+    <times>
+      <li>Sleep</li>
+      <li>Sleep</li>
+      <li>Sleep</li>
+      <li>Sleep</li>
+      <li>Sleep</li>
+      <li>Sleep</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Anything</li>
+      <li>Sleep</li>
+      <li>Sleep</li>
+    </times>
+  </timetable>
+  <playerSettings>
+    <medCare>Best</medCare>
+    <allowedAreas>
+      <keys />
+      <values />
+    </allowedAreas>
+    <master>null</master>
+    <hostilityResponse>Attack</hostilityResponse>
+    <displayOrder>5</displayOrder>
+  </playerSettings>
+  <training IsNull="True" />
+  <style>
+    <beardDef>NoBeard</beardDef>
+    <faceTattoo>Face_Warpaint</faceTattoo>
+    <bodyTattoo>Body_Tiger</bodyTattoo>
+  </style>
+  <styleObserver />
+  <connections>
+    <connectedThings />
+  </connections>
+  <inventoryStock>
+    <stockEntries>
+      <keys>
+        <li>Medicine</li>
+      </keys>
+      <values>
+        <li>
+          <thingDef>MedicineIndustrial</thingDef>
+        </li>
+      </values>
+    </stockEntries>
+  </inventoryStock>
+  <treeSightings>
+    <miniTreeSightings />
+    <fullTreeSightings />
+    <superTreeSightings />
+  </treeSightings>
+  <thinker />
+  <mechanitor IsNull="True" />
+  <genes>
+    <xenogenes />
+    <endogenes>
+      <li>
+        <def>Skin_Melanin8</def>
+        <pawn>Thing_Human717</pawn>
+        <overriddenByGene>null</overriddenByGene>
+        <loadID>132</loadID>
+      </li>
+      <li>
+        <def>Hair_MidBlack</def>
+        <pawn>Thing_Human717</pawn>
+        <overriddenByGene>null</overriddenByGene>
+        <loadID>133</loadID>
+      </li>
+    </endogenes>
+    <xenotype>Baseliner</xenotype>
+  </genes>
+  <learning IsNull="True" />
+  <reading>
+    <curAssignment>null</curAssignment>
+  </reading>
+  <creepjoiner IsNull="True" />
+  <duplicate />
+  <flight IsNull="True" />
+</saveable>

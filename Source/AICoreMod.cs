@@ -1,5 +1,6 @@
 using AICore.Ledger;
 using AICore.Perception;
+using AICore.Profiles;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -23,6 +24,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static RuntimeLayout? Layout { get; private set; }
     public static EventFeed? Events { get; private set; }
     public static Consolidator? Consolidator { get; private set; }
+    public static ProfileService? Profiles { get; private set; }
     public static JobClient Client => JobClient.Instance;
 
     // Graphics memory in MB, read once at startup; decides which model tiers the UI offers.
@@ -68,6 +70,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         events.Written = consolidator.Perceived;
         Events = events;
         Consolidator = consolidator;
+        Profiles = new ProfileService(() => ledger.Session);
 
         Harmony harmony = new("net.trojan.rimworld.mod.AICore");
         harmony.PatchAll();

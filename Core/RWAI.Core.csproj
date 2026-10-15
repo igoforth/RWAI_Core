@@ -117,6 +117,17 @@
         <Compile Include="Perception\LullDetector.cs" />
         <Compile Include="Perception\Perceivers.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
+        <Compile Include="Profiles\CleanPawn.cs" />
+        <Compile Include="Profiles\ColonySeed.cs" />
+        <Compile Include="Profiles\GameTime.cs" />
+        <Compile Include="Profiles\PawnDigest.cs" />
+        <Compile Include="Profiles\PawnDraft.cs" />
+        <Compile Include="Profiles\Persona.cs" />
+        <Compile Include="Profiles\ProfileClean.cs" />
+        <Compile Include="Profiles\ProfilePipeline.cs" />
+        <Compile Include="Profiles\ProfileBacklog.cs" />
+        <Compile Include="Profiles\ProfileResolver.cs" />
+        <Compile Include="Profiles\ReflectedNode.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstall.cs" />
         <Compile Include="RuntimeInstaller.cs" />

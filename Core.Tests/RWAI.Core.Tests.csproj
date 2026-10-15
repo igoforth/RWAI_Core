@@ -32,4 +32,9 @@
         <Using Include="Xunit" />
     </ItemGroup>
 
+    <ItemGroup>
+        <!-- The profile lab's three pawns from New Tribe2.rws and the defs and entities their data names. -->
+        <Content Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
 </Project>

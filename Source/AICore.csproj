@@ -97,6 +97,10 @@
         <Compile Include="Perception\Consolidator.cs" />
         <Compile Include="Perception\PerceptionPatches.cs" />
         <Compile Include="Perception\Witnesses.cs" />
+        <Compile Include="Profiles\GameProfileResolver.cs" />
+        <Compile Include="Profiles\PawnReflection.cs" />
+        <Compile Include="Profiles\ProfilePatches.cs" />
+        <Compile Include="Profiles\ProfileService.cs" />
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="UI\CardShelf.cs" />
         <Compile Include="UI\Confirmation.cs" />
@@ -107,6 +111,7 @@
         <Compile Include="UI\InfoNotice.cs" />
         <Compile Include="UI\ModelSizePicker.cs" />
         <Compile Include="UI\Notice.cs" />
+        <Compile Include="UI\ProfileTab.cs" />
         <Compile Include="UI\RuntimeActions.cs" />
         <Compile Include="UI\ChatGptAccount.cs" />
         <Compile Include="UI\ProviderNotice.cs" />

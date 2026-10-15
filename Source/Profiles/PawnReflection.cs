@@ -1,0 +1,37 @@
+using System.Diagnostics;
+using AICore.Profiles;
+using Verse;
+
+namespace AICore.Profiles;
+
+// A pawn as the profile jobs will read it: the game's own serialized XML (Scribe.saver.DebugOutputFor, which runs
+// every ExposeData in Saving mode and must run on the game thread with the Scribe idle, never during a save) parsed
+// and cleaned through the live-game resolver. Capture runs on the game thread and returns the clean model, which
+// holds no game object; the digest and the draft are pure over it and can be built on any thread.
+public static class PawnReflection
+{
+    public static bool CanReflect => Current.ProgramState == ProgramState.Playing && UnityData.IsInMainThread && Scribe.mode == LoadSaveMode.Inactive;
+
+    // Null when the game is not in a state to serialize or the serializer produced nothing.
+    public static CleanPawn? Reflect(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        if (!CanReflect) return null;
+        var watch = Stopwatch.StartNew();
+        var xml = Scribe.saver.DebugOutputFor(pawn);
+        if (string.IsNullOrEmpty(xml)) return null;
+        var tree = ReflectedNode.Parse(xml);
+        var clean = ProfileClean.Run(tree, new GameProfileResolver(pawn));
+        LogTool.Debug($"Profile reflection: {pawn.LabelShort} ({pawn.thingIDNumber}) {xml.Length} chars of XML cleaned in {watch.Elapsed.TotalMilliseconds:F1} ms");
+        return clean;
+    }
+
+    // Every view at once, for inspection and measurement; the same game-thread rule applies.
+    public static ProfileViews? Views(Pawn pawn, Persona? persona = null)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        if (!CanReflect) return null;
+        var xml = Scribe.saver.DebugOutputFor(pawn);
+        return string.IsNullOrEmpty(xml) ? null : ProfilePipeline.Run(xml, new GameProfileResolver(pawn), persona);
+    }
+}
