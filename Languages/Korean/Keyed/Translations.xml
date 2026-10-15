@@ -41,6 +41,13 @@
     <RWAI_RuntimeFiles>서버 {0}, {2}의 파일 중 {1}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>아직 런타임 파일이 없습니다. 파일은 {0}에 설치됩니다.</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>설치된 추가 RimWorldAI 모드가 여기에 표시됩니다.</RWAI_MoreModsHint>
+    <RWAI_Advanced>고급</RWAI_Advanced>
+    <RWAI_Endpoint>연결:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>파이프(자동)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>TCP 주소</RWAI_EndpointTcp>
+    <RWAI_TcpHost>호스트:</RWAI_TcpHost>
+    <RWAI_TcpPort>항구:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>이 호스트와 포트는 사용할 수 없습니다. 대신 파이프에서 서버가 시작됩니다.</RWAI_EndpointInvalid>
     <RWAI_Reset>이 작업은 AI 파일을 삭제하고 재다운로드하여 문제를 해결하려고 시도할 것입니다.</RWAI_Reset>
     <RWAI_ResetTitle>AI 런타임을 초기화하시겠습니까?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>초기화</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@
     <RWAI_AutoUpdateInfo>활성화하면 RimWorldAI가 시작 시 GitHub에서 최신 릴리스를 확인하고 새 AI 런타임이 있을 경우 다운로드합니다. 확인 중에는 서버가 일시 정지되며 완료 후 다시 시작됩니다. 게임을 완전히 오프라인 상태로 유지하려면 이 옵션을 비활성화하세요. 업데이트 버튼을 통해 언제든 수동으로 확인할 수 있습니다.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI는 생성하고 기억한 내용을 세이브 파일이 아닌 게임의 설정 폴더 옆에 있는 장부에 보관합니다. 이 옵션을 켜면 각 세이브 파일에도 현재 상태와 가장 최근 이벤트의 압축된 사본(최대 약 2MB)이 함께 저장되어, 다른 컴퓨터나 클라우드 세이브를 통해 정착지를 계속 플레이할 수 있습니다. 세이브 파일 용량을 작게 유지하려면 이 옵션을 끄세요. 이 컴퓨터에 있는 장부에는 영향이 없습니다.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI는 정착지에서 일어나는 일들을 실시간으로 기록합니다. 편지와 메시지, 정착민의 사망 및 쓰러짐, 정신 붕괴, 습격과 기타 사건, 예술품에刻인 이야기, 주요 대화와 강렬한 기억 등이 이에 해당합니다. 각 기록은 관련된 정착민과 함께 장부에 저장되며, 정착민들이 잠자는 동안 이 기록을 바탕으로 기억을 형성합니다. 기록 기능은 리소스를 거의 사용하지 않으며 게임 속도를 저하시키지 않습니다. 새로운 기록을 중지하려면 이 기능을 끄세요. 이미 기록된 내용은 유지됩니다.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>모드와 AI 서버가 서로 통신하는 방식입니다. Pipe를 사용하면 서버가 시작될 때마다 모드가 이 컴퓨터의 비공개 채널을 선택하므로 대부분의 사용자에게 적합합니다. TCP 주소는 입력한 호스트 및 포트에서 서버 수신 대기를 시작하여 나중에 다른 컴퓨터에서 연결할 수 있도록 합니다. 모든 네트워크 인터페이스에서 수신 대기하려면 0.0.0.0을 사용하세요. 변경 사항은 다음 번에 서버가 시작되거나 재시작될 때 적용됩니다.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>서버가 수신 대기하는 주소입니다: IPv4 또는 IPv6 주소, 혹은 호스트 이름입니다. 127.0.0.1로 설정하면 이 컴퓨터로 유지되며, 0.0.0.0으로 설정하면 네트워크의 연결을 허용합니다.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>서버가 수신 대기하는 포트입니다 (1~65535). 이 컴퓨터의 다른 프로그램이 사용하지 않는 포트를 선택하세요. 1024 미만의 포트는 추가 권한이 필요할 수 있습니다.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>AI 크기는 서버가 실행할 언어 모델을 선택합니다. Mini는 약 2GB, Small은 약 4GB, Medium은 약 8GB, Large는 약 20GB의 비디오 메모리가 필요하며, 모델 크기가 클수록 더 나은 텍스트를 작성하지만 다운로드 시간이 더 오래 걸립니다. 그래픽 카드가 감당할 수 있는 크기만 제공됩니다. Custom은 런타임 디렉토리의 models 폴더에 넣은 모든 .gguf 모델 파일을 실행합니다.</RWAI_ModelSizeInfo>
 </LanguageData>

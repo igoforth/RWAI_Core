@@ -41,6 +41,13 @@ Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Server {0}, {1} dei file in {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Nessun file di runtime presente. Vengono installati in {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Altre mod di RimWorldAI appariranno qui una volta installate.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Avanzato</RWAI_Advanced>
+    <RWAI_Endpoint>Connessione:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Tubo (automatico)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>Indirizzo TCP</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Host:</RWAI_TcpHost>
+    <RWAI_TcpPort>Porto:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Questo host e questa porta non possono essere utilizzati; il server verrà invece avviato su una pipe.</RWAI_EndpointInvalid>
     <RWAI_Reset>Questo tenterà di risolvere i problemi eliminando e riscaricando i file AI.</RWAI_Reset>
     <RWAI_ResetTitle>Reimpostare il runtime dell'IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Ripristina</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Quando abilitato, RimWorldAI controlla l'ultima release su GitHub all'avvio e scarica un runtime AI più recente se disponibile. Il server si arresta durante il controllo e si riavvia al termine. Disabilita questa opzione per mantenere il gioco completamente offline; puoi comunque controllare manualmente con il pulsante Aggiorna.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI conserva ciò che genera e ricorda in un registro situato accanto alla cartella di configurazione del gioco, non nel salvataggio. Con questa opzione attiva, ogni salvataggio contiene anche una copia compatta dello stato attuale e degli eventi più recenti (circa 2 MB al massimo), consentendo alla colonia di continuare su un altro computer o da un salvataggio in cloud. Disattivala per mantenere i salvataggi più piccoli; il registro su questo computer non subirà modifiche.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI annota ciò che accade nella colonia mentre succede: lettere e messaggi, morti e coloni a terra, crolli mentali, incursioni e altri incidenti, le storie da cui viene scolpita l'arte, conversazioni notevoli e ricordi forti. Ogni nota va nel registro insieme ai coloni coinvolti, ed è ciò da cui sono costruiti i ricordi di ciascun colono mentre dorme. La registrazione richiede poche risorse e non rallenta mai il gioco. Disattivala per smettere di aggiungere note; ciò che è già stato registrato rimane.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Come la mod e il server IA comunicano tra loro. Pipe consente alla mod di scegliere un canale privato su questo computer ogni volta che il server si avvia, ed è la scelta giusta per quasi tutti. Indirizzo TCP imposta il server in ascolto sull'host e sulla porta inseriti, in modo che la connessione possa essere raggiunta in seguito da un altro computer; usa 0.0.0.0 per ascoltare su ogni interfaccia di rete. Le modifiche avranno effetto al successivo avvio o riavvio del server.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>L'indirizzo su cui il server ascolta: un indirizzo IPv4 o IPv6, oppure un nome host. 127.0.0.1 lo mantiene su questo computer; 0.0.0.0 accetta connessioni dalla rete.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>La porta su cui il server ascolta, da 1 a 65535. Scegline una che nessun altro programma su questo computer stia usando; le porte inferiori a 1024 potrebbero richiedere autorizzazioni aggiuntive.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>La dimensione dell'IA sceglie quale modello linguistico viene eseguito dal server. Mini richiede circa 2 GB di memoria video, Small circa 4 GB, Medium circa 8 GB e Large circa 20 GB; i modelli più grandi scrivono testi migliori e richiedono più tempo per il download. Vengono offerte solo le dimensioni supportate dalla tua scheda grafica. Personalizzata esegue qualsiasi file di modello .gguf inserito nella cartella models della directory di runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

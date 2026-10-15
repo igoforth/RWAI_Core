@@ -39,7 +39,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         install = new RuntimeInstall(layout);
         var runtime = new RuntimeSupervisor(
             install,
-            new ServerProcess(layout, Client, () => install.ServerVersion),
+            new ServerProcess(layout, Client, Settings, () => install.ServerVersion),
             status => ("RWAI_" + status).Translate());
         Runtime = runtime;
         commands = new RuntimeCommands(Settings, runtime, layout);

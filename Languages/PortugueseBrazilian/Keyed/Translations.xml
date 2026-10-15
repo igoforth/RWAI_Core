@@ -41,6 +41,13 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Servidor {0}, {1} de arquivos em {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Nenhum arquivo de tempo de execução ainda. Eles são instalados em {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Mais mods do RimWorldAI aparecerão aqui quando instalados.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Avançado</RWAI_Advanced>
+    <RWAI_Endpoint>Conexão:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Cano (automático)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>Endereço TCP</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Hospedeiro:</RWAI_TcpHost>
+    <RWAI_TcpPort>Porto:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Este host e porta não podem ser usados; o servidor será iniciado em um pipe.</RWAI_EndpointInvalid>
     <RWAI_Reset>Isso tentará corrigir problemas excluindo e baixando novamente os arquivos de IA.</RWAI_Reset>
     <RWAI_ResetTitle>Redefinir o tempo de execução da IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Redefinir</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Quando ativado, o RimWorldAI verifica a versão mais recente no GitHub ao iniciar e baixa um runtime de IA mais novo, se houver. O servidor para durante a verificação e retorna depois. Desative isso para manter o jogo totalmente offline; você ainda poderá verificar manualmente com o botão Atualizar.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>O RimWorldAI mantém o que gera e lembra em um registro ao lado da pasta de configurações do jogo, não no arquivo de salvamento. Com isso ativado, cada salvamento também carrega uma cópia compacta do estado atual e dos eventos mais recentes (no máximo cerca de 2 MB), para que a colônia possa continuar em outro computador ou a partir de um salvamento na nuvem. Desative para manter os salvamentos menores; o registro neste computador não é afetado.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>O RimWorldAI anota o que acontece na colônia conforme ocorre: cartas e mensagens, mortes e colonos incapacitados, colapsos mentais, incursões e outros incidentes, os contos a partir dos quais a arte é esculpida, conversas notáveis e memórias marcantes. Cada nota vai para o registro com os colonos envolvidos, e é a partir disso que as memórias de cada colono são construídas enquanto eles dormem. A gravação é leve e nunca reduz a velocidade do jogo. Desative-a para parar de adicionar notas; o que já foi gravado permanece.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Como o mod e o servidor de IA se comunicam. O Pipe permite que o mod escolha um canal privado neste computador toda vez que o servidor inicia, o que é o correto para quase todos. O endereço TCP faz o servidor escutar no host e na porta que você inserir, para que a conexão possa ser alcançada posteriormente a partir de outro computador; use 0.0.0.0 para escutar em todas as interfaces de rede. A alteração surtirá efeito na próxima vez que o servidor for iniciado ou reiniciado.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>O endereço no qual o servidor escuta: um endereço IPv4 ou IPv6 ou um nome de host. 127.0.0.1 o mantém neste computador; 0.0.0.0 aceita conexões da rede.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>A porta em que o servidor escuta, de 1 a 65535. Escolha uma que nenhum outro programa neste computador esteja usando; portas abaixo de 1024 podem precisar de permissões extras.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual modelo de linguagem o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Pequeno cerca de 4 GB, o Médio cerca de 8 GB e o Grande cerca de 20 GB; modelos maiores escrevem textos melhores e demoram mais para baixar. Apenas os tamanhos que sua placa de vídeo suporta são oferecidos. O Personalizado executa qualquer arquivo de modelo .gguf que você colocar na pasta models do diretório do runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

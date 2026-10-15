@@ -41,6 +41,13 @@
     <RWAI_RuntimeFiles>服务器 {0}，文件 {1}，位于 {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>尚无运行时文件。它们会被安装至 {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>安装后，此处将显示更多 RimWorldAI 模组。</RWAI_MoreModsHint>
+    <RWAI_Advanced>高级</RWAI_Advanced>
+    <RWAI_Endpoint>连接：</RWAI_Endpoint>
+    <RWAI_EndpointPipe>管道（自动）</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>TCP 地址</RWAI_EndpointTcp>
+    <RWAI_TcpHost>主机：</RWAI_TcpHost>
+    <RWAI_TcpPort>端口：</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>无法使用此主机和端口；服务器将改为在管道上启动。</RWAI_EndpointInvalid>
     <RWAI_Reset>这将尝试通过删除并重新下载AI文件来解决问题。</RWAI_Reset>
     <RWAI_ResetTitle>重置 AI 运行时？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>重置</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@
     <RWAI_AutoUpdateInfo>启用后，RimWorldAI 会在启动时检查 GitHub 上的最新版本，并在有更新时下载新的 AI 运行时。服务器会在检查期间暂停，并在完成后恢复。禁用此选项可使游戏保持完全离线；您仍可以通过“更新”按钮进行手动检查。</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI 会将其生成的内容和记忆保存在游戏配置文件夹旁边的账本中，而非存档内。开启此功能后，每个存档还会附带一份当前状态和最新事件的紧凑副本（最多约 2 MB），方便殖民地在另一台电脑上或通过云存档继续游戏。关闭此功能可减小存档体积；本台电脑上的账本不受影响。</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI 会实时记录殖民地发生的事情：信件和消息、殖民者倒地与死亡、精神崩溃、袭击和其他事件、艺术品雕刻所依据的故事、著名的对话以及深刻的记忆。每条记录都会与相关的殖民者一起存入账簿，并且这些记录也是殖民者睡眠时构建记忆的素材。记录过程的开销极低，绝不会拖慢游戏运行速度。将其关闭可停止添加新记录，已记录的内容仍会保留。</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>模组与 AI 服务端的通信方式。使用“命名管道”会让模组在每次服务端启动时于本线上选择一个私有通道，适合绝大多数用户。使用“TCP 地址”会让服务端监听您输入的主机和端口，以便后续从其他电脑进行连接；使用 0.0.0.0 可以监听所有网络接口。更改将在下一次启动或重启服务端时生效。</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>服务器监听的地址：IPv4 或 IPv6 地址，也可以是主机名。127.0.0.1 表示仅在本机运行；0.0.0.0 表示接受来自网络的连接。</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>服务器监听的端口，范围为 1 至 65535。请选择此电脑上其他程序未占用的端口；低于 1024 的端口可能需要额外权限。</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>AI 大小决定了服务器运行的语言模型。微型（Mini）需要约 2 GB 显存，小型（Small）需要约 4 GB，中型（Medium）需要约 8 GB，大型（Large）需要约 20 GB；模型越大，生成的文本质量越高，但下载时间也越长。系统仅提供显卡能容纳的模型大小。自定义（Custom）可以运行任何放置在运行时目录 models 文件夹中的 .gguf 模型文件。</RWAI_ModelSizeInfo>
 </LanguageData>

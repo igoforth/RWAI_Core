@@ -41,6 +41,13 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Palvelin {0}, {1} tiedostoista sijainnissa {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ajoaikatiedostoja ei vielä ole. Ne asennetaan kohteeseen {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Lisää RimWorldAI-modeja ilmestyy tähän, kun ne on asennettu.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Kehittynyt</RWAI_Advanced>
+    <RWAI_Endpoint>Yhteys:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Putki (automaattinen)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>TCP-osoite</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Isäntä:</RWAI_TcpHost>
+    <RWAI_TcpPort>Portti:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Tätä isäntää ja porttia ei voi käyttää; palvelin käynnistetään sen sijaan putkeen.</RWAI_EndpointInvalid>
     <RWAI_Reset>Tämä yrittää korjata ongelmat poistamalla ja lataamalla AI-tiedostot uudelleen.</RWAI_Reset>
     <RWAI_ResetTitle>Nollataanko tekoälyn suoritusaika?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Nollaa</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Kun tämä on käytössä, RimWorldAI tarkistaa uusimman julkaisun GitHubissa käynnistyksen yhteydessä ja lataa uudemman AI-suoritusympäristön, jos sellainen on saatavilla. Palvelin pysähtyy tarkistuksen ajaksi ja käynnistyy sen jälkeen uudelleen. Ota tämä pois käytöstä pätäksesi pelin täysin offline-tilassa; voit silti tarkistaa päivitykset manuaalisesti Päivitä-painikkeella.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI säilyttää luomansa ja muistamansa asiat lokissa pelin asetuskansion vieressä, ei tallennustiedostossa. Kun tämä on päällä, jokainen tallennus sisältää myös tiiviin kopion nykytilasta ja viimeisimmistä tapahtumista (enintään noin 2 Mt), jotta siirtokunta voi jatkaa toisella tietokoneella tai pilvitallennuksesta. Ota se pois päältä pitääksesi tallennukset pienempinä; tämän tietokoneen lokiin se ei vaikuta.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI kirjaa siirtokunnan tapahtumat sitä mukaa kun ne tapahtuvat: kirjeet ja viestit, kuolemat ja toimintakyvyn menetykset, henkiset romahtamiset, hyökkäykset ja muut tapaukset, tarinat joista taidetta veistetään, merkittävät keskustelut sekä voimakkaat muistot. Jokainen merkintä menee kirjanpitoon siihen liittyvien hahmojen kera, ja niistä rakentuvat kunkin hahmon muistot heidän nukkuessaan. Tallennus on kevyttä eikä koskaan hidasta peliä. Kytke se pois päältä lopettaaksesi merkintöjen lisäämisen; jo tallennetut tiedot säilyvät.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Kuinka modi ja tekoälypalvelin viestivät keskenään. Pipe-vaihtoehdon avulla modi voi valita yksityisen kanavan tältä tietokoneelta aina, kun palvelin käynnistyy, mikä sopii melkein kaikille. TCP-osoite saa palvelimen kuuntelemaan syöttämääsi isäntää ja porttia, jotta yhteyteen päästään myöhemmin toiselta tietokoneelta; käytä 0.0.0.0 kuunnellaksesi jokaista verkkoliitäntää. Muutos tulee voimaan, kun palvelin käynnistyy tai käynnistetään uudelleen seuraavan kerran.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>Osoite, jota palvelin kuuntelee: IPv4- tai IPv6-osoite tai isäntänimi. 127.0.0.1 pitää sen tällä tietokoneella; 0.0.0.0 hyväksyy yhteydet verkosta.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>Portti, jota palvelin kuuntelee, väliltä 1–65535. Valitse portti, jota mikään muu tämän tietokoneen ohjelma ei käytä. Alle 1024:n portit saattavat vaatia lisäoikeuksia.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
 </LanguageData>

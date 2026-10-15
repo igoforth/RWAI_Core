@@ -41,6 +41,13 @@ God fortelling, og måtte kolonien din blomstre!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Tjener {0}, {1} av filer på {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ingen kjøretidsfiler ennå. De installeres i {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Flere RimWorldAI-moder vises her når de er installert.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Avansert</RWAI_Advanced>
+    <RWAI_Endpoint>Tilkobling:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Rør (automatisk)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>TCP-adresse</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Vert:</RWAI_TcpHost>
+    <RWAI_TcpPort>Port:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Denne verten og porten kan ikke brukes; tjeneren vil starte på et rør i stedet.</RWAI_EndpointInvalid>
     <RWAI_Reset>Dette vil forsøke å fikse problemer ved å slette og laste ned AI-filene på nytt.</RWAI_Reset>
     <RWAI_ResetTitle>Tilbakestille AI-kjøremiljøet?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Tilbakestill</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ God fortelling, og måtte kolonien din blomstre!</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Når den er aktivert, sjekker RimWorldAI etter den nyeste versjonen på GitHub ved oppstart og laster ned en nyere AI-kjøretid hvis det finnes en. Tjeneren stopper under sjekken og kommer tilbake etterpå. Deaktiver dette for å holde spillet helt frakoblet; du kan fortsatt sjekke manuelt med Oppdater-knappen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI lagrer det den genererer og husker i en protokoll ved siden av spillets konfigurasjonsmappe, ikke i lagringsfilen. Når dette er på, inneholder hver lagringsfil også en kompakt kopi av nåværende tilstand og de nyeste hendelsene (maksimalt rundt 2 MB), slik at kolonien kan fortsette på en annen datamaskin eller fra en skylagring. Slå det av for å holde lagringsfilene mindre; protokollen på denne datamaskinen påvirkes ikke.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI noterer hva som skjer i kolonien etter hvert som det skjer: brev og meldinger, dødsfall og slåtte pawner, sammenbrudd, raider og andre hendelser, historiene kunst lages av, merkverdige samtaler og sterke minner. Hvert notat går til hovedboken med pawner det gjelder, og det er dette minnene til hver pawn bygges av mens de sover. Opptak er billig og gjør aldri spillet tregere. Slå det av for å stoppe å legge til notater; det som allerede er tatt opp blir værende.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Hvordan modden og KI-tjeneren snakker med hverandre. Rør (Pipe) lar modden velge en privat kanal på denne datamaskinen hver gang tjeneren starter, noe som passer for nesten alle. TCP-adresse gjør at tjeneren lytter på verten og porten du oppgir, slik at tilkoblingen senere kan nås fra en annen datamaskin; bruk 0.0.0.0 for å lytte på alle nettverksgrensesnitt. Endringer trer i kraft neste gang tjeneren starter eller starter på nytt.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>Adressen tjeneren lytter på: en IPv4- eller IPv6-adresse eller et vertsnavn. 127.0.0.1 beholder den på denne datamaskinen; 0.0.0.0 godtar tilkoblinger fra nettverket.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>Porten tjeneren lytter på, 1 til 65535. Velg en som ingen andre programmer på denne datamaskinen bruker; porter under 1024 kan kreve ekstra tillatelser.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>AI-størrelsen velger hvilken språkmodell tjeneren kjører. Mini krever ca. 2 GB videominne, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tar lengre tid å laste ned. Kun størrelsene skjermkortet ditt har plass til tilbys. Tilpasset kjører enhver .gguf-modellfil du plasserer i models-mappen i kjøremiljøkatalogen.</RWAI_ModelSizeInfo>
 </LanguageData>

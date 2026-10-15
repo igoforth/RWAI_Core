@@ -7,11 +7,20 @@ public class JsonRpcConnectionTests
     [Theory]
     [InlineData("unix:/tmp/rwai.sock", typeof(RpcEndpoint.Unix))]
     [InlineData("tcp:127.0.0.1:50053", typeof(RpcEndpoint.Tcp))]
+    [InlineData("tcp:0.0.0.0:50061", typeof(RpcEndpoint.Tcp))]
+    [InlineData("tcp:::1:50061", typeof(RpcEndpoint.Tcp))]
+    [InlineData("tcp:dev-host:50061", typeof(RpcEndpoint.Tcp))]
     public void Endpoint_round_trips_through_its_text_form(string text, Type expected)
     {
         var endpoint = RpcEndpoint.Parse(text);
         Assert.IsType(expected, endpoint);
         Assert.Equal(text, endpoint.ToString());
+    }
+
+    [Fact]
+    public void Endpoint_drops_ipv6_brackets()
+    {
+        Assert.Equal(new RpcEndpoint.Tcp("::1", 50061), RpcEndpoint.Parse("tcp:[::1]:50061"));
     }
 
     [Theory]

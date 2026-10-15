@@ -41,6 +41,13 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_RuntimeFiles>Server {0}, {1} souborů na {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Zatím žádné soubory pro spuštění. Jsou nainstalovány do {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Po nainstalování se zde zobrazí více módů RimWorldAI.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Pokročilé</RWAI_Advanced>
+    <RWAI_Endpoint>Připojení:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Trubka (automatická)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>Adresa TCP</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Hostitel:</RWAI_TcpHost>
+    <RWAI_TcpPort>Přístav:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Tento hostitel a port nelze použít; server se místo toho spustí na pipe spojení.</RWAI_EndpointInvalid>
     <RWAI_Reset>Tím se pokusí vyřešit problémy odstraněním a opětovným stažením souborů AI.</RWAI_Reset>
     <RWAI_ResetTitle>Resetovat běhové prostředí UI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetovat</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_AutoUpdateInfo>Pokud je tato možnost povolena, RimWorldAI při spuštění zkontroluje nejnovější verzi na GitHubu a v případě potřeby stáhne novější AI runtime. Server se během kontroly pozastaví a poté se opět spustí. Zakázáním této možnosti udržíte hru zcela offline; ruční kontrolu můžete stále provést pomocí tlačítka Aktualizovat.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI si to, co vygeneruje a zapamatuje, ukládá do hlavní knihy vedle složky s konfigurací hry, nikoli do pozice uložené hry. Je-li tato možnost zapnutá, každá uložená pozice s sebou nese také kompaktní kopii aktuálního stavu a nejnovějších událostí (nejvýše cca 2 MB), takže kolonie může pokračovat na jiném počítači nebo z cloudového uložení. Vypnutím zmenšíte velikost uložených pozic; hlavní kniha v tomto počítači zůstane nedotčena.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI zaznamenává dění v kolonii tak, jak k němu dochází: dopisy a zprávy, úmrtí a poražené postavy, mentální zhroucení, nájezdy a další incidenty, příběhy, z nichž se tvoří umění, pozoruhodné konverzace a silné vzpomínky. Každá poznámka se uloží do deníku k postavám, kterých se týkala, a právě z nich se během spánku vytvářejí vzpomínky jednotlivých postav. Nahrávání je nenáročné a hru nikdy nezpomaluje. Vypnutím zastavíte přidávání nových poznámek; to, co již bylo zaznamenáno, zůstane zachováno.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Jak spolu mod a AI server komunikují. Možnost Pipe umožňuje módu vybrat si privátní kanál na tomto počítači při každém spuštění serveru, což je vhodné pro téměř každého. Možnost TCP adresa spustí naslouchání serveru na zadaném hostiteli a portu, takže k připojení lze později přistupovat z jiného počítače; použijte 0.0.0.0 pro naslouchání na všech síťových rozhraních. Změna se projeví při příštím spuštění nebo restartu serveru.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>Adresa, na které server naslouchá: IPv4 nebo IPv6 adresa nebo název hostitele. 127.0.0.1 ji ponechá na tomto počítači; 0.0.0.0 přijímá připojení ze sítě.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>Port, na kterém server naslouchá, 1 až 65535. Vyberte takový, který nepoužívá žádný jiný program v tomto počítači; porty nižší než 1024 mohou vyžadovat dodatečná oprávnění.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>Velikost UI určuje, který jazykový model server spouští. Verze Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou do vaší grafické karty. Možnost Custom spustí jakýkoli soubor modelu .gguf, který vložíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

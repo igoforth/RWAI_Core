@@ -41,6 +41,13 @@ Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Serverul {0}, {1} din fișiere la {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Niciun fișier de runtime încă. Acestea sunt instalate în {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Mai multe moduri RimWorldAI vor apărea aici când sunt instalate.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Avansat</RWAI_Advanced>
+    <RWAI_Endpoint>Conexiune:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Conductă (automată)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>Adresă TCP</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Gazdă:</RWAI_TcpHost>
+    <RWAI_TcpPort>Port:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Acest gazdă și port nu pot fi utilizate; serverul va porni pe o conductă (pipe) în schimb.</RWAI_EndpointInvalid>
     <RWAI_Reset>Aceasta va încerca să remedieze problemele prin ștergerea și descărcarea din nou a fișierelor AI.</RWAI_Reset>
     <RWAI_ResetTitle>Resetați timpul de execuție al IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetează</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Când este activată, RimWorldAI verifică cea mai recentă versiune pe GitHub la pornire și descarcă un AI runtime mai nou dacă există unul. Serverul se oprește în timpul verificării și repornește după aceea. Dezactivează această opțiune pentru a păstra jocul complet offline; poți verifica totuși manual folosind butonul Actualizare.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI păstrează ceea ce generează și își amintește într-un registru de lângă folderul de configurare al jocului, nu în salvare. Cu această opțiune activată, fiecare salvare conține, de asemenea, o copie compactă a stării curente și a celor mai recente evenimente (cel mult aproximativ 2 MB), astfel încât colonia să poată continua pe un alt computer sau dintr-o salvare în cloud. Dezactivați-o pentru a păstra salvările mai mici; registrul de pe acest computer nu este afectat.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI notează ce se întâmplă în colonie pe măsură ce are loc: scrisori și mesaje, decese și coloniști doborâți, căderi psihice, raiduri și alte incidente, poveștile din care este sculptată arta, conversații notabile și amintiri puternice. Fiecare notă ajunge în registru împreună cu coloniștii implicați și reprezintă materialul din care sunt create amintirile fiecărui colonist în timp ce doarme. Înregistrarea consumă puține resurse și nu încetinește niciodată jocul. Oprește-o pentru a nu mai adăuga note; ce este deja înregistrat rămâne păstrat.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Modul în care mod-ul și serverul AI comunică între ele. Pipe permite mod-ului să aleagă un canal privat pe acest computer de fiecare dată când serverul pornește, ceea ce este potrivit pentru aproape toată lumea. Adresa TCP face ca serverul să asculte pe gazda și portul introduse, astfel încât conexiunea să poată fi accesată ulterior de pe un alt computer; folosește 0.0.0.0 pentru a asculta pe fiecare interfață de rețea. O modificare intră în vigoare data viitoare când serverul pornește sau se repornește.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>Adresa pe care ascultă serverul: o adresă IPv4 sau IPv6 sau un nume de gazdă. 127.0.0.1 o păstrează pe acest computer; 0.0.0.0 acceptă conexiuni din rețea.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>Portul pe care ascultă serverul, de la 1 la 65535. Alegeți unul pe care nu îl folosește niciun alt program de pe acest computer; porturile sub 1024 pot necesita permisiuni suplimentare.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>Dimensiunea IA alege ce model de limbaj rulează serverul. Mini necesită aproximativ 2 GB de memorie video, Small aproximativ 4 GB, Medium aproximativ 8 GB, iar Large aproximativ 20 GB; modelele mai mari scriu text mai bun și durează mai mult să fie descărcate. Sunt oferite doar dimensiunile pe care le poate suporta placa ta grafică. Opțiunea Custom rulează orice fișier de model .gguf pe care îl pui în folderul models din directorul runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

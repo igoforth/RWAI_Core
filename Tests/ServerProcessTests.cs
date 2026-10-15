@@ -7,7 +7,12 @@ public class ServerProcessTests
     {
         var (fileName, arguments) = ServerProcess.BuildLaunchCommand(AICoreSettings.ModelSize.SMALL, new RpcEndpoint.Tcp("127.0.0.1", 50053));
 
-        Assert.EndsWith($"AIServer.pyz --loglevel INFO --modelsize SMALL --model Qwen3.5-4B-Q4_K_M.gguf --rpc tcp:127.0.0.1:50053 --parent-pid {Environment.ProcessId}", arguments, StringComparison.Ordinal);
+#if DEBUG
+        const string logLevel = "DEBUG";
+#else
+        const string logLevel = "INFO";
+#endif
+        Assert.EndsWith($"AIServer.pyz --loglevel {logLevel} --modelsize SMALL --model Qwen3.5-4B-Q4_K_M.gguf --rpc tcp:127.0.0.1:50053 --parent-pid {Environment.ProcessId}", arguments, StringComparison.Ordinal);
         Assert.Contains("bin/python", arguments, StringComparison.Ordinal);
         if (OperatingSystem.IsWindows())
             Assert.Equal("powershell.exe", fileName);
@@ -30,9 +35,50 @@ public class ServerProcessTests
     }
 
     [Fact]
-    public void Endpoint_is_a_short_unix_socket_or_a_free_loopback_port()
+    public void Tcp_setting_launches_the_server_on_that_address_and_connects_to_it()
     {
-        var endpoint = ServerProcess.ChooseEndpoint();
+        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Tcp, "127.0.0.1", 50061);
+
+        Assert.Equal(new RpcEndpoint.Tcp("127.0.0.1", 50061), endpoint.Listen);
+        Assert.Equal(endpoint.Listen, endpoint.Connect);
+        var (_, arguments) = ServerProcess.BuildLaunchCommand(AICoreSettings.ModelSize.MINI, endpoint.Listen);
+        Assert.Contains(" --rpc tcp:127.0.0.1:50061 ", arguments, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Wildcard_bind_is_connected_through_loopback()
+    {
+        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Tcp, "0.0.0.0", 50061);
+
+        Assert.Equal(new RpcEndpoint.Tcp("0.0.0.0", 50061), endpoint.Listen);
+        Assert.Equal(new RpcEndpoint.Tcp("127.0.0.1", 50061), endpoint.Connect);
+    }
+
+    [Theory]
+    [InlineData("", 50061)]
+    [InlineData("not a host", 50061)]
+    [InlineData("127.0.0.1", 0)]
+    [InlineData("127.0.0.1", 70000)]
+    public void Unusable_tcp_setting_falls_back_to_the_pipe(string host, int port)
+    {
+        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Tcp, host, port);
+
+        Assert.Equal(endpoint.Listen, endpoint.Connect);
+        Assert.Equal(ServerProcess.ChoosePipe().GetType(), endpoint.Listen.GetType());
+    }
+
+    [Fact]
+    public void Pipe_setting_ignores_the_tcp_fields()
+    {
+        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Pipe, "192.168.1.5", 50061);
+
+        Assert.NotEqual(new RpcEndpoint.Tcp("192.168.1.5", 50061), endpoint.Listen);
+    }
+
+    [Fact]
+    public void Pipe_is_a_short_unix_socket_or_a_free_loopback_port()
+    {
+        var endpoint = ServerProcess.ChoosePipe();
         if (OperatingSystem.IsWindows())
         {
             var tcp = Assert.IsType<RpcEndpoint.Tcp>(endpoint);
@@ -48,8 +94,8 @@ public class ServerProcessTests
     }
 
     [Fact]
-    public void Each_launch_gets_its_own_endpoint()
+    public void Each_launch_gets_its_own_pipe()
     {
-        Assert.NotEqual(ServerProcess.ChooseEndpoint(), ServerProcess.ChooseEndpoint());
+        Assert.NotEqual(ServerProcess.ChoosePipe(), ServerProcess.ChoosePipe());
     }
 }

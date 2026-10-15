@@ -15,6 +15,8 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private readonly IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> tiers = ModelTiers.AvailableNow();
     // The directory walk is done once per runtime state while the page is open.
     private (RuntimeState State, long Bytes)? files;
+    // What the port field shows while it is being typed into.
+    private string? portBuffer;
 
     public static SettingsCard Card(ModContentPack content, AICoreSettings settings, RuntimeSupervisor runtime, RuntimeInstall install, RuntimeCommands commands)
     {
@@ -77,6 +79,9 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         if (Button(listing, RuntimeCommands.Label(RuntimeAction.Update), canUpdate)) commands.Run(RuntimeAction.Update);
 
         listing.GapLine();
+        DrawAdvanced(listing);
+
+        listing.GapLine();
         _ = listing.Label("RWAI_Reset".Translate());
         listing.Gap(4f);
         GUI.color = DestructiveColor;
@@ -89,7 +94,67 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
 
     public override void Write() => settings.Write();
 
-    public override void Closed() => files = null;
+    public override void Closed()
+    {
+        files = null;
+        portBuffer = null;
+    }
+
+    // How the mod reaches the server: the pipe it picks itself, or a TCP host and port the player names. The
+    // fields write straight to the settings; an unusable address is flagged here and falls back to the pipe at
+    // launch (ServerEndpoint.ValidTcp).
+    private void DrawAdvanced(Listing_Standard listing)
+    {
+        _ = listing.Label("RWAI_Advanced".Translate());
+        listing.Gap(4f);
+
+        var modeLabel = "RWAI_Endpoint".Translate();
+        Rect modeRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
+        InfoNotice.ButtonAfterLabel(modeRow, modeLabel, modeLabel, "RWAI_EndpointInfo".Translate());
+        if (listing.ButtonTextLabeledPct(modeLabel, EndpointModeName(settings.Connection), 0.8f, TextAnchor.MiddleLeft))
+        {
+            List<FloatMenuOption> options =
+            [
+                new FloatMenuOption(EndpointModeName(AICoreSettings.EndpointMode.Pipe), () => settings.Connection = AICoreSettings.EndpointMode.Pipe),
+                new FloatMenuOption(EndpointModeName(AICoreSettings.EndpointMode.Tcp), () => settings.Connection = AICoreSettings.EndpointMode.Tcp),
+            ];
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+        if (settings.Connection != AICoreSettings.EndpointMode.Tcp) return;
+
+        var hostLabel = "RWAI_TcpHost".Translate();
+        settings.TcpHost = Widgets.TextField(FieldRow(listing, hostLabel, "RWAI_TcpHostInfo".Translate()), settings.TcpHost);
+
+        var portLabel = "RWAI_TcpPort".Translate();
+        var port = settings.TcpPort;
+        var buffer = portBuffer ?? port.ToString(CultureInfo.InvariantCulture);
+        Widgets.TextFieldNumeric(FieldRow(listing, portLabel, "RWAI_TcpPortInfo".Translate()), ref port, ref buffer, ServerEndpoint.MinPort, ServerEndpoint.MaxPort);
+        settings.TcpPort = port;
+        portBuffer = buffer;
+
+        if (ServerEndpoint.ValidTcp(settings.TcpHost, settings.TcpPort) is not null) return;
+        GUI.color = ColoredText.WarningColor;
+        _ = listing.Label("RWAI_EndpointInvalid".Translate());
+        GUI.color = Color.white;
+    }
+
+    // A labelled row with the info icon after the label; returns the rect for the field on its right.
+    private static Rect FieldRow(Listing_Standard listing, string label, string body)
+    {
+        var row = listing.GetRect(30f);
+        var labelRect = row.LeftPart(0.6f);
+        var anchor = Text.Anchor;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(labelRect, label);
+        Text.Anchor = anchor;
+        InfoNotice.ButtonAfterLabel(labelRect, label, label, body);
+        listing.Gap(listing.verticalSpacing);
+        var field = row.RightPart(0.4f);
+        return new Rect(field.x, field.y + ((field.height - Text.LineHeight) / 2f), field.width, Text.LineHeight);
+    }
+
+    private static string EndpointModeName(AICoreSettings.EndpointMode mode) =>
+        (mode == AICoreSettings.EndpointMode.Tcp ? "RWAI_EndpointTcp" : "RWAI_EndpointPipe").Translate();
 
     private static bool Button(Listing_Standard listing, string label, bool active)
     {

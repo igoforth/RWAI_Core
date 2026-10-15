@@ -10,6 +10,9 @@ public class AICoreSettings : ModSettings
     private ModelSize activeModelSize;
     private bool includeSnapshotInSaves = true;
     private bool recordEvents = true;
+    private EndpointMode endpointMode;
+    private string tcpHost = ServerEndpoint.DefaultTcpHost;
+    private int tcpPort = ServerEndpoint.DefaultTcpPort;
 
     public bool Enabled
     {
@@ -44,6 +47,26 @@ public class AICoreSettings : ModSettings
         set => recordEvents = value;
     }
 
+    // How the mod reaches the server: a pipe the mod picks at launch, or the TCP address below. A change applies to
+    // the next launch of the server.
+    public EndpointMode Connection
+    {
+        get => endpointMode;
+        set => endpointMode = value;
+    }
+
+    public string TcpHost
+    {
+        get => tcpHost;
+        set => tcpHost = value;
+    }
+
+    public int TcpPort
+    {
+        get => tcpPort;
+        set => tcpPort = value;
+    }
+
     // The welcome dialog's answer.
     public void ApplyFirstRun(FirstRunResult result)
     {
@@ -63,6 +86,16 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref activeModelSize, "activeModelSize", ModelSize.MINI);
         Scribe_Values.Look(ref includeSnapshotInSaves, "includeSnapshotInSaves", true);
         Scribe_Values.Look(ref recordEvents, "recordEvents", true);
+        Scribe_Values.Look(ref endpointMode, "endpointMode", EndpointMode.Pipe);
+        Scribe_Values.Look(ref tcpHost, "tcpHost", ServerEndpoint.DefaultTcpHost);
+        Scribe_Values.Look(ref tcpPort, "tcpPort", ServerEndpoint.DefaultTcpPort);
+        tcpHost ??= ServerEndpoint.DefaultTcpHost;
+    }
+
+    public enum EndpointMode
+    {
+        Pipe,
+        Tcp,
     }
 
     public enum ModelSize

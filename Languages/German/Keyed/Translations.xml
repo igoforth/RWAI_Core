@@ -41,6 +41,13 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_RuntimeFiles>Server {0}, {1} Dateien unter {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Noch keine Laufzeitdateien vorhanden. Sie werden nach {0} installiert.</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Weitere RimWorldAI-Mods erscheinen hier, wenn sie installiert sind.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Erweitert</RWAI_Advanced>
+    <RWAI_Endpoint>Verbindung:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Rohr (automatisch)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>TCP-Adresse</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Host:</RWAI_TcpHost>
+    <RWAI_TcpPort>Port:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Dieser Host und Port können nicht verwendet werden. Der Server wird stattdessen auf einer Pipe gestartet.</RWAI_EndpointInvalid>
     <RWAI_Reset>Dabei wird versucht, Probleme zu beheben, indem die AI-Dateien gelöscht und erneut heruntergeladen werden.</RWAI_Reset>
     <RWAI_ResetTitle>KI-Laufzeit zurücksetzen?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Zurücksetzen</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_AutoUpdateInfo>Wenn aktiviert, prüft RimWorldAI beim Start auf die neueste Version auf GitHub und lädt eine neuere KI-Laufzeitumgebung herunter, falls vorhanden. Der Server stoppt während der Prüfung und wird danach wieder gestartet. Deaktivieren Sie dies, um das Spiel vollständig offline zu halten; Sie können weiterhin manuell über die Schaltfläche Aktualisieren prüfen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI speichert Generiertes und Gemerktes in einem Hauptbuch neben dem Konfigurationsordner des Spiels, nicht im Spielstand. Ist dies aktiviert, enthält jeder Spielstand zusätzlich eine kompakte Kopie des aktuellen Zustands und der neuesten Ereignisse (höchstens etwa 2 MB), damit die Kolonie auf einem anderen Computer oder über einen Cloud-Spielstand fortgeführt werden kann. Deaktivieren Sie dies, um Spielstände kleiner zu halten; das Hauptbuch auf diesem Computer bleibt davon unberührt.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI zeichnet das Koloniegeschehen in Echtzeit auf: Briefe und Nachrichten, Tode und bewusstlose Kolonisten, Zusammenbrüche, Überfälle und andere Vorfälle, die Geschichten, aus denen Kunst entsteht, bemerkenswerte Gespräche und tiefe Erinnerungen. Jeder Eintrag gelangt mit den beteiligten Kolonisten ins Hauptbuch und bildet die Grundlage für die Erinnerungen jedes Kolonisten, während er schläft. Die Aufzeichnung ist ressourcenschonend und verlangsamt das Spiel nie. Schalten Sie sie aus, um keine weiteren Einträge hinzuzufügen; Bereits Aufgezeichnetes bleibt erhalten.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Wie me-Mod und de AI-Server mitenander schwätzed. D'Pipe erlaubt 'm Mod, bi jedem Start vum Server en private Kanal uf dem Computer uszwähle, was für fascht jede s'Richtig isch. D'TCP-Adress startet de Server so, dass er uf de igebene Host un Port horcht, damit d'Verbindung späder vun em andere Computer us erreicht werde kann; nimm 0.0.0.0, um uf jedem Netzwerk-Interface z'horche. En Änderung wird beim nächschte Start oder Neustart vum Server wirksam.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>Die Adresse, auf die der Server lauscht: Eine IPv4- oder IPv6-Adresse oder ein Hostname. 127.0.0.1 beschränkt die Verbindungen auf diesen Computer; 0.0.0.0 akzeptiert Verbindungen aus dem Netzwerk.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>Der Port, auf dem der Server lauscht, 1 bis 65535. Wähle einen Port, den kein anderes Programm auf diesem Computer verwendet. Für Ports unter 1024 sind möglicherweise zusätzliche Berechtigungen erforderlich.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>Die KI-Größe bestimmt, welches Sprachmodell der Server ausführt. Mini benötigt etwa 2 GB Videospeicher, Small etwa 4 GB, Medium etwa 8 GB und Large etwa 20 GB; größere Modelle schreiben bessere Texte und dauern länger beim Herunterladen. Es werden nur die Größen angeboten, die deine Grafikkarte fassen kann. Benutzerdefiniert führt jede .gguf-Modelldatei aus, die du im Ordner "models" des Laufzeitverzeichnisses ablegst.</RWAI_ModelSizeInfo>
 </LanguageData>

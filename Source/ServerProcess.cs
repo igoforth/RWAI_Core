@@ -7,7 +7,7 @@ namespace AICore;
 
 // Launches one AIServer python process, wires its JSON-RPC transport into the job client, and takes
 // the process down again: politely over RPC, then SIGINT, then the whole process tree.
-public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<SemanticVersion> serverVersion) : IServerProcess
+public sealed class ServerProcess(RuntimeLayout layout, JobClient client, AICoreSettings settings, Func<SemanticVersion> serverVersion) : IServerProcess
 {
     private static readonly TimeSpan ShutdownGrace = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan OrphanTimeout = TimeSpan.FromSeconds(5);
@@ -16,8 +16,8 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     public async Task<ServerExit> RunAsync(AICoreSettings.ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
         ArgumentNullException.ThrowIfNull(onReady);
-        var endpoint = ChooseEndpoint();
-        var (shellBin, shellArgs) = BuildLaunchCommand(size, endpoint);
+        var endpoint = ChooseEndpoint(settings.Connection, settings.TcpHost, settings.TcpPort);
+        var (shellBin, shellArgs) = BuildLaunchCommand(size, endpoint.Listen);
         LogTool.Debug($"Server launch: {shellBin} {shellArgs}");
 
         // Cancelled by the stop request and by a lost connection: a server nobody can talk to is taken down too.
@@ -61,7 +61,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
             process.BeginErrorReadLine();
             LogTool.Message("AI Server started.");
 
-            transport = new JsonRpcTransport(endpoint, serverVersion().ToString())
+            transport = new JsonRpcTransport(endpoint.Connect, serverVersion().ToString())
             {
                 ReadyChanged = ready =>
                 {
@@ -114,7 +114,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
                 }
                 await transport.DisposeAsync().ConfigureAwait(false);
             }
-            if (endpoint is RpcEndpoint.Unix unix && File.Exists(unix.Path)) File.Delete(unix.Path);
+            if (endpoint.Listen is RpcEndpoint.Unix unix && File.Exists(unix.Path)) File.Delete(unix.Path);
         }
     }
 
@@ -216,9 +216,20 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
         CreateNoWindow = true,
     };
 
+    // The TCP address the settings name, or the pipe when they ask for it or the address is unusable.
+    internal static ServerEndpoint ChooseEndpoint(AICoreSettings.EndpointMode mode, string? host, int port)
+    {
+        if (mode == AICoreSettings.EndpointMode.Tcp)
+        {
+            if (ServerEndpoint.ValidTcp(host, port) is { } tcp) return ServerEndpoint.Tcp(tcp);
+            LogTool.Warning($"The server address {host}:{port} is not a usable host and port; the server is launched on a pipe instead.");
+        }
+        return ServerEndpoint.Pipe(ChoosePipe());
+    }
+
     // A Unix socket where the platform has them (short path: the config directory can exceed the
     // 108-byte socket path limit), localhost TCP on an ephemeral port elsewhere.
-    internal static RpcEndpoint ChooseEndpoint()
+    internal static RpcEndpoint ChoosePipe()
     {
         if (!OperatingSystem.IsWindows())
         {

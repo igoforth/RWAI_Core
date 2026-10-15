@@ -41,6 +41,13 @@ Bonne narration et que votre colonie prospère !</RWAI_Welcome>
     <RWAI_RuntimeFiles>Serveur {0}, {1} des fichiers sur {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Aucun fichier d'exécution pour le moment. Ils sont installés dans {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Plus de mods RimWorldAI apparaîtront ici lorsqu'ils seront installés.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Avancé</RWAI_Advanced>
+    <RWAI_Endpoint>Connexion :</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Tuyau (automatique)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>Adresse TCP</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Hôte :</RWAI_TcpHost>
+    <RWAI_TcpPort>Port :</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Cet hôte et ce port ne peuvent pas être utilisés ; le serveur démarrera sur un tuyau (pipe) à la place.</RWAI_EndpointInvalid>
     <RWAI_Reset>Cela tentera de résoudre les problèmes en supprimant et en retéléchargeant les fichiers d'IA.</RWAI_Reset>
     <RWAI_ResetTitle>Réinitialiser l'exécution de l'IA ?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Réinitialiser</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Bonne narration et que votre colonie prospère !</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Lorsqu'elle est activée, RimWorldAI vérifie la dernière version sur GitHub au démarrage et télécharge un nouvel exécuteur IA s'il y en a un. Le serveur s'arrête pendant la vérification et redémarre ensuite. Désactivez cette option pour garder le jeu totalement hors ligne ; vous pouvez toujours vérifier manuellement avec le bouton Mettre à jour.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI conserve ce qu'il génère et garde tout en mémoire dans un registre situé à côté du dossier de configuration du jeu, et non dans la sauvegarde. Si cette option est activée, chaque sauvegarde transporte également une copie compacte de l'état actuel et des événements les plus récents (environ 2 Mo au maximum), afin que la colonie puisse continuer sur un autre ordinateur ou à partir d'une sauvegarde dans le cloud. Désactivez-la pour garder des sauvegardes plus petites ; le registre présent sur cet ordinateur ne sera pas affecté.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI note ce qu'il se passe dans la colonie au fur et à mesure : lettres et messages, morts et colons à terre, crises mentales, raids et autres incidents, les histoires gravées dans l'art, les conversations marquantes et les souvenirs forts. Chaque note est consignée dans le registre avec les colons impliqués, et c'est à partir de là que les souvenirs de chaque colon se construisent pendant leur sommeil. L'enregistrement demande peu de ressources et ne ralentit jamais le jeu. Désactivez-le pour arrêter d'ajouter des notes ; ce qui est déjà enregistré est conservé.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Comment le mod et le serveur d'IA communiquent entre eux. Tuyau (Pipe) permet au mod de choisir un canal privé sur cet ordinateur à chaque démarrage du serveur, ce qui convient à presque tout le monde. L'adresse TCP fait écouter le serveur sur l'hôte et le port que vous entrez, afin que la connexion puisse ensuite être atteinte depuis un autre ordinateur ; utilisez 0.0.0.0 pour écouter sur chaque interface réseau. Un changement prend effet au prochain démarrage ou redémarrage du serveur.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>L'adresse sur laquelle le serveur écoute : une adresse IPv4 ou IPv6 ou un nom d'hôte. 127.0.0.1 le maintient sur cet ordinateur ; 0.0.0.0 accepte les connexions provenant du réseau.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>Le port sur lequel le serveur écoute, de 1 à 65535. Choisissez-en un qu'aucun autre programme sur cet ordinateur n'utilise ; les ports inférieurs à 1024 peuvent nécessiter des autorisations supplémentaires.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>La taille de l'IA détermine le modèle linguistique exécuté par le serveur. Mini nécessite environ 2 Go de mémoire vidéo, Small environ 4 Go, Medium environ 8 Go et Large environ 20 Go ; les modèles plus grands rédigent un meilleur texte et sont plus longs à télécharger. Seules les tailles que votre carte graphique peut prendre en charge sont proposées. Personnalisé exécute n'importe quel fichier de modèle .gguf placé dans le dossier models du répertoire d'exécution.</RWAI_ModelSizeInfo>
 </LanguageData>

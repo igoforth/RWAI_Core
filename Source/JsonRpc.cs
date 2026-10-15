@@ -9,7 +9,8 @@ using System.Text.Json.Serialization.Metadata;
 
 namespace AICore;
 
-// Where the server listens: a Unix domain socket on Linux and macOS, localhost TCP on Windows.
+// Where the server listens: a Unix domain socket or a TCP host and port. An IPv6 host travels without brackets,
+// so both sides split the port off at the last colon.
 public abstract record RpcEndpoint
 {
     public sealed record Unix(string Path) : RpcEndpoint
@@ -32,7 +33,11 @@ public abstract record RpcEndpoint
             var rest = text[4..];
             var colon = rest.LastIndexOf(':');
             if (colon > 0 && int.TryParse(rest[(colon + 1)..], NumberStyles.Integer, CultureInfo.InvariantCulture, out var port))
-                return new Tcp(rest[..colon], port);
+            {
+                var host = rest[..colon];
+                if (host.Length > 2 && host[0] == '[' && host[^1] == ']') host = host[1..^1];
+                return new Tcp(host, port);
+            }
         }
         throw new FormatException($"unsupported rpc endpoint: {text}");
     }
@@ -84,9 +89,14 @@ public sealed class JsonRpcConnection : IAsyncDisposable
                     socket = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
                     await socket.ConnectAsync(new UnixDomainSocketEndPoint(unix.Path), token).ConfigureAwait(false);
                     break;
+                case RpcEndpoint.Tcp tcp when IPAddress.TryParse(tcp.Host, out var address):
+                    socket = new Socket(address.AddressFamily, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+                    await socket.ConnectAsync(new IPEndPoint(address, tcp.Port), token).ConfigureAwait(false);
+                    break;
                 case RpcEndpoint.Tcp tcp:
-                    socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
-                    await socket.ConnectAsync(IPAddress.Parse(tcp.Host), tcp.Port, token).ConfigureAwait(false);
+                    // a name: a dual-mode socket takes whichever family the lookup answers with
+                    socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+                    await socket.ConnectAsync(tcp.Host, tcp.Port, token).ConfigureAwait(false);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(endpoint));

@@ -41,6 +41,13 @@
     <RWAI_RuntimeFiles>サーバー {0}、{2} のファイルの {1}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>ランタイムファイルはまだありません。これらは {0} にインストールされます</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>RimWorldAIのモッドをインストールすると、ここに表示されます。</RWAI_MoreModsHint>
+    <RWAI_Advanced>詳細設定</RWAI_Advanced>
+    <RWAI_Endpoint>接続:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>パイプ（自動）</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>TCPアドレス</RWAI_EndpointTcp>
+    <RWAI_TcpHost>ホスト:</RWAI_TcpHost>
+    <RWAI_TcpPort>港:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>このホストとポートは使用できません。サーバーは代わりにパイプ上で起動します。</RWAI_EndpointInvalid>
     <RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset>
     <RWAI_ResetTitle>AIランタイムをリセットしますか？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>リセット</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@
     <RWAI_AutoUpdateInfo>有効にすると、RimWorldAIは起動時にGitHub上の最新リリースを確認し、新しいAIランタイムがある場合はダウンロードします。確認中、サーバーは停止し、完了後に再開します。ゲームを完全なオフライン状態に維持したい場合は、この設定を無効にしてください。その場合でも、「更新」ボタンから手動で確認できます。</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAIが生成・記憶した内容は、セーブデータ内ではなくゲームの設定フォルダーの隣にあるレジャー（台帳）に保存されます。この設定をオンにすると、各セーブデータにも現在の状態と直近のイベントのコンパクトなコピー（最大約2MB）が保持されるため、別のコンピューターやクラウドセーブからコロニーを再開できるようになります。セーブデータの容量を小さく保ちたい場合はオフにしてください。このコンピューター上にあるレジャーには影響しません。</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAIはコロニーで起きた出来事をリアルタイムで記録します。手紙やメッセージ、死亡やダウン、精神崩壊、襲撃などのインシデント、芸術作品の題材となった物語、印象的な会話、強い記憶などが対象です。各記録は関連するポーンとともに台帳に保存され、ポーンが睡眠中に記憶を形成する基礎となります。記録処理は軽大で、ゲームの動作が重くなることはありません。オフにすると新しい記録の追加が停止しますが、すでに記録された内容は保持されます。</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>ModとAIサーバーが相互に通信する方法です。Pipeを選択すると、サーバーの起動ごとにModがこのコンピューター上のプライベートチャンネルを選択します。ほとんどのユーザーにはこれが適しています。TCP addressを選択すると、入力したホストとポートでサーバーが接続の待機を開始し、後から別のコンピューターから接続できるようになります。すべてのネットワークインターフェースで待機するには0.0.0.0を使用してください。変更は次回サーバーが起動または再起動したときに反映されます。</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>サーバーが待機するアドレス: IPv4またはIPv6アドレス、あるいはホスト名。127.0.0.1にするとこのコンピューター内のみに制限され、0.0.0.0にするとネットワークからの接続を受け入れます。</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>サーバーがリッスンするポート（1〜65535）。このコンピューター上の他のプログラムが使用していないものを選択してください。1024未満のポートには追加の権限が必要な場合があります。</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>AIサイズは、サーバーが実行する言語モデルを選択します。Miniは約2 GB、Smallは約4 GB、Mediumは約8 GB、Largeは約20 GBのビデオメモリを必要とします。モデルが大きいほど優れたテキストを作成しますが、ダウンロードに時間がかかります。お使いのグラフィックボードで処理可能なサイズのみが表示されます。Customは、ランタイムディレクトリのmodelsフォルダーに配置した任意の.ggufモデルファイルを実行します。</RWAI_ModelSizeInfo>
 </LanguageData>

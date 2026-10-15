@@ -41,6 +41,13 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Servidor {0}, {1} de ficheiros em {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ainda não há ficheiros de tempo de execução. Eles são instalados em {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Mais mods do RimWorldAI aparecerão aqui quando forem instalados.</RWAI_MoreModsHint>
+    <RWAI_Advanced>Avançado</RWAI_Advanced>
+    <RWAI_Endpoint>Ligação:</RWAI_Endpoint>
+    <RWAI_EndpointPipe>Tubo (automático)</RWAI_EndpointPipe>
+    <RWAI_EndpointTcp>Endereço TCP</RWAI_EndpointTcp>
+    <RWAI_TcpHost>Anfitrião:</RWAI_TcpHost>
+    <RWAI_TcpPort>Porto:</RWAI_TcpPort>
+    <RWAI_EndpointInvalid>Este anfitrião e porta não podem ser utilizados; em vez disso, o servidor será iniciado num pipe.</RWAI_EndpointInvalid>
     <RWAI_Reset>Isso tentará corrigir os problemas excluindo e redownloads dos arquivos de IA.</RWAI_Reset>
     <RWAI_ResetTitle>Repor o tempo de execução da IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Repor</RWAI_ResetConfirm>
@@ -51,5 +58,8 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_AutoUpdateInfo>Quando ativado, o RimWorldAI verifica a versão mais recente no GitHub ao iniciar e transfere um runtime de IA mais recente, caso exista um. O servidor para durante a verificação e regressa de seguida. Desative isto para manter o jogo totalmente offline; ainda pode verificar manualmente com o botão Atualizar.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>O RimWorldAI guarda o que gera e lembra-se num registo junto à pasta de configuração do jogo, não no ficheiro de guardado. Com isto ativado, cada ficheiro de guardado também transporta uma cópia compacta do estado atual e dos eventos mais recentes (no máximo cerca de 2 MB), para que a colónia possa continuar noutro computador ou a partir de um guardado na nuvem. Desative para manter os ficheiros de guardado mais pequenos; o registo neste computador não é afetado.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>O RimWorldAI regista o que acontece na colónia à medida que ocorre: cartas e mensagens, mortes e colonos incapacitados, colapsos mentais, incursões e outros incidentes, as histórias que inspiram a arte, conversas notáveis e memórias fortes. Cada registo vai para o livro-razão com os colonos envolvidos, e é a partir daí que as memórias de cada colono são construídas enquanto dormem. O registo é leve e nunca abranda o jogo. Desative-o para parar de adicionar registos; o que já foi registado permanece.</RWAI_RecordEventsInfo>
+    <RWAI_EndpointInfo>Como o mod e o servidor de IA comunicam entre si. O Pipe permite que o mod escolha um canal privado neste computador de cada vez que o servidor inicia, o que é o correto para quase toda a gente. O endereço TCP faz com que o servidor escute no anfitrião e porta introduzidos, para que a ligação possa ser alcançada mais tarde a partir de outro computador; use 0.0.0.0 para escutar em todas as interfaces de rede. Qualquer alteração produz efeito da próxima vez que o servidor iniciar ou reiniciar.</RWAI_EndpointInfo>
+    <RWAI_TcpHostInfo>O endereço no qual o servidor escuta: um endereço IPv4 ou IPv6 ou um nome de anfitrião. 127.0.0.1 mantém-no neste computador; 0.0.0.0 aceita ligações da rede.</RWAI_TcpHostInfo>
+    <RWAI_TcpPortInfo>A porta em que o servidor escuta, de 1 a 65535. Escolha uma que nenhum outro programa neste computador esteja a utilizar; as portas abaixo de 1024 podem precisar de permissões adicionais.</RWAI_TcpPortInfo>
     <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual o modelo de linguagem que o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Small de cerca de 4 GB, o Medium de cerca de 8 GB e o Large de cerca de 20 GB; modelos maiores escrevem melhor texto e demoram mais tempo a descarregar. Apenas são oferecidos os tamanhos que a sua placa gráfica consegue suportar. A opção Custom executa qualquer ficheiro de modelo .gguf que coloque na pasta de modelos do diretório de execução.</RWAI_ModelSizeInfo>
 </LanguageData>

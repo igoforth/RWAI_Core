@@ -136,6 +136,7 @@
         <Compile Include="RuntimeLayout.cs" />
         <Compile Include="RuntimeSupervisor.cs" />
         <Compile Include="ScheduledTasks.cs" />
+        <Compile Include="ServerEndpoint.cs" />
         <Compile Include="ServerProcess.cs" />
         <Compile Include="AICoreSettings.cs" />
         <Compile Include="UI\CardShelf.cs" />
