@@ -98,6 +98,12 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
     }
 
+    // Drops the memoised disk check, for a settings change (the provider) that alters what "installed" means.
+    public void ForgetInstalled()
+    {
+        lock (_gate) _installed = null;
+    }
+
     // Answered from the disk check memoised until the next transition, since the settings page asks every frame.
     public bool IsInstalled(ModelSize size)
     {

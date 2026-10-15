@@ -4,28 +4,29 @@ using System.Net.Http;
 namespace AICore;
 
 // Downloads a complete runtime: the cosmopolitan python that hosts the server, the latest llamafile
-// and AIServer releases, the server version pin, and the chosen model. Returns the server release tag.
+// and AIServer releases, the server version pin, and the chosen model (none for a hosted provider).
+// Returns the server release tag.
 public sealed class RuntimeInstaller(HttpClient http)
 {
     private readonly GitHubReleaseClient _releases = new(http);
     private readonly HttpDownloader _downloader = new(http);
 
-    public async Task<string> InstallAsync(RuntimeLayout layout, ModelSpec model, Action<int>? onPercent, CancellationToken token)
+    public async Task<string> InstallAsync(RuntimeLayout layout, ModelSpec? model, bool includePrereleases, Action<int>? onPercent, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(layout);
-        ArgumentNullException.ThrowIfNull(model);
 
         _ = Directory.CreateDirectory(layout.Bin);
         _ = Directory.CreateDirectory(layout.Models);
 
         var llamafile = await _releases.GetLatestAsync(RuntimeCatalog.Llamafile.Repo, token).ConfigureAwait(false);
-        var server = await _releases.GetLatestAsync(RuntimeCatalog.Server.Repo, token).ConfigureAwait(false);
+        var server = ServerReleases.Choose(await _releases.GetReleasesAsync(RuntimeCatalog.Server.Repo, token).ConfigureAwait(false), includePrereleases)
+            ?? throw new InvalidOperationException($"{RuntimeCatalog.Server.Repo} has no server release to install" + (includePrereleases ? "" : " (test versions are off)"));
         var llamafileUrl = llamafile.ResolveAsset(RuntimeCatalog.Llamafile.NamePattern);
         var serverUrl = server.ResolveAsset(RuntimeCatalog.Server.NamePattern);
 
-        var progress = new DownloadProgress(
-            [RuntimeCatalog.PythonExpectedBytes, RuntimeCatalog.Llamafile.ExpectedBytes, RuntimeCatalog.Server.ExpectedBytes, model.ExpectedBytes],
-            onPercent ?? (_ => { }));
+        List<long> sizes = [RuntimeCatalog.PythonExpectedBytes, RuntimeCatalog.Llamafile.ExpectedBytes, RuntimeCatalog.Server.ExpectedBytes];
+        if (model is not null) sizes.Add(model.ExpectedBytes);
+        var progress = new DownloadProgress(sizes, onPercent ?? (_ => { }));
 
         await _downloader.DownloadFileAsync(RuntimeCatalog.PythonUrl, layout.Python, progress: progress, progressItem: 0, token: token).ConfigureAwait(false);
         EnsureExecutable(layout.Python);
@@ -37,7 +38,8 @@ public sealed class RuntimeInstaller(HttpClient http)
         await File.WriteAllTextAsync(layout.Version, server.TagName, token).ConfigureAwait(false);
 
         // Models are gigabytes; keep the partial file so an interrupted download continues next time.
-        await _downloader.DownloadFileAsync(model.Url, layout.ModelPath(model), resume: true, progress: progress, progressItem: 3, token: token).ConfigureAwait(false);
+        if (model is not null)
+            await _downloader.DownloadFileAsync(model.Url, layout.ModelPath(model), resume: true, progress: progress, progressItem: 3, token: token).ConfigureAwait(false);
 
         return server.TagName;
     }

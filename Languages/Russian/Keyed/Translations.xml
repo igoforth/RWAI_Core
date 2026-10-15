@@ -12,6 +12,9 @@
 
 Счастливого рассказывания историй и пусть ваша колония процветает!</RWAI_Welcome>
     <RWAI_AutoUpdate>Проверять обновления автоматически:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Включать тестовые версии:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Тестовые версии ИИ-сервера выходят до того, как релиз будет готов для всех, и могут содержать ошибки. Не включайте эту опцию, если только вы не хотите помочь с тестированием. Если вы отключите её позже, у вас останется текущая версия, пока обычный релиз не станет новее.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(тестовая версия)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Включать память ИИ в сохранения:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Записывать события поселения:</RWAI_RecordEvents>
     <RWAI_ModelSize>Размер ИИ:</RWAI_ModelSize>
@@ -41,6 +44,49 @@
     <RWAI_RuntimeFiles>Сервер {0}, {1} из файлов в {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Файлы среды выполнения пока отсутствуют. Они устанавливаются в {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Здесь будут отображаться другие установленные моды RimWorldAI.</RWAI_MoreModsHint>
+    <RWAI_Provider>Ответы поступают от:</RWAI_Provider>
+    <RWAI_ProviderLocal>Этот компьютер</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>Откуда берутся ответы ИИ. «Этот компьютер» использует модель, загруженную RimWorldAI, и никакие данные не покидают ваше устройство. «ChatGPT» отправляет запросы в OpenAI и использует вашу подписку ChatGPT: вы входите в систему один раз через браузер, после чего на сайте chatgpt.com можете просматривать историю запросов мода, установить лимит или отключить его. Запросы отправляются только тогда, когда есть на что ответить, поэтому спокойное существование колонии ничего не стоит.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>План ChatGPT</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>План Клода</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Используйте ваш собственный {0} для RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI может отправлять свои запросы в {0} вместо модели на вашем компьютере. Запросы учитываются в рамках вашей текущей подписки; мод ничего за это не взимает и никогда не получает доступ к паролю вашей учетной записи.
+
+Что покидает ваш компьютер:
+- Описания произведений искусства: тип предмета, его материал и качество, а также встроенное в игру название и описание.
+- Воспоминания поселенцев: имя поселенца, возраст, пол, черты характера и настроение; события, которые он пережил (письма и сообщения, смерти, травмы, нервные срывы, налеты и другие incidents, истории, разговоры и сильные мысли с именами других участвовавших поселенцев); а также их более ранние воспоминания.
+
+Что никогда не покидает ваш компьютер: ваши файлы сохранений, история событий, хранящаяся на этом компьютере, ID предметов, данные вашей учетной записи и любые данные из других модов.
+
+Воспоминания упорядочиваются, пока поселенцы спят, поэтому RimWorldAI отправляет запросы самостоятельно во время игры, без отдельного запроса каждый раз. Отметьте галочкой пункт ниже, чтобы разрешить это; если оставить поле пустым, будут отправляться только те описания произведений искусства, которые вы откроете.
+
+{1}
+
+{2} может изменять эти условия. Когда RimWorldAI адаптируется к изменениям, он снова покажет это уведомление перед использованием вашего тарифного плана.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Разрешить RimWorldAI использовать мой план во время игры без повторных запросов</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Вход выполняется через собственную страницу OpenAI в вашем браузере. На использование распространяются Условия входа через ChatGPT и Условия использования ChatGPT от OpenAI; статистику использования можно посмотреть в разделе «Настройки» &gt; «Использование» на сайте chatgpt.com, где также можно установить лимит для этого приложения или отключить его. RimWorldAI хранит токен авторизации только в папке RWAI на этом компьютере.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает программу Claude Code, которую вы установили и в которой авторизовались самостоятельно; она никогда не читает и не сохраняет ваши учетные данные Claude. На ваше использование распространяются Пользовательские условия и Политика использования Anthropic. Условия Anthropic позволяют вам отказаться от использования ваших диалогов для обучения в настройках Claude. Каждый запрос считается как один ход в рамках лимитов вашего тарифного плана, которые можно посмотреть с помощью команды /usage в Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Продолжить с ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Запустите ИИ-сервер, затем войдите в систему здесь.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>Сервер ИИ не запущен.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Ожидание браузера...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Войдите, чтобы использовать ваш план ChatGPT.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Вы вошли как {0}, но ChatGPT не разрешил этому моду использовать ваш тарифный план. Войдите снова и предоставьте разрешение.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Вы вошли как {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>вход не выполнен</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>Модель ChatGPT:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Какая модель ChatGPT отвечает. Список берется из вашего аккаунта ChatGPT; первая используется до тех пор, пока вы не выберете другую.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Загрузка ваших моделей...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Использование плана ChatGPT</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>Запросов: {0}, токенов за эту сессию: {1}</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Управление использованием</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Выйти</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Лимит использования достигнут</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>В данный момент ChatGPT не принимает запросы: {0}. Воспоминания ждут, а описания артов остаются без изменений, пока он снова не станет доступен.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Вход не был завершен: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Использовать мой план во время игры:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Воспоминания поселенцев сортируются во время их сна, отправляя автоматические запросы без вашего подтверждения каждый раз. Если эта функция включена, подобные запросы используют ваш тарифный план ChatGPT во время игры. Если отключена, отправляются только открытые вами описания произведений искусства, а воспоминания ждут, пока вы не переключитесь обратно на модель на этом компьютере или не включите эту функцию.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Продвинутый</RWAI_Advanced>
     <RWAI_Endpoint>Соединение:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Труба (автоматическая)</RWAI_EndpointPipe>

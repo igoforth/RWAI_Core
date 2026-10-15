@@ -12,6 +12,9 @@ Activează actualizările automate pentru a menține AI-ul mereu la zi, asigurâ
 
 Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_AutoUpdate>Verifică automat pentru actualizări:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Include versiunile de test:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Versiunile de test ale serverului AI apar înainte ca o lansare să fie gata pentru toată lumea și pot avea probleme. Lasă această opțiune dezactivată doar dacă nu vrei să ajuți la testare. Dacă o dezactivezi mai târziu, vei păstra versiunea pe care o ai până când o lansare obișnuită va fi mai nouă.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(versiune de test)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Include memorie AI în salvări:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Înregistrează evenimentele coloniei:</RWAI_RecordEvents>
     <RWAI_ModelSize>Dimensiune AI:</RWAI_ModelSize>
@@ -41,6 +44,49 @@ Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Serverul {0}, {1} din fișiere la {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Niciun fișier de runtime încă. Acestea sunt instalate în {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Mai multe moduri RimWorldAI vor apărea aici când sunt instalate.</RWAI_MoreModsHint>
+    <RWAI_Provider>Răspunsurile vin de la:</RWAI_Provider>
+    <RWAI_ProviderLocal>Acest computer</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>De unde vin răspunsurile IA-ului. „Acest computer” rulează un model pe care RimWorldAI îl descarcă și nimic nu părăsește echipamentul tău. „ChatGPT” trimite solicitările către OpenAI și folosește abonamentul ChatGPT pe care îl plătești deja: te autentifici o singură dată în browser, iar pe chatgpt.com poți vedea ce a folosit acest mod, poți seta o limită sau îl poți deconecta. Solicitările sunt trimise doar când există ceva la care să se răspundă, așa că o colonie liniștită nu costă nimic.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>Plan ChatGPT</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Planul Claude</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Folosește propriul {0} pentru RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI își poate trimite solicitările către {0} în loc de modelul de pe computerul tău. Solicitările se scad din abonamentul pe care îl plătești deja; mod-ul nu percepe nicio taxă pentru asta și nu îți vede niciodată parola contului.
+
+Ce părăsește computerul tău:
+- Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, precum și titlul și descrierea propriu-zisă oferite de joc.
+- Amintirile coloniștilor: numele, vârsta, genul, trăsăturile și starea de spirit a colonistului; evenimentele prin care a trecut (scrisori și mesaje, decese, răniri, căderi psihice, raiduri și alte incidente, povești, conversații și gânduri puternice, alături de numele celorlalți coloniști implicați); precum și amintirile lor anterioare.
+
+Ce nu părăsește niciodată computerul tău: fișierele de salvare, istoricul evenimentelor păstrat pe acest computer, ID-urile obiectelor, identitatea contului tău și orice provine din alte mod-uri.
+
+Amintirile sunt sortate în timp ce coloniștii dorm, așa că RimWorldAI trimite solicitări de la sine în timp ce te joci, fără o confirmare de fiecare dată. bifează caseta de mai jos pentru a permite acest lucru; las-o nebifată și vor fi trimise doar descrierile de artă pe care le deschizi.
+
+{1}
+
+{2} poate modifica acești termeni. Când RimWorldAI se adaptează la o modificare, va afișa din nou această notificare înainte de a-ți folosi abonamentul.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Permite RimWorldAI să îmi folosească planul în timp ce mă joc, fără să întrebe de fiecare dată</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Autentificarea folosește propria pagină OpenAI din browserul tău. Utilizarea ta este acoperită de Termenii de Autentificare cu ChatGPT ai OpenAI și de termenii ChatGPT; consumul apare la Setări &gt; Utilizare pe chatgpt.com, unde poți seta, de asemenea, o limită pentru această aplicație sau o poți deconecta. RimWorldAI păstrează tokenul de autentificare doar în folderul RWAI de pe acest calculator.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI rulează programul Claude Code pe care l-ai instalat și la care te-ai autentificat singur; nu citește și nu stochează niciodată credențialele tale Claude. Utilizarea ta este acoperită de Termenii pentru consumatori și Politica de utilizare Anthropic. Termenii Anthropic îți permit să renunți la antrenarea pe baza conversațiilor tale din setările Claude. Fiecare solicitare reprezintă o tură din limitele planului tău, pe care /usage din Claude Code le afișează.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Continuă cu ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Pornește serverul AI, apoi conectează-te aici.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>Serverul AI nu rulează.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Se așteaptă browserul...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Conectează-te pentru a-ți utiliza planul ChatGPT.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Autentificat ca {0}, dar ChatGPT nu a permis acestui mod să îți folosească planul. Autentifică-te din nou și permite-i.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Conectat ca {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>neconectat</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Care model ChatGPT răspunde. Lista provine din contul tău ChatGPT; primul este folosit până când alegi altul.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Se încarcă modelele...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Utilizează planul ChatGPT</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} solicitări, {1} jetoane în această sesiune</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Gestionează utilizarea</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Deconectare</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Limita de utilizare a fost atinsă</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT nu preia cereri în acest moment: {0}. Amintirile așteaptă, iar descrierile artistice rămân așa cum sunt, până când își va reveni.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Autentificarea nu s-a finalizat: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Folosește planul meu în timp ce joc:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Amintirile coloniștilor sunt sortate în timp ce aceștia dorm, trimitând o solicitare de la sine, fără să te întrebe de fiecare dată. Când această opțiune este activată, acele solicitări îți folosesc planul ChatGPT în timp ce te joci. Când este dezactivată, sunt trimise doar descrierile de artă pe care le deschizi, iar amintirile așteaptă până când comuți înapoi la modelul de pe acest computer sau activezi această opțiune.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Avansat</RWAI_Advanced>
     <RWAI_Endpoint>Conexiune:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Conductă (automată)</RWAI_EndpointPipe>

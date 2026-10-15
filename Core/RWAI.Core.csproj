@@ -97,6 +97,7 @@
         <Compile Include="Ledger\LedgerWriter.cs" />
         <Compile Include="Ledger\SqliteNative.cs" />
         <Compile Include="Ledger\Timelines.cs" />
+        <Compile Include="ModelProvider.cs" />
         <Compile Include="ModelTiers.cs" />
         <Compile Include="ModLog.cs" />
         <Compile Include="Perception\Consolidation.cs" />

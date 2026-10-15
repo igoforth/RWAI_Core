@@ -74,4 +74,54 @@ public class GitHubReleasesTests
         var client = new GitHubReleaseClient(http);
         await Assert.ThrowsAsync<HttpRequestException>(() => client.GetLatestAsync("igoforth/RWAILib", CancellationToken.None));
     }
+
+    private static GitHubRelease Release(string tag, bool prerelease = false, bool draft = false, bool withServer = true) =>
+        new(tag, withServer ? [new GitHubAsset("AIServer.pyz", new Uri("https://example.test/" + tag))] : [new GitHubAsset("bootstrap.py", new Uri("https://example.test/b"))], draft, prerelease);
+
+    [Fact]
+    public void Choose_takes_the_highest_regular_release_and_skips_drafts_odd_tags_and_assetless_releases()
+    {
+        GitHubRelease[] releases =
+        [
+            Release("v1.2.0-beta.1", prerelease: true),
+            Release("v1.1.0"),
+            Release("v1.3.0", draft: true),
+            Release("nightly-2026-10-15"),
+            Release("v1.4.0", withServer: false),
+            Release("v1.0.5"),
+        ];
+        Assert.Equal("v1.1.0", ServerReleases.Choose(releases, includePrereleases: false)!.TagName);
+        Assert.Equal("v1.2.0-beta.1", ServerReleases.Choose(releases, includePrereleases: true)!.TagName);
+        Assert.Null(ServerReleases.Choose([Release("v2.0.0", prerelease: true)], includePrereleases: false));
+        Assert.Null(ServerReleases.Choose([], includePrereleases: true));
+        // a regular release above a prerelease wins even with test versions on
+        Assert.Equal("v1.5.0", ServerReleases.Choose([Release("v1.2.0-beta.1", prerelease: true), Release("v1.5.0")], includePrereleases: true)!.TagName);
+    }
+
+    [Fact]
+    public async Task GetReleasesAsync_reads_the_list_with_its_flags()
+    {
+        var handler = new FakeHttpHandler().Json(GitHubReleaseClient.ReleasesUrl("igoforth/RWAILib"), """
+            [ { "tag_name": "v0.9.1-alpha", "draft": false, "prerelease": true, "assets": [ { "name": "AIServer.pyz", "browser_download_url": "https://example.test/a" } ] },
+              { "tag_name": "v0.9.0", "prerelease": false, "assets": [] },
+              { "tag_name": "v0.9.2", "draft": true, "assets": [] } ]
+            """);
+        using var http = handler.CreateClient();
+
+        var releases = await new GitHubReleaseClient(http).GetReleasesAsync("igoforth/RWAILib", CancellationToken.None);
+
+        Assert.Equal(["v0.9.1-alpha", "v0.9.0", "v0.9.2"], releases.Select(r => r.TagName));
+        Assert.Equal([true, false, false], releases.Select(r => r.Prerelease));
+        Assert.Equal([false, false, true], releases.Select(r => r.Draft));
+        Assert.True(releases[0].HasAsset(RuntimeCatalog.Server.NamePattern));
+        Assert.Contains("per_page=30", handler.Requests.Single().RequestUri!.Query, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_llamafile_pattern_takes_the_bare_binary_only()
+    {
+        Assert.Matches(RuntimeCatalog.Llamafile.NamePattern, "llamafile-0.8.13");
+        Assert.DoesNotMatch(RuntimeCatalog.Llamafile.NamePattern, "llamafile-0.8.13.zip");
+        Assert.DoesNotMatch(RuntimeCatalog.Llamafile.NamePattern, "llamafile-0.8.13-thin");
+    }
 }

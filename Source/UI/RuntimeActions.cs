@@ -86,6 +86,22 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
             runtime.Enable(size, checkForUpdates: false);
     }
 
+    // A new provider or model takes effect the same way; the server is launched for it, so a running one restarts.
+    public void ChangeProvider(ModelProvider provider, string model)
+    {
+        var changed = settings.Provider != provider || !string.Equals(settings.ProviderModel, model, StringComparison.Ordinal);
+        settings.Provider = provider;
+        settings.ProviderModel = model;
+        settings.Write();
+        runtime.ForgetInstalled();
+        if (!changed) return;
+        if (settings.Enabled && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted))
+        {
+            runtime.Disable();
+            runtime.Enable(settings.ActiveModelSize, checkForUpdates: false);
+        }
+    }
+
     // Start never runs the update check; Update does. With the install incomplete the run installs first.
     private void Start()
     {

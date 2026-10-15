@@ -12,6 +12,9 @@ Ota automaattiset päivitykset käyttöön, jotta AI pysyy huippukunnossa vaivat
 
 Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_AutoUpdate>Tarkista päivitykset automaattisesti:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Sisällytä testiversiot:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Tekoälypalvelimen testiversiot julkaistaan ennen kuin päivitys on valmis kaikille, ja niissä voi olla ongelmia. Pidä tämä pois päältä, ellet halua auttaa testaamisessa. Sen ottaminen pois päältä myöhemmin säilyttää nykyisen versiosi, kunnes tavallinen julkaisu on sitä uudempi.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(testiversio)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Sisällytä tekoälyn muisti tallennuksiin:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Tallenna siirtokunnan tapahtumat:</RWAI_RecordEvents>
     <RWAI_ModelSize>AI-koko:</RWAI_ModelSize>
@@ -41,6 +44,49 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Palvelin {0}, {1} tiedostoista sijainnissa {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ajoaikatiedostoja ei vielä ole. Ne asennetaan kohteeseen {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Lisää RimWorldAI-modeja ilmestyy tähän, kun ne on asennettu.</RWAI_MoreModsHint>
+    <RWAI_Provider>Vastaukset tulevat lähteestä:</RWAI_Provider>
+    <RWAI_ProviderLocal>Tämä tietokone</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>Mistä tekoälyn vastaukset tulevat. "Tämä tietokone" ajaa mallia, jonka RimWorldAI lataa, eikä mitään lähde koneeltasi. "ChatGPT" lähettää pyynnöt OpenAI:lle ja käyttää ChatGPT-tilausta, josta jo maksat: kirjaudut vain kerran selaimessasi, ja osoitteessa chatgpt.com näet, mitä tämä modi on käyttänyt, voit asettaa sille rajan tai katkaista yhteyden. Pyyntöjä lähetetään vain silloin, kun johonkin täytyy vastata, joten hiljainen siirtokunta ei maksa mitään.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>ChatGPT-tilaus</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Claude-suunnitelma</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Käytä omaa {0} RimWorldAI:lle</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI voi lähettää pyyntönsä palveluun {0} tietokoneellasi olevan mallin sijaan. Pyynnöt kuluttavat jo maksamaasi tilausta; modi ei veloita tästä mitään eikä koskaan näe tilisi salasanaa.
+
+Mitä tietokoneeltasi lähtee:
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Siirtolaisen muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän elämänsä tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohdukset, hyökkäykset ja muut välikohtaukset, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden mukana olleiden siirtolaisten nimet); sekä heidän aiemmat muistonsa.
+
+Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden ID:t, tilisi tunnistetiedot ja mitkään tiedot muista modeista.
+
+Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä ilmoitusta joka kerta. Rastita alla oleva ruutu salliaksesi tämän; jos jätät sen tyhjäksi, vain avaamiesi taideteosten kuvaukset lähetetään.
+
+{1}
+
+{2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttämistä.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Anna RimWorldAI:n käyttää suunnitelmaani pelatessani kysymättä joka kerta</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Kirjautuminen käyttää OpenAI:n omaa sivua selaimessasi. Käyttöäsi koskevat OpenAI:n Sign in with ChatGPT -ehdot sekä ChatGPT:n ehdot. Käyttö näkyy chatgpt.com-sivustolla kohdassa Asetukset &gt; Käyttö, jossa voit myös asettaa rajoituksen tälle sovellukselle tai katkaista sen yhteyden. RimWorldAI säilyttää kirjautumistunnisteen vain tämän tietokoneen RWAI-kansioissa.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa asentamasi Claude Code -ohjelman, johon olet kirjautunut sisään; se ei koskaan lue tai tallenna Claude-tunnistetietojasi. Käyttöäsi koskevat Anthropicsin kuluttajaehdot ja käyttökäytännöt. Anthropicin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi kysely tilauspakettisi rajoja vasten, jotka voit tarkistaa komennolla /usage Claude Codessa.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Jatka ChatGPT:llä</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Käynnistä tekoälypalvelin ja kirjaudu sitten sisään tässä.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>Tekoälypalvelin ei ole käynnissä.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Odotetaan selainta...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Kirjaudu sisään käyttääksesi ChatGPT-tilaustasi.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Kirjautunut sisään käyttäjänä {0}, mutta ChatGPT ei sallinut tämän modin käyttää tilaustasi. Kirjaudu uudelleen sisään ja salli se.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Kirjautuneena käyttäjänä {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>ei kirjautuneena</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>ChatGPT-malli:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Mikä ChatGPT-malli vastaa. Lista tulee ChatGPT-tililtäsi; ensimmäistä käytetään, kunnes valitset toisen.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Ladataan malleja...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Käyttää ChatGPT-tilausta</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} pyyntöä, {1} rahaketta tässä istunnossa</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Hallitse käyttöä</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Kirjaudu ulos</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Käyttöraja saavutettu</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT ei ota vastaan pyyntöjä juuri nyt: {0}. Muistot odottavat ja taidekuvaukset pysyvät sellaisinaan, kunnes se ottaa.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Sisäänkirjautuminen ei valmistunut: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Käytä suunnitelmaani pelatessani:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Siirtolaisten muistoja järjestellään heidän nukkuessaan, mikä lähettää pyynnön itsekseen kysymättä sinulta joka kerta. Kun tämä on päällä, nuo pyynnöt käyttävät ChatGPT-tilaustasi pelatessasi. Kun se on pois päältä, vain avaamasi taiteen kuvaukset lähetetään, ja muistot odottavat, kunnes vaihdat takaisin tällä tietokoneella olevaan malliin tai kytketämän päälle.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Kehittynyt</RWAI_Advanced>
     <RWAI_Endpoint>Yhteys:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Putki (automaattinen)</RWAI_EndpointPipe>

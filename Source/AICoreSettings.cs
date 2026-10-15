@@ -13,6 +13,11 @@ public class AICoreSettings : ModSettings
     private EndpointMode endpointMode;
     private string tcpHost = ServerEndpoint.DefaultTcpHost;
     private int tcpPort = ServerEndpoint.DefaultTcpPort;
+    private ModelProvider provider;
+    private string providerModel = "";
+    private bool allowBackgroundProviderUse;
+    private int acceptedProviderNotice;
+    private bool includePrereleases;
 
     public bool Enabled
     {
@@ -24,6 +29,13 @@ public class AICoreSettings : ModSettings
     {
         get => autoUpdateCheck;
         set => autoUpdateCheck = value;
+    }
+
+    // Whether the installer and the update check may take a test version (a GitHub prerelease) of the server.
+    public bool IncludePrereleases
+    {
+        get => includePrereleases;
+        set => includePrereleases = value;
     }
 
     public ModelSize ActiveModelSize
@@ -67,6 +79,38 @@ public class AICoreSettings : ModSettings
         set => tcpPort = value;
     }
 
+    // Who answers the jobs; a hosted provider is billed to a plan the player already has. A change applies through
+    // RuntimeCommands.ChangeProvider, which restarts the server on it.
+    public ModelProvider Provider
+    {
+        get => provider;
+        set => provider = value;
+    }
+
+    // The hosted provider's model slug; empty leaves the choice to the server.
+    public string ProviderModel
+    {
+        get => providerModel;
+        set => providerModel = value;
+    }
+
+    // The notice's checkbox: whether a hosted provider may be used while the player plays, without a prompt each
+    // time. Off, only art descriptions the player opens are sent; memories wait.
+    public bool AllowBackgroundProviderUse
+    {
+        get => allowBackgroundProviderUse;
+        set => allowBackgroundProviderUse = value;
+    }
+
+    // The version of the provider notice the player accepted; a newer notice shows again before a hosted provider is used.
+    public int AcceptedProviderNotice
+    {
+        get => acceptedProviderNotice;
+        set => acceptedProviderNotice = value;
+    }
+
+    public ProviderChoice ProviderChoice => new(provider, string.IsNullOrWhiteSpace(providerModel) ? null : providerModel.Trim());
+
     // The welcome dialog's answer.
     public void ApplyFirstRun(FirstRunResult result)
     {
@@ -89,7 +133,13 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref endpointMode, "endpointMode", EndpointMode.Pipe);
         Scribe_Values.Look(ref tcpHost, "tcpHost", ServerEndpoint.DefaultTcpHost);
         Scribe_Values.Look(ref tcpPort, "tcpPort", ServerEndpoint.DefaultTcpPort);
+        Scribe_Values.Look(ref provider, "provider", ModelProvider.Local);
+        Scribe_Values.Look(ref providerModel, "providerModel", "");
+        Scribe_Values.Look(ref allowBackgroundProviderUse, "allowBackgroundProviderUse", false);
+        Scribe_Values.Look(ref acceptedProviderNotice, "acceptedProviderNotice", 0);
+        Scribe_Values.Look(ref includePrereleases, "includePrereleases", false);
         tcpHost ??= ServerEndpoint.DefaultTcpHost;
+        providerModel ??= "";
     }
 
     public static readonly IReadOnlyList<ModelSize> ModelSizeOrder =

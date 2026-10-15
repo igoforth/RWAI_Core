@@ -12,6 +12,9 @@ AI'nizi her zaman en iyi ve en yeni özelliklerle tutmak için otomatik güncell
 
 Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini dileriz!</RWAI_Welcome>
     <RWAI_AutoUpdate>Güncellemeleri Otomatik Olarak Kontrol Et:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Test sürümlerini dahil et:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Yapay zeka sunucusunun test sürümleri, bir güncelleme herkes için hazır olmadan önce yayınlanır ve sorunlar içerebilir. Test etmeye yardımcı olmak istemiyorsanız bunu kapalı tutun. Daha sonra kapatırsanız, normal bir sürüm daha yeni olana kadar elinizdeki sürüm korunur.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(test sürümü)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Yapay zeka hafızasını kayıtlara dahil et:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Koloni olaylarını kaydet:</RWAI_RecordEvents>
     <RWAI_ModelSize>Yapay Zeka Boyutu:</RWAI_ModelSize>
@@ -41,6 +44,49 @@ Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini diler
     <RWAI_RuntimeFiles>Sunucu {0}, dosyalardan {1} / {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Henüz çalışma zamanı dosyası yok. {0} konumuna yüklendiler.</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Yüklendiğinde daha fazla RimWorldAI modu burada görünür.</RWAI_MoreModsHint>
+    <RWAI_Provider>Cevapların geldiği kaynak:</RWAI_Provider>
+    <RWAI_ProviderLocal>Bu bilgisayar</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>Yapay zeka yanıtlarının nereden geldiği. "Bu bilgisayar", RimWorldAI'ın indirdiği bir modeli çalıştırır ve makinenizden hiçbir şey dışarı çıkmaz. "ChatGPT", istekleri OpenAI'a gönderir ve halihazırda ödediğiniz ChatGPT planını kullanır: tarayıcınızda bir kez oturum açarsınız ve chatgpt.com üzerinden bu modun neleri kullandığını görebilir, buna bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. İstekler yalnızca yanıtlanacak bir şey olduğunda gönderilir, bu nedenle sessiz bir koloni hiçbir şeye mal olmaz.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>ChatGPT planı</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Claude planı</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>RimWorldAI için kendi {0} kullanın</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI, isteklerini bilgisayarınızdaki model yerine {0} hizmetine gönderebilir. İstekler halihazırda ödediğiniz plandan düşer; mod bunun için hiçbir ücret talep etmez ve hesap şifrenizi asla görmez.
+
+Bilgisayarınızdan dışarı aktarılanlar:
+- Sanat eseri tanımları: eşyanın türü, malzemesi ve kalitesi ile oyunun bu eşya için belirlediği başlık ve açıklama.
+- Koloni sakini hafızaları: koloni sakininin adı, yaşı, cinsiyeti, özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları) ve daha önceki hafızaları.
+
+Bilgisayarınızdan asla dışarı çıkmayanlar: kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID'ler), hesap kimliğiniz ve diğer modlara ait hiçbir şey.
+
+Hafızalar koloni sakinleri uyurken düzenlenir, bu nedenle RimWorldAI siz oynarken her defasında bir istem göstermeden kendi kendine istek gönderir. Buna izin vermek için aşağıdaki kutuyu işaretleyin; boş bırakırsanız yalnızca açtığınız sanat eseri tanımları gönderilir.
+
+{1}
+
+{2} bu koşulları değiştirebilir. RimWorldAI bir değişikliğe uyum sağladığında, planınızı kullanmadan önce bu bildirimi tekrar gösterir.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Ben oynarken RimWorldAI'ın her seferinde sormadan planımı kullanmasına izin ver</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Oturum açma işlemi, tarayıcınızda OpenAI'ın kendi sayfasını kullanır. Kullanımınız OpenAI'ın ChatGPT ile Oturum Açma Şartları ve ChatGPT şartlarına tabidir; kullanım chatgpt.com adresinde Ayarlar &gt; Kullanım altında görünür, burada ayrıca bu uygulama için bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. RimWorldAI, oturum açma belirtecini yalnızca bu bilgisayardaki RWAI klasöründe tutar.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI, kurduğunuz ve bizzat giriş yaptığınız Claude Code programını çalıştırır; Claude kimlik bilgilerinizi asla okumaz veya saklamaz. Kullanımınız Anthropic'in Tüketici Şartları ve Kullanım İlkesi kapsamındadır. Anthropic'in şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza olanak tanır. Her istek, planınızın limitlerine karşı bir tur sayılır ve bu limitler Claude Code içindeki /usage komutu ile gösterilir.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>ChatGPT ile devam et</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Yapay zeka sunucusunu başlatın, ardından buradan giriş yapın.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>Yapay zeka sunucusu çalışmıyor.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Tarayıcı bekleniyor...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>ChatGPT planınızı kullanmak için giriş yapın.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>{0} olarak giriş yapıldı, ancak ChatGPT bu modun planınızı kullanmasına izin vermedi. Tekrar giriş yapın ve izin verin.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>{0} olarak giriş yapıldı</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>oturum açılmadı</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>ChatGPT modeli:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Cevapları hangi ChatGPT modelinin vereceği. Bu liste ChatGPT hesabınızdan alınır; siz başka bir tane seçene kadar ilki kullanılır.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Modelleriniz yükleniyor...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>ChatGPT planı kullanılıyor</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>Bu oturumda {0} istek, {1} simge</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Kullanımı yönet</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Oturumu kapat</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Kullanım sınırına ulaşıldı</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT şu anda istek almıyor: {0}. Anılar bekletilir ve sanat tasvirleri o tekrar çalışana kadar olduğu gibi kalır.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Oturum açma tamamlanmadı: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Ben oynarken benim planımı kullan:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Koloni sakinlerinin anıları uyudukları sırada düzenlenir ve bu işlem sizden her seferinde onay istemeden kendi kendine bir istek gönderir. Bu seçenek açıkken, söz konusu istekler siz oynadıkça ChatGPT planınızı kullanır. Kapalıyken ise yalnızca açtığınız sanat eserlerinin tanımları gönderilir; anılar ise siz bu bilgisayardaki modele geri dönene veya bu seçeneği açana kadar bekler.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Gelişmiş</RWAI_Advanced>
     <RWAI_Endpoint>Bağlantı:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Boru (otomatik)</RWAI_EndpointPipe>

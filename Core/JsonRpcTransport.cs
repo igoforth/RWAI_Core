@@ -42,6 +42,12 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     // Called on the thread pool whenever Ready flips.
     public Action<bool>? ReadyChanged { get; set; }
 
+    // The provider's account and usage as the last hello or heartbeat reported it; null before the handshake.
+    public ProviderStatusWire? Provider { get; private set; }
+
+    // Called on the thread pool with each heartbeat's provider status.
+    public Action<ProviderStatusWire>? ProviderChanged { get; set; }
+
     // Called once when the connection is lost outside of DisconnectAsync.
     public Action<Exception>? Faulted { get; set; }
 
@@ -74,6 +80,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             }
             connection = null; // owned by the transport now
             _ = Task.Run(() => HeartbeatAsync(live, heartbeat.Token), CancellationToken.None);
+            PublishProvider(hello.ProviderStatus);
             Ready = hello.Ready;
         }
         finally
@@ -181,6 +188,36 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         }
     }
 
+    // The provider's account: begin a sign-in (the URL goes to the browser), poll it, cancel it, sign out, and list
+    // the account's models. Each is one request on the live connection; a lost connection surfaces as the usual
+    // JsonRpcException or IOException.
+    public Task<ProviderStatusWire> ProviderStatusAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_status", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderStatusWire, token);
+
+    public Task<ProviderLoginResult> ProviderLoginAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_login", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderLoginResult, token);
+
+    public Task<ProviderLoginStatusResult> ProviderLoginStatusAsync(string loginId, CancellationToken token) =>
+        Live().InvokeAsync("provider_login_status", new LoginIdParams(loginId), RpcJsonContext.Default.LoginIdParams, RpcJsonContext.Default.ProviderLoginStatusResult, token);
+
+    public Task<EmptyResult> ProviderLoginCancelAsync(string loginId, CancellationToken token) =>
+        Live().InvokeAsync("provider_login_cancel", new LoginIdParams(loginId), RpcJsonContext.Default.LoginIdParams, RpcJsonContext.Default.EmptyResult, token);
+
+    public Task<ProviderLogoutResult> ProviderLogoutAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_logout", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderLogoutResult, token);
+
+    public Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_models", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderModelsResult, token);
+
+    private JsonRpcConnection Live() => _connection ?? throw new InvalidOperationException("transport is not connected");
+
+    private void PublishProvider(ProviderStatusWire? status)
+    {
+        if (status is null) return;
+        Provider = status;
+        ProviderChanged?.Invoke(status);
+    }
+
     private async Task HeartbeatAsync(JsonRpcConnection connection, CancellationToken token)
     {
         try
@@ -191,6 +228,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
                 timeout.CancelAfter(_options.RequestTimeout);
                 var ping = await connection.InvokeAsync("ping", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.PingResult, timeout.Token).ConfigureAwait(false);
+                PublishProvider(ping.ProviderStatus);
                 Ready = ping.Ready;
             }
         }

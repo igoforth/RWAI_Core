@@ -21,7 +21,7 @@ public class LiveEndpointTests
         var releases = new GitHubReleaseClient(http);
 
         var llamafile = await releases.GetLatestAsync(RuntimeCatalog.LlamafileRepo, CancellationToken.None);
-        var server = await releases.GetLatestAsync(RuntimeCatalog.ServerRepo, CancellationToken.None);
+        var server = ServerReleases.Choose(await releases.GetReleasesAsync(RuntimeCatalog.ServerRepo, CancellationToken.None), includePrereleases: true)!;
 
         var llamafileUrl = llamafile.ResolveAsset(RuntimeCatalog.Llamafile.NamePattern);
         var serverUrl = server.ResolveAsset(RuntimeCatalog.Server.NamePattern);

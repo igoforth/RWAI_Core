@@ -103,6 +103,8 @@
         <Compile Include="UI\ModelSizePicker.cs" />
         <Compile Include="UI\Notice.cs" />
         <Compile Include="UI\RuntimeActions.cs" />
+        <Compile Include="UI\ChatGptAccount.cs" />
+        <Compile Include="UI\ProviderNotice.cs" />
         <Compile Include="UI\RuntimeCard.cs" />
         <Compile Include="UI\SettingsCard.cs" />
         <Compile Include="UI\SettingsPage.cs" />
@@ -117,8 +119,6 @@
         <Content Include="..\Languages\**\Keyed\*.xml"><Link>Languages\%(RecursiveDir)%(FileName)%(Extension)</Link></Content>
     </ItemGroup>
 
-    <Target Name="StampModVersion" AfterTargets="ILRepacker">
-        <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />
     <!-- What the Workshop zip carries, relative to the mod root; Package (the superproject's Directory.Build.targets) zips
          these and nothing else. The two assemblies are named so a stray DLL under Assemblies/ never ships. -->
     <ItemGroup Label="Workshop">
@@ -134,6 +134,8 @@
         <ModShip Include="THIRD-PARTY-NOTICES.txt" />
     </ItemGroup>
 
+    <Target Name="StampModVersion" AfterTargets="ILRepacker">
+        <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />
     </Target>
 
 </Project>

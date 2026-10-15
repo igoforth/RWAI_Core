@@ -12,6 +12,9 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
 
 Šťastné vyprávění a ať vaše kolonie prosperuje!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automaticky kontrolovat aktualizace:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Zahrnout testovací verze:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Testovací verze AI serveru vycházejí předtím, než je vydání připraveno pro všechny, a mohou mít problémy. Nechte tuto možnost vypnutou, pokud nechcete pomoci s testováním. Pokud ji vypnete později, zůstane vám stávající verze, dokud nebude běžné vydání novější.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(testovací verze)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Zahrnout paměť AI do uložených pozic:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Zaznamenat události kolonie:</RWAI_RecordEvents>
     <RWAI_ModelSize>Velikost AI:</RWAI_ModelSize>
@@ -41,6 +44,49 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_RuntimeFiles>Server {0}, {1} souborů na {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Zatím žádné soubory pro spuštění. Jsou nainstalovány do {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Po nainstalování se zde zobrazí více módů RimWorldAI.</RWAI_MoreModsHint>
+    <RWAI_Provider>Odpovědi pocházejí z:</RWAI_Provider>
+    <RWAI_ProviderLocal>Tento počítač</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>Odkud pocházejí odpovědi AI. „Tento počítač“ spouští model, který RimWorldAI stahuje, a nic neopouští vaše zařízení. „ChatGPT“ odesílá požadavky do OpenAI a využívá předplatné ChatGPT, které si již platíte: přihlásíte se jednou v prohlížeči a na chatgpt.com můžete vidět, co tento mód využil, nastavit pro něj limit nebo jej odpojit. Požadavky se odesílají pouze v případě, že je co zodpovědět, takže klidná kolonie nic nestojí.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>Plán ChatGPT</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Claudin plán</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Použijte vlastní {0} pro RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI může posílat své požadavky na {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
+
+Co opouští váš počítač:
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a také název a popis přímo ze hry.
+- Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, konverzace a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
+
+Co nikdy neopouští váš počítač: vaše uložené pozice, záznam událostí uložený v tomto počítači, ID předmětů, identita vašeho účtu a cokoliv z jiných módů.
+
+Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá požadavky sám během hraní, aniž by se pokaždé ptal. Zaškrtněte políčko níže, abyste to povolili; pokud jej necháte nezaškrtnuté, budou se odesílat pouze popisy uměleckých děl, které sami otevřete.
+
+{1}
+
+{2} může tyto podmínky změnit. Když se RimWorldAI přizpůsobí změně, zobrazí toto upozornění znovu, než začne vaše předplatné využívat.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Umožnit RimWorldAI používat můj plán během hraní bez každodenního dotazování</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští program Claude Code, který jste sami nainstalovali a přihlásili se do něj; nikdy nečte ani neukládá vaše přihlašovací údaje k účtu Claude. Vaše používání se řídí Uživatelskými podmínkami a Zásadami používání společnosti Anthropic. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování na vašich konverzacích v nastavení účtu Claude. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu, které zobrazí příkaz /usage v Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Spusťte AI server a poté se zde přihlaste.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>AI server neběží.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Čeká se na prohlížeč...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Přihlaste se, abyste mohl(a) využívat svůj tarif ChatGPT.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Přihlášen/a jako {0}, ale ChatGPT tomuto módu neumožnil použít váš plán. Přihlaste se znovu a povolte to.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Přihlášen jako {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>nepřihlášen</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Který model ChatGPT odpovídá. Seznam pochází z vašeho účtu ChatGPT; první se používá, dokud nevyberete jiný.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Načítání vašich modelů...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Použití plánu ChatGPT</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} požadavků, {1} žetonů za tuto relaci</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Spravovat použití</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Odhlásit se</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Dosáhnuto limitu použití</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT právě nepřijímá žádosti: {0}. Vzpomínky čekají a popisy umění zůstávají v současném stavu, dokud se to nezmění.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Přihlášení nebylo dokončeno: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Použít můj plán během hraní:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Vzpomínky kolonistů se třídí, zatímco spí, což automaticky odesílá požadavek, aniž by se vás to pokaždé ptalo. Když je tato možnost zapnutá, tyto požadavky během hraní využívají váš tarif ChatGPT. Když je vypnutá, odesílají se pouze popisy uměleckých děl, které otevřete, a vzpomínky čekají, dokud se nepřepnete zpět na model v tomto počítači nebo tuto možnost nezapnete.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Pokročilé</RWAI_Advanced>
     <RWAI_Endpoint>Připojení:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Trubka (automatická)</RWAI_EndpointPipe>

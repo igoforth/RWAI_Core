@@ -21,10 +21,12 @@ public class RuntimeInstallerTests : IDisposable
               { "name": "llamafile-bench-0.8.13", "browser_download_url": "https://example.test/bench" },
               { "name": "{{RuntimeCatalog.Llamafile.FileName}}-0.8.13", "browser_download_url": "{{LlamafileUrl}}" } ] }
             """)
-        .Json(GitHubReleaseClient.LatestReleaseUrl(RuntimeCatalog.ServerRepo), $$"""
-            { "tag_name": "v0.9.0-alpha", "assets": [
-              { "name": "bootstrap.py", "browser_download_url": "https://example.test/bootstrap.py" },
-              { "name": "AIServer.pyz", "browser_download_url": "{{ServerUrl}}" } ] }
+        .Json(GitHubReleaseClient.ReleasesUrl(RuntimeCatalog.ServerRepo), $$"""
+            [ { "tag_name": "v0.9.0-alpha", "prerelease": true, "assets": [
+                { "name": "bootstrap.py", "browser_download_url": "https://example.test/bootstrap.py" },
+                { "name": "AIServer.pyz", "browser_download_url": "{{ServerUrl}}" } ] },
+              { "tag_name": "v0.8.0", "assets": [
+                { "name": "AIServer.pyz", "browser_download_url": "https://example.test/old.pyz" } ] } ]
             """)
         .Bytes(RuntimeCatalog.PythonUrl, _python)
         .Bytes(LlamafileUrl, _llamafile)
@@ -41,7 +43,7 @@ public class RuntimeInstallerTests : IDisposable
         var layout = new RuntimeLayout(_root);
         var percents = new List<int>();
 
-        var tag = await new RuntimeInstaller(http).InstallAsync(layout, model, percents.Add, CancellationToken.None);
+        var tag = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, percents.Add, CancellationToken.None);
 
         Assert.Equal("v0.9.0-alpha", tag);
         Assert.Equal(_python, await File.ReadAllBytesAsync(layout.Python));
@@ -68,7 +70,7 @@ public class RuntimeInstallerTests : IDisposable
         using var http = Routes(model).CreateClient();
         var layout = new RuntimeLayout(_root);
 
-        _ = await new RuntimeInstaller(http).InstallAsync(layout, model, null, CancellationToken.None);
+        _ = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, null, CancellationToken.None);
 
         foreach (var path in new[] { layout.Python, layout.Llamafile })
             Assert.True(File.GetUnixFileMode(path).HasFlag(UnixFileMode.UserExecute), path);
@@ -83,7 +85,7 @@ public class RuntimeInstallerTests : IDisposable
         using var http = handler.CreateClient();
         var layout = new RuntimeLayout(_root);
 
-        _ = await new RuntimeInstaller(http).InstallAsync(layout, model, null, CancellationToken.None);
+        _ = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, null, CancellationToken.None);
 
         Assert.True(File.Exists(Path.Combine(layout.Models, "Qwen3.5-9B-Q4_K_M.gguf")));
         Assert.Contains(handler.Requests, r => r.RequestUri!.Host == "modelscope.cn");
@@ -100,7 +102,7 @@ public class RuntimeInstallerTests : IDisposable
         var handler = Routes(model);
         using var http = handler.CreateClient();
 
-        _ = await new RuntimeInstaller(http).InstallAsync(layout, model, null, CancellationToken.None);
+        _ = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, null, CancellationToken.None);
 
         var modelRequest = Assert.Single(handler.Requests, r => r.RequestUri == model.Url);
         Assert.Equal(100_000, modelRequest.Headers.Range!.Ranges.Single().From);
@@ -112,10 +114,10 @@ public class RuntimeInstallerTests : IDisposable
     {
         var model = RuntimeCatalog.Mini;
         var handler = Routes(model)
-            .Json(GitHubReleaseClient.LatestReleaseUrl(RuntimeCatalog.ServerRepo), """{ "tag_name": "v0.9.0", "assets": [ { "name": "bootstrap.py", "browser_download_url": "https://example.test/b" } ] }""");
+            .Json(GitHubReleaseClient.ReleasesUrl(RuntimeCatalog.ServerRepo), """[ { "tag_name": "v0.9.0", "assets": [ { "name": "bootstrap.py", "browser_download_url": "https://example.test/b" } ] } ]""");
         using var http = handler.CreateClient();
 
-        await Assert.ThrowsAsync<ReleaseAssetNotFoundException>(() => new RuntimeInstaller(http).InstallAsync(new RuntimeLayout(_root), model, null, CancellationToken.None));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new RuntimeInstaller(http).InstallAsync(new RuntimeLayout(_root), model, includePrereleases: true, null, CancellationToken.None));
 
         Assert.False(File.Exists(Path.Combine(_root, "bin", RuntimeCatalog.PythonFileName)));
         Assert.All(handler.Requests, r => Assert.Equal("api.github.com", r.RequestUri!.Host));
@@ -134,7 +136,7 @@ public class RuntimeInstallerTests : IDisposable
         using var http = handler.CreateClient();
         var layout = new RuntimeLayout(_root);
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new RuntimeInstaller(http).InstallAsync(layout, model, null, cts.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, null, cts.Token));
 
         Assert.True(File.Exists(layout.Python));
         Assert.False(File.Exists(layout.Llamafile));
@@ -146,5 +148,20 @@ public class RuntimeInstallerTests : IDisposable
     {
         if (Directory.Exists(_root)) Directory.Delete(_root, recursive: true);
         GC.SuppressFinalize(this);
+    }
+
+    [Fact]
+    public async Task With_test_versions_off_the_newest_regular_release_is_installed()
+    {
+        var model = RuntimeCatalog.Mini;
+        var handler = Routes(model).Bytes(new Uri("https://example.test/old.pyz"), Encoding.ASCII.GetBytes("older server"));
+        using var http = handler.CreateClient();
+        var layout = new RuntimeLayout(_root);
+
+        var tag = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: false, null, CancellationToken.None);
+
+        Assert.Equal("v0.8.0", tag);
+        Assert.Equal("v0.8.0", await File.ReadAllTextAsync(layout.Version));
+        Assert.Equal("older server", await File.ReadAllTextAsync(layout.Server));
     }
 }

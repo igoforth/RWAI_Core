@@ -98,4 +98,34 @@ public class ServerProcessTests
     {
         Assert.NotEqual(ServerProcess.ChoosePipe(), ServerProcess.ChoosePipe());
     }
+
+    [Fact]
+    public void BuildLaunchCommand_names_a_hosted_provider_and_its_model_instead_of_a_model_file()
+    {
+        var endpoint = new RpcEndpoint.Tcp("127.0.0.1", 50053);
+        var (_, hosted) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, new ProviderChoice(ModelProvider.ChatGpt, "gpt-6.1-sol"));
+        Assert.Contains("--provider chatgpt --provider-model gpt-6.1-sol", hosted, StringComparison.Ordinal);
+        Assert.Contains("--modelsize SMALL", hosted, StringComparison.Ordinal);
+        Assert.DoesNotContain("--model ", hosted, StringComparison.Ordinal);
+
+        var (_, noModel) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, new ProviderChoice(ModelProvider.ChatGpt, null));
+        Assert.Contains("--provider chatgpt --rpc", noModel, StringComparison.Ordinal);
+
+        var (_, local) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, ProviderChoice.LocalModel);
+        var (_, unnamed) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint);
+        Assert.Equal(unnamed, local);
+        Assert.DoesNotContain("--provider", local, StringComparison.Ordinal);
+        Assert.Contains("--model Qwen3.5-4B-Q4_K_M.gguf", local, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Wire_names_follow_the_server_and_only_shipped_providers_are_offered()
+    {
+        Assert.Equal("local", ModelProviders.WireName(ModelProvider.Local));
+        Assert.Equal("chatgpt", ModelProviders.WireName(ModelProvider.ChatGpt));
+        Assert.Equal("claude_cli", ModelProviders.WireName(ModelProvider.ClaudeCode));
+        Assert.Equal([ModelProvider.Local, ModelProvider.ChatGpt], ModelProviders.Offered);
+        Assert.True(new ProviderChoice(ModelProvider.ChatGpt, null).Hosted);
+        Assert.False(ProviderChoice.LocalModel.Hosted);
+    }
 }

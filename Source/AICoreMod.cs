@@ -16,6 +16,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static AICoreMod? Instance { get; private set; }
     public static AICoreSettings? Settings { get; private set; }
     public static RuntimeSupervisor? Runtime { get; private set; }
+    // The server process, for the settings UI's account requests on its live transport.
+    public static ServerProcess? Server { get; private set; }
     public static LedgerHost? Ledger { get; private set; }
     public static EventFeed? Events { get; private set; }
     public static Consolidator? Consolidator { get; private set; }
@@ -39,11 +41,14 @@ public class AICoreMod : Mod, ISettingsCardProvider
 
         var layout = new RuntimeLayout(Path.Combine(Directory.GetParent(GenFilePaths.ConfigFolderPath).ToStringSafe(), "RWAI"));
         _ = Directory.CreateDirectory(layout.Root);
-        install = new RuntimeInstall(layout);
-        var runtime = new RuntimeSupervisor(
-            install,
-            new ServerProcess(layout, Client, () => ServerProcess.ChooseEndpoint(settings.Connection, settings.TcpHost, settings.TcpPort), () => install.ServerVersion),
-            status => ("RWAI_" + status).Translate());
+        install = new RuntimeInstall(layout, () => settings.Provider, () => settings.IncludePrereleases);
+        var server = new ServerProcess(
+            layout, Client,
+            () => ServerProcess.ChooseEndpoint(settings.Connection, settings.TcpHost, settings.TcpPort),
+            () => install.ServerVersion,
+            () => settings.ProviderChoice);
+        Server = server;
+        var runtime = new RuntimeSupervisor(install, server, status => ("RWAI_" + status).Translate());
         Runtime = runtime;
         commands = new RuntimeCommands(Settings, runtime, layout);
 
@@ -52,8 +57,11 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
         Ledger = ledger;
         var events = new EventFeed(() => ledger.Session, () => Settings?.RecordEvents ?? true);
+        // Memories are sorted on their own while the player plays: on a hosted provider only once the player
+        // allowed that in the notice; otherwise the lull waits as it does while the server is offline.
         var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
-            () => runtime.Snapshot.Status == ServerStatus.Online, () => Settings?.RecordEvents ?? true, Client);
+            () => runtime.Snapshot.Status == ServerStatus.Online && (settings.Provider == ModelProvider.Local || settings.AllowBackgroundProviderUse),
+            () => Settings?.RecordEvents ?? true, Client);
         events.Written = consolidator.Perceived;
         Events = events;
         Consolidator = consolidator;

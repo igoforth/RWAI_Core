@@ -5,19 +5,23 @@ using System.Text;
 namespace AICore;
 
 // Launches one AIServer python process, wires its JSON-RPC transport into the job client, and takes
-// the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint is asked for
-// at each launch (ChooseEndpoint over the settings), as is the server version the hello carries.
-public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion) : IServerProcess
+// the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint, the provider
+// and the server version the hello carries are asked for at each launch (funcs over the settings).
+public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion, Func<ProviderChoice>? chooseProvider = null) : IServerProcess
 {
     private static readonly TimeSpan ShutdownGrace = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan OrphanTimeout = TimeSpan.FromSeconds(5);
     private static int launches;
 
+    // The running server's transport, for the settings UI's account requests; null between runs.
+    public JsonRpcTransport? Transport { get; private set; }
+
     public async Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
         ArgumentNullException.ThrowIfNull(onReady);
         var endpoint = chooseEndpoint();
-        var (shellBin, shellArgs) = BuildLaunchCommand(size, endpoint.Listen);
+        var provider = chooseProvider?.Invoke() ?? ProviderChoice.LocalModel;
+        var (shellBin, shellArgs) = BuildLaunchCommand(size, endpoint.Listen, provider);
         LogTool.Debug($"Server launch: {shellBin} {shellArgs}");
 
         // Cancelled by the stop request and by a lost connection: a server nobody can talk to is taken down too.
@@ -70,6 +74,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
                 Faulted = ex => Fail($"AI Server connection lost: {ex.Message}"),
             };
             client.Transport = transport;
+            Transport = transport;
             _ = Task.Run(() => ConnectClientAsync(Fail), CancellationToken.None);
 
             // Awaiting the exit directly (rather than an Exited event subscribed after Start)
@@ -107,6 +112,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
         {
             if (transport is not null)
             {
+                if (ReferenceEquals(Transport, transport)) Transport = null;
                 if (ReferenceEquals(client.Transport, transport))
                 {
                     await client.UpdateRunningStateAsync(false).ConfigureAwait(false);
@@ -249,7 +255,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     // shell that understands the format (sh on Unix, powershell on Windows). On Linux the shell is started
     // with setsid so the server and the llamafile it spawns form one process group that a single signal
     // reaches; setsid execs in place, so the Process we hold is the group leader.
-    internal static (string FileName, string Arguments) BuildLaunchCommand(ModelSize modelSize, RpcEndpoint endpoint)
+    internal static (string FileName, string Arguments) BuildLaunchCommand(ModelSize modelSize, RpcEndpoint endpoint, ProviderChoice? provider = null)
     {
         ArgumentNullException.ThrowIfNull(endpoint);
 #if DEBUG
@@ -257,8 +263,12 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
 #else
         const string logLevel = "INFO";
 #endif
-        var model = RuntimeCatalog.ModelFileFor(modelSize) is { } file ? $" --model {file}" : "";
-        var server = $"bin/python AIServer.pyz --loglevel {logLevel} --modelsize {modelSize}{model} --rpc {endpoint} --parent-pid {Environment.ProcessId}";
+        provider ??= ProviderChoice.LocalModel;
+        // a hosted provider loads no model file; the tier still picks the prompt style
+        var model = !provider.Hosted && RuntimeCatalog.ModelFileFor(modelSize) is { } file ? $" --model {file}" : "";
+        var hosted = provider.Hosted ? $" --provider {ModelProviders.WireName(provider.Provider)}" : "";
+        if (provider.Hosted && !string.IsNullOrEmpty(provider.Model)) hosted += $" --provider-model {provider.Model}";
+        var server = $"bin/python AIServer.pyz --loglevel {logLevel} --modelsize {modelSize}{model}{hosted} --rpc {endpoint} --parent-pid {Environment.ProcessId}";
         if (OperatingSystem.IsWindows()) return ("powershell.exe", server);
         if (OperatingSystem.IsLinux() && File.Exists("/usr/bin/setsid")) return ("/usr/bin/setsid", "-w sh " + server);
         return ("sh", server);

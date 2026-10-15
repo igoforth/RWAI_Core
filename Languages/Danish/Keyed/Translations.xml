@@ -12,6 +12,9 @@ Aktivér automatiske opdateringer for ubesværet at holde din AI i topform, og s
 
 God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_AutoUpdate>Kontroller for opdateringer automatisk:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Inkluder testversioner:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Testversioner af AI-serveren udgives, før en udgivelse er klar til alle, og kan have problemer. Lad denne være slået fra, medmindre du vil hjælpe med at teste. Hvis du slår den fra senere, beholder du den version, du har, indtil en almindelig udgivelse er nyere.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(testversion)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Inkluder AI-hukommelse i gemte spil:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Optag kolonibegivenheder:</RWAI_RecordEvents>
     <RWAI_ModelSize>AI Størrelse:</RWAI_ModelSize>
@@ -41,6 +44,49 @@ God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Server {0}, {1} af filer på {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ingen afviklingsfiler endnu. De installeres til {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Flere RimWorldAI-mods vises her, når de er installeret.</RWAI_MoreModsHint>
+    <RWAI_Provider>Svar kommer fra:</RWAI_Provider>
+    <RWAI_ProviderLocal>Denne computer</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>Hvor AI-svarene kommer fra. "Denne computer" kører en model, som RimWorldAI downloader, og intet lader din maskine. "ChatGPT" sender anmodningerne til OpenAI og bruger den ChatGPT-aftale, du allerede betaler for: du logger ind én gang i din browser, og på chatgpt.com kan du se, hvad denne mod har brugt, sætte en grænse for den eller afbryde forbindelsen. Anmodninger sendes kun ud, når der er noget at svare på, så en stille koloni koster ingenting.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>ChatGPT-abonnement</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Claude-plan</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Brug din egen {0} til RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine anmodninger til {0} i stedet for modellen på din computer. Anmodninger tæller med i det abonnement, du allerede betaler for; modden tager intet gebyr for dette og ser aldrig din kontoadgangskode.
+
+Hvad der forlader din computer:
+- Kunstbeskrivelser: genstandens type, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
+- Kolonisternes meinder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker med navnene på de andre involverede kolonister); samt deres tidligere minder.
+
+Hvad der aldrig forlader din computer: dine gemte filer, registreringen af begivenheder på denne computer, genstands-id'er, din kontoidentitet og alt fra andre modder.
+
+Minder sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger på egen hånd, mens du spiller, uden en prompt hver gang. Marker feltet nedenfor for at tillade det; lad det være umarkeret, og kun kunstbeskrivelser, du åbner, vil blive sendt.
+
+{1}
+
+{2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser den denne meddelelse igen, før dit abonnement bruges.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Lad RimWorldAI bruge min plan, mens jeg spiller, uden at spørge hver gang</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Log ind bruger OpenAI's egen side i din browser. Din brug er dækket af OpenAI's vilkår for Log ind med ChatGPT samt ChatGPT-vilkårene; forbrug vises under Indstillinger &gt; Forbrug på chatgpt.com, hvor du også kan angive et loft for denne app eller afbryde forbindelsen. RimWorldAI gemmer kun din login-token i RWAI-mappen på denne computer.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI kører Claude Code-programmet, du selv har installeret og logget ind på; det læser eller gemmer aldrig dine Claude-adgangsoplysninger. Din brug er dækket af Anthropics forbrugervilkår og anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning er én tur mod din plans grænser, som visest af /usage i Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Fortsæt med ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Start AI-serveren, og log ind her.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>AI-serveren kører ikke.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Venter på browseren...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Log ind for at bruge din ChatGPT-abonnement.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Logget ind som {0}, men ChatGPT tillod ikke denne mod at bruge dit abonnement. Log ind igen og tillad det.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Logget ind som {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>ikke logget ind</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>ChatGPT-model:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Hvilken ChatGPT-model der svarer. Listen kommer fra din ChatGPT-konto; den første bruges, indtil du vælger en anden.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Indlæser dine modeller...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Bruger ChatGPT-abonnement</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} anmodninger, {1} tokens i denne session</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Administrer brug</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Log ud</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Brugsgrænse nået</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT tager ikke imod anmodninger lige nu: {0}. Minder venter, og kunstbeskrivelser forbliver som de er, indtil den gør.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Login blev ikke gennemført: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Brug min plan, mens jeg spiller:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Kolonisters minder sorteres, mens de sover, hvilket sender en anmodning af sig selv uden at spørge dig hver gang. Når dette er slået til, bruger disse anmodninger din ChatGPT-plan, mens du spiller. Når det er slået fra, sendes kun de kunstbeskrivelser, du åbner, og minder venter, indtil du skifter tilbage til modellen på denne computer eller slår dette til.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Avanceret</RWAI_Advanced>
     <RWAI_Endpoint>Forbindelse:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Rør (automatisk)</RWAI_EndpointPipe>

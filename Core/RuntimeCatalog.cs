@@ -37,7 +37,7 @@ public static class RuntimeCatalog
 
     public static readonly ReleaseAsset Llamafile = new(
         LlamafileRepo,
-        new Regex(@"^llamafile-\d+\.\d+\.\d+", RegexOptions.CultureInvariant, RegexTimeout),
+        new Regex(@"^llamafile-\d+\.\d+\.\d+$", RegexOptions.CultureInvariant, RegexTimeout),
         OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile",
         370_000_000);
 

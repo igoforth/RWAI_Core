@@ -57,12 +57,25 @@ internal sealed class FakeRpcServer : IAsyncDisposable
 
     public static string Json<T>(T value) => JsonSerializer.Serialize(value);
 
+    // The provider status the way the server reports it for the launched llamafile.
+    public static object ProviderStatus(bool ready) => new
+    {
+        name = "local", ready, account = "local", model = "models/m.gguf", requests = 3, tokens_in = 120L, tokens_out = 45L,
+        limit = "ok", limit_detail = "", last_error = "", needs_login = false,
+    };
+
     // Answers hello/ping/shutdown the way the real server does; art_description echoes with a fixed title.
     public static Task<string> Standard(Received request, bool ready = true) => Task.FromResult(request.Method switch
     {
-        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini", provider = "local" }),
-        "ping" => Json(new { ready }),
+        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini", provider = "local", provider_status = ProviderStatus(ready) }),
+        "ping" => Json(new { ready, provider_status = ProviderStatus(ready) }),
         "shutdown" => "{}",
+        "provider_status" => Json(ProviderStatus(ready)),
+        "provider_login" => Json(new { login_id = "login-1", url = "https://auth.example/authorize?state=x" }),
+        "provider_login_status" => Json(new { state = request.Params!.Value.GetProperty("login_id").GetString() == "login-1" ? "done" : "failed", error = "", provider_status = ProviderStatus(ready) }),
+        "provider_login_cancel" => "{}",
+        "provider_logout" => Json(new { revoked = true }),
+        "provider_models" => Json(new { models = new[] { new { slug = "gpt-a", display_name = "A" }, new { slug = "gpt-b", display_name = "B" } } }),
         "art_description" => Json(new
         {
             thing_hash = request.Params!.Value.GetProperty("thing_hash").GetInt32(),

@@ -1,0 +1,166 @@
+using UnityEngine;
+using Verse;
+
+namespace AICore;
+
+// The ChatGPT sign-in as the Runtime card drives it: start it on the server, open the page the server names in
+// the browser, poll until the browser came back, and keep the account's model list. Everything runs on the thread
+// pool against the live transport; the card reads the fields each frame under the lock.
+public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
+{
+    private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
+    private readonly Lock gate = new();
+    private string? loginId;
+    // Each sign-in attempt gets a number; a poll loop stops once a newer attempt or a cancel moved it on.
+    private int attempt;
+
+    public enum Phase
+    {
+        Idle,
+        Starting,
+        WaitingForBrowser,
+        Failed,
+    }
+
+    public Phase Current { get; private set; }
+
+    // What went wrong with the last sign-in, sign-out or model request, for the card.
+    public string Error { get; private set; } = "";
+
+    public IReadOnlyList<ProviderModelWire>? Models { get; private set; }
+
+    // The last status the heartbeat brought, or null while no server is up.
+    public ProviderStatusWire? Status => transport()?.Provider;
+
+    public bool SignedIn => Status is { NeedsLogin: false, Account.Length: > 0 };
+
+    public void BeginSignIn()
+    {
+        lock (gate)
+        {
+            if (Current is Phase.Starting or Phase.WaitingForBrowser) return;
+            Current = Phase.Starting;
+            Error = "";
+            var mine = ++attempt;
+            _ = Task.Run(() => SignInAsync(mine), CancellationToken.None);
+        }
+    }
+
+    public void CancelSignIn()
+    {
+        string? id;
+        lock (gate)
+        {
+            if (Current is not (Phase.Starting or Phase.WaitingForBrowser)) return;
+            id = loginId;
+            attempt++;
+            Finish(Phase.Idle, "");
+        }
+        if (id is not null)
+            _ = Task.Run(async () => await Attempt(t => t.ProviderLoginCancelAsync(id, Token())).ConfigureAwait(false), CancellationToken.None);
+    }
+
+    public void SignOut()
+    {
+        lock (gate) Models = null;
+        _ = Task.Run(async () => await Attempt(t => t.ProviderLogoutAsync(Token())).ConfigureAwait(false), CancellationToken.None);
+    }
+
+    public void RefreshModels()
+    {
+        _ = Task.Run(async () =>
+        {
+            var models = await Attempt(t => t.ProviderModelsAsync(Token())).ConfigureAwait(false);
+            if (models is null) return;
+            lock (gate) Models = models.Models;
+        }, CancellationToken.None);
+    }
+
+    // The settings page is being left; a sign-in that is still waiting keeps polling, nothing else to drop.
+    public void Forget()
+    {
+        lock (gate) Models = null;
+    }
+
+    private async Task SignInAsync(int mine)
+    {
+        var started = await Attempt(t => t.ProviderLoginAsync(Token())).ConfigureAwait(false);
+        lock (gate)
+        {
+            if (mine != attempt) return;
+            if (started is null)
+            {
+                Finish(Phase.Failed, Error);
+                return;
+            }
+            loginId = started.LoginId;
+            Current = Phase.WaitingForBrowser;
+        }
+        await GameThread.Perform(() => Application.OpenURL(started.BrowserLink)).ConfigureAwait(false);
+        while (true)
+        {
+            await Task.Delay(PollInterval, CancellationToken.None).ConfigureAwait(false);
+            lock (gate)
+            {
+                if (mine != attempt) return;
+            }
+            var polled = await Attempt(t => t.ProviderLoginStatusAsync(started.LoginId, Token())).ConfigureAwait(false);
+            lock (gate)
+            {
+                if (mine != attempt) return;
+                if (polled is null)
+                {
+                    Finish(Phase.Failed, Error);
+                    return;
+                }
+                switch (polled.State)
+                {
+                    case "pending":
+                        continue;
+                    case "done":
+                        Finish(Phase.Idle, "");
+                        break;
+                    case "cancelled":
+                        Finish(Phase.Idle, "");
+                        return;
+                    default:
+                        Finish(Phase.Failed, polled.Error);
+                        return;
+                }
+            }
+            RefreshModels();
+            return;
+        }
+    }
+
+    private void Finish(Phase phase, string error)
+    {
+        Current = phase;
+        Error = error;
+        loginId = null;
+    }
+
+    private static CancellationToken Token() => new CancellationTokenSource(RequestTimeout).Token;
+
+    // One request on the live transport; a missing server or a failed request becomes Error and null.
+    private async Task<T?> Attempt<T>(Func<JsonRpcTransport, Task<T>> request) where T : class
+    {
+        var live = transport();
+        if (live is null || !live.IsConnected)
+        {
+            lock (gate) Error = "RWAI_ProviderServerNotRunning".Translate();
+            return null;
+        }
+        try
+        {
+            return await request(live).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is JsonRpcException or IOException or InvalidOperationException or OperationCanceledException)
+        {
+            LogTool.Warning($"ChatGPT account request failed: {ex.Message}");
+            lock (gate) Error = ex.Message;
+            return null;
+        }
+    }
+}

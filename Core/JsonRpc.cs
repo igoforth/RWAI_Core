@@ -318,9 +318,39 @@ public sealed record CancelParams(long Id);
 
 public sealed record HelloParams(int ProtocolVersion, string ClientVersion);
 
-public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider);
+public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider, ProviderStatusWire? ProviderStatus);
 
-public sealed record PingResult(bool Ready);
+public sealed record PingResult(bool Ready, ProviderStatusWire? ProviderStatus);
+
+// The provider's account and usage as the server reports it on hello, ping and provider_status: Account is the
+// signed-in account's label ("local" for the launched llamafile, empty while signed out), NeedsLogin says the
+// player has to sign in first, Limit is ok, app_cap, plan_cap or unavailable.
+public sealed record ProviderStatusWire(
+    string Name,
+    bool Ready,
+    string Account,
+    string Model,
+    int Requests,
+    long TokensIn,
+    long TokensOut,
+    string Limit,
+    string LimitDetail,
+    string LastError,
+    bool NeedsLogin);
+
+// BrowserLink is the authorization page the player opens; the server names it "url".
+public sealed record ProviderLoginResult(string LoginId, [property: JsonPropertyName("url")] string BrowserLink);
+
+public sealed record LoginIdParams(string LoginId);
+
+// State is pending, done, failed or cancelled.
+public sealed record ProviderLoginStatusResult(string State, string Error, ProviderStatusWire? ProviderStatus);
+
+public sealed record ProviderLogoutResult(bool Revoked);
+
+public sealed record ProviderModelWire(string Slug, string DisplayName);
+
+public sealed record ProviderModelsResult(IReadOnlyList<ProviderModelWire> Models);
 
 public sealed record EmptyResult;
 
@@ -356,4 +386,10 @@ public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyL
 [JsonSerializable(typeof(ArtDescriptionWireResult))]
 [JsonSerializable(typeof(ConsolidateParams))]
 [JsonSerializable(typeof(ConsolidateWireResult))]
+[JsonSerializable(typeof(ProviderStatusWire))]
+[JsonSerializable(typeof(ProviderLoginResult))]
+[JsonSerializable(typeof(LoginIdParams))]
+[JsonSerializable(typeof(ProviderLoginStatusResult))]
+[JsonSerializable(typeof(ProviderLogoutResult))]
+[JsonSerializable(typeof(ProviderModelsResult))]
 public sealed partial class RpcJsonContext : JsonSerializerContext;

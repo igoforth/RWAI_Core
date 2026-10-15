@@ -14,6 +14,9 @@ Enable automatic updates to effortlessly keep your AI in tip-top shape, ensuring
 Happy storytelling and may your colony thrive!</RWAI_Welcome>
 
     <RWAI_AutoUpdate>Check for Updates Automatically:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Include test versions:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Test versions of the AI server come out before a release is ready for everyone and may have problems. Leave this off unless you want to help test. Turning it off later keeps the version you have until a regular release is newer.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(test version)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Include AI memory in saves:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Record colony events:</RWAI_RecordEvents>
 
@@ -47,6 +50,50 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_RuntimeFiles>Server {0}, {1} of files at {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>No runtime files yet. They are installed to {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>More RimWorldAI mods appear here when installed.</RWAI_MoreModsHint>
+
+    <RWAI_Provider>Answers come from:</RWAI_Provider>
+    <RWAI_ProviderLocal>This computer</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>Where the AI answers come from. "This computer" runs a model that RimWorldAI downloads, and nothing leaves your machine. "ChatGPT" sends the requests to OpenAI and uses the ChatGPT plan you already pay for: you sign in once in your browser, and on chatgpt.com you can see what this mod used, set a limit for it, or disconnect it. Requests go out only when there is something to answer, so a quiet colony costs nothing.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>ChatGPT plan</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Claude plan</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Use your own {0} for RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI can send its requests to {0} instead of the model on your computer. Requests count against the plan you already pay for; the mod charges nothing for this and never sees your account password.
+
+What leaves your computer:
+- Art descriptions: the kind of item, its material and quality, and the game's own title and description for it.
+- Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
+
+What never leaves your computer: your save files, the record of events kept on this computer, item ids, your account identity, and anything from other mods.
+
+Memories are sorted while colonists sleep, so RimWorldAI sends requests on its own while you play, without a prompt each time. Tick the box below to allow that; leave it clear and only art descriptions you open are sent.
+
+{1}
+
+{2} can change these terms. When RimWorldAI adapts to a change, it shows this notice again before using your plan.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Let RimWorldAI use my plan while I play, without asking each time</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>Signing in uses OpenAI's own page in your browser. Your use is covered by OpenAI's Sign in with ChatGPT Terms and the ChatGPT terms; usage shows under Settings &gt; Usage on chatgpt.com, where you can also set a cap for this app or disconnect it. RimWorldAI keeps the sign-in token only in the RWAI folder on this computer.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs the Claude Code program you installed and signed in to yourself; it never reads or stores your Claude credentials. Your use is covered by Anthropic's Consumer Terms and Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits, which /usage in Claude Code shows.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Continue with ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Start the AI server, then sign in here.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>The AI server is not running.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Waiting for the browser...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Sign in to use your ChatGPT plan.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Signed in as {0}, but ChatGPT did not allow this mod to use your plan. Sign in again and allow it.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Signed in as {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>not signed in</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>ChatGPT model:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Which ChatGPT model answers. The list comes from your ChatGPT account; the first one is used until you pick another.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Loading your models...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Using ChatGPT plan</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} requests, {1} tokens this session</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Manage usage</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Sign out</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Usage limit reached</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT is not taking requests right now: {0}. Memories wait, and art descriptions stay as they are, until it does.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>Sign-in did not finish: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Use my plan while I play:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Colonists' memories are sorted while they sleep, which sends a request on its own without asking you each time. With this on, those requests use your ChatGPT plan as you play. With it off, only the art descriptions you open are sent, and memories wait until you switch back to the model on this computer or turn this on.</RWAI_AllowBackgroundInfo>
 
     <RWAI_Advanced>Advanced</RWAI_Advanced>
     <RWAI_Endpoint>Connection:</RWAI_Endpoint>

@@ -154,4 +154,41 @@ public class JsonRpcTransportTests
         Assert.Equal(9, art.ThingHash);
         Assert.Equal("Named", art.Title);
     }
+
+    [Fact]
+    public async Task The_handshake_and_the_heartbeat_bring_the_provider_status()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        var seen = new List<ProviderStatusWire>();
+        transport.ProviderChanged = status => { lock (seen) seen.Add(status); };
+
+        await transport.ConnectAsync(CancellationToken.None);
+        var provider = transport.Provider;
+        Assert.NotNull(provider);
+        Assert.Equal(("local", "local", "models/m.gguf", 3, 120L, 45L, "ok", false), (provider.Name, provider.Account, provider.Model, provider.Requests, provider.TokensIn, provider.TokensOut, provider.Limit, provider.NeedsLogin));
+        Assert.Equal("local", transport.Server!.ProviderStatus!.Name);
+        await Task.Delay(400);
+        lock (seen) Assert.True(seen.Count >= 2, "the heartbeat republishes the status");
+    }
+
+    [Fact]
+    public async Task The_account_methods_round_trip()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+
+        var login = await transport.ProviderLoginAsync(CancellationToken.None);
+        Assert.Equal(("login-1", "https://auth.example/authorize?state=x"), (login.LoginId, login.BrowserLink));
+        var polled = await transport.ProviderLoginStatusAsync("login-1", CancellationToken.None);
+        Assert.Equal("done", polled.State);
+        Assert.Equal("failed", (await transport.ProviderLoginStatusAsync("other", CancellationToken.None)).State);
+        _ = await transport.ProviderLoginCancelAsync("login-1", CancellationToken.None);
+        Assert.True((await transport.ProviderLogoutAsync(CancellationToken.None)).Revoked);
+        var models = await transport.ProviderModelsAsync(CancellationToken.None);
+        Assert.Equal(["gpt-a", "gpt-b"], models.Models.Select(m => m.Slug));
+        Assert.Equal("local", (await transport.ProviderStatusAsync(CancellationToken.None)).Name);
+        Assert.Contains(server.Requests, r => r.Method == "provider_login_status" && r.Params!.Value.GetProperty("login_id").GetString() == "login-1");
+    }
 }

@@ -69,7 +69,7 @@ public class RuntimeCatalogTests
 
     [Theory]
     [InlineData("llamafile-0.8.13", true)]
-    [InlineData("llamafile-0.8.13.zip", true)]      // prefix match, like re.match in bootstrap.py; first asset wins
+    [InlineData("llamafile-0.8.13.zip", false)]     // the bare binary only; the .zip and -thin variants are not it
     [InlineData("llamafile-bench-0.8.13", false)]
     [InlineData("llamafiler-0.8.13", false)]
     [InlineData("zipalign-0.8.13", false)]

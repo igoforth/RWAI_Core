@@ -12,6 +12,9 @@ Habilita las actualizaciones automáticas para mantener tu IA en perfecto estado
 
 ¡Feliz narración y que tu colonia prospere!</RWAI_Welcome>
     <RWAI_AutoUpdate>Buscar actualizaciones automáticamente.</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>Incluir versiones de prueba:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>Las versiones de prueba del servidor de IA salen antes de que el lanzamiento esté listo para todos y pueden tener problemas. Mantén esto desactivado a menos que quieras ayudar a realizar pruebas. Desactivarlo más tarde mantendrá la versión que tienes hasta que un lanzamiento regular sea más reciente.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(versión de prueba)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Incluir memoria de IA en las partidas guardadas:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Registrar eventos de la colonia:</RWAI_RecordEvents>
     <RWAI_ModelSize>Tamaño de la IA:</RWAI_ModelSize>
@@ -41,6 +44,49 @@ Habilita las actualizaciones automáticas para mantener tu IA en perfecto estado
     <RWAI_RuntimeFiles>Servidor {0}, {1} de archivos en {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Aún no hay archivos de tiempo de ejecución. Se instalan en {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Aquí aparecerán más mods de RimWorldAI cuando se instalen.</RWAI_MoreModsHint>
+    <RWAI_Provider>Las respuestas vienen de:</RWAI_Provider>
+    <RWAI_ProviderLocal>Esta computadora</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>De dónde vienen las respuestas de la IA. "Esta computadora" ejecuta un modelo que RimWorldAI descarga y nada sale de tu equipo. "ChatGPT" envía las solicitudes a OpenAI y usa el plan de ChatGPT que ya pagas: inicias sesión una vez en tu navegador y en chatgpt.com puedes ver lo que usó este mod, establecer un límite o desconectarlo. Las solicitudes solo se envían cuando hay algo que responder, por lo que una colonia tranquila no cuesta nada.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>Plan de ChatGPT</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>Plan de Claude</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>Usa tu propio {0} para RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>RimWorldAI puede enviar sus solicitudes a {0} en lugar del modelo en tu computadora. Las solicitudes cuentan para el plan que ya pagas; el mod no cobra nada por esto y nunca ve la contraseña de tu cuenta.
+
+Lo que sale de tu computadora:
+- Descripciones de arte: el tipo de objeto, su material y calidad, y el título y la descripción del propio juego para él.
+- Recuerdos de colonos: el nombre del colono, edad, género, rasgos y estado de ánimo; los eventos que vivieron (cartas y mensajes, muertes, heridas, colapsos mentales, incursiones y otros incidentes, relatos, conversaciones y pensamientos intensos, con los nombres de los otros colonos involucrados); y sus recuerdos anteriores.
+
+Lo que nunca sale de tu computadora: tus archivos de guardado, el registro de eventos guardado en esta computadora, las ID de los objetos, la identidad de tu cuenta y cualquier cosa de otros mods.
+
+Los recuerdos se clasifican mientras los colonos duermen, por lo que RimWorldAI envía solicitudes por su cuenta mientras juegas, sin una confirmación cada vez. Marca la casilla de abajo para permitirlo; déjala vacía y solo se enviarán las descripciones de arte que abras.
+
+{1}
+
+{2} puede cambiar estos términos. Cuando RimWorldAI se adapte a un cambio, volverá a mostrar este aviso antes de usar tu plan.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>Permite que RimWorldAI use mi plan mientras juego, sin preguntar cada vez</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>El inicio de sesión usa la página propia de OpenAI en tu navegador. Tu uso está cubierto por los Términos de inicio de sesión con ChatGPT de OpenAI y los Términos de ChatGPT; el uso se muestra en Configuración &gt; Uso en chatgpt.com, donde también puedes establecer un límite para esta aplicación o desconectarla. RimWorldAI guarda el token de inicio de sesión solo en la carpeta RWAI de esta computadora.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI ejecuta el programa Claude Code que instalaste e iniciaste sesión tú mismo; nunca lee ni almacena tus credenciales de Claude. Tu uso está cubierto por los Términos del Consumidor y la Política de Uso de Anthropic. Los términos de Anthropic te permiten desactivar el entrenamiento con tus conversaciones en la configuración de Claude. Cada solicitud cuenta como un turno en los límites de tu plan, los cuales se muestran mediante /usage en Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>Continuar con ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>Inicia el servidor de IA y luego inicia sesión aquí.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>El servidor de IA no se está ejecutando.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>Esperando al navegador...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>Inicia sesión para usar tu plan de ChatGPT.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>Iniciaste sesión como {0}, pero ChatGPT no permitió que este mod usara tu plan. Vuelve a iniciar sesión y permítelo.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>Sesión iniciada como {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>sesión no iniciada</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>Modelo de ChatGPT:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>Qué modelo de ChatGPT responde. La lista proviene de tu cuenta de ChatGPT; el primero se usa hasta que elijas otro.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>Cargando tus modelos...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>Usando el plan de ChatGPT</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} solicitudes, {1} fichas esta sesión</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>Administrar uso</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>Cerrar sesión</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>Límite de uso alcanzado</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>ChatGPT no está aceptando solicitudes en este momento: {0}. Las memorias esperan y las descripciones del arte se quedan como están hasta que vuelva a hacerlo.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>El inicio de sesión no finalizó: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>Usar mi plan mientras juego:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>Los recuerdos de los colonos se ordenan mientras duermen, lo que envía una solicitud por su cuenta sin preguntarte cada vez. Con esto activado, esas solicitudes usan tu plan de ChatGPT mientras juegas. Con esto desactivado, solo se envían las descripciones de arte que abres, y los recuerdos esperan hasta que vuelvas a cambiar al modelo en esta computadora o actives esto.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>Avanzado</RWAI_Advanced>
     <RWAI_Endpoint>Conexión:</RWAI_Endpoint>
     <RWAI_EndpointPipe>Tubería (automática)</RWAI_EndpointPipe>

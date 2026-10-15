@@ -12,6 +12,9 @@
 
 سرد قصص سعيد وليزدهر مستعمرك!</RWAI_Welcome>
     <RWAI_AutoUpdate>التحقق من التحديثات تلقائيًا:</RWAI_AutoUpdate>
+    <RWAI_IncludePrereleases>تضمين الإصدارات التجريبية:</RWAI_IncludePrereleases>
+    <RWAI_IncludePrereleasesInfo>تخرج الإصدارات التجريبية من خادم الذكاء الاصطناعي قبل أن يصبح الإصدار جاهزاً للجميع، وقد تحتوي على مشاكل. اترك هذا الخيار معطلاً ما لم تكن ترغب في المساعدة في الاختبار. إيقاف تشغيله لاحقاً يحتفظ بالإصدار الذي لديك حتى يصبح الإصدار العادي أحدث.</RWAI_IncludePrereleasesInfo>
+    <RWAI_TestVersion>(نسخة تجريبية)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>تضمين ذاكرة الذكاء الاصطناعي في عمليات الحفظ:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>تسجيل أحداث المستعمرة:</RWAI_RecordEvents>
     <RWAI_ModelSize>حجم الذكاء الاصطناعي:</RWAI_ModelSize>
@@ -41,6 +44,49 @@
     <RWAI_RuntimeFiles>الخادم {0}، {1} من الملفات في {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>لا توجد ملفات تشغيل حتى الآن. يتم تثبيتها في {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>ستظهر المزيد من تعديلات RimWorldAI هنا عند تثبيتها.</RWAI_MoreModsHint>
+    <RWAI_Provider>تأتي الإجابات من:</RWAI_Provider>
+    <RWAI_ProviderLocal>هذا الكمبيوتر</RWAI_ProviderLocal>
+    <RWAI_ProviderInfo>مصدر إجابات الذكاء الاصطناعي. يقدم "هذا الكمبيوتر" نموذجًا يقوم RimWorldAI بتنزيله، ولا يغادر أي شيء جهازك. بينما يرسل "ChatGPT" الطلبات إلى OpenAI ويستخدم خطة ChatGPT التي تدفع ثمنها بالفعل: تسجل الدخول مرة واحدة في متصفحك، وعلى موقع chatgpt.com يمكنك رؤية ما استخدمه هذا المود، أو وضع حد له، أو قطعه. يتم إرسال الطلبات فقط عندما يكون هناك شيء للإجابة عليه، لذا فإن مستعمرة هادئة لا تكلف شيئًا.</RWAI_ProviderInfo>
+    <RWAI_ProviderPlanChatGpt>خطة ChatGPT</RWAI_ProviderPlanChatGpt>
+    <RWAI_ProviderPlanClaude>مخطط كلود</RWAI_ProviderPlanClaude>
+    <RWAI_ProviderNoticeTitle>استخدم {0} الخاص بك لـ RimWorldAI</RWAI_ProviderNoticeTitle>
+    <RWAI_ProviderNoticeBody>يمكن لـ RimWorldAI إرسال طلباته إلى {0} بدلاً من النموذج الموجود على جهازك. تُحسب الطلبات من ضمن الخطة التي تدفع ثمنها بالفعل؛ لا يفرض التعديل أي رسوم على ذلك ولا يطلع مطلقاً على كلمة مرور حسابك.
+
+ما يغادر جهازك:
+- أوصاف الأعمال الفنية: نوع العنصر ومادته وجودته، بالإضافة إلى عنوان اللعبة نفسه ووصفها له.
+- ذكريات الاستعماريين: اسم الاستعماري وعمره وجنسه وسماته ومزاجه؛ الأحداث التي عاشها (الرسائل والاشعارات، الوفيات، الإصابات، الانهيارات النفسية، الغارات والحوادث الأخرى، الحكايات، المحادثات والأفكار القوية، مع أسماء الاستعماريين الآخرين المشاركين)؛ وذكرياتهم السابقة.
+
+ما لا يغادر جهازك أبداً: ملفات الحفظ الخاصة بك، وسجل الأحداث المحفوظ على هذا الجهاز، ومُعرِّفات العناصر، وهويتك في الحساب، وأي شيء من التعديلات الأخرى.
+
+تُفرز الذكريات أثناء نوم الاستعماريين، لذا يرسل RimWorldAI الطلبات تلقائياً أثناء لعبك، دون الحاجة إلى مطالبة في كل مرة. ضع علامة في المربع أدناه للسماح بذلك؛ اتركه فارغاً وسيتم إرسال أوصاف الأعمال الفنية التي تفتحها فقط.
+
+{1}
+
+يمكن لـ {2} تغيير هذه الشروط. عندما يتكيف RimWorldAI مع أي تغيير، فإنه يعرض هذا الإشعار مرة أخرى قبل استخدام خطتك.</RWAI_ProviderNoticeBody>
+    <RWAI_ProviderNoticeConsent>دع RimWorldAI يستخدم خطتي أثناء اللعب، دون السؤال في كل مرة</RWAI_ProviderNoticeConsent>
+    <RWAI_ProviderTermsChatGpt>تستعين عملية تسجيل الدخول بصفحة OpenAI الخاصة في متصفحك. يرجع استخدامك لشروط تسجيل الدخول عبر ChatGPT وشروط ChatGPT الخاضعة لـ OpenAI؛ وتظهر نسبة الاستخدام ضمن الإعدادات &gt; الاستخدام على chatgpt.com، حيث يمكنك أيضًا وضع حد أقصى لهذا التطبيق أو فصله. يحتفظ RimWorldAI برمز تسجيل الدخول فقط في مجلد RWAI على هذا الكمبيوتر.</RWAI_ProviderTermsChatGpt>
+    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل برنامج Claude Code الذي قمت بتثبيته وتسجيل الدخول إليه بنفسك؛ وهو لا يقرأ أو يخزن بيانات اعتماد Claude الخاصة بك مطلقًا. استخدامك مغطى بشروط المستهلك وسياسة الاستخدام الخاصة بـ Anthropic. تتيح لك شروط Anthropic إلغاء الاشتراك من تدريب النموذج على محادثاتك من خلال إعدادات Claude الخاصة بك. كل طلب يمثل دورة واحدة تحسب من حدود خطتك، والتي يعرضها الأمر /usage في Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ContinueWithChatGpt>المتابعة باستخدام ChatGPT</RWAI_ContinueWithChatGpt>
+    <RWAI_ProviderStartServer>قم بتشغيل خادم الذكاء الاصطناعي، ثم قم بتسجيل الدخول هنا.</RWAI_ProviderStartServer>
+    <RWAI_ProviderServerNotRunning>خادم الذكاء الاصطناعي لا يعمل.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderWaitingForBrowser>في انتظار المتصفح...</RWAI_ProviderWaitingForBrowser>
+    <RWAI_ProviderSignIn>سجّل الدخول لاستخدام خطة ChatGPT الخاصة بك.</RWAI_ProviderSignIn>
+    <RWAI_ProviderPlanNotGranted>تم تسجيل الدخول باسم {0}، لكن ChatGPT لم يسمح لهذا النمط (mod) باستخدام خطتك. يرجى تسجيل الدخول مرة أخرى والسماح بذلك.</RWAI_ProviderPlanNotGranted>
+    <RWAI_ProviderSignedIn>تم تسجيل الدخول باسم {0}</RWAI_ProviderSignedIn>
+    <RWAI_ProviderNotSignedIn>لم يتم تسجيل الدخول</RWAI_ProviderNotSignedIn>
+    <RWAI_RuntimeStatusChatGpt>ChatGPT، {0}</RWAI_RuntimeStatusChatGpt>
+    <RWAI_ProviderModel>نموذج ChatGPT:</RWAI_ProviderModel>
+    <RWAI_ProviderModelInfo>أي نموذج لـ ChatGPT يجيب. تظهر القائمة من حساب ChatGPT الخاص بك؛ ويُستخدم النموذج الأول حتى تختار نموذجًا آخر.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelsLoading>جاري تحميل نماذجك...</RWAI_ProviderModelsLoading>
+    <RWAI_ProviderUsingPlan>باستخدام خطة ChatGPT</RWAI_ProviderUsingPlan>
+    <RWAI_ProviderUsage>{0} من الطلبات، {1} من الرموز في هذه الجلسة</RWAI_ProviderUsage>
+    <RWAI_ProviderManageUsage>إدارة الاستخدام</RWAI_ProviderManageUsage>
+    <RWAI_ProviderSignOut>تسجيل الخروج</RWAI_ProviderSignOut>
+    <RWAI_ProviderLimited>تم الوصول إلى حد الاستخدام</RWAI_ProviderLimited>
+    <RWAI_ProviderLimitDetail>لا يستقبل ChatGPT الطلبات حالياً: {0}. ستنتظر الذكريات، وستبقى أوصاف الفن كما هي، حتى يعود للعمل.</RWAI_ProviderLimitDetail>
+    <RWAI_ProviderFailed>لم تكتمل عملية تسجيل الدخول: {0}</RWAI_ProviderFailed>
+    <RWAI_AllowBackground>استخدم خطتي أثناء اللعب:</RWAI_AllowBackground>
+    <RWAI_AllowBackgroundInfo>يتم فرز ذكريات المستعمرين أثناء نومهم، مما يرسل طلباً من تلقاء نفسه دون سؤالك في كل مرة. عند تفعيل هذا الخيار، تستهلك تلك الطلبات من خطة ChatGPT الخاصة بك أثناء اللعب. عند إيقاف تشغيله، يتم إرسال وصف الفنون التي تفتحها فقط، وتنتظر الذكريات حتى تعود إلى النموذج الموجود على هذا الكمبيوتر أو تقوم بتفعيل هذا الخيار.</RWAI_AllowBackgroundInfo>
     <RWAI_Advanced>متقدم</RWAI_Advanced>
     <RWAI_Endpoint>الاتصال:</RWAI_Endpoint>
     <RWAI_EndpointPipe>أنبوب (تلقائي)</RWAI_EndpointPipe>
