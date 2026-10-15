@@ -129,6 +129,8 @@ Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá po�
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Který model ChatGPT odpovídá. Seznam pochází z vašeho účtu ChatGPT; první se používá, dokud nevyberete jiný.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Výchozí ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Výchozí ({0}; {1} pro vzpomínky)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Načítání vašich modelů...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Použití plánu ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} požadavků, {1} žetonů za tuto relaci</RWAI_ProviderUsage>

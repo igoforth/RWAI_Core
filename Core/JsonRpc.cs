@@ -342,7 +342,9 @@ public sealed record ProviderStatusWire(
     string Limit,
     string LimitDetail,
     string LastError,
-    bool NeedsLogin);
+    bool NeedsLogin,
+    // the job preferences in force on a hosted provider (request name -> model), empty when the player picked a model
+    IReadOnlyDictionary<string, string>? PreferredModels = null);
 
 // BrowserLink is the authorization page the player opens; the server names it "url".
 public sealed record ProviderLoginResult(string LoginId, [property: JsonPropertyName("url")] string BrowserLink);

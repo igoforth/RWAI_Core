@@ -129,6 +129,8 @@ Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää p
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT-malli:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Mikä ChatGPT-malli vastaa. Lista tulee ChatGPT-tililtäsi; ensimmäistä käytetään, kunnes valitset toisen.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Oletus ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Oletus ({0}; {1} muistoille)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Ladataan malleja...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Käyttää ChatGPT-tilausta</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} pyyntöä, {1} rahaketta tässä istunnossa</RWAI_ProviderUsage>

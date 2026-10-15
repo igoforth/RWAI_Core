@@ -242,9 +242,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     {
         var label = "RWAI_ProviderModel".Translate();
         var models = account.Models;
-        var current = status.Model.Length > 0 ? status.Model : settings.ProviderModel;
-        var shown = models?.FirstOrDefault(m => string.Equals(m.Slug, current, StringComparison.Ordinal))?.DisplayName
-            ?? (current.Length > 0 ? current : "RWAI_ProviderModelsLoading".Translate().ToString());
+        var shown = DefaultModelLabel(status, models);
         if (!PickerRow(listing, label, shown, "RWAI_ProviderModelInfo".Translate())) return;
         if (models is null || models.Count == 0)
         {
@@ -345,6 +343,17 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             key = typed;
         setup.Key = key;
         keyMask = new string('*', key.Length);
+    }
+
+    // What the picker shows: the picked model's name, or the default with the job that goes elsewhere named, in plain words.
+    private string DefaultModelLabel(ProviderStatusWire status, IReadOnlyList<ProviderModelWire>? models)
+    {
+        string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
+        if (settings.ProviderModel.Length > 0) return Name(settings.ProviderModel);
+        if (status.Model.Length == 0) return "RWAI_ProviderModelsLoading".Translate();
+        if (status.PreferredModels is { } preferred && preferred.TryGetValue("consolidate", out var memories) && !string.Equals(memories, status.Model, StringComparison.Ordinal))
+            return "RWAI_ProviderModelDefaultMemories".Translate(Name(status.Model), Name(memories));
+        return "RWAI_ProviderModelDefault".Translate(Name(status.Model));
     }
 
     private void DrawAccountError(Listing_Standard listing)

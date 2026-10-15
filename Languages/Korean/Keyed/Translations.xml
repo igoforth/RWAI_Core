@@ -129,6 +129,8 @@
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT 모델:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>답변에 사용할 ChatGPT 모델입니다. 이 목록은 귀하의 ChatGPT 계정에서 가져온 것이며, 다른 모델을 선택할 때까지 첫 번째 모델이 사용됩니다.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>기본값 ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>기본값({0}, 기억은 {1})</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>모델을 불러오는 중...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>ChatGPT 플랜 사용 중</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>이번 세션에서 {0}개 요청, {1}개 토큰 사용</RWAI_ProviderUsage>

@@ -168,6 +168,7 @@ public class JsonRpcTransportTests
         Assert.NotNull(provider);
         Assert.Equal(("local", "local", "models/m.gguf", 3, 120L, 45L, "ok", false), (provider.Name, provider.Account, provider.Model, provider.Requests, provider.TokensIn, provider.TokensOut, provider.Limit, provider.NeedsLogin));
         Assert.Equal("local", transport.Server!.ProviderStatus!.Name);
+        Assert.Equal("gpt-6-luna", provider.PreferredModels!["consolidate"]);
         await Task.Delay(400);
         lock (seen) Assert.True(seen.Count >= 2, "the heartbeat republishes the status");
     }

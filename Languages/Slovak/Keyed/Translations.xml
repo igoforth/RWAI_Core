@@ -129,6 +129,8 @@ Spomienky sa triedia, kým osadníci spia, takže RimWorldAI odosiela požiadavk
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Ktorý model ChatGPT odpovedá. Zoznam pochádza z vášho účtu ChatGPT; prvý sa použije, kým nevyberiete iný.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Predvolené ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Predvolené ({0}; {1} pre spomienky)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Načítavajú sa vaše modely...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Použiť plán ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} požiadaviek, {1} žetónov túto reláciu</RWAI_ProviderUsage>

@@ -129,6 +129,8 @@
     <RWAI_RuntimeStatusChatGpt>ChatGPT，{0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT 模型：</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>由哪一個 ChatGPT 模型回答。此列表來自您的 ChatGPT 帳號；在您選擇其他模型之前，將預設使用第一個。</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>預設 ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>預設 ({0}；記憶為 {1})</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>正在載入您的模型...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>使用 ChatGPT 方案</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>此會話共有 {0} 個請求，{1} 個 Token</RWAI_ProviderUsage>

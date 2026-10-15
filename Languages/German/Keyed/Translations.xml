@@ -129,6 +129,8 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen. Daher sendet Rim
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT-Modell:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Welches ChatGPT-Modell antwortet. Die Liste stammt aus Ihrem ChatGPT-Konto; das erste wird verwendet, bis Sie ein anderes auswählen.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} für Erinnerungen)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Deine Modelle werden geladen...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Nutzt ChatGPT-Abo</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} Anfragen, {1} Token in dieser Sitzung</RWAI_ProviderUsage>

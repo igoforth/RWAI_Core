@@ -129,6 +129,8 @@ I ricordi vengono riordinati mentre i coloni dormono, quindi RimWorldAI invia le
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Modello ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Quale modello di ChatGPT risponde. L'elenco proviene dal tuo account ChatGPT; il primo viene utilizzato finché non ne scegli un altro.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Predefinito ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Predefinito ({0}; {1} per i ricordi)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Caricamento dei modelli in corso...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Utilizzo del piano ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} richieste, {1} token in questa sessione</RWAI_ProviderUsage>

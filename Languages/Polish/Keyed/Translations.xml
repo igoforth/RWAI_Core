@@ -129,6 +129,8 @@ Wspomnienia są sortowane podczas snu kolonistów, więc RimWorldAI wysyła zapy
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Który model ChatGPT odpowiada. Lista pochodzi z Twojego konta ChatGPT; pierwszy z nich jest używany, dopóki nie wybierzesz innego.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Domyślnie ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Domyślnie ({0}; {1} dla wspomnień)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Wczytywanie modeli...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Korzysta z planu ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} żądań, {1} tokenów w tej sesji</RWAI_ProviderUsage>

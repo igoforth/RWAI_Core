@@ -129,6 +129,8 @@ Los recuerdos se clasifican mientras los colonos duermen, por lo que RimWorldAI 
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Modelo de ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Qué modelo de ChatGPT responde. La lista procede de tu cuenta de ChatGPT; el primero se usará hasta que elijas otro.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Predeterminado ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Predeterminado ({0}; {1} para recuerdos)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Cargando tus modelos...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Usando el plan de ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} solicitudes, {1} fichas esta sesión</RWAI_ProviderUsage>

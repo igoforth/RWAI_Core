@@ -129,6 +129,8 @@ Minnen sorteras medan kolonister sover, så RimWorldAI skickar förfrågningar p
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT-modell:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Vilken ChatGPT-modell som svarar. Listan hämtas från ditt ChatGPT-konto; den första används tills du väljer en annan.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} för minnen)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Laddar dina modeller...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Använder ChatGPT-prenumeration</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} förfrågningar, {1} token under denna session</RWAI_ProviderUsage>

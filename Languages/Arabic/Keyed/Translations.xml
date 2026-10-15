@@ -129,6 +129,8 @@
     <RWAI_RuntimeStatusChatGpt>ChatGPT، {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>نموذج ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>أي نموذج لـ ChatGPT يجيب. تظهر القائمة من حساب ChatGPT الخاص بك؛ ويُستخدم النموذج الأول حتى تختار نموذجًا آخر.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>الافتراضي ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>الافتراضي ({0}؛ {1} للذكريات)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>جاري تحميل نماذجك...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>باستخدام خطة ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} من الطلبات، {1} من الرموز في هذه الجلسة</RWAI_ProviderUsage>

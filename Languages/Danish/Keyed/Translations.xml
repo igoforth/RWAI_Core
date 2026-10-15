@@ -129,6 +129,8 @@ Minder sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger på 
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT-model:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Hvilken ChatGPT-model der svarer. Listen kommer fra din ChatGPT-konto; den første bruges, indtil du vælger en anden.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} for minder)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Indlæser dine modeller...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Bruger ChatGPT-abonnement</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} anmodninger, {1} tokens i denne session</RWAI_ProviderUsage>

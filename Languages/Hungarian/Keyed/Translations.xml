@@ -129,6 +129,8 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT modell:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Melyik ChatGPT modell válaszoljon. A lista a ChatGPT fiókodból származik; az első kerül felhasználásra, amíg nem választasz egy másikat.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Alapértelmezett ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Alapértelmezett ({0}; {1} az emlékekhez)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Modellek betöltése...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>ChatGPT csomag használatával</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} kérés, {1} zseton ebben a munkamenetben</RWAI_ProviderUsage>

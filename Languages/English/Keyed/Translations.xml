@@ -135,7 +135,9 @@ Memories are sorted while colonists sleep, so RimWorldAI sends requests on its o
     <RWAI_ProviderNotSignedIn>not signed in</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT model:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Which ChatGPT model answers. The list comes from your ChatGPT account; the first one is used until you pick another.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelInfo>Which ChatGPT model answers. The list comes from your ChatGPT account. Until you pick one, the first is used, and colonists' memories go to the faster model ChatGPT offers for that; a model you pick is used for everything.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Default ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Default ({0}; {1} for memories)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Loading your models...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Using ChatGPT plan</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} requests, {1} tokens this session</RWAI_ProviderUsage>

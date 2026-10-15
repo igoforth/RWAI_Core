@@ -129,6 +129,8 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT-model:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Welk ChatGPT-model antwoordt. De lijst is afkomstig uit je ChatGPT-account; het eerste model wordt gebruikt totdat je een ander kiest.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Standaard ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Standaard ({0}; {1} voor herinneringen)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Je modellen worden geladen...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Gebruikt ChatGPT-abonnement</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} verzoeken, {1} tokens deze sessie</RWAI_ProviderUsage>

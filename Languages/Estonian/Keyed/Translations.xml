@@ -129,6 +129,8 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI p
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>ChatGPT mudel:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Milline ChatGPT mudel vastab. Nimekiri pärineb sinu ChatGPT kontolt; esimest kasutatakse seni, kuni valid mõne teise.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Vaikimisi ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Vaikimisi ({0}; {1} mälestuste jaoks)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Mudelite laadimine...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>ChatGPT paketi kasutamine</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} päringut, selle sessiooni jooksul {1} märki</RWAI_ProviderUsage>

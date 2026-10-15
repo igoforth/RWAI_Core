@@ -129,6 +129,8 @@ As memórias são organizadas enquanto os colonos dormem, então o RimWorldAI en
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Modelo do ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Qual modelo do ChatGPT responde. A lista vem da sua conta do ChatGPT; o primeiro é usado até que você escolha outro.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Padrão ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Padrão ({0}; {1} para memórias)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Carregando seus modelos...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Usando o plano do ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} solicitações, {1} tokens nesta sessão</RWAI_ProviderUsage>

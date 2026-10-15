@@ -129,6 +129,8 @@ Les souvenirs sont triés pendant que les colons dorment, ainsi RimWorldAI envoi
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Modèle ChatGPT :</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Quel modèle ChatGPT répond. La liste provient de votre compte ChatGPT ; le premier est utilisé jusqu'à ce que vous en choisissiez un autre.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>Par défaut ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>Par défaut ({0} ; {1} pour les souvenirs)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Chargement de vos modèles...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Utiliser le forfait ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} requêtes, {1} jetons cette session</RWAI_ProviderUsage>

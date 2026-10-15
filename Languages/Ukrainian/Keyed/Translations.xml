@@ -129,6 +129,8 @@
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
     <RWAI_ProviderModel>Модель ChatGPT:</RWAI_ProviderModel>
     <RWAI_ProviderModelInfo>Яка модель ChatGPT відповідає. Список береться з вашого облікового запису ChatGPT; перша використовується, доки ви не виберете іншу.</RWAI_ProviderModelInfo>
+    <RWAI_ProviderModelDefault>За замовчуванням ({0})</RWAI_ProviderModelDefault>
+    <RWAI_ProviderModelDefaultMemories>За замовчуванням ({0}; {1} для спогадів)</RWAI_ProviderModelDefaultMemories>
     <RWAI_ProviderModelsLoading>Завантаження ваших моделей...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Використовує план ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} запитів, {1} токенів за цей сеанс</RWAI_ProviderUsage>

@@ -61,7 +61,7 @@ internal sealed class FakeRpcServer : IAsyncDisposable
     public static object ProviderStatus(bool ready) => new
     {
         name = "local", ready, account = "local", model = "models/m.gguf", requests = 3, tokens_in = 120L, tokens_out = 45L,
-        limit = "ok", limit_detail = "", last_error = "", needs_login = false,
+        limit = "ok", limit_detail = "", last_error = "", needs_login = false, preferred_models = new Dictionary<string, string>(StringComparer.Ordinal) { ["consolidate"] = "gpt-6-luna" },
     };
 
     // Answers hello/ping/shutdown the way the real server does; art_description echoes with a fixed title.
