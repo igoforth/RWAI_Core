@@ -4,36 +4,33 @@ public class RuntimeCatalogTests
 {
     private static readonly ModelSpec[] Tiers = [RuntimeCatalog.Mini, RuntimeCatalog.Small, RuntimeCatalog.Medium, RuntimeCatalog.Large];
 
-    // Sizes are passed as names: xunit reflects over attribute arguments before the game assembly
-    // resolver is installed, and AICoreSettings.ModelSize lives on a type that derives from Verse.ModSettings.
     [Theory]
-    [InlineData("LARGE", "gemma-4-26B_q4_0-it.gguf")]
-    [InlineData("MEDIUM", "Qwen3.5-9B-Q4_K_M.gguf")]
-    [InlineData("SMALL", "Qwen3.5-4B-Q4_K_M.gguf")]
-    [InlineData("MINI", "Qwen3.5-2B-Q4_K_M.gguf")]
-    [InlineData("CUSTOM", "Qwen3.5-2B-Q4_K_M.gguf")]
-    public void SelectModel_picks_the_same_file_on_both_hubs(string size, string expectedFile)
+    [InlineData(ModelSize.LARGE, "gemma-4-26B_q4_0-it.gguf")]
+    [InlineData(ModelSize.MEDIUM, "Qwen3.5-9B-Q4_K_M.gguf")]
+    [InlineData(ModelSize.SMALL, "Qwen3.5-4B-Q4_K_M.gguf")]
+    [InlineData(ModelSize.MINI, "Qwen3.5-2B-Q4_K_M.gguf")]
+    [InlineData(ModelSize.CUSTOM, "Qwen3.5-2B-Q4_K_M.gguf")]
+    public void SelectModel_picks_the_same_file_on_both_hubs(ModelSize size, string expectedFile)
     {
-        var modelSize = Enum.Parse<AICoreSettings.ModelSize>(size);
-        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(modelSize, useChineseDomains: false).FileName);
-        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(modelSize, useChineseDomains: true).FileName);
+        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(size, useChineseDomains: false).FileName);
+        Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(size, useChineseDomains: true).FileName);
     }
 
     [Theory]
-    [InlineData("LARGE", "gemma-4-26B_q4_0-it.gguf")]
-    [InlineData("MEDIUM", "Qwen3.5-9B-Q4_K_M.gguf")]
-    [InlineData("SMALL", "Qwen3.5-4B-Q4_K_M.gguf")]
-    [InlineData("MINI", "Qwen3.5-2B-Q4_K_M.gguf")]
-    [InlineData("CUSTOM", null)]
-    public void ModelFileFor_names_the_tier_file_and_leaves_custom_to_the_server(string size, string? expectedFile)
+    [InlineData(ModelSize.LARGE, "gemma-4-26B_q4_0-it.gguf")]
+    [InlineData(ModelSize.MEDIUM, "Qwen3.5-9B-Q4_K_M.gguf")]
+    [InlineData(ModelSize.SMALL, "Qwen3.5-4B-Q4_K_M.gguf")]
+    [InlineData(ModelSize.MINI, "Qwen3.5-2B-Q4_K_M.gguf")]
+    [InlineData(ModelSize.CUSTOM, null)]
+    public void ModelFileFor_names_the_tier_file_and_leaves_custom_to_the_server(ModelSize size, string? expectedFile)
     {
-        Assert.Equal(expectedFile, RuntimeCatalog.ModelFileFor(Enum.Parse<AICoreSettings.ModelSize>(size)));
+        Assert.Equal(expectedFile, RuntimeCatalog.ModelFileFor(size));
     }
 
     [Fact]
     public void Chinese_ui_languages_download_from_modelscope_and_others_from_huggingface()
     {
-        foreach (var size in Enum.GetValues<AICoreSettings.ModelSize>())
+        foreach (var size in Enum.GetValues<ModelSize>())
         {
             Assert.Equal("huggingface.co", RuntimeCatalog.SelectModel(size, useChineseDomains: false).Url.Host);
             Assert.Equal("modelscope.cn", RuntimeCatalog.SelectModel(size, useChineseDomains: true).Url.Host);
@@ -57,7 +54,7 @@ public class RuntimeCatalogTests
             Assert.True(Tiers[i].ExpectedBytes > Tiers[i - 1].ExpectedBytes, $"{Tiers[i].FileName} should be larger than {Tiers[i - 1].FileName}");
         Assert.All(Tiers, tier => Assert.EndsWith(".gguf", tier.FileName, StringComparison.Ordinal));
         Assert.All(Tiers, tier => Assert.DoesNotContain("mmproj", tier.FileName, StringComparison.OrdinalIgnoreCase));
-        Assert.Equal([AICoreSettings.ModelSize.MINI, AICoreSettings.ModelSize.SMALL, AICoreSettings.ModelSize.MEDIUM, AICoreSettings.ModelSize.LARGE], Tiers.Select(tier => tier.Size));
+        Assert.Equal([ModelSize.MINI, ModelSize.SMALL, ModelSize.MEDIUM, ModelSize.LARGE], Tiers.Select(tier => tier.Size));
     }
 
     [Theory]

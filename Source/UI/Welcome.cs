@@ -4,25 +4,25 @@ using Verse;
 namespace AICore;
 
 // What the welcome dialog hands back: the switch, the update preference and the tier to install.
-public sealed record FirstRunResult(bool Enabled, bool AutoUpdate, AICoreSettings.ModelSize ModelSize);
+public sealed record FirstRunResult(bool Enabled, bool AutoUpdate, ModelSize ModelSize);
 
 // The welcome dialog's state, free of any UI type. A saved tier this machine cannot run falls back to MINI.
 public sealed class FirstRunChoices
 {
-    private readonly AICoreSettings.ModelSize savedModelSize;
+    private readonly ModelSize savedModelSize;
 
-    public FirstRunChoices(bool autoUpdate, AICoreSettings.ModelSize modelSize, IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> availableTiers)
+    public FirstRunChoices(bool autoUpdate, ModelSize modelSize, IReadOnlyDictionary<ModelSize, (string name, int vramMb)> availableTiers)
     {
         ArgumentNullException.ThrowIfNull(availableTiers);
         AutoUpdate = autoUpdate;
         savedModelSize = modelSize;
         AvailableTiers = availableTiers;
-        ModelSize = availableTiers.ContainsKey(modelSize) ? modelSize : AICoreSettings.ModelSize.MINI;
+        ModelSize = availableTiers.ContainsKey(modelSize) ? modelSize : ModelSize.MINI;
     }
 
     public bool AutoUpdate { get; set; }
-    public AICoreSettings.ModelSize ModelSize { get; set; }
-    public IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> AvailableTiers { get; }
+    public ModelSize ModelSize { get; set; }
+    public IReadOnlyDictionary<ModelSize, (string name, int vramMb)> AvailableTiers { get; }
 
     public FirstRunResult Enable() => new(true, AutoUpdate, ModelSize);
 
@@ -71,7 +71,7 @@ public sealed class Welcome : Notice
         ArgumentNullException.ThrowIfNull(runtime);
         this.settings = settings;
         this.runtime = runtime;
-        choices = new FirstRunChoices(settings.AutoUpdateCheck, settings.ActiveModelSize, ModelTiers.AvailableNow());
+        choices = new FirstRunChoices(settings.AutoUpdateCheck, settings.ActiveModelSize, ModelTiers.Available(AICoreMod.VramMb));
         Buttons = [new NoticeButton("RWAI_Continue".Translate(), Enable), new NoticeButton("RWAI_Cancel".Translate(), Dismiss)];
     }
 

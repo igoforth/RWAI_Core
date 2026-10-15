@@ -27,7 +27,7 @@ public sealed class RuntimeLayout(string root)
         if (!Directory.Exists(Bin) || !Directory.Exists(Models)) return false;
         if (!File.Exists(Python) || !File.Exists(Llamafile) || !File.Exists(Server) || !File.Exists(Version)) return false;
 
-        if (model.Size == AICoreSettings.ModelSize.CUSTOM)
+        if (model.Size == ModelSize.CUSTOM)
             return Directory.EnumerateFiles(Models, "*.gguf").Any();
 
         var modelFile = new FileInfo(ModelPath(model));

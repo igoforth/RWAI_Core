@@ -1,0 +1,23 @@
+<Project>
+    <!-- Merge the library's NuGet dependencies into one self-contained assembly and stage it in <RimWorldVersion>/Assemblies
+         beside AICore.dll. Inputs are listed explicitly and internalized, so no NuGet type is part of the public surface. -->
+    <Target Name="ILRepacker" AfterTargets="Build">
+        <ItemGroup>
+            <ILRepackInput Include="$(OutputPath)$(AssemblyName).dll" />
+            <ILRepackInput Include="$(OutputPath)NuGet.Versioning.dll" />
+            <ILRepackInput Include="$(OutputPath)Microsoft.Data.Sqlite.dll" />
+            <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.core.dll" />
+            <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.provider.dynamic_cdecl.dll" />
+            <ILRepackLib Include="$(OutputPath)" />
+        </ItemGroup>
+        <MakeDir Directories="$(ModAssembliesDir)" />
+        <ILRepack
+            Parallel="true"
+            Internalize="true"
+            InputAssemblies="@(ILRepackInput)"
+            LibraryPath="@(ILRepackLib)"
+            TargetKind="SameAsPrimaryAssembly"
+            OutputFile="$(ModAssembliesDir)$(AssemblyName).dll" />
+        <Message Importance="high" Text="Merged $(AssemblyName).dll -> $(ModAssembliesDir)" />
+    </Target>
+</Project>

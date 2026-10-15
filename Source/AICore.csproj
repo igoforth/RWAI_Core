@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- The mod: everything that touches the game (Harmony patches, the Mod and GameComponent classes, settings, UI and the
+         perception hooks). Game-free code lives in RWAI.Core (../Core), which this assembly references and ships beside. -->
     <PropertyGroup>
         <RimWorldVersion>1.7</RimWorldVersion>
         <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <!-- LibraryImport (ProcessInterruptHelper) generates unsafe marshalling stubs. -->
-        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
         <Product>$(ModName)</Product>
         <AssemblyName>$(ModFileName)</AssemblyName>
@@ -32,14 +32,13 @@
         <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == '' and '$(RIMWORLD_ASSEMBLY_DIR)' != ''">$(RIMWORLD_ASSEMBLY_DIR)</RimWorldAssemblyDir>
         <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == ''">$(HOME)/.local/src/RimWorld-1.7-decompiled/lib</RimWorldAssemblyDir>
 
-        <!-- NuGet DLLs must land in bin/ for ILRepack to see them; SDK-style library builds skip that by default. -->
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
         <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
         <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
         <ILRepackTargetsFile>$(MSBuildThisFileDirectory)ILRepack.targets</ILRepackTargetsFile>
         <ModAssembliesDir>$(MSBuildThisFileDirectory)../$(RimWorldVersion)/Assemblies/</ModAssembliesDir>
-        <ModNativeDir>$(MSBuildThisFileDirectory)../$(RimWorldVersion)/Native/</ModNativeDir>
+        <ThirdPartyNoticesFile>$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.txt</ThirdPartyNoticesFile>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
@@ -69,14 +68,8 @@
     <ItemGroup Label="Runtime">
         <!-- The Workshop Harmony mod supplies 0Harmony.dll at runtime; compile against the same build. -->
         <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
-        <PackageReference Include="NuGet.Versioning" Version="6.14.0" />
-        <!-- The ledger: Microsoft.Data.Sqlite over SQLitePCLRaw with the dynamic_cdecl provider, so the native SQLite is loaded
-             from an explicit path (SqliteNative). The three managed assemblies are ILRepack inputs; the natives are copied by
-             CopySqliteNatives into 1.7/Native/<rid>/ and never under Assemblies/, which the game loads as managed code. -->
-        <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.13" />
-        <PackageReference Include="SQLitePCLRaw.core" Version="2.1.14" />
-        <PackageReference Include="SQLitePCLRaw.provider.dynamic_cdecl" Version="2.1.14" />
-        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
+        <!-- RWAI.Core.dll ships as its own file beside AICore.dll (staged by its own ILRepack target); it is never merged here. -->
+        <ProjectReference Include="..\Core\RWAI.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup Label="Development">
@@ -93,52 +86,17 @@
 
     <ItemGroup>
         <Compile Include="AICoreMod.cs" />
-        <Compile Include="DownloadProgress.cs" />
-        <Compile Include="GameThread.cs" />
-        <Compile Include="GitHubReleases.cs" />
-        <Compile Include="HttpDownloader.cs" />
-        <Compile Include="JobClient.cs" />
-        <Compile Include="Jobs.cs" />
-        <Compile Include="JsonRpc.cs" />
-        <Compile Include="JsonRpcTransport.cs" />
-        <Compile Include="DataMigrations.cs" />
+        <Compile Include="AICoreSettings.cs" />
         <Compile Include="GameComponent_RWAI.cs" />
-        <Compile Include="Ledger\EnvelopeProjection.cs" />
-        <Compile Include="Ledger\EventEnvelope.cs" />
-        <Compile Include="Ledger\LedgerFiles.cs" />
-        <Compile Include="Ledger\LedgerHost.cs" />
-        <Compile Include="Ledger\LedgerQuery.cs" />
-        <Compile Include="Ledger\LedgerSchema.cs" />
-        <Compile Include="Ledger\LedgerSession.cs" />
-        <Compile Include="Ledger\LedgerSnapshot.cs" />
-        <Compile Include="Ledger\LedgerWriter.cs" />
-        <Compile Include="Ledger\SqliteNative.cs" />
-        <Compile Include="Ledger\Timelines.cs" />
+        <Compile Include="GameLog.cs" />
+        <Compile Include="GameThread.cs" />
         <Compile Include="LanczosResize.cs" />
-        <Compile Include="LanguageMapping.cs" />
-        <Compile Include="ModelTiers.cs" />
-        <Compile Include="ModLog.cs" />
         <Compile Include="Patches.cs" />
         <Compile Include="Perception\Capture.cs" />
-        <Compile Include="Perception\EventFeed.cs" />
-        <Compile Include="Perception\EventSeverity.cs" />
-        <Compile Include="Perception\EventThrottle.cs" />
-        <Compile Include="Perception\PerceptionPatches.cs" />
-        <Compile Include="Perception\Perceivers.cs" />
-        <Compile Include="Perception\Witnesses.cs" />
-        <Compile Include="Perception\LullDetector.cs" />
-        <Compile Include="Perception\Consolidation.cs" />
         <Compile Include="Perception\Consolidator.cs" />
-        <Compile Include="ProcessInterruptHelper.cs" />
-        <Compile Include="RuntimeCatalog.cs" />
-        <Compile Include="RuntimeInstall.cs" />
-        <Compile Include="RuntimeInstaller.cs" />
-        <Compile Include="RuntimeLayout.cs" />
-        <Compile Include="RuntimeSupervisor.cs" />
+        <Compile Include="Perception\PerceptionPatches.cs" />
+        <Compile Include="Perception\Witnesses.cs" />
         <Compile Include="ScheduledTasks.cs" />
-        <Compile Include="ServerEndpoint.cs" />
-        <Compile Include="ServerProcess.cs" />
-        <Compile Include="AICoreSettings.cs" />
         <Compile Include="UI\CardShelf.cs" />
         <Compile Include="UI\Confirmation.cs" />
         <Compile Include="UI\InfoNotice.cs" />
@@ -152,43 +110,12 @@
         <Compile Include="UI\StatusBar.cs" />
         <Compile Include="UI\StatusChip.cs" />
         <Compile Include="UI\Welcome.cs" />
-        <Compile Include="UpdateTaskTime.cs" />
     </ItemGroup>
 
     <ItemGroup>
         <Content Include="..\Directory.Build.props"><Link>%(Filename)%(Extension)</Link></Content>
         <Content Include="..\Languages\**\Keyed\*.xml"><Link>Languages\%(RecursiveDir)%(FileName)%(Extension)</Link></Content>
     </ItemGroup>
-
-    <!-- The SQLite natives for the four platforms the game ships on, beside Assemblies/ rather than inside it. -->
-    <Target Name="CopySqliteNatives" AfterTargets="Build">
-        <Error Condition="'$(PkgSQLitePCLRaw_lib_e_sqlite3)' == ''" Text="SQLitePCLRaw.lib.e_sqlite3 was not restored; its path property is empty." />
-        <ItemGroup>
-            <SqliteNative Include="$(PkgSQLitePCLRaw_lib_e_sqlite3)/runtimes/win-x64/native/*" Rid="win-x64" />
-            <SqliteNative Include="$(PkgSQLitePCLRaw_lib_e_sqlite3)/runtimes/linux-x64/native/*" Rid="linux-x64" />
-            <SqliteNative Include="$(PkgSQLitePCLRaw_lib_e_sqlite3)/runtimes/osx-x64/native/*" Rid="osx-x64" />
-            <SqliteNative Include="$(PkgSQLitePCLRaw_lib_e_sqlite3)/runtimes/osx-arm64/native/*" Rid="osx-arm64" />
-        </ItemGroup>
-        <Copy SourceFiles="@(SqliteNative)" DestinationFolder="$(ModNativeDir)%(SqliteNative.Rid)" SkipUnchangedFiles="true" />
-        <Message Importance="high" Text="Copied @(SqliteNative->Count()) SQLite natives -> $(ModNativeDir)" />
-    </Target>
-
-    <!-- THIRD-PARTY-NOTICES.txt sits at the mod root, so it ships with the mod folder as is. Every package whose code ships
-         (merged into AICore.dll or copied into Native/) must be named in it at its restored version. -->
-    <Target Name="CheckThirdPartyNotices" AfterTargets="Build">
-        <PropertyGroup>
-            <ThirdPartyNoticesFile>$(MSBuildProjectDirectory)/../THIRD-PARTY-NOTICES.txt</ThirdPartyNoticesFile>
-        </PropertyGroup>
-        <Error Condition="!Exists('$(ThirdPartyNoticesFile)')" Text="$(ThirdPartyNoticesFile) is missing." />
-        <PropertyGroup>
-            <ThirdPartyNoticesText>$([System.IO.File]::ReadAllText('$(ThirdPartyNoticesFile)'))</ThirdPartyNoticesText>
-        </PropertyGroup>
-        <ItemGroup>
-            <ShippedPackage Include="@(PackageReference)" Condition="'%(Identity)' == 'NuGet.Versioning' or '%(Identity)' == 'Microsoft.Data.Sqlite.Core' or $([System.String]::Copy('%(Identity)').StartsWith('SQLitePCLRaw.'))" />
-            <UnlistedPackage Include="@(ShippedPackage)" Condition="!$(ThirdPartyNoticesText.Contains('%(Identity)')) or !$(ThirdPartyNoticesText.Contains('%(Version)'))" />
-        </ItemGroup>
-        <Error Condition="'@(UnlistedPackage)' != ''" Text="THIRD-PARTY-NOTICES.txt does not name @(UnlistedPackage->'%(Identity) %(Version)', ', '); update it for the shipped packages." />
-    </Target>
 
     <Target Name="StampModVersion" AfterTargets="ILRepacker">
         <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />

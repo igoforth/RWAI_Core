@@ -60,7 +60,7 @@ internal sealed class FakeRpcServer : IAsyncDisposable
     // Answers hello/ping/shutdown the way the real server does; art_description echoes with a fixed title.
     public static Task<string> Standard(Received request, bool ready = true) => Task.FromResult(request.Method switch
     {
-        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini" }),
+        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini", provider = "local" }),
         "ping" => Json(new { ready }),
         "shutdown" => "{}",
         "art_description" => Json(new

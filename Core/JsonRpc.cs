@@ -318,7 +318,7 @@ public sealed record CancelParams(long Id);
 
 public sealed record HelloParams(int ProtocolVersion, string ClientVersion);
 
-public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize);
+public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider);
 
 public sealed record PingResult(bool Ready);
 

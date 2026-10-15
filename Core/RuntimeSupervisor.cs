@@ -51,9 +51,9 @@ public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Statu
 // and how to (re)download them.
 public interface IRuntimeInstall
 {
-    bool IsComplete(AICoreSettings.ModelSize size);
+    bool IsComplete(ModelSize size);
     Task<bool> UpdateAvailableAsync(CancellationToken token);
-    Task InstallAsync(AICoreSettings.ModelSize size, Action<int> onPercent, CancellationToken token);
+    Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token);
     void Delete();
 }
 
@@ -69,7 +69,7 @@ public enum ServerExit
 // client's transport removed; onReady reports llamafile readiness as the server's hello and heartbeat see it.
 public interface IServerProcess
 {
-    Task<ServerExit> RunAsync(AICoreSettings.ModelSize size, Action<bool> onReady, CancellationToken stopToken);
+    Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken);
 }
 
 // The one owner of the runtime lifecycle. Three commands (Enable, Disable, Reinstall) drive a run through
@@ -80,7 +80,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
     private readonly Lock _gate = new();
     private Run? _run;
     private ServerStatusSnapshot _snapshot = ServerStatusSnapshot.From(RuntimeState.Disabled, 0, statusText);
-    private (AICoreSettings.ModelSize Size, bool Complete)? _installed;
+    private (ModelSize Size, bool Complete)? _installed;
 
     public ServerStatusSnapshot Snapshot => Volatile.Read(ref _snapshot);
 
@@ -99,7 +99,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
     }
 
     // Answered from the disk check memoised until the next transition, since the settings page asks every frame.
-    public bool IsInstalled(AICoreSettings.ModelSize size)
+    public bool IsInstalled(ModelSize size)
     {
         lock (_gate)
         {
@@ -112,7 +112,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
 
     // Starts a run unless one is already running or queued. With checkForUpdates a complete install is
     // compared against the latest release first; an incomplete one is installed either way.
-    public void Enable(AICoreSettings.ModelSize size, bool checkForUpdates)
+    public void Enable(ModelSize size, bool checkForUpdates)
     {
         lock (_gate)
         {
@@ -132,7 +132,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
     }
 
     // Stops whatever is running, deletes the runtime directory and installs again from scratch.
-    public void Reinstall(AICoreSettings.ModelSize size)
+    public void Reinstall(ModelSize size)
     {
         lock (_gate)
         {
@@ -262,9 +262,9 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
     }
 
-    private sealed class Run(AICoreSettings.ModelSize size, bool checkForUpdates, bool reinstall) : IDisposable
+    private sealed class Run(ModelSize size, bool checkForUpdates, bool reinstall) : IDisposable
     {
-        public AICoreSettings.ModelSize Size { get; } = size;
+        public ModelSize Size { get; } = size;
         public bool CheckForUpdates { get; } = checkForUpdates;
         public bool Reinstall { get; } = reinstall;
         public CancellationTokenSource Stop { get; } = new();

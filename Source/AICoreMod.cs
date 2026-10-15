@@ -28,18 +28,21 @@ public class AICoreMod : Mod, ISettingsCardProvider
         : base(content)
     {
         ArgumentNullException.ThrowIfNull(content);
+        ModLog.Output = new GameLogOutput();
+        UpdateLanguage.Install(GameLanguage.Current);
         LogTool.Debug("AICoreMod: Constructor called");
 
         Instance = this;
         VramMb = DetectVram();
-        Settings = GetSettings<AICoreSettings>();
+        var settings = GetSettings<AICoreSettings>();
+        Settings = settings;
 
         var layout = new RuntimeLayout(Path.Combine(Directory.GetParent(GenFilePaths.ConfigFolderPath).ToStringSafe(), "RWAI"));
         _ = Directory.CreateDirectory(layout.Root);
         install = new RuntimeInstall(layout);
         var runtime = new RuntimeSupervisor(
             install,
-            new ServerProcess(layout, Client, Settings, () => install.ServerVersion),
+            new ServerProcess(layout, Client, () => ServerProcess.ChooseEndpoint(settings.Connection, settings.TcpHost, settings.TcpPort), () => install.ServerVersion),
             status => ("RWAI_" + status).Translate());
         Runtime = runtime;
         commands = new RuntimeCommands(Settings, runtime, layout);

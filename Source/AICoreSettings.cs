@@ -92,21 +92,6 @@ public class AICoreSettings : ModSettings
         tcpHost ??= ServerEndpoint.DefaultTcpHost;
     }
 
-    public enum EndpointMode
-    {
-        Pipe,
-        Tcp,
-    }
-
-    public enum ModelSize
-    {
-        MINI,
-        SMALL,
-        MEDIUM,
-        LARGE,
-        CUSTOM,
-    }
-
     public static readonly IReadOnlyList<ModelSize> ModelSizeOrder =
     [
         ModelSize.LARGE,

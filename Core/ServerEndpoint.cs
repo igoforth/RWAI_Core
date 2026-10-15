@@ -2,6 +2,13 @@ using System.Net;
 
 namespace AICore;
 
+// How the mod reaches the server, as the settings keep it: a pipe the mod picks at launch, or a TCP address.
+public enum EndpointMode
+{
+    Pipe,
+    Tcp,
+}
+
 // How the mod and the server find each other, resolved in one place from the settings: the endpoint the server
 // is launched on and the one the mod connects to. A server bound to every interface is reached through loopback;
 // a mode that connects to a server launched elsewhere would add its case here.

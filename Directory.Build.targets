@@ -1,0 +1,24 @@
+<Project>
+
+    <PropertyGroup>
+        <ParentDirectoryBuildTargets>$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))</ParentDirectoryBuildTargets>
+    </PropertyGroup>
+    <Import Project="$(ParentDirectoryBuildTargets)" Condition="'$(ParentDirectoryBuildTargets)' != '' and Exists('$(ParentDirectoryBuildTargets)')" />
+
+    <!-- THIRD-PARTY-NOTICES.txt sits at the mod root, so it ships with the mod folder as is. A project that ships third-party
+         code sets ThirdPartyNoticesFile and marks each PackageReference whose code reaches the mod folder (merged into its
+         assembly or copied into Native/) with Ships="true"; every such package must be named in the file at its referenced
+         version. -->
+    <Target Name="CheckThirdPartyNotices" AfterTargets="Build" Condition="'$(ThirdPartyNoticesFile)' != ''">
+        <Error Condition="!Exists('$(ThirdPartyNoticesFile)')" Text="$(ThirdPartyNoticesFile) is missing." />
+        <PropertyGroup>
+            <ThirdPartyNoticesText>$([System.IO.File]::ReadAllText('$(ThirdPartyNoticesFile)'))</ThirdPartyNoticesText>
+        </PropertyGroup>
+        <ItemGroup>
+            <ShippedPackage Include="@(PackageReference)" Condition="'%(PackageReference.Ships)' == 'true'" />
+            <UnlistedPackage Include="@(ShippedPackage)" Condition="!$(ThirdPartyNoticesText.Contains('%(Identity)')) or !$(ThirdPartyNoticesText.Contains('%(Version)'))" />
+        </ItemGroup>
+        <Error Condition="'@(UnlistedPackage)' != ''" Text="THIRD-PARTY-NOTICES.txt does not name @(UnlistedPackage->'%(Identity) %(Version)', ', '); update it for the shipped packages." />
+    </Target>
+
+</Project>

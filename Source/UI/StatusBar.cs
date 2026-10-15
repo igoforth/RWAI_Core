@@ -43,7 +43,7 @@ public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime
 {
     private const float TierGap = 12f;
     private static readonly Color Background = new(0f, 0f, 0f, 0.4f);
-    private readonly IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> tiers = ModelTiers.AvailableNow();
+    private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
 
     public void Draw(Rect bar)
     {

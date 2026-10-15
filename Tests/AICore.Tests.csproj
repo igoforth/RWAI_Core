@@ -26,6 +26,8 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Source\AICore.csproj" />
+        <!-- LedgerTest, the temp-directory base class the ledger-backed game component tests share. -->
+        <ProjectReference Include="..\Core.Tests\RWAI.Core.Tests.csproj" />
     </ItemGroup>
 
     <ItemGroup Label="Game">

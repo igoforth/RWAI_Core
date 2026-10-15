@@ -21,8 +21,11 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http) : IRun
 
     public RuntimeLayout Layout { get; } = layout;
 
-    // The installed server's release tag, read from .version; a floor until the first install.
-    public SemanticVersion ServerVersion => _serverVersion ??= ReadVersion() ?? VersionFloor;
+    // The installed server's release tag, read from .version; a floor until the first install. The version type is
+    // internal to this assembly, so the mod sees the text.
+    public string ServerVersion => InstalledVersion.ToString();
+
+    internal SemanticVersion InstalledVersion => _serverVersion ??= ReadVersion() ?? VersionFloor;
 
     public static HttpClient CreateHttpClient()
     {
@@ -31,10 +34,10 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http) : IRun
         return client;
     }
 
-    public bool IsComplete(AICoreSettings.ModelSize size)
+    public bool IsComplete(ModelSize size)
     {
         var model = SelectModel(size);
-        if (size == AICoreSettings.ModelSize.CUSTOM) model = model with { Size = AICoreSettings.ModelSize.CUSTOM };
+        if (size == ModelSize.CUSTOM) model = model with { Size = ModelSize.CUSTOM };
         return Layout.IsComplete(model);
     }
 
@@ -44,7 +47,7 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http) : IRun
     {
         if (!File.Exists(Layout.Version)) return true;
 
-        var installed = ServerVersion;
+        var installed = InstalledVersion;
         try
         {
             using var bounded = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -69,7 +72,7 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http) : IRun
         }
     }
 
-    public async Task InstallAsync(AICoreSettings.ModelSize size, Action<int> onPercent, CancellationToken token)
+    public async Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token)
     {
         var model = SelectModel(size);
         LogTool.Message("RWAI has begun bootstrapping!");
@@ -100,7 +103,7 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http) : IRun
         return SemanticVersion.Parse(version);
     }
 
-    private static ModelSpec SelectModel(AICoreSettings.ModelSize size) =>
+    private static ModelSpec SelectModel(ModelSize size) =>
         RuntimeCatalog.SelectModel(size, RuntimeCatalog.UsesChineseDomains(UpdateLanguage.ActiveLanguage));
 
     private SemanticVersion? ReadVersion()

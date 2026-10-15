@@ -5,7 +5,7 @@ public class ServerProcessTests
     [Fact]
     public void Launch_command_goes_through_a_shell_and_passes_the_tier_and_its_model_file()
     {
-        var (fileName, arguments) = ServerProcess.BuildLaunchCommand(AICoreSettings.ModelSize.SMALL, new RpcEndpoint.Tcp("127.0.0.1", 50053));
+        var (fileName, arguments) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, new RpcEndpoint.Tcp("127.0.0.1", 50053));
 
 #if DEBUG
         const string logLevel = "DEBUG";
@@ -28,7 +28,7 @@ public class ServerProcessTests
     [Fact]
     public void Custom_tier_leaves_the_model_file_to_the_server()
     {
-        var (_, arguments) = ServerProcess.BuildLaunchCommand(AICoreSettings.ModelSize.CUSTOM, new RpcEndpoint.Tcp("127.0.0.1", 50053));
+        var (_, arguments) = ServerProcess.BuildLaunchCommand(ModelSize.CUSTOM, new RpcEndpoint.Tcp("127.0.0.1", 50053));
 
         Assert.Contains(" --modelsize CUSTOM --rpc ", arguments, StringComparison.Ordinal);
         Assert.DoesNotContain("--model ", arguments, StringComparison.Ordinal);
@@ -37,18 +37,18 @@ public class ServerProcessTests
     [Fact]
     public void Tcp_setting_launches_the_server_on_that_address_and_connects_to_it()
     {
-        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Tcp, "127.0.0.1", 50061);
+        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Tcp, "127.0.0.1", 50061);
 
         Assert.Equal(new RpcEndpoint.Tcp("127.0.0.1", 50061), endpoint.Listen);
         Assert.Equal(endpoint.Listen, endpoint.Connect);
-        var (_, arguments) = ServerProcess.BuildLaunchCommand(AICoreSettings.ModelSize.MINI, endpoint.Listen);
+        var (_, arguments) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, endpoint.Listen);
         Assert.Contains(" --rpc tcp:127.0.0.1:50061 ", arguments, StringComparison.Ordinal);
     }
 
     [Fact]
     public void Wildcard_bind_is_connected_through_loopback()
     {
-        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Tcp, "0.0.0.0", 50061);
+        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Tcp, "0.0.0.0", 50061);
 
         Assert.Equal(new RpcEndpoint.Tcp("0.0.0.0", 50061), endpoint.Listen);
         Assert.Equal(new RpcEndpoint.Tcp("127.0.0.1", 50061), endpoint.Connect);
@@ -61,7 +61,7 @@ public class ServerProcessTests
     [InlineData("127.0.0.1", 70000)]
     public void Unusable_tcp_setting_falls_back_to_the_pipe(string host, int port)
     {
-        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Tcp, host, port);
+        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Tcp, host, port);
 
         Assert.Equal(endpoint.Listen, endpoint.Connect);
         Assert.Equal(ServerProcess.ChoosePipe().GetType(), endpoint.Listen.GetType());
@@ -70,7 +70,7 @@ public class ServerProcessTests
     [Fact]
     public void Pipe_setting_ignores_the_tcp_fields()
     {
-        var endpoint = ServerProcess.ChooseEndpoint(AICoreSettings.EndpointMode.Pipe, "192.168.1.5", 50061);
+        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Pipe, "192.168.1.5", 50061);
 
         Assert.NotEqual(new RpcEndpoint.Tcp("192.168.1.5", 50061), endpoint.Listen);
     }

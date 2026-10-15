@@ -1,5 +1,6 @@
 namespace AICore.Tests;
 
+[Collection("UpdateLanguage")]
 public class JobClientTests
 {
     private sealed class ConnectingForeverTransport : IJobTransport

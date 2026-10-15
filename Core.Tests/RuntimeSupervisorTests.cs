@@ -16,7 +16,7 @@ public class RuntimeSupervisorTests
         public TaskCompletionSource? InstallGate { get; set; }
         public TaskCompletionSource InstallStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        public bool IsComplete(AICoreSettings.ModelSize size) => Complete;
+        public bool IsComplete(ModelSize size) => Complete;
 
         public Task<bool> UpdateAvailableAsync(CancellationToken token)
         {
@@ -24,7 +24,7 @@ public class RuntimeSupervisorTests
             return Task.FromResult(UpdateAvailable);
         }
 
-        public async Task InstallAsync(AICoreSettings.ModelSize size, Action<int> onPercent, CancellationToken token)
+        public async Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token)
         {
             Installs++;
             foreach (var percent in Percents) onPercent(percent);
@@ -48,12 +48,12 @@ public class RuntimeSupervisorTests
 
         public int Launches { get; private set; }
         public bool Running { get; private set; }
-        public List<AICoreSettings.ModelSize> Sizes { get; } = [];
+        public List<ModelSize> Sizes { get; } = [];
         public TaskCompletionSource Started { get; private set; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         // When false the stop token is ignored until Exit is called, like a server that will not die.
         public bool HonoursStop { get; set; } = true;
 
-        public async Task<ServerExit> RunAsync(AICoreSettings.ModelSize size, Action<bool> onReady, CancellationToken stopToken)
+        public async Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
         {
             Launches++;
             Sizes.Add(size);
@@ -147,7 +147,7 @@ public class RuntimeSupervisorTests
         var (runtime, install, server, recorder) = Build(installed: false);
         var online = recorder.Next(RuntimeState.Online);
 
-        runtime.Enable(AICoreSettings.ModelSize.SMALL, checkForUpdates: false);
+        runtime.Enable(ModelSize.SMALL, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
@@ -157,7 +157,7 @@ public class RuntimeSupervisorTests
         Assert.Equal([true, true, true, false, false], recorder.Snapshots.Select(s => s.ShowsProgress));
         Assert.Equal(1, install.Installs);
         Assert.Equal(0, install.UpdateChecks);
-        Assert.Equal([AICoreSettings.ModelSize.SMALL], server.Sizes);
+        Assert.Equal([ModelSize.SMALL], server.Sizes);
     }
 
     [Fact]
@@ -166,7 +166,7 @@ public class RuntimeSupervisorTests
         var (runtime, install, server, recorder) = Build();
         var starting = recorder.Next(RuntimeState.Starting);
 
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: true);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: true);
         await starting;
         await server.Started.Task.WaitAsync(Timeout);
 
@@ -183,7 +183,7 @@ public class RuntimeSupervisorTests
         install.UpdateAvailable = true;
         var starting = recorder.Next(RuntimeState.Starting);
 
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: true);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: true);
         await starting;
 
         Assert.Equal([RuntimeState.CheckingUpdate, RuntimeState.Installing, RuntimeState.Installing, RuntimeState.Installing, RuntimeState.Starting], recorder.States);
@@ -195,13 +195,13 @@ public class RuntimeSupervisorTests
     {
         var (runtime, _, server, recorder) = Build();
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
 
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: true);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: true);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await Task.Delay(50);
 
         Assert.Equal(1, server.Launches);
@@ -213,20 +213,20 @@ public class RuntimeSupervisorTests
     {
         var (runtime, _, server, recorder) = Build();
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
 
         var stopping = recorder.Next(RuntimeState.Stopping);
         var onlineAgain = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.LARGE, checkForUpdates: false);
+        runtime.Enable(ModelSize.LARGE, checkForUpdates: false);
         await stopping;
         for (var i = 0; i < 100 && server.Launches < 2; i++) await Task.Delay(10);
         server.Ready(true);
         await onlineAgain;
 
-        Assert.Equal([AICoreSettings.ModelSize.MINI, AICoreSettings.ModelSize.LARGE], server.Sizes);
+        Assert.Equal([ModelSize.MINI, ModelSize.LARGE], server.Sizes);
         Assert.Equal(RuntimeState.Online, runtime.State);
     }
 
@@ -235,7 +235,7 @@ public class RuntimeSupervisorTests
     {
         var (runtime, _, server, recorder) = Build();
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
@@ -253,7 +253,7 @@ public class RuntimeSupervisorTests
     {
         var (runtime, install, server, recorder) = Build(installed: false);
         install.InstallGate = new TaskCompletionSource();
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await install.InstallStarted.Task.WaitAsync(Timeout);
         var disabled = recorder.Next(RuntimeState.Disabled);
 
@@ -272,7 +272,7 @@ public class RuntimeSupervisorTests
         runtime.Disable();
         Assert.Empty(recorder.States);
 
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         var faulted = recorder.Next(RuntimeState.Faulted);
         server.Exit(ServerExit.Failed);
@@ -289,7 +289,7 @@ public class RuntimeSupervisorTests
     {
         var (runtime, _, server, recorder) = Build();
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
@@ -300,7 +300,7 @@ public class RuntimeSupervisorTests
         Assert.Equal(ServerStatus.Error, runtime.Snapshot.Status);
 
         var starting = recorder.Next(RuntimeState.Starting);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await starting;
         await server.Started.Task.WaitAsync(Timeout);
 
@@ -313,7 +313,7 @@ public class RuntimeSupervisorTests
     {
         var (runtime, _, server, recorder) = Build();
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
@@ -330,7 +330,7 @@ public class RuntimeSupervisorTests
         var (runtime, _, server, recorder) = Build();
         server.HonoursStop = false;
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
@@ -350,13 +350,13 @@ public class RuntimeSupervisorTests
         var (runtime, _, server, recorder) = Build();
         server.HonoursStop = false;
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
 
         runtime.Disable();
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await Task.Delay(50);
         Assert.Equal(1, server.Launches);
         Assert.Equal(RuntimeState.Stopping, runtime.State);
@@ -376,12 +376,12 @@ public class RuntimeSupervisorTests
         var (runtime, install, server, recorder) = Build();
         server.HonoursStop = false;
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
 
-        runtime.Reinstall(AICoreSettings.ModelSize.MEDIUM);
+        runtime.Reinstall(ModelSize.MEDIUM);
         await Task.Delay(50);
         Assert.Equal(0, install.Deletes);
         Assert.Equal(RuntimeState.Stopping, runtime.State);
@@ -393,7 +393,7 @@ public class RuntimeSupervisorTests
 
         Assert.Equal(1, install.Deletes);
         Assert.Equal(1, install.Installs);
-        Assert.Equal([AICoreSettings.ModelSize.MINI, AICoreSettings.ModelSize.MEDIUM], server.Sizes);
+        Assert.Equal([ModelSize.MINI, ModelSize.MEDIUM], server.Sizes);
         Assert.Equal([RuntimeState.Starting, RuntimeState.Online, RuntimeState.Stopping, RuntimeState.Installing, RuntimeState.Installing, RuntimeState.Installing, RuntimeState.Starting], recorder.States);
         Assert.Equal("Busy 0%", recorder.Snapshots[3].Text);
     }
@@ -407,7 +407,7 @@ public class RuntimeSupervisorTests
         var runtime = new RuntimeSupervisor(new IncompleteInstall(install), server, status => status.ToString()) { Published = recorder.Record };
         var faulted = recorder.Next(RuntimeState.Faulted);
 
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await faulted;
 
         Assert.Equal(0, server.Launches);
@@ -417,9 +417,9 @@ public class RuntimeSupervisorTests
     // An installer whose download never makes the layout complete.
     private sealed class IncompleteInstall(FakeInstall inner) : IRuntimeInstall
     {
-        public bool IsComplete(AICoreSettings.ModelSize size) => false;
+        public bool IsComplete(ModelSize size) => false;
         public Task<bool> UpdateAvailableAsync(CancellationToken token) => inner.UpdateAvailableAsync(token);
-        public Task InstallAsync(AICoreSettings.ModelSize size, Action<int> onPercent, CancellationToken token) => inner.InstallAsync(size, onPercent, token);
+        public Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token) => inner.InstallAsync(size, onPercent, token);
         public void Delete() => inner.Delete();
     }
 
@@ -429,7 +429,7 @@ public class RuntimeSupervisorTests
         var (runtime, _, server, recorder) = Build();
         server.HonoursStop = false;
         var online = recorder.Next(RuntimeState.Online);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await server.Started.Task.WaitAsync(Timeout);
         server.Ready(true);
         await online;
@@ -448,16 +448,16 @@ public class RuntimeSupervisorTests
     {
         var (runtime, install, server, recorder) = Build(installed: false);
 
-        Assert.False(runtime.IsInstalled(AICoreSettings.ModelSize.MINI));
+        Assert.False(runtime.IsInstalled(ModelSize.MINI));
         install.Complete = true;
-        Assert.False(runtime.IsInstalled(AICoreSettings.ModelSize.MINI));
-        Assert.True(runtime.IsInstalled(AICoreSettings.ModelSize.SMALL));
+        Assert.False(runtime.IsInstalled(ModelSize.MINI));
+        Assert.True(runtime.IsInstalled(ModelSize.SMALL));
 
         var starting = recorder.Next(RuntimeState.Starting);
-        runtime.Enable(AICoreSettings.ModelSize.MINI, checkForUpdates: false);
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
         await starting;
         await server.Started.Task.WaitAsync(Timeout);
 
-        Assert.True(runtime.IsInstalled(AICoreSettings.ModelSize.MINI));
+        Assert.True(runtime.IsInstalled(ModelSize.MINI));
     }
 }

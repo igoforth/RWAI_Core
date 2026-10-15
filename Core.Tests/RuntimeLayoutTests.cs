@@ -61,7 +61,7 @@ public class RuntimeLayoutTests : IDisposable
     public void Custom_tier_accepts_any_gguf()
     {
         WriteRuntimeFiles();
-        var custom = RuntimeCatalog.Mini with { Size = AICoreSettings.ModelSize.CUSTOM };
+        var custom = RuntimeCatalog.Mini with { Size = ModelSize.CUSTOM };
         Assert.False(_layout.IsComplete(custom));
 
         File.WriteAllText(Path.Combine(_layout.Models, "my-own-model.gguf"), "weights");

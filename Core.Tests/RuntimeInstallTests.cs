@@ -28,10 +28,10 @@ public class RuntimeInstallTests
         try
         {
             var layout = new RuntimeLayout(root);
-            Assert.Equal(SemanticVersion.Parse("0.1.0-alpha"), new RuntimeInstall(layout).ServerVersion);
+            Assert.Equal("0.1.0-alpha", new RuntimeInstall(layout).ServerVersion);
 
             File.WriteAllText(layout.Version, "v0.4.0\n");
-            Assert.Equal(SemanticVersion.Parse("0.4.0"), new RuntimeInstall(layout).ServerVersion);
+            Assert.Equal("0.4.0", new RuntimeInstall(layout).ServerVersion);
         }
         finally
         {
@@ -62,14 +62,14 @@ public class RuntimeInstallTests
         Directory.CreateDirectory(layout.Bin);
         File.WriteAllText(layout.Version, "v0.4.0");
         var install = new RuntimeInstall(layout);
-        Assert.Equal(SemanticVersion.Parse("0.4.0"), install.ServerVersion);
+        Assert.Equal("0.4.0", install.ServerVersion);
         try
         {
             install.Delete();
 
             Assert.True(Directory.Exists(root));
             Assert.False(Directory.Exists(layout.Bin));
-            Assert.Equal(SemanticVersion.Parse("0.1.0-alpha"), install.ServerVersion);
+            Assert.Equal("0.1.0-alpha", install.ServerVersion);
         }
         finally
         {

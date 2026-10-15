@@ -1,13 +1,9 @@
 <Project>
-    <!-- Merge the mod's NuGet dependencies into one assembly and stage it in <RimWorldVersion>/Assemblies.
-         Inputs are listed explicitly; game assemblies and Harmony are resolved from LibraryPath and never merged. -->
+    <!-- Stage the mod assembly in <RimWorldVersion>/Assemblies. The mod merges nothing: RWAI.Core.dll ships as its own file
+         (staged by ../Core/ILRepack.targets), and it, the game assemblies and Harmony are resolved from LibraryPath. -->
     <Target Name="ILRepacker" AfterTargets="Build">
         <ItemGroup>
             <ILRepackInput Include="$(OutputPath)$(AssemblyName).dll" />
-            <ILRepackInput Include="$(OutputPath)NuGet.Versioning.dll" />
-            <ILRepackInput Include="$(OutputPath)Microsoft.Data.Sqlite.dll" />
-            <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.core.dll" />
-            <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.provider.dynamic_cdecl.dll" />
             <ILRepackLib Include="$(OutputPath)" />
             <ILRepackLib Include="$(RimWorldAssemblyDir)" />
             <ILRepackLib Include="$(PkgLib_Harmony)/lib/$(TargetFramework)" Condition="'$(PkgLib_Harmony)' != ''" />

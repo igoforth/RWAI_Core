@@ -35,7 +35,7 @@ public class RuntimeInstallerTests : IDisposable
     public async Task Installs_the_full_layout_and_pins_the_server_version()
     {
         // the fake payload stands in for a multi-gigabyte model, so the spec's expected size follows it
-        var model = RuntimeCatalog.SelectModel(AICoreSettings.ModelSize.MINI, useChineseDomains: false) with { ExpectedBytes = _model.Length };
+        var model = RuntimeCatalog.SelectModel(ModelSize.MINI, useChineseDomains: false) with { ExpectedBytes = _model.Length };
         var handler = Routes(model);
         using var http = handler.CreateClient();
         var layout = new RuntimeLayout(_root);
@@ -78,7 +78,7 @@ public class RuntimeInstallerTests : IDisposable
     [Fact]
     public async Task Chinese_language_installs_the_modelscope_model()
     {
-        var model = RuntimeCatalog.SelectModel(AICoreSettings.ModelSize.MEDIUM, useChineseDomains: true);
+        var model = RuntimeCatalog.SelectModel(ModelSize.MEDIUM, useChineseDomains: true);
         var handler = Routes(model);
         using var http = handler.CreateClient();
         var layout = new RuntimeLayout(_root);

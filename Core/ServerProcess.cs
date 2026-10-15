@@ -1,22 +1,22 @@
 using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text;
-using NuGet.Versioning;
 
 namespace AICore;
 
 // Launches one AIServer python process, wires its JSON-RPC transport into the job client, and takes
-// the process down again: politely over RPC, then SIGINT, then the whole process tree.
-public sealed class ServerProcess(RuntimeLayout layout, JobClient client, AICoreSettings settings, Func<SemanticVersion> serverVersion) : IServerProcess
+// the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint is asked for
+// at each launch (ChooseEndpoint over the settings), as is the server version the hello carries.
+public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion) : IServerProcess
 {
     private static readonly TimeSpan ShutdownGrace = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan OrphanTimeout = TimeSpan.FromSeconds(5);
     private static int launches;
 
-    public async Task<ServerExit> RunAsync(AICoreSettings.ModelSize size, Action<bool> onReady, CancellationToken stopToken)
+    public async Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
         ArgumentNullException.ThrowIfNull(onReady);
-        var endpoint = ChooseEndpoint(settings.Connection, settings.TcpHost, settings.TcpPort);
+        var endpoint = chooseEndpoint();
         var (shellBin, shellArgs) = BuildLaunchCommand(size, endpoint.Listen);
         LogTool.Debug($"Server launch: {shellBin} {shellArgs}");
 
@@ -61,7 +61,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, AICore
             process.BeginErrorReadLine();
             LogTool.Message("AI Server started.");
 
-            transport = new JsonRpcTransport(endpoint.Connect, serverVersion().ToString())
+            transport = new JsonRpcTransport(endpoint.Connect, serverVersion())
             {
                 ReadyChanged = ready =>
                 {
@@ -217,9 +217,9 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, AICore
     };
 
     // The TCP address the settings name, or the pipe when they ask for it or the address is unusable.
-    internal static ServerEndpoint ChooseEndpoint(AICoreSettings.EndpointMode mode, string? host, int port)
+    internal static ServerEndpoint ChooseEndpoint(EndpointMode mode, string? host, int port)
     {
-        if (mode == AICoreSettings.EndpointMode.Tcp)
+        if (mode == EndpointMode.Tcp)
         {
             if (ServerEndpoint.ValidTcp(host, port) is { } tcp) return ServerEndpoint.Tcp(tcp);
             LogTool.Warning($"The server address {host}:{port} is not a usable host and port; the server is launched on a pipe instead.");
@@ -249,7 +249,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, AICore
     // shell that understands the format (sh on Unix, powershell on Windows). On Linux the shell is started
     // with setsid so the server and the llamafile it spawns form one process group that a single signal
     // reaches; setsid execs in place, so the Process we hold is the group leader.
-    internal static (string FileName, string Arguments) BuildLaunchCommand(AICoreSettings.ModelSize modelSize, RpcEndpoint endpoint)
+    internal static (string FileName, string Arguments) BuildLaunchCommand(ModelSize modelSize, RpcEndpoint endpoint)
     {
         ArgumentNullException.ThrowIfNull(endpoint);
 #if DEBUG

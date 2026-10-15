@@ -78,7 +78,7 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
     }
 
     // A new tier takes effect at once: a running runtime comes down and back up on it, installing first if needed.
-    public void ChangeTier(AICoreSettings.ModelSize size)
+    public void ChangeTier(ModelSize size)
     {
         settings.ActiveModelSize = size;
         settings.Write();

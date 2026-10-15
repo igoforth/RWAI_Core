@@ -33,6 +33,25 @@ public enum SupportedLanguage
     Ukrainian,
 }
 
+// The UI language every job carries. The host installs how it is read (the mod reads the game's active language)
+// and refreshes it on its own thread so a patch never reads it mid-change; until then, and in tests, it is English.
+public static class UpdateLanguage
+{
+    private static Func<SupportedLanguage> reader = static () => SupportedLanguage.English;
+    private static SupportedLanguage? active;
+
+    public static SupportedLanguage ActiveLanguage => active ??= reader();
+
+    public static void Install(Func<SupportedLanguage> read)
+    {
+        ArgumentNullException.ThrowIfNull(read);
+        reader = read;
+        active = null;
+    }
+
+    public static void Refresh() => active = reader();
+}
+
 // A closed set of job kinds: each case is one RPC method on the server. Adding a kind means adding a
 // case here and in JobResult, and one arm in JsonRpcTransport.SendAsync.
 public abstract record Job

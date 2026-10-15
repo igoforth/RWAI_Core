@@ -6,7 +6,7 @@ public class ModelTiersTests
     public void Custom_and_mini_are_always_offered()
     {
         var tiers = ModelTiers.Available(0);
-        Assert.Equal([AICoreSettings.ModelSize.MINI, AICoreSettings.ModelSize.CUSTOM], tiers.Keys.Order());
+        Assert.Equal([ModelSize.MINI, ModelSize.CUSTOM], tiers.Keys.Order());
     }
 
     [Theory]
@@ -19,17 +19,17 @@ public class ModelTiersTests
     public void Larger_tiers_unlock_above_their_vram_threshold(int vramMb, bool small, bool medium, bool large)
     {
         var tiers = ModelTiers.Available(vramMb);
-        Assert.Equal(small, tiers.ContainsKey(AICoreSettings.ModelSize.SMALL));
-        Assert.Equal(medium, tiers.ContainsKey(AICoreSettings.ModelSize.MEDIUM));
-        Assert.Equal(large, tiers.ContainsKey(AICoreSettings.ModelSize.LARGE));
+        Assert.Equal(small, tiers.ContainsKey(ModelSize.SMALL));
+        Assert.Equal(medium, tiers.ContainsKey(ModelSize.MEDIUM));
+        Assert.Equal(large, tiers.ContainsKey(ModelSize.LARGE));
     }
 
     [Fact]
     public void Every_tier_has_a_translation_key_suffix_and_falls_back_to_the_enum_name()
     {
         var tiers = ModelTiers.Available(int.MaxValue);
-        Assert.Equal(Enum.GetValues<AICoreSettings.ModelSize>().Order(), tiers.Keys.Order());
-        Assert.Equal("Large", ModelTiers.NameOf(tiers, AICoreSettings.ModelSize.LARGE));
-        Assert.Equal("LARGE", ModelTiers.NameOf(ModelTiers.Available(0), AICoreSettings.ModelSize.LARGE));
+        Assert.Equal(Enum.GetValues<ModelSize>().Order(), tiers.Keys.Order());
+        Assert.Equal("Large", ModelTiers.NameOf(tiers, ModelSize.LARGE));
+        Assert.Equal("LARGE", ModelTiers.NameOf(ModelTiers.Available(0), ModelSize.LARGE));
     }
 }

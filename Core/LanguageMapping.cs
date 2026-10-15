@@ -1,9 +1,7 @@
-using Steamworks;
-using Verse;
-using Verse.Steam;
-
 namespace AICore;
 
+// RimWorld's language folder names as job languages. The game-side lookup (the active language, Steam's game
+// language as the fallback) is GameLanguage in the mod.
 public static class LanguageMapping
 {
     public static readonly IReadOnlyDictionary<string, SupportedLanguage> LanguageMap =
@@ -38,26 +36,15 @@ public static class LanguageMapping
             { "Ukrainian", SupportedLanguage.Ukrainian },
         };
 
-    // The game's active language wins; Steam's game language is the fallback.
-    // (Application.systemLanguage is hard-coded to English on 1.7, so it is not consulted.)
-    public static SupportedLanguage GetLanguage()
+    // A language folder name, which may carry the native name as a suffix ("ChineseSimplified (简体中文)").
+    public static SupportedLanguage? FromFolderName(string? folderName)
     {
-        var folderName = LanguageDatabase.activeLanguage?.folderName?.Trim();
-        if (folderName != null)
-        {
-            if (LanguageMap.TryGetValue(folderName, out var full)) return full;
+        var name = folderName?.Trim();
+        if (string.IsNullOrEmpty(name)) return null;
+        if (LanguageMap.TryGetValue(name, out var full)) return full;
 
-            // folder names like "ChineseSimplified (简体中文)" carry a suffix
-            var spaceIndex = folderName.IndexOf(' ', StringComparison.Ordinal);
-            if (spaceIndex > 0 && LanguageMap.TryGetValue(folderName[..spaceIndex], out var trimmed)) return trimmed;
-        }
-
-        if (SteamManager.Initialized)
-        {
-            var steamLang = SteamApps.GetCurrentGameLanguage()?.CapitalizeFirst()?.Trim();
-            if (steamLang != null && LanguageMap.TryGetValue(steamLang, out var fromSteam)) return fromSteam;
-        }
-
-        return SupportedLanguage.English;
+        var spaceIndex = name.IndexOf(' ', StringComparison.Ordinal);
+        if (spaceIndex > 0 && LanguageMap.TryGetValue(name[..spaceIndex], out var trimmed)) return trimmed;
+        return null;
     }
 }

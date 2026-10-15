@@ -179,9 +179,9 @@ public static class UIRoot_UIRootUpdate_Patch
     private static readonly Dictionary<string, UpdateTaskTime> updateTasks =
         new(StringComparer.Ordinal)
         {
-            { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Task, true) },
-            { "LedgerIdle", new UpdateTaskTime(() => 5.0f, LedgerIdle.Task, false) },
-            { "Consolidation", new UpdateTaskTime(() => 2.0f, () => AICoreMod.Consolidator?.Tick(), false) },
+            { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Refresh, true, Time.realtimeSinceStartup) },
+            { "LedgerIdle", new UpdateTaskTime(() => 5.0f, LedgerIdle.Task, false, Time.realtimeSinceStartup) },
+            { "Consolidation", new UpdateTaskTime(() => 2.0f, () => AICoreMod.Consolidator?.Tick(), false, Time.realtimeSinceStartup) },
         };
 
     public static void Postfix()

@@ -14,7 +14,7 @@ public enum ModelHub
 
 // A GGUF published under the same repo and file name on HuggingFace and on ModelScope; Hub picks which
 // one Url points at. Every pick is a vision model, so the mmproj-*.gguf sidecars are never downloaded.
-public sealed record ModelSpec(string Repo, string FileName, AICoreSettings.ModelSize Size, long ExpectedBytes, ModelHub Hub = ModelHub.HuggingFace)
+public sealed record ModelSpec(string Repo, string FileName, ModelSize Size, long ExpectedBytes, ModelHub Hub = ModelHub.HuggingFace)
 {
     public Uri HuggingFaceUrl => new($"https://huggingface.co/{Repo}/resolve/main/{FileName}");
     public Uri ModelScopeUrl => new($"https://modelscope.cn/api/v1/models/{Repo}/repo?Revision=master&FilePath={FileName}");
@@ -55,25 +55,25 @@ public static class RuntimeCatalog
     public static readonly ModelSpec Mini = new(
         "unsloth/Qwen3.5-2B-GGUF",
         "Qwen3.5-2B-Q4_K_M.gguf",
-        AICoreSettings.ModelSize.MINI,
+        ModelSize.MINI,
         1_280_835_840);
 
     public static readonly ModelSpec Small = new(
         "unsloth/Qwen3.5-4B-GGUF",
         "Qwen3.5-4B-Q4_K_M.gguf",
-        AICoreSettings.ModelSize.SMALL,
+        ModelSize.SMALL,
         2_740_937_888);
 
     public static readonly ModelSpec Medium = new(
         "unsloth/Qwen3.5-9B-GGUF",
         "Qwen3.5-9B-Q4_K_M.gguf",
-        AICoreSettings.ModelSize.MEDIUM,
+        ModelSize.MEDIUM,
         5_680_522_464);
 
     public static readonly ModelSpec Large = new(
         "google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
         "gemma-4-26B_q4_0-it.gguf",
-        AICoreSettings.ModelSize.LARGE,
+        ModelSize.LARGE,
         14_439_363_584);
 
     public static bool UsesChineseDomains(SupportedLanguage language) =>
@@ -81,13 +81,13 @@ public static class RuntimeCatalog
 
     // HuggingFace is unreachable from mainland China, so Chinese UI languages download the same file from
     // ModelScope. CUSTOM downloads the mini model so a working runtime exists until a custom file is dropped in.
-    public static ModelSpec SelectModel(AICoreSettings.ModelSize size, bool useChineseDomains)
+    public static ModelSpec SelectModel(ModelSize size, bool useChineseDomains)
     {
         var model = size switch
         {
-            AICoreSettings.ModelSize.LARGE => Large,
-            AICoreSettings.ModelSize.MEDIUM => Medium,
-            AICoreSettings.ModelSize.SMALL => Small,
+            ModelSize.LARGE => Large,
+            ModelSize.MEDIUM => Medium,
+            ModelSize.SMALL => Small,
             _ => Mini,
         };
         return useChineseDomains ? model with { Hub = ModelHub.ModelScope } : model;
@@ -95,6 +95,6 @@ public static class RuntimeCatalog
 
     // The file the server loads for a tier. CUSTOM returns null: the server then takes the largest .gguf
     // under models/, which is whatever the player dropped in.
-    public static string? ModelFileFor(AICoreSettings.ModelSize size) =>
-        size == AICoreSettings.ModelSize.CUSTOM ? null : SelectModel(size, useChineseDomains: false).FileName;
+    public static string? ModelFileFor(ModelSize size) =>
+        size == ModelSize.CUSTOM ? null : SelectModel(size, useChineseDomains: false).FileName;
 }

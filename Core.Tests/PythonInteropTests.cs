@@ -35,6 +35,7 @@ public class PythonInteropTests
             Assert.True(transport.Ready);
             Assert.Equal(1, transport.Server!.ProtocolVersion);
             Assert.Equal("mini", transport.Server.ModelSize);
+            Assert.Equal("local", transport.Server.Provider);
 
             var request = new JobRequest(1, DateTime.UtcNow, SupportedLanguage.Japanese, new Job.ArtDescription(123, "<saveable/>", "Untitled", "Plain"));
             var response = await transport.SendAsync(request, CancellationToken.None);

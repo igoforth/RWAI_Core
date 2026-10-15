@@ -9,9 +9,9 @@ public static class ModelSizePicker
 {
     public static void Draw(
         Listing_Standard listing,
-        IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> tiers,
-        AICoreSettings.ModelSize current,
-        Action<AICoreSettings.ModelSize> onPick)
+        IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers,
+        ModelSize current,
+        Action<ModelSize> onPick)
     {
         ArgumentNullException.ThrowIfNull(listing);
         ArgumentNullException.ThrowIfNull(tiers);

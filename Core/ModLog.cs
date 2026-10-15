@@ -2,12 +2,33 @@ using System.Diagnostics;
 
 namespace AICore;
 
-// A prefixed logger that writes to Verse.Log (thread-safe on 1.7) and to any registered sinks.
+// Where every log line ends up when no sink was named: the game's log in the mod (AICore installs it), the trace
+// listeners anywhere else.
+public interface ILogOutput
+{
+    // level is 0 for a message, 1 for a warning, 2 for an error, as ISink.Write receives it.
+    void Write(int level, string formattedLogMessage);
+}
+
+public sealed class TraceLogOutput : ILogOutput
+{
+    public void Write(int level, string formattedLogMessage) => Trace.WriteLine(formattedLogMessage);
+}
+
+// A prefixed logger that writes to ModLog.Output and to any registered sinks.
 // Debug compiles away in Release builds, arguments included.
 public sealed class ModLog(string prefix)
 {
+    private static ILogOutput output = new TraceLogOutput();
     private readonly List<ISink> sinks = [];
     private readonly Lock sinkLock = new();
+
+    // Shared by every ModLog; set once by the host before anything logs.
+    public static ILogOutput Output
+    {
+        get => output;
+        set => output = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     public string Prefix { get; } = prefix;
 
@@ -34,22 +55,8 @@ public sealed class ModLog(string prefix)
     {
         string formatted = Format(level, txt);
 
-        // a named sink gets the line exclusively; otherwise the game log and every sink get it
-        if (sinkName == null)
-        {
-            switch (level)
-            {
-                case 0:
-                    Verse.Log.Message(formatted);
-                    break;
-                case 1:
-                    Verse.Log.Warning(formatted);
-                    break;
-                default:
-                    Verse.Log.Error(formatted);
-                    break;
-            }
-        }
+        // a named sink gets the line exclusively; otherwise the output and every sink get it
+        if (sinkName == null) output.Write(level, formatted);
 
         lock (sinkLock)
         {

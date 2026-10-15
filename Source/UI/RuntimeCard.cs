@@ -12,7 +12,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private const float ButtonWidth = 180f;
     private const float ButtonHeight = 30f;
     private static readonly Color DestructiveColor = new(1f, 0.3f, 0.35f);
-    private readonly IReadOnlyDictionary<AICoreSettings.ModelSize, (string name, int vramMb)> tiers = ModelTiers.AvailableNow();
+    private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
     // The directory walk is done once per runtime state while the page is open.
     private (RuntimeState State, long Bytes)? files;
     // What the port field shows while it is being typed into.
@@ -39,7 +39,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         ArgumentNullException.ThrowIfNull(install);
         if (!runtime.IsInstalled(settings.ActiveModelSize)) return "RWAI_RuntimeNotInstalled".Translate();
         var updates = (settings.AutoUpdateCheck ? "RWAI_AutoUpdateOn" : "RWAI_AutoUpdateOff").Translate();
-        return "RWAI_RuntimeStatus".Translate(install.ServerVersion.ToString(), updates);
+        return "RWAI_RuntimeStatus".Translate(install.ServerVersion, updates);
     }
 
     public override void Draw(Rect inRect)
@@ -115,12 +115,12 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         {
             List<FloatMenuOption> options =
             [
-                new FloatMenuOption(EndpointModeName(AICoreSettings.EndpointMode.Pipe), () => settings.Connection = AICoreSettings.EndpointMode.Pipe),
-                new FloatMenuOption(EndpointModeName(AICoreSettings.EndpointMode.Tcp), () => settings.Connection = AICoreSettings.EndpointMode.Tcp),
+                new FloatMenuOption(EndpointModeName(EndpointMode.Pipe), () => settings.Connection = EndpointMode.Pipe),
+                new FloatMenuOption(EndpointModeName(EndpointMode.Tcp), () => settings.Connection = EndpointMode.Tcp),
             ];
             Find.WindowStack.Add(new FloatMenu(options));
         }
-        if (settings.Connection != AICoreSettings.EndpointMode.Tcp) return;
+        if (settings.Connection != EndpointMode.Tcp) return;
 
         var hostLabel = "RWAI_TcpHost".Translate();
         settings.TcpHost = Widgets.TextField(FieldRow(listing, hostLabel, "RWAI_TcpHostInfo".Translate()), settings.TcpHost);
@@ -153,8 +153,8 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         return new Rect(field.x, field.y + ((field.height - Text.LineHeight) / 2f), field.width, Text.LineHeight);
     }
 
-    private static string EndpointModeName(AICoreSettings.EndpointMode mode) =>
-        (mode == AICoreSettings.EndpointMode.Tcp ? "RWAI_EndpointTcp" : "RWAI_EndpointPipe").Translate();
+    private static string EndpointModeName(EndpointMode mode) =>
+        (mode == EndpointMode.Tcp ? "RWAI_EndpointTcp" : "RWAI_EndpointPipe").Translate();
 
     private static bool Button(Listing_Standard listing, string label, bool active)
     {
@@ -174,7 +174,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             known = (state, DirectorySize(root));
             files = known;
         }
-        return "RWAI_RuntimeFiles".Translate(install.ServerVersion.ToString(), Gigabytes(known.Bytes), root);
+        return "RWAI_RuntimeFiles".Translate(install.ServerVersion, Gigabytes(known.Bytes), root);
     }
 
     private static long DirectorySize(string root)
