@@ -5,6 +5,18 @@
     </PropertyGroup>
     <Import Project="$(ParentDirectoryBuildTargets)" Condition="'$(ParentDirectoryBuildTargets)' != '' and Exists('$(ParentDirectoryBuildTargets)')" />
 
+    <!-- Game assemblies, resolved once for every project under this directory (the Reference HintPaths and the ILRepack
+         LibraryPath all read RimWorldAssemblyDir). The MSBuild property wins, then RIMWORLD_ASSEMBLY_DIR, then the local
+         decompile; when none of those holds Assembly-CSharp.dll the Krafs.Rimworld.Ref package's ref/net10.0 stands in, which
+         is how CI compiles without the game. Reference assemblies compile and merge but cannot be executed, so only
+         RWAI.Core.Tests runs there. The package path property exists only after restore and only in the projects that
+         reference the package, which is why this is a targets file and not a props file. -->
+    <PropertyGroup>
+        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == '' and '$(RIMWORLD_ASSEMBLY_DIR)' != ''">$(RIMWORLD_ASSEMBLY_DIR)</RimWorldAssemblyDir>
+        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == ''">$(HOME)/.local/src/RimWorld-1.7-decompiled/lib</RimWorldAssemblyDir>
+        <RimWorldAssemblyDir Condition="!Exists('$(RimWorldAssemblyDir)/Assembly-CSharp.dll') and '$(PkgKrafs_Rimworld_Ref)' != ''">$(PkgKrafs_Rimworld_Ref)/ref/net10.0</RimWorldAssemblyDir>
+    </PropertyGroup>
+
     <!-- THIRD-PARTY-NOTICES.txt sits at the mod root, so it ships with the mod folder as is. A project that ships third-party
          code sets ThirdPartyNoticesFile and marks each PackageReference whose code reaches the mod folder (merged into its
          assembly or copied into Native/) with Ships="true"; every such package must be named in the file at its referenced

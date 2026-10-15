@@ -28,9 +28,6 @@
         <Deterministic>true</Deterministic>
         <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 
-        <!-- Game assemblies: the installed 1.7 game root, or a copy of it. Override with RimWorldAssemblyDir / RIMWORLD_ASSEMBLY_DIR. -->
-        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == '' and '$(RIMWORLD_ASSEMBLY_DIR)' != ''">$(RIMWORLD_ASSEMBLY_DIR)</RimWorldAssemblyDir>
-        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == ''">$(HOME)/.local/src/RimWorld-1.7-decompiled/lib</RimWorldAssemblyDir>
 
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -39,6 +36,7 @@
         <ILRepackTargetsFile>$(MSBuildThisFileDirectory)ILRepack.targets</ILRepackTargetsFile>
         <ModAssembliesDir>$(MSBuildThisFileDirectory)../$(RimWorldVersion)/Assemblies/</ModAssembliesDir>
         <ThirdPartyNoticesFile>$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.txt</ThirdPartyNoticesFile>
+        <ModRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..'))</ModRoot>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Release'">
@@ -54,7 +52,7 @@
 
     <Target Name="ValidateBuildInputs" BeforeTargets="ResolveReferences">
         <Error Condition="!Exists('$(RimWorldAssemblyDir)/Assembly-CSharp.dll')"
-            Text="RimWorldAssemblyDir ('$(RimWorldAssemblyDir)') does not contain Assembly-CSharp.dll. Point it at a RimWorld 1.7 install root." />
+            Text="RimWorldAssemblyDir ('$(RimWorldAssemblyDir)') does not contain Assembly-CSharp.dll. Point RIMWORLD_ASSEMBLY_DIR at a RimWorld 1.7 install root, or restore so Krafs.Rimworld.Ref can stand in." />
     </Target>
 
     <ItemGroup Label="Game">
@@ -67,12 +65,14 @@
 
     <ItemGroup Label="Runtime">
         <!-- The Workshop Harmony mod supplies 0Harmony.dll at runtime; compile against the same build. -->
-        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" ExcludeAssets="runtime" />
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" ExcludeAssets="runtime" GeneratePathProperty="true" />
         <!-- RWAI.Core.dll ships as its own file beside AICore.dll (staged by its own ILRepack target); it is never merged here. -->
         <ProjectReference Include="..\Core\RWAI.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup Label="Development">
+        <!-- Reference assemblies of the game for a machine without it (CI); Directory.Build.targets falls back to its path. Nothing from it ships. -->
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
         <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
         <PackageReference Include="Meziantou.Analyzer" Version="2.0.302" PrivateAssets="all" />
         <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.48" PrivateAssets="all" />
@@ -119,6 +119,21 @@
 
     <Target Name="StampModVersion" AfterTargets="ILRepacker">
         <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />
+    <!-- What the Workshop zip carries, relative to the mod root; Package (the superproject's Directory.Build.targets) zips
+         these and nothing else. The two assemblies are named so a stray DLL under Assemblies/ never ships. -->
+    <ItemGroup Label="Workshop">
+        <ModShip Include="About" />
+        <ModShip Include="$(RimWorldVersion)/Assemblies/$(AssemblyName).dll" />
+        <ModShip Include="$(RimWorldVersion)/Assemblies/RWAI.Core.dll" />
+        <ModShip Include="$(RimWorldVersion)/Native" />
+        <ModShip Include="Languages" />
+        <ModShip Include="Textures" />
+        <ModShip Include="LoadFolders.xml" />
+        <ModShip Include="LICENSE" />
+        <ModShip Include="README.md" />
+        <ModShip Include="THIRD-PARTY-NOTICES.txt" />
+    </ItemGroup>
+
     </Target>
 
 </Project>

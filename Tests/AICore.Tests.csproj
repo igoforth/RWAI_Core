@@ -10,8 +10,6 @@
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <RootNamespace>AICore.Tests</RootNamespace>
-        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == '' and '$(RIMWORLD_ASSEMBLY_DIR)' != ''">$(RIMWORLD_ASSEMBLY_DIR)</RimWorldAssemblyDir>
-        <RimWorldAssemblyDir Condition="'$(RimWorldAssemblyDir)' == ''">$(HOME)/.local/src/RimWorld-1.7-decompiled/lib</RimWorldAssemblyDir>
     </PropertyGroup>
 
     <ItemGroup>
@@ -20,6 +18,8 @@
         <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
         <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" />
         <PackageReference Include="Meziantou.Analyzer" Version="2.0.302" PrivateAssets="all" />
+        <!-- Reference assemblies of the game for a machine without it (CI); Directory.Build.targets falls back to its path. Nothing from it ships. -->
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
         <!-- Copies runtimes/<rid>/native/ into the test output; LedgerTestNative loads the host's library from there. -->
         <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     </ItemGroup>
