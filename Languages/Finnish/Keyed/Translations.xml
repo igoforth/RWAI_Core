@@ -23,6 +23,16 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_ModelSmall>Pieni (4 Gt)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2 Gt)</RWAI_ModelMini>
     <RWAI_ModelCustom>Mukautettu (Edistynyt)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Vaatii sisäänkirjautumisen</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Ei kirjautuneena</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Kirjaudu sisään</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Käynnistetään tekoälypalvelinta...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(käytössä)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Ei määritetty</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Määritä</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Syötä osoite alla olevaan Runtime-korttiin.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Kohteeseen {0} ei saatu yhteyttä</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI-palvelin verkossa</RWAI_Online>
     <RWAI_Busy>AI-palvelin varattu</RWAI_Busy>
     <RWAI_Error>AI-palvelinvirhe</RWAI_Error>
@@ -47,6 +57,35 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_Provider>Vastaukset tulevat lähteestä:</RWAI_Provider>
     <RWAI_ProviderLocal>Tämä tietokone</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Mistä tekoälyn vastaukset tulevat. "Tämä tietokone" ajaa mallia, jonka RimWorldAI lataa, eikä mitään lähde koneeltasi. "ChatGPT" lähettää pyynnöt OpenAI:lle ja käyttää ChatGPT-tilausta, josta jo maksat: kirjaudut vain kerran selaimessasi, ja osoitteessa chatgpt.com näet, mitä tämä modi on käyttänyt, voit asettaa sille rajan tai katkaista yhteyden. Pyyntöjä lähetetään vain silloin, kun johonkin täytyy vastata, joten hiljainen siirtokunta ei maksa mitään.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Palvelin, jota pyörität</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>palvelin</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>OpenAI chat API -rajapintaa tukevan mallipalvelimen (kuten llama.cpp, Ollama tai LM Studio) osoite tällä tai toisella hallitsemallasi tietokoneella. Syötä se muodossa http://isäntä:portti, lisää avain, jos palvelin vaatii sitä, ja valitse tai kirjoita malli. Tarkista-painike ottaa yhteyden palvelimeen ja listaa sen tarjonnan.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} lataamansa mallin sijaan. Pyynnöt menevät syöttämääsi osoitteeseen, ja kyseisen palvelimen ylläpitäjä näkee ne. Modi tallentaa osoitteen ja avaimen vain tälle tietokoneelle.
+
+Mitä tietokoneeltasi lähtee:
+- Taideteosten kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden osallisten siirtolaisten nimet); sekä heidän aiemmat muistonsa.
+
+Mitä ei koskaan lähde tietokoneeltasi: tallennustiedostosi, tälle tietokoneelle tallennetut tapahtumatiedot, esineiden ID:t ja mikään muista modeista peräisin oleva.
+
+Muistoja järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Sovellettavat ehdot ovat sen palvelimen ehtoja, johon osoitat modin. Jos kyseessä on tällä tietokoneella oleva ohjelma, mitään ei mene kyseistä ohjelmaa pidemmälle; jos se on jossain muualla sijaitseva koneesi, pyynnöt kulkevat sinne verkkoosi kautta.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Osoite:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Osoite, jossa palvelin kuuntelee, muodossa http://host:port. Myös täydellinen osoite, joka päättyy osaan /v1, toimii.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Avain:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Avain, jota palvelin pyytää, jos sellaista tarvitaan. Se säilytetään vain tällä tietokoneella, eikä sitä näytetä enää uudelleen tallennuksen jälkeen.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>avain on tallennettu</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Malli:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Malli, jolla palvelimen pitäisi vastata. Check-painikkeen painamisen jälkeen lista tulee palvelimelta; palvelin, joka ei tarjoa listaa, ottaa käyttöön kirjoittamasi nimen.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Tarkista</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Tarkistetaan...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Saavutettu {0}; {1} mallia tarjolla.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Ei valmis: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} pyyntöä, {1} polettia tässä istunnossa</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Palvelimesi, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>ei vielä osoitetta</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT-tilaus</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-suunnitelma</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Käytä omaa {0} RimWorldAI:lle</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää p
     <RWAI_ProviderFailed>Sisäänkirjautuminen ei valmistunut: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Käytä suunnitelmaani pelatessani:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Siirtolaisten muistoja järjestellään heidän nukkuessaan, mikä lähettää pyynnön itsekseen kysymättä sinulta joka kerta. Kun tämä on päällä, nuo pyynnöt käyttävät ChatGPT-tilaustasi pelatessasi. Kun se on pois päältä, vain avaamasi taiteen kuvaukset lähetetään, ja muistot odottavat, kunnes vaihdat takaisin tällä tietokoneella olevaan malliin tai kytketämän päälle.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Kehittynyt</RWAI_Advanced>
-    <RWAI_Endpoint>Yhteys:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Putki (automaattinen)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-osoite</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Isäntä:</RWAI_TcpHost>
-    <RWAI_TcpPort>Portti:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Tätä isäntää ja porttia ei voi käyttää; palvelin käynnistetään sen sijaan putkeen.</RWAI_EndpointInvalid>
     <RWAI_Reset>Tämä yrittää korjata ongelmat poistamalla ja lataamalla AI-tiedostot uudelleen.</RWAI_Reset>
     <RWAI_ResetTitle>Nollataanko tekoälyn suoritusaika?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Nollaa</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää p
     <RWAI_AutoUpdateInfo>Kun tämä on käytössä, RimWorldAI tarkistaa uusimman julkaisun GitHubissa käynnistyksen yhteydessä ja lataa uudemman AI-suoritusympäristön, jos sellainen on saatavilla. Palvelin pysähtyy tarkistuksen ajaksi ja käynnistyy sen jälkeen uudelleen. Ota tämä pois käytöstä pätäksesi pelin täysin offline-tilassa; voit silti tarkistaa päivitykset manuaalisesti Päivitä-painikkeella.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI säilyttää luomansa ja muistamansa asiat lokissa pelin asetuskansion vieressä, ei tallennustiedostossa. Kun tämä on päällä, jokainen tallennus sisältää myös tiiviin kopion nykytilasta ja viimeisimmistä tapahtumista (enintään noin 2 Mt), jotta siirtokunta voi jatkaa toisella tietokoneella tai pilvitallennuksesta. Ota se pois päältä pitääksesi tallennukset pienempinä; tämän tietokoneen lokiin se ei vaikuta.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI kirjaa siirtokunnan tapahtumat sitä mukaa kun ne tapahtuvat: kirjeet ja viestit, kuolemat ja toimintakyvyn menetykset, henkiset romahtamiset, hyökkäykset ja muut tapaukset, tarinat joista taidetta veistetään, merkittävät keskustelut sekä voimakkaat muistot. Jokainen merkintä menee kirjanpitoon siihen liittyvien hahmojen kera, ja niistä rakentuvat kunkin hahmon muistot heidän nukkuessaan. Tallennus on kevyttä eikä koskaan hidasta peliä. Kytke se pois päältä lopettaaksesi merkintöjen lisäämisen; jo tallennetut tiedot säilyvät.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Kuinka modi ja tekoälypalvelin viestivät keskenään. Pipe-vaihtoehdon avulla modi voi valita yksityisen kanavan tältä tietokoneelta aina, kun palvelin käynnistyy, mikä sopii melkein kaikille. TCP-osoite saa palvelimen kuuntelemaan syöttämääsi isäntää ja porttia, jotta yhteyteen päästään myöhemmin toiselta tietokoneelta; käytä 0.0.0.0 kuunnellaksesi jokaista verkkoliitäntää. Muutos tulee voimaan, kun palvelin käynnistyy tai käynnistetään uudelleen seuraavan kerran.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Osoite, jota palvelin kuuntelee: IPv4- tai IPv6-osoite tai isäntänimi. 127.0.0.1 pitää sen tällä tietokoneella; 0.0.0.0 hyväksyy yhteydet verkosta.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Portti, jota palvelin kuuntelee, väliltä 1–65535. Valitse portti, jota mikään muu tämän tietokoneen ohjelma ei käytä. Alle 1024:n portit saattavat vaatia lisäoikeuksia.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profiili</RWAI_ProfileTab>
     <RWAI_ProfileNone>Käyttäjällä {0} ei ole vielä profiilia.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Profiili on lyhyt kuvaus tästä henkilöstä: mistä hän on kotoisin, millainen hän on ja ketkä ovat hänelle tärkeitä. Voit kirjoittaa sellaisen nyt.</RWAI_ProfileNoneHint>

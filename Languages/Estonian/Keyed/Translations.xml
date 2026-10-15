@@ -23,6 +23,16 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_ModelSmall>Väike (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Kohandatud (Täpsem)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Sisselogimine on vajalik</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Sisse logimata</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Logi sisse</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Tekoälyserveri käivitamine...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(kasutusel)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Seadistamata</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Seadista</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Sisestage alloleval käitusaaja kaardil olev aadress.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Kohta {0} ei jõutud</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
     <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
     <RWAI_Error>AI serveri viga</RWAI_Error>
@@ -47,6 +57,35 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_Provider>Vastused pärinevad:</RWAI_Provider>
     <RWAI_ProviderLocal>See arvuti</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Kust AI vastused pärinevad. "See arvuti" käitab mudelit, mille RimWorldAI alla laadib, ja miski ei lahkuta sinu seadmest. "ChatGPT" saadab päringud OpenAI-le ja kasutab ChatGPT paketti, mille eest sa juba maksad: logid oma brauseris ühe korra sisse ning lehel chatgpt.com näed, mida see modifikatsioon kasutas, saad määrata sellele limiidi või ühenduse katkestada. Päringud saadetakse vaid siis, kui on midagi vastata, seega vaikne koloonia ei maksa midagi.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Server, mida sa käivitad</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Mudeliserveri aadress selles või mõnes teises sinu juhitavas arvutis, mis toetab OpenAI vestluse API-t (nt llama.cpp, Ollama või LM Studio). Sesta see kujul http://host:port, lisa võti, kui server seda nõuab, ning vali või sisesta mudel. Kontrollimine võtab serveriga ühendust ja kuvab selle pakkumised.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte mudelile, mille ta alla laadib. Päringud saadetakse teie sisestatud aadressile; igaüks, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
+
+Teie arvutist väljub:
+- Kunstikirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
+- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; nende läbielatud sündmused (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ja nende varasemad mälestused.
+
+Teie arvutist ei välju kunagi: teie salvestusfailid, sellesse arvutisse salvestatud sündmuste register, esemete ID-d ega midagi muudest modifikatsioonidest.
+
+Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI päringuid iseseisvalt teie mängimise ajal.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Kehtivad need tingimused, mis rakenduvad serverile, kuhu sa modi suunad. Kui see on selles arvutis olev programm, ei liigu miski sellest programmist kaugemale; kui see on sinu masin kuskil mujal, liiguvad päringud sinna läbi sinu võrgu.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Aadress:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Koht, kus server kuulab, näiteks http://host:port. Toimib ka täielik aadress, mis lõpeb sümbolitega /v1.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Võti:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Võti, mida server küsib (kui üldse). Seda hoitakse ainult selles arvutis ja pärast salvestamist ei näidata seda enam kunagi.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>võti on salvestatud</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Mudel:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Mudel, millega server peaks vastama. Pärast valikut Valida tulev nimekiri pärineb serverilt; server, mis nimekirja ei pakuta, võtab teie sisestatud nime.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Kontrolli</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Kontrollimine...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Jõutud kohani {0}; pakutakse {1} mudelit.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Pole valmis: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} päringut, selle sessiooni jooksul {1} žetooni</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Sinu server, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>aadress puudub veel</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT pakett</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude plaan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Kasuta modifikatsiooni RimWorldAI jaoks oma elemendi {0}</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI p
     <RWAI_ProviderFailed>Sisselogimine ei lõppenud: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Kasuta minu plaani, kui ma mängin:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Kolonistide mälestused sorteeritakse nende magamise ajal, mis saadab päringu automaatselt ilma igal korral sinult küsimata. Kui see on sisse lülitatud, kasutavad need päringud mängimise ajal sinu ChatGPT paketti. Kui see on välja lülitatud, saadetakse ainult need kunstikirjeldused, mille sa avad, ja mälestused ootavad, kuni lülitud tagasi selle arvuti mudelile või lülitad selle sisse.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Täpsem</RWAI_Advanced>
-    <RWAI_Endpoint>Ühendus:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Toru (automaatne)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-aadress</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Võõrustaja:</RWAI_TcpHost>
-    <RWAI_TcpPort>Sadam:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Seda hosti ja porti ei saa kasutada; server käivitub selle asemel toru (pipe) kaudu.</RWAI_EndpointInvalid>
     <RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset>
     <RWAI_ResetTitle>Kas taaskäivitada AI käituskeskkond?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Lähtesta</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI p
     <RWAI_AutoUpdateInfo>Kui see on sisse lülitatud, kontrollib RimWorldAI käivitamisel GitHubis uusimat versiooni ja laadib uuema AI käituskeskkonna olemasolul selle alla. Server peatub kontrolli ajaks ja käivitub pärast seda uuesti. Keela see funktsioon, et hoida mäng täielikult võrguühenduseta; saad siiski käsitsi värskendusi kontrollida nupuga Uuenda.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI säilitab oma genereeritud andmed ja mälestused žurnaalis, mis asub mängu konfiguratsioonikausta kõrval, mitte salvestusfailis. Kui see on sisse lülitatud, kannab iga salvestus kaasas ka praeguse oleku ja viimaste sündmuste kompaktset koopiat (kuni 2 MB), et koloonia saaks jätkata teises arvutis või pilvesalvestusest. Lülita see välja, et hoida salvestusfailid väiksemana; selle arvuti žurnaali see ei mõjuta.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI märgib koloonias toimuvat reaalajas: kirjad ja teated, surmjuhtumid ja teadvuse kaotanud asunikud, vaimsed murdumised, rünnakud ja muud vahejuhtumid, lood, millest luuakse kunsti, tähelepanuväärsed vestlused ning tugevad mälestused. Iga märge läheb sissekandena nimekirja koos asjaomaste asunikega ja sellest kujunevad asunike mälestused magamise ajal. Salvestamine on ressursisäästlik ega aeglusta kunagi mängu. Lülita see välja, et peatada märkmete lisamine; juba salvestatud andmed jäävad alles.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Kuidas modifikatsioon ja AI-server omavahel suhtlevad. Pipe võimaldab modifikatsioonil valida selle arvuti privaatse kanali iga kord, kui server käivitub, mis on sobiv pea kõigile. TCP-aadress paneb serveri kuulama teie sisestatud hosti ja porti, et ühendusele pääseks hiljem ligi teisest arvutist; kasuta 0.0.0.0, et kuulata igat võrguliidest. Muudatus jõustub serveri järgmisel käivitamisel või taaskäivitamisel.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Aadress, mida server kuulab: IPv4- või IPv6-aadress või domeeninimi. 127.0.0.1 hoiab selle selles arvutis; 0.0.0.0 võtab ühendusi vastu võrgust.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Port, mida server kuulab (1 kuni 65535). Vali port, mida ükski teine selles arvutis olev programm ei kasuta; pordid alla 1024 võivad vajada täiendavaid õigusi.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profiil</RWAI_ProfileTab>
     <RWAI_ProfileNone>Kasutajal {0} ei ole veel profiili.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Profiil on selle isiku lühike portree: kust ta pärit on, milline ta on ja kes on tema jaoks olulised. Võid selle nüüd kirjutada.</RWAI_ProfileNoneHint>

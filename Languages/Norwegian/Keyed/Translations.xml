@@ -23,6 +23,16 @@ God fortelling, og måtte kolonien din blomstre!</RWAI_Welcome>
     <RWAI_ModelSmall>Liten (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Tilpasset (Avansert)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Innlogging kreves</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Ikke logget inn</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Logg inn</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Starter AI-serveren...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(i bruk)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Ikke satt opp</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Konfigurer</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Skriv inn adressen på Runtime-kortet nedenfor.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Kunne ikke nå {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI Server på nett</RWAI_Online>
     <RWAI_Busy>AI-server opptatt</RWAI_Busy>
     <RWAI_Error>AI-serverfeil</RWAI_Error>
@@ -47,6 +57,35 @@ God fortelling, og måtte kolonien din blomstre!</RWAI_Welcome>
     <RWAI_Provider>Svarene kommer fra:</RWAI_Provider>
     <RWAI_ProviderLocal>Denne datamaskinen</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Hvor KI-svarene kommer fra. «Denne datamaskinen» kjører en modell som RimWorldAI laster ned, og ingenting forlater maskinen din. «ChatGPT» sender forespørslene til OpenAI og bruker ChatGPT-abonnementet du allerede betaler for: du logger inn én gang i nettleseren din, og på chatgpt.com kan du se hva denne modden har brukt, sette en grense for den eller koble fra. Forespørsler sendes bare ut når det er noe å svare på, så en rolig koloni koster ingenting.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>En tjener du driver</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>tjener</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Adressen til en modelltjener som snakker OpenAI chat-API-et, slik som llama.cpp, Ollama eller LM Studio, på denne datamaskinen eller en annen du kontrollerer. Skriv den inn som http://vert:port, legg til nøkkelen dersom tjeneren ber om det, og velg eller skriv inn modellen. Sjekk oppretter kontakt med tjeneren og lister opp hva den tilbyr.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende forespørslene sine til {0} i stedet for modellen den laster ned. Forespørsler sendes til adressen du oppgir; den som driver den serveren ser dem. Modden lagrer kun adressen og nøkkelen på denne datamaskinen.
+
+Hva som forlater datamaskinen din:
+- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, samt spillets egen tittel og beskrivelse for den.
+- Kolonistenes minner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har opplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raider og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
+
+Hva som aldri forlater datamaskinen din: lagringsfilene dine, hendelsesloggen som oppbevares på denne datamaskinen, gjenstands-ID-er og alt fra andre modder.
+
+Minner sorteres mens kolonistene sover, så RimWorldAI sender forespørsler på egen hånd mens du spiller.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Vilkårene som gjelder, er de som tilhører serveren du peker modden mot. Hvis det er et program på denne datamaskinen, går ingenting lenger enn det programmet; hvis det er en av dine egne maskiner et annet sted, reiser forespørslene dit over nettverket ditt.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Adresse:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Hvor tjeneren lytter, som http://vert:port. En fullstendig adresse som slutter med /v1 fungerer også.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Tast:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Nøkkelen tjeneren ber om, hvis noen. Den lagres kun på denne datamaskinen og vises aldri igjen når den først er lagret.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>en nøkkel er lagret</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Modell:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Modellen tjeneren skal svare med. Etter Sjekk kommer listen fra tjeneren; en tjener som ikke tilbyr noen liste, tar navnet du skriver inn.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Sjekk</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Sjekker...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Nådde {0}; {1} modeller tilbudt.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Ikke klar: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} forespørsler, {1} tegn denne økten</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Serveren din, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>ingen adresse ennå</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT-abonnement</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Bruk din egen {0} for RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Minner sorteres mens kolonistene sover, så RimWorldAI sender forespørsler på 
     <RWAI_ProviderFailed>Innlogging ble ikke fullført: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Bruk planen min mens jeg spiller:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Kolonistenes minner sorteres mens de sover, noe som sender en forespørsel automatisk uten å spørre deg hver gang. Med dette på bruker disse forespørslene ChatGPT-abonnementet ditt mens du spiller. Med dette av sendes kun kunstbeskrivelsene du åpner, og minner venter til du bytter tilbake til modellen på denne datamaskinen eller slår dette på.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Avansert</RWAI_Advanced>
-    <RWAI_Endpoint>Tilkobling:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Rør (automatisk)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-adresse</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Vert:</RWAI_TcpHost>
-    <RWAI_TcpPort>Port:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Denne verten og porten kan ikke brukes; tjeneren vil starte på et rør i stedet.</RWAI_EndpointInvalid>
     <RWAI_Reset>Dette vil forsøke å fikse problemer ved å slette og laste ned AI-filene på nytt.</RWAI_Reset>
     <RWAI_ResetTitle>Tilbakestille AI-kjøremiljøet?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Tilbakestill</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Minner sorteres mens kolonistene sover, så RimWorldAI sender forespørsler på 
     <RWAI_AutoUpdateInfo>Når den er aktivert, sjekker RimWorldAI etter den nyeste versjonen på GitHub ved oppstart og laster ned en nyere AI-kjøretid hvis det finnes en. Tjeneren stopper under sjekken og kommer tilbake etterpå. Deaktiver dette for å holde spillet helt frakoblet; du kan fortsatt sjekke manuelt med Oppdater-knappen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI lagrer det den genererer og husker i en protokoll ved siden av spillets konfigurasjonsmappe, ikke i lagringsfilen. Når dette er på, inneholder hver lagringsfil også en kompakt kopi av nåværende tilstand og de nyeste hendelsene (maksimalt rundt 2 MB), slik at kolonien kan fortsette på en annen datamaskin eller fra en skylagring. Slå det av for å holde lagringsfilene mindre; protokollen på denne datamaskinen påvirkes ikke.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI noterer hva som skjer i kolonien etter hvert som det skjer: brev og meldinger, dødsfall og slåtte pawner, sammenbrudd, raider og andre hendelser, historiene kunst lages av, merkverdige samtaler og sterke minner. Hvert notat går til hovedboken med pawner det gjelder, og det er dette minnene til hver pawn bygges av mens de sover. Opptak er billig og gjør aldri spillet tregere. Slå det av for å stoppe å legge til notater; det som allerede er tatt opp blir værende.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Hvordan modden og KI-tjeneren snakker med hverandre. Rør (Pipe) lar modden velge en privat kanal på denne datamaskinen hver gang tjeneren starter, noe som passer for nesten alle. TCP-adresse gjør at tjeneren lytter på verten og porten du oppgir, slik at tilkoblingen senere kan nås fra en annen datamaskin; bruk 0.0.0.0 for å lytte på alle nettverksgrensesnitt. Endringer trer i kraft neste gang tjeneren starter eller starter på nytt.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Adressen tjeneren lytter på: en IPv4- eller IPv6-adresse eller et vertsnavn. 127.0.0.1 beholder den på denne datamaskinen; 0.0.0.0 godtar tilkoblinger fra nettverket.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Porten tjeneren lytter på, 1 til 65535. Velg en som ingen andre programmer på denne datamaskinen bruker; porter under 1024 kan kreve ekstra tillatelser.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} har ingen profil ennå.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>En profil er et kort portrett av denne personen: hvor de kommer fra, hvordan de er, og hvem som betyr noe for dem. Du kan skrive en nå.</RWAI_ProfileNoneHint>

@@ -23,6 +23,16 @@ Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini diler
     <RWAI_ModelSmall>Küçük (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Özel (Gelişmiş)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Oturum açılması gerekiyor</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Oturum açılmadı</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Oturum aç</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Yapay zeka sunucusu başlatılıyor...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(kullanımda)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Ayarlanmadı</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Hazırla</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Aşağıdaki Runtime kartında yer alan adresi girin.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>{0} konumuna ulaşılamadı</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online>
     <RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy>
     <RWAI_Error>Yapay Zeka Sunucu Hatası</RWAI_Error>
@@ -47,6 +57,35 @@ Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini diler
     <RWAI_Provider>Cevapların geldiği kaynak:</RWAI_Provider>
     <RWAI_ProviderLocal>Bu bilgisayar</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Yapay zeka yanıtlarının nereden geldiği. "Bu bilgisayar", RimWorldAI'ın indirdiği bir modeli çalıştırır ve makinenizden hiçbir şey dışarı çıkmaz. "ChatGPT", istekleri OpenAI'a gönderir ve halihazırda ödediğiniz ChatGPT planını kullanır: tarayıcınızda bir kez oturum açarsınız ve chatgpt.com üzerinden bu modun neleri kullandığını görebilir, buna bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. İstekler yalnızca yanıtlanacak bir şey olduğunda gönderilir, bu nedenle sessiz bir koloni hiçbir şeye mal olmaz.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Yönettiginiz bir sunucu</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>sunucu</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Bu bilgisayarda veya kontrol ettiğiniz başka bir bilgisayarda llama.cpp, Ollama veya LM Studio gibi OpenAI sohbet API'sini konuşan bir model sunucusunun adresi. http://sunucu:port şeklinde girin, sunucu istiyorsa anahtarı ekleyin ve modeli seçin veya yazın. Kontrol et, sunucuya ulaşır ve sunduklarını listeler.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI, isteklerini indirdiği model yerine {0} adresine gönderebilir. İstekler girdiğiniz adrese gider; o sunucuyu kim çalıştırıyorsa bunları görür. Mod, adresi ve anahtarı yalnızca bu bilgisayarda saklar.
+
+Bilgisayarınızdan dışarı çıkanlar:
+- Sanat tasvirleri: Eşyanın türü, malzemesi ve kalitesi ile oyunun kendi başlığı ve açıklaması.
+- Koloni sakini hafızaları: Koloni sakininin adı, yaşı, cinsiyeti, kişilik özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları) ve daha önceki hafızaları.
+
+Bilgisayarınızdan asla çıkmayanlar: Kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID) ve diğer modlara ait hiçbir şey.
+
+Hafızalar koloni sakinleri uyurken sıralanır, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Geçerli olan şartlar, modu yönlendirdiğiniz sunucununkilerdir. Eğer bu bilgisayardaki bir programsa, hiçbir şey o programdan öteye gitmez; başka bir yerdeki size ait bir makineyse, istekler ağınız üzerinden oraya ulaşır.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Adres:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Sunucunun dinlediği adres (http://host:port şeklinde). /v1 ile biten tam bir adres de kullanılabilir.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Anahtar:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Sunucunun istediği anahtar (varsa). Yalnızca bu bilgisayarda saklanır ve bir kez kaydedildikten sonra tekrar gösterilmez.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>bir anahtar kaydedildi</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Model:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Sunucunun yanıt vermesi gereken model. Denetle'den sonraki liste sunucudan gelir; liste sunmayan bir sunucu yazdığınız adı alır.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Kontrol Et</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Kontrol ediliyor...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>{0} seviyesine ulaşıldı; {1} model sunuldu.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Hazır değil: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>Bu oturumda {0} istek, {1} simge</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Sunucun, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>henüz adres yok</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT planı</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude planı</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>RimWorldAI için kendi {0} kullanın</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Hafızalar koloni sakinleri uyurken düzenlenir, bu nedenle RimWorldAI siz oynar
     <RWAI_ProviderFailed>Oturum açma tamamlanmadı: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Ben oynarken benim planımı kullan:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Koloni sakinlerinin anıları uyudukları sırada düzenlenir ve bu işlem sizden her seferinde onay istemeden kendi kendine bir istek gönderir. Bu seçenek açıkken, söz konusu istekler siz oynadıkça ChatGPT planınızı kullanır. Kapalıyken ise yalnızca açtığınız sanat eserlerinin tanımları gönderilir; anılar ise siz bu bilgisayardaki modele geri dönene veya bu seçeneği açana kadar bekler.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Gelişmiş</RWAI_Advanced>
-    <RWAI_Endpoint>Bağlantı:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Boru (otomatik)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP adresi</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Sunucu:</RWAI_TcpHost>
-    <RWAI_TcpPort>Liman:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Bu ana bilgisayar ve bağlantı noktası kullanılamaz; sunucu bunun yerine bir veri yolunda (pipe) başlatılacak.</RWAI_EndpointInvalid>
     <RWAI_Reset>Bu, sorunları çözmek için AI dosyalarını silip yeniden indirerek deneme yapacak.</RWAI_Reset>
     <RWAI_ResetTitle>Yapay zeka çalışma zamanı sıfırlansın mı?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Sıfırla</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Hafızalar koloni sakinleri uyurken düzenlenir, bu nedenle RimWorldAI siz oynar
     <RWAI_AutoUpdateInfo>Etkinleştirildiğinde, RimWorldAI başlangıçta GitHub'daki en son sürümü kontrol eder ve daha yeni bir yapay zeka çalışma zamanı (runtime) varsa indirir. Kontrol sırasında sunucu durur ve sonrasında tekrar açılır. Oyunu tamamen çevrimdışı tutmak için bunu devre dışı bırakın; Güncelle butonunu kullanarak manuel olarak da kontrol edebilirsiniz.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI, ürettiği ve hatırladığı verileri kayıt dosyasında değil, oyunun yapılandırma klasörünün yanında bir defterde saklar. Bu ayar açıldığında, her kayıt dosyası mevcut durumun ve en son olayların sıkıştırılmış bir kopyasını da taşır (en fazla yaklaşık 2 MB); böylece koloni başka bir bilgisayarda veya bulut kaydından devam edebilir. Kayıt dosyalarını daha küçük tutmak için bunu kapatın; bu bilgisayardaki defter bundan etkilenmez.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI, koloni içerisinde gerçekleşen olayları anında kaydeder: Mektuplar ve mesajlar, ölümler ve yere serilen piyonlar, zihinsel çöküşler, baskınlar ve diğer olaylar, sanat eserlerine işlenen hikayeler, dikkate değer konuşmalar ve güçlü anılar. Her not, ilgili piyonlarla birlikte deftere işlenir ve piyonlar uyurken anıları bu notlardan oluşturulur. Kayıt işlemi oldukça hafiftir ve oyunu asla yavaşlatmaz. Yeni not eklemeyi durdurmak için kapatabilirsiniz; zaten kaydedilmiş olanlar kalır.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Modun ve YZ sunucusunun birbiriyle nasıl iletişim kuracağı. Pipe, sunucu her başlatıldığında modun bu bilgisayarda özel bir kanal seçmesini sağlar ki bu neredeyse herkes için en doğrusudur. TCP adresi, sunucunun girdiğiniz ana bilgisayarda ve bağlantı noktasında dinlemeye geçmesini sağlar, böylece bağlantıya daha sonra başka bir bilgisayardan erişilebilir; her ağ arabirimini dinlemek için 0.0.0.0 kullanın. Değişiklikler, sunucu bir sonraki başlatıldığında veya yeniden başlatıldığında geçerli olur.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Sunucunun dinlediği adres: bir IPv4 veya IPv6 adresi ya da bir ana bilgisayar adı. 127.0.0.1 bunu bu bilgisayarda tutar; 0.0.0.0 ise ağdan gelen bağlantıları kabul eder.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Sunucunun dinlediği bağlantı noktası (port), 1 ila 65535 arası. Bu bilgisayardaki başka hiçbir programın kullanmadığı bir tane seçin; 1024'ün altındaki bağlantı noktaları ek izinler gerektirebilir.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} kullanıcısının henüz bir profili yok.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Profil, bu kişinin kısa bir portresidir: nereden geldikleri, nasıl biri oldukları ve kimleri önemsedikleri. Şimdi bir tane yazabilirsiniz.</RWAI_ProfileNoneHint>

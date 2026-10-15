@@ -23,6 +23,16 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_ModelSmall>Klein (4 GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Benutzerdefiniert (Erweitert)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Anmeldung erforderlich</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Nicht angemeldet</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Anmelden</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>KI-Server wird gestartet...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(in Benutzung)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Nicht eingerichtet</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Einrichten</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Geben Sie die Adresse auf der Runtime-Karte unten ein.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>{0} konnte nicht erreicht werden</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>KI-Server Online</RWAI_Online>
     <RWAI_Busy>KI-Server beschäftigt</RWAI_Busy>
     <RWAI_Error>AI-Serverfehler</RWAI_Error>
@@ -47,6 +57,35 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_Provider>Antworten stammen von:</RWAI_Provider>
     <RWAI_ProviderLocal>Dieser Computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Woher die KI-Antworten kommen. "Dieser Computer" führt ein Modell aus, das RimWorldAI herunterlädt, und nichts verlässt deinen Rechner. "ChatGPT" sendet die Anfragen an OpenAI und nutzt das ChatGPT-Abonnement, für das du bereits bezahlst: Du meldest dich einmal in deinem Browser an, und auf chatgpt.com kannst du sehen, was diese Mod verbraucht hat, ein Limit festlegen oder die Verbindung trennen. Anfragen werden nur gesendet, wenn es etwas zu beantworten gibt, sodass eine ruhige Kolonie nichts kostet.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Ein Server, den Sie betreiben</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>Server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Die Adresse eines Modellservers, der die OpenAI-Chat-API unterstützt (wie llama.cpp, Ollama oder LM Studio), auf diesem Computer oder einem anderen unter Ihrer Kontrolle. Geben Sie sie als http://host:port ein, fügen Sie den Schlüssel hinzu, falls der Server einen erfordert, und wählen oder tippen Sie das Modell. „Prüfen“ kontaktiert den Server und listet dessen Angebote auf.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kann seine Anfragen an {0} anstatt an das heruntergeladene Modell senden. Anfragen werden an die von Ihnen eingegebene Adresse gesendet; jeder, der diesen Server betreibt, kann sie sehen. Die Mod speichert die Adresse und den Schlüssel nur auf diesem Computer.
+
+Was Ihren Computer verlässt:
+- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität sowie der spielinterne Titel und die Beschreibung dafür.
+- Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die erlebten Ereignisse (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und starke Gedanken, einschließlich der Namen anderer beteiligter Kolonisten); sowie ihre früheren Erinnerungen.
+
+Was Ihren Computer niemals verlässt: Ihre Speicherstände, die auf diesem Computer geführte Ereignisaufzeichnung, Gegenstands-IDs und jegliche Inhalte anderer Mods.
+
+Erinnerungen werden sortiert, während die Kolonisten schlafen. Daher sendet RimWorldAI während des Spielens eigenständig Anfragen.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Es gelten jeweils die Bedingungen des Servers, auf den du den Mod richtest. Handelt es sich um ein Programm auf diesem Computer, gelangt nichts weiter als bis zu diesem Programm; handelt es sich um ein eigenes Gerät an einem anderen Ort, werden die Anfragen über dein Netzwerk dorthin übertragen.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Adresse:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Worauf der Server lauscht, wie http://Host:Port. Eine vollständige Adresse, die auf /v1 endet, funktioniert ebenfalls.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Taste:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Der Schlüssel, nach dem der Server fragt, falls vorhanden. Er wird nur auf diesem Computer gespeichert und nach dem Speichern nie wieder angezeigt.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>Ein Schlüssel ist gespeichert</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Modell:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Das Modell, mit dem der Server antworten sollte. Nach dem Überprüfen stammt die Liste vom Server; ein Server, der keine Liste anbietet, übernimmt den Namen, den Sie eingeben.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Prüfen</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Prüfen...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>{0} erreicht; {1} Modelle angeboten.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Nicht bereit: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} Anfragen, {1} Tokens in dieser Sitzung</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Dein Server, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>Noch keine Adresse</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT-Abonnement</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-Plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Verwende deinen eigenen {0} für RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen. Daher sendet Rim
     <RWAI_ProviderFailed>Anmeldung nicht abgeschlossen: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Meinen Plan verwenden, während ich spiele:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Die Erinnerungen der Kolonisten werden sortiert, während sie schlafen, was von selbst eine Anfrage sendet, ohne jedes Mal nachzufragen. Wenn dies aktiviert ist, nutzen diese Anfragen dein ChatGPT-Guthaben, während du spielst. Wenn es deaktiviert ist, werden nur die Kunstbeschreibungen gesendet, die du öffnest, und die Erinnerungen warten, bis du wieder auf das Modell auf diesem Computer wechselst oder dies aktivierst.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Erweitert</RWAI_Advanced>
-    <RWAI_Endpoint>Verbindung:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Rohr (automatisch)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-Adresse</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Host:</RWAI_TcpHost>
-    <RWAI_TcpPort>Port:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Dieser Host und Port können nicht verwendet werden. Der Server wird stattdessen auf einer Pipe gestartet.</RWAI_EndpointInvalid>
     <RWAI_Reset>Dabei wird versucht, Probleme zu beheben, indem die AI-Dateien gelöscht und erneut heruntergeladen werden.</RWAI_Reset>
     <RWAI_ResetTitle>KI-Laufzeit zurücksetzen?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Zurücksetzen</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen. Daher sendet Rim
     <RWAI_AutoUpdateInfo>Wenn aktiviert, prüft RimWorldAI beim Start auf die neueste Version auf GitHub und lädt eine neuere KI-Laufzeitumgebung herunter, falls vorhanden. Der Server stoppt während der Prüfung und wird danach wieder gestartet. Deaktivieren Sie dies, um das Spiel vollständig offline zu halten; Sie können weiterhin manuell über die Schaltfläche Aktualisieren prüfen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI speichert Generiertes und Gemerktes in einem Hauptbuch neben dem Konfigurationsordner des Spiels, nicht im Spielstand. Ist dies aktiviert, enthält jeder Spielstand zusätzlich eine kompakte Kopie des aktuellen Zustands und der neuesten Ereignisse (höchstens etwa 2 MB), damit die Kolonie auf einem anderen Computer oder über einen Cloud-Spielstand fortgeführt werden kann. Deaktivieren Sie dies, um Spielstände kleiner zu halten; das Hauptbuch auf diesem Computer bleibt davon unberührt.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI zeichnet das Koloniegeschehen in Echtzeit auf: Briefe und Nachrichten, Tode und bewusstlose Kolonisten, Zusammenbrüche, Überfälle und andere Vorfälle, die Geschichten, aus denen Kunst entsteht, bemerkenswerte Gespräche und tiefe Erinnerungen. Jeder Eintrag gelangt mit den beteiligten Kolonisten ins Hauptbuch und bildet die Grundlage für die Erinnerungen jedes Kolonisten, während er schläft. Die Aufzeichnung ist ressourcenschonend und verlangsamt das Spiel nie. Schalten Sie sie aus, um keine weiteren Einträge hinzuzufügen; Bereits Aufgezeichnetes bleibt erhalten.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Wie me-Mod und de AI-Server mitenander schwätzed. D'Pipe erlaubt 'm Mod, bi jedem Start vum Server en private Kanal uf dem Computer uszwähle, was für fascht jede s'Richtig isch. D'TCP-Adress startet de Server so, dass er uf de igebene Host un Port horcht, damit d'Verbindung späder vun em andere Computer us erreicht werde kann; nimm 0.0.0.0, um uf jedem Netzwerk-Interface z'horche. En Änderung wird beim nächschte Start oder Neustart vum Server wirksam.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Die Adresse, auf die der Server lauscht: Eine IPv4- oder IPv6-Adresse oder ein Hostname. 127.0.0.1 beschränkt die Verbindungen auf diesen Computer; 0.0.0.0 akzeptiert Verbindungen aus dem Netzwerk.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Der Port, auf dem der Server lauscht, 1 bis 65535. Wähle einen Port, den kein anderes Programm auf diesem Computer verwendet. Für Ports unter 1024 sind möglicherweise zusätzliche Berechtigungen erforderlich.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} hat noch kein Profil.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Ein Profil ist ein kurzes Porträt dieser Person: woher sie kommt, wie sie ist und wer ihr wichtig ist. Du kannst jetzt eines schreiben.</RWAI_ProfileNoneHint>

@@ -19,6 +19,9 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static RuntimeSupervisor? Runtime { get; private set; }
     // The server process, for the settings UI's account requests on its live transport.
     public static ServerProcess? Server { get; private set; }
+    // The hosted providers' accounts as the settings UI drives them, shared by the accounts strip and the Runtime card.
+    public static ChatGptAccount? ChatGptAccount { get; private set; }
+    public static CustomServerSetup? CustomServerSetup { get; private set; }
     public static LedgerHost? Ledger { get; private set; }
     // The RWAI/ directory beside the game's config folder, where the runtime files, ledgers and exported bundles live.
     public static RuntimeLayout? Layout { get; private set; }
@@ -49,12 +52,15 @@ public class AICoreMod : Mod, ISettingsCardProvider
         install = new RuntimeInstall(layout, () => settings.Provider, () => settings.IncludePrereleases);
         var server = new ServerProcess(
             layout, Client,
-            () => ServerProcess.ChooseEndpoint(settings.Connection, settings.TcpHost, settings.TcpPort),
+            ServerProcess.ChooseEndpoint,
             () => install.ServerVersion,
             () => settings.ProviderChoice);
         Server = server;
-        var runtime = new RuntimeSupervisor(install, server, status => ("RWAI_" + status).Translate());
+        var runtime = new RuntimeSupervisor(install, server, status => ("RWAI_" + status).Translate(), () => "RWAI_SignInNeeded".Translate());
+        server.ProviderChanged = status => runtime.SignInNeeded(status.NeedsLogin);
         Runtime = runtime;
+        ChatGptAccount = new ChatGptAccount(() => server.Transport);
+        CustomServerSetup = new CustomServerSetup(() => server.Transport);
         commands = new RuntimeCommands(Settings, runtime, layout);
 
         // The native SQLite is loaded once here, before any game can attach a ledger session.
@@ -62,10 +68,11 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
         Ledger = ledger;
         var events = new EventFeed(() => ledger.Session, () => Settings?.RecordEvents ?? true);
-        // Memories are sorted on their own while the player plays: on a hosted provider only once the player
-        // allowed that in the notice; otherwise the lull waits as it does while the server is offline.
+        // Memories are sorted on their own while the player plays: on a paid plan only once the player allowed
+        // that in the notice (ProviderNotice.AsksForBackgroundUse); otherwise the lull waits as it does offline.
         var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
-            () => runtime.Snapshot.Status == ServerStatus.Online && (settings.Provider == ModelProvider.Local || settings.AllowBackgroundProviderUse),
+            () => runtime.Snapshot.Status == ServerStatus.Online
+                && (settings.Provider == ModelProvider.Local || !ProviderNotice.AsksForBackgroundUse(settings.Provider) || settings.AllowBackgroundProviderUse),
             () => Settings?.RecordEvents ?? true, Client);
         events.Written = consolidator.Perceived;
         Events = events;

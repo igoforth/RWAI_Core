@@ -23,6 +23,16 @@
     <RWAI_ModelSmall>小 (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini（2GB）</RWAI_ModelMini>
     <RWAI_ModelCustom>自定義（高級）</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>需要登入</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>未登入</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>登入</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>正在啟動 AI 伺服器...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(使用中)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>尚未設定</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>設定</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>請在下方 Runtime 卡片上記入地址。</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>無法連線至 {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}，{1}</RWAI_AccountServer>
     <RWAI_Online>AI伺服器在線</RWAI_Online>
     <RWAI_Busy>AI 伺服器繁忙</RWAI_Busy>
     <RWAI_Error>AI 伺服器錯誤</RWAI_Error>
@@ -47,6 +57,35 @@
     <RWAI_Provider>答案來自：</RWAI_Provider>
     <RWAI_ProviderLocal>這台電腦</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>AI 回答的來源。「這台電腦」會執行 RimWorldAI 下載的模型，且資料絕不會離開您的本機。「ChatGPT」則會將請求傳送到 OpenAI，並使用您已付費的 ChatGPT 方案：您只需在瀏覽器中登入一次，即可在 chatgpt.com 上查看此 Mod 所使用的內容、設定其用量上限或取消連線。只有在需要回答時才會發出請求，因此平靜的殖民地不會消耗任何資源。</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>由您運行的伺服器</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>伺服器</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>執行 OpenAI chat API 的模型伺服器位址（例如 llama.cpp、Ollama 或 LM Studio），可部位於本電腦或您控制的其他電腦。請輸入為 http://host:port，若伺服器需要金鑰請一併填入，並選擇或輸入模型。點擊「檢查」可測試是否能連線至伺服器並列出其提供的模型。</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI 可以將請求傳送至 {0}，而非其下載的模型。請求會傳送到您輸入的位址；運行該伺服器的人將會看到這些內容。模組僅會在此電腦上儲存位址與金鑰。
+
+離開您電腦的資訊：
+- 藝術品描述：物品種類、材質與品質，以及遊戲本身的名稱與描述。
+- 殖民者記憶：殖民者的姓名、年齡、性別、特質與情緒；他們經歷過的事件（信件與訊息、死亡、受傷、精神崩潰、襲擊與其他事件、傳說、對話與強烈想法，包含涉及的其他殖民者姓名）；以及他們先前的記憶。
+
+絕不離開您電腦的資訊：您的存檔、儲存在此電腦上的事件記錄、物品 ID，以及來自其他模組的任何內容。
+
+記憶會在殖民者睡覺時進行整理，因此 RimWorldAI 會在您遊玩時自動傳送請求。
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>無論適用何種條款，皆取決於您將模組指向的伺服器。若伺服器為此電腦上的程式，資料絕不會傳輸至該程式之外；若為您位於他處的機器，請求則會透過您的網路傳輸至該處。</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>地址：</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>伺服器監聽的位置，格式為 http://host:port。以 /v1 結尾的完整地址也可以。</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>按鍵：</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>伺服器要求的金鑰（若有）。此金鑰僅會儲存在這台電腦上，且儲存後絕不會再次顯示。</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>已儲存按鍵</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>模型：</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>伺服器應回應的模型。進行「檢查」後，清單會來自伺服器；若伺服器未提供清單，則會使用您輸入的名稱。</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>檢查</RWAI_CustomCheck>
+    <RWAI_CustomChecking>正在檢查...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>已達到 {0}；已提供 {1} 個模型。</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>尚未準備好：{0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>此工作階段已有 {0} 個請求，{1} 個代幣</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>你的伺服器，{0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>尚無地址</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT 方案</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>克勞德計畫</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>針對 RimWorldAI 使用您自己的 {0}</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@
     <RWAI_ProviderFailed>登入未完成：{0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>在我遊玩時使用我的計劃：</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>殖民者的記憶會在他們睡覺時進行整理，這會自動發送請求，而不會每次都詢問您。開啟此功能後，這些請求會在您遊玩時使用您的 ChatGPT 訂閱方案。關閉此功能後，僅有您開啟的藝術作品描述會被發送，而記憶整理則會等待，直到您切換回此電腦上的模型或重新開啟此功能。</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>進階</RWAI_Advanced>
-    <RWAI_Endpoint>連線：</RWAI_Endpoint>
-    <RWAI_EndpointPipe>管道 (自動)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP 位址</RWAI_EndpointTcp>
-    <RWAI_TcpHost>主機：</RWAI_TcpHost>
-    <RWAI_TcpPort>連接埠：</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>無法使用此主機與連接埠；伺服器將改為在管道 (pipe) 上啟動。</RWAI_EndpointInvalid>
     <RWAI_Reset>此操作將嘗試通過刪除並重新下載AI文件來修復問題。</RWAI_Reset>
     <RWAI_ResetTitle>重置 AI 執行階段？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>重置</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@
     <RWAI_AutoUpdateInfo>啟用後，RimWorldAI 會在啟動時檢查 GitHub 上的最新版本，並在有新版本時下載較新的 AI 執行隊列。伺服器會在檢查期間暫停，並在完成後恢復。停用此功能可讓遊戲完全保持離線狀態；您仍可透過「更新」按鈕進行手動檢查。</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI 會將生成與記憶的內容儲存在遊戲設定資料夾旁的全域帳本中，而非存檔內。開啟此選項後，每個存檔也會攜帶一份目前狀態與最新事件的精簡副本（最多約 2 MB），以便殖民地可以在另一台電腦或雲端存檔中繼續進行。關閉此選項可保持存檔較小；此電腦上的全域帳本不會受到影響。</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI 會即時記錄殖民地發生的一切：信件與訊息、死亡與倒地的角色、精神崩潰、襲擊與其他事件、雕刻藝術所依據的傳說、值得注意的對話以及強烈的記憶。每條記錄都會與相關的角色一同記入帳簿，並成為角色睡眠時建構記憶的素材。記錄過程消耗極低，絕不會拖慢遊戲速度。關閉此功能即可停止新增記錄；已記錄的內容將會保留。</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>模組與 AI 伺服器互相通訊的方式。選擇 Pipe 時，伺服器每次啟動都會在此電腦上選擇一個私有通道，這適合幾乎所有人。選擇 TCP 位址則會在您輸入的主機與連接埠上監聽，以便日後從其他電腦連線；使用 0.0.0.0 可監聽所有網路介面。變更會在下次伺服器啟動或重新啟動時生效。</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>伺服器監聽的位址：IPv4 或 IPv6 位址或主機名稱。127.0.0.1 會將其保留在本機電腦；0.0.0.0 則接受來自網路的連線。</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>伺服器監聽的連接埠，範圍為 1 至 65535。請選擇此電腦上其他程式未使用的連接埠；低於 1024 的連接埠可能需要額外權限。</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>個人檔案</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} 目前尚無個人檔案。</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>個人檔案是對此人的簡短介紹：他們來自哪裡、性格如何，以及對他們而言誰最重要。您現在可以撰寫一份。</RWAI_ProfileNoneHint>

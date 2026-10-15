@@ -27,6 +27,16 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Custom (Advanced)</RWAI_ModelCustom>
 
+    <RWAI_SignInNeeded>Sign in needed</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Not signed in</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Sign in</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Starting the AI server...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(in use)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Not set up</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Set up</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Enter the address on the Runtime card below.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Could not reach {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI Server Online</RWAI_Online>
     <RWAI_Busy>AI Server Busy</RWAI_Busy>
     <RWAI_Error>AI Server Error</RWAI_Error>
@@ -54,6 +64,35 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_Provider>Answers come from:</RWAI_Provider>
     <RWAI_ProviderLocal>This computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Where the AI answers come from. "This computer" runs a model that RimWorldAI downloads, and nothing leaves your machine. "ChatGPT" sends the requests to OpenAI and uses the ChatGPT plan you already pay for: you sign in once in your browser, and on chatgpt.com you can see what this mod used, set a limit for it, or disconnect it. Requests go out only when there is something to answer, so a quiet colony costs nothing.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>A server you run</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>The address of a model server that speaks the OpenAI chat API, such as llama.cpp, Ollama or LM Studio, on this computer or on another one you control. Enter it as http://host:port, add the key if the server asks for one, and pick or type the model. Check reaches the server and lists what it offers.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI can send its requests to {0} instead of the model it downloads. Requests go to the address you enter; whoever runs that server sees them. The mod stores the address and the key only on this computer.
+
+What leaves your computer:
+- Art descriptions: the kind of item, its material and quality, and the game's own title and description for it.
+- Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
+
+What never leaves your computer: your save files, the record of events kept on this computer, item ids, and anything from other mods.
+
+Memories are sorted while colonists sleep, so RimWorldAI sends requests on its own while you play.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Whatever terms apply are those of the server you point the mod at. If it is a program on this computer, nothing goes further than that program; if it is a machine of yours elsewhere, the requests travel there over your network.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Address:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Where the server listens, as http://host:port. A full address ending in /v1 works too.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Key:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>The key the server asks for, if any. It is kept only on this computer and never shown again once saved.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>a key is saved</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Model:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>The model the server should answer with. After Check the list comes from the server; a server that offers no list takes the name you type.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Check</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Checking...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Reached {0}; {1} models offered.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Not ready: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} requests, {1} tokens this session</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Your server, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>no address yet</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT plan</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Use your own {0} for RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -95,13 +134,6 @@ Memories are sorted while colonists sleep, so RimWorldAI sends requests on its o
     <RWAI_AllowBackground>Use my plan while I play:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Colonists' memories are sorted while they sleep, which sends a request on its own without asking you each time. With this on, those requests use your ChatGPT plan as you play. With it off, only the art descriptions you open are sent, and memories wait until you switch back to the model on this computer or turn this on.</RWAI_AllowBackgroundInfo>
 
-    <RWAI_Advanced>Advanced</RWAI_Advanced>
-    <RWAI_Endpoint>Connection:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Pipe (automatic)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP address</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Host:</RWAI_TcpHost>
-    <RWAI_TcpPort>Port:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>This host and port cannot be used; the server will start on a pipe instead.</RWAI_EndpointInvalid>
 
     <RWAI_Reset>This will attempt to fix issues by deleting and redownloading the AI files.</RWAI_Reset>
     <RWAI_ResetTitle>Reset the AI runtime?</RWAI_ResetTitle>
@@ -113,9 +145,6 @@ Memories are sorted while colonists sleep, so RimWorldAI sends requests on its o
     <RWAI_AutoUpdateInfo>When enabled, RimWorldAI checks the latest release on GitHub at startup and downloads a newer AI runtime when there is one. The server stops during the check and comes back afterwards. Disable this to keep the game fully offline; you can still check manually with the Update button.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI keeps what it generates and remembers in a ledger next to the game's config folder, not in the save. With this on, each save also carries a compact copy of the current state and the most recent events (about 2 MB at most), so the colony can continue on another computer or from a cloud save. Turn it off to keep saves smaller; the ledger on this computer is unaffected.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI notes what happens in the colony as it happens: letters and messages, deaths and downed pawns, mental breaks, raids and other incidents, the tales art is carved from, notable conversations and strong memories. Each note goes to the ledger with the pawns it involved, and it is what each pawn's memories are built from while they sleep. Recording is cheap and never slows the game. Turn it off to stop adding notes; what is already recorded stays.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>How the mod and the AI server talk to each other. Pipe lets the mod pick a private channel on this computer each time the server starts, which is right for almost everyone. TCP address starts the server listening on the host and port you enter, so the connection can later be reached from another computer; use 0.0.0.0 to listen on every network interface. A change takes effect the next time the server starts or restarts.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>The address the server listens on: an IPv4 or IPv6 address or a host name. 127.0.0.1 keeps it on this computer; 0.0.0.0 accepts connections from the network.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>The port the server listens on, 1 to 65535. Pick one no other program on this computer uses; ports below 1024 may need extra permissions.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profile</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} has no profile yet.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>A profile is a short portrait of this person: where they come from, what they are like and who matters to them. You can write one now.</RWAI_ProfileNoneHint>

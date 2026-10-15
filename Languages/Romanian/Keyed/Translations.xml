@@ -23,6 +23,16 @@ Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_ModelSmall>Mic (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Personalizat (Avansat)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Este necesară autentificarea</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Neautentificat</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Conectare</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Se pornește serverul IA...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(în uz)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Neconfigurat</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Configurare</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Introduceți adresa de pe cardul Runtime de mai jos.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Nu s-a putut conecta la {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Server AI Online</RWAI_Online>
     <RWAI_Busy>Server AI ocupat</RWAI_Busy>
     <RWAI_Error>Eroare server AI</RWAI_Error>
@@ -47,6 +57,35 @@ Povești fericite și să înflorească colonia voastră!</RWAI_Welcome>
     <RWAI_Provider>Răspunsurile vin de la:</RWAI_Provider>
     <RWAI_ProviderLocal>Acest computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>De unde vin răspunsurile IA-ului. „Acest computer” rulează un model pe care RimWorldAI îl descarcă și nimic nu părăsește echipamentul tău. „ChatGPT” trimite solicitările către OpenAI și folosește abonamentul ChatGPT pe care îl plătești deja: te autentifici o singură dată în browser, iar pe chatgpt.com poți vedea ce a folosit acest mod, poți seta o limită sau îl poți deconecta. Solicitările sunt trimise doar când există ceva la care să se răspundă, așa că o colonie liniștită nu costă nimic.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Un server pe care îl găzduiești</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Adresa unui server de modele care folosește API-ul de chat OpenAI, cum ar fi llama.cpp, Ollama sau LM Studio, de pe acest computer sau de pe altul pe care îl controlezi. Introdu-o sub forma http://host:port, adaugă cheia dacă serverul o solicită și alege sau tastează modelul. Verificarea testează conexiunea la server și listează ce oferă acesta.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI își poate trimite cererile către {0} în loc de modelul pe care îl descarcă. Cererile merg la adresa pe care o introduci; oricine rulează acel server le vede. Modul stochează adresa și cheia doar pe acest computer.
+
+Ce părăsește computerul tău:
+- Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, precum și titlul și descrierea oferite de joc.
+- Amintirile coloniștilor: numele, vârsta, genul, trăsăturile și starea de spirit a colonistului; evenimentele prin care a trecut (scrisori și mesaje, decese, răniri, căderi psihice, raiduri și alte incidente, povești, conversații și gânduri puternice, împreună cu numele celorlalți coloniști implicați); și amintirile lor anterioare.
+
+Ce nu părăsește niciodată computerul tău: fișierele de salvare, istoricul evenimentelor păstrat pe acest computer, ID-urile obiectelor și orice provenind de la alte moduri.
+
+Amintirile sunt sortate în timp ce coloniștii dorm, așa că RimWorldAI trimite cereri de la sine în timp ce te joci.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Oricare ar fi termenii aplicabili, aceștia sunt cei ai serverului către care direcționezi modului. Dacă este un program de pe acest computer, nimic nu trece mai departe de acel program; dacă este o mașină a ta din altă parte, solicitările călătoresc acolo prin rețeaua ta.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Adresă:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Unde ascultă serverul, cum ar fi http://host:port. O adresă completă care se termină în /v1 funcționează de asemenea.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Tastă:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Cheia pe care o solicită serverul, dacă există. Este păstrată doar pe acest computer și nu mai este afișată niciodată după ce este salvată.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>o cheie este salvată</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Model:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Modelul cu care serverul ar trebui să răspundă. După Verificare lista vine de la server; un server care nu oferă o listă ia numele pe care îl tastați.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Verifică</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Se verifică...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Am atins {0}; s-au oferit {1} modele.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Nu este pregătit: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} solicitări, {1} jetoane în această sesiune</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Serverul tău, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>nicio adresă încă</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>Plan ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Planul Claude</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Folosește propriul {0} pentru RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Amintirile sunt sortate în timp ce coloniștii dorm, așa că RimWorldAI trimit
     <RWAI_ProviderFailed>Autentificarea nu s-a finalizat: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Folosește planul meu în timp ce joc:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Amintirile coloniștilor sunt sortate în timp ce aceștia dorm, trimitând o solicitare de la sine, fără să te întrebe de fiecare dată. Când această opțiune este activată, acele solicitări îți folosesc planul ChatGPT în timp ce te joci. Când este dezactivată, sunt trimise doar descrierile de artă pe care le deschizi, iar amintirile așteaptă până când comuți înapoi la modelul de pe acest computer sau activezi această opțiune.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Avansat</RWAI_Advanced>
-    <RWAI_Endpoint>Conexiune:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Conductă (automată)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>Adresă TCP</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Gazdă:</RWAI_TcpHost>
-    <RWAI_TcpPort>Port:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Acest gazdă și port nu pot fi utilizate; serverul va porni pe o conductă (pipe) în schimb.</RWAI_EndpointInvalid>
     <RWAI_Reset>Aceasta va încerca să remedieze problemele prin ștergerea și descărcarea din nou a fișierelor AI.</RWAI_Reset>
     <RWAI_ResetTitle>Resetați timpul de execuție al IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetează</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Amintirile sunt sortate în timp ce coloniștii dorm, așa că RimWorldAI trimit
     <RWAI_AutoUpdateInfo>Când este activată, RimWorldAI verifică cea mai recentă versiune pe GitHub la pornire și descarcă un AI runtime mai nou dacă există unul. Serverul se oprește în timpul verificării și repornește după aceea. Dezactivează această opțiune pentru a păstra jocul complet offline; poți verifica totuși manual folosind butonul Actualizare.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI păstrează ceea ce generează și își amintește într-un registru de lângă folderul de configurare al jocului, nu în salvare. Cu această opțiune activată, fiecare salvare conține, de asemenea, o copie compactă a stării curente și a celor mai recente evenimente (cel mult aproximativ 2 MB), astfel încât colonia să poată continua pe un alt computer sau dintr-o salvare în cloud. Dezactivați-o pentru a păstra salvările mai mici; registrul de pe acest computer nu este afectat.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI notează ce se întâmplă în colonie pe măsură ce are loc: scrisori și mesaje, decese și coloniști doborâți, căderi psihice, raiduri și alte incidente, poveștile din care este sculptată arta, conversații notabile și amintiri puternice. Fiecare notă ajunge în registru împreună cu coloniștii implicați și reprezintă materialul din care sunt create amintirile fiecărui colonist în timp ce doarme. Înregistrarea consumă puține resurse și nu încetinește niciodată jocul. Oprește-o pentru a nu mai adăuga note; ce este deja înregistrat rămâne păstrat.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Modul în care mod-ul și serverul AI comunică între ele. Pipe permite mod-ului să aleagă un canal privat pe acest computer de fiecare dată când serverul pornește, ceea ce este potrivit pentru aproape toată lumea. Adresa TCP face ca serverul să asculte pe gazda și portul introduse, astfel încât conexiunea să poată fi accesată ulterior de pe un alt computer; folosește 0.0.0.0 pentru a asculta pe fiecare interfață de rețea. O modificare intră în vigoare data viitoare când serverul pornește sau se repornește.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Adresa pe care ascultă serverul: o adresă IPv4 sau IPv6 sau un nume de gazdă. 127.0.0.1 o păstrează pe acest computer; 0.0.0.0 acceptă conexiuni din rețea.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Portul pe care ascultă serverul, de la 1 la 65535. Alegeți unul pe care nu îl folosește niciun alt program de pe acest computer; porturile sub 1024 pot necesita permisiuni suplimentare.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} nu are încă un profil.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Un profil este un scurt portret al acestei persoane: de unde vine, cum este și cine contează pentru ea. Poți scrie unul acum.</RWAI_ProfileNoneHint>

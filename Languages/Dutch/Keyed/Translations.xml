@@ -23,6 +23,16 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_ModelSmall>Klein (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Aangepast (Geavanceerd)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Aanmelden vereist</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Niet ingelogd</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Aanmelden</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>De AI-server starten...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(in gebruik)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Niet ingesteld</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Instellen</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Voer het adres in op de onderstaande Runtime-kaart.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Kon {0} niet bereiken</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI Server Online</RWAI_Online>
     <RWAI_Busy>AI-server bezig</RWAI_Busy>
     <RWAI_Error>AI Serverfout</RWAI_Error>
@@ -47,6 +57,35 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_Provider>Antwoorden komen van:</RWAI_Provider>
     <RWAI_ProviderLocal>Deze computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Waar de AI-antwoorden vandaan komen. "Deze computer" draait een model dat RimWorldAI downloadt, en er verlaat niets je machine. "ChatGPT" stuurt de verzoeken naar OpenAI en gebruikt het ChatGPT-abonnement waar je al voor betaalt: je logt eenmalig in via je browser, en op chatgpt.com kun je zien wat deze mod heeft gebruikt, een limiet instellen of de verbinding verbreken. Verzoeken worden alleen verzonden wanneer er iets te beantwoorden valt, dus een rustige kolonie kost niets.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Een server die je beheert</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Het adres van een modelserver die de OpenAI chat-API ondersteunt, zoals llama.cpp, Ollama of LM Studio, op deze computer of op een andere die je beheert. Voer het in als http://host:poort, voeg de sleutel toe als de server erom vraagt, en kies of typ het model. Controleren maakt verbinding met de server en geeft een overzicht van het aanbod.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken gaan naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
+
+Wat je computer verlaat:
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de titel en beschrijving die het spel er zelf aan geeft.
+- Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en het humeur van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, inclusief de namen van andere betrokken kolonisten); en hun eerdere herinneringen.
+
+Wat je computer nooit verlaat: je opslagbestanden, het overzicht van gebeurtenissen dat op deze computer wordt bewaard, voorwerp-ID's en alles van andere mods.
+
+Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Welke voorwaarden ook van toepassing zijn, het zijn die van de server waar je de mod naar verwijst. Als het een programma op deze computer is, gaat er niets verder dan dat programma; als het een eigen machine elders is, reizen de verzoeken via jouw netwerk daar naartoe.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Adres:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Waar de server luistert, zoals http://host:poort. Een volledig adres dat eindigt op /v1 werkt ook.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Sleutel:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>De sleutel waar de server om vraagt, indien van toepassing. Deze wordt alleen op deze computer bewaard en nooit meer getoond nadat deze is opgeslagen.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>er is een sleutel opgeslagen</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Model:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Het model waarmee de server moet antwoorden. Na Controleren komt de lijst van de server; een server die geen lijst aanbiedt, gebruikt de naam die je typt.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Controleer</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Controleren...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>{0} bereikt; {1} modellen aangeboden.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Niet gereed: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} verzoeken, {1} tokens deze sessie</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Jouw server, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>nog geen adres</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT-abonnement</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Gebruik je eigen {0} voor RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt
     <RWAI_ProviderFailed>Aanmelden is niet voltooid: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Gebruik mijn plan terwijl ik speel:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Herinneringen van kolonisten worden gesorteerd terwijl ze slapen, waardoor er automatisch een verzoek wordt verzonden zonder dat je dit elke keer wordt gevraagd. Als dit is ingeschakeld, gebruiken die verzoeken je ChatGPT-abonnement terwijl je speelt. Als dit is uitgeschakeld, worden alleen de kunstbeschrijvingen verzonden die je opent, en wachten herinneringen totdat je terugschakelt naar het model op deze computer of dit inschakelt.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Gevorderd</RWAI_Advanced>
-    <RWAI_Endpoint>Verbinding:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Pijp (automatisch)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-adres</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Host:</RWAI_TcpHost>
-    <RWAI_TcpPort>Poort:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Deze host en poort kunnen niet worden gebruikt; de server zal in plaats daarvan op een pipe starten.</RWAI_EndpointInvalid>
     <RWAI_Reset>Dit zal proberen problemen op te lossen door de AI-bestanden te verwijderen en opnieuw te downloaden.</RWAI_Reset>
     <RWAI_ResetTitle>AI-runtime resetten?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetten</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt
     <RWAI_AutoUpdateInfo>Wanneer dit is ingeschakeld, controleert RimWorldAI bij het opstarten de nieuwste release op GitHub en downloadt een nieuwere AI-runtime als die er is. De server stopt tijdens de controle en komt daarna weer online. Schakel dit uit om het spel volledig offline te houden; je kunt nog steeds handmatig controleren met de Update-knop.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI bewaart wat het genereert en onthoudt in een grootboek naast de configuratiemap van het spel, niet in het opslagbestand. Als dit is ingeschakeld, bevat elk opslagbestand ook een compacte kopie van de huidige status en de meest recente gebeurtenissen (maximaal ongeveer 2 MB), zodat de kolonie kan worden voortgezet op een andere computer of via een cloudopslag. Schakel dit uit om opslagbestanden kleiner te houden; het grootboek op deze computer blijft ongewijzigd.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI legt gebeurtenissen in de kolonie vast terwijl ze plaatsvinden: brieven en berichten, het overlijden of uitgeschakeld raken van bewoners, mentale inzinkingen, overvallen en andere incidenten, de verhalen waar kunst uit wordt gesneden, opmerkelijke gesprekken en sterke herinneringen. Elke notitie komt in het grootboek bij de betrokken bewoners te staan, en vormt de basis waaruit de herinneringen van elke bewoner worden opgebouwd terwijl ze slapen. Het vastleggen kost nauwelijks rekenkracht en vertraagt het spel nooit. Schakel het uit om te stoppen met het toevoegen van notities; wat al is vastgelegd, blijft bewaard.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Hoe de mod en de AI-server met elkaar communiceren. Met Pipe kiest de mod elke keer dat de server start een privékanaal op deze computer, wat voor bijna iedereen de juiste keuze is. Met TCP-adres luistert de server op de host en poort die je invoert, zodat de verbinding later vanaf een andere computer kan worden bereikt; gebruik 0.0.0.0 om op elke netwerkinterface te luisteren. Een wijziging wordt van kracht de volgende keer dat de server start of herstart.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Het adres waarop de server luistert: een IPv4- of IPv6-adres of een hostnaam. 127.0.0.1 houdt het op deze computer; 0.0.0.0 accepteert verbindingen van het netwerk.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>De poort waarop de server luistert, 1 tot 65535. Kies er een die geen enkel ander programma op deze computer gebruikt; voor poorten onder 1024 zijn mogelijk extra machtigingen nodig.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profiel</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} heeft nog geen profiel.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Een profiel is een kort portret van deze persoon: waar ze vandaan komen, hoe ze zijn en wie belangrijk voor ze zijn. Je kunt er nu een schrijven.</RWAI_ProfileNoneHint>

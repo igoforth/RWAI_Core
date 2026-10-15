@@ -23,6 +23,16 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_ModelSmall>Kicsi (4 GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Egyedi (Haladó)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Bejelentkezés szükséges</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Nincs bejelentkezve</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Bejelentkezés</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Az AI-szerver indítása...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(használatban)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Nincs beállítva</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Beállítás</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Adja meg a lenti Runtime kártyán található címet.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Nem sikerült elérni a következőt: {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI szerver online</RWAI_Online>
     <RWAI_Busy>AI szerver foglalt</RWAI_Busy>
     <RWAI_Error>Mesterséges intelligencia szerverhiba</RWAI_Error>
@@ -47,6 +57,35 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_Provider>Válaszok forrása:</RWAI_Provider>
     <RWAI_ProviderLocal>Ez a számítógép</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Ahonnan az MI válaszai származnak. Az "Ez a számítógép" opció egy olyan modellt futtat, amelyet a RimWorldAI tölt le, és semmi sem hagyja el a gépedet. A "ChatGPT" az OpenAI-nak küldi el a kéréseket, és azt a ChatGPT-előfizetést használja, amelyért már fizetsz: egyszer kell bejelentkezned a böngésződben, a chatgpt.com oldalon pedig láthatod, mit használt ez a mod, korlátot állíthatsz be hozzá, vagy leválaszthatod. A kérések csak akkor mennek ki, ha van mit megválaszolni, így egy csendes kolónia semmibe sem kerül.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Egy általad üzemeltetett szerver</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>szerver</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Egy OpenAI chat API-t használó meglévő modellszerver címe (például llama.cpp, Ollama vagy LM Studio), amely ezen a számítógépen vagy egy másik, általad vezérelt gépen fut. Add meg http://gazdagép:port formátumban, add hozzá a kulcsot, ha a szerver kéri, majd válassz vagy írj be egy modellt. Az ellenőrzés eléri a szervert, és kilistázza annak kínálatát.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>A RimWorldAI elküldheti a kéréseit a(z) {0} címre a letöltött modell helyett. A kérések a megadott címre érkeznek; bárki is üzemelteti azt a szervert, látni fogja azokat. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
+
+Ami elhagyja a számítógépedet:
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
+- Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
+
+Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen vezetett eseménynapló, a tárgyak azonosítói és semmi más modokból.
+
+Az emlékek rendszerezése a telepesek alvása közben történik, így a RimWorldAI magától küld kéréseket játék közben.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Bármilyen feltételek is érvényesek, azok annak a szervernek a feltételei, amelyre a modot irányítod. Ha ez egy program ezen a számítógépen, semmi sem jut túl azon a meglévő programon; ha a saját géped máshol, a kérések a hálózatodon keresztül utaznak oda.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Cím:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Ahol a szerver figyel, például http://gazda:port. Egy /v1-re végződő teljes cím is működik.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Kulcs:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>A kulcs, amelyet a szerver kér, ha van ilyen. Csak ezen a számítógépen tárolódik, és a mentés után soha többé nem jelenik meg.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>egy kulcs elmentve</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Modell:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>A modell, amellyel a szervernek válaszolnia kell. Az Ellenőrzés gomb megnyomása után a lista a szerverről érkezik; az a szerver, amely nem kínál listát, a beírt nevet fogadja el.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Ellenőrzés</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Ellenőrzés...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Elért szint: {0}; {1} modell felajánlva.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Nincs kész: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} kérés, {1} zseton ebben a munkamenetben</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>A szervered, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>még nincs cím</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPT előfizetés</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude terv</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Használd a saját {0} az RimWorldAI-hoz</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProviderFailed>A bejelentkezés nem fejeződött be: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Használd a tervemet, amíg játszom:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>A telepesek emlékei alvás közben rendeződnek, ami külön kérés küldése nélkül történik, így nem kérdez meg minden alkalommal. Ha ez be van kapcsolva, ezek a kérések a ChatGPT-előfizetésedet használják játék közben. Ha ki van kapcsolva, csak a megnyitott művészeti leírások kerülnek elküldésre, az emlékek pedig várnak, amíg visszaváltasz az ezen a számítógépen lévő modellre, vagy be nem kapcsolod ezt.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Haladó</RWAI_Advanced>
-    <RWAI_Endpoint>Kapcsolat:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Cső (automatikus)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-cím</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Kiszolgáló:</RWAI_TcpHost>
-    <RWAI_TcpPort>Kikötő:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Ez a gazdagép és port nem használható; a szerver ehelyett egy csővezetéken (pipe) fog elindulni.</RWAI_EndpointInvalid>
     <RWAI_Reset>Ez megpróbálja kijavítani a problémákat azáltal, hogy törli és újratölti az AI fájlokat.</RWAI_Reset>
     <RWAI_ResetTitle>Visszaállítod az MI futtatókörnyezetet?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Visszaállítás</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_AutoUpdateInfo>Ha engedélyezve van, a RimWorldAI az indításkor ellenőrzi a legújabb kiadást a GitHubon, és letölti az újabb AI-futtatókörnyezetet, ha van ilyen. A szerver az ellenőrzés idejére leáll, majd utána újraindul. Tiltsd le ezt, ha a játékot teljesen offline szeretnéd tartani; a manuális ellenőrzést továbbra is elvégezheted a Frissítés gombbal.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>A RimWorldAI a generált és megjegyzett adatokat a játék konfigurációs mappája melletti főkönyvben tárolja, nem a mentésben. Ha ez be van kapcsolva, minden mentés tartalmazza a jelenlegi állapot és a legutóbbi események tömörített másolatát is (legfeljebb kb. 2 MB), így a kolónia egy másik számítógépen vagy felhőalapú mentésből is folytatható. Kapcsold ki, ha kisebb mentési fájlokat szeretnél; ez a számítógépen lévő főkönyvet nem érinti.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>A RimWorldAI feljegyzi a kolónia eseményeit, amint megtörténnek: a leveleket és üzeneteket, a haláleseteket és harcképtelenné válásokat, a mentális összeomlásokat, a rajtaütéseket és egyéb incidenseket, a műalkotások alapjául szolgáló történeteket, a figyelemreméltó beszélgetéseket és a mély emlékeket. Minden feljegyzés bekerül a főkönyvbe az érintett telepesekkel együtt, és a telepesek ebből építik fel az emlékeiket, miközben alszanak. A rögzítés erőforrás-igénye alacsony, és soha nem lassítja a játékot. Kapcsold ki a feljegyzések hozzáadásának leállításához; a már rögzített adatok megmaradnak.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Ahogyan a mod és az MI-szerver kommunikál egymással. A cső (Pipe) lehetővé teszi a mod számára, hogy a szerver minden indításakor egy privát csatornát válasszon ezen a számítógépen, ami szinte mindenki számára a megfelelő választás. A TCP-cím hatására a szerver a megadott gazdagépen és porton kezd el figyelni, így a kapcsolat később egy másik számítógépről is elérhetővé válik; használja a 0.0.0.0 címet az összes hálózati interfészen való figyeléshez. A módosítás a szerver következő indításakor vagy újraindításakor lép életbe.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Az a cím, amelyen a szerver figyel: egy IPv4- vagy IPv6-cím, vagy egy gépnév. A 127.0.0.1 ezen a számítógépen tartja; a 0.0.0.0 elfogadja a hálózati csatlakozásokat.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>A port, amin a szerver figyel (1-től 65535-ig). Olyat válassz, amit más program nem használ ezen a számítógépen; az 1024 alatti portokhoz extra jogosultságok kellenek.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} még nem rendelkezik profillal.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>A profil egy rövid jellemzés erről a személyről: honnan származik, milyen a személyisége és ki fontos a számára. Most megírhatsz egyet.</RWAI_ProfileNoneHint>

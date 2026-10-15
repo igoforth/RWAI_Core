@@ -7,6 +7,8 @@ public enum ModelProvider
     Local,
     ChatGpt,
     ClaudeCode,
+    // a server the player runs: any endpoint that speaks the OpenAI chat API, here or on a machine of theirs
+    CustomServer,
 }
 
 // What the server is launched for: the provider and, for a hosted one, the model slug the player picked
@@ -26,9 +28,10 @@ public static class ModelProviders
         ModelProvider.Local => "local",
         ModelProvider.ChatGpt => "chatgpt",
         ModelProvider.ClaudeCode => "claude_cli",
+        ModelProvider.CustomServer => "custom",
         _ => throw new ArgumentOutOfRangeException(nameof(provider), provider, null),
     };
 
     // The providers the UI offers today; the rest of the enum waits for its server module.
-    public static IReadOnlyList<ModelProvider> Offered { get; } = [ModelProvider.Local, ModelProvider.ChatGpt];
+    public static IReadOnlyList<ModelProvider> Offered { get; } = [ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.CustomServer];
 }

@@ -358,6 +358,15 @@ public sealed record ProviderModelWire(string Slug, string DisplayName);
 
 public sealed record ProviderModelsResult(IReadOnlyList<ProviderModelWire> Models);
 
+// A server the player runs: the saved address and model, and whether a key is saved (never the key itself);
+// Shape and Grammar say what the endpoint was found to accept, null until probed.
+public sealed record ProviderConfigResult([property: JsonPropertyName("url")] string Address, string Model, bool HasKey, string? Shape, bool? Grammar);
+
+// Key null keeps the saved key, an empty string clears it.
+public sealed record ProviderCheckParams([property: JsonPropertyName("url")] string Address, string? Key, string Model);
+
+public sealed record ProviderCheckResult(ProviderStatusWire ProviderStatus, IReadOnlyList<ProviderModelWire> Models, ProviderConfigResult Config);
+
 public sealed record EmptyResult;
 
 public sealed record ArtDescriptionParams(int ThingHash, string XmlDef, string Title, string Description, SupportedLanguage Language);
@@ -398,4 +407,7 @@ public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyL
 [JsonSerializable(typeof(ProviderLoginStatusResult))]
 [JsonSerializable(typeof(ProviderLogoutResult))]
 [JsonSerializable(typeof(ProviderModelsResult))]
+[JsonSerializable(typeof(ProviderConfigResult))]
+[JsonSerializable(typeof(ProviderCheckParams))]
+[JsonSerializable(typeof(ProviderCheckResult))]
 public sealed partial class RpcJsonContext : JsonSerializerContext;

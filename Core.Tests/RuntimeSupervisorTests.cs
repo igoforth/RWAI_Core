@@ -460,4 +460,30 @@ public class RuntimeSupervisorTests
 
         Assert.True(runtime.IsInstalled(ModelSize.MINI));
     }
+
+    [Fact]
+    public async Task Sign_in_needed_replaces_the_starting_text_and_is_dropped_when_the_run_ends()
+    {
+        var install = new FakeInstall { Complete = true };
+        var server = new FakeServer();
+        var runtime = new RuntimeSupervisor(install, server, status => status.ToString(), () => "sign in");
+
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
+        Assert.True(SpinWait.SpinUntil(() => runtime.State == RuntimeState.Starting, 2000));
+        Assert.Equal("Busy", runtime.Snapshot.Text);
+
+        runtime.SignInNeeded(true);
+        Assert.Equal(RuntimeState.Starting, runtime.State);
+        Assert.Equal("sign in", runtime.Snapshot.Text);
+        Assert.False(runtime.Snapshot.ShowsProgress);
+
+        runtime.SignInNeeded(false);
+        Assert.Equal("Busy", runtime.Snapshot.Text);
+
+        runtime.SignInNeeded(true);
+        runtime.Disable();
+        await runtime.Activity.WaitAsync(TimeSpan.FromSeconds(2));
+        Assert.Equal(RuntimeState.Disabled, runtime.State);
+        Assert.Equal("Offline", runtime.Snapshot.Text);
+    }
 }

@@ -14,11 +14,12 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private static readonly Color DestructiveColor = new(1f, 0.3f, 0.35f);
     private const string UsagePage = "https://chatgpt.com/settings/usage";
     private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
-    private readonly ChatGptAccount account = new(() => AICoreMod.Server?.Transport);
+    private readonly ChatGptAccount account = AICoreMod.ChatGptAccount ?? new(() => AICoreMod.Server?.Transport);
+    private readonly CustomServerSetup setup = AICoreMod.CustomServerSetup ?? new(() => AICoreMod.Server?.Transport);
+    // What the key field shows: one mark per typed character; the key itself stays in the setup
+    private string keyMask = "";
     // The directory walk is done once per runtime state while the page is open.
     private (RuntimeState State, long Bytes)? files;
-    // What the port field shows while it is being typed into.
-    private string? portBuffer;
 
     public static SettingsCard Card(ModContentPack content, AICoreSettings settings, RuntimeSupervisor runtime, RuntimeInstall install, RuntimeCommands commands)
     {
@@ -45,6 +46,12 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             var status = AICoreMod.Server?.Transport?.Provider;
             var who = status is { Account.Length: > 0 } ? status.Account : "RWAI_ProviderNotSignedIn".Translate().ToString();
             return "RWAI_RuntimeStatusChatGpt".Translate(who);
+        }
+        if (settings.Provider == ModelProvider.CustomServer)
+        {
+            var status = AICoreMod.Server?.Transport?.Provider;
+            var where = status is { Account.Length: > 0 } ? status.Account : "RWAI_ProviderNoAddress".Translate().ToString();
+            return "RWAI_RuntimeStatusCustom".Translate(where);
         }
         var updates = (settings.AutoUpdateCheck ? "RWAI_AutoUpdateOn" : "RWAI_AutoUpdateOff").Translate();
         return "RWAI_RuntimeStatus".Translate(VersionLabel(install), updates);
@@ -98,6 +105,10 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             _ = listing.Label(FilesLine());
             GUI.color = Color.white;
         }
+        else if (settings.Provider == ModelProvider.CustomServer)
+        {
+            DrawCustom(listing);
+        }
         else
         {
             DrawChatGpt(listing);
@@ -107,9 +118,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         var installed = runtime.IsInstalled(settings.ActiveModelSize);
         var canUpdate = RuntimeActions.For(runtime.State, installed).Overflow.Contains(RuntimeAction.Update);
         if (Button(listing, RuntimeCommands.Label(RuntimeAction.Update), canUpdate)) commands.Run(RuntimeAction.Update);
-
-        listing.GapLine();
-        DrawAdvanced(listing);
 
         if (Prefs.DevMode)
         {
@@ -135,8 +143,9 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     public override void Closed()
     {
         files = null;
-        portBuffer = null;
         account.Forget();
+        setup.Forget();
+        keyMask = "";
     }
 
     // Where the answers come from. A hosted choice shows the notice first, once per notice version; the change
@@ -220,15 +229,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         DrawAccountError(listing);
     }
 
-    private void StartSignIn()
-    {
-        if (ProviderNotice.Needed(settings))
-        {
-            ProviderNotice.Show(ModelProvider.ChatGpt, settings, account.BeginSignIn);
-            return;
-        }
-        account.BeginSignIn();
-    }
+    private void StartSignIn() => AccountsRow.SignInToChatGpt(settings, commands, runtime, account);
 
     private void DrawModelPicker(Listing_Standard listing, ProviderStatusWire status)
     {
@@ -251,49 +252,99 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
+    // A server the player runs: the address, the key, the model, and Check, which saves the three through the
+    // server (the key goes into its owner-only record, never the settings file) and reports what it reached.
+    private void DrawCustom(Listing_Standard listing)
+    {
+        listing.Gap(4f);
+        if (AICoreMod.Server?.Transport is null)
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+            _ = listing.Label("RWAI_ProviderStartServer".Translate());
+            GUI.color = Color.white;
+            return;
+        }
+        setup.LoadOnce();
+
+        var addressLabel = "RWAI_CustomAddress".Translate();
+        setup.Address = Widgets.TextField(FieldRow(listing, addressLabel, "RWAI_CustomAddressInfo".Translate()), setup.Address);
+
+        var keyLabel = "RWAI_CustomKey".Translate();
+        var keyRect = FieldRow(listing, keyLabel, "RWAI_CustomKeyInfo".Translate());
+        var typed = Widgets.TextField(keyRect, keyMask);
+        if (!string.Equals(typed, keyMask, StringComparison.Ordinal)) EditKey(typed);
+        if (keyMask.Length == 0 && setup.HasKey)
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+            var hint = new Rect(keyRect.x + 4f, keyRect.y, keyRect.width, keyRect.height);
+            Widgets.Label(hint, "RWAI_CustomKeySaved".Translate());
+            GUI.color = Color.white;
+        }
+
+        var modelLabel = "RWAI_CustomModel".Translate();
+        if (setup.Models.Count > 0)
+        {
+            Rect modelRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
+            InfoNotice.ButtonAfterLabel(modelRow, modelLabel, modelLabel, "RWAI_CustomModelInfo".Translate());
+            var shown = setup.Models.FirstOrDefault(m => string.Equals(m.Slug, setup.Model, StringComparison.Ordinal))?.DisplayName ?? setup.Model;
+            if (listing.ButtonTextLabeledPct(modelLabel, shown, 0.8f, TextAnchor.MiddleLeft))
+            {
+                var options = setup.Models
+                    .Select(model => new FloatMenuOption(model.DisplayName, () => { setup.Model = model.Slug; setup.Check(); }))
+                    .ToList();
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+        }
+        else
+        {
+            setup.Model = Widgets.TextField(FieldRow(listing, modelLabel, "RWAI_CustomModelInfo".Translate()), setup.Model);
+        }
+
+        var checking = setup.Current == CustomServerSetup.Phase.Checking;
+        if (Button(listing, (checking ? "RWAI_CustomChecking" : "RWAI_CustomCheck").Translate(), active: !checking)) setup.Check();
+
+        var status = setup.Checked ?? setup.Status;
+        if (setup.Error.Length > 0 && (status is null || !status.Ready))
+        {
+            GUI.color = ColoredText.WarningColor;
+            _ = listing.Label("RWAI_CustomNotReady".Translate(setup.Error));
+            GUI.color = Color.white;
+        }
+        else if (status is { Ready: true })
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+            _ = listing.Label("RWAI_CustomReachable".Translate(status.Account, setup.Models.Count) + " " + "RWAI_CustomUsage".Translate(status.Requests, status.TokensIn + status.TokensOut));
+            GUI.color = Color.white;
+        }
+        else if (status is { Limit: not "ok" })
+        {
+            GUI.color = ColoredText.WarningColor;
+            _ = listing.Label("RWAI_CustomNotReady".Translate(status.LimitDetail));
+            GUI.color = Color.white;
+        }
+        if (setup.Checked is { Ready: true } && (settings.Provider != ModelProvider.CustomServer || !string.Equals(settings.ProviderModel, setup.Model, StringComparison.Ordinal)))
+            commands.ChangeProvider(ModelProvider.CustomServer, setup.Model);
+    }
+
+    // The key field shows one mark per character; what the player adds or removes applies to the key itself.
+    private void EditKey(string typed)
+    {
+        var key = setup.Key ?? "";
+        if (typed.StartsWith(keyMask, StringComparison.Ordinal))
+            key += typed[keyMask.Length..];
+        else if (keyMask.StartsWith(typed, StringComparison.Ordinal) && typed.Length <= key.Length)
+            key = key[..typed.Length];
+        else
+            key = typed;
+        setup.Key = key;
+        keyMask = new string('*', key.Length);
+    }
+
     private void DrawAccountError(Listing_Standard listing)
     {
         if (account.Current != ChatGptAccount.Phase.Failed || account.Error.Length == 0) return;
         GUI.color = ColoredText.WarningColor;
         _ = listing.Label("RWAI_ProviderFailed".Translate(account.Error));
-        GUI.color = Color.white;
-    }
-
-    // How the mod reaches the server: the pipe it picks itself, or a TCP host and port the player names. The
-    // fields write straight to the settings; an unusable address is flagged here and falls back to the pipe at
-    // launch (ServerEndpoint.ValidTcp).
-    private void DrawAdvanced(Listing_Standard listing)
-    {
-        _ = listing.Label("RWAI_Advanced".Translate());
-        listing.Gap(4f);
-
-        var modeLabel = "RWAI_Endpoint".Translate();
-        Rect modeRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
-        InfoNotice.ButtonAfterLabel(modeRow, modeLabel, modeLabel, "RWAI_EndpointInfo".Translate());
-        if (listing.ButtonTextLabeledPct(modeLabel, EndpointModeName(settings.Connection), 0.8f, TextAnchor.MiddleLeft))
-        {
-            List<FloatMenuOption> options =
-            [
-                new FloatMenuOption(EndpointModeName(EndpointMode.Pipe), () => settings.Connection = EndpointMode.Pipe),
-                new FloatMenuOption(EndpointModeName(EndpointMode.Tcp), () => settings.Connection = EndpointMode.Tcp),
-            ];
-            Find.WindowStack.Add(new FloatMenu(options));
-        }
-        if (settings.Connection != EndpointMode.Tcp) return;
-
-        var hostLabel = "RWAI_TcpHost".Translate();
-        settings.TcpHost = Widgets.TextField(FieldRow(listing, hostLabel, "RWAI_TcpHostInfo".Translate()), settings.TcpHost);
-
-        var portLabel = "RWAI_TcpPort".Translate();
-        var port = settings.TcpPort;
-        var buffer = portBuffer ?? port.ToString(CultureInfo.InvariantCulture);
-        Widgets.TextFieldNumeric(FieldRow(listing, portLabel, "RWAI_TcpPortInfo".Translate()), ref port, ref buffer, ServerEndpoint.MinPort, ServerEndpoint.MaxPort);
-        settings.TcpPort = port;
-        portBuffer = buffer;
-
-        if (ServerEndpoint.ValidTcp(settings.TcpHost, settings.TcpPort) is not null) return;
-        GUI.color = ColoredText.WarningColor;
-        _ = listing.Label("RWAI_EndpointInvalid".Translate());
         GUI.color = Color.white;
     }
 
@@ -311,9 +362,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         var field = row.RightPart(0.4f);
         return new Rect(field.x, field.y + ((field.height - Text.LineHeight) / 2f), field.width, Text.LineHeight);
     }
-
-    private static string EndpointModeName(EndpointMode mode) =>
-        (mode == EndpointMode.Tcp ? "RWAI_EndpointTcp" : "RWAI_EndpointPipe").Translate();
 
     private static bool Button(Listing_Standard listing, string label, bool active)
     {

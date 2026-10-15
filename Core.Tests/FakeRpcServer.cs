@@ -76,6 +76,13 @@ internal sealed class FakeRpcServer : IAsyncDisposable
         "provider_login_cancel" => "{}",
         "provider_logout" => Json(new { revoked = true }),
         "provider_models" => Json(new { models = new[] { new { slug = "gpt-a", display_name = "A" }, new { slug = "gpt-b", display_name = "B" } } }),
+        "provider_config" => Json(new { url = "http://127.0.0.1:50062", model = "qwen-local", has_key = true, shape = "json_schema", grammar = true }),
+        "provider_check" => Json(new
+        {
+            provider_status = ProviderStatus(ready),
+            models = new[] { new { slug = request.Params!.Value.GetProperty("model").GetString(), display_name = "M" } },
+            config = new { url = request.Params.Value.GetProperty("url").GetString(), model = request.Params.Value.GetProperty("model").GetString(), has_key = request.Params.Value.TryGetProperty("key", out var key) && key.ValueKind == JsonValueKind.String && key.GetString()!.Length > 0, shape = (string?)null, grammar = (bool?)null },
+        }),
         "art_description" => Json(new
         {
             thing_hash = request.Params!.Value.GetProperty("thing_hash").GetInt32(),

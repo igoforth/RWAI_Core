@@ -226,6 +226,13 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     public Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_models", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderModelsResult, token);
 
+    // A server the player runs: read the saved address and model, and save new ones while checking the endpoint.
+    public Task<ProviderConfigResult> ProviderConfigAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_config", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderConfigResult, token);
+
+    public Task<ProviderCheckResult> ProviderCheckAsync(ProviderCheckParams parameters, CancellationToken token) =>
+        Live().InvokeAsync("provider_check", parameters, RpcJsonContext.Default.ProviderCheckParams, RpcJsonContext.Default.ProviderCheckResult, token);
+
     private JsonRpcConnection Live() => _connection ?? throw new InvalidOperationException("transport is not connected");
 
     private void PublishProvider(ProviderStatusWire? status)

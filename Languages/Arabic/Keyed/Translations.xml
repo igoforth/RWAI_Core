@@ -23,6 +23,16 @@
     <RWAI_ModelSmall>صغير (4 جيجابايت)</RWAI_ModelSmall>
     <RWAI_ModelMini>ميني (2 جيجابايت)</RWAI_ModelMini>
     <RWAI_ModelCustom>مخصص (متقدم)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>يلزم تسجيل الدخول</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>لم يتم تسجيل الدخول</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>تسجيل الدخول</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>جاري بدء تشغيل خادم الذكاء الاصطناعي...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(قيد الاستخدام)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>غير معيّن</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>إعداد</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>أدخل العنوان الموجود على بطاقة وقت التشغيل (Runtime) أدناه.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>التعذر في الوصول إلى {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}، {1}</RWAI_AccountServer>
     <RWAI_Online>الخادم الذكي على الإنترنت</RWAI_Online>
     <RWAI_Busy>خادم الذكاء الاصطناعي مشغول</RWAI_Busy>
     <RWAI_Error>خطأ في خادم الذكاء الاصطناعي</RWAI_Error>
@@ -47,6 +57,35 @@
     <RWAI_Provider>تأتي الإجابات من:</RWAI_Provider>
     <RWAI_ProviderLocal>هذا الكمبيوتر</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>مصدر إجابات الذكاء الاصطناعي. يقدم "هذا الكمبيوتر" نموذجًا يقوم RimWorldAI بتنزيله، ولا يغادر أي شيء جهازك. بينما يرسل "ChatGPT" الطلبات إلى OpenAI ويستخدم خطة ChatGPT التي تدفع ثمنها بالفعل: تسجل الدخول مرة واحدة في متصفحك، وعلى موقع chatgpt.com يمكنك رؤية ما استخدمه هذا المود، أو وضع حد له، أو قطعه. يتم إرسال الطلبات فقط عندما يكون هناك شيء للإجابة عليه، لذا فإن مستعمرة هادئة لا تكلف شيئًا.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>خادم تقوم بتشغيله</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>خادم</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>عنوان خادم الطراز الذي يدعم واجهة برمجة تطبيقات الدردشة لـ OpenAI، مثل llama.cpp أو Ollama أو LM Studio، على هذا الكمبيوتر أو على كمبيوتر آخر تتحكم فيه. أدخله بالشكل http://host:port، وأضف المفتاح إذا طلب الخادم ذلك، واختر الطراز أو اكتبه. يُتحقق</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>يمكن لـ RimWorldAI إرسال طلباته إلى {0} بدلاً من النموذج الذي يقوم بتنزيله. تذهب الطلبات إلى العنوان الذي تدخله؛ وأي شخص يدير ذلك الخادم يمكنه رؤيتها. يحفظ التعديل العنوان والمفتاح على هذا الكمبيوتر فقط.
+
+ما يغادر جهاز الكمبيوتر الخاص بك:
+- وصف الأعمال الفنية: نوع العنصر، ومادته، وجودته، وعنوان اللعبة ووصفها الخاص به.
+- ذكريات المستوطنين: اسم المستوطن، وعمره، وجنسه، والسمات، والمزاج؛ والأحداث التي عاشها (الرسائل والبالغات، والوفيات، والإصابات، والانهيارات النفسية، والغارات والحوادث الأخرى، والقصص، والمحادثات والافكار القوية، مع أسماء المستوطنين الآخرين المشاركين)؛ وذكرياتهم السابقة.
+
+ما لا يغادر جهاز الكمبيوتر الخاص بك مطلقاً: ملفات الحفظ الخاصة بك، وسجل الأحداث المحفوظ على هذا الكمبيوتر، ومعرفات العناصر (IDs)، وأي شيء من التعديلات الأخرى.
+
+تُفرز الذكريات أثناء نوم المستوطنين، لذا يرسل RimWorldAI الطلبات تلقائياً بنفسه أثناء لعبك.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>أي شروط تنطبق هي شروط الخادم الذي تPoint إليه التعديل (mod). إذا كان برنامجًا على هذا الكمبيوتر، فلن يذهب أي شيء إلى أبعد من ذلك البرنامج؛ وإذا كان جهازًا خاصًا بك في مكان آخر، فإن الطلبات تنتقل إلى هناك عبر شبكتك.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>العنوان:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>مكان استماع الخادم، مثل http://host:port. العنوان الكامل الذي ينتهي بـ ‎/v1 يعمل أيضاً.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>المفتاح:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>المفتاح الذي يطلبه الخادم، إن وجد. يتم حفظه على هذا الكمبيوتر فقط ولن يتم إظهاره مرة أخرى بمجرد حفظه.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>تم حفظ مفتاح</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>الطراز:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>النموذج الذي يجب أن يجيب به الخادم. بعد التحقق من أن القائمة تأتي من الخادم؛ الخادم الذي لا يقدم أي قائمة يأخذ الاسم الذي تكتبه.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>فحص</RWAI_CustomCheck>
+    <RWAI_CustomChecking>جاري التحقق...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>تم الوصول إلى {0}؛ تم تقديم {1} نماذج.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>غير جاهز: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} من الطلبات، {1} من الرموز في هذه الجلسة</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>خادمك، {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>لا يوجد عنوان بعد</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>خطة ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>مخطط كلود</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>استخدم {0} الخاص بك لـ RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@
     <RWAI_ProviderFailed>لم تكتمل عملية تسجيل الدخول: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>استخدم خطتي أثناء اللعب:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>يتم فرز ذكريات المستعمرين أثناء نومهم، مما يرسل طلباً من تلقاء نفسه دون سؤالك في كل مرة. عند تفعيل هذا الخيار، تستهلك تلك الطلبات من خطة ChatGPT الخاصة بك أثناء اللعب. عند إيقاف تشغيله، يتم إرسال وصف الفنون التي تفتحها فقط، وتنتظر الذكريات حتى تعود إلى النموذج الموجود على هذا الكمبيوتر أو تقوم بتفعيل هذا الخيار.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>متقدم</RWAI_Advanced>
-    <RWAI_Endpoint>الاتصال:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>أنبوب (تلقائي)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>عنوان TCP</RWAI_EndpointTcp>
-    <RWAI_TcpHost>المضيف:</RWAI_TcpHost>
-    <RWAI_TcpPort>الميناء:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>لا يمكن استخدام هذا المضيف والمنفذ؛ سيبدأ الخادم على أنبوب بدلاً من ذلك.</RWAI_EndpointInvalid>
     <RWAI_Reset>سيحاول ذلك إصلاح المشكلات عن طريق حذف ملفات الذكاء الاصطناعي وإعادة تنزيلها.</RWAI_Reset>
     <RWAI_ResetTitle>هل تريد إعادة ضبط وقت تشغيل الذكاء الاصطناعي؟</RWAI_ResetTitle>
     <RWAI_ResetConfirm>إعادة ضبط</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@
     <RWAI_AutoUpdateInfo>عند التمكين، سيتحقق RimWorldAI من أحدث إصدار على GitHub عند بدء التشغيل وسيُنزّل بيئة تشغيل ذكاء اصطناعي أحدث إن أُتيحت. سيتوقف الخادم أثناء التحقق ثم يعود للعمل بعد ذلك. قم بتعطيل هذا الخيار لإبقاء اللعبة غير متصلة بالإنترنت تمامًا؛ حيث لا يزال بإمكانك التحقق يدويًا باستخدام زر التحديث.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>يحتفظ RimWorldAI بما يأنشئه ويتذكره في سجل بجوار مجلد تهيئة اللعبة، وليس في ملف الحفظ. عند تفعيل هذا الخيار، سيحمل كل ملف حفظ أيضًا نسخة مدمجة من الحالة الحالية وأحدث الأحداث (بحد أقصى 2 ميجابايت تقريبًا)، حتى تتمكن المستعمرة من الاستمرار على كمبيوتر آخر أو من حفظ سحابي. قم بإيقاف تشغيله للحفاظ على حجم ملفات الحفظ أصغر؛ ولن يتأثر السجل الموجود على هذا الكمبيوتر.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>تسجّل RimWorldAI ما يحدث في المستعمرة فور وقوعه: الرسائل والإشعارات، حالات الوفاة وسقوط المستعمرين، الانهيارات النفسية، الغارات والحوادث الأخرى، القصص التي يُستوحى منها الفن، المحادثات البارزة والذكريات القوية. تذهب كل ملاحظة إلى السجل مع المستعمرين المعنيين بها، وهي ما تُبنى عليه ذكريات كل مستعمر أثناء نومه. التسجيل منخفض التكلفة ولا يبطئ اللعبة أبداً. قم بإيقافه للتوقف عن إضافة الملاحظات؛ بينما يظل ما تم تسجيله بالفعل محفوظاً.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>طريقة تواصل التعديل (mod) وخادم الذكاء الاصطناعي مع بعضهما البعض. تسمح الأنبوبة (Pipe) للتعديل باختيار قناة خاصة على هذا الكمبيوتر في كل مرة يبدأ فيها الخادم، وهو الخيار المناسب للجميع تقريبًا. يبدأ عنوان TCP الخادم في الاستماع على المضيف والمنفذ اللذين تدخلهما، حتى يمكن الوصول إلى الاتصال لاحقًا من كمبيوتر آخر؛ استخدم 0.0.0.0 للاستماع على كل واجهة شبكة. يسري أي تغيير في المرة التالية التي يبدأ فيها الخادم أو يعاد تشغيله.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>العنوان الذي يستمع إليه الخادم: عنوان IPv4 أو IPv6 أو اسم المضيف. العنوان 127.0.0.1 يجعله يعمل على هذا الكمبيوتر فقط؛ بينما يتيح 0.0.0.0 قبول الاتصالات من الشبكة.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>المنفذ الذي يستمع إليه الخادم، من 1 إلى 65535. اختر منفذًا لا يستخدمه أي برنامج آخر على هذا الكمبيوتر؛ قد تتطلب المنافذ الأقل من 1024 أذونات إضافية.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>الملف الشخصي</RWAI_ProfileTab>
     <RWAI_ProfileNone>لا يمتلك {0} ملفًا شخصيًا بعد.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>الملف الشخصي هو وصف قصير لشهصية هذا الشخص: من أين أتى، وما هي طبيعته، ومن يهمه أمره. يمكنك كتابة واحد الآن.</RWAI_ProfileNoneHint>

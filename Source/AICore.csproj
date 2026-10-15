@@ -113,7 +113,9 @@
         <Compile Include="UI\Notice.cs" />
         <Compile Include="UI\ProfileTab.cs" />
         <Compile Include="UI\RuntimeActions.cs" />
+        <Compile Include="UI\AccountsRow.cs" />
         <Compile Include="UI\ChatGptAccount.cs" />
+        <Compile Include="UI\CustomServerSetup.cs" />
         <Compile Include="UI\ProviderNotice.cs" />
         <Compile Include="UI\RuntimeCard.cs" />
         <Compile Include="UI\SettingsCard.cs" />

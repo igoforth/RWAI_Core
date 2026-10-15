@@ -23,6 +23,16 @@ Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_ModelSmall>Piccolo (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Personalizzato (Avanzato)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Accesso necessario</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Accesso non effettuato</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Accedi</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Avvio del server IA in corso...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(in uso)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Non configurato</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Configura</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Inserisci l'indirizzo sulla scheda Runtime sottostante.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Impossibile raggiungere {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Server AI online</RWAI_Online>
     <RWAI_Busy>Server AI occupato</RWAI_Busy>
     <RWAI_Error>Errore del server AI</RWAI_Error>
@@ -47,6 +57,35 @@ Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_Provider>Le risposte provengono da:</RWAI_Provider>
     <RWAI_ProviderLocal>Questo computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Da dove provengono le risposte dell'IA. "Questo computer" esegue un modello scaricato da RimWorldAI e nulla lascia la tua macchina. "ChatGPT" invia le richieste a OpenAI e utilizza il piano ChatGPT che già paghi: effettui l'accesso una sola volta nel browser e su chatgpt.com puoi vedere cosa ha utilizzato questa mod, impostare un limite o disconnetterla. Le richieste vengono inviate solo quando c'è qualcosa a cui rispondere, quindi una colonia tranquilla non costa nulla.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Un server gestito da te</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>L'indirizzo di un server di modelli che supporta l'API di chat di OpenAI, come llama.cpp, Ollama o LM Studio, su questo computer o su un altro sotto il tuo controllo. Inseriscilo come http://host:porta, aggiungi la chiave se il server la richiede, e scegli o digita il modello. 'Verifica' stabilisce una connessione con il server ed elenca ciò che offre.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI può inviare le sue richieste a {0} invece del modello che scarica. Le richieste vanno all'indirizzo inserito; chiunque gestisca quel server le vedrà. La mod memorizza l'indirizzo e la chiave solo su questo computer.
+
+Cosa esce dal tuo computer:
+- Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, oltre al titolo e alla descrizione originali del gioco.
+- Ricordi dei coloni: il nome, l'età, il genere, i tratti e l'umore del colono; gli eventi che ha vissuto (lettere e messaggi, morti, ferite, crolli mentali, incursioni e altri incidenti, racconti, conversazioni e pensieri forti, con i nomi degli altri coloni coinvolti); e i suoi ricordi precedenti.
+
+Cosa non esce mai dal tuo computer: i tuoi file di salvataggio, il registro degli eventi conservato su questo computer, gli ID degli oggetti e qualsiasi cosa proveniente da altre mod.
+
+I ricordi vengono riordinati mentre i coloni dormono, quindi RimWorldAI invia richieste in autonomia mentre giochi.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>I termini applicabili sono quelli del server a cui punti la mod. Se si tratta di un programma su questo computer, nulla va oltre tale programma; se si tratta di una tua macchina situata altrove, le richieste viaggiano fino a lì attraverso la tua rete.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Indirizzo:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Indirizzo su cui il server ascolta, come http://host:porta. Funziona anche un indirizzo completo che termina con /v1.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Tasto:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>La chiave richiesta dal server, se presente. Viene conservata solo su questo computer e non verrà mai più mostrata una volta salvata.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>una chiave è stata salvata</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Modello:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Il modello con cui il server dovrebbe rispondere. Dopo Verifica l'elenco proviene dal server; un server che non offre alcun elenco prende il nome digitato.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Controlla</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Verifica in corso...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Raggiunto {0}; {1} modelli offerti.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Non pronto: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} richieste, {1} token in questa sessione</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Il tuo server, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>nessun indirizzo</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>Piano ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Piano di Claude</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Usa il tuo {0} per RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ I ricordi vengono riordinati mentre i coloni dormono, quindi RimWorldAI invia le
     <RWAI_ProviderFailed>L'accesso non è stato completato: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Usa il mio piano mentre gioco:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>I ricordi dei coloni vengono ordinati mentre dormono, il che invia una richiesta in autonomia senza chiedertelo ogni volta. Con questa opzione attiva, tali richieste utilizzano il tuo piano ChatGPT mentre giochi. Con l'opzione disattivata, vengono inviate solo le descrizioni delle opere d'arte che apri, e i ricordi attendono finché non passi nuovamente al modello presente su questo computer o non riattivi questa opzione.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Avanzato</RWAI_Advanced>
-    <RWAI_Endpoint>Connessione:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Tubo (automatico)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>Indirizzo TCP</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Host:</RWAI_TcpHost>
-    <RWAI_TcpPort>Porto:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Questo host e questa porta non possono essere utilizzati; il server verrà invece avviato su una pipe.</RWAI_EndpointInvalid>
     <RWAI_Reset>Questo tenterà di risolvere i problemi eliminando e riscaricando i file AI.</RWAI_Reset>
     <RWAI_ResetTitle>Reimpostare il runtime dell'IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Ripristina</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ I ricordi vengono riordinati mentre i coloni dormono, quindi RimWorldAI invia le
     <RWAI_AutoUpdateInfo>Quando abilitato, RimWorldAI controlla l'ultima release su GitHub all'avvio e scarica un runtime AI più recente se disponibile. Il server si arresta durante il controllo e si riavvia al termine. Disabilita questa opzione per mantenere il gioco completamente offline; puoi comunque controllare manualmente con il pulsante Aggiorna.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI conserva ciò che genera e ricorda in un registro situato accanto alla cartella di configurazione del gioco, non nel salvataggio. Con questa opzione attiva, ogni salvataggio contiene anche una copia compatta dello stato attuale e degli eventi più recenti (circa 2 MB al massimo), consentendo alla colonia di continuare su un altro computer o da un salvataggio in cloud. Disattivala per mantenere i salvataggi più piccoli; il registro su questo computer non subirà modifiche.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI annota ciò che accade nella colonia mentre succede: lettere e messaggi, morti e coloni a terra, crolli mentali, incursioni e altri incidenti, le storie da cui viene scolpita l'arte, conversazioni notevoli e ricordi forti. Ogni nota va nel registro insieme ai coloni coinvolti, ed è ciò da cui sono costruiti i ricordi di ciascun colono mentre dorme. La registrazione richiede poche risorse e non rallenta mai il gioco. Disattivala per smettere di aggiungere note; ciò che è già stato registrato rimane.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Come la mod e il server IA comunicano tra loro. Pipe consente alla mod di scegliere un canale privato su questo computer ogni volta che il server si avvia, ed è la scelta giusta per quasi tutti. Indirizzo TCP imposta il server in ascolto sull'host e sulla porta inseriti, in modo che la connessione possa essere raggiunta in seguito da un altro computer; usa 0.0.0.0 per ascoltare su ogni interfaccia di rete. Le modifiche avranno effetto al successivo avvio o riavvio del server.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>L'indirizzo su cui il server ascolta: un indirizzo IPv4 o IPv6, oppure un nome host. 127.0.0.1 lo mantiene su questo computer; 0.0.0.0 accetta connessioni dalla rete.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>La porta su cui il server ascolta, da 1 a 65535. Scegline una che nessun altro programma su questo computer stia usando; le porte inferiori a 1024 potrebbero richiedere autorizzazioni aggiuntive.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profilo</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} non ha ancora un profilo.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Un profilo è un breve ritratto di questa persona: da dove viene, com'è e chi è importante per lei. Puoi scriverne uno adesso.</RWAI_ProfileNoneHint>

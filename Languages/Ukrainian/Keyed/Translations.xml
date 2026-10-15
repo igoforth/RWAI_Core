@@ -23,6 +23,16 @@
     <RWAI_ModelSmall>Малий (4 ГБ)</RWAI_ModelSmall>
     <RWAI_ModelMini>Міні (2 ГБ)</RWAI_ModelMini>
     <RWAI_ModelCustom>Нестандартний (Поглиблений)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Необхідно увійти</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Вхід не виконано</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Увійти</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Запуск сервера ШІ...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(використовується)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Не налаштовано</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Налаштувати</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Введіть адресу на карті Runtime нижче.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Не вдалося з'єднатися з {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI сервер онлайн</RWAI_Online>
     <RWAI_Busy>Сервер ШІ зайнятий</RWAI_Busy>
     <RWAI_Error>Помилка сервера AI</RWAI_Error>
@@ -47,6 +57,35 @@
     <RWAI_Provider>Відповіді отримані з:</RWAI_Provider>
     <RWAI_ProviderLocal>Цей комп'ютер</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Звідки беруться відповіді ШІ. «Цей комп’ютер» запускає модель, яку завантажує RimWorldAI, і жодні дані не залишають ваш пристрій. «ChatGPT» надсилає запити до OpenAI й використовує план ChatGPT, за який ви вже платите: ви входите один раз у своєму браузері, а на chatgpt.com можете переглянути, що використовував цей мод, встановити ліміт або відключити його. Запити надсилаються лише тоді, коли є на що відповідати, тому спокійна колонія нічого не коштує.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Сервер, яким ви керуєте</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>сервер</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Адреса сервера моделей, який підтримує OpenAI chat API, наприклад llama.cpp, Ollama чи LM Studio, на цьому комп'ютері або на іншому під вашим контролем. Введіть її у форматі http://host:port, додайте ключ, якщо сервер його вимагає, та виберіть або введіть назву моделі. Перевірка виконує запит до сервера та виводить список його пропозицій.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI може надсилати свої запити до {0} замість моделі, яку він завантажує. Запити надсилаються на вказану вами адресу; той, хто керує цим сервером, бачить їх. Мод зберігає адресу та ключ лише на цьому комп'ютері.
+
+Що залишає ваш комп'ютер:
+- Описи творів мистецтва: тип предмета, його матеріал і якість, а також власна назва й опис з гри.
+- Спогади поселенців: ім'я поселенця, вік, стать, риси характеру та настрій; події, які вони пережили (листи та повідомлення, смерті, травми, нервові зриви, нальоти та інші інциденти, історії, розмови й сильні думки, з іменами інших задіяних поселенців); а також їхні попередні спогади.
+
+Що ніколи не залишає ваш комп'ютер: ваші файли збереження, запис подій, збережений на цьому комп'ютері, id предметів та будь-що з інших модів.
+
+Спогади впорядковуються, поки поселенці сплять, тому RimWorldAI надсилає запити самостійно під час вашої гри.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Застосовуються будь-які умови сервера, на який ви спрямовуєте мод. Якщо це програма на цьому комп'ютері, далі цієї програми нічого не йде; якщо це ваш власний пристрій деінде, запити спрямовуються туди через вашу мережу.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Адреса:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Де сервер очікує на з'єднання, у форматі http://host:port. Повна адреса, що закінчується на /v1, також підходить.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Клавіша:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Ключ, який запитує сервер (якщо є). Він зберігається лише на цьому комп'ютері та більше ніколи не показується після збереження.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>ключ збережено</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Модель:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Модель, якою має відповідати сервер. Після «Перевірити» список надходить із сервера; сервер, який не пропонує список, використовує введену вами назву.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Перевірити</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Перевірка...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Досягнуто {0}; запропоновано {1} моделей.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Не готово: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} запитів, {1} токенів за цей сеанс</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Ваш сервер, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>адреси ще немає</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>План ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>План Клода</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Використовуйте свій власний {0} для RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@
     <RWAI_ProviderFailed>Вхід не завершено: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Використовувати мій план під час гри:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Спогади поселенців упорядковуються, поки вони сплять, що автоматично надсилає запит без додаткового підтвердження. Якщо ця функція увімкнена, ці запити використовуватимуть ваш тарифний план ChatGPT під час гри. Якщо її вимкнено, надсилатимуться лише описи творів мистецтва, які ви відкриваєте, а спогади чекатимуть, поки ви не перемкнетеся назад на модель на цьому комп'ютері або не ввімкнете цю опцію.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Розширені</RWAI_Advanced>
-    <RWAI_Endpoint>З'єднання:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Труба (автоматична)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP-адреса</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Хост:</RWAI_TcpHost>
-    <RWAI_TcpPort>Порт:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Цей хост і порт неможливо використати; натомість сервер запуститься через пайп.</RWAI_EndpointInvalid>
     <RWAI_Reset>Це спробує виправити проблеми шляхом видалення та повторного завантаження файлів ШІ.</RWAI_Reset>
     <RWAI_ResetTitle>Скинути поточний стан ШІ?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Скинути</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@
     <RWAI_AutoUpdateInfo>Якщо увімкнено, RimWorldAI під час запуску перевіряє наявність найновішого релізу на GitHub і завантажує новіше середовище виконання ШІ, якщо таке є. Сервер зупиняється на час перевірки та відновлює роботу після неї. Вимкніть це, щоб гра залишалася повністю в офлайн-режимі; ви все одно зможете перевірити наявність оновлень вручну за допомогою кнопки «Оновити».</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI зберігає згенеровані дані та пам'ять у журналі поруч із папкою конфігурації гри, а не у збереженні. Якщо це увімкнено, кожне збереження також містить компактну копію поточного стану та останніх подій (максимум близько 2 МБ), щоб колонія могла продовжити існування на іншому комп'ютері або з хмарного збереження. Вимкніть це, щоб зменшити розмір збережень; журнал на цьому комп'ютері залишиться без змін.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI нотує події в колонії в реальному часі: листи та повідомлення, смерті та втрати свідомості, ментальні нервові зриви, нальоти й інші інциденти, історії, з яких створюються витвори мистецтва, визначні розмови та сильні спогади. Кожна нотатка потрапляє до реєстру разом із пов'язаними поселенцями, і саме з цього формуються спогади кожного поселенця, поки він спить. Запис є ресурсоощадним і ніколи не уповільнює гру. Вимкніть його, щоб припинити додавання нотаток; вже записане збережеться.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Спосіб зв'язку між модом та сервером ШІ. Варіант «Канал» (Pipe) дозволяє моду обирати приватний канал на цьому комп'ютері під час кожного запуску сервера, що підходить майже всім. «TCP-адреса» запускає прослуховування сервера на вказаних хості та порту, завдяки чому до підключення можна буде отримати доступ з іншого комп'ютера; використовуйте 0.0.0.0 для прослуховування всіх мережевих інтерфейсів. Зміни набудуть чинності під час наступного запуску або перезапуску сервера.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Адреса, яку прослуховує сервер: IPv4 або IPv6-адреса, або ім'я хоста. 127.0.0.1 залишає його на цьому комп'ютері; 0.0.0.0 приймає з'єднання з мережі.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Порт, який прослуховує сервер, від 1 до 65535. Оберіть той, який не використовується іншими програмами на цьому комп'ютері; порти нижче 1024 можуть потребувати додаткових прав.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Профіль</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} ще не має профілю.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Профіль — це короткий портрет цієї особи: звідки вона походить, яка вона й хто для неї важливий. Ви можете написати його просто зараз.</RWAI_ProfileNoneHint>

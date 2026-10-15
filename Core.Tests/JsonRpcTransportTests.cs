@@ -191,4 +191,23 @@ public class JsonRpcTransportTests
         Assert.Equal("local", (await transport.ProviderStatusAsync(CancellationToken.None)).Name);
         Assert.Contains(server.Requests, r => r.Method == "provider_login_status" && r.Params!.Value.GetProperty("login_id").GetString() == "login-1");
     }
+
+    [Fact]
+    public async Task The_custom_server_methods_round_trip()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+
+        var config = await transport.ProviderConfigAsync(CancellationToken.None);
+        Assert.Equal(("http://127.0.0.1:50062", "qwen-local", true, "json_schema", true), (config.Address, config.Model, config.HasKey, config.Shape, config.Grammar));
+        var checked_ = await transport.ProviderCheckAsync(new ProviderCheckParams("http://box.example", "secret", "typed"), CancellationToken.None);
+        Assert.Equal("typed", checked_.Models.Single().Slug);
+        Assert.True(checked_.Config.HasKey);
+        var kept = await transport.ProviderCheckAsync(new ProviderCheckParams("http://box.example", null, "typed"), CancellationToken.None);
+        Assert.False(kept.Config.HasKey);
+        var sent = server.Requests.Last(r => r.Method == "provider_check").Params!.Value;
+        Assert.Equal("http://box.example", sent.GetProperty("url").GetString());
+        Assert.False(sent.TryGetProperty("key", out _), "a null key is left out so the server keeps the saved one");
+    }
 }

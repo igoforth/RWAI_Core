@@ -48,7 +48,7 @@ public static class DevLogBundle
         [
             $"RWAI Core {AICoreMod.Instance?.Content.ModMetaData.ModVersion ?? "?"}, RimWorld {VersionControl.CurrentVersionStringWithRev}",
             $"Exported {DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)}Z, game tick {DevLog.Tick.ToString(CultureInfo.InvariantCulture)}, {Current.ProgramState}",
-            $"Runtime {snapshot?.State.ToString() ?? "?"} ({snapshot?.Text ?? "?"}), tier {settings?.ActiveModelSize.ToString() ?? "?"}, connection {settings?.Connection.ToString() ?? "?"}, VRAM {AICoreMod.VramMb.ToString(CultureInfo.InvariantCulture)} MB",
+            $"Runtime {snapshot?.State.ToString() ?? "?"} ({snapshot?.Text ?? "?"}), tier {settings?.ActiveModelSize.ToString() ?? "?"}, provider {settings?.Provider.ToString() ?? "?"}, VRAM {AICoreMod.VramMb.ToString(CultureInfo.InvariantCulture)} MB",
             $"Jobs: {AICoreMod.Client.Monitor.Board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {(AICoreMod.Client.Monitor.Board.InFlight is null ? "none" : "one")} in flight, {(AICoreMod.Client.IsConnected ? "connected" : "no connection")}",
             $"OS {SystemInfo.operatingSystem}, ring {DevLog.Ring.Capacity.ToString(CultureInfo.InvariantCulture)} records, {DevLog.Ring.Dropped.ToString(CultureInfo.InvariantCulture)} dropped",
         ];

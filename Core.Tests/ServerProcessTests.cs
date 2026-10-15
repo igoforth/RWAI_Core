@@ -35,44 +35,11 @@ public class ServerProcessTests
     }
 
     [Fact]
-    public void Tcp_setting_launches_the_server_on_that_address_and_connects_to_it()
+    public void The_chosen_endpoint_is_a_pipe_the_mod_both_launches_on_and_connects_to()
     {
-        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Tcp, "127.0.0.1", 50061);
-
-        Assert.Equal(new RpcEndpoint.Tcp("127.0.0.1", 50061), endpoint.Listen);
-        Assert.Equal(endpoint.Listen, endpoint.Connect);
-        var (_, arguments) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, endpoint.Listen);
-        Assert.Contains(" --rpc tcp:127.0.0.1:50061 ", arguments, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void Wildcard_bind_is_connected_through_loopback()
-    {
-        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Tcp, "0.0.0.0", 50061);
-
-        Assert.Equal(new RpcEndpoint.Tcp("0.0.0.0", 50061), endpoint.Listen);
-        Assert.Equal(new RpcEndpoint.Tcp("127.0.0.1", 50061), endpoint.Connect);
-    }
-
-    [Theory]
-    [InlineData("", 50061)]
-    [InlineData("not a host", 50061)]
-    [InlineData("127.0.0.1", 0)]
-    [InlineData("127.0.0.1", 70000)]
-    public void Unusable_tcp_setting_falls_back_to_the_pipe(string host, int port)
-    {
-        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Tcp, host, port);
-
+        var endpoint = ServerProcess.ChooseEndpoint();
         Assert.Equal(endpoint.Listen, endpoint.Connect);
         Assert.Equal(ServerProcess.ChoosePipe().GetType(), endpoint.Listen.GetType());
-    }
-
-    [Fact]
-    public void Pipe_setting_ignores_the_tcp_fields()
-    {
-        var endpoint = ServerProcess.ChooseEndpoint(EndpointMode.Pipe, "192.168.1.5", 50061);
-
-        Assert.NotEqual(new RpcEndpoint.Tcp("192.168.1.5", 50061), endpoint.Listen);
     }
 
     [Fact]
@@ -124,7 +91,10 @@ public class ServerProcessTests
         Assert.Equal("local", ModelProviders.WireName(ModelProvider.Local));
         Assert.Equal("chatgpt", ModelProviders.WireName(ModelProvider.ChatGpt));
         Assert.Equal("claude_cli", ModelProviders.WireName(ModelProvider.ClaudeCode));
-        Assert.Equal([ModelProvider.Local, ModelProvider.ChatGpt], ModelProviders.Offered);
+        Assert.Equal("custom", ModelProviders.WireName(ModelProvider.CustomServer));
+        Assert.Equal([ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.CustomServer], ModelProviders.Offered);
+        var (_, custom) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.CustomServer, "qwen-local"));
+        Assert.Contains("--provider custom --provider-model qwen-local", custom, StringComparison.Ordinal);
         Assert.True(new ProviderChoice(ModelProvider.ChatGpt, null).Hosted);
         Assert.False(ProviderChoice.LocalModel.Hosted);
     }

@@ -149,4 +149,20 @@ public class ShelfLayoutTests
         Assert.Equal(0f, content.height);
         Assert.Equal(0f, page.Page.height);
     }
+
+    [Fact]
+    public void Split_with_account_rows_puts_the_strip_between_the_bar_and_the_content()
+    {
+        var (bar, accounts, content) = ShelfLayout.Split(Host, 2);
+        Assert.Equal(ShelfLayout.BarHeight, bar.height);
+        Assert.Equal(bar.yMax + ShelfLayout.Gap, accounts.y);
+        Assert.Equal(2 * ShelfLayout.AccountRowHeight, accounts.height);
+        Assert.Equal(accounts.yMax + ShelfLayout.Gap, content.y);
+        Assert.Equal(Host.yMax, content.yMax);
+
+        var (bar0, accounts0, content0) = ShelfLayout.Split(Host, 0);
+        Assert.Equal(0f, accounts0.height);
+        var (plainBar, plainContent) = ShelfLayout.Split(Host);
+        Assert.Equal((plainBar, plainContent), (bar0, content0));
+    }
 }

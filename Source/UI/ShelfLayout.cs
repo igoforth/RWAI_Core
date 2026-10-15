@@ -31,12 +31,24 @@ public sealed record ShelfLayout(Rect View, int Columns, IReadOnlyList<Rect> Car
 
     public float CardWidth => Cards.Count > 0 ? Cards[0].width : View.width;
 
+    public const float AccountRowHeight = 26f;
+
     // The status bar across the top and the content rect below it.
     public static (Rect Bar, Rect Content) Split(Rect inRect)
     {
-        Rect bar = new(inRect.x, inRect.y, inRect.width, BarHeight);
-        Rect content = new(inRect.x, bar.yMax + Gap, inRect.width, Math.Max(0f, inRect.yMax - bar.yMax - Gap));
+        var (bar, _, content) = Split(inRect, 0);
         return (bar, content);
+    }
+
+    // The status bar, the accounts strip (one row per hosted provider, nothing when there are none) and the content.
+    public static (Rect Bar, Rect Accounts, Rect Content) Split(Rect inRect, int accountRows)
+    {
+        Rect bar = new(inRect.x, inRect.y, inRect.width, BarHeight);
+        var accountsHeight = accountRows > 0 ? accountRows * AccountRowHeight : 0f;
+        Rect accounts = new(inRect.x, bar.yMax + (accountRows > 0 ? Gap : 0f), inRect.width, accountsHeight);
+        var contentY = (accountRows > 0 ? accounts.yMax : bar.yMax) + Gap;
+        Rect content = new(inRect.x, contentY, inRect.width, Math.Max(0f, inRect.yMax - contentY));
+        return (bar, accounts, content);
     }
 
     // The grid for cardCount cards in the shelf rect. withHint adds a line under the last row; a scrollbar

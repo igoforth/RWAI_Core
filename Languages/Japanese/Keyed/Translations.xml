@@ -23,6 +23,16 @@
     <RWAI_ModelSmall>小 (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>ミニ（2GB）</RWAI_ModelMini>
     <RWAI_ModelCustom>カスタム（高度）</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>サインインが必要です</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>サインインしていません</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>サインイン</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>AI サーバーを起動しています...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(使用中)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>未設定</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>設定</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>下のランタイムカードに記載されているアドレスを入力してください。</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>{0} に到達できませんでした</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}、{1}</RWAI_AccountServer>
     <RWAI_Online>AIサーバーオンライン</RWAI_Online>
     <RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy>
     <RWAI_Error>AIサーバーエラー</RWAI_Error>
@@ -47,6 +57,35 @@
     <RWAI_Provider>回答の参照元:</RWAI_Provider>
     <RWAI_ProviderLocal>このコンピュータ</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>AIの回答の参照元。「このコンピューター」はRimWorldAIがダウンロードしたモデルを実行し、外部にデータが送信されることはありません。「ChatGPT」はOpenAIにリクエストを送信し、既に契約しているChatGPTのプランを使用します。ブラウザで一度サインインすれば、chatgpt.com上でこのモッドの使用状況の確認、上限の設定、連携の解除が行えます。リクエストは回答が必要な時にのみ送信されるため、静かな入植地で費用が発生することはありません。</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>あなたが運営するサーバー</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>サーバー</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>llama.cpp、Ollama、LM Studioなど、OpenAIチャットAPIに対応したモデルサーバーのアドレスを入力します（このコンピューター上、または管理下にある別のコンピューター上のもの）。http://host:portの形式で入力し、サーバーから求められた場合はキーを追加して、モデルを選択するか入力してください。「確認」を押すとサーバーに接続し、利用可能なモデルを一覧表示します。</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAIはダウンロードしたモデルの代わりに、{0}へリクエストを送信できます。リクエストは入力したアドレスに送信され、そのサーバーの管理者が内容を参照できます。このモッドはアドレスとキーをこのコンピューター上にのみ保存します。
+
+コンピューター外部に送信される情報:
+- 芸術作品の説明: アイテムの種類、素材、品質、ゲーム内でのタイトルおよび説明。
+- 入植者の記憶: 入植者の名前、年齢、性別、素質、心情。経験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語り草、会話や強い思い、関与した他の入植者の名前）、および過去の記憶。
+
+コンピューター外部に送信されない情報: セーブデータ、このコンピューター上に保存された出来事の記録、アイテムID、他のモッドのデータ。
+
+記憶は入植者が睡眠中に整理されるため、プレイ中にRimWorldAIが自動的にリクエストを送信します。
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>適用される条件は、本モッドの接続先となるサーバーの規約に準拠します。接続先がこのコンピューター上のプログラムである場合、データがそのプログラムを超えて送信されることはありません。接続先が別の場所にあるご自身のマシンである場合、リクエストはお使いのネットワーク経由でそのマシンに送信されます。</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>住所:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>サーバーが受信待ちをするアドレス（例: http://host:port）。/v1 で終わる完全なアドレスも使用できます。</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>キー:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>サーバーが要求するキー（ある場合）。このキーはこのコンピューターにのみ保存され、一度保存すると二度と表示されません。</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>キーが保存されました</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>モデル:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>サーバーが返信で使用するモデル。チェック後、リストはサーバーから送られてきます。リストを提供しないサーバーの場合は、入力した名前が使用されます。</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>確認</RWAI_CustomCheck>
+    <RWAI_CustomChecking>確認中...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>{0} に到達しました。{1} 個のモデルが提供されています。</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>準備未完了: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>このセッション：{0} 件のリクエスト、{1} トークン</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>あなたのサーバー、{0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>まだアドレスがありません</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>ChatGPTのプラン</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>クロードのプラン</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>RimWorldAIに独自の{0}を使用する</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@
     <RWAI_ProviderFailed>サインインが完了しませんでした: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>プレイ中は私のプランを使用する:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>入植者の記憶は彼らが寝ている間に整理され、その際あなたに毎回確認することなく自動的にリクエストが送信されます。これがオンになっていると、プレイ中にそれらのリクエストであなたのChatGPTプランが使用されます。オフにすると、あなたが開いたアートの説明のみが送信され、記憶の整理はこのコンピューター上のモデルに切り替えるか、これをオンにするまで待機します。</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>詳細設定</RWAI_Advanced>
-    <RWAI_Endpoint>接続:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>パイプ（自動）</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCPアドレス</RWAI_EndpointTcp>
-    <RWAI_TcpHost>ホスト:</RWAI_TcpHost>
-    <RWAI_TcpPort>港:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>このホストとポートは使用できません。サーバーは代わりにパイプ上で起動します。</RWAI_EndpointInvalid>
     <RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset>
     <RWAI_ResetTitle>AIランタイムをリセットしますか？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>リセット</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@
     <RWAI_AutoUpdateInfo>有効にすると、RimWorldAIは起動時にGitHub上の最新リリースを確認し、新しいAIランタイムがある場合はダウンロードします。確認中、サーバーは停止し、完了後に再開します。ゲームを完全なオフライン状態に維持したい場合は、この設定を無効にしてください。その場合でも、「更新」ボタンから手動で確認できます。</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAIが生成・記憶した内容は、セーブデータ内ではなくゲームの設定フォルダーの隣にあるレジャー（台帳）に保存されます。この設定をオンにすると、各セーブデータにも現在の状態と直近のイベントのコンパクトなコピー（最大約2MB）が保持されるため、別のコンピューターやクラウドセーブからコロニーを再開できるようになります。セーブデータの容量を小さく保ちたい場合はオフにしてください。このコンピューター上にあるレジャーには影響しません。</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAIはコロニーで起きた出来事をリアルタイムで記録します。手紙やメッセージ、死亡やダウン、精神崩壊、襲撃などのインシデント、芸術作品の題材となった物語、印象的な会話、強い記憶などが対象です。各記録は関連するポーンとともに台帳に保存され、ポーンが睡眠中に記憶を形成する基礎となります。記録処理は軽大で、ゲームの動作が重くなることはありません。オフにすると新しい記録の追加が停止しますが、すでに記録された内容は保持されます。</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>ModとAIサーバーが相互に通信する方法です。Pipeを選択すると、サーバーの起動ごとにModがこのコンピューター上のプライベートチャンネルを選択します。ほとんどのユーザーにはこれが適しています。TCP addressを選択すると、入力したホストとポートでサーバーが接続の待機を開始し、後から別のコンピューターから接続できるようになります。すべてのネットワークインターフェースで待機するには0.0.0.0を使用してください。変更は次回サーバーが起動または再起動したときに反映されます。</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>サーバーが待機するアドレス: IPv4またはIPv6アドレス、あるいはホスト名。127.0.0.1にするとこのコンピューター内のみに制限され、0.0.0.0にするとネットワークからの接続を受け入れます。</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>サーバーがリッスンするポート（1〜65535）。このコンピューター上の他のプログラムが使用していないものを選択してください。1024未満のポートには追加の権限が必要な場合があります。</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>プロフィール</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} にはプロファイルがまだありません。</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>プロフィールとは、出身地、どのような人物か、誰を大切に思っているかなど、その人の短い人物像です。今すぐ作成できます。</RWAI_ProfileNoneHint>

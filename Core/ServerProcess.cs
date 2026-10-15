@@ -6,8 +6,8 @@ using AICore.Diagnostics;
 namespace AICore;
 
 // Launches one AIServer python process, wires its JSON-RPC transport into the job client, and takes
-// the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint, the provider
-// and the server version the hello carries are asked for at each launch (funcs over the settings).
+// the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint (a fresh pipe), the
+// provider and the server version the hello carries are asked for at each launch (funcs over the settings).
 public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion, Func<ProviderChoice>? chooseProvider = null) : IServerProcess
 {
     private static readonly TimeSpan ShutdownGrace = TimeSpan.FromSeconds(3);
@@ -16,6 +16,9 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
 
     // The running server's transport, for the settings UI's account requests; null between runs.
     public JsonRpcTransport? Transport { get; private set; }
+
+    // Called on the thread pool with each provider status the server reports (hello and every heartbeat).
+    public Action<ProviderStatusWire>? ProviderChanged { get; set; }
 
     public async Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
@@ -75,6 +78,10 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
                     if (!lifetime.IsCancellationRequested) onReady(ready);
                 },
                 Faulted = ex => Fail($"AI Server connection lost: {ex.Message}"),
+                ProviderChanged = status =>
+                {
+                    if (!lifetime.IsCancellationRequested) ProviderChanged?.Invoke(status);
+                },
             };
             client.Transport = transport;
             Transport = transport;
@@ -233,16 +240,8 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
         CreateNoWindow = true,
     };
 
-    // The TCP address the settings name, or the pipe when they ask for it or the address is unusable.
-    internal static ServerEndpoint ChooseEndpoint(EndpointMode mode, string? host, int port)
-    {
-        if (mode == EndpointMode.Tcp)
-        {
-            if (ServerEndpoint.ValidTcp(host, port) is { } tcp) return ServerEndpoint.Tcp(tcp);
-            LogTool.Warning($"The server address {host}:{port} is not a usable host and port; the server is launched on a pipe instead.");
-        }
-        return ServerEndpoint.Pipe(ChoosePipe());
-    }
+    // The pipe the mod launches the server on and connects to; one per launch.
+    internal static ServerEndpoint ChooseEndpoint() => ServerEndpoint.Pipe(ChoosePipe());
 
     // A Unix socket where the platform has them (short path: the config directory can exceed the
     // 108-byte socket path limit), localhost TCP on an ephemeral port elsewhere.

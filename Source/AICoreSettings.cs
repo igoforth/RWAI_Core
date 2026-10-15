@@ -10,9 +10,6 @@ public class AICoreSettings : ModSettings
     private ModelSize activeModelSize;
     private bool includeSnapshotInSaves = true;
     private bool recordEvents = true;
-    private EndpointMode endpointMode;
-    private string tcpHost = ServerEndpoint.DefaultTcpHost;
-    private int tcpPort = ServerEndpoint.DefaultTcpPort;
     private ModelProvider provider;
     private string providerModel = "";
     private bool allowBackgroundProviderUse;
@@ -57,26 +54,6 @@ public class AICoreSettings : ModSettings
     {
         get => recordEvents;
         set => recordEvents = value;
-    }
-
-    // How the mod reaches the server: a pipe the mod picks at launch, or the TCP address below. A change applies to
-    // the next launch of the server.
-    public EndpointMode Connection
-    {
-        get => endpointMode;
-        set => endpointMode = value;
-    }
-
-    public string TcpHost
-    {
-        get => tcpHost;
-        set => tcpHost = value;
-    }
-
-    public int TcpPort
-    {
-        get => tcpPort;
-        set => tcpPort = value;
     }
 
     // Who answers the jobs; a hosted provider is billed to a plan the player already has. A change applies through
@@ -130,15 +107,11 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref activeModelSize, "activeModelSize", ModelSize.MINI);
         Scribe_Values.Look(ref includeSnapshotInSaves, "includeSnapshotInSaves", true);
         Scribe_Values.Look(ref recordEvents, "recordEvents", true);
-        Scribe_Values.Look(ref endpointMode, "endpointMode", EndpointMode.Pipe);
-        Scribe_Values.Look(ref tcpHost, "tcpHost", ServerEndpoint.DefaultTcpHost);
-        Scribe_Values.Look(ref tcpPort, "tcpPort", ServerEndpoint.DefaultTcpPort);
         Scribe_Values.Look(ref provider, "provider", ModelProvider.Local);
         Scribe_Values.Look(ref providerModel, "providerModel", "");
         Scribe_Values.Look(ref allowBackgroundProviderUse, "allowBackgroundProviderUse", false);
         Scribe_Values.Look(ref acceptedProviderNotice, "acceptedProviderNotice", 0);
         Scribe_Values.Look(ref includePrereleases, "includePrereleases", false);
-        tcpHost ??= ServerEndpoint.DefaultTcpHost;
         providerModel ??= "";
     }
 

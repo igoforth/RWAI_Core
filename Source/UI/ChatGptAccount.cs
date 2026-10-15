@@ -25,6 +25,11 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
 
     public Phase Current { get; private set; }
 
+    // A sign-in asked for before the ChatGPT server was up: the strip and the card pump it until the server answers.
+    public bool Pending { get; private set; }
+
+    private DateTime pendingSince;
+
     // What went wrong with the last sign-in, sign-out or model request, for the card.
     public string Error { get; private set; } = "";
 
@@ -34,6 +39,40 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     public ProviderStatusWire? Status => transport()?.Provider;
 
     public bool SignedIn => Status is { NeedsLogin: false, Account.Length: > 0 };
+
+    // Ask for a sign-in whatever the server's state; Pump starts it once the ChatGPT server is connected.
+    public void RequestSignIn()
+    {
+        lock (gate)
+        {
+            if (Current is Phase.Starting or Phase.WaitingForBrowser) return;
+            Pending = true;
+            pendingSince = DateTime.UtcNow;
+            Error = "";
+        }
+    }
+
+    // Called each frame by whoever draws the account: a pending sign-in begins when the ChatGPT server is up, and
+    // is dropped when the runtime has come to rest without one (after a short grace for the start to be queued).
+    public void Pump(RuntimeState state)
+    {
+        bool begin;
+        lock (gate)
+        {
+            if (!Pending) return;
+            var live = transport();
+            begin = live is { IsConnected: true } && live.Provider is { Name: "chatgpt" };
+            if (!begin && state is RuntimeState.Disabled or RuntimeState.Faulted && DateTime.UtcNow - pendingSince > TimeSpan.FromSeconds(3))
+            {
+                Pending = false;
+                Current = Phase.Failed;
+                Error = "RWAI_ProviderServerNotRunning".Translate();
+                return;
+            }
+            if (begin) Pending = false;
+        }
+        if (begin) BeginSignIn();
+    }
 
     public void BeginSignIn()
     {
@@ -52,6 +91,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
         string? id;
         lock (gate)
         {
+            Pending = false;
             if (Current is not (Phase.Starting or Phase.WaitingForBrowser)) return;
             id = loginId;
             attempt++;

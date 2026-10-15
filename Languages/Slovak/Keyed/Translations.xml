@@ -23,6 +23,16 @@ Povoľte automatické aktualizácie, aby vaša AI bola v najlepšom stave a mali
     <RWAI_ModelSmall>Malý (4GB)</RWAI_ModelSmall>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Vlastné (Pokročilé)</RWAI_ModelCustom>
+    <RWAI_SignInNeeded>Vyžaduje sa prihlásenie</RWAI_SignInNeeded>
+    <RWAI_AccountNotSignedIn>Neprihlásený</RWAI_AccountNotSignedIn>
+    <RWAI_AccountSignIn>Prihlásiť sa</RWAI_AccountSignIn>
+    <RWAI_AccountStarting>Spúšťa sa server AI...</RWAI_AccountStarting>
+    <RWAI_AccountInUse>(používa sa)</RWAI_AccountInUse>
+    <RWAI_AccountNotSetUp>Nenastavené</RWAI_AccountNotSetUp>
+    <RWAI_AccountSetUp>Nastaviť</RWAI_AccountSetUp>
+    <RWAI_AccountEnterAddress>Zadajte adresu z karty Runtime nižšie.</RWAI_AccountEnterAddress>
+    <RWAI_AccountCouldNotReach>Nemužno sa spojiť s {0}</RWAI_AccountCouldNotReach>
+    <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Server AI online</RWAI_Online>
     <RWAI_Busy>Server umelou inteligenciou je zaneprázdnený</RWAI_Busy>
     <RWAI_Error>Chyba AI servera</RWAI_Error>
@@ -47,6 +57,35 @@ Povoľte automatické aktualizácie, aby vaša AI bola v najlepšom stave a mali
     <RWAI_Provider>Odpovede pochádzajú z:</RWAI_Provider>
     <RWAI_ProviderLocal>Tento počítač</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Odkiaľ pochádzajú odpovede AI. „Tento počítač“ spúšťa model, ktorý RimWorldAI stiahne, a nič neopustí vaše zariadenie. „ChatGPT“ posiela požiadavky spoločnosti OpenAI a využíva predplatné ChatGPT, ktoré si už platíte: raz sa prihlásite v prehliadači a na stránke chatgpt.com si môžete pozrieť, čo tento mód použil, nastaviť preň limit alebo ho odpojiť. Požiadavky sa odosielajú len vtedy, keď je potrebné na niečo odpovedať, takže pokojná kolónia vás nič nestojí.</RWAI_ProviderInfo>
+    <RWAI_ProviderCustom>Server, ktorý spravujete</RWAI_ProviderCustom>
+    <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
+    <RWAI_ProviderCustomInfo>Adresa modelového servera, ktorý komunikuje cez OpenAI chat API, ako napríklad llama.cpp, Ollama alebo LM Studio, na tomto počítači alebo na inom, ktorý spravujete. Zadajte ju v tvare http://host:port, pridajte kľúč, ak ho server vyžaduje, a vyberte alebo zadajte model. Tlačidlo Skontrolovať nadviaže spojenie so serverom a zobrazí jeho ponuku.</RWAI_ProviderCustomInfo>
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI môže posielať svoje požiadavky na {0} namiesto modelu, ktorý sťahuje. Požiadavky idú na zadanú adresu; ten, kto prevádzkuje daný server, ich uvidí. Mod ukladá adresu a kľúč iba v tomto počítači.
+
+Čo opúšťa váš počítač:
+- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, a vlastný názov a popis z hry.
+- Spomienky kolonistov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich skoršie spomienky.
+
+Čo nikdy neopúšťa váš počítač: vaše uloženia hry, záznam udalostí uchovávaný v tomto počítači, ID predmetov a cokoľvek z iných módov.
+
+Spomienky sa triedia, kým kolonisti spia, takže RimWorldAI posiela požiadavky sama od seba počas vášho hrania.
+
+{1}</RWAI_ProviderNoticeBodyCustom>
+    <RWAI_ProviderTermsCustom>Platia akékoľvek podmienky servera, na ktorý tento mód nasmerujete. Ak ide o program v tomto počítači, nič nejde ďalej než do daného programu; ak ide o váš stroj niekde inde, požiadavky putujú tam cez vašu sieť.</RWAI_ProviderTermsCustom>
+    <RWAI_CustomAddress>Adresa:</RWAI_CustomAddress>
+    <RWAI_CustomAddressInfo>Kde server počúva, ako http://host:port. Funguje aj celá adresa končiaca na /v1.</RWAI_CustomAddressInfo>
+    <RWAI_CustomKey>Kľúč:</RWAI_CustomKey>
+    <RWAI_CustomKeyInfo>Kľúč, ktorý server vyžaduje, ak nejaký je. Ukladá sa iba v tomto počítači a po uložení sa už nikdy nezobrazí.</RWAI_CustomKeyInfo>
+    <RWAI_CustomKeySaved>kľúč bol uložený</RWAI_CustomKeySaved>
+    <RWAI_CustomModel>Model:</RWAI_CustomModel>
+    <RWAI_CustomModelInfo>Model, ktorým by mal server odpovedať. Po kliknutí na Skontrolovať pochádza zoznam zo servera; server, ktorý neponúka žiadny zoznam, prevezme meno, ktoré zadáte.</RWAI_CustomModelInfo>
+    <RWAI_CustomCheck>Skontrolovať</RWAI_CustomCheck>
+    <RWAI_CustomChecking>Kontroluje sa...</RWAI_CustomChecking>
+    <RWAI_CustomReachable>Dosiahnuté {0}; ponúkaných modelov: {1}.</RWAI_CustomReachable>
+    <RWAI_CustomNotReady>Nipripravené: {0}</RWAI_CustomNotReady>
+    <RWAI_CustomUsage>{0} požiadaviek, {1} žetónov počas relácie</RWAI_CustomUsage>
+    <RWAI_RuntimeStatusCustom>Váš server, {0}</RWAI_RuntimeStatusCustom>
+    <RWAI_ProviderNoAddress>zatiaľ bez adresy</RWAI_ProviderNoAddress>
     <RWAI_ProviderPlanChatGpt>Plán ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claudeov plán</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Použite vlastný {0} pre RimWorldAI</RWAI_ProviderNoticeTitle>
@@ -87,13 +126,6 @@ Spomienky sa triedia, kým osadníci spia, takže RimWorldAI odosiela požiadavk
     <RWAI_ProviderFailed>Prihlásenie sa nedokončilo: {0}</RWAI_ProviderFailed>
     <RWAI_AllowBackground>Používať môj plán počas mojej hry:</RWAI_AllowBackground>
     <RWAI_AllowBackgroundInfo>Spomienky kolonistov sa roztrieďujú, kým spia, čo automaticky odosiela požiadavku bez toho, aby sa vás to zakaždým pýtalo. Keď je toto zapnuté, tieto požiadavky počas hrania využívajú váš plán ChatGPT. Keď je to vypnuté, odosielajú sa iba popisy umenia, ktoré otvoríte, a spomienky čakajú, kým sa neprepnete späť na model v tomto počítači alebo toto nezapnete.</RWAI_AllowBackgroundInfo>
-    <RWAI_Advanced>Pokročilé</RWAI_Advanced>
-    <RWAI_Endpoint>Pripojenie:</RWAI_Endpoint>
-    <RWAI_EndpointPipe>Rúra (automatická)</RWAI_EndpointPipe>
-    <RWAI_EndpointTcp>TCP adresa</RWAI_EndpointTcp>
-    <RWAI_TcpHost>Hostiteľ:</RWAI_TcpHost>
-    <RWAI_TcpPort>Prístav:</RWAI_TcpPort>
-    <RWAI_EndpointInvalid>Tento hostiteľ a port sa nedajú použiť; server sa namiesto toho spustí cez pipe.</RWAI_EndpointInvalid>
     <RWAI_Reset>Týmto sa pokúsi vyriešiť problémy zmazaním a opätovným stiahnutím súborov AI.</RWAI_Reset>
     <RWAI_ResetTitle>Resetovať runtime AI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Reštartovať</RWAI_ResetConfirm>
@@ -104,9 +136,6 @@ Spomienky sa triedia, kým osadníci spia, takže RimWorldAI odosiela požiadavk
     <RWAI_AutoUpdateInfo>Keď je táto možnosť povolená, RimWorldAI pri spustení skontroluje najnovšiu verziu na GitHub-e a v prípade dostupnosti stiahne novšie AI prostredie. Server sa počas kontroly pozastaví a potom sa znova spustí. Zakážte túto možnosť, ak chcete hru udržiavať úplne offline; ručnú kontrolu môžete stále vykonať pomocou tlačidla Aktualizovať.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI si uchováva to, čo vygeneruje a zapamätá, v registri vedľa priečinka s konfiguráciou hry, nie v uloženej pozícii. Keď je táto možnosť zapnutá, každá uložená pozícia si so sebou nesie aj kompaktnú kópiu aktuálneho stavu a najnovších udalostí (maximálne približne 2 MB), takže kolónia môže pokračovať na inom počítači alebo z cloudového uloženia. Vypnutím tejto možnosti zmenšíte veľkosť uložených pozícií; register v tomto počítači tým nebude ovplyvnený.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI si zaznamenáva udalosť v kolónii presne vtedy, keď sa stane: listy a správy, úmrtia a bezvládne postavy, psychické zrútenia, nájazdy a iné incidenty, príbehy, z ktorých sa vyrezáva umenie, pozoruhodné rozhovory a silné spomienky. Každá poznámka sa uloží do účtovnej knihy k postavám, ktorých sa týkala, a práve z nich sa počas spánku vytvárajú spomienky každej postavy. Zaznamenávanie je nenáročné a nikdy nespoomaľuje hru. Vypnutím zastavíte pridávanie poznámok; to, čo je už zaznamenané, zostane.</RWAI_RecordEventsInfo>
-    <RWAI_EndpointInfo>Ako spolu mód a server AI komunikujú. Pipe umožňuje módu vybrať súkromný kanál v tomto počítači pri každom spustení servera, čo je správna voľba takmer pre každého. Adresa TCP spustí počúvanie servera na zadanom hostiteľovi a porte, takže k pripojeniu je možné neskôr pristupovať z iného počítača; použite 0.0.0.0 na počúvanie na každom sieťovom rozhraní. Zmena sa prejaví pri nasledujúcom spustení alebo reštartovaní servera.</RWAI_EndpointInfo>
-    <RWAI_TcpHostInfo>Adresa, na ktorej server počúva: adresa IPv4 alebo IPv6, prípadne názov hostiteľa. Hodnota 127.0.0.1 ho ponechá na tomto počítači; 0.0.0.0 prijíma pripojenia zo siete.</RWAI_TcpHostInfo>
-    <RWAI_TcpPortInfo>Port, na ktorom server počúva, od 1 do 65535. Vyberte taký, ktorý nepoužíva žiadny iný program v tomto počítači; porty pod 1024 môžu vyžadovať dodatočné oprávnenia.</RWAI_TcpPortInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} ešte nemá profil.</RWAI_ProfileNone>
     <RWAI_ProfileNoneHint>Profil je krátky portrét tejto osoby: odkiaľ pochádza, aká je a na kom jej záleží. Teraz môžete jeden napísať.</RWAI_ProfileNoneHint>

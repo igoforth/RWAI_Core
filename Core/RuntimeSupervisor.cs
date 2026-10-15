@@ -40,11 +40,14 @@ public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Statu
         _ => ServerStatus.Busy,
     };
 
-    public static ServerStatusSnapshot From(RuntimeState state, int percent, Func<ServerStatus, string> statusText)
+    // signInText, when given, replaces the Starting text: the server is up but its provider waits for the player's sign-in.
+    public static ServerStatusSnapshot From(RuntimeState state, int percent, Func<ServerStatus, string> statusText, Func<string>? signInText = null)
     {
         ArgumentNullException.ThrowIfNull(statusText);
         var status = StatusOf(state);
         var showsProgress = state == RuntimeState.Installing;
+        if (signInText is not null && state == RuntimeState.Starting)
+            return new ServerStatusSnapshot(state, status, signInText, false);
         return new ServerStatusSnapshot(state, status, () => showsProgress ? $"{statusText(status)} {percent}%" : statusText(status), showsProgress);
     }
 }
@@ -77,12 +80,13 @@ public interface IServerProcess
 // The one owner of the runtime lifecycle. Three commands (Enable, Disable, Reinstall) drive a run through
 // CheckingUpdate -> Installing -> Starting -> Online; a run ends Disabled when it was asked to stop and
 // Faulted when a worker failed. Runs are chained, so a launch never overlaps the previous server's stop.
-public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess server, Func<ServerStatus, string> statusText)
+public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess server, Func<ServerStatus, string> statusText, Func<string>? signInText = null)
 {
     private readonly Lock _gate = new();
     private Run? _run;
     private ServerStatusSnapshot _snapshot = ServerStatusSnapshot.From(RuntimeState.Disabled, 0, statusText);
     private (ModelSize Size, bool Complete)? _installed;
+    private bool _signInNeeded;
 
     public ServerStatusSnapshot Snapshot => Volatile.Read(ref _snapshot);
 
@@ -97,6 +101,18 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         get
         {
             lock (_gate) return _run?.Task ?? Task.CompletedTask;
+        }
+    }
+
+    // The running server's provider waits for the player to sign in (or stopped waiting): while Starting, the
+    // snapshot says so instead of "busy". The flag is dropped when a run ends.
+    public void SignInNeeded(bool needed)
+    {
+        lock (_gate)
+        {
+            if (_signInNeeded == needed) return;
+            _signInNeeded = needed;
+            if (_snapshot.State == RuntimeState.Starting) Publish(RuntimeState.Starting);
         }
     }
 
@@ -265,7 +281,8 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         {
             _installed = null;
             if (_snapshot.State != state) DevLog.Runtime.Info($"{_snapshot.State} -> {state}");
-            var snapshot = ServerStatusSnapshot.From(state, percent, statusText);
+            if (state is not (RuntimeState.Starting or RuntimeState.Online)) _signInNeeded = false;
+            var snapshot = ServerStatusSnapshot.From(state, percent, statusText, _signInNeeded ? signInText : null);
             Volatile.Write(ref _snapshot, snapshot);
             Published?.Invoke(snapshot);
         }
