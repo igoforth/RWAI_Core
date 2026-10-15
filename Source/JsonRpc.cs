@@ -318,6 +318,24 @@ public sealed record ArtDescriptionParams(int ThingHash, string XmlDef, string T
 
 public sealed record ArtDescriptionWireResult(int ThingHash, string XmlDef, string Title, string Description);
 
+// Chain is the JSON array [[timeline_id, up_to_seq], ...] that TimelineChain.Json holds, passed through as is.
+public sealed record ConsolidateParams(
+    string LedgerPath,
+    JsonElement Chain,
+    int Pawn,
+    long SinceSeq,
+    long ThroughSeq,
+    int MaxEvents,
+    long NowTick,
+    string Name,
+    int Age,
+    string? Gender,
+    IReadOnlyList<string> Traits,
+    int Mood,
+    SupportedLanguage Language);
+
+public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory);
+
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(CancelParams))]
 [JsonSerializable(typeof(HelloParams))]
@@ -326,4 +344,6 @@ public sealed record ArtDescriptionWireResult(int ThingHash, string XmlDef, stri
 [JsonSerializable(typeof(EmptyResult))]
 [JsonSerializable(typeof(ArtDescriptionParams))]
 [JsonSerializable(typeof(ArtDescriptionWireResult))]
+[JsonSerializable(typeof(ConsolidateParams))]
+[JsonSerializable(typeof(ConsolidateWireResult))]
 public sealed partial class RpcJsonContext : JsonSerializerContext;

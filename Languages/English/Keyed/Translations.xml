@@ -15,6 +15,7 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
 
     <RWAI_AutoUpdate>Check for Updates Automatically:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Include AI memory in saves:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Record colony events:</RWAI_RecordEvents>
 
     <RWAI_ModelSize>AI Size:</RWAI_ModelSize>
     <RWAI_ModelLarge>Large (20GB)</RWAI_ModelLarge>
@@ -56,6 +57,7 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_Info>More information</RWAI_Info>
     <RWAI_AutoUpdateInfo>When enabled, RimWorldAI checks the latest release on GitHub at startup and downloads a newer AI runtime when there is one. The server stops during the check and comes back afterwards. Disable this to keep the game fully offline; you can still check manually with the Update button.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI keeps what it generates and remembers in a ledger next to the game's config folder, not in the save. With this on, each save also carries a compact copy of the current state and the most recent events (about 2 MB at most), so the colony can continue on another computer or from a cloud save. Turn it off to keep saves smaller; the ledger on this computer is unaffected.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI notes what happens in the colony as it happens: letters and messages, deaths and downed pawns, mental breaks, raids and other incidents, the tales art is carved from, notable conversations and strong memories. Each note goes to the ledger with the pawns it involved, and it is what each pawn's memories are built from while they sleep. Recording is cheap and never slows the game. Turn it off to stop adding notes; what is already recorded stays.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>The AI size picks which language model the server runs. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>
 
 </LanguageData>

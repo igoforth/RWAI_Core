@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Net.Sockets;
+using System.Text.Json;
 
 namespace AICore;
 
@@ -133,6 +134,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         JobResult result = request.Job switch
         {
             Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
+            Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
             _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
         };
         return new JobResponse(request.JobId, clock.Elapsed, request.Language, result);
@@ -147,6 +149,19 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             RpcJsonContext.Default.ArtDescriptionWireResult,
             token).ConfigureAwait(false);
         return new JobResult.ArtDescription(wire.ThingHash, wire.XmlDef, wire.Title, wire.Description);
+    }
+
+    private static async Task<JobResult.Consolidation> SendAsync(JsonRpcConnection connection, Job.Consolidation job, SupportedLanguage language, CancellationToken token)
+    {
+        using var chain = JsonDocument.Parse(job.Chain.Json);
+        var wire = await connection.InvokeAsync(
+            "consolidate",
+            new ConsolidateParams(job.LedgerPath, chain.RootElement.Clone(), job.Pawn, job.SinceSeq, job.ThroughSeq, job.MaxEvents, job.NowTick,
+                job.Facts.Name, job.Facts.Age, job.Facts.Gender, job.Facts.Traits, job.Facts.Mood, language),
+            RpcJsonContext.Default.ConsolidateParams,
+            RpcJsonContext.Default.ConsolidateWireResult,
+            token).ConfigureAwait(false);
+        return new JobResult.Consolidation(wire.Pawn, wire.ThroughSeq, wire.Events ?? [], wire.Memory ?? "");
     }
 
     // Asks the server to exit on its own; the caller still owns the process and falls back to signals.

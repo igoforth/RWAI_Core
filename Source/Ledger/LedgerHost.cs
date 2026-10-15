@@ -93,6 +93,10 @@ public sealed class LedgerHost(LedgerFiles files)
         }
         if (closing is null) return;
         if (!closing.DisposeAsync().AsTask().Wait(timeout ?? TimeSpan.FromSeconds(5)))
+        {
             LogTool.Warning("Ledger writer did not drain before the session was closed; the rest commits in the background");
+            return;
+        }
+        LogTool.Debug($"Ledger closed: {closing.File.Path} at seq {closing.Head}, -wal left behind: {File.Exists(closing.File.Path + "-wal")}");
     }
 }

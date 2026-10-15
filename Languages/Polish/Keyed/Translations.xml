@@ -13,6 +13,7 @@ Włącz automatyczne aktualizacje, aby bez wysiłku utrzymać swoje AI w doskona
 Szczęśliwego tworzenia opowieści i niech Twoja kolonia prosperuje!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automatycznie sprawdzaj aktualizacje:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Dołączaj pamięć SI do zapisów gry:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Rejestruj wydarzenia kolonii:</RWAI_RecordEvents>
     <RWAI_ModelSize>Rozmiar AI:</RWAI_ModelSize>
     <RWAI_ModelLarge>Duży (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Średni (8 GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Szczęśliwego tworzenia opowieści i niech Twoja kolonia prosperuje!</RWAI_Welc
     <RWAI_Info>Więcej informacji</RWAI_Info>
     <RWAI_AutoUpdateInfo>Gdy ta opcja jest włączona, RimWorldAI sprawdza najnowsze wydanie na GitHubie podczas uruchamiania i pobiera nowsze środowisko uruchomieniowe AI, jeśli jest dostępne. Serwer zatrzymuje się podczas sprawdzania i wznawia działanie po jego zakończeniu. Wyłącz tę opcję, aby gra działała całkowicie offline; nadal możesz ręcznie sprawdzić dostępność aktualizacji za pomocą przycisku Aktualizuj.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI przechowuje wygenerowane dane i pamięć w rejestrze obok folderu konfiguracyjnego gry, a nie w pliku zapisu. Gdy ta opcja jest włączona, każdy zapis zawiera również skompresowaną kopię aktualnego stanu i najnowszych zdarzeń (maksymalnie około 2 MB), dzięki czemu rozwój kolonii można kontynuować na innym komputerze lub z zapisu w chmurze. Wyłącz tę opcję, aby zmniejszyć rozmiar zapisów; nie wpłynie to na rejestr na tym komputerze.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI notuje wydarzenia w kolonii na bieżąco: listy i wiadomości, śmierci i powalenia postaci, załamania psychiczne, najazdy oraz inne incydenty, opowieści będące inspiracją dla dzieł sztuki, znaczące rozmowy i silne wspomnienia. Każda notatka trafia do rejestru wraz z powiązanymi z nią postaciami i to na ich podstawie budowane są wspomnienia każdej z nich podczas snu. Nagrywanie nie obciąża gry i nigdy jej nie spowalnia. Wyłącz tę opcję, aby przestać dodawać notatki; to, co zostało już zarejestrowane, pozostanie w pamięci.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>Rozmiar SI określa, który model językowy uruchamia serwer. Mini wymaga około 2 GB pamięci wideo, Small około 4 GB, Medium około 8 GB, a Large około 20 GB; większe modele tworzą lepszy tekst i pobierają się dłużej. Oferowane są tylko te rozmiary, które pomieści Twoja karta graficzna. Opcja Niestandardowy uruchamia dowolny plik modelu .gguf umieszczony w folderze models w katalogu uruchomieniowym.</RWAI_ModelSizeInfo>
 </LanguageData>

@@ -13,6 +13,7 @@
 ストーリーテリングを楽しみ、あなたのコロニーが繁栄しますように！</RWAI_Welcome>
     <RWAI_AutoUpdate>自動的に更新を確認:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>AIのメモリーをセーブデータに含める:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>コロニーイベントを記録:</RWAI_RecordEvents>
     <RWAI_ModelSize>AIサイズ:</RWAI_ModelSize>
     <RWAI_ModelLarge>大 (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>ミディアム（8GB）</RWAI_ModelMedium>
@@ -49,5 +50,6 @@
     <RWAI_Info>詳細情報</RWAI_Info>
     <RWAI_AutoUpdateInfo>有効にすると、RimWorldAIは起動時にGitHub上の最新リリースを確認し、新しいAIランタイムがある場合はダウンロードします。確認中、サーバーは停止し、完了後に再開します。ゲームを完全なオフライン状態に維持したい場合は、この設定を無効にしてください。その場合でも、「更新」ボタンから手動で確認できます。</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAIが生成・記憶した内容は、セーブデータ内ではなくゲームの設定フォルダーの隣にあるレジャー（台帳）に保存されます。この設定をオンにすると、各セーブデータにも現在の状態と直近のイベントのコンパクトなコピー（最大約2MB）が保持されるため、別のコンピューターやクラウドセーブからコロニーを再開できるようになります。セーブデータの容量を小さく保ちたい場合はオフにしてください。このコンピューター上にあるレジャーには影響しません。</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAIはコロニーで起きた出来事をリアルタイムで記録します。手紙やメッセージ、死亡やダウン、精神崩壊、襲撃などのインシデント、芸術作品の題材となった物語、印象的な会話、強い記憶などが対象です。各記録は関連するポーンとともに台帳に保存され、ポーンが睡眠中に記憶を形成する基礎となります。記録処理は軽大で、ゲームの動作が重くなることはありません。オフにすると新しい記録の追加が停止しますが、すでに記録された内容は保持されます。</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>AIサイズは、サーバーが実行する言語モデルを選択します。Miniは約2 GB、Smallは約4 GB、Mediumは約8 GB、Largeは約20 GBのビデオメモリを必要とします。モデルが大きいほど優れたテキストを作成しますが、ダウンロードに時間がかかります。お使いのグラフィックボードで処理可能なサイズのみが表示されます。Customは、ランタイムディレクトリのmodelsフォルダーに配置した任意の.ggufモデルファイルを実行します。</RWAI_ModelSizeInfo>
 </LanguageData>

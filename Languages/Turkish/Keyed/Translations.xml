@@ -13,6 +13,7 @@ AI'nizi her zaman en iyi ve en yeni özelliklerle tutmak için otomatik güncell
 Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini dileriz!</RWAI_Welcome>
     <RWAI_AutoUpdate>Güncellemeleri Otomatik Olarak Kontrol Et:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Yapay zeka hafızasını kayıtlara dahil et:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Koloni olaylarını kaydet:</RWAI_RecordEvents>
     <RWAI_ModelSize>Yapay Zeka Boyutu:</RWAI_ModelSize>
     <RWAI_ModelLarge>Büyük (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Orta (8GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini diler
     <RWAI_Info>Daha fazla bilgi</RWAI_Info>
     <RWAI_AutoUpdateInfo>Etkinleştirildiğinde, RimWorldAI başlangıçta GitHub'daki en son sürümü kontrol eder ve daha yeni bir yapay zeka çalışma zamanı (runtime) varsa indirir. Kontrol sırasında sunucu durur ve sonrasında tekrar açılır. Oyunu tamamen çevrimdışı tutmak için bunu devre dışı bırakın; Güncelle butonunu kullanarak manuel olarak da kontrol edebilirsiniz.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI, ürettiği ve hatırladığı verileri kayıt dosyasında değil, oyunun yapılandırma klasörünün yanında bir defterde saklar. Bu ayar açıldığında, her kayıt dosyası mevcut durumun ve en son olayların sıkıştırılmış bir kopyasını da taşır (en fazla yaklaşık 2 MB); böylece koloni başka bir bilgisayarda veya bulut kaydından devam edebilir. Kayıt dosyalarını daha küçük tutmak için bunu kapatın; bu bilgisayardaki defter bundan etkilenmez.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI, koloni içerisinde gerçekleşen olayları anında kaydeder: Mektuplar ve mesajlar, ölümler ve yere serilen piyonlar, zihinsel çöküşler, baskınlar ve diğer olaylar, sanat eserlerine işlenen hikayeler, dikkate değer konuşmalar ve güçlü anılar. Her not, ilgili piyonlarla birlikte deftere işlenir ve piyonlar uyurken anıları bu notlardan oluşturulur. Kayıt işlemi oldukça hafiftir ve oyunu asla yavaşlatmaz. Yeni not eklemeyi durdurmak için kapatabilirsiniz; zaten kaydedilmiş olanlar kalır.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>YAZI boyutu, sunucunun çalıştırdığı dil modelini seçer. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleğine ihtiyaç duyar; daha büyük modeller daha iyi metinler yazar ve indirilmeleri daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel, çalışma zamanı dizininin models klasörüne yerleştirdiğiniz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
 </LanguageData>

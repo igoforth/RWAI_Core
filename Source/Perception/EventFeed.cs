@@ -1,0 +1,109 @@
+using AICore.Ledger;
+
+namespace AICore.Perception;
+
+// Where the perception hooks hand their events: drops what the player turned off, what has no severity and what
+// repeats within the throttle window, and appends the rest to the current game's ledger session. Appending only
+// enqueues (LedgerWriter assigns the seq and returns), so a hook never waits on the database and never reads it.
+// Game thread only; the throttle starts over with each session, so a reload does not inherit the last game's windows.
+// The game nests its own announcements inside the work a hook already records: Pawn.Kill sends the death letter
+// and the ideoligion's funeral letter, TryStartMentalState its letter, message and tale, TryExecute the incident's letter
+// and tale. Inside an Event scope those letters, messages and tales are folded into the hook's own event instead of
+// written beside it (the first letter is kept for the incident's text). Inside a CriticalAlert scope a message is the
+// alert announcing itself and is written at EventSeverity.CriticalAlertMessage.
+public enum CaptureScope
+{
+    Event,
+    CriticalAlert,
+}
+
+public sealed class EventFeed(Func<LedgerSession?> session, Func<bool> enabled, EventThrottle? throttle = null)
+{
+    private readonly EventThrottle throttle = throttle ?? new EventThrottle();
+    private readonly HashSet<string> faultedHooks = new(StringComparer.Ordinal);
+    private LedgerSession? lastSession;
+    private int eventDepth;
+    private int alertDepth;
+    private EventPayload.Letter? foldedLetter;
+
+    public int Recorded { get; private set; }
+
+    public int Throttled { get; private set; }
+
+    public int Folded { get; private set; }
+
+    // Told about every event that was written, on the game thread (the lull detector's quiet clock listens).
+    public Action<EventEnvelope>? Written { get; set; }
+
+    public void Enter(CaptureScope scope)
+    {
+        if (scope == CaptureScope.Event) eventDepth++;
+        else alertDepth++;
+    }
+
+    public void Exit(CaptureScope scope)
+    {
+        if (scope == CaptureScope.Event)
+        {
+            eventDepth = Math.Max(0, eventDepth - 1);
+            if (eventDepth == 0) foldedLetter = null;
+        }
+        else
+        {
+            alertDepth = Math.Max(0, alertDepth - 1);
+        }
+    }
+
+    // The first letter folded into the current Event scope, once.
+    public EventPayload.Letter? TakeFoldedLetter()
+    {
+        var letter = foldedLetter;
+        foldedLetter = null;
+        return letter;
+    }
+
+    // The seq of the appended event, or 0 when it was not recorded.
+    public long Record(EventEnvelope envelope, string subject)
+    {
+        ArgumentNullException.ThrowIfNull(envelope);
+        ArgumentNullException.ThrowIfNull(subject);
+        if (envelope.Severity <= 0 || !enabled()) return 0;
+        if (eventDepth > 0 && envelope.Kind is EventKind.Letter or EventKind.Message or EventKind.Tale)
+        {
+            if (envelope.Payload is EventPayload.Letter letter) foldedLetter ??= letter;
+            Folded++;
+            LogTool.Debug($"Event folded into its hook's event: {envelope.Kind} '{subject}' at tick {envelope.Tick}");
+            return 0;
+        }
+        if (alertDepth > 0 && envelope.Kind == EventKind.Message) envelope = envelope with { Severity = EventSeverity.CriticalAlertMessage };
+        var current = session();
+        if (current is null) return 0;
+        if (!ReferenceEquals(current, lastSession))
+        {
+            throttle.Clear();
+            lastSession = current;
+        }
+        if (!throttle.Admit(envelope.Kind, subject, envelope.Tick))
+        {
+            Throttled++;
+            LogTool.Debug($"Event throttled: {envelope.Kind} '{subject}' at tick {envelope.Tick}");
+            return 0;
+        }
+        var seq = current.Append(envelope);
+        if (seq > 0)
+        {
+            Recorded++;
+            Written?.Invoke(envelope);
+        }
+        LogTool.Debug($"Event {seq}: {envelope.Kind} severity {envelope.Severity} '{subject}' at tick {envelope.Tick}, pawns [{string.Join(", ", envelope.Pawns.Select(p => $"{p.Pawn}:{p.Role}"))}]");
+        return seq;
+    }
+
+    // A hook that threw: logged the first time per hook, so a broken capture cannot flood the log every tick.
+    public void Fault(string hook, Exception error)
+    {
+        ArgumentNullException.ThrowIfNull(hook);
+        ArgumentNullException.ThrowIfNull(error);
+        if (faultedHooks.Add(hook)) LogTool.Error($"Perception hook {hook} failed and is skipped where it fails again: {error}");
+    }
+}

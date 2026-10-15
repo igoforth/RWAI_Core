@@ -47,23 +47,24 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
 
         var autoUpdate = settings.AutoUpdateCheck;
         var autoUpdateLabel = "RWAI_AutoUpdate".Translate();
-        Rect autoUpdateRow = new(0f, listing.CurHeight, listing.ColumnWidth, Text.LineHeight);
-        listing.CheckboxLabeled(autoUpdateLabel, ref autoUpdate);
+        InfoNotice.CheckboxWithInfo(listing, autoUpdateLabel, ref autoUpdate, autoUpdateLabel, "RWAI_AutoUpdateInfo".Translate());
         settings.AutoUpdateCheck = autoUpdate;
-        InfoNotice.ButtonAfterLabel(autoUpdateRow, autoUpdateLabel, autoUpdateLabel, "RWAI_AutoUpdateInfo".Translate());
 
         var includeSnapshot = settings.IncludeSnapshotInSaves;
         var snapshotLabel = "RWAI_IncludeSnapshot".Translate();
-        Rect snapshotRow = new(0f, listing.CurHeight, listing.ColumnWidth, Text.LineHeight);
-        listing.CheckboxLabeled(snapshotLabel, ref includeSnapshot);
+        InfoNotice.CheckboxWithInfo(listing, snapshotLabel, ref includeSnapshot, snapshotLabel, "RWAI_IncludeSnapshotInfo".Translate());
         settings.IncludeSnapshotInSaves = includeSnapshot;
-        InfoNotice.ButtonAfterLabel(snapshotRow, snapshotLabel, snapshotLabel, "RWAI_IncludeSnapshotInfo".Translate());
+
+        var recordEvents = settings.RecordEvents;
+        var recordLabel = "RWAI_RecordEvents".Translate();
+        InfoNotice.CheckboxWithInfo(listing, recordLabel, ref recordEvents, recordLabel, "RWAI_RecordEventsInfo".Translate());
+        settings.RecordEvents = recordEvents;
 
         listing.Gap(4f);
         var sizeLabel = "RWAI_ModelSize".Translate();
         Rect sizeRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
-        ModelSizePicker.Draw(listing, tiers, settings.ActiveModelSize, commands.ChangeTier);
         InfoNotice.ButtonAfterLabel(sizeRow, sizeLabel, sizeLabel, "RWAI_ModelSizeInfo".Translate());
+        ModelSizePicker.Draw(listing, tiers, settings.ActiveModelSize, commands.ChangeTier);
 
         listing.Gap(12f);
         GUI.color = ColoredText.SubtleGrayColor;

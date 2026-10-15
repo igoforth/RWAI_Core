@@ -6,6 +6,8 @@ namespace AICore.Ledger;
 // closed when the game is left.
 public sealed class LedgerSession : IAsyncDisposable
 {
+    private static readonly TimeSpan CountFlushTimeout = TimeSpan.FromSeconds(1);
+
     private readonly LedgerWriter writer;
     private readonly LedgerQuery query;
     private readonly EnvelopeProjection projection;
@@ -93,6 +95,9 @@ public sealed class LedgerSession : IAsyncDisposable
         {
             if (keyCounts.TryGetValue(kind, out var known)) return known;
         }
+        // the write that invalidated the count may still be queued; the reader only sees committed rows
+        if (!writer.FlushAsync().Wait(CountFlushTimeout))
+            LogTool.Warning($"Ledger writer did not commit within {CountFlushTimeout.TotalSeconds:0.#} s; the {kind} count may be short until it does");
         var count = query.CountStateKeys(kind);
         lock (cacheGate)
         {
@@ -121,9 +126,11 @@ public sealed class LedgerSession : IAsyncDisposable
     public LedgerSnapshot BuildSnapshot(string modVersion, string worldSeed, long watermark, int budgetBytes = LedgerSnapshot.DefaultBudgetBytes, int memoriesPerPawn = LedgerSnapshot.DefaultMemoriesPerPawn) =>
         LedgerSnapshot.Build(query, modVersion, worldSeed, watermark, budgetBytes, memoriesPerPawn: memoriesPerPawn);
 
+    // The reader goes first so the writer's connection is the last one on the file: its closing checkpoint then
+    // leaves no -wal or -shm behind (a read-only connection cannot checkpoint, so closing it last would keep them).
     public async ValueTask DisposeAsync()
     {
-        await writer.DisposeAsync().ConfigureAwait(false);
         query.Dispose();
+        await writer.DisposeAsync().ConfigureAwait(false);
     }
 }

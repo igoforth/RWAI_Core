@@ -108,11 +108,17 @@ public static class LedgerSchema
         return string.Equals(command.ExecuteScalar() as string, "ok", StringComparison.Ordinal);
     }
 
-    internal static void Checkpoint(SqliteConnection connection)
+    // PASSIVE after a save point, so readers are never waited on. TRUNCATE when the writer closes: it waits for
+    // readers to finish, copies every frame back and empties the -wal file. The file itself is removed only when the
+    // last connection on it closes, so the session closes its read-only reader (which cannot checkpoint) before the
+    // writer. Returns SQLite's (busy, wal frames, frames checkpointed) row.
+    internal static (bool Busy, long Frames, long Checkpointed) Checkpoint(SqliteConnection connection, bool truncate = false)
     {
         using var command = connection.CreateCommand();
-        command.CommandText = "PRAGMA wal_checkpoint(PASSIVE);";
-        _ = command.ExecuteNonQuery();
+        if (truncate) command.CommandText = "PRAGMA wal_checkpoint(TRUNCATE);";
+        else command.CommandText = "PRAGMA wal_checkpoint(PASSIVE);";
+        using var reader = command.ExecuteReader();
+        return reader.Read() ? (reader.GetInt64(0) != 0, reader.GetInt64(1), reader.GetInt64(2)) : (false, 0, 0);
     }
 
     // A partial expression index over one JSON path of one kind's payloads, built on demand by a single scan of

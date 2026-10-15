@@ -13,6 +13,7 @@
 즐거운 스토리텔링 되시고, 여러분의 콜로니가 번창하길 바랍니다!</RWAI_Welcome>
     <RWAI_AutoUpdate>자동으로 업데이트 확인:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>저장 파일에 AI 기억 포함:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>정착지 이벤트 기록:</RWAI_RecordEvents>
     <RWAI_ModelSize>AI 크기:</RWAI_ModelSize>
     <RWAI_ModelLarge>대형 (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>중간 (8GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@
     <RWAI_Info>자세한 정보</RWAI_Info>
     <RWAI_AutoUpdateInfo>활성화하면 RimWorldAI가 시작 시 GitHub에서 최신 릴리스를 확인하고 새 AI 런타임이 있을 경우 다운로드합니다. 확인 중에는 서버가 일시 정지되며 완료 후 다시 시작됩니다. 게임을 완전히 오프라인 상태로 유지하려면 이 옵션을 비활성화하세요. 업데이트 버튼을 통해 언제든 수동으로 확인할 수 있습니다.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI는 생성하고 기억한 내용을 세이브 파일이 아닌 게임의 설정 폴더 옆에 있는 장부에 보관합니다. 이 옵션을 켜면 각 세이브 파일에도 현재 상태와 가장 최근 이벤트의 압축된 사본(최대 약 2MB)이 함께 저장되어, 다른 컴퓨터나 클라우드 세이브를 통해 정착지를 계속 플레이할 수 있습니다. 세이브 파일 용량을 작게 유지하려면 이 옵션을 끄세요. 이 컴퓨터에 있는 장부에는 영향이 없습니다.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI는 정착지에서 일어나는 일들을 실시간으로 기록합니다. 편지와 메시지, 정착민의 사망 및 쓰러짐, 정신 붕괴, 습격과 기타 사건, 예술품에刻인 이야기, 주요 대화와 강렬한 기억 등이 이에 해당합니다. 각 기록은 관련된 정착민과 함께 장부에 저장되며, 정착민들이 잠자는 동안 이 기록을 바탕으로 기억을 형성합니다. 기록 기능은 리소스를 거의 사용하지 않으며 게임 속도를 저하시키지 않습니다. 새로운 기록을 중지하려면 이 기능을 끄세요. 이미 기록된 내용은 유지됩니다.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>AI 크기는 서버가 실행할 언어 모델을 선택합니다. Mini는 약 2GB, Small은 약 4GB, Medium은 약 8GB, Large는 약 20GB의 비디오 메모리가 필요하며, 모델 크기가 클수록 더 나은 텍스트를 작성하지만 다운로드 시간이 더 오래 걸립니다. 그래픽 카드가 감당할 수 있는 크기만 제공됩니다. Custom은 런타임 디렉토리의 models 폴더에 넣은 모든 .gguf 모델 파일을 실행합니다.</RWAI_ModelSizeInfo>
 </LanguageData>

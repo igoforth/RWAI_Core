@@ -54,4 +54,26 @@ public class LedgerHostTests : LedgerTest
         Assert.Equal(TimelineOutcome.Created, session.Resolution.Outcome);
         host.Close();
     }
+
+    [Fact]
+    public void Close_checkpoints_and_leaves_no_wal_or_shm_behind()
+    {
+        var host = new LedgerHost(new LedgerFiles(Path.Combine(Dir, "ledgers")));
+        var session = host.Attach("Quiet Valley", null, null, DateTime.UtcNow);
+        Assert.NotNull(session);
+        for (var i = 0; i < 200; i++)
+            _ = session.Append(Note(i, "event " + i, 7));
+        Assert.Null(session.LatestState("art", "none-yet"));
+        var path = session.File.Path;
+
+        host.Close();
+
+        Assert.False(File.Exists(path + "-wal"), "-wal remains after close");
+        Assert.False(File.Exists(path + "-shm"), "-shm remains after close");
+        var file = LedgerFile.Open(path);
+        using var reader = file.OpenConnection(readOnly: true, LedgerSchema.ReaderCacheKib);
+        using var command = reader.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM events;";
+        Assert.Equal(200L, (long)command.ExecuteScalar()!);
+    }
 }

@@ -38,12 +38,35 @@ public enum SupportedLanguage
 public abstract record Job
 {
     public sealed record ArtDescription(int ThingHash, string XmlDef, string Title, string Description) : Job;
+
+    // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
+    // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:
+    // the window is the pawn's events with SinceSeq < seq <= ThroughSeq, at most MaxEvents of them, most severe first
+    // when there are more. NowTick dates the pawn's top memories for the anchors.
+    public sealed record Consolidation(
+        string LedgerPath,
+        Ledger.TimelineChain Chain,
+        int Pawn,
+        long SinceSeq,
+        long ThroughSeq,
+        int MaxEvents,
+        long NowTick,
+        PawnFacts Facts) : Job;
 }
 
 public abstract record JobResult
 {
     public sealed record ArtDescription(int ThingHash, string XmlDef, string Title, string Description) : JobResult;
+
+    // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
+    public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;
 }
+
+// Who the pawn is, as plain facts the prompt states; numbers are inputs to the model, not verdicts.
+public sealed record PawnFacts(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, int Mood);
+
+// The model's verdict on one event for one pawn: 0 to 10, a decay class by its wire name, and a one-clause reason.
+public sealed record ScoredEvent(long Seq, int Score, string Decay, string Reason);
 
 public sealed record JobRequest(uint JobId, DateTime Time, SupportedLanguage Language, Job Job);
 

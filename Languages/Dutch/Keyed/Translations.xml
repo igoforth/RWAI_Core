@@ -13,6 +13,7 @@ Schakel automatische updates in om moeiteloos je AI in topvorm te houden, zodat 
 Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automatisch op updates controleren:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>AI-geheugen opnemen in opslagbestanden:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Kolonie-gebeurtenissen vastleggen:</RWAI_RecordEvents>
     <RWAI_ModelSize>AI Grootte:</RWAI_ModelSize>
     <RWAI_ModelLarge>Groot (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medium (8GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_Info>Meer informatie</RWAI_Info>
     <RWAI_AutoUpdateInfo>Wanneer dit is ingeschakeld, controleert RimWorldAI bij het opstarten de nieuwste release op GitHub en downloadt een nieuwere AI-runtime als die er is. De server stopt tijdens de controle en komt daarna weer online. Schakel dit uit om het spel volledig offline te houden; je kunt nog steeds handmatig controleren met de Update-knop.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI bewaart wat het genereert en onthoudt in een grootboek naast de configuratiemap van het spel, niet in het opslagbestand. Als dit is ingeschakeld, bevat elk opslagbestand ook een compacte kopie van de huidige status en de meest recente gebeurtenissen (maximaal ongeveer 2 MB), zodat de kolonie kan worden voortgezet op een andere computer of via een cloudopslag. Schakel dit uit om opslagbestanden kleiner te houden; het grootboek op deze computer blijft ongewijzigd.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI legt gebeurtenissen in de kolonie vast terwijl ze plaatsvinden: brieven en berichten, het overlijden of uitgeschakeld raken van bewoners, mentale inzinkingen, overvallen en andere incidenten, de verhalen waar kunst uit wordt gesneden, opmerkelijke gesprekken en sterke herinneringen. Elke notitie komt in het grootboek bij de betrokken bewoners te staan, en vormt de basis waaruit de herinneringen van elke bewoner worden opgebouwd terwijl ze slapen. Het vastleggen kost nauwelijks rekenkracht en vertraagt het spel nooit. Schakel het uit om te stoppen met het toevoegen van notities; wat al is vastgelegd, blijft bewaard.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel de server uitvoert. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en duren langer om te downloaden. Alleen de groottes die je videokaart aankan worden aangeboden. Custom voert elk .gguf-modelbestand uit dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
 </LanguageData>

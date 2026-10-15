@@ -282,6 +282,23 @@ public sealed class LedgerQuery : IDisposable
         }
     }
 
+    // How many visible events concern the pawn after sinceSeq, and the newest of them: the bounds of the window a
+    // consolidation sorts. Walks the pawn's (pawn, seq) range once.
+    public PawnWindow PawnWindow(int pawn, long sinceSeq)
+    {
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT COUNT(*), COALESCE(MAX(p.seq), 0) FROM event_pawns p CROSS JOIN events e ON e.seq = p.seq CROSS JOIN {ChainOnEvents} " +
+                "WHERE p.pawn = @pawn AND p.seq > @since;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            _ = command.Parameters.AddWithValue("@since", sinceSeq);
+            using var reader = command.ExecuteReader();
+            _ = reader.Read();
+            return new PawnWindow(sinceSeq, Math.Max(sinceSeq, reader.GetInt64(1)), reader.GetInt32(0));
+        }
+    }
+
     // The visible events with the given seqs, with their pawns, oldest first.
     public IReadOnlyList<StoredEvent> EventsBySeq(IEnumerable<long> seqs)
     {

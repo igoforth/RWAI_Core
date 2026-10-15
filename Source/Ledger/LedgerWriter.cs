@@ -245,11 +245,12 @@ public sealed class LedgerWriter : IAsyncDisposable
         transaction.Commit();
     }
 
-    private void TryCheckpoint()
+    private void TryCheckpoint(bool truncate = false)
     {
         try
         {
-            LedgerSchema.Checkpoint(connection);
+            var (busy, frames, checkpointed) = LedgerSchema.Checkpoint(connection, truncate);
+            if (truncate) LogTool.Debug($"Ledger closing checkpoint: busy {busy}, {frames} frames, {checkpointed} checkpointed");
         }
         catch (SqliteException ex)
         {
@@ -278,7 +279,7 @@ public sealed class LedgerWriter : IAsyncDisposable
             queue.Writer.Complete();
         }
         await drain.ConfigureAwait(false);
-        if (!faulted) TryCheckpoint();
+        if (!faulted) TryCheckpoint(truncate: true);
         insertEvent.Dispose();
         insertPawn.Dispose();
         insertState.Dispose();

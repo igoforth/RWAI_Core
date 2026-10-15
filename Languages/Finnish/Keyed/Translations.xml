@@ -13,6 +13,7 @@ Ota automaattiset päivitykset käyttöön, jotta AI pysyy huippukunnossa vaivat
 Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_AutoUpdate>Tarkista päivitykset automaattisesti:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Sisällytä tekoälyn muisti tallennuksiin:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Tallenna siirtokunnan tapahtumat:</RWAI_RecordEvents>
     <RWAI_ModelSize>AI-koko:</RWAI_ModelSize>
     <RWAI_ModelLarge>Suuri (20 Gt)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Keskikokoinen (8 Gt)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_Info>Lisätietoja</RWAI_Info>
     <RWAI_AutoUpdateInfo>Kun tämä on käytössä, RimWorldAI tarkistaa uusimman julkaisun GitHubissa käynnistyksen yhteydessä ja lataa uudemman AI-suoritusympäristön, jos sellainen on saatavilla. Palvelin pysähtyy tarkistuksen ajaksi ja käynnistyy sen jälkeen uudelleen. Ota tämä pois käytöstä pätäksesi pelin täysin offline-tilassa; voit silti tarkistaa päivitykset manuaalisesti Päivitä-painikkeella.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI säilyttää luomansa ja muistamansa asiat lokissa pelin asetuskansion vieressä, ei tallennustiedostossa. Kun tämä on päällä, jokainen tallennus sisältää myös tiiviin kopion nykytilasta ja viimeisimmistä tapahtumista (enintään noin 2 Mt), jotta siirtokunta voi jatkaa toisella tietokoneella tai pilvitallennuksesta. Ota se pois päältä pitääksesi tallennukset pienempinä; tämän tietokoneen lokiin se ei vaikuta.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI kirjaa siirtokunnan tapahtumat sitä mukaa kun ne tapahtuvat: kirjeet ja viestit, kuolemat ja toimintakyvyn menetykset, henkiset romahtamiset, hyökkäykset ja muut tapaukset, tarinat joista taidetta veistetään, merkittävät keskustelut sekä voimakkaat muistot. Jokainen merkintä menee kirjanpitoon siihen liittyvien hahmojen kera, ja niistä rakentuvat kunkin hahmon muistot heidän nukkuessaan. Tallennus on kevyttä eikä koskaan hidasta peliä. Kytke se pois päältä lopettaaksesi merkintöjen lisäämisen; jo tallennetut tiedot säilyvät.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
 </LanguageData>

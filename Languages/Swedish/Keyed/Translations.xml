@@ -13,6 +13,7 @@ Aktivera automatiska uppdateringar för att enkelt hålla din AI i toppskick, vi
 Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
     <RWAI_AutoUpdate>Sök efter uppdateringar automatiskt:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Inkludera AI-minne i sparfiler:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Spela in kolonihändelser:</RWAI_RecordEvents>
     <RWAI_ModelSize>Storlek på AI:</RWAI_ModelSize>
     <RWAI_ModelLarge>Stor (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medium (8GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
     <RWAI_Info>Mer information</RWAI_Info>
     <RWAI_AutoUpdateInfo>När detta är aktiverat kontrollerar RimWorldAI den senaste releasen på GitHub vid uppstart och laddar ner en nyare AI-körtid om det finns en. Servern stoppas under kontrollen och startar igen efteråt. Inaktivera detta för att hålla spelet helt offline; du kan fortfarande kontrollera manuellt med Uppdatera-knappen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI sparar det den genererar och kommer ihåg i en huvudbok bredvid spelets konfigurationsmapp, inte i spara-filen. Med detta aktiverat bär varje spara-fil också med sig en kompakt kopia av det nuvarande tillståndet och de senaste händelserna (högst cirka 2 MB), så att kolonin kan fortsätta på en annan dator eller från en molnsparning. Stäng av det för att hålla spara-filerna mindre; huvudboken på denna dator påverkas inte.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI antecknar vad som händer i kolonin när det händer: brev och meddelanden, dödsfall och utslagna kolonister, brytningar, räder och andra incidenter, berättelserna som konst karvas ur, anmärkningsvärda konversationer och starka minnen. Varje anteckning går till liggaren tillsammans med kolonisterna den berörde, och det är vad varje kolonists minnen byggs av medan de sover. Inspelning är billigt och saktar aldrig ner spelet. Stäng av det för att sluta lägga till anteckningar; det som redan spelats in finns kvar.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>AI-storleken väljer vilken språkmodell servern kör. Mini kräver cirka 2 GB grafikminne, Small cirka 4 GB, Medium cirka 8 GB och Large cirka 20 GB; större modeller skriver bättre text och tar längre tid att ladda ner. Endast de storlekar som ditt grafikkort klarar av erbjuds. Custom kör valfri .gguf-modellfil som du placerar i mappen models i körkatalogens mapp.</RWAI_ModelSizeInfo>
 </LanguageData>

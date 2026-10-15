@@ -9,6 +9,7 @@ public class AICoreSettings : ModSettings
     private bool autoUpdateCheck;
     private ModelSize activeModelSize;
     private bool includeSnapshotInSaves = true;
+    private bool recordEvents = true;
 
     public bool Enabled
     {
@@ -35,6 +36,14 @@ public class AICoreSettings : ModSettings
         set => includeSnapshotInSaves = value;
     }
 
+    // Whether the perception hooks write what happens in the colony (letters, deaths, breaks, raids, tales, notable
+    // interactions and strong memories) to the ledger, which is what pawn memories are consolidated from.
+    public bool RecordEvents
+    {
+        get => recordEvents;
+        set => recordEvents = value;
+    }
+
     // The welcome dialog's answer.
     public void ApplyFirstRun(FirstRunResult result)
     {
@@ -53,6 +62,7 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref autoUpdateCheck, "autoUpdateCheck", false);
         Scribe_Values.Look(ref activeModelSize, "activeModelSize", ModelSize.MINI);
         Scribe_Values.Look(ref includeSnapshotInSaves, "includeSnapshotInSaves", true);
+        Scribe_Values.Look(ref recordEvents, "recordEvents", true);
     }
 
     public enum ModelSize

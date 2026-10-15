@@ -13,6 +13,7 @@ Povoľte automatické aktualizácie, aby vaša AI bola v najlepšom stave a mali
 Šťastné rozprávanie príbehov a nech vaša kolónia prekvitá!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automaticky skontrolovať aktualizácie:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Zahrnúť pamäť AI do uložení:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Zaznamenávať udalosti kolónie:</RWAI_RecordEvents>
     <RWAI_ModelSize>Veľkosť AI:</RWAI_ModelSize>
     <RWAI_ModelLarge>Veľký (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Stredná (8 GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Povoľte automatické aktualizácie, aby vaša AI bola v najlepšom stave a mali
     <RWAI_Info>Viac informácií</RWAI_Info>
     <RWAI_AutoUpdateInfo>Keď je táto možnosť povolená, RimWorldAI pri spustení skontroluje najnovšiu verziu na GitHub-e a v prípade dostupnosti stiahne novšie AI prostredie. Server sa počas kontroly pozastaví a potom sa znova spustí. Zakážte túto možnosť, ak chcete hru udržiavať úplne offline; ručnú kontrolu môžete stále vykonať pomocou tlačidla Aktualizovať.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI si uchováva to, čo vygeneruje a zapamätá, v registri vedľa priečinka s konfiguráciou hry, nie v uloženej pozícii. Keď je táto možnosť zapnutá, každá uložená pozícia si so sebou nesie aj kompaktnú kópiu aktuálneho stavu a najnovších udalostí (maximálne približne 2 MB), takže kolónia môže pokračovať na inom počítači alebo z cloudového uloženia. Vypnutím tejto možnosti zmenšíte veľkosť uložených pozícií; register v tomto počítači tým nebude ovplyvnený.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI si zaznamenáva udalosť v kolónii presne vtedy, keď sa stane: listy a správy, úmrtia a bezvládne postavy, psychické zrútenia, nájazdy a iné incidenty, príbehy, z ktorých sa vyrezáva umenie, pozoruhodné rozhovory a silné spomienky. Každá poznámka sa uloží do účtovnej knihy k postavám, ktorých sa týkala, a práve z nich sa počas spánku vytvárajú spomienky každej postavy. Zaznamenávanie je nenáročné a nikdy nespoomaľuje hru. Vypnutím zastavíte pridávanie poznámok; to, čo je už zaznamenané, zostane.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>Veľkosť AI určuje, ktorý jazykový model server spúšťa. Verzia Mini vyžaduje približne 2 GB grafickej pamäte, Small približne 4 GB, Medium približne 8 GB a Large približne 20 GB; väčšie modely píšu lepší text a ich sťahovanie trvá dlhšie. Ponúkajú sa len veľkosti, ktoré sa zmestia do vašej grafickej karty. Možnosť Vlastné spustí akýkoľvek súbor modelu .gguf, ktorý umiestnite do priečinka models v spúšťacom adresári.</RWAI_ModelSizeInfo>
 </LanguageData>

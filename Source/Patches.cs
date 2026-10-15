@@ -181,6 +181,7 @@ public static class UIRoot_UIRootUpdate_Patch
         {
             { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Task, true) },
             { "LedgerIdle", new UpdateTaskTime(() => 5.0f, LedgerIdle.Task, false) },
+            { "Consolidation", new UpdateTaskTime(() => 2.0f, () => AICoreMod.Consolidator?.Tick(), false) },
         };
 
     public static void Postfix()

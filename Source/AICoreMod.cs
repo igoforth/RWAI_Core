@@ -1,4 +1,5 @@
 using AICore.Ledger;
+using AICore.Perception;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -16,6 +17,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static AICoreSettings? Settings { get; private set; }
     public static RuntimeSupervisor? Runtime { get; private set; }
     public static LedgerHost? Ledger { get; private set; }
+    public static EventFeed? Events { get; private set; }
+    public static Consolidator? Consolidator { get; private set; }
     public static JobClient Client => JobClient.Instance;
 
     // Graphics memory in MB, read once at startup; decides which model tiers the UI offers.
@@ -45,6 +48,12 @@ public class AICoreMod : Mod, ISettingsCardProvider
         _ = SqliteNative.Initialize(SqliteNative.ModLibraryPath(content.RootDir));
         var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
         Ledger = ledger;
+        var events = new EventFeed(() => ledger.Session, () => Settings?.RecordEvents ?? true);
+        var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
+            () => runtime.Snapshot.Status == ServerStatus.Online, () => Settings?.RecordEvents ?? true, Client);
+        events.Written = consolidator.Perceived;
+        Events = events;
+        Consolidator = consolidator;
 
         Harmony harmony = new("net.trojan.rimworld.mod.AICore");
         harmony.PatchAll();

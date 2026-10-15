@@ -119,6 +119,16 @@
         <Compile Include="ModelTiers.cs" />
         <Compile Include="ModLog.cs" />
         <Compile Include="Patches.cs" />
+        <Compile Include="Perception\Capture.cs" />
+        <Compile Include="Perception\EventFeed.cs" />
+        <Compile Include="Perception\EventSeverity.cs" />
+        <Compile Include="Perception\EventThrottle.cs" />
+        <Compile Include="Perception\PerceptionPatches.cs" />
+        <Compile Include="Perception\Perceivers.cs" />
+        <Compile Include="Perception\Witnesses.cs" />
+        <Compile Include="Perception\LullDetector.cs" />
+        <Compile Include="Perception\Consolidation.cs" />
+        <Compile Include="Perception\Consolidator.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstall.cs" />

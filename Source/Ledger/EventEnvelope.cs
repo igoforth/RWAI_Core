@@ -9,6 +9,15 @@ public enum EventKind
 {
     Note = 0,
     ArtDescribed = 1,
+    Letter = 2,
+    Message = 3,
+    Death = 4,
+    Downed = 5,
+    MentalState = 6,
+    Incident = 7,
+    Tale = 8,
+    Interaction = 9,
+    Thought = 10,
 }
 
 public enum PawnRole
@@ -17,6 +26,7 @@ public enum PawnRole
     Doer = 1,
     Victim = 2,
     Witness = 3,
+    Heard = 4,
 }
 
 [StructLayout(LayoutKind.Auto)]
@@ -27,6 +37,15 @@ public readonly record struct EventPawn(int Pawn, PawnRole Role);
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
 [JsonDerivedType(typeof(Note), "note")]
 [JsonDerivedType(typeof(ArtDescribed), "art_described")]
+[JsonDerivedType(typeof(Letter), "letter")]
+[JsonDerivedType(typeof(Message), "message")]
+[JsonDerivedType(typeof(Death), "death")]
+[JsonDerivedType(typeof(Downed), "downed")]
+[JsonDerivedType(typeof(MentalState), "mental_state")]
+[JsonDerivedType(typeof(Incident), "incident")]
+[JsonDerivedType(typeof(Tale), "tale")]
+[JsonDerivedType(typeof(Interaction), "interaction")]
+[JsonDerivedType(typeof(Thought), "thought")]
 public abstract record EventPayload
 {
     // Payload layout version written to events.fmt; bump when a case changes shape in a way a reader must know about.
@@ -37,12 +56,52 @@ public abstract record EventPayload
     {
         Note => EventKind.Note,
         ArtDescribed => EventKind.ArtDescribed,
+        Letter => EventKind.Letter,
+        Message => EventKind.Message,
+        Death => EventKind.Death,
+        Downed => EventKind.Downed,
+        MentalState => EventKind.MentalState,
+        Incident => EventKind.Incident,
+        Tale => EventKind.Tale,
+        Interaction => EventKind.Interaction,
+        Thought => EventKind.Thought,
         _ => throw new InvalidOperationException($"unmapped payload {GetType().Name}"),
     };
 
     public sealed record Note(string Text) : EventPayload;
 
     public sealed record ArtDescribed(string ThingId, string Title) : EventPayload;
+
+    // The cases below are written by the perception hooks (AICore/Source/Perception). They carry def names for
+    // matching, the game's own labels for the prompt, and pawns as id plus short name; the full text of a letter is
+    // cut to Capture.MaxTextLength.
+
+    // A letter or archived dialog that reached the archive.
+    public sealed record Letter(string Def, string Label, string? Text, string? Faction) : EventPayload;
+
+    // A historical message that reached the archive.
+    public sealed record Message(string Def, string Text) : EventPayload;
+
+    public sealed record Death(PawnRef Pawn, string PawnKind, string? Cause, PawnRef? Killer) : EventPayload;
+
+    public sealed record Downed(PawnRef Pawn, string PawnKind, string? Cause, PawnRef? Attacker) : EventPayload;
+
+    public sealed record MentalState(PawnRef Pawn, string State, string Label, string? Reason, PawnRef? Other) : EventPayload;
+
+    // An incident that executed; Points is the raid budget rounded, or -1 when the incident has none. LetterLabel and
+    // LetterText are the label and opening of the letter the incident sent, folded in rather than written as a row of its own.
+    public sealed record Incident(string Def, string Label, string Category, string? Faction, int Points, string? LetterLabel, string? LetterText) : EventPayload;
+
+    // Symbols are the tale's own names for its first two pawns (TaleDef.firstPawnSymbol and secondPawnSymbol: KILLER,
+    // VICTIM, ATTENDER, ...), which say who did what better than argument order does.
+    public sealed record Tale(string Def, string Label, IReadOnlyList<PawnRef> Pawns, IReadOnlyList<string>? Symbols) : EventPayload;
+
+    // Recipient is null for a speech to many (they are in the event's pawns) or to no one; Outcome names the rule
+    // packs the game appended (SocialFightStarted, RomanceAttemptAccepted, ...).
+    public sealed record Interaction(string Def, string Label, PawnRef Initiator, PawnRef? Recipient, IReadOnlyList<string>? Outcome) : EventPayload;
+
+    // A memory a pawn gained, with its mood effect rounded to whole points.
+    public sealed record Thought(PawnRef Pawn, string Def, string Label, int Mood, PawnRef? Other) : EventPayload;
 
     public string ToJson() => JsonSerializer.Serialize(this, LedgerJsonContext.Default.EventPayload);
 
@@ -52,6 +111,9 @@ public abstract record EventPayload
         return JsonSerializer.Deserialize(json, LedgerJsonContext.Default.EventPayload);
     }
 }
+
+// A pawn as a payload names it: the thingIDNumber that event_pawns and salience key on, and the short name.
+public sealed record PawnRef(int Id, string Name);
 
 // What a producer hands to the writer: the fixed envelope plus the payload and the pawns it concerns.
 public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload, IReadOnlyList<EventPawn> Pawns)
@@ -145,8 +207,36 @@ public sealed record PawnMemory(StoredEvent Event, SalienceRow Salience, double 
     }
 }
 
+// The events of one pawn after a seq along the chain: Count of them, the newest at ThroughSeq (SinceSeq when none).
+public sealed record PawnWindow(long SinceSeq, long ThroughSeq, int Count);
+
+// A pawn's condensed memory, the state row of kind "memory" keyed by the pawn's id: the model's text as of
+// ConsolidatedThroughSeq, where the next consolidation resumes, and the tick it ran at.
+public sealed record PawnMemoryState(string Text, long ConsolidatedThroughSeq, long ConsolidatedTick, int Scored)
+{
+    public const string Kind = "memory";
+
+    public static string Key(int pawn) => pawn.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    public string ToJson() => JsonSerializer.Serialize(this, LedgerJsonContext.Default.PawnMemoryState);
+
+    public static PawnMemoryState? FromJson(string json)
+    {
+        ArgumentNullException.ThrowIfNull(json);
+        try
+        {
+            return JsonSerializer.Deserialize(json, LedgerJsonContext.Default.PawnMemoryState);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+}
+
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(EventPayload))]
+[JsonSerializable(typeof(PawnMemoryState))]
 [JsonSerializable(typeof(SnapshotManifest))]
 [JsonSerializable(typeof(SnapshotRecord))]
 [JsonSerializable(typeof(SnapshotState))]

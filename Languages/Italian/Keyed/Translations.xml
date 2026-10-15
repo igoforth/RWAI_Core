@@ -13,6 +13,7 @@ Abilita gli aggiornamenti automatici per mantenere la tua IA sempre al massimo d
 Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_AutoUpdate>Controlla automaticamente gli aggiornamenti.</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>Includi la memoria dell'IA nei salvataggi:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Registra eventi della colonia:</RWAI_RecordEvents>
     <RWAI_ModelSize>Dimensione dell'IA:</RWAI_ModelSize>
     <RWAI_ModelLarge>Grande (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medio (8GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_Info>Più informazioni</RWAI_Info>
     <RWAI_AutoUpdateInfo>Quando abilitato, RimWorldAI controlla l'ultima release su GitHub all'avvio e scarica un runtime AI più recente se disponibile. Il server si arresta durante il controllo e si riavvia al termine. Disabilita questa opzione per mantenere il gioco completamente offline; puoi comunque controllare manualmente con il pulsante Aggiorna.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI conserva ciò che genera e ricorda in un registro situato accanto alla cartella di configurazione del gioco, non nel salvataggio. Con questa opzione attiva, ogni salvataggio contiene anche una copia compatta dello stato attuale e degli eventi più recenti (circa 2 MB al massimo), consentendo alla colonia di continuare su un altro computer o da un salvataggio in cloud. Disattivala per mantenere i salvataggi più piccoli; il registro su questo computer non subirà modifiche.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI annota ciò che accade nella colonia mentre succede: lettere e messaggi, morti e coloni a terra, crolli mentali, incursioni e altri incidenti, le storie da cui viene scolpita l'arte, conversazioni notevoli e ricordi forti. Ogni nota va nel registro insieme ai coloni coinvolti, ed è ciò da cui sono costruiti i ricordi di ciascun colono mentre dorme. La registrazione richiede poche risorse e non rallenta mai il gioco. Disattivala per smettere di aggiungere note; ciò che è già stato registrato rimane.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>La dimensione dell'IA sceglie quale modello linguistico viene eseguito dal server. Mini richiede circa 2 GB di memoria video, Small circa 4 GB, Medium circa 8 GB e Large circa 20 GB; i modelli più grandi scrivono testi migliori e richiedono più tempo per il download. Vengono offerte solo le dimensioni supportate dalla tua scheda grafica. Personalizzata esegue qualsiasi file di modello .gguf inserito nella cartella models della directory di runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

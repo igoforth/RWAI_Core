@@ -13,6 +13,7 @@ Aktiviere automatische Updates, um deine KI mühelos in einwandfreiem Zustand zu
 Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</RWAI_Welcome>
     <RWAI_AutoUpdate>Automatisch nach Updates suchen:</RWAI_AutoUpdate>
     <RWAI_IncludeSnapshot>KI-Speicher in Spielständen speichern:</RWAI_IncludeSnapshot>
+    <RWAI_RecordEvents>Kolonie-Ereignisse aufzeichnen:</RWAI_RecordEvents>
     <RWAI_ModelSize>KI-Größe:</RWAI_ModelSize>
     <RWAI_ModelLarge>Groß (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Mittel (8 GB)</RWAI_ModelMedium>
@@ -49,5 +50,6 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_Info>Mehr Informationen</RWAI_Info>
     <RWAI_AutoUpdateInfo>Wenn aktiviert, prüft RimWorldAI beim Start auf die neueste Version auf GitHub und lädt eine neuere KI-Laufzeitumgebung herunter, falls vorhanden. Der Server stoppt während der Prüfung und wird danach wieder gestartet. Deaktivieren Sie dies, um das Spiel vollständig offline zu halten; Sie können weiterhin manuell über die Schaltfläche Aktualisieren prüfen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI speichert Generiertes und Gemerktes in einem Hauptbuch neben dem Konfigurationsordner des Spiels, nicht im Spielstand. Ist dies aktiviert, enthält jeder Spielstand zusätzlich eine kompakte Kopie des aktuellen Zustands und der neuesten Ereignisse (höchstens etwa 2 MB), damit die Kolonie auf einem anderen Computer oder über einen Cloud-Spielstand fortgeführt werden kann. Deaktivieren Sie dies, um Spielstände kleiner zu halten; das Hauptbuch auf diesem Computer bleibt davon unberührt.</RWAI_IncludeSnapshotInfo>
+    <RWAI_RecordEventsInfo>RimWorldAI zeichnet das Koloniegeschehen in Echtzeit auf: Briefe und Nachrichten, Tode und bewusstlose Kolonisten, Zusammenbrüche, Überfälle und andere Vorfälle, die Geschichten, aus denen Kunst entsteht, bemerkenswerte Gespräche und tiefe Erinnerungen. Jeder Eintrag gelangt mit den beteiligten Kolonisten ins Hauptbuch und bildet die Grundlage für die Erinnerungen jedes Kolonisten, während er schläft. Die Aufzeichnung ist ressourcenschonend und verlangsamt das Spiel nie. Schalten Sie sie aus, um keine weiteren Einträge hinzuzufügen; Bereits Aufgezeichnetes bleibt erhalten.</RWAI_RecordEventsInfo>
     <RWAI_ModelSizeInfo>Die KI-Größe bestimmt, welches Sprachmodell der Server ausführt. Mini benötigt etwa 2 GB Videospeicher, Small etwa 4 GB, Medium etwa 8 GB und Large etwa 20 GB; größere Modelle schreiben bessere Texte und dauern länger beim Herunterladen. Es werden nur die Größen angeboten, die deine Grafikkarte fassen kann. Benutzerdefiniert führt jede .gguf-Modelldatei aus, die du im Ordner "models" des Laufzeitverzeichnisses ablegst.</RWAI_ModelSizeInfo>
 </LanguageData>

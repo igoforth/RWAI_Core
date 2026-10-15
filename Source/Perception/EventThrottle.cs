@@ -1,0 +1,61 @@
+using AICore.Ledger;
+
+namespace AICore.Perception;
+
+// Drops repeats: an event of the same kind about the same subject within the kind's window of the last admitted
+// one. The subject is the hook's key for "the same thing happening again" (a letter's label, a pawn and a thought
+// def, a mental state over a pack of animals), so a raid that triggers twenty identical messages costs one row.
+// A rejected event does not extend the window. Game thread only.
+public sealed class EventThrottle
+{
+    // Past this many remembered subjects the expired ones are dropped.
+    public const int PruneAbove = 4096;
+
+    private readonly Dictionary<(EventKind Kind, string Subject), long> lastAdmitted = [];
+    private readonly Func<EventKind, long> window;
+    private readonly long longestWindow;
+
+    public EventThrottle(Func<EventKind, long>? window = null)
+    {
+        this.window = window ?? DefaultWindow;
+        longestWindow = Enum.GetValues<EventKind>().Max(this.window);
+    }
+
+    public int Count => lastAdmitted.Count;
+
+    // In ticks (2,500 to an in-game hour). Deaths are unique per pawn and never repeat, so their window only
+    // guards against a hook firing twice for one death.
+    public static long DefaultWindow(EventKind kind) => kind switch
+    {
+        EventKind.Letter => 60,
+        EventKind.Message => 600,
+        EventKind.Death => 60,
+        EventKind.Downed => 2_500,
+        EventKind.MentalState => 2_500,
+        EventKind.Incident => 60,
+        EventKind.Tale => 2_500,
+        EventKind.Interaction => 2_500,
+        // RimTalk holds a spoken thought back 60,000 to 150,000 ticks; half a day keeps a daily repeat (kibble,
+        // a dead relative's thought re-stacking) to at most two rows a day per pawn
+        EventKind.Thought => 30_000,
+        _ => 0,
+    };
+
+    public bool Admit(EventKind kind, string subject, long tick)
+    {
+        ArgumentNullException.ThrowIfNull(subject);
+        var key = (kind, subject);
+        if (lastAdmitted.TryGetValue(key, out var last) && tick >= last && tick - last < window(kind)) return false;
+        lastAdmitted[key] = tick;
+        if (lastAdmitted.Count > PruneAbove) Prune(tick);
+        return true;
+    }
+
+    public void Clear() => lastAdmitted.Clear();
+
+    private void Prune(long tick)
+    {
+        foreach (var key in lastAdmitted.Where(pair => tick - pair.Value >= longestWindow).Select(pair => pair.Key).ToList())
+            _ = lastAdmitted.Remove(key);
+    }
+}
