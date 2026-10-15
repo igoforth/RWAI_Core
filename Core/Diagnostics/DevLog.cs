@@ -19,6 +19,7 @@ public static class DevLog
     public static TraceCategory UI { get; } = Category("UI");
     public static TraceCategory Server { get; } = Category("Server");
     public static TraceCategory Harmony { get; } = Category("Harmony");
+    public static TraceCategory Actions { get; } = Category("DevActions");
 
     // Every category registered so far, for the window's filter row.
     public static IReadOnlyCollection<TraceCategory> Categories => [.. categories.Values];

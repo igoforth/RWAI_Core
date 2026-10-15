@@ -31,6 +31,8 @@ public sealed class DevLogWindow : Window_Dev
     private static Vector2 listScroll;
     private static Vector2 detailScroll;
     private static Vector2 jobsScroll;
+    private static Vector2 actionsScroll;
+    private static string actionSearch = "";
     private static float detailHeight = DevLogLayout.DefaultDetailHeight;
     private static TraceRecord? selected;
     private static string? lastExport;
@@ -42,6 +44,7 @@ public sealed class DevLogWindow : Window_Dev
     {
         Feed,
         Jobs,
+        Actions,
     }
 
     public DevLogWindow()
@@ -84,8 +87,18 @@ public sealed class DevLogWindow : Window_Dev
         {
             var layout = DevLogLayout.Compute(inRect, tab == Tab.Feed && selected is not null, detailHeight);
             DrawTabs(layout.Tabs);
-            if (tab == Tab.Feed) DrawFeed(layout, inRect);
-            else DrawJobs(layout);
+            switch (tab)
+            {
+                case Tab.Feed:
+                    DrawFeed(layout, inRect);
+                    break;
+                case Tab.Jobs:
+                    DrawJobs(layout);
+                    break;
+                default:
+                    DrawActions(layout);
+                    break;
+            }
         }
         finally
         {
@@ -100,6 +113,7 @@ public sealed class DevLogWindow : Window_Dev
         var x = rect.x;
         if (TabButton(ref x, rect, "Feed", tab == Tab.Feed)) tab = Tab.Feed;
         if (TabButton(ref x, rect, "Server jobs", tab == Tab.Jobs)) tab = Tab.Jobs;
+        if (TabButton(ref x, rect, "Actions", tab == Tab.Actions)) tab = Tab.Actions;
     }
 
     private static bool TabButton(ref float x, Rect row, string label, bool current)
@@ -360,6 +374,64 @@ public sealed class DevLogWindow : Window_Dev
         if (board.History.Count == 0) JobText(ref y, viewRect.width, "none yet", Dim);
         foreach (var entry in board.History) JobRow(ref y, viewRect.width, entry, now, cancel: false);
         DevGUI.EndScrollView();
+    }
+
+    // ---- Actions
+
+    private const float ActionButtonWidth = 220f;
+    private const float ActionRowHeight = 24f;
+
+    private static void DrawActions(DevLogLayout layout)
+    {
+        var groups = DevActions.Groups;
+        var x = layout.Toolbar.x;
+        Label(ref x, layout.Toolbar, $"{groups.Sum(g => g.Actions.Count)} actions in {groups.Count} categories; each runs on the game thread and reports to the feed under DevActions", Dim);
+        x = layout.Filter.x;
+        DevGUI.Label(new Rect(x, layout.Filter.y, 44f, layout.Filter.height), "Search");
+        x += 46f;
+        actionSearch = DevGUI.TextField(new Rect(x, layout.Filter.y + ((layout.Filter.height - ButtonHeight) / 2f), Math.Max(80f, layout.Filter.xMax - x), ButtonHeight), actionSearch);
+
+        var shown = groups.Select(g => (g.Category, Actions: g.Actions.Where(a => a.Matches(actionSearch)).ToList())).Where(g => g.Actions.Count > 0).ToList();
+        var rowCount = shown.Sum(g => 1 + g.Actions.Count);
+        Rect viewRect = new(0f, 0f, layout.Listing.width - DevLogLayout.ScrollbarWidth, Math.Max(layout.Listing.height, (rowCount * ActionRowHeight) + (shown.Count * 4f)));
+        DevGUI.BeginScrollView(layout.Listing, ref actionsScroll, viewRect);
+        var y = 0f;
+        if (shown.Count == 0) JobText(ref y, viewRect.width, groups.Count == 0 ? "nothing registered" : "nothing matches", Dim);
+        foreach (var (category, actions) in shown)
+        {
+            y += 4f;
+            GUI.color = Color.white;
+            DevGUI.Label(new Rect(4f, y, viewRect.width, ActionRowHeight), category);
+            y += ActionRowHeight;
+            foreach (var action in actions) ActionRow(ref y, viewRect.width, action);
+        }
+        DevGUI.EndScrollView();
+    }
+
+    private static void ActionRow(ref float y, float width, DevAction action)
+    {
+        Rect rect = new(16f, y, width - 16f, ActionRowHeight);
+        DevGUI.DrawHighlightIfMouseover(rect);
+        var enabled = action.IsEnabled();
+        Rect button = new(rect.x, rect.y + 1f, ActionButtonWidth, ActionRowHeight - 2f);
+        GUI.color = enabled ? Color.white : Dim;
+        if (DevGUI.ButtonText(button, action.Label, TextAnchor.MiddleCenter) && enabled) _ = DevActions.Run(action);
+        var x = button.xMax + 8f;
+        GUI.color = Dim;
+        var status = action.StatusText();
+        if (status.Length > 0)
+        {
+            var statusWidth = Math.Min(Text.CalcSize(status).x + 4f, rect.xMax - x);
+            DevGUI.Label(new Rect(x, rect.y, statusWidth, rect.height), status.Truncate(statusWidth, truncated));
+            x += statusWidth + 12f;
+        }
+        if (DevActions.RecentOutcome(action) is { } outcome)
+        {
+            GUI.color = outcome.Failed ? Failed : Color.white;
+            DevGUI.Label(new Rect(x, rect.y, Math.Max(0f, rect.xMax - x), rect.height), outcome.Message.Truncate(Math.Max(0f, rect.xMax - x), truncated));
+        }
+        GUI.color = Color.white;
+        y += ActionRowHeight;
     }
 
     private static void JobHeading(ref float y, float width, string text)

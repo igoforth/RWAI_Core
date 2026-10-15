@@ -78,6 +78,7 @@
 
     <ItemGroup>
         <Compile Include="DataMigrations.cs" />
+        <Compile Include="Diagnostics\DevActions.cs" />
         <Compile Include="Diagnostics\DevLog.cs" />
         <Compile Include="Diagnostics\DevLogExport.cs" />
         <Compile Include="Diagnostics\DevLogView.cs" />

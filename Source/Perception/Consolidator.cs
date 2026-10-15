@@ -32,6 +32,26 @@ public sealed class Consolidator
 
     public LullDetector Detector => detector;
 
+    // A consolidation now, whatever the lull rules say; false when no game, session or server is there for it.
+    public bool Consolidate(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        if (Current.ProgramState != ProgramState.Playing || !enabled() || !online()) return false;
+        if (session() is not { } current) return false;
+        if (!ReferenceEquals(current, seededFor)) Reseed(current);
+        var tick = (long)Find.TickManager.TicksGame;
+        detector.Started(pawn.thingIDNumber, tick);
+        Start(current, pawn, LullReason.HardCap, tick);
+        return true;
+    }
+
+    // How many of the pawn's events wait for a consolidation, read from the ledger.
+    public int Waiting(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        return session() is { } current ? ConsolidationLedger.Plan(current, pawn.thingIDNumber).Count : 0;
+    }
+
     // EventFeed's hook: every pawn on a recorded event perceived it, in whatever role.
     public void Perceived(EventEnvelope envelope)
     {

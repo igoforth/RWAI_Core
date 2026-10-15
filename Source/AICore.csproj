@@ -87,6 +87,7 @@
     <ItemGroup>
         <Compile Include="AICoreMod.cs" />
         <Compile Include="AICoreSettings.cs" />
+        <Compile Include="DevActionsRegistration.cs" />
         <Compile Include="DevLogDebugActions.cs" />
         <Compile Include="GameComponent_RWAI.cs" />
         <Compile Include="GameLog.cs" />

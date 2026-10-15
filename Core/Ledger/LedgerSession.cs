@@ -110,6 +110,9 @@ public sealed class LedgerSession : IAsyncDisposable
     // Completes once every row written so far is committed.
     public Task FlushAsync() => writer.FlushAsync();
 
+    // Flushes, then moves the WAL into the file.
+    public Task CheckpointAsync() => writer.CheckpointAsync();
+
     public Task EnsurePayloadIndexAsync(EventKind kind, string jsonPath) => writer.EnsurePayloadIndexAsync(kind, jsonPath);
 
     // Records the save at the current head, waits for the rows before it to reach the file (bounded), asks for a

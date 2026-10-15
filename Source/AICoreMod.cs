@@ -78,6 +78,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Events = events;
         Consolidator = consolidator;
         Profiles = new ProfileService(() => ledger.Session);
+        DevActionsRegistration.Install(forgetNotices: () => settings.AcceptedProviderNotice = 0);
 
         Harmony harmony = new("net.trojan.rimworld.mod.AICore");
         harmony.PatchAll();

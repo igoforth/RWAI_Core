@@ -124,6 +124,9 @@ public sealed class LullDetector(LullPolicy? policy = null)
         return reason;
     }
 
+    // A consolidation started outside the rules (a dev action): the pawn is in flight until it completes or fails.
+    public void Started(int pawn, long tick) => Get(pawn, tick).InFlightSince = tick;
+
     // The consolidation ran (or found nothing to sort): the pawn's next lull counts from here.
     public void Completed(int pawn, long tick)
     {
