@@ -107,5 +107,15 @@ Los recuerdos se clasifican mientras los colonos duermen, por lo que RimWorldAI 
     <RWAI_EndpointInfo>Cómo se comunican el mod y el servidor de IA. Canalización permite que el mod elija un canal privado en esta computadora cada vez que el servidor se inicia, lo cual es lo adecuado para casi todos. La dirección TCP hace que el servidor escuche en el host y puerto que ingreses, de modo que se pueda acceder a la conexión más tarde desde otra computadora; usa 0.0.0.0 para escuchar en cada interfaz de red. Un cambio surte efecto la próxima vez que el servidor se inicie o se reinicie.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>La dirección en la que escucha el servidor: una dirección IPv4 o IPv6 o un nombre de host. 127.0.0.1 la mantiene en esta computadora; 0.0.0.0 acepta conexiones de la red.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>El puerto en el que escucha el servidor, de 1 a 65535. Elige uno que ningún otro programa en esta computadora esté usando; los puertos inferiores a 1024 pueden requerir permisos adicionales.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Perfil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} todavía no tiene un perfil.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Un perfil es un retrato corto de esta persona: de dónde viene, cómo es y quién le importa. Puedes escribir uno ahora.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Escrito por ti, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Escrito por la persona que narra la historia, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Editar</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Escribir</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Guardar</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Perfil de {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>El perfil no se puede guardar en este momento; los registros de la colonia no están abiertos.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>El tamaño de la IA elige qué modelo de lenguaje ejecuta el servidor. Mini necesita unos 2 GB de memoria de video, Small unos 4 GB, Medium unos 8 GB y Large unos 20 GB; los modelos más grandes escriben mejor texto y tardan más en descargarse. Solo se ofrecen los tamaños que tu tarjeta gráfica pueda soportar. Personalizado ejecuta cualquier archivo de modelo .gguf que coloques en la carpeta models del directorio de ejecución.</RWAI_ModelSizeInfo>
 </LanguageData>

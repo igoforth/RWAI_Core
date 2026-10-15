@@ -107,5 +107,15 @@ Minner sorteres mens kolonistene sover, så RimWorldAI sender forespørsler på 
     <RWAI_EndpointInfo>Hvordan modden og KI-tjeneren snakker med hverandre. Rør (Pipe) lar modden velge en privat kanal på denne datamaskinen hver gang tjeneren starter, noe som passer for nesten alle. TCP-adresse gjør at tjeneren lytter på verten og porten du oppgir, slik at tilkoblingen senere kan nås fra en annen datamaskin; bruk 0.0.0.0 for å lytte på alle nettverksgrensesnitt. Endringer trer i kraft neste gang tjeneren starter eller starter på nytt.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Adressen tjeneren lytter på: en IPv4- eller IPv6-adresse eller et vertsnavn. 127.0.0.1 beholder den på denne datamaskinen; 0.0.0.0 godtar tilkoblinger fra nettverket.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Porten tjeneren lytter på, 1 til 65535. Velg en som ingen andre programmer på denne datamaskinen bruker; porter under 1024 kan kreve ekstra tillatelser.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} har ingen profil ennå.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>En profil er et kort portrett av denne personen: hvor de kommer fra, hvordan de er, og hvem som betyr noe for dem. Du kan skrive en nå.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Skrevet av deg, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Skrevet av fortelleren, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Rediger</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Lagre</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profilen til {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profilen kan ikke lagres akkurat nå; koloniens arkiver er ikke åpne.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-størrelsen velger hvilken språkmodell tjeneren kjører. Mini krever ca. 2 GB videominne, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tar lengre tid å laste ned. Kun størrelsene skjermkortet ditt har plass til tilbys. Tilpasset kjører enhver .gguf-modellfil du plasserer i models-mappen i kjøremiljøkatalogen.</RWAI_ModelSizeInfo>
 </LanguageData>

@@ -107,5 +107,15 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI p
     <RWAI_EndpointInfo>Kuidas modifikatsioon ja AI-server omavahel suhtlevad. Pipe võimaldab modifikatsioonil valida selle arvuti privaatse kanali iga kord, kui server käivitub, mis on sobiv pea kõigile. TCP-aadress paneb serveri kuulama teie sisestatud hosti ja porti, et ühendusele pääseks hiljem ligi teisest arvutist; kasuta 0.0.0.0, et kuulata igat võrguliidest. Muudatus jõustub serveri järgmisel käivitamisel või taaskäivitamisel.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Aadress, mida server kuulab: IPv4- või IPv6-aadress või domeeninimi. 127.0.0.1 hoiab selle selles arvutis; 0.0.0.0 võtab ühendusi vastu võrgust.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Port, mida server kuulab (1 kuni 65535). Vali port, mida ükski teine selles arvutis olev programm ei kasuta; pordid alla 1024 võivad vajada täiendavaid õigusi.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profiil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>Kasutajal {0} ei ole veel profiili.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Profiil on selle isiku lühike portree: kust ta pärit on, milline ta on ja kes on tema jaoks olulised. Võid selle nüüd kirjutada.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Sinu kirjutatud, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Kirjutanud jutustaja {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Muuda</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Kirjuta</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Salvesta</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Kasutaja {0} profiil</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profiili ei saa praegu salvestada; koloonia kirjed ei ole avatud.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Tekoäly suurus määrab, millist keelemudelit server käitab. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ja nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart suudab mahutada. Valik Kohandatud (Custom) käitab ükskõik millist .gguf mudelifaili, mille asetad käitusaaja kataloogi kausta models.</RWAI_ModelSizeInfo>
 </LanguageData>

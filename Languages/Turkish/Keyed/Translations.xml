@@ -107,5 +107,15 @@ Hafızalar koloni sakinleri uyurken düzenlenir, bu nedenle RimWorldAI siz oynar
     <RWAI_EndpointInfo>Modun ve YZ sunucusunun birbiriyle nasıl iletişim kuracağı. Pipe, sunucu her başlatıldığında modun bu bilgisayarda özel bir kanal seçmesini sağlar ki bu neredeyse herkes için en doğrusudur. TCP adresi, sunucunun girdiğiniz ana bilgisayarda ve bağlantı noktasında dinlemeye geçmesini sağlar, böylece bağlantıya daha sonra başka bir bilgisayardan erişilebilir; her ağ arabirimini dinlemek için 0.0.0.0 kullanın. Değişiklikler, sunucu bir sonraki başlatıldığında veya yeniden başlatıldığında geçerli olur.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Sunucunun dinlediği adres: bir IPv4 veya IPv6 adresi ya da bir ana bilgisayar adı. 127.0.0.1 bunu bu bilgisayarda tutar; 0.0.0.0 ise ağdan gelen bağlantıları kabul eder.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Sunucunun dinlediği bağlantı noktası (port), 1 ila 65535 arası. Bu bilgisayardaki başka hiçbir programın kullanmadığı bir tane seçin; 1024'ün altındaki bağlantı noktaları ek izinler gerektirebilir.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} kullanıcısının henüz bir profili yok.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Profil, bu kişinin kısa bir portresidir: nereden geldikleri, nasıl biri oldukları ve kimleri önemsedikleri. Şimdi bir tane yazabilirsiniz.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Senin tarafından yazıldı, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Hikâye anlatıcısı {0} tarafından yazıldı</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Düzenle</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Yaz</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Kaydet</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>{0} Profili</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profil şu anda kaydedilemiyor; koloninin kayıtları erişime açık değil.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>YAZI boyutu, sunucunun çalıştırdığı dil modelini seçer. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleğine ihtiyaç duyar; daha büyük modeller daha iyi metinler yazar ve indirilmeleri daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel, çalışma zamanı dizininin models klasörüne yerleştirdiğiniz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
 </LanguageData>

@@ -107,5 +107,15 @@ Minnen sorteras medan kolonister sover, så RimWorldAI skickar förfrågningar p
     <RWAI_EndpointInfo>Hur modden och AI-servern talar med varandra. Pipe låter modden välja en privat kanal på den här datorn varje gång servern startar, vilket passar nästan alla. TCP-adress får servern att lyssna på värden och porten du anger, så att anslutningen senare kan nås från en annan dator; använd 0.0.0.0 för att lyssna på alla nätverksgränssnitt. En ändring träder i kraft nästa gång servern startar eller startar om.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Adressen som servern lyssnar på: en IPv4- eller IPv6-adress eller ett värdnamn. 127.0.0.1 behåller den på denna dator; 0.0.0.0 accepterar anslutningar från nätverket.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Porten som servern lyssnar på, 1 till 65535. Välj en som inget annat program på den här datorn använder; portar under 1024 kan kräva extra behörigheter.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} har ingen profil än.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>En profil är ett kort porträtt av den här personen: var de kommer ifrån, hur de är och vilka som betyder något för dem. Du kan skriva en nu.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Skriven av dig, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Skriven av berättaren, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Redigera</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Spara</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil för {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profilen kan inte sparas just nu; kolonins register är inte öppna.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-storleken väljer vilken språkmodell servern kör. Mini kräver cirka 2 GB grafikminne, Small cirka 4 GB, Medium cirka 8 GB och Large cirka 20 GB; större modeller skriver bättre text och tar längre tid att ladda ner. Endast de storlekar som ditt grafikkort klarar av erbjuds. Custom kör valfri .gguf-modellfil som du placerar i mappen models i körkatalogens mapp.</RWAI_ModelSizeInfo>
 </LanguageData>

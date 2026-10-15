@@ -107,5 +107,15 @@ Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá po�
     <RWAI_EndpointInfo>Jak spolu mod a AI server komunikují. Možnost Pipe umožňuje módu vybrat si privátní kanál na tomto počítači při každém spuštění serveru, což je vhodné pro téměř každého. Možnost TCP adresa spustí naslouchání serveru na zadaném hostiteli a portu, takže k připojení lze později přistupovat z jiného počítače; použijte 0.0.0.0 pro naslouchání na všech síťových rozhraních. Změna se projeví při příštím spuštění nebo restartu serveru.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Adresa, na které server naslouchá: IPv4 nebo IPv6 adresa nebo název hostitele. 127.0.0.1 ji ponechá na tomto počítači; 0.0.0.0 přijímá připojení ze sítě.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Port, na kterém server naslouchá, 1 až 65535. Vyberte takový, který nepoužívá žádný jiný program v tomto počítači; porty nižší než 1024 mohou vyžadovat dodatečná oprávnění.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} zatím nemá žádný profil.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Profil je krátký portrét dané osoby: odkud pochází, jaká je a na kom jí záleží. Nyní můžete jeden napsat.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Napsal(a) vy, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Napsal vypravěč {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Upravit</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Napsat</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Uložit</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil hráče {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profil nyní nelze uložit; záznamy kolonie nejsou přístupné.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Velikost UI určuje, který jazykový model server spouští. Verze Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou do vaší grafické karty. Možnost Custom spustí jakýkoli soubor modelu .gguf, který vložíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

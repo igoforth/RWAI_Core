@@ -107,5 +107,15 @@ Wspomnienia są sortowane podczas snu kolonistów, więc RimWorldAI wysyła zapy
     <RWAI_EndpointInfo>Sposób komunikacji między modyfikacją a serwerem SI. Opcja Pipe pozwala modyfikacji wybrać prywatny kanał na tym komputerze przy każdym uruchomieniu serwera, co jest odpowiednie dla prawie każdego. Adres TCP sprawia, że serwer nasłuchuje na wprowadzonym hoście i porcie, dzięki czemu z połączeniem można się później połączyć z innego komputera; użyj 0.0.0.0, aby nasłuchiwać na każdym interfejsie sieciowym. Zmiana wejdzie w życie przy następnym uruchomieniu lub ponownym uruchomieniu serwera.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Adres, na którym serwer nasłuchuje: adres IPv4, IPv6 lub nazwa hosta. 127.0.0.1 pozostawia go na tym komputerze; 0.0.0.0 akceptuje połączenia z sieci.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Port, na którym serwer nasłuchuje (od 1 do 65535). Wybierz port, z którego nie korzysta żaden inny program na tym komputerze. Porty poniżej 1024 mogą wymagać dodatkowych uprawnień.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>Gracz {0} nie ma jeszcze profilu.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Profil to krótki portret tej osoby: skąd pochodzi, jaka jest i kto jest dla niej ważny. Możesz napisać go teraz.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Napisane przez ciebie, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Napisane przez narratora: {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Edytuj</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Napisz</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Zapisz</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil użytkownika {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profil nie może zostać teraz zapisany; dokumentacja kolonii nie jest otwarta.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Rozmiar SI określa, który model językowy uruchamia serwer. Mini wymaga około 2 GB pamięci wideo, Small około 4 GB, Medium około 8 GB, a Large około 20 GB; większe modele tworzą lepszy tekst i pobierają się dłużej. Oferowane są tylko te rozmiary, które pomieści Twoja karta graficzna. Opcja Niestandardowy uruchamia dowolny plik modelu .gguf umieszczony w folderze models w katalogu uruchomieniowym.</RWAI_ModelSizeInfo>
 </LanguageData>

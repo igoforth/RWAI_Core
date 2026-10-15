@@ -107,5 +107,15 @@
     <RWAI_EndpointInfo>模组与 AI 服务端的通信方式。使用“命名管道”会让模组在每次服务端启动时于本线上选择一个私有通道，适合绝大多数用户。使用“TCP 地址”会让服务端监听您输入的主机和端口，以便后续从其他电脑进行连接；使用 0.0.0.0 可以监听所有网络接口。更改将在下一次启动或重启服务端时生效。</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>服务器监听的地址：IPv4 或 IPv6 地址，也可以是主机名。127.0.0.1 表示仅在本机运行；0.0.0.0 表示接受来自网络的连接。</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>服务器监听的端口，范围为 1 至 65535。请选择此电脑上其他程序未占用的端口；低于 1024 的端口可能需要额外权限。</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>个人资料</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0}还没有个人资料。</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>个人简介是对该人物的简短描述：他们来自何方、性格如何以及谁对其至关重要。你现在就可以写一份。</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>由你编写，{0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>由吟游诗人{0}撰写</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>编辑</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>书写</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>保存</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>{0}的个人资料</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>目前无法保存配置文件；殖民地的记录尚未开放。</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI 大小决定了服务器运行的语言模型。微型（Mini）需要约 2 GB 显存，小型（Small）需要约 4 GB，中型（Medium）需要约 8 GB，大型（Large）需要约 20 GB；模型越大，生成的文本质量越高，但下载时间也越长。系统仅提供显卡能容纳的模型大小。自定义（Custom）可以运行任何放置在运行时目录 models 文件夹中的 .gguf 模型文件。</RWAI_ModelSizeInfo>
 </LanguageData>

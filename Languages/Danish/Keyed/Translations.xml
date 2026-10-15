@@ -107,5 +107,15 @@ Minder sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger på 
     <RWAI_EndpointInfo>Hvordan modden og AI-serveren taler sammen. Pipe lader modden vælge en privat kanal på denne computer, hver gang serveren starter, hvilket er det rigtige for næsten alle. TCP-adresse lader serveren lytte på den værtsadresse og port, du indtaster, så forbindelsen senere kan nås fra en anden computer; brug 0.0.0.0 for at lytte på alle netværksgrænseflader. En ændring træder i kraft næste gang serveren starter eller genstarter.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Adressen, som serveren lytter på: en IPv4- eller IPv6-adresse eller et værtsnavn. 127.0.0.1 beholder den på denne computer; 0.0.0.0 accepterer forbindelser fra netværket.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Porten, som serveren lytter på, 1 til 65535. Vælg en, som intet andet program på denne computer bruger; porte under 1024 kan kræve ekstra tilladelser.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} har ingen profil endnu.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>En profil er et kort portræt af denne person: hvor de kommer fra, hvordan de er, og hvem der betyder noget for dem. Du kan skrive en nu.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Skrevet af dig, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Skrevet af fortælleren, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Rediger</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Gem</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil for {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profilen kan ikke gemmes lige nu; koloniens arkiver er ikke åbne.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-størrelsen vælger, hvilken sprogmodel serveren kører. Mini kræver ca. 2 GB videohukommelse, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tager længere tid at downloade. Kun de størrelser, dit grafikkort kan trække, er tilgængelige. Custom kører enhver .gguf-modelfil, du placerer i models-mappen i runtime-biblioteket.</RWAI_ModelSizeInfo>
 </LanguageData>

@@ -107,5 +107,15 @@ Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää p
     <RWAI_EndpointInfo>Kuinka modi ja tekoälypalvelin viestivät keskenään. Pipe-vaihtoehdon avulla modi voi valita yksityisen kanavan tältä tietokoneelta aina, kun palvelin käynnistyy, mikä sopii melkein kaikille. TCP-osoite saa palvelimen kuuntelemaan syöttämääsi isäntää ja porttia, jotta yhteyteen päästään myöhemmin toiselta tietokoneelta; käytä 0.0.0.0 kuunnellaksesi jokaista verkkoliitäntää. Muutos tulee voimaan, kun palvelin käynnistyy tai käynnistetään uudelleen seuraavan kerran.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Osoite, jota palvelin kuuntelee: IPv4- tai IPv6-osoite tai isäntänimi. 127.0.0.1 pitää sen tällä tietokoneella; 0.0.0.0 hyväksyy yhteydet verkosta.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Portti, jota palvelin kuuntelee, väliltä 1–65535. Valitse portti, jota mikään muu tämän tietokoneen ohjelma ei käytä. Alle 1024:n portit saattavat vaatia lisäoikeuksia.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profiili</RWAI_ProfileTab>
+    <RWAI_ProfileNone>Käyttäjällä {0} ei ole vielä profiilia.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Profiili on lyhyt kuvaus tästä henkilöstä: mistä hän on kotoisin, millainen hän on ja ketkä ovat hänelle tärkeitä. Voit kirjoittaa sellaisen nyt.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Sinun kirjoittamasi, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Tarinankertojan {0} kirjoittama</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Muokkaa</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Kirjoita</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Tallenna</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Pelaajan {0} profiili</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profiilia ei voi tallentaa juuri nyt; siirtokunnan tiedot eivät ole avoinna.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
 </LanguageData>

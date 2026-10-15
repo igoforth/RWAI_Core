@@ -107,5 +107,15 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_EndpointInfo>Ahogyan a mod és az MI-szerver kommunikál egymással. A cső (Pipe) lehetővé teszi a mod számára, hogy a szerver minden indításakor egy privát csatornát válasszon ezen a számítógépen, ami szinte mindenki számára a megfelelő választás. A TCP-cím hatására a szerver a megadott gazdagépen és porton kezd el figyelni, így a kapcsolat később egy másik számítógépről is elérhetővé válik; használja a 0.0.0.0 címet az összes hálózati interfészen való figyeléshez. A módosítás a szerver következő indításakor vagy újraindításakor lép életbe.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Az a cím, amelyen a szerver figyel: egy IPv4- vagy IPv6-cím, vagy egy gépnév. A 127.0.0.1 ezen a számítógépen tartja; a 0.0.0.0 elfogadja a hálózati csatlakozásokat.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>A port, amin a szerver figyel (1-től 65535-ig). Olyat válassz, amit más program nem használ ezen a számítógépen; az 1024 alatti portokhoz extra jogosultságok kellenek.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} még nem rendelkezik profillal.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>A profil egy rövid jellemzés erről a személyről: honnan származik, milyen a személyisége és ki fontos a számára. Most megírhatsz egyet.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Írta: {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Írta a mesélő, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Szerkesztés</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Írás</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Mentés</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>{0} profilja</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>A profil jelenleg nem menthető; a kolónia nyilvántartása nem érhető el.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy a szerver melyik nyelvi modellt futtatja. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak a videokártyád által elbírt méretek érhetők el. A Custom opció bármilyen .gguf modellfájlt futtat, amelyet a futtatókörnyezet models mappájába helyezel.</RWAI_ModelSizeInfo>
 </LanguageData>

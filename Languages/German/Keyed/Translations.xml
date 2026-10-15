@@ -107,5 +107,15 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen. Daher sendet Rim
     <RWAI_EndpointInfo>Wie me-Mod und de AI-Server mitenander schwätzed. D'Pipe erlaubt 'm Mod, bi jedem Start vum Server en private Kanal uf dem Computer uszwähle, was für fascht jede s'Richtig isch. D'TCP-Adress startet de Server so, dass er uf de igebene Host un Port horcht, damit d'Verbindung späder vun em andere Computer us erreicht werde kann; nimm 0.0.0.0, um uf jedem Netzwerk-Interface z'horche. En Änderung wird beim nächschte Start oder Neustart vum Server wirksam.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Die Adresse, auf die der Server lauscht: Eine IPv4- oder IPv6-Adresse oder ein Hostname. 127.0.0.1 beschränkt die Verbindungen auf diesen Computer; 0.0.0.0 akzeptiert Verbindungen aus dem Netzwerk.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Der Port, auf dem der Server lauscht, 1 bis 65535. Wähle einen Port, den kein anderes Programm auf diesem Computer verwendet. Für Ports unter 1024 sind möglicherweise zusätzliche Berechtigungen erforderlich.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} hat noch kein Profil.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Ein Profil ist ein kurzes Porträt dieser Person: woher sie kommt, wie sie ist und wer ihr wichtig ist. Du kannst jetzt eines schreiben.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Geschrieben von dir, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Geschrieben von dem Erzähler, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Bearbeiten</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Schreiben</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Speichern</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil von {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Das Profil kann derzeit nicht gespeichert werden; die Akten der Kolonie sind nicht geöffnet.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Die KI-Größe bestimmt, welches Sprachmodell der Server ausführt. Mini benötigt etwa 2 GB Videospeicher, Small etwa 4 GB, Medium etwa 8 GB und Large etwa 20 GB; größere Modelle schreiben bessere Texte und dauern länger beim Herunterladen. Es werden nur die Größen angeboten, die deine Grafikkarte fassen kann. Benutzerdefiniert führt jede .gguf-Modelldatei aus, die du im Ordner "models" des Laufzeitverzeichnisses ablegst.</RWAI_ModelSizeInfo>
 </LanguageData>

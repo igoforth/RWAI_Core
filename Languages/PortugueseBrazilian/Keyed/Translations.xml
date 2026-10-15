@@ -107,5 +107,15 @@ As memórias são organizadas enquanto os colonos dormem, então o RimWorldAI en
     <RWAI_EndpointInfo>Como o mod e o servidor de IA se comunicam. O Pipe permite que o mod escolha um canal privado neste computador toda vez que o servidor inicia, o que é o correto para quase todos. O endereço TCP faz o servidor escutar no host e na porta que você inserir, para que a conexão possa ser alcançada posteriormente a partir de outro computador; use 0.0.0.0 para escutar em todas as interfaces de rede. A alteração surtirá efeito na próxima vez que o servidor for iniciado ou reiniciado.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>O endereço no qual o servidor escuta: um endereço IPv4 ou IPv6 ou um nome de host. 127.0.0.1 o mantém neste computador; 0.0.0.0 aceita conexões da rede.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>A porta em que o servidor escuta, de 1 a 65535. Escolha uma que nenhum outro programa neste computador esteja usando; portas abaixo de 1024 podem precisar de permissões extras.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Perfil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} ainda não possui um perfil.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Um perfil é um breve retrato desta pessoa: de onde ela vem, como ela é e quem importa para ela. Você pode escrever um agora.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Escrito por você, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Escrito pelo contador de histórias, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Editar</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Escrever</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Salvar</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Perfil de {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>O perfil não pode ser salvo no momento; os registros da colônia não estão abertos.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual modelo de linguagem o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Pequeno cerca de 4 GB, o Médio cerca de 8 GB e o Grande cerca de 20 GB; modelos maiores escrevem textos melhores e demoram mais para baixar. Apenas os tamanhos que sua placa de vídeo suporta são oferecidos. O Personalizado executa qualquer arquivo de modelo .gguf que você colocar na pasta models do diretório do runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

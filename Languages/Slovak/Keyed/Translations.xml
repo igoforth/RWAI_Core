@@ -107,5 +107,15 @@ Spomienky sa triedia, kým osadníci spia, takže RimWorldAI odosiela požiadavk
     <RWAI_EndpointInfo>Ako spolu mód a server AI komunikujú. Pipe umožňuje módu vybrať súkromný kanál v tomto počítači pri každom spustení servera, čo je správna voľba takmer pre každého. Adresa TCP spustí počúvanie servera na zadanom hostiteľovi a porte, takže k pripojeniu je možné neskôr pristupovať z iného počítača; použite 0.0.0.0 na počúvanie na každom sieťovom rozhraní. Zmena sa prejaví pri nasledujúcom spustení alebo reštartovaní servera.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Adresa, na ktorej server počúva: adresa IPv4 alebo IPv6, prípadne názov hostiteľa. Hodnota 127.0.0.1 ho ponechá na tomto počítači; 0.0.0.0 prijíma pripojenia zo siete.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Port, na ktorom server počúva, od 1 do 65535. Vyberte taký, ktorý nepoužíva žiadny iný program v tomto počítači; porty pod 1024 môžu vyžadovať dodatočné oprávnenia.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} ešte nemá profil.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Profil je krátky portrét tejto osoby: odkiaľ pochádza, aká je a na kom jej záleží. Teraz môžete jeden napísať.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Napísal/a váš/vaša {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Napísal rozprávač, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Upraviť</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Písať</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Uložiť</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil používateľa {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Profil zatiaľ nie je možné uložiť; záznamy kolónie nie sú dostupné.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Veľkosť AI určuje, ktorý jazykový model server spúšťa. Verzia Mini vyžaduje približne 2 GB grafickej pamäte, Small približne 4 GB, Medium približne 8 GB a Large približne 20 GB; väčšie modely píšu lepší text a ich sťahovanie trvá dlhšie. Ponúkajú sa len veľkosti, ktoré sa zmestia do vašej grafickej karty. Možnosť Vlastné spustí akýkoľvek súbor modelu .gguf, ktorý umiestnite do priečinka models v spúšťacom adresári.</RWAI_ModelSizeInfo>
 </LanguageData>

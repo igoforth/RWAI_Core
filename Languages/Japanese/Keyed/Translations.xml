@@ -107,5 +107,15 @@
     <RWAI_EndpointInfo>ModとAIサーバーが相互に通信する方法です。Pipeを選択すると、サーバーの起動ごとにModがこのコンピューター上のプライベートチャンネルを選択します。ほとんどのユーザーにはこれが適しています。TCP addressを選択すると、入力したホストとポートでサーバーが接続の待機を開始し、後から別のコンピューターから接続できるようになります。すべてのネットワークインターフェースで待機するには0.0.0.0を使用してください。変更は次回サーバーが起動または再起動したときに反映されます。</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>サーバーが待機するアドレス: IPv4またはIPv6アドレス、あるいはホスト名。127.0.0.1にするとこのコンピューター内のみに制限され、0.0.0.0にするとネットワークからの接続を受け入れます。</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>サーバーがリッスンするポート（1〜65535）。このコンピューター上の他のプログラムが使用していないものを選択してください。1024未満のポートには追加の権限が必要な場合があります。</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>プロフィール</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} にはプロファイルがまだありません。</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>プロフィールとは、出身地、どのような人物か、誰を大切に思っているかなど、その人の短い人物像です。今すぐ作成できます。</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>著者：{0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>ストーリーテラー {0} の著作</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>編集</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>書く</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>保存</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>{0}のプロフィール</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>プロファイルは現在保存できません。入植地の記録が公開されていません。</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AIサイズは、サーバーが実行する言語モデルを選択します。Miniは約2 GB、Smallは約4 GB、Mediumは約8 GB、Largeは約20 GBのビデオメモリを必要とします。モデルが大きいほど優れたテキストを作成しますが、ダウンロードに時間がかかります。お使いのグラフィックボードで処理可能なサイズのみが表示されます。Customは、ランタイムディレクトリのmodelsフォルダーに配置した任意の.ggufモデルファイルを実行します。</RWAI_ModelSizeInfo>
 </LanguageData>

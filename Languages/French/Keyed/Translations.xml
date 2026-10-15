@@ -107,5 +107,15 @@ Les souvenirs sont triés pendant que les colons dorment, ainsi RimWorldAI envoi
     <RWAI_EndpointInfo>Comment le mod et le serveur d'IA communiquent entre eux. Tuyau (Pipe) permet au mod de choisir un canal privé sur cet ordinateur à chaque démarrage du serveur, ce qui convient à presque tout le monde. L'adresse TCP fait écouter le serveur sur l'hôte et le port que vous entrez, afin que la connexion puisse ensuite être atteinte depuis un autre ordinateur ; utilisez 0.0.0.0 pour écouter sur chaque interface réseau. Un changement prend effet au prochain démarrage ou redémarrage du serveur.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>L'adresse sur laquelle le serveur écoute : une adresse IPv4 ou IPv6 ou un nom d'hôte. 127.0.0.1 le maintient sur cet ordinateur ; 0.0.0.0 accepte les connexions provenant du réseau.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>Le port sur lequel le serveur écoute, de 1 à 65535. Choisissez-en un qu'aucun autre programme sur cet ordinateur n'utilise ; les ports inférieurs à 1024 peuvent nécessiter des autorisations supplémentaires.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} n'a pas encore de profil.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Un profil est un bref portrait de cette personne : d'où elle vient, à quoi elle ressemble et qui compte pour elle. Vous pouvez en écrire un dès maintenant.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Écrit par vous, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Écrit par le conteur, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Modifier</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Écrire</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Sauvegarder</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profil de {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Le profil ne peut pas être sauvegardé pour le moment ; les dossiers de la colonie ne sont pas ouverts.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>La taille de l'IA détermine le modèle linguistique exécuté par le serveur. Mini nécessite environ 2 Go de mémoire vidéo, Small environ 4 Go, Medium environ 8 Go et Large environ 20 Go ; les modèles plus grands rédigent un meilleur texte et sont plus longs à télécharger. Seules les tailles que votre carte graphique peut prendre en charge sont proposées. Personnalisé exécute n'importe quel fichier de modèle .gguf placé dans le dossier models du répertoire d'exécution.</RWAI_ModelSizeInfo>
 </LanguageData>

@@ -107,5 +107,15 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt
     <RWAI_EndpointInfo>Hoe de mod en de AI-server met elkaar communiceren. Met Pipe kiest de mod elke keer dat de server start een privékanaal op deze computer, wat voor bijna iedereen de juiste keuze is. Met TCP-adres luistert de server op de host en poort die je invoert, zodat de verbinding later vanaf een andere computer kan worden bereikt; gebruik 0.0.0.0 om op elke netwerkinterface te luisteren. Een wijziging wordt van kracht de volgende keer dat de server start of herstart.</RWAI_EndpointInfo>
     <RWAI_TcpHostInfo>Het adres waarop de server luistert: een IPv4- of IPv6-adres of een hostnaam. 127.0.0.1 houdt het op deze computer; 0.0.0.0 accepteert verbindingen van het netwerk.</RWAI_TcpHostInfo>
     <RWAI_TcpPortInfo>De poort waarop de server luistert, 1 tot 65535. Kies er een die geen enkel ander programma op deze computer gebruikt; voor poorten onder 1024 zijn mogelijk extra machtigingen nodig.</RWAI_TcpPortInfo>
+    <RWAI_ProfileTab>Profiel</RWAI_ProfileTab>
+    <RWAI_ProfileNone>{0} heeft nog geen profiel.</RWAI_ProfileNone>
+    <RWAI_ProfileNoneHint>Een profiel is een kort portret van deze persoon: waar ze vandaan komen, hoe ze zijn en wie belangrijk voor ze zijn. Je kunt er nu een schrijven.</RWAI_ProfileNoneHint>
+    <RWAI_ProfileByPlayer>Geschreven door jou, {0}</RWAI_ProfileByPlayer>
+    <RWAI_ProfileByStoryteller>Geschreven door de verhalenverteller, {0}</RWAI_ProfileByStoryteller>
+    <RWAI_ProfileEdit>Bewerken</RWAI_ProfileEdit>
+    <RWAI_ProfileWrite>Schrijven</RWAI_ProfileWrite>
+    <RWAI_ProfileSave>Opslaan</RWAI_ProfileSave>
+    <RWAI_ProfileEditTitle>Profiel van {0}</RWAI_ProfileEditTitle>
+    <RWAI_ProfileUnavailable>Het profiel kan nu niet worden opgeslagen; de archieven van de kolonie zijn niet geopend.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel de server uitvoert. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en duren langer om te downloaden. Alleen de groottes die je videokaart aankan worden aangeboden. Custom voert elk .gguf-modelbestand uit dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
 </LanguageData>
