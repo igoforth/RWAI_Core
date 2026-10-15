@@ -172,6 +172,23 @@
         <Message Importance="high" Text="Copied @(SqliteNative->Count()) SQLite natives -> $(ModNativeDir)" />
     </Target>
 
+    <!-- THIRD-PARTY-NOTICES.txt sits at the mod root, so it ships with the mod folder as is. Every package whose code ships
+         (merged into AICore.dll or copied into Native/) must be named in it at its restored version. -->
+    <Target Name="CheckThirdPartyNotices" AfterTargets="Build">
+        <PropertyGroup>
+            <ThirdPartyNoticesFile>$(MSBuildProjectDirectory)/../THIRD-PARTY-NOTICES.txt</ThirdPartyNoticesFile>
+        </PropertyGroup>
+        <Error Condition="!Exists('$(ThirdPartyNoticesFile)')" Text="$(ThirdPartyNoticesFile) is missing." />
+        <PropertyGroup>
+            <ThirdPartyNoticesText>$([System.IO.File]::ReadAllText('$(ThirdPartyNoticesFile)'))</ThirdPartyNoticesText>
+        </PropertyGroup>
+        <ItemGroup>
+            <ShippedPackage Include="@(PackageReference)" Condition="'%(Identity)' == 'NuGet.Versioning' or '%(Identity)' == 'Microsoft.Data.Sqlite.Core' or $([System.String]::Copy('%(Identity)').StartsWith('SQLitePCLRaw.'))" />
+            <UnlistedPackage Include="@(ShippedPackage)" Condition="!$(ThirdPartyNoticesText.Contains('%(Identity)')) or !$(ThirdPartyNoticesText.Contains('%(Version)'))" />
+        </ItemGroup>
+        <Error Condition="'@(UnlistedPackage)' != ''" Text="THIRD-PARTY-NOTICES.txt does not name @(UnlistedPackage->'%(Identity) %(Version)', ', '); update it for the shipped packages." />
+    </Target>
+
     <Target Name="StampModVersion" AfterTargets="ILRepacker">
         <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />
     </Target>
