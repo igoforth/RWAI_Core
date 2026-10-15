@@ -24,9 +24,22 @@
     <RWAI_ModelMini>ミニ（2GB）</RWAI_ModelMini>
     <RWAI_ModelCustom>カスタム（高度）</RWAI_ModelCustom>
     <RWAI_SignInNeeded>サインインが必要です</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>サインインが完了しませんでした</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPTがサインインを完了しませんでした。もう一度サインインを試してください。新しくサインインすると新しいコードが取得されます。失敗が続く場合は、以下の詳細にChatGPTの応答内容が表示されます。</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>サインインに失敗しました</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>計画が必要</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>お使いのChatGPTプランはここでは使用できません</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>ご利用のChatGPTプランには、他のアプリでの使用が含まれていません。Go、Plus、またはProが必要です。「プランを見る」でChatGPTのプランページが開きます。プランが許可されたら再度サインインしてください。</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>設計図を見る</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>チェックが終了しませんでした</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>サーバーに接続できなかったか、確認が承認されませんでした。入力したアドレスでサーバーが起動していること、およびキー（必要な場合）が正しいことを確認してください。</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>チェックに失敗しました</RWAI_CustomCheckFailed>
+    <RWAI_Details>詳細</RWAI_Details>
+    <RWAI_ShowDetails>詳細を表示</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>サインインしていません</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>サインイン</RWAI_AccountSignIn>
     <RWAI_AccountStarting>AI サーバーを起動しています...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>サインインを完了しています...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(使用中)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>未設定</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>設定</RWAI_AccountSetUp>

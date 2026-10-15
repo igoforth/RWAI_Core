@@ -28,9 +28,22 @@ Happy storytelling and may your colony thrive!</RWAI_Welcome>
     <RWAI_ModelCustom>Custom (Advanced)</RWAI_ModelCustom>
 
     <RWAI_SignInNeeded>Sign in needed</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Sign-in did not finish</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT did not complete the sign-in. Try signing in again; a fresh sign-in gets a new code. If it keeps failing, the details below say what ChatGPT answered.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Sign-in failed</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan needed</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Your ChatGPT plan can't be used here</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Your ChatGPT plan doesn't include using it in other apps; Go, Plus or Pro is needed. "See plans" opens ChatGPT's plan page; sign in again once the plan allows it.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>See plans</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Check did not finish</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>The server could not be reached or did not accept the check. Make sure it is running at the address entered and that the key, if it needs one, is right.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Check failed</RWAI_CustomCheckFailed>
+    <RWAI_Details>Details</RWAI_Details>
+    <RWAI_ShowDetails>Show details</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Not signed in</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Sign in</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Starting the AI server...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Finishing sign-in...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(in use)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Not set up</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Set up</RWAI_AccountSetUp>

@@ -102,7 +102,7 @@ public sealed class ProfileEditor(int pawn, string name, string text) : Window
 
     public override void DoWindowContents(Rect inRect)
     {
-        var layout = NoticeLayout.Compute(inRect, null, hasTitle: true, 0f, 2);
+        var layout = NoticeLayout.Compute(inRect, null, hasTitle: true, 0f, ["", ""], _ => 0f);
         var font = Text.Font;
         Text.Font = GameFont.Medium;
         Widgets.Label(layout.Title, "RWAI_ProfileEditTitle".Translate(name));

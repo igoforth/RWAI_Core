@@ -24,9 +24,22 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Egyedi (Haladó)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Bejelentkezés szükséges</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>A bejelentkezés nem fejeződött be</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>A ChatGPT nem fejezte be a bejelentkezést. Próbálj meg újra bejelentkezni; egy friss bejelentkezés új kódot ad. Ha továbbra sem sikerül, az alábbi részletek mutatják, mit válaszolt a ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>A bejelentkezés sikertelen</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Terv szükséges</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>A ChatGPT-előfizetésed itt nem használható</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>A ChatGPT-előfizetésed nem tartalmazza a más alkalmazásokban való használatot; Go, Plus vagy Pro csomag szükséges. A "Csomagok megtekintése" megnyitja a ChatGPT csomagok oldalát; jelentkezz be újra, amint az előfizetésed ezt lehetővé teszi.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Tervek megtekintése</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Az ellenőrzés nem fejeződött be</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>A szerver nem érhető el, vagy nem fogadta el az ellenőrzést. Győződj meg róla, hogy a megadott címen fut, és ha kulcs szükséges hozzá, az helyes.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Ellenőrzés sikertelen</RWAI_CustomCheckFailed>
+    <RWAI_Details>Részletek</RWAI_Details>
+    <RWAI_ShowDetails>Részletek megjelenítése</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Nincs bejelentkezve</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Bejelentkezés</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Az AI-szerver indítása...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Bejelentkezés befejezése...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(használatban)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Nincs beállítva</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Beállítás</RWAI_AccountSetUp>

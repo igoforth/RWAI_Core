@@ -24,9 +24,22 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Aangepast (Geavanceerd)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Aanmelden vereist</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Aanmelden is niet voltooid</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT heeft het aanmelden niet voltooid. Probeer opnieuw aan te meleden; een nieuwe aanmelding levert een nieuwe code op. Als het blijft mislukken, geven de onderstaande details aan wat ChatGPT heeft geantwoord.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Aanmelden mislukt</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan nodig</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Je ChatGPT-abonnement kan hier niet worden gebruikt</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Je ChatGPT-abonnement omvat geen gebruik in andere apps; Go, Plus of Pro is vereist. "Abonnementen bekijken" opent de abonnementspagina van ChatGPT; meld je opnieuw aan zodra het abonnement dit toestaat.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Plannen bekijken</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Controle is niet voltooid</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>De server kon niet worden bereikt of heeft de controle niet geaccepteerd. Zorg ervoor dat deze actief is op het ingevoerde adres en dat de sleutel, als er een nodig is, juist is.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Controle mislukt</RWAI_CustomCheckFailed>
+    <RWAI_Details>Details</RWAI_Details>
+    <RWAI_ShowDetails>Details tonen</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Niet ingelogd</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Aanmelden</RWAI_AccountSignIn>
     <RWAI_AccountStarting>De AI-server starten...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Aanmelden voltooien...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(in gebruik)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Niet ingesteld</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Instellen</RWAI_AccountSetUp>

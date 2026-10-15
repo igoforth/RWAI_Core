@@ -3,19 +3,21 @@ using Verse;
 
 namespace AICore;
 
-// Where the bar's parts go, with no drawing: the state icon and text on the left, the buttons and the
-// overflow menu button packed against the right edge, the text taking whatever is left between them.
-public sealed record StatusBarLayout(Rect Icon, Rect Text, IReadOnlyList<Rect> Buttons, Rect Overflow)
+// Where the bar's parts go, with no drawing: the state icon and text on the left, the buttons (each sized to its
+// label, ButtonRowLayout) and the overflow menu button packed against the right edge, the text taking whatever is
+// left between them.
+public sealed record StatusBarLayout(Rect Icon, Rect Text, IReadOnlyList<Rect> Buttons, IReadOnlyList<string> Labels, Rect Overflow)
 {
     public const float IconSize = 11f;
     public const float Padding = 10f;
-    public const float ButtonWidth = 110f;
+    public const float ButtonMinWidth = 110f;
     public const float ButtonHeight = 28f;
     public const float OverflowWidth = 32f;
     public const float Gap = 8f;
 
-    public static StatusBarLayout Compute(Rect bar, int buttonCount, bool hasOverflow)
+    public static StatusBarLayout Compute(Rect bar, IReadOnlyList<string> buttonLabels, Func<string, float> measure, bool hasOverflow)
     {
+        ArgumentNullException.ThrowIfNull(buttonLabels);
         Rect icon = new(bar.x + Padding, bar.y + ((bar.height - IconSize) / 2), IconSize, IconSize);
         var buttonY = bar.y + ((bar.height - ButtonHeight) / 2);
         var right = bar.xMax - Padding;
@@ -24,16 +26,14 @@ public sealed record StatusBarLayout(Rect Icon, Rect Text, IReadOnlyList<Rect> B
         Rect overflow = new(right - overflowWidth, buttonY, overflowWidth, ButtonHeight);
         if (hasOverflow) right = overflow.x - Gap;
 
-        var buttons = new Rect[buttonCount];
-        for (var i = buttonCount - 1; i >= 0; i--)
-        {
-            buttons[i] = new Rect(right - ButtonWidth, buttonY, ButtonWidth, ButtonHeight);
-            right = buttons[i].x - Gap;
-        }
-
         var textX = icon.xMax + Padding;
+        // the buttons may take the bar down to the text's left edge; they shrink before the text does
+        var rowX = textX + Gap;
+        var row = ButtonRowLayout.Compute(buttonLabels, measure, new Rect(rowX, buttonY, Math.Max(0f, right - rowX), ButtonHeight), Gap, ButtonMinWidth);
+        if (row.Buttons.Count > 0) right = row.Buttons[0].x - Gap;
+
         Rect text = new(textX, bar.y, Math.Max(0f, right - textX), bar.height);
-        return new StatusBarLayout(icon, text, buttons, overflow);
+        return new StatusBarLayout(icon, text, row.Buttons, row.Labels, overflow);
     }
 }
 
@@ -49,15 +49,20 @@ public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime
     {
         var snapshot = runtime.Snapshot;
         var actions = RuntimeActions.For(snapshot.State, runtime.IsInstalled(settings.ActiveModelSize));
-        var layout = StatusBarLayout.Compute(bar, actions.ButtonCount, actions.Overflow.Count > 0);
+        List<(RuntimeAction Action, bool Active)> shown = [];
+        if (actions.Primary is { } primary) shown.Add((primary, actions.PrimaryActive));
+        if (actions.Secondary is { } secondary) shown.Add((secondary, true));
+        var font = Text.Font;
+        Text.Font = GameFont.Small;
+        var layout = StatusBarLayout.Compute(bar, [.. shown.Select(s => RuntimeCommands.Label(s.Action))], label => Text.CalcSize(label).x, actions.Overflow.Count > 0);
+        Text.Font = font;
 
         Widgets.DrawBoxSolid(bar, Background);
         if (StatusChip.Icon(snapshot.Status) is { } icon) GUI.DrawTexture(layout.Icon, icon);
         DrawText(layout.Text, snapshot.Text, TierName());
 
-        var next = 0;
-        if (actions.Primary is { } primary) DrawButton(layout.Buttons[next++], primary, actions.PrimaryActive);
-        if (actions.Secondary is { } secondary) DrawButton(layout.Buttons[next], secondary, active: true);
+        for (var i = 0; i < shown.Count; i++)
+            DrawButton(layout.Buttons[i], layout.Labels[i], shown[i].Action, shown[i].Active);
         if (actions.Overflow.Count > 0) DrawOverflow(layout.Overflow, actions.Overflow);
     }
 
@@ -81,9 +86,9 @@ public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime
         Text.Font = font;
     }
 
-    private void DrawButton(Rect rect, RuntimeAction action, bool active)
+    private void DrawButton(Rect rect, string label, RuntimeAction action, bool active)
     {
-        if (Widgets.ButtonText(rect, RuntimeCommands.Label(action), active: active)) commands.Run(action);
+        if (Widgets.ButtonText(rect, label, active: active)) commands.Run(action);
     }
 
     private void DrawOverflow(Rect rect, IReadOnlyList<RuntimeAction> actions)

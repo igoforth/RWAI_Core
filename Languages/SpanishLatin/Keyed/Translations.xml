@@ -24,9 +24,22 @@ Habilita las actualizaciones automáticas para mantener tu IA en perfecto estado
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Customizado (Avanzado)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Es necesario iniciar sesión</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>El inicio de sesión no se completó</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT no completó el inicio de sesión. Intenta iniciar sesión de nuevo; un nuevo inicio de sesión obtiene un código nuevo. Si sigue fallando, los detalles a continuación muestran lo que respondió ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Error al iniciar sesión</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan necesario</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Tu plan de ChatGPT no se puede usar aquí</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Tu plan de ChatGPT no incluye su uso en otras aplicaciones; necesitas Go, Plus o Pro. "Ver planes" abre la página de planes de ChatGPT; vuelve a iniciar sesión una vez que el plan lo permita.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Ver planos</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>La comprobación no finalizó</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>No se pudo acceder al servidor o este no aceptó la verificación. Asegúrate de que esté ejecutándose en la dirección ingresada y de que la clave, si requiere una, sea correcta.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Verificación fallida</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detalles</RWAI_Details>
+    <RWAI_ShowDetails>Mostrar detalles</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Sin iniciar sesión</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Iniciar sesión</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Iniciando el servidor de IA...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Finalizando inicio de sesión...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(en uso)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Sin configurar</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Configurar</RWAI_AccountSetUp>

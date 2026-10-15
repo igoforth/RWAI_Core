@@ -24,9 +24,22 @@ Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Anpassad (Avancerad)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Inloggning krävs</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Inloggningen slutfördes inte</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT slutförde inte inloggningen. Försök att logga in igen; en ny inloggning ger en ny kod. Om det fortsätter att misslyckas anger detaljerna nedan vad ChatGPT svarade.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Inloggningen misslyckades</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan krävs</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Din ChatGPT-prenumeration kan inte användas här</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Ditt ChatGPT-abonnemang inkluderar inte användning i andra appar; Go, Plus eller Pro krävs. "Visa abonnemang" öppnar ChatGPTs abonnemangssida; logga in igen när ditt abonnemang tillåter det.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Visa ritningar</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Kontrollen slutfördes inte</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Servern kunde inte nås eller godkände inte kontrollen. Se till att den körs på den angivna adressen och att nyckeln, om en sådan behövs, är korrekt.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Kontrollen misslyckades</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detaljer</RWAI_Details>
+    <RWAI_ShowDetails>Visa detaljer</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Inte inloggad</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Logga in</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Startar AI-servern...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Slutför inloggning...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(används)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Inte inställt</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Konfigurera</RWAI_AccountSetUp>

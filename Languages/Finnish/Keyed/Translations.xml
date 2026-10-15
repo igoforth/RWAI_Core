@@ -24,9 +24,22 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 Gt)</RWAI_ModelMini>
     <RWAI_ModelCustom>Mukautettu (Edistynyt)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Vaatii sisäänkirjautumisen</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Kirjautumista ei saatettu loppuun</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT ei suorittanut kirjautumista loppuun. Yritä kirjautua uudelleen; uusi kirjautuminen hakee uuden koodin. Jos se epäonnistuu toistuvasti, alla olevat tiedot kertovat, mitä ChatGPT vastasi.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Sisäänkirjautuminen epäonnistui</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Suunnitelma tarvitaan</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>ChatGPT-tilaustasi ei voi käyttää täällä</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>ChatGPT-tilauksesi ei sisällä sen käyttöä muissa sovelluksissa; Go-, Plus- tai Pro-tilaus vaaditaan. "Katso tilaukset" avaa ChatGPT:n tilaussivun; kirjautumisen jälkeen voit yrittää uudelleen, kun tilaus sallii sen.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Katso suunnitelmat</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Tarkistus ei valmistunut</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Palvelimeen ei saatu yhteyttä tai se ei hyväksynyt tarkistusta. Varmista, että se on käynnissä syötettyssä osoitteessa ja että avain, jos sellaista tarvitaan, on oikein.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Tarkistus epäonnistui</RWAI_CustomCheckFailed>
+    <RWAI_Details>Tiedot</RWAI_Details>
+    <RWAI_ShowDetails>Näytä tiedot</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Ei kirjautuneena</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Kirjaudu sisään</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Käynnistetään tekoälypalvelinta...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Viimeistellään sisäänkirjautumista...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(käytössä)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ei määritetty</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Määritä</RWAI_AccountSetUp>

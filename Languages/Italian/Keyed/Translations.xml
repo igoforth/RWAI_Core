@@ -24,9 +24,22 @@ Buona narrazione e che la tua colonia prosperi!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Personalizzato (Avanzato)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Accesso necessario</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Accesso non completato</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT non ha completato l'accesso. Prova ad accedere di nuovo; un nuovo accesso genererà un nuovo codice. Se il problema persiste, i dettagli sottostanti indicano cosa ha risposto ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Accesso non riuscito</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Progetto necessario</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Il tuo piano ChatGPT non può essere utilizzato qui</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Il tuo piano ChatGPT non include l'uso in altre app; è necessario Go, Plus o Pro. "Vedi piani" apre la pagina dei piani di ChatGPT; effettua di nuovo l'accesso una volta che il piano lo consente.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Vedi piani</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Il controllo non è stato completato</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Impossibile raggiungere il server o il controllo non è stato accettato. Assicurati che sia in esecuzione all'indirizzo inserito e che la chiave, se necessaria, sia corretta.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Controllo fallito</RWAI_CustomCheckFailed>
+    <RWAI_Details>Dettagli</RWAI_Details>
+    <RWAI_ShowDetails>Mostra dettagli</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Accesso non effettuato</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Accedi</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Avvio del server IA in corso...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Completamento dell'accesso in corso...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(in uso)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Non configurato</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Configura</RWAI_AccountSetUp>

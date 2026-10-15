@@ -20,6 +20,9 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private string keyMask = "";
     // The directory walk is done once per runtime state while the page is open.
     private (RuntimeState State, long Bytes)? files;
+    // Last frame's content height and the scroll position, for the page's scroll view.
+    private float contentHeight;
+    private Vector2 pageScroll;
 
     public static SettingsCard Card(ModContentPack content, AICoreSettings settings, RuntimeSupervisor runtime, RuntimeInstall install, RuntimeCommands commands)
     {
@@ -66,8 +69,13 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
 
     public override void Draw(Rect inRect)
     {
+        // the page can outgrow the host: it draws into a view as tall as last frame's content, with the scrollbar
+        // only when that exceeds the viewport (the wheel scrolls either way)
+        var needsBar = contentHeight > inRect.height;
+        Rect view = new(0f, 0f, inRect.width - (needsBar ? 16f : 0f), Math.Max(inRect.height, contentHeight));
+        Widgets.BeginScrollView(inRect, ref pageScroll, view, showScrollbars: needsBar);
         Listing_Standard listing = new();
-        listing.Begin(inRect);
+        listing.Begin(view);
 
         var autoUpdate = settings.AutoUpdateCheck;
         var autoUpdateLabel = "RWAI_AutoUpdate".Translate();
@@ -97,7 +105,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             listing.Gap(4f);
             var sizeLabel = "RWAI_ModelSize".Translate();
             Rect sizeRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
-            InfoNotice.ButtonAfterLabel(sizeRow, sizeLabel, sizeLabel, "RWAI_ModelSizeInfo".Translate());
+            InfoNotice.ButtonAtRowEnd(sizeRow, sizeLabel, "RWAI_ModelSizeInfo".Translate());
             ModelSizePicker.Draw(listing, tiers, settings.ActiveModelSize, commands.ChangeTier);
 
             listing.Gap(12f);
@@ -135,7 +143,9 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         GUI.color = Color.white;
         if (reset) commands.Run(RuntimeAction.Reset);
 
+        contentHeight = listing.CurHeight + 8f;
         listing.End();
+        Widgets.EndScrollView();
     }
 
     public override void Write() => settings.Write();
@@ -153,9 +163,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private void DrawProvider(Listing_Standard listing)
     {
         var label = "RWAI_Provider".Translate();
-        Rect row = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
-        InfoNotice.ButtonAfterLabel(row, label, label, "RWAI_ProviderInfo".Translate());
-        if (!listing.ButtonTextLabeledPct(label, ProviderNotice.ProviderName(settings.Provider), 0.8f, TextAnchor.MiddleLeft)) return;
+        if (!PickerRow(listing, label, ProviderNotice.ProviderName(settings.Provider), "RWAI_ProviderInfo".Translate())) return;
         var options = ModelProviders.Offered
             .Select(provider => new FloatMenuOption(ProviderNotice.ProviderName(provider), () => ChooseProvider(provider)))
             .ToList();
@@ -186,10 +194,10 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             return;
         }
 
-        if (account.Current == ChatGptAccount.Phase.WaitingForBrowser)
+        if (account.Current is ChatGptAccount.Phase.WaitingForBrowser or ChatGptAccount.Phase.Finishing)
         {
-            _ = listing.Label("RWAI_ProviderWaitingForBrowser".Translate());
-            if (Button(listing, "RWAI_Cancel".Translate(), active: true)) account.CancelSignIn();
+            _ = listing.Label((account.Current == ChatGptAccount.Phase.Finishing ? "RWAI_AccountFinishing" : "RWAI_ProviderWaitingForBrowser").Translate());
+            Buttons(listing, [new ButtonSpec("RWAI_Cancel".Translate(), account.CancelSignIn)]);
             return;
         }
 
@@ -198,8 +206,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             _ = listing.Label(status.Account.Length > 0
                 ? "RWAI_ProviderPlanNotGranted".Translate(status.Account)
                 : "RWAI_ProviderSignIn".Translate());
-            if (Button(listing, ProviderNotice.ContinueLabel(ModelProvider.ChatGpt), active: account.Current != ChatGptAccount.Phase.Starting))
-                StartSignIn();
+            Buttons(listing, [new ButtonSpec(ProviderNotice.ContinueLabel(ModelProvider.ChatGpt), StartSignIn, account.Current != ChatGptAccount.Phase.Starting)]);
             DrawAccountError(listing);
             return;
         }
@@ -221,11 +228,11 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             _ = listing.Label("RWAI_ProviderLimitDetail".Translate(status.LimitDetail));
             GUI.color = Color.white;
         }
-        var buttons = listing.GetRect(ButtonHeight);
-        if (Widgets.ButtonText(new Rect(buttons.x, buttons.y, ButtonWidth, ButtonHeight), "RWAI_ProviderManageUsage".Translate()))
-            Application.OpenURL(UsagePage);
-        if (Widgets.ButtonText(new Rect(buttons.x + ButtonWidth + 8f, buttons.y, ButtonWidth, ButtonHeight), "RWAI_ProviderSignOut".Translate()))
-            account.SignOut();
+        Buttons(listing,
+        [
+            new ButtonSpec("RWAI_ProviderManageUsage".Translate(), () => Application.OpenURL(UsagePage)),
+            new ButtonSpec("RWAI_ProviderSignOut".Translate(), account.SignOut),
+        ]);
         DrawAccountError(listing);
     }
 
@@ -234,13 +241,11 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private void DrawModelPicker(Listing_Standard listing, ProviderStatusWire status)
     {
         var label = "RWAI_ProviderModel".Translate();
-        Rect row = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
-        InfoNotice.ButtonAfterLabel(row, label, label, "RWAI_ProviderModelInfo".Translate());
         var models = account.Models;
         var current = status.Model.Length > 0 ? status.Model : settings.ProviderModel;
         var shown = models?.FirstOrDefault(m => string.Equals(m.Slug, current, StringComparison.Ordinal))?.DisplayName
             ?? (current.Length > 0 ? current : "RWAI_ProviderModelsLoading".Translate().ToString());
-        if (!listing.ButtonTextLabeledPct(label, shown, 0.8f, TextAnchor.MiddleLeft)) return;
+        if (!PickerRow(listing, label, shown, "RWAI_ProviderModelInfo".Translate())) return;
         if (models is null || models.Count == 0)
         {
             account.RefreshModels();
@@ -284,10 +289,8 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         var modelLabel = "RWAI_CustomModel".Translate();
         if (setup.Models.Count > 0)
         {
-            Rect modelRow = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
-            InfoNotice.ButtonAfterLabel(modelRow, modelLabel, modelLabel, "RWAI_CustomModelInfo".Translate());
             var shown = setup.Models.FirstOrDefault(m => string.Equals(m.Slug, setup.Model, StringComparison.Ordinal))?.DisplayName ?? setup.Model;
-            if (listing.ButtonTextLabeledPct(modelLabel, shown, 0.8f, TextAnchor.MiddleLeft))
+            if (PickerRow(listing, modelLabel, shown, "RWAI_CustomModelInfo".Translate()))
             {
                 var options = setup.Models
                     .Select(model => new FloatMenuOption(model.DisplayName, () => { setup.Model = model.Slug; setup.Check(); }))
@@ -301,14 +304,16 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         }
 
         var checking = setup.Current == CustomServerSetup.Phase.Checking;
-        if (Button(listing, (checking ? "RWAI_CustomChecking" : "RWAI_CustomCheck").Translate(), active: !checking)) setup.Check();
+        Buttons(listing, [new ButtonSpec((checking ? "RWAI_CustomChecking" : "RWAI_CustomCheck").Translate(), setup.Check, !checking)]);
 
         var status = setup.Checked ?? setup.Status;
         if (setup.Error.Length > 0 && (status is null || !status.Ready))
         {
             GUI.color = ColoredText.WarningColor;
-            _ = listing.Label("RWAI_CustomNotReady".Translate(setup.Error));
+            _ = listing.Label("RWAI_CustomCheckFailed".Translate());
             GUI.color = Color.white;
+            var technical = setup.Error;
+            Buttons(listing, [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ErrorNotice.Show("RWAI_CheckFailedTitle".Translate(), "RWAI_CheckFailedReason".Translate(), technical))]);
         }
         else if (status is { Ready: true })
         {
@@ -319,8 +324,10 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         else if (status is { Limit: not "ok" })
         {
             GUI.color = ColoredText.WarningColor;
-            _ = listing.Label("RWAI_CustomNotReady".Translate(status.LimitDetail));
+            _ = listing.Label("RWAI_CustomCheckFailed".Translate());
             GUI.color = Color.white;
+            var technical = status.LimitDetail;
+            Buttons(listing, [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ErrorNotice.Show("RWAI_CheckFailedTitle".Translate(), "RWAI_CheckFailedReason".Translate(), technical))]);
         }
         if (setup.Checked is { Ready: true } && (settings.Provider != ModelProvider.CustomServer || !string.Equals(settings.ProviderModel, setup.Model, StringComparison.Ordinal)))
             commands.ChangeProvider(ModelProvider.CustomServer, setup.Model);
@@ -343,24 +350,50 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private void DrawAccountError(Listing_Standard listing)
     {
         if (account.Current != ChatGptAccount.Phase.Failed || account.Error.Length == 0) return;
+        var planNeeded = account.PlanNeeded;
         GUI.color = ColoredText.WarningColor;
-        _ = listing.Label("RWAI_ProviderFailed".Translate(account.Error));
+        _ = listing.Label((planNeeded ? "RWAI_AccountPlanNeeded" : "RWAI_AccountSignInFailed").Translate());
         GUI.color = Color.white;
+        List<ButtonSpec> buttons = [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ChatGptAccount.ShowError(account))];
+        if (planNeeded) buttons.Insert(0, new ButtonSpec("RWAI_SeePlans".Translate(), () => Application.OpenURL(ChatGptAccount.PlansPage)));
+        Buttons(listing, buttons);
     }
 
-    // A labelled row with the info icon after the label; returns the rect for the field on its right.
+    // A row of buttons sized to their labels, packed to the left of the listing by drawing the row mirrored:
+    // the layout packs from the right, so the row rect is as wide as the buttons need.
+    private static void Buttons(Listing_Standard listing, IReadOnlyList<ButtonSpec> buttons)
+    {
+        var probe = ButtonRow.Layout(new Rect(0f, 0f, 10_000f, ButtonHeight), buttons);
+        var width = probe.Buttons.Count > 0 ? 10_000f - probe.Buttons[0].x : 0f;
+        var row = new Rect(0f, listing.CurHeight, Math.Min(width, listing.ColumnWidth), ButtonHeight);
+        _ = ButtonRow.Draw(row, buttons);
+        listing.Gap(ButtonHeight + 4f);
+    }
+
+    // A labelled row with the field before the info column; returns the field's rect (SettingsRowLayout).
     private static Rect FieldRow(Listing_Standard listing, string label, string body)
     {
         var row = listing.GetRect(30f);
-        var labelRect = row.LeftPart(0.6f);
+        var layout = SettingsRowLayout.Compute(row, 0.4f, Text.LineHeight);
         var anchor = Text.Anchor;
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(labelRect, label);
+        Widgets.Label(layout.Label, label);
         Text.Anchor = anchor;
-        InfoNotice.ButtonAfterLabel(labelRect, label, label, body);
+        _ = InfoNotice.Button(layout.Info, label, body);
         listing.Gap(listing.verticalSpacing);
-        var field = row.RightPart(0.4f);
-        return new Rect(field.x, field.y + ((field.height - Text.LineHeight) / 2f), field.width, Text.LineHeight);
+        return layout.Control;
+    }
+
+    // A labelled picker button before the info column; true when pressed.
+    private static bool PickerRow(Listing_Standard listing, string label, string value, string body)
+    {
+        Rect row = new(0f, listing.CurHeight, listing.ColumnWidth, 30f);
+        var full = listing.ColumnWidth;
+        listing.ColumnWidth = full - SettingsRowLayout.InfoColumn;
+        var pressed = listing.ButtonTextLabeledPct(label, value, 0.8f, TextAnchor.MiddleLeft);
+        listing.ColumnWidth = full;
+        _ = InfoNotice.Button(SettingsRowLayout.Compute(row, 0f, InfoNotice.IconSize).Info, label, body);
+        return pressed;
     }
 
     private static bool Button(Listing_Standard listing, string label, bool active)

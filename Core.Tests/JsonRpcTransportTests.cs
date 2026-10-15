@@ -183,6 +183,7 @@ public class JsonRpcTransportTests
         Assert.Equal(("login-1", "https://auth.example/authorize?state=x"), (login.LoginId, login.BrowserLink));
         var polled = await transport.ProviderLoginStatusAsync("login-1", CancellationToken.None);
         Assert.Equal("done", polled.State);
+        Assert.Equal((2, "https://auth.example/authorize?leg=2"), (polled.Leg, polled.BrowserLink));
         Assert.Equal("failed", (await transport.ProviderLoginStatusAsync("other", CancellationToken.None)).State);
         _ = await transport.ProviderLoginCancelAsync("login-1", CancellationToken.None);
         Assert.True((await transport.ProviderLogoutAsync(CancellationToken.None)).Revoked);

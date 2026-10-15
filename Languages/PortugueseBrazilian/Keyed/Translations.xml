@@ -24,9 +24,22 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Personalizado (Avançado)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Login necessário</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>O início de sessão não foi concluído</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>O ChatGPT não concluiu o login. Tente fazer login novamente; um novo login gera um novo código. Se continuar falhando, os detalhes abaixo mostram o que o ChatGPT respondeu.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Falha ao iniciar sessão</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plano necessário</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Seu plano do ChatGPT não pode ser usado aqui</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Seu plano do ChatGPT não inclui o uso em outros aplicativos; o plano Go, Plus ou Pro é necessário. "Ver planos" abre a página de planos do ChatGPT; entre novamente assim que o plano permitir.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Ver planos</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>A verificação não foi concluída</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>O servidor não pôde ser alcançado ou não aceitou a verificação. Certifique-se de que ele está rodando no endereço informado e que a chave, se for necessária uma, está correta.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Falha na verificação</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detalhes</RWAI_Details>
+    <RWAI_ShowDetails>Mostrar detalhes</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Não conectado</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Entrar</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Iniciando o servidor de IA...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Concluindo o login...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(em uso)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Não configurado</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Configurar</RWAI_AccountSetUp>

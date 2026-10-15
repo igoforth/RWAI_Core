@@ -24,9 +24,22 @@
     <RWAI_ModelMini>迷你 (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>自定义（高级）</RWAI_ModelCustom>
     <RWAI_SignInNeeded>需要登录</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>登录未完成</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT 未完成登录。请尝试重新登录；重新登录可获取新代码。如果一直失败，下方详情显示了 ChatGPT 的回复内容。</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>登录失败</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>需要蓝图</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>你的 ChatGPT 套餐无法在此使用</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>你的 ChatGPT 订阅计划不包含在其他应用程序中使用的权限；需要 Go、Plus 或 Pro 计划。“查看计划”将打开 ChatGPT 的订阅计划页面；当你的计划允许使用后，请重新登录。</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>查看计划</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>检查未完成</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>无法连接至服务器或服务器未通过验证。请确保服务器正在输入的地址上运行，且密钥（如果需要）正确无误。</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>检查失败</RWAI_CustomCheckFailed>
+    <RWAI_Details>详情</RWAI_Details>
+    <RWAI_ShowDetails>显示详细信息</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>未登录</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>登录</RWAI_AccountSignIn>
     <RWAI_AccountStarting>正在启动 AI 服务器...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>正在完成登录...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>（使用中）</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>未设置</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>设置</RWAI_AccountSetUp>

@@ -24,9 +24,22 @@ God fortelling, og måtte kolonien din blomstre!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Tilpasset (Avansert)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Innlogging kreves</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Innloggingen ble ikke fullført</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT fullførte ikke innloggingen. Prøv å logge inn på nytt; en ny innlogging gir en ny kode. Hvis det fortsetter å feile, viser detaljene nedenfor hva ChatGPT svarte.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Innlogging mislyktes</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan kreves</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>ChatGPT-abonnementet ditt kan ikke brukes her</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>ChatGPT-abonnementet ditt inkluderer ikke bruk i andre apper; Go, Plus eller Pro kreves. «Se abonnementer» åpner ChatGPT sin abonnementsside; logg inn igjen når abonnementet tillater det.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Se planer</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Sjekken ble ikke fullført</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Tjeneren kunne ikke nås eller godtok ikke sjekken. Kontroller at den kjører på den oppgitte adressen, og at nøkkelen er riktig hvis den krever en.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Sjekk mislyktes</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detaljer</RWAI_Details>
+    <RWAI_ShowDetails>Vis detaljer</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Ikke logget inn</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Logg inn</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Starter AI-serveren...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Fullfører innlogging...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(i bruk)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ikke satt opp</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Konfigurer</RWAI_AccountSetUp>

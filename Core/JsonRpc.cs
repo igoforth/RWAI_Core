@@ -349,8 +349,10 @@ public sealed record ProviderLoginResult(string LoginId, [property: JsonProperty
 
 public sealed record LoginIdParams(string LoginId);
 
-// State is pending, done, failed or cancelled.
-public sealed record ProviderLoginStatusResult(string State, string Error, ProviderStatusWire? ProviderStatus);
+// State is pending, done, failed or cancelled. Leg is 1 for the registration or a plain reauthorization and 2 for
+// the returning authorization the server starts itself when a registration's one-time code is refused; the
+// browser opens BrowserLink again when the leg changes.
+public sealed record ProviderLoginStatusResult(string State, string Error, ProviderStatusWire? ProviderStatus, int Leg = 1, [property: JsonPropertyName("url")] string? BrowserLink = null, string ErrorCode = "");
 
 public sealed record ProviderLogoutResult(bool Revoked);
 

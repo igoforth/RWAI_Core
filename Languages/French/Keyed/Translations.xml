@@ -24,9 +24,22 @@ Bonne narration et que votre colonie prospère !</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 Go)</RWAI_ModelMini>
     <RWAI_ModelCustom>Personnalisé (Avancé)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Connexion requise</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>La connexion ne s'est pas terminée</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT n'a pas terminé la connexion. Réessayez de vous connecter ; une nouvelle tentative générera un nouveau code. Si le problème persiste, les détails ci-dessous indiquent la réponse de ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Échec de la connexion</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan requis</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Votre abonnement ChatGPT ne peut pas être utilisé ici</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Votre forfait ChatGPT ne permet pas son utilisation dans d'autres applications ; un forfait Go, Plus ou Pro est requis. « Voir les forfaits » ouvre la page des forfaits de ChatGPT ; reconnectez-vous une fois que votre forfait le permettra.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Voir les plans</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>La vérification ne s'est pas terminée</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Le serveur n'a pas pu être atteint ou n'a pas accepté la vérification. Assurez-vous qu'il fonctionne à l'adresse saisie et que la clé, si elle est requise, est correcte.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Échec de la vérification</RWAI_CustomCheckFailed>
+    <RWAI_Details>Détails</RWAI_Details>
+    <RWAI_ShowDetails>Afficher les détails</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Non connecté</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Se connecter</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Démarrage du serveur d'IA...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Finalisation de la connexion...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(utilisé)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Non configuré</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Configuration</RWAI_AccountSetUp>

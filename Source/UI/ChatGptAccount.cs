@@ -20,6 +20,8 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
         Idle,
         Starting,
         WaitingForBrowser,
+        // the server started the returning authorization after a registration; the browser was opened again
+        Finishing,
         Failed,
     }
 
@@ -33,6 +35,24 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     // What went wrong with the last sign-in, sign-out or model request, for the card.
     public string Error { get; private set; } = "";
 
+    // The server's machine-readable reason for the last failed sign-in; "plan_required" when the account's ChatGPT
+    // plan does not allow other apps (a Free account), which is for the player to change on the plan page.
+    public string ErrorCode { get; private set; } = "";
+
+    public const string PlansPage = "https://chatgpt.com/#pricing";
+
+    public bool PlanNeeded => Current == Phase.Failed && string.Equals(ErrorCode, "plan_required", StringComparison.Ordinal);
+
+    // The notice for the last failure: the plan page's reason when the plan is the cause, the generic one otherwise.
+    public static void ShowError(ChatGptAccount account)
+    {
+        ArgumentNullException.ThrowIfNull(account);
+        if (account.PlanNeeded)
+            ErrorNotice.Show("RWAI_PlanNeededTitle".Translate(), "RWAI_PlanNeededReason".Translate(), account.Error);
+        else
+            ErrorNotice.Show("RWAI_SignInFailedTitle".Translate(), "RWAI_SignInFailedReason".Translate(), account.Error);
+    }
+
     public IReadOnlyList<ProviderModelWire>? Models { get; private set; }
 
     // The last status the heartbeat brought, or null while no server is up.
@@ -45,7 +65,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     {
         lock (gate)
         {
-            if (Current is Phase.Starting or Phase.WaitingForBrowser) return;
+            if (Current is Phase.Starting or Phase.WaitingForBrowser or Phase.Finishing) return;
             Pending = true;
             pendingSince = DateTime.UtcNow;
             Error = "";
@@ -78,7 +98,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     {
         lock (gate)
         {
-            if (Current is Phase.Starting or Phase.WaitingForBrowser) return;
+            if (Current is Phase.Starting or Phase.WaitingForBrowser or Phase.Finishing) return;
             Current = Phase.Starting;
             Error = "";
             var mine = ++attempt;
@@ -92,7 +112,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
         lock (gate)
         {
             Pending = false;
-            if (Current is not (Phase.Starting or Phase.WaitingForBrowser)) return;
+            if (Current is not (Phase.Starting or Phase.WaitingForBrowser or Phase.Finishing)) return;
             id = loginId;
             attempt++;
             Finish(Phase.Idle, "");
@@ -138,6 +158,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
             Current = Phase.WaitingForBrowser;
         }
         await GameThread.Perform(() => Application.OpenURL(started.BrowserLink)).ConfigureAwait(false);
+        var openedLeg = 1;
         while (true)
         {
             await Task.Delay(PollInterval, CancellationToken.None).ConfigureAwait(false);
@@ -154,6 +175,14 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
                     Finish(Phase.Failed, Error);
                     return;
                 }
+                if (string.Equals(polled.State, "pending", StringComparison.Ordinal) && polled.Leg > openedLeg && !string.IsNullOrEmpty(polled.BrowserLink))
+                {
+                    openedLeg = polled.Leg;
+                    Current = Phase.Finishing;
+                    var link = polled.BrowserLink;
+                    _ = Task.Run(() => GameThread.Perform(() => Application.OpenURL(link)), CancellationToken.None);
+                    continue;
+                }
                 switch (polled.State)
                 {
                     case "pending":
@@ -166,6 +195,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
                         return;
                     default:
                         Finish(Phase.Failed, polled.Error);
+                        ErrorCode = polled.ErrorCode;
                         return;
                 }
             }
@@ -178,6 +208,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     {
         Current = phase;
         Error = error;
+        ErrorCode = "";
         loginId = null;
     }
 

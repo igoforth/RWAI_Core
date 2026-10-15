@@ -24,9 +24,22 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Vlastní (Pokročilý)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Je vyžadováno přihlášení</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Přihlášení nebylo dokončeno</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>Služba ChatGPT nedokončila přihlášení. Zkuste se přihlásit znovu; při novém přihlášení získáte nový kód. Pokud se to bude i nadále dařit, níže uvedené podrobnosti uvádějí, co služba ChatGPT odpověděla.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Přihlášení selhalo</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Je vyžadován plán</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Váš tarif ChatGPT zde nelze použít</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Váš tarif ChatGPT nezahrnuje jeho použití v jiných aplikacích; je vyžadován tarif Go, Plus nebo Pro. Tlačítko „Zobrazit tarify“ otevře stránku s tarify ChatGPT; jakmile to váš tarif umožní, přihlaste se znovu.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Zobrazit plány</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Kontrola nebyla dokončena</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>K serveru se nezdařilo připojit nebo nepřijal kontrolu. Ujistěte se, že běží na zadané adrese a že je klíč, pokud je vyžadován, správný.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Kontrola selhala</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detaily</RWAI_Details>
+    <RWAI_ShowDetails>Zobrazit podrobnosti</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Nepřihlášen</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Přihlásit se</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Spouštění AI serveru...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Dokončování přihlášení...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(používá se)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Není nastaveno</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Nastavit</RWAI_AccountSetUp>

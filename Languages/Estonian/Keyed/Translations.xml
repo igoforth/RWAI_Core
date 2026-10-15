@@ -24,9 +24,22 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Kohandatud (Täpsem)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Sisselogimine on vajalik</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Sisselogimine ei lõppenud</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT ei lõpetanud sisselogimist. Proovi uuesti sisse logida; uus sisselogimine annab uue koodi. Kui see nurjub korduvalt, siis allpool olevad üksikasjad näitavad, mida ChatGPT vastas.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Sisselogimine ebaõnnestus</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Vaja plaanida</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Sinu ChatGPT paketti ei saa siin kasutada</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Sinu ChatGPT pakett ei sisalda selle kasutamist teistes rakendustes; vajalik on Go, Plus või Pro. "Vaata pakette" avab ChatGPT pakettide lehe; logi uuesti sisse, kui sinu pakett seda võimaldab.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Vaata plaane</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Kontroll ei lõppenud</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Serveriga ei saadud ühendust või see ei võtnud kontrolli vastu. Veendu, et see töötab sisestatud aadressil ja et võti, kui see on vajalik, on õige.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Kontroll ebaõnnestus</RWAI_CustomCheckFailed>
+    <RWAI_Details>Üksikasjad</RWAI_Details>
+    <RWAI_ShowDetails>Näita üksikasju</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Sisse logimata</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Logi sisse</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Tekoälyserveri käivitamine...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Sisselogimise lõpuleviimine...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(kasutusel)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Seadistamata</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Seadista</RWAI_AccountSetUp>

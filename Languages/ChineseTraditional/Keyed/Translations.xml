@@ -24,9 +24,22 @@
     <RWAI_ModelMini>Mini（2GB）</RWAI_ModelMini>
     <RWAI_ModelCustom>自定義（高級）</RWAI_ModelCustom>
     <RWAI_SignInNeeded>需要登入</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>登入未完成</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT 未能完成登入。請登入再試一次；重新登入會取得新驗證碼。如果持續失敗，以下詳細資訊為 ChatGPT 的回應內容。</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>登入失敗</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>需要藍圖</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>您的 ChatGPT 方案無法在此使用</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>您的 ChatGPT 方案不包含在其他應用程式中使用它；需要 Go、Plus 或 Pro 方案。「查看方案」會開啟 ChatGPT 的方案頁面；請在方案變更允許後重新登入。</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>查看藍圖</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>檢查未完成</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>無法連線至伺服器或伺服器未接受驗證。請確認伺服器已於輸入的位址運行，且金鑰（若需要）正確無誤。</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>檢查失敗</RWAI_CustomCheckFailed>
+    <RWAI_Details>詳細資訊</RWAI_Details>
+    <RWAI_ShowDetails>顯示詳細資訊</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>未登入</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>登入</RWAI_AccountSignIn>
     <RWAI_AccountStarting>正在啟動 AI 伺服器...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>正在完成登入...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(使用中)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>尚未設定</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>設定</RWAI_AccountSetUp>

@@ -24,9 +24,22 @@ Povoľte automatické aktualizácie, aby vaša AI bola v najlepšom stave a mali
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Vlastné (Pokročilé)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Vyžaduje sa prihlásenie</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Prihlásenie sa nedokončilo</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>Služba ChatGPT nedokončila prihlásenie. Skúste sa prihlásiť znova; nové prihlásenie získa nový kód. Ak to bude naďalej zlyhávať, nižšie uvedené podrobnosti uvádzajú, čo odpovedala služba ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Prihlásenie zlyhalo</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Vyžaduje sa plán</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Váš plán ChatGPT tu nemožno použiť</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Váš plán ChatGPT nezahŕňa jeho používanie v iných aplikáciách; vyžaduje sa plán Go, Plus alebo Pro. Tlačidlo „Zobraziť plány“ otvorí stránku s plánmi ChatGPT; keď to váš plán umožní, prihláste sa znova.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Zobraziť plány</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Kontrola sa nedokončila</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>K serveru sa nepodarilo pripojiť alebo neprijal overenie. Uistite sa, že beží na zadanej adrese a že kľúč, ak je potrebný, je správny.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Kontrola zlyhala</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detaily</RWAI_Details>
+    <RWAI_ShowDetails>Zobraziť podrobnosti</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Neprihlásený</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Prihlásiť sa</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Spúšťa sa server AI...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Dokončuje sa prihlasovanie...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(používa sa)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Nenastavené</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Nastaviť</RWAI_AccountSetUp>

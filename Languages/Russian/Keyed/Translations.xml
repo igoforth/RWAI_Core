@@ -24,9 +24,22 @@
     <RWAI_ModelMini>Мини (2 ГБ)</RWAI_ModelMini>
     <RWAI_ModelCustom>Пользовательский (Расширенный)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Требуется вход в систему</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Вход в систему не был завершен</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT не завершил вход в систему. Попробуйте войти снова; при новом входе будет получен новый код. Если ошибка повторяется, подробности ниже показывают, что ответил ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Ошибка входа</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Требуется план</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Ваш план ChatGPT нельзя использовать здесь</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Ваш план ChatGPT не включает использование в других приложениях; требуется Go, Plus или Pro. Кнопка «Посмотреть планы» откроет страницу планов ChatGPT; войдите снова, когда ваш план станет это позволять.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Просмотреть планы</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Проверка не была завершена</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Сервер недоступен или отклонил проверку. Убедитесь, что он запущен по введенному адресу, и что ключ (если он требуется) указан верно.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Проверка не пройдена</RWAI_CustomCheckFailed>
+    <RWAI_Details>Подробности</RWAI_Details>
+    <RWAI_ShowDetails>Показать подробности</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Вход не выполнен</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Войти</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Запуск ИИ-сервера...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Завершение входа...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(используется)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Не настроено</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Настроить</RWAI_AccountSetUp>

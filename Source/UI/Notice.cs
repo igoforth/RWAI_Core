@@ -8,8 +8,9 @@ public sealed record NoticeButton(string Label, Action Action, bool Destructive 
 
 // Where a notice's parts go for a given content rect, with no drawing: an optional header texture across
 // the top, an optional title, the body filling the middle, an optional extra slot above the buttons, and
-// the buttons right-aligned along the bottom edge.
-public sealed record NoticeLayout(Rect Header, Rect Title, Rect Body, Rect Extra, IReadOnlyList<Rect> Buttons)
+// the buttons right-aligned along the bottom edge, each sized to its label (ButtonRowLayout; Labels holds the
+// label as it fits, clipped when the row is too narrow).
+public sealed record NoticeLayout(Rect Header, Rect Title, Rect Body, Rect Extra, IReadOnlyList<Rect> Buttons, IReadOnlyList<string> Labels)
 {
     public const float TitleHeight = 42f;
     public const float Gap = 10f;
@@ -19,8 +20,9 @@ public sealed record NoticeLayout(Rect Header, Rect Title, Rect Body, Rect Extra
     // headerAspect is the header's width over its height, or null for no header; extraHeight is 0 for no extra
     // slot; headerBleed is how far the header extends past the content rect on the top and sides (the window
     // margin, for a banner that reaches the window's edges).
-    public static NoticeLayout Compute(Rect inRect, float? headerAspect, bool hasTitle, float extraHeight, int buttonCount, float headerBleed = 0f)
+    public static NoticeLayout Compute(Rect inRect, float? headerAspect, bool hasTitle, float extraHeight, IReadOnlyList<string> buttonLabels, Func<string, float> measure, float headerBleed = 0f)
     {
+        ArgumentNullException.ThrowIfNull(buttonLabels);
         var y = inRect.y;
 
         var headerWidth = inRect.width + (2 * headerBleed);
@@ -37,15 +39,8 @@ public sealed record NoticeLayout(Rect Header, Rect Title, Rect Body, Rect Extra
 
         Rect body = new(inRect.x, y, inRect.width, Math.Max(0f, extraTop - Gap - y));
 
-        var buttons = new Rect[buttonCount];
-        for (var i = 0; i < buttonCount; i++)
-        {
-            var fromRight = buttonCount - i;
-            var x = inRect.xMax - (fromRight * ButtonWidth) - ((fromRight - 1) * Gap);
-            buttons[i] = new Rect(x, buttonsTop, ButtonWidth, ButtonHeight);
-        }
-
-        return new NoticeLayout(header, title, body, extra, buttons);
+        var row = ButtonRowLayout.Compute(buttonLabels, measure, new Rect(inRect.x, buttonsTop, inRect.width, ButtonHeight), Gap, ButtonWidth);
+        return new NoticeLayout(header, title, body, extra, row.Buttons, row.Labels);
     }
 }
 
@@ -85,15 +80,17 @@ public abstract class Notice : Window
         var header = Header;
         var title = Title;
         var buttons = Buttons;
+        var font = Text.Font;
+        Text.Font = GameFont.Small;
         var layout = NoticeLayout.Compute(
             inRect,
             header is { height: > 0 } ? (float)header.width / header.height : null,
             !string.IsNullOrEmpty(title),
             ExtraContentHeight,
-            buttons.Count,
+            [.. buttons.Select(b => b.Label)],
+            label => Text.CalcSize(label).x,
             HeaderBleed);
 
-        var font = Text.Font;
         if (header != null) GUI.DrawTexture(layout.Header, header);
         if (!string.IsNullOrEmpty(title))
         {
@@ -105,7 +102,7 @@ public abstract class Notice : Window
         DrawBody(layout.Body);
         if (ExtraContentHeight > 0f) DoExtraContents(layout.Extra);
         for (var i = 0; i < buttons.Count; i++)
-            DrawButton(layout.Buttons[i], buttons[i]);
+            DrawButton(layout.Buttons[i], layout.Labels[i], buttons[i]);
         Text.Font = font;
     }
 
@@ -125,10 +122,10 @@ public abstract class Notice : Window
         Widgets.EndScrollView();
     }
 
-    private void DrawButton(Rect rect, NoticeButton button)
+    private void DrawButton(Rect rect, string label, NoticeButton button)
     {
         if (button.Destructive) GUI.color = new Color(1f, 0.3f, 0.35f);
-        var pressed = Widgets.ButtonText(rect, button.Label);
+        var pressed = Widgets.ButtonText(rect, label);
         GUI.color = Color.white;
         if (pressed) Press(button);
     }

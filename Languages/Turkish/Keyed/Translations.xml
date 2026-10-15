@@ -24,9 +24,22 @@ Mutlu hikaye anlatımları ve koloni hayatınızın başarılı geçmesini diler
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Özel (Gelişmiş)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Oturum açılması gerekiyor</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Oturum açma tamamlanmadı</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT oturum açma işlemini tamamlamadı. Tekrar oturum açmayı deneyin; yeni bir oturum açma işlemi yeni bir kod sağlar. Hata almaya devam ederseniz aşağıdaki ayrıntılar ChatGPT'nin ne yanıt verdiğini gösterir.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Giriş başarısız oldu</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan gerekiyor</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>ChatGPT planınız burada kullanılamaz</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>ChatGPT planınız bunu diğer uygulamalarda kullanmayı kapsamıyor; Go, Plus veya Pro gerekiyor. "Planları gör" seçeneği ChatGPT'nin plan sayfasını açar; planınız izin verdiğinde tekrar giriş yapın.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Planları gör</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Denetim tamamlanmadı</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Sunucuya ulaşılamadı veya doğrulama kabul edilmedi. Sunucunun girilen adreste çalıştığından ve gerekiyorsa anahtarın doğru olduğundan emin olun.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Kontrol başarısız oldu</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detaylar</RWAI_Details>
+    <RWAI_ShowDetails>Detayları göster</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Oturum açılmadı</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Oturum aç</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Yapay zeka sunucusu başlatılıyor...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Oturum açma tamamlanıyor...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(kullanımda)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ayarlanmadı</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Hazırla</RWAI_AccountSetUp>

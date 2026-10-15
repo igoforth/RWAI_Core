@@ -24,9 +24,22 @@
     <RWAI_ModelMini>ميني (2 جيجابايت)</RWAI_ModelMini>
     <RWAI_ModelCustom>مخصص (متقدم)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>يلزم تسجيل الدخول</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>لم تكتمل عملية تسجيل الدخول</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>لم يُكمل ChatGPT تسجيل الدخول. حاول تسجيل الدخول مرة أخرى؛ سيعطيك تسجيل الدخول الجديد رمزًا جديدًا. إذا استمر الفشل، فإن التفاصيل أدناه توضح ما أجاب به ChatGPT.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>فشل تسجيل الدخول</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>الخطة مطلوبة</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>لا يمكن استخدام خطة ChatGPT الخاصة بك هنا</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>خطة ChatGPT الخاصة بك لا تتضمن استخدامها في تطبيقات أخرى؛ يلزم استخدام خطة Go أو Plus أو Pro. يؤدي النقر على "عرض الخطط" إلى فتح صفحة خطط ChatGPT؛ يرجى تسجيل الدخول مجددًا بمجرد أن تسمح خطتك بذلك.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>عرض الخطط</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>لم ينتهِ الفحص</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>تعذر الوصول إلى الخادم أو لم يقبل الفحص. تأكد من أنه يعمل على العنوان المدخل وأن المفتاح صحيح، إذا كان يتطلب واحدًا.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>فشل التحقق</RWAI_CustomCheckFailed>
+    <RWAI_Details>التفاصيل</RWAI_Details>
+    <RWAI_ShowDetails>إظهار التفاصيل</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>لم يتم تسجيل الدخول</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>تسجيل الدخول</RWAI_AccountSignIn>
     <RWAI_AccountStarting>جاري بدء تشغيل خادم الذكاء الاصطناعي...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>جاري إكمال تسجيل الدخول...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(قيد الاستخدام)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>غير معيّن</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>إعداد</RWAI_AccountSetUp>

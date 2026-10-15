@@ -17,7 +17,11 @@ public static class ModelSizePicker
         ArgumentNullException.ThrowIfNull(tiers);
         ArgumentNullException.ThrowIfNull(onPick);
 
-        if (!listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), ModelTiers.NameOf(tiers, current), 0.8f, TextAnchor.MiddleLeft))
+        var full = listing.ColumnWidth;
+        listing.ColumnWidth = full - SettingsRowLayout.InfoColumn;
+        var pressed = listing.ButtonTextLabeledPct("RWAI_ModelSize".Translate(), ModelTiers.NameOf(tiers, current), 0.8f, TextAnchor.MiddleLeft);
+        listing.ColumnWidth = full;
+        if (!pressed)
             return;
 
         List<FloatMenuOption> options = [];

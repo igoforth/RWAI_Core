@@ -24,9 +24,22 @@ God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_ModelMini>Mini (2 GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Brugerdefineret (Avanceret)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Login kræves</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Login blev ikke fuldført</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT gennemførte ikke loginnet. Prøv at logge ind igen; et nyt login giver en ny kode. Hvis det fortsat mislykkes, viser oplysningerne nedenfor, hvad ChatGPT svarede.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Log ind mislykkedes</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Plan påkrævet</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Din ChatGPT-abonnementstype kan ikke bruges her</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Din ChatGPT-abonnementstype inkluderer ikke brug i andre apps; Go, Plus eller Pro kræves. "Se abonnementer" åbner ChatGPTs abonnementsside; log ind igen, når abonnementet tillader det.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Se planer</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Tjekket blev ikke fuldført</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Serveren kunne ikke nås, eller den accepterede ikke kontrollen. Sørg for, at den kører på den indtastede adresse, og at nøglen, hvis den kræver en, er korrekt.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Kontrol mislykkedes</RWAI_CustomCheckFailed>
+    <RWAI_Details>Detaljer</RWAI_Details>
+    <RWAI_ShowDetails>Vis detaljer</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Ikke logget ind</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Log ind</RWAI_AccountSignIn>
     <RWAI_AccountStarting>Starter AI-serveren...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Færdiggør Log ind...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(i brug)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ikke konfigureret</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Opsætning</RWAI_AccountSetUp>

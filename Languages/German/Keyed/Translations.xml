@@ -24,9 +24,22 @@ Viel Spaß beim Erzählen deiner Geschichten und möge deine Kolonie gedeihen!</
     <RWAI_ModelMini>Mini (2GB)</RWAI_ModelMini>
     <RWAI_ModelCustom>Benutzerdefiniert (Erweitert)</RWAI_ModelCustom>
     <RWAI_SignInNeeded>Anmeldung erforderlich</RWAI_SignInNeeded>
+    <RWAI_SignInFailedTitle>Anmeldung wurde nicht abgeschlossen</RWAI_SignInFailedTitle>
+    <RWAI_SignInFailedReason>ChatGPT hat die Anmeldung nicht abgeschlossen. Versuche erneut, dich anzumelden; eine neue Anmeldung erzeugt einen neuen Code. Wenn es weiterhin fehlschlägt, geben die unten stehenden Details an, was ChatGPT geantwortet hat.</RWAI_SignInFailedReason>
+    <RWAI_AccountSignInFailed>Anmeldung fehlgeschlagen</RWAI_AccountSignInFailed>
+    <RWAI_AccountPlanNeeded>Bauplan erforderlich</RWAI_AccountPlanNeeded>
+    <RWAI_PlanNeededTitle>Dein ChatGPT-Abonnement kann hier nicht verwendet werden.</RWAI_PlanNeededTitle>
+    <RWAI_PlanNeededReason>Dein ChatGPT-Abonnement umfasst die Nutzung in anderen Apps nicht; Go, Plus oder Pro wird benötigt. "Abos anzeigen" öffnet die Abo-Seite von ChatGPT; melde dich erneut an, sobald das Abonnement es zulässt.</RWAI_PlanNeededReason>
+    <RWAI_SeePlans>Pläne ansehen</RWAI_SeePlans>
+    <RWAI_CheckFailedTitle>Prüfung wurde nicht abgeschlossen</RWAI_CheckFailedTitle>
+    <RWAI_CheckFailedReason>Der Server konnte nicht erreicht werden oder hat die Überprüfung nicht akzeptiert. Stelle sicher, dass er unter der eingegebenen Adresse läuft und dass der Schlüssel, falls einer benötigt wird, korrekt ist.</RWAI_CheckFailedReason>
+    <RWAI_CustomCheckFailed>Prüfung fehlgeschlagen</RWAI_CustomCheckFailed>
+    <RWAI_Details>Details</RWAI_Details>
+    <RWAI_ShowDetails>Details anzeigen</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Nicht angemeldet</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Anmelden</RWAI_AccountSignIn>
     <RWAI_AccountStarting>KI-Server wird gestartet...</RWAI_AccountStarting>
+    <RWAI_AccountFinishing>Anmeldung wird abgeschlossen...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(in Benutzung)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Nicht eingerichtet</RWAI_AccountNotSetUp>
     <RWAI_AccountSetUp>Einrichten</RWAI_AccountSetUp>
