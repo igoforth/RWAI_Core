@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Tests of the companion's pure parts: paging, the trace filter mapping and the status shape. The companion
+         references the mod, so the game assemblies are resolved like AICore.Tests does. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <DefineConstants>$(DefineConstants);DEVLOG</DefineConstants>
+        <RootNamespace>AICore.Bridge.Tests</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+        <PackageReference Include="Meziantou.Analyzer" Version="2.0.302" PrivateAssets="all" />
+        <PackageReference Include="RimBridgeServer.Sdk" Version="2.3.0" />
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Bridge\RWAI.Bridge.csproj" />
+        <ProjectReference Include="..\Core\RWAI.Core.csproj" />
+        <ProjectReference Include="..\Source\AICore.csproj" />
+    </ItemGroup>
+
+    <!-- RimBridgeServer.Sdk 2.3.0 (the bridge version in use) is not on nuget.org, which has 2.0.0 only: it comes from a
+         local feed packed from the RimBridgeServer clone (`dotnet pack Source/RimBridgeServer.Sdk -c Release -o .nuget-local`),
+         RIMBRIDGE_SDK_FEED or the clone's .nuget-local beside this superproject's parent. -->
+    <PropertyGroup>
+        <RimBridgeSdkFeed Condition="'$(RimBridgeSdkFeed)' == '' and '$(RIMBRIDGE_SDK_FEED)' != ''">$(RIMBRIDGE_SDK_FEED)</RimBridgeSdkFeed>
+        <RimBridgeSdkFeed Condition="'$(RimBridgeSdkFeed)' == ''">$(HOME)/.local/src/RimBridgeServer/.nuget-local</RimBridgeSdkFeed>
+        <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(RimBridgeSdkFeed)</RestoreAdditionalProjectSources>
+    </PropertyGroup>
+
+    <ItemGroup Label="Game">
+        <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldAssemblyDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="UnityStubs"><HintPath>$(RimWorldAssemblyDir)/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+        <AssemblyMetadata Include="RimWorldAssemblyDir" Value="$(RimWorldAssemblyDir)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="Xunit" />
+    </ItemGroup>
+
+</Project>

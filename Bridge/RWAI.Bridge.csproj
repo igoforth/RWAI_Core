@@ -1,0 +1,96 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The RimBridgeServer companion: [Tool] methods an agent calls through the bridge to read what RWAILib does
+         and to drive it. Compiled against the mod and the library, deployed as a loose DLL under the game root's
+         BridgeTools/RWAI/ (never inside the mod folder, never in the Workshop zip: it declares no ModShip item). -->
+    <PropertyGroup>
+        <RimWorldVersion>1.7</RimWorldVersion>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+
+        <Product>$(ModName)</Product>
+        <AssemblyName>RWAI.Bridge</AssemblyName>
+        <RootNamespace>AICore.Bridge</RootNamespace>
+        <Company>Trojan</Company>
+        <Authors>Ian Goforth</Authors>
+        <Copyright>Copyright Ian Goforth</Copyright>
+        <Version>$(ModVersion)</Version>
+        <RepositoryUrl>$(Repository)</RepositoryUrl>
+
+        <AnalysisLevel>latest</AnalysisLevel>
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <WarningsAsErrors>nullable</WarningsAsErrors>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <Deterministic>true</Deterministic>
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <Optimize>true</Optimize>
+        <DebugType>none</DebugType>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <DefineConstants>TRACE;DEBUG;DEVLOG</DefineConstants>
+        <Optimize>false</Optimize>
+        <DebugType>portable</DebugType>
+    </PropertyGroup>
+
+    <!-- RimBridgeServer.Sdk 2.3.0 (the bridge version in use) is not on nuget.org, which has 2.0.0 only: it comes from a
+         local feed packed from the RimBridgeServer clone (`dotnet pack Source/RimBridgeServer.Sdk -c Release -o .nuget-local`),
+         RIMBRIDGE_SDK_FEED or the clone's .nuget-local beside this superproject's parent. -->
+    <PropertyGroup>
+        <RimBridgeSdkFeed Condition="'$(RimBridgeSdkFeed)' == '' and '$(RIMBRIDGE_SDK_FEED)' != ''">$(RIMBRIDGE_SDK_FEED)</RimBridgeSdkFeed>
+        <RimBridgeSdkFeed Condition="'$(RimBridgeSdkFeed)' == ''">$(HOME)/.local/src/RimBridgeServer/.nuget-local</RimBridgeSdkFeed>
+        <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(RimBridgeSdkFeed)</RestoreAdditionalProjectSources>
+    </PropertyGroup>
+
+    <ItemGroup Label="Game">
+        <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldAssemblyDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+        <Reference Include="UnityStubs"><HintPath>$(RimWorldAssemblyDir)/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+        <!-- Reference assemblies of the game for a machine without it (CI); Directory.Build.targets falls back to its path. Nothing from it ships. -->
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.*-*" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
+    </ItemGroup>
+
+    <ItemGroup Label="Runtime">
+        <!-- The bridge binds every companion to the SDK copy it ships, so the package is compile-time only. -->
+        <PackageReference Include="RimBridgeServer.Sdk" Version="2.3.0" ExcludeAssets="runtime" />
+        <!-- The bridge ships Newtonsoft.Json 13.0.4 and loads it before any companion; the MCP endpoint serializes tool
+             results with it, as the bridge's own GABP replies do. -->
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" ExcludeAssets="runtime" PrivateAssets="all" />
+        <!-- The mod and the library are loaded by the game before the bridge loads this companion. -->
+        <ProjectReference Include="..\Core\RWAI.Core.csproj" ExcludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all" />
+        <ProjectReference Include="..\Source\AICore.csproj" ExcludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Label="Development">
+        <PackageReference Include="Meziantou.Analyzer" Version="2.0.302" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="RWAI.Bridge.Tests" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="BridgePaging.cs" />
+        <Compile Include="McpEndpoint.cs" />
+        <Compile Include="McpHttpWire.cs" />
+        <Compile Include="McpProtocol.cs" />
+        <Compile Include="McpServer.cs" />
+        <Compile Include="McpTools.cs" />
+        <Compile Include="PawnLookup.cs" />
+        <Compile Include="RuntimeReport.cs" />
+        <Compile Include="RwaiBridgeTools.cs" />
+        <Compile Include="TraceQuery.cs" />
+    </ItemGroup>
+
+</Project>
