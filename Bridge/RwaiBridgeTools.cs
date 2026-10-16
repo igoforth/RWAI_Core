@@ -27,6 +27,7 @@ public sealed class RwaiBridgeTools
         var ring = DevLog.Enable();
         return Reply.Ok([
             .. report.ToPayload(),
+            new KeyValuePair<string, object?>("pid", Environment.ProcessId),
             new KeyValuePair<string, object?>("jobs", new { queued = board.Queued.Count, inFlight = board.InFlight is null ? 0 : 1, finished = board.History.Count }),
             new KeyValuePair<string, object?>("feed", new { head = ring.Head, capacity = ring.Capacity, dropped = ring.Dropped, tick = DevLog.Tick }),
             new KeyValuePair<string, object?>("ledger", AICoreMod.Ledger?.Session is { } session
@@ -195,6 +196,17 @@ public sealed class RwaiBridgeTools
     {
         AICoreMod.Client.Cancel(jobId);
         return Reply.Ok(("jobId", jobId));
+    }
+
+    [Tool("rwai/restart_game",
+        Description = "Restarts RimWorld the way its mod list does after a change (GenCommandLine.Restart): the game quits, stopping the AI server on the way, and relaunches with the same command line, which loads changed mod assemblies. Unsaved progress is lost, so save first when it matters. The endpoint goes away and comes back with the new process; poll rwai/get_runtime_status until it answers with a different pid.",
+        ResultDescription = "pid, the process that is about to exit.",
+        Tags = ["rwai"])]
+    public static object RestartGame()
+    {
+        // a second from now, so this reply leaves before the quit tears the endpoint down
+        _ = Task.Delay(TimeSpan.FromSeconds(1)).ContinueWith(_ => GameThread.Perform(GenCommandLine.Restart), TaskScheduler.Default);
+        return Reply.Ok(("pid", Environment.ProcessId));
     }
 
     [Tool("rwai/list_actions",
