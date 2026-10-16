@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Voer het adres in op de onderstaande Runtime-kaart.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Kon {0} niet bereiken</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Niet geïnstalleerd</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Hoe te installeren</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Geïnstalleerd, niet aangemeld. Voer claude uit in een terminal en meld u aan.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Geïnstalleerd op deze computer, maar de sandbox van Steam kan het niet uitvoeren</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Ingelogd met je Claude-abonnement, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Ingelogd met een API-sleutel; verzoeken worden gefactureerd aan dat account</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Server Online</RWAI_Online>
     <RWAI_Busy>AI-server bezig</RWAI_Busy>
     <RWAI_DownloadOf>van {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Herinneringen worden gesorteerd terwijl bewoners slapen en kunst wordt beschreve
 
 {2} kan deze voorwaarden wijzigen. Wanneer RimWorldAI zich aanpast aan een wijziging, wordt deze melding opnieuw weergegeven voordat je abonnement wordt gebruikt.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Aanmelden gebruikt de eigen pagina van OpenAI in je browser. Je gebruik valt onder de 'Sign in with ChatGPT Terms' en de ChatGPT-voorwaarden van OpenAI; het gebruik wordt weergegeven onder Instellingen &gt; Gebruik op chatgpt.com, waar je ook een limiet voor deze app kunt instellen of de verbinding kunt verbreken. RimWorldAI bewaart het aanmeldtoken alleen in de RWAI-map op deze computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI voert het Claude Code-programma uit dat je zelf hebt geïnstalleerd en waarbij je bent aangemeld; het leest of bewaart nooit je Claude-inloggegevens. Je gebruik valt onder de Consumer Terms en het Usage Policy van Anthropic. De voorwaarden van Anthropic stellen je in staat om je af te melden voor het trainen op je gesprekken in je Claude-instellingen. Elk verzoek is één beurt die telt voor de limieten van je abonnement, die /usage in Claude Code toont.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI voert het Claude Code-programma uit dat u zelf hebt geïnstalleerd en waarbij u bent aangemeld; het leest of slaat uw Claude-inloggegevens nooit op en stuurt zelf niets naar Anthropic. Uw gebruik valt onder de voorwaarden van Anthropic voor uw abonnement (de Consumentenvoorwaarden voor Pro en Max, de Commerciële voorwaarden voor Team en Enterprise) en het Gebruiksbeleid. Met de voorwaarden van Anthropic kunt u zich in uw Claude-instellingen afmelden voor training op uw gesprekken. Elk verzoek is één beurt die meetelt voor de limieten van uw abonnement of, bij Max- en Team-abonnementen, voor de inbegrepen maandelijkse API-credits; Anthropic geeft aan dit met een kennisgeving te kunnen wijzigen. /usage in Claude Code toont uw limieten. Als Claude Code in plaats daarvan is ingelogd met een API-sleutel, worden verzoeken aan dat account gefactureerd.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Doorgaan met ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start de AI-server en meld u hier aan.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>De AI-server is niet actief.</RWAI_ProviderServerNotRunning>

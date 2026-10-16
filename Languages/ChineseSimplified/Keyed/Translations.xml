@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>请在下方 Runtime 卡片上输入地址。</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>无法连接至{0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}，{1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>未安装</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>如何安装</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>已安装，未登录。请在终端中运行 claude 并登录。</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>已安装在此电脑上，但 Steam 的沙盒无法运行它</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>已使用您的 Claude 方案登录，{0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>已使用 API 密钥登录；费用将由该账户结算</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code，{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI 服务器在线</RWAI_Online>
     <RWAI_Busy>AI服务器繁忙</RWAI_Busy>
     <RWAI_DownloadOf>共 {0} 个</RWAI_DownloadOf>
@@ -117,7 +124,7 @@
 
 {2} 可能会变更这些条款。当 RimWorldAI 适应新的变更时，会在再次使用您的订阅计划前重新显示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登录将在浏览器中转至 OpenAI 的官方页面。您的使用受 OpenAI 的“通过 ChatGPT 登录条款”及 ChatGPT 条款约束；使用情况将显示在 chatgpt.com 的“设置 &gt; 使用量”下，您也可以在该处为本应用设置额度上限或断开连接。RimWorldAI 仅将登录令牌保存在此电脑的 RWAI 文件夹中。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的是您自行安装并登录的 Claude Code 程序；它绝不会读取或存储您的 Claude 凭据。您的使用受 Anthropic 的《消费者条款》和《使用政策》约束。Anthropic 的条款允许您在 Claude 设置中选择不将您的对话用于模型训练。每次请求都会占用您套餐配额中的一次对话次数，您可以在 Claude Code 中输入 /usage 查看额度。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的是您自行安装并登录的 Claude Code 程序；它绝不会读取或存储您的 Claude 凭据，其自身也不会向 Anthropic 发送任何内容。您的使用受您订阅计划对应的 Anthropic 条款（Pro 和 Max 计划适用消费者条款，Team 和 Enterprise 计划适用商业条款）及其使用政策约束。Anthropic 的条款允许您在 Claude 设置中选择不提供对话用于训练。每次请求都会消耗您计划限额中的一次对话数，或者在 Max 和 Team 计划中消耗其包含的每月 API 额度；Anthropic 表示可能会在通知后对此进行变更。在 Claude Code 中输入 /usage 可查看您的限额。如果 Claude Code 是使用 API 密钥登录的，则请求费用将计入该账户。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 继续</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>请先启动 AI 服务器，然后在此处登录。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI 服务器未运行。</RWAI_ProviderServerNotRunning>

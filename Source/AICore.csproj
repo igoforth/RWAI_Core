@@ -118,6 +118,7 @@
         <Compile Include="UI\AccountsRow.cs" />
         <Compile Include="UI\ButtonRow.cs" />
         <Compile Include="UI\ChatGptAccount.cs" />
+        <Compile Include="UI\ClaudeCodeAccount.cs" />
         <Compile Include="UI\CustomServerSetup.cs" />
         <Compile Include="UI\ProviderNotice.cs" />
         <Compile Include="UI\RuntimeCard.cs" />

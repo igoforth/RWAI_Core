@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Adja meg a lenti Runtime kártyán található címet.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Nem sikerült elérni a következőt: {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Nincs telepítve</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Hogyan kell telepíteni</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Telepítve, nincs bejelentkezve. Futtasd a claude parancsot egy terminálban, és jelentkezz be.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Telepítve van ezen a számítógépen, de a Steam homokozója nem tudja futtatni</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Bejelentkezve a(z) {0} Claude-csomagoddal</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Bejelentkezve egy API-kulccsal; a kérések arra a fiókra lesznek kiszámlázva</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI szerver online</RWAI_Online>
     <RWAI_Busy>AI szerver foglalt</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a műalkotás
 
 {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmazkodik egy változáshoz, ismét megjeleníti ezt a figyelmeztetést, mielőtt használná a csomagodat.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>A bejelentkezés az OpenAI saját oldalát használja a böngésződben. A használatra az OpenAI Sign in with ChatGPT feltételei és a ChatGPT feltételei vonatkoznak; a használat a chatgpt.com Beállítások &gt; Használat menüpontjában látható, ahol korlátot is beállíthatsz ehhez az alkalmazáshoz, vagy lecsatlakoztathatod azt. A RimWorldAI a bejelentkezési tokent csak a számítógépen található RWAI mappában őrzi meg.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>A RimWorldAI az általad telepített és bejelentkezett Claude Code programot futtatja; soha nem olvassa el és nem tárolja a Claude hitelesítési adataidat. A használatodra az Anthropic Fogyasztói Feltételei és Használati Szabályzata vonatkozik. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaidban leiratkozz a beszélgetéseid tanítási célú felhasználásáról. Minden egyes kérés egy fordulónak számít a csomagod korlátai szempontjából, amelyeket a Claude Code-ban a /usage paranccsal tekinthetsz meg.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>A RimWorldAI a telepített és bejelentkezett Claude Code programot futtatja; soha nem olvassa el vagy tárolja a Claude hitelesítési adatait, és maga semmit nem küld az Anthropicnak. A használatra az Anthropic csomagodra vonatkozó feltételei (Pro és Max esetén a Fogyasztói feltételek, Team és Enterprise esetén a Kereskedelmi feltételek) és a Használati szabályzata érvényesek. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaiban leiratkozz a beszélgetéseid tanítási célú felhasználásáról. Minden kérés egy körnek számít a csomagod korlátaiból, vagy Max és Team csomagok esetén a benne foglalt havi API-keretből; az Anthropic fenntartja a jogot, hogy ezt előzetes értesítéssel módosítsa. A Claude Code-ban a /usage parancs megmutatja a korlátaidat. Ha a Claude Code ehelyett API-kulccsal van bejelentkeztetve, a kérések az adott fióknak kerülnek kiszámlázásra.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Folytatás a ChatGPT-vel</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Indítsa el az AI szervert, majd jelentkezzen be itt.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Az AI-szerver nem fut.</RWAI_ProviderServerNotRunning>

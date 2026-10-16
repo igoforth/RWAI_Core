@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Indtast adressen på Runtime-kortet nedenfor.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Kunne ikke nå {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Ikke installeret</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Sådan installerer du</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Installeret, ikke logget ind. Kør claude i en terminal og log ind.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Installeret på denne computer, men Steams sandkasse kan ikke køre det</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Logget ind med din Claude-abonnementstype, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Logget ind med en API-nøgle; anmodninger faktureres til den konto</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI-server online</RWAI_Online>
     <RWAI_Busy>AI-serveren er optaget.</RWAI_Busy>
     <RWAI_DownloadOf>af {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den
 
 {2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser det denne meddelelse igen, før dit abonnement tages i brug.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Log ind bruger OpenAI's egen side i din browser. Din brug er dækket af OpenAI's vilkår for Log ind med ChatGPT samt ChatGPT-vilkårene; forbrug vises under Indstillinger &gt; Forbrug på chatgpt.com, hvor du også kan angive et loft for denne app eller afbryde forbindelsen. RimWorldAI gemmer kun din login-token i RWAI-mappen på denne computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI kører Claude Code-programmet, du selv har installeret og logget ind på; det læser eller gemmer aldrig dine Claude-adgangsoplysninger. Din brug er dækket af Anthropics forbrugervilkår og anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning er én tur mod din plans grænser, som visest af /usage i Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI kører det Claude Code-program, du selv har installeret og logget ind på; det læser eller gemmer aldrig dine Claude-legitimationsoplysninger og sender intet til Anthropic i sig selv. Din brug er dækket af Anthropics vilkår for dit abonnement (forbrugervilkårene på Pro og Max, de kommercielle vilkår på Team og Enterprise) samt dets anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning tæller som én tur i forhold til dit abonnements grænser eller, på Max- og Team-abonnementer, de månedlige API-kreditter, de indeholder; Anthropic oplyser, at de kan ændre dette med varsel. /usage i Claude Code viser dine grænser. Hvis Claude Code i stedet er logget ind med en API-nøgle, faktureres anmodninger til den pågældende konto.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsæt med ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start AI-serveren, og log ind her.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI-serveren kører ikke.</RWAI_ProviderServerNotRunning>

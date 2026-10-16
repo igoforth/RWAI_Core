@@ -92,9 +92,15 @@ public class ServerProcessTests
         Assert.Equal("chatgpt", ModelProviders.WireName(ModelProvider.ChatGpt));
         Assert.Equal("claude_cli", ModelProviders.WireName(ModelProvider.ClaudeCode));
         Assert.Equal("custom", ModelProviders.WireName(ModelProvider.CustomServer));
-        Assert.Equal([ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.CustomServer], ModelProviders.Offered);
+        Assert.Equal([ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.ClaudeCode, ModelProvider.CustomServer], ModelProviders.Offered);
         var (_, custom) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.CustomServer, "qwen-local"));
         Assert.Contains("--provider custom --provider-model qwen-local", custom, StringComparison.Ordinal);
+        // Claude Code is a program on the player's machine: no model file, the alias travels as the provider model
+        var (_, claude) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.ClaudeCode, "sonnet"));
+        Assert.Contains("--provider claude_cli --provider-model sonnet", claude, StringComparison.Ordinal);
+        Assert.DoesNotContain("--model ", claude, StringComparison.Ordinal);
+        var (_, claudeDefault) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.ClaudeCode, null));
+        Assert.Contains("--provider claude_cli --rpc", claudeDefault, StringComparison.Ordinal);
         Assert.True(new ProviderChoice(ModelProvider.ChatGpt, null).Hosted);
         Assert.False(ProviderChoice.LocalModel.Hosted);
     }

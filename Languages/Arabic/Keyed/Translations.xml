@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>أدخل العنوان الموجود على بطاقة وقت التشغيل (Runtime) أدناه.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>التعذر في الوصول إلى {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}، {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>غير مثبت</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>كيفية التثبيت</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>مثبت، لكن لم يتم تسجيل الدخول. قم بتشغيل claude في موجه الأوامر (terminal) وسجل الدخول.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>مثبّت على هذا الكمبيوتر، ولكن بيئة معزول Steam لا يمكنها تشغيله</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>تم تسجيل الدخول باستخدام خطة Claude الخاصة بك، {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>تم تسجيل الدخول باستخدام مفتاح API؛ تتم فواتير الطلبات لحساب هذا المفتاح</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>كود كلود، {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>الخادم الذكي على الإنترنت</RWAI_Online>
     <RWAI_Busy>خادم الذكاء الاصطناعي مشغول</RWAI_Busy>
     <RWAI_DownloadOf>من {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@
 
 يمكن لـ {2} تغيير هذه الشروط. عندما يتكيف RimWorldAI مع أي تغيير، فإنه يعرض هذا الإشعار مرة أخرى قبل استخدام خطتك.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>تستعين عملية تسجيل الدخول بصفحة OpenAI الخاصة في متصفحك. يرجع استخدامك لشروط تسجيل الدخول عبر ChatGPT وشروط ChatGPT الخاضعة لـ OpenAI؛ وتظهر نسبة الاستخدام ضمن الإعدادات &gt; الاستخدام على chatgpt.com، حيث يمكنك أيضًا وضع حد أقصى لهذا التطبيق أو فصله. يحتفظ RimWorldAI برمز تسجيل الدخول فقط في مجلد RWAI على هذا الكمبيوتر.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل برنامج Claude Code الذي قمت بتثبيته وتسجيل الدخول إليه بنفسك؛ وهو لا يقرأ أو يخزن بيانات اعتماد Claude الخاصة بك مطلقًا. استخدامك مغطى بشروط المستهلك وسياسة الاستخدام الخاصة بـ Anthropic. تتيح لك شروط Anthropic إلغاء الاشتراك من تدريب النموذج على محادثاتك من خلال إعدادات Claude الخاصة بك. كل طلب يمثل دورة واحدة تحسب من حدود خطتك، والتي يعرضها الأمر /usage في Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل برنامج Claude Code الذي قمت بتثبيته وتسجيل الدخول إليه بنفسك؛ وهو لا يقرأ أو يخزن أبدًا بيانات اعتماد Claude الخاصة بك ولا يررسل أي شيء إلى Anthropic نفسه. يتم تغطية استخدامك بشروط Anthropic الخاصة بخطتك (الشروط الاستهلاكية في Pro وMax، والشروط التجارية في Team وEnterprise) وسياسة الاستخدام الخاصة بها. تسمح لك شروط Anthropic بإلغاء الاشتراك في التدريب على محادثاتك في إعدادات Claude الخاصة بك. كل طلب عبارة عن دورة واحدة مقابل حدود خطتك أو، في خطط Max وTeam، رصيد API الشهري الذي تتضمنه؛ تقول Anthropic إنها قد تغير هذا بإشعار. يعرض /usage في Claude Code حدودك. إذا تم تسجيل الدخول إلى Claude Code باستخدام مفتاح API بدلاً من ذلك، فيتم تجميع الطلبات إلى هذا الحساب.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>المتابعة باستخدام ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>قم بتشغيل خادم الذكاء الاصطناعي، ثم قم بتسجيل الدخول هنا.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>خادم الذكاء الاصطناعي لا يعمل.</RWAI_ProviderServerNotRunning>

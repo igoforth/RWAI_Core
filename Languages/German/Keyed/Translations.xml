@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Geben Sie die Adresse auf der Runtime-Karte unten ein.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>{0} konnte nicht erreicht werden</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Nicht installiert</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Wie zu installieren</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Installiert, nicht angemeldet. Führe „claude“ in einem Terminal aus und melde dich an.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Auf diesem Computer installiert, aber Steams Sandbox kann es nicht ausführen</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Angemeldet mit deinem Claude-Abonnement, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Mit einem API-Schlüssel angemeldet; Anfragen werden diesem Konto in Rechnung gestellt</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>KI-Server Online</RWAI_Online>
     <RWAI_Busy>KI-Server beschäftigt</RWAI_Busy>
     <RWAI_DownloadOf>von {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird b
 
 {2} kann diese Bedingungen ändern. Wenn sich RimWorldAI an eine Änderung anpasst, wird dieser Hinweis erneut angezeigt, bevor Ihr Tarif genutzt wird.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Die Anmeldung erfolgt über die eigene Seite von OpenAI in Ihrem Browser. Ihre Nutzung unterliegt den Nutzungsbedingungen für "Mit ChatGPT anmelden" von OpenAI sowie den ChatGPT-Bedingungen. Die Nutzung wird unter Einstellungen &gt; Nutzung auf chatgpt.com angezeigt, wo Sie auch ein Limit für diese App festlegen oder sie trennen können. RimWorldAI speichert das Anmeldetoken nur im RWAI-Ordner auf diesem Computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI führt das Claude Code-Programm aus, das Sie selbst installiert und bei dem Sie sich angemeldet haben; Ihre Claude-Anmeldedaten werden niemals gelesen oder gespeichert. Ihre Nutzung unterliegt den Verbraucherbedingungen und der Nutzungsrichtlinie von Anthropic. Die Nutzungsbedingungen von Anthropic erlauben es Ihnen, das Training mit Ihren Gesprächen in Ihren Claude-Einstellungen zu deaktivieren. Jede Anfrage entspricht einem Zug im Rahmen der Limits Ihres Tarifs, die über /usage in Claude Code angezeigt werden.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI führt das Claude Code-Programm aus, das Sie selbst installiert und bei dem Sie sich angemeldet haben; es liest oder speichert Ihre Claude-Anmeldedaten niemals und sendet selbst nichts an Anthropic. Ihre Nutzung unterliegt den Bestimmungen von Anthropic für Ihren Tarif (den Verbraucherbestimmungen bei Pro und Max, den kommerziellen Bestimmungen bei Team und Enterprise) sowie den Nutzungsrichtlinien. Die Bestimmungen von Anthropic erlauben es Ihnen, dem Training mit Ihren Unterhaltungen in Ihren Claude-Einstellungen zu widersprechen. Jede Anfrage entspricht einem Zug im Rahmen der Limits Ihres Tarifs oder – bei den Tarifen Max und Team – den darin enthaltenen monatlichen API-Guthaben; Anthropic gibt an, dies mit Vorankündigung ändern zu können. /usage in Claude Code zeigt Ihre Limits an. Wenn Claude Code Stattdessen mit einem API-Schlüssel angemeldet ist, werden Anfragen diesem Konto in Rechnung gestellt.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Mit ChatGPT fortfahren</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Starte den KI-Server und melde dich dann hier an.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Der KI-Server läuft nicht.</RWAI_ProviderServerNotRunning>

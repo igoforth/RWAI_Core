@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Zadejte adresu na níže uvedené kartě Runtime.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Nelze se spojit s {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Není nainstalováno</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Jak nainstalovat</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Nainstalováno, nepřihlášeno. Spusťte claude v terminálu a přihlaste se.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Nainstalováno v tomto počítači, ale sandbox služby Steam tuto aplikaci nemůže spustit</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Přihlášeno pomocí vašeho plánu Claude, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Přihlášeno pomocí klíče API; žádosti jsou účtovány tomuto účtu</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Server AI online</RWAI_Online>
     <RWAI_Busy>Server AI je zaneprázdněn</RWAI_Busy>
     <RWAI_DownloadOf>z {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Vzpomínky se třídí, zatímco osadníci spí, a umění se popisuje, když ho
 
 Služba {2} může tyto podmínky změnit. Jakmile se RimWorldAI změně přizpůsobí, zobrazí toto upozornění znovu, než váš plán použije.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští program Claude Code, který jste sami nainstalovali a přihlásili se do něj; nikdy nečte ani neukládá vaše přihlašovací údaje k účtu Claude. Vaše používání se řídí Uživatelskými podmínkami a Zásadami používání společnosti Anthropic. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování na vašich konverzacích v nastavení účtu Claude. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu, které zobrazí příkaz /usage v Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>Mod RimWorldAI spouští program Claude Code, který jste sami nainstalovali a do kterého jste se přihlásili; nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě neposílá společnosti Anthropic nic. Vaše používání se řídí podmínkami společnosti Anthropic pro váš tarif (Podmínky pro spotřebitele u tarifů Pro a Max, Obchodní podmínky u tarifů Team a Enterprise) a jejími Zásadami používání. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování na vašich konverzacích v nastavení Clouda. Každý požadavek představuje jedno kolo v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, měsíčních kreditů API, které obsahují; Anthropic uvádí, že toto může po upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. Pokud je Claude Code místo toho přihlášen pomocí klíče API, jsou požadavky účtovány na tento účet.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Spusťte AI server a poté se zde přihlaste.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI server neběží.</RWAI_ProviderServerNotRunning>

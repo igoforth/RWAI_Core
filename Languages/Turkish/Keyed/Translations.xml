@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Aşağıdaki Runtime kartında yer alan adresi girin.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>{0} konumuna ulaşılamadı</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Yüklü değil</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Nasıl kurulur</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Yüklendi, oturum açılmadı. Bir terminalde claude çalıştırın ve oturum açın.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Bu bilgisayarda yüklü, ancak Steam'in korumalı alanı (sandbox) bunu çalıştıramıyor</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Claude planınız olan {0} ile oturum açıldı</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Bir API anahtarıyla oturum açıldı; istekler bu hesaba faturalandırılır</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online>
     <RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Hafızalar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları a�
 
 {2} bu şartları değiştirebilir. RimWorldAI bir değişikliğe uyum sağladığında, planınızı kullanmadan önce bu bildirimi tekrar gösterir.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Oturum açma işlemi, tarayıcınızda OpenAI'ın kendi sayfasını kullanır. Kullanımınız OpenAI'ın ChatGPT ile Oturum Açma Şartları ve ChatGPT şartlarına tabidir; kullanım chatgpt.com adresinde Ayarlar &gt; Kullanım altında görünür, burada ayrıca bu uygulama için bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. RimWorldAI, oturum açma belirtecini yalnızca bu bilgisayardaki RWAI klasöründe tutar.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI, kurduğunuz ve bizzat giriş yaptığınız Claude Code programını çalıştırır; Claude kimlik bilgilerinizi asla okumaz veya saklamaz. Kullanımınız Anthropic'in Tüketici Şartları ve Kullanım İlkesi kapsamındadır. Anthropic'in şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza olanak tanır. Her istek, planınızın limitlerine karşı bir tur sayılır ve bu limitler Claude Code içindeki /usage komutu ile gösterilir.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI, kurduğunuz ve bizzat giriş yaptığınız Claude Code programını çalıştırır; Claude kimlik bilgilerinizi asla okumaz veya saklamaz ve Anthropic'in kendisine hiçbir şey göndermez. Kullanımınız, planınız için geçerli olan Anthropic şartlarına (Pro ve Max'te Tüketici Şartları, Team ve Enterprise'da Ticari Şartlar) ve Kullanım Politikasına tabidir. Anthropic'in şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza olanak tanır. Her istek, planınızın limitlerine karşı bir hak veya Max ve Team planlarında dahil edilen aylık API kredilerini harcar; Anthropic bunu bildirimde bulunarak değiştirebileceğini belirtmektedir. Claude Code'daki /usage komutu limitlerinizi gösterir. Claude Code'a bunun yerine bir API anahtarı ile giriş yapılmışsa, istekler o hesaba faturalandırılır.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPT ile devam et</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Yapay zeka sunucusunu başlatın, ardından buradan giriş yapın.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Yapay zeka sunucusu çalışmıyor.</RWAI_ProviderServerNotRunning>

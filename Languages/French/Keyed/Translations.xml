@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Saisissez l'adresse figurant sur la carte Runtime ci-dessous.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Impossible d'atteindre {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Non installé</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Comment installer</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Installé, non connecté. Exécutez claude dans un terminal et connectez-vous.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Installé sur cet ordinateur, mais le bac à sable de Steam ne peut pas l'exécuter</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Connecté avec votre forfait Claude, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Connecté avec une clé API ; les requêtes sont facturées sur ce compte</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Serveur IA en ligne</RWAI_Online>
     <RWAI_Busy>Serveur AI occupé</RWAI_Busy>
     <RWAI_DownloadOf>de {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Les souvenirs sont triés pendant que les colons dorment et les œuvres d'art so
 
 {2} peut modifier ces conditions. Lorsque RimWorldAI s'adapte à un changement, il affiche à nouveau cet avis avant d'utiliser votre forfait.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>La connexion utilise la propre page d'OpenAI dans votre navigateur. Votre utilisation est régie par les conditions de connexion avec ChatGPT d'OpenAI et les conditions de ChatGPT ; l'utilisation apparaît sous Paramètres &gt; Utilisation sur chatgpt.com, où vous pouvez également définir une limite pour cette application ou la déconnecter. RimWorldAI conserve le jeton de connexion uniquement dans le dossier RWAI de cet ordinateur.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI exécute le programme Claude Code que vous avez installé et auquel vous vous êtes connecté vous-même ; il ne lit ni ne stocke jamais vos identifiants Claude. Votre utilisation est couverte par les conditions d'utilisation et la politique d'utilisation d'Anthropic. Les conditions d'Anthropic vous permettent de refuser l'entraînement sur vos conversations dans vos paramètres Claude. Chaque requête compte comme un tour dans les limites de votre forfait, que la commande /usage dans Claude Code affiche.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI exécute le programme Claude Code que vous avez installé et auquel vous vous êtes connecté vous-même ; il ne lit ni ne stocke jamais vos identifiants Claude et n'envoie rien à Anthropic lui-même. Votre utilisation est couverte par les conditions d'Anthropic pour votre forfait (les Conditions Grand Public pour Pro et Max, les Conditions Commerciales pour Team et Enterprise) et sa Politique d'Utilisation. Les conditions d'Anthropic vous permettent de refuser l'entraînement sur vos conversations dans vos paramètres Claude. Chaque requête compte comme un tour par rapport aux limites de votre forfait ou, sur les forfaits Max et Team, aux crédits d'API mensuels qu'ils incluent ; Anthropic indique pouvoir modifier cela avec préavis. /usage dans Claude Code affiche vos limites. Si Claude Code est connecté avec une clé d'API à la place, les requêtes sont facturées sur ce compte.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuer avec ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Démarrez le serveur IA, puis connectez-vous ici.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Le serveur IA n'est pas en cours d'exécution.</RWAI_ProviderServerNotRunning>

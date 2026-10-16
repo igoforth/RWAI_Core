@@ -22,7 +22,7 @@ public sealed record ProviderChoice(ModelProvider Provider, string? Model)
 
 public static class ModelProviders
 {
-    // The names the server's --provider option accepts; ClaudeCode arrives with its server module.
+    // The names the server's --provider option accepts.
     public static string WireName(ModelProvider provider) => provider switch
     {
         ModelProvider.Local => "local",
@@ -32,6 +32,6 @@ public static class ModelProviders
         _ => throw new ArgumentOutOfRangeException(nameof(provider), provider, null),
     };
 
-    // The providers the UI offers today; the rest of the enum waits for its server module.
-    public static IReadOnlyList<ModelProvider> Offered { get; } = [ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.CustomServer];
+    // The providers the UI offers, in the order the welcome, the provider picker and the accounts strip list them.
+    public static IReadOnlyList<ModelProvider> Offered { get; } = [ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.ClaudeCode, ModelProvider.CustomServer];
 }

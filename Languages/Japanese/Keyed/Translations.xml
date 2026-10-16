@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>下のランタイムカードに記載されているアドレスを入力してください。</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>{0} に到達できませんでした</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}、{1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>未インストール</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>インストール方法</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>インストール済み、未サインイン。ターミナルで claude を実行してサインインしてください。</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>このコンピューターにインストールされていますが、Steamのサンドボックスを実行できません</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Claudeプラン（{0}）でサインインしました</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>APIキーでサインインしました。リクエストの料金はそのアカウントに請求されます</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code、{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AIサーバーオンライン</RWAI_Online>
     <RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@
 
 {2}によりこれらの規約は変更される場合があります。RimWorldAIが変更に適応した際、プランを使用する前にこの通知が再度表示されます。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>サインインには、ブラウザ上でOpenAI独自のページを使用します。お客様による利用には、OpenAIのChatGPTサインイン利用規約およびChatGPT利用規約が適用されます。使用状況はchatgpt.comの「設定 &gt; 利用状況」に表示され、そこからこのアプリの利用上限の設定や連携解除を行うこともできます。RimWorldAIはサインイントークンをこのコンピュータ上のRWAIフォルダ内にのみ保存します。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAIは、お客様自身がインストールしてサインインしたClaude Codeプログラムを実行します。お客様のClaudeログイン情報を読み取ったり保存したりすることは決してありません。ご利用にはAnthropicの消費者利用規約および利用ポリシーが適用されます。Anthropicの規約により、Claudeの設定で会話のトレーニングへの利用をオプトアウトできます。各リクエストはプランの制限に対して1ターンとしてカウントされ、その詳細はClaude Code内で /usage を実行すると確認できます。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAIは、お客様自身がインストールしてサインインしたClaude Codeプログラムを実行します。お客様のClaude認証情報を読み取ったり保存したりすることはなく、Anthropic自体に何も送信しません。お客様による利用は、ご加入のプランに応じたAnthropicの規約（ProおよびMaxプランでは個人向け利用規約、TeamおよびEnterpriseプランでは商用利用規約）および利用ポリシーの適用を受けます。Anthropicの規約により、Claudeの設定で会話のトレーニングへの使用を無効にすることができます。各リクエストは、ご利用のプランの制限に対する1ターンとしてカウントされるか、MaxおよびTeamプランでは含まれる月額APIクレジットを消費します。Anthropicは通知を行った上でこれを変更する可能性があるとしています。Claude Codeで /usage と入力すると、制限を確認できます。Claude Codeが代わりにAPIキーでサインインしている場合、リクエストはそのアカウントに課金されます。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPTで続行</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>AIサーバーを起動し、ここからサインインしてください。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AIサーバーが起動していません。</RWAI_ProviderServerNotRunning>

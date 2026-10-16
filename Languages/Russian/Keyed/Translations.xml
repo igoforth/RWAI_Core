@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Введите адрес, указанный ниже на карточке Runtime.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Не удалось связаться с {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Не установлено</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Как установить</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Установлено, вход не выполнен. Запустите claude в терминале и выполните вход.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Установлено на этом компьютере, но песочница Steam не может это запустить</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Выполнен вход с использованием вашего плана Claude, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Выполнен вход с помощью API-ключа; счета за запросы выставляются этой учетной записи</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Сервер ИИ в сети</RWAI_Online>
     <RWAI_Busy>Сервер ИИ занят</RWAI_Busy>
     <RWAI_DownloadOf>из {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@
 
 {2} может изменить эти условия. Когда RimWorldAI адаптируется к изменениям, это уведомление появится снова, прежде чем продолжить использование вашего тарифного плана.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Вход выполняется через собственную страницу OpenAI в вашем браузере. На использование распространяются Условия входа через ChatGPT и Условия использования ChatGPT от OpenAI; статистику использования можно посмотреть в разделе «Настройки» &gt; «Использование» на сайте chatgpt.com, где также можно установить лимит для этого приложения или отключить его. RimWorldAI хранит токен авторизации только в папке RWAI на этом компьютере.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает программу Claude Code, которую вы установили и в которой авторизовались самостоятельно; она никогда не читает и не сохраняет ваши учетные данные Claude. На ваше использование распространяются Пользовательские условия и Политика использования Anthropic. Условия Anthropic позволяют вам отказаться от использования ваших диалогов для обучения в настройках Claude. Каждый запрос считается как один ход в рамках лимитов вашего тарифного плана, которые можно посмотреть с помощью команды /usage в Claude Code.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает программу Claude Code, которую вы установили и в которой авторизовались самостоятельно; мод никогда не считывает и не хранит ваши учетные данные Claude и ничего не отправляет в Anthropic напрямую. На ваше использование распространяются условия Anthropic для вашего тарифного плана (Пользовательские условия для Pro и Max, Коммерческие условия для Team и Enterprise) и Политика использования. Условия Anthropic позволяют отказаться от обучения моделей на ваших диалогах в настройках Claude. Каждый запрос считается как один ход в рамках лимитов вашего тарифного плана или (для планов Max и Team) в рамках включенных ежемесячных кредитов API; Anthropic оставляет за собой право изменить это с предварительным уведомлением. Команда /usage в Claude Code показывает ваши лимиты. Если авторизация в Claude Code выполнена с помощью API-ключа, оплата за запросы списывается с соответствующего аккаунта.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Продолжить с ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Запустите ИИ-сервер, затем войдите в систему здесь.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Сервер ИИ не запущен.</RWAI_ProviderServerNotRunning>

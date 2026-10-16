@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Sisestage alloleval käitusaaja kaardil olev aadress.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Kohta {0} ei jõutud</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Pole installitud</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Kuidas installida</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Paigaldatud, pole sisse logitud. Käivita claude terminalis ja logi sisse.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Sellesse arvutisse installitud, kuid Steami liivakast ei saa seda käivitada</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Sisse logitud sinu Claude paketiga, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Sisse logitud API võtmega; päringute eest esitatakse arve sellele kontole</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
     <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
     <RWAI_DownloadOf>{0}-st</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse s
 
 {2} võib neid tingimusi muuta. Kui RimWorldAI kohandub muudatusega, kuvatakse see teade enne sinu paketi kasutamist uuesti.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Sisselogimiseks kasutatakse OpenAI enda lehte sinu brauseris. Sinu kasutusele kehtivad OpenAI teenuse Sign in with ChatGPT tingimused ja ChatGPT tingimused; kasutus kuvatakse veebilehel chatgpt.com jaotises Settings &gt; Usage, kus saad määrata sellele rakendusele limiidi või ühenduse katkestada. RimWorldAI säilitab sisselogimismärki ainult selle arvuti RWAI kaustas.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI käitab Claude Code'i programmi, mille ise installisite ja kuhu sisse logisite; see ei loe ega salvesta kunagi teie Claude'i sisselogimisandmeid. Teie kasutamisele kehtivad Anthropicu tarbijatingimused ja kasutuspoliitika. Anthropicu tingimused võimaldavad teil oma Claude'i seadetes loobuda oma vestluste kasutamisest mudelite treenimiseks. Iga päring on üks tsükkel teie paketi limiitide vastu, mida näitab /usage Claude Code'is.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI käitab Claude Code'i programmi, mille ise installisid ja kuhu sisse logisid; see ei loe ega salvesta kunagi sinu Claude'i mandaate ega saada ise Anthropicule midagi. Sinu kasutusele kehtivad sinu paketile vastavad Anthropici tingimused (erakliendi tingimused Pro ja Max pakettidel, ärikliendi tingimused Team ja Enterprise pakettidel) ning selle kasutustingimused. Anthropici tingimused võimaldavad sul oma Claude'i seadetes vestluste andmetega treenimisest loobuda. Iga päring on üks samm sinu paketi limiitide vastu või Max ja Team pakettide puhul sisalduvate igakuiste API krediitide arvelt; Anthropic teatab, et võib seda ette teatamisega muuta. Claude Code'i käsk /usage kuvab sinu limiidid. Kui Claude Code'i on sisse logitud selle asemel API-võtmega, esitatakse päringute eest arve sellele kontole.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jätka ChatGPT-ga</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Käivita tehisintellekti server ja logi seejärel siin sisse.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Tekoälyserver ei tööta.</RWAI_ProviderServerNotRunning>

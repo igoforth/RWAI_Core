@@ -351,7 +351,20 @@ public sealed record ProviderStatusWire(
 // A hosted provider's record on disk: SignedIn says the record lets the provider answer (a ChatGPT account with
 // the plan permission, a server with an address), Account is its label (the email or the address), Model the
 // model the record names, ExpiresAt the access token's expiry when it has one.
-public sealed record ProviderAccountWire(string Name, bool SignedIn, string Account, string Model, string ExpiresAt);
+// A provider that is a program on the player's machine (Claude Code) adds Installed and its Version, Method (how it
+// is signed in, "claude.ai" for a subscription), Sandboxed when the program exists on the computer but the server
+// cannot run it (the Steam snap), and Detail in plain words.
+public sealed record ProviderAccountWire(
+    string Name,
+    bool SignedIn,
+    string Account,
+    string Model,
+    string ExpiresAt,
+    bool Installed = true,
+    string Version = "",
+    string Method = "",
+    bool Sandboxed = false,
+    string Detail = "");
 
 // BrowserLink is the authorization page the player opens; the server names it "url".
 public sealed record ProviderLoginResult(string LoginId, [property: JsonPropertyName("url")] string BrowserLink);

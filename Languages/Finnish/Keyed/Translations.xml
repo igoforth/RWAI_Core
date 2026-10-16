@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Syötä osoite alla olevaan Runtime-korttiin.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Kohteeseen {0} ei saatu yhteyttä</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Ei asennettu</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Asennusohje</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Asennettu, ei kirjautunut sisään. Suorita claude päätteessä ja kirjaudu sisään.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Asennettu tälle tietokoneelle, mutta Steamin hiekkalaatikko ei voi suorittaa sitä</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Kirjautunut sisään Claude-tilauksellasi, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Kirjautunut sisään API-avaimella; pyynnöt laskutetaan kyseiseltä tililtä</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI-palvelin verkossa</RWAI_Online>
     <RWAI_Busy>AI-palvelin varattu</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Muistot järjestellään siirtolaisten nukkuessa ja taide kuvaillaan, kun avaat 
 
 {2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttöä.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Kirjautuminen käyttää OpenAI:n omaa sivua selaimessasi. Käyttöäsi koskevat OpenAI:n Sign in with ChatGPT -ehdot sekä ChatGPT:n ehdot. Käyttö näkyy chatgpt.com-sivustolla kohdassa Asetukset &gt; Käyttö, jossa voit myös asettaa rajoituksen tälle sovellukselle tai katkaista sen yhteyden. RimWorldAI säilyttää kirjautumistunnisteen vain tämän tietokoneen RWAI-kansioissa.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa asentamasi Claude Code -ohjelman, johon olet kirjautunut sisään; se ei koskaan lue tai tallenna Claude-tunnistetietojasi. Käyttöäsi koskevat Anthropicsin kuluttajaehdot ja käyttökäytännöt. Anthropicin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi kysely tilauspakettisi rajoja vasten, jotka voit tarkistaa komennolla /usage Claude Codessa.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa Claude Code -ohjelman, jonka asensit ja johon kirjauduit itse; se ei koskaan lue tai tallenna Claude-tunnistetietojasi eikä lähetä mitään suoraan Anthropicille. Käyttöäsi koskevat oman tilauksesi mukaiset Anthropicing ehdot (kuluttajaehdot Pro- ja Max-tilauksissa, kaupalliset ehdot Team- ja Enterprise-tilauksissa) sekä sen käyttöpolitiikka. Anthropicing ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksistasi. Jokainen pyyntö kuluttaa yhden vuoron tilauksesi rajoista tai Max- ja Team-tilauksissa niiden sisältämistä kuukausittaisista API-luotoista; Anthropic ilmoittaa voivansa muuttaa tätä ilmoituksella. Claude Coden komento /usage näyttää rajasi. Jos Claude Codeen on sen sijaan kirjauduttu API-avaimella, pyynnöt laskutetaan kyseiseltä tililtä.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jatka ChatGPT:llä</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Käynnistä tekoälypalvelin ja kirjaudu sitten sisään tässä.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Tekoälypalvelin ei ole käynnissä.</RWAI_ProviderServerNotRunning>

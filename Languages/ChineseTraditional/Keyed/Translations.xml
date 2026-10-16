@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>請在下方 Runtime 卡片上記入地址。</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>無法連線至 {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}，{1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>未安裝</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>如何安裝</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>已安裝，尚未登入。請在終端機中執行 claude 並進行登入。</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>已安裝在此電腦上，但 Steam 的沙盒無法執行它</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>已使用您的 Claude 方案登入，{0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>已使用 API 金鑰登入；費用將記入該帳戶</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code，{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI伺服器在線</RWAI_Online>
     <RWAI_Busy>AI 伺服器繁忙</RWAI_Busy>
     <RWAI_DownloadOf>共 {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@
 
 {2} 可能會變更這些條款。當 RimWorldAI 因應變更進行調整時，會在再次使用您的方案前顯示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登入時會在您的瀏覽器中使用 OpenAI 的專屬頁面。您的使用受 OpenAI 的「使用 ChatGPT 登入條款」和「ChatGPT 條款」所約束；使用量會顯示在 chatgpt.com 的「設定 &gt; 使用量」下方，您也可以在該處設定此應用程式的使用上限或中斷連線。RimWorldAI 只會將登入權杖儲存在此電腦上的 RWAI 資料夾中。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI 會執行您自行安裝並登入的 Claude Code 程序；它絕不會讀取或儲存您的 Claude 憑證。您的使用受 Anthropic 的《消費者條款》和《使用政策》約束。Anthropic 的條款允許您在 Claude 設定中選擇不將對話用於模型訓練。每次請求都會消耗您訂閱方案額度中的一次對話，具體額度可在 Claude Code 中輸入 /usage 查看。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI 會運行您自行安裝並登入的 Claude Code 程序；它絕不會讀取或存儲您的 Claude 憑據，且本身不會發送任何數據給 Anthropic。您的使用受限於您方案所對應的 Anthropic 條款（Pro 和 Max 適用個人條款，Team 和 Enterprise 適用商業條款）及其使用政策。Anthropic 的條款允許您在 Claude 設定中選擇不將您的對話用於模型訓練。每次請求都會消耗您方案限額中的一次對話次數，或者在 Max 和 Team 方案中消耗其包含的每月 API 額度；Anthropic 表示可能會在通知後調整此政策。在 Claude Code 中輸入 /usage 可查看您的限額。如果 Claude Code 是改用 API 金鑰登入，請求將從該帳戶計費。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 繼續</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>請先啟動 AI 伺服器，然後在此登入。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI 伺服器未在執行中。</RWAI_ProviderServerNotRunning>

@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Introduceți adresa de pe cardul Runtime de mai jos.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Nu s-a putut conecta la {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Neinstalat</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Cum se instalează</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Instalat, neautentificat. Rulează claude într-un terminal și autentifică-te.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Instalat pe acest computer, dar sandbox-ul Steam nu îl poate rula</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Conectat cu planul tău Claude, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Autentificat cu o cheie API; solicitările sunt facturate acelui cont</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Cod Claude, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Server AI Online</RWAI_Online>
     <RWAI_Busy>Server AI ocupat</RWAI_Busy>
     <RWAI_DownloadOf>din {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, iar arta este descrisă c�
 
 {2} poate modifica acești termeni. Când RimWorldAI se adaptează la o modificare, va afișa din nou această notificare înainte de a-ți folosi planul.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Autentificarea folosește propria pagină OpenAI din browserul tău. Utilizarea ta este acoperită de Termenii de Autentificare cu ChatGPT ai OpenAI și de termenii ChatGPT; consumul apare la Setări &gt; Utilizare pe chatgpt.com, unde poți seta, de asemenea, o limită pentru această aplicație sau o poți deconecta. RimWorldAI păstrează tokenul de autentificare doar în folderul RWAI de pe acest calculator.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI rulează programul Claude Code pe care l-ai instalat și la care te-ai autentificat singur; nu citește și nu stochează niciodată credențialele tale Claude. Utilizarea ta este acoperită de Termenii pentru consumatori și Politica de utilizare Anthropic. Termenii Anthropic îți permit să renunți la antrenarea pe baza conversațiilor tale din setările Claude. Fiecare solicitare reprezintă o tură din limitele planului tău, pe care /usage din Claude Code le afișează.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI rulează programul Claude Code pe care l-ai instalat și în care te-ai autentificat singur; nu citește și nu stochează niciodată datele tale de autentificare Claude și nu trimite nimic direct către Anthropic. Utilizarea ta este guvernată de termenii Anthropic pentru planul tău (Termenii pentru Consumatori pe Pro și Max, Termenii Comerciali pe Team și Enterprise) și de Politica de Utilizare a acestuia. Termenii Anthropic îți permit să renunți la antrenarea pe conversațiile tale din setările Claude. Fiecare solicitare reprezintă o tură din limitele planului tău sau, pe planurile Max și Team, din creditele lunare API incluse; Anthropic menționează că poate modifica acest lucru cu o notificare prealabilă. Comanda /usage din Claude Code îți arată limitele. Dacă Claude Code este autentificat cu o cheie API în schimb, solicitările sunt facturate pe acel cont.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuă cu ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Pornește serverul AI, apoi conectează-te aici.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Serverul AI nu rulează.</RWAI_ProviderServerNotRunning>

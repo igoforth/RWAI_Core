@@ -46,6 +46,13 @@
     <RWAI_AccountEnterAddress>Enter the address on the Runtime card below.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Could not reach {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Not installed</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>How to install</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Installed, not signed in. Run claude in a terminal and sign in.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Installed on this computer, but Steam's sandbox cannot run it</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Signed in with your Claude plan, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Signed in with an API key; requests are billed to that account</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Server Online</RWAI_Online>
     <RWAI_Busy>AI Server Busy</RWAI_Busy>
     <RWAI_DownloadOf>of {0}</RWAI_DownloadOf>
@@ -124,7 +131,7 @@ Memories are sorted while colonists sleep and art is described when you open it,
 
 {2} can change these terms. When RimWorldAI adapts to a change, it shows this notice again before using your plan.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Signing in uses OpenAI's own page in your browser. Your use is covered by OpenAI's Sign in with ChatGPT Terms and the ChatGPT terms; usage shows under Settings &gt; Usage on chatgpt.com, where you can also set a cap for this app or disconnect it. RimWorldAI keeps the sign-in token only in the RWAI folder on this computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs the Claude Code program you installed and signed in to yourself; it never reads or stores your Claude credentials. Your use is covered by Anthropic's Consumer Terms and Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits, which /usage in Claude Code shows.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs the Claude Code program you installed and signed in to yourself; it never reads or stores your Claude credentials and sends nothing to Anthropic itself. Your use is covered by Anthropic's terms for your plan (the Consumer Terms on Pro and Max, the Commercial Terms on Team and Enterprise) and its Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits or, on Max and Team plans, the monthly API credits they include; Anthropic says it may change this with notice. /usage in Claude Code shows your limits. If Claude Code is signed in with an API key instead, requests are billed to that account.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continue with ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start the AI server, then sign in here.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>The AI server is not running.</RWAI_ProviderServerNotRunning>

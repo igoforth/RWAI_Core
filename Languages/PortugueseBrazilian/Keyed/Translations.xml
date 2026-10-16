@@ -42,6 +42,13 @@
     <RWAI_AccountEnterAddress>Insira o endereço no cartão do Runtime abaixo.</RWAI_AccountEnterAddress>
     <RWAI_AccountCouldNotReach>Não foi possível alcançar {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
+    <RWAI_AccountNotInstalled>Não instalado</RWAI_AccountNotInstalled>
+    <RWAI_AccountHowToInstall>Como instalar</RWAI_AccountHowToInstall>
+    <RWAI_AccountInstalledNotSignedIn>Instalado, não conectado. Execute o claude em um terminal e conecte-se.</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Instalado neste computador, mas a caixa de areia do Steam não pode executá-lo</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountClaudePlan>Conectado com o seu plano Claude, {0}</RWAI_AccountClaudePlan>
+    <RWAI_AccountClaudeApiKey>Conectado com uma chave de API; as solicitações serão cobradas nessa conta</RWAI_AccountClaudeApiKey>
+    <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Servidor de IA Online</RWAI_Online>
     <RWAI_Busy>Servidor de IA Ocupado</RWAI_Busy>
     <RWAI_DownloadOf>de {0}</RWAI_DownloadOf>
@@ -117,7 +124,7 @@ As memórias são organizadas enquanto os colonos dormem e a arte é descrita qu
 
 O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, ele exibirá este aviso novamente antes de usar seu plano.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>O login usa a própria página da OpenAI no seu navegador. O seu uso é coberto pelos Termos do Fazer login com o ChatGPT e pelos termos do ChatGPT da OpenAI; o uso aparece em Configurações &gt; Uso em chatgpt.com, onde você também pode definir um limite para este aplicativo ou desconectá-lo. O RimWorldAI mantém o token de login apenas na pasta RWAI neste computador.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>O RimWorldAI executa o programa Claude Code que você instalou e no qual fez login; ele nunca lê ou armazena suas credenciais da Claude. Seu uso é coberto pelos Termos do Consumidor e pela Política de Uso da Anthropic. Os termos da Anthropic permitem que você opte por não permitir o treinamento com suas conversas nas configurações da Claude. Cada solicitação conta como um turno em relação aos limites do seu plano, que o comando /usage no Claude Code exibe.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>O RimWorldAI executa o programa Claude Code que você mesmo instalou e no qual fez login; ele nunca lê ou armazena suas credenciais do Claude e não envia nada para a Anthropic por conta própria. Seu uso é coberto pelos termos da Anthropic para o seu plano (os Termos do Consumidor nos planos Pro e Max, e os Termos Comerciais nos planos Team e Enterprise) e pela Política de Uso dela. Os termos da Anthropic permitem que você opte por não permitir o treinamento com suas conversas nas configurações do Claude. Cada solicitação conta como um turno em relação aos limites do seu plano ou, nos planos Max e Team, aos créditos mensais de API inclusos; a Anthropic afirma que pode alterar isso mediante aviso prévio. O comando /usage no Claude Code mostra seus limites. Se o Claude Code estiver conectado com uma chave de API em vez disso, as solicitações serão cobradas nessa conta.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuar com o ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Inicie o servidor de IA e, em seguida, entre aqui.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>O servidor de IA não está em execução.</RWAI_ProviderServerNotRunning>
