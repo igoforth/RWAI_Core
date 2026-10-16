@@ -119,7 +119,7 @@ public class JobClientTests
 
         var board = client.Monitor.Board;
         Assert.Empty(board.Queued);
-        Assert.Null(board.InFlight);
+        Assert.Empty(board.InFlight);
         var entry = Assert.Single(board.History);
         Assert.Equal(JobOutcome.Ok, entry.Outcome);
         Assert.Equal("Named", entry.Summary);
@@ -162,8 +162,7 @@ public class JobClientTests
         var next = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         client.AddJob(ArtJob(1), _ => { hungCallback = true; return Task.CompletedTask; });
         await transport.SendStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        var flying = client.Monitor.Board.InFlight;
-        Assert.NotNull(flying);
+        var flying = Assert.Single(client.Monitor.Board.InFlight);
 
         transport.Hang = false;
         client.AddJob(ArtJob(2), _ => { next.SetResult(); return Task.CompletedTask; });
@@ -173,7 +172,7 @@ public class JobClientTests
 
         Assert.False(hungCallback);
         var board = client.Monitor.Board;
-        Assert.Null(board.InFlight);
+        Assert.Empty(board.InFlight);
         Assert.Equal([JobOutcome.Ok, JobOutcome.Cancelled], board.History.Select(e => e.Outcome));
         Assert.Equal("cancelled on the server", board.History[1].Summary);
         Assert.True(client.IsConnected);
@@ -261,6 +260,156 @@ public class JobClientTests
         var client = new JobClient();
         Assert.Throws<ArgumentNullException>(() => client.AddJob(null!, _ => Task.CompletedTask));
         Assert.Throws<ArgumentNullException>(() => client.AddJob(ArtJob(), null!));
+    }
+}
+
+public class JobClientConcurrencyTests
+{
+    // Each send waits until its job is released or failed; the transport counts how many run at once.
+    private sealed class GatedTransport(int limit) : IJobTransport
+    {
+        private readonly Lock gate = new();
+        private readonly Dictionary<int, TaskCompletionSource<bool>> releases = [];
+        private int running;
+
+        public bool IsConnected { get; set; } = true;
+        public int MaxConcurrentJobs => limit;
+        public int Peak { get; private set; }
+        public List<int> Sent { get; } = [];
+        public int Running { get { lock (gate) return running; } }
+
+        public Task ConnectAsync(CancellationToken token) { IsConnected = true; return Task.CompletedTask; }
+        public Task DisconnectAsync() { IsConnected = false; return Task.CompletedTask; }
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+
+        private TaskCompletionSource<bool> Release(int hash)
+        {
+            lock (gate)
+            {
+                if (!releases.TryGetValue(hash, out var release))
+                    releases[hash] = release = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                return release;
+            }
+        }
+
+        public void Answer(int hash) => Release(hash).TrySetResult(true);
+        public void Fail(int hash) => Release(hash).TrySetResult(false);
+
+        public async Task WaitForSends(int count)
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(5);
+            while (true)
+            {
+                lock (gate) if (Sent.Count >= count) return;
+                if (DateTime.UtcNow > deadline) throw new TimeoutException($"only {Sent.Count} of {count} sends started");
+                await Task.Delay(5);
+            }
+        }
+
+        public async Task<JobResponse> SendAsync(JobRequest request, CancellationToken token)
+        {
+            var art = (Job.ArtDescription)request.Job;
+            var release = Release(art.ThingHash);
+            lock (gate)
+            {
+                Sent.Add(art.ThingHash);
+                running++;
+                Peak = Math.Max(Peak, running);
+            }
+            try
+            {
+                if (!await release.Task.WaitAsync(token)) throw new IOException("connection lost");
+                return new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(art.ThingHash, "", "t", "d"));
+            }
+            finally
+            {
+                lock (gate) running--;
+            }
+        }
+    }
+
+    private static Job ArtJob(int hash) => new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain");
+
+    [Fact]
+    public async Task No_more_jobs_fly_than_the_server_answers_at_once()
+    {
+        var transport = new GatedTransport(2);
+        await using var client = new JobClient { Transport = transport };
+        var answered = new System.Collections.Concurrent.ConcurrentBag<int>();
+        var all = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        for (var hash = 1; hash <= 4; hash++)
+            client.AddJob(ArtJob(hash), r => { answered.Add(((JobResult.ArtDescription)r.Result).ThingHash); if (answered.Count == 4) all.SetResult(); return Task.CompletedTask; });
+
+        await client.UpdateRunningStateAsync(true);
+        await transport.WaitForSends(2);
+        await Task.Delay(50);
+        Assert.Equal([1, 2], transport.Sent);
+        Assert.Equal(2, client.Monitor.Board.InFlight.Count);
+
+        // the second answers first: its callback runs at once and the third takes its place
+        transport.Answer(2);
+        await transport.WaitForSends(3);
+        Assert.Equal(3, transport.Sent[2]);
+        foreach (var hash in new[] { 1, 3, 4 }) transport.Answer(hash);
+        await all.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.Equal(2, transport.Peak);
+        Assert.Equal([1, 2, 3, 4], answered.Order());
+    }
+
+    [Fact]
+    public async Task Cancel_reaches_the_one_in_flight_job_it_names()
+    {
+        var transport = new GatedTransport(2);
+        await using var client = new JobClient { Transport = transport };
+        client.Monitor.HistoryLimit = JobMonitor.DefaultHistoryLimit;
+        var first = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var second = new TaskCompletionSource<JobOutcome>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var firstId = client.Submit<JobResult.ArtDescription>(ArtJob(1), _ => { first.SetResult(); return Task.CompletedTask; }, (_, _) => first.SetException(new InvalidOperationException("unanswered")));
+        var secondId = client.Submit<JobResult.ArtDescription>(ArtJob(2), _ => Task.CompletedTask, (outcome, _) => second.SetResult(outcome));
+        await client.UpdateRunningStateAsync(true);
+        await transport.WaitForSends(2);
+
+        client.Cancel(secondId!.Value);
+
+        Assert.Equal(JobOutcome.Cancelled, await second.Task.WaitAsync(TimeSpan.FromSeconds(5)));
+        await Task.Delay(20);
+        Assert.Equal(firstId, Assert.Single(client.Monitor.Board.InFlight).JobId);
+        transport.Answer(1);
+        await first.Task.WaitAsync(TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public async Task A_dropped_connection_puts_every_job_in_flight_back_at_the_front_in_order()
+    {
+        var transport = new GatedTransport(2);
+        await using var client = new JobClient { Transport = transport };
+        var answered = new System.Collections.Concurrent.ConcurrentQueue<int>();
+        var all = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        for (var hash = 1; hash <= 3; hash++)
+            client.AddJob(ArtJob(hash), r => { answered.Enqueue(((JobResult.ArtDescription)r.Result).ThingHash); if (answered.Count == 3) all.SetResult(); return Task.CompletedTask; });
+        await client.UpdateRunningStateAsync(true);
+        await transport.WaitForSends(2);
+
+        transport.IsConnected = false;
+        transport.Fail(2);
+        transport.Fail(1);
+        await client.Delivery.WaitAsync(TimeSpan.FromSeconds(5));
+
+        var board = client.Monitor.Board;
+        Assert.Empty(board.InFlight);
+        Assert.Equal(3, board.Queued.Count);
+        Assert.True(board.Queued.Select(e => e.JobId).SequenceEqual(board.Queued.Select(e => e.JobId).Order()));
+        Assert.Empty(answered);
+
+        var reconnected = new GatedTransport(2);
+        client.Transport = reconnected;
+        await client.UpdateRunningStateAsync(true);
+        await reconnected.WaitForSends(2);
+        Assert.Equal([1, 2], reconnected.Sent);
+        foreach (var hash in new[] { 1, 2, 3 }) reconnected.Answer(hash);
+        await all.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal([1, 2, 3], reconnected.Sent);
     }
 }
 

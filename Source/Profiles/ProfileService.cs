@@ -7,12 +7,23 @@ namespace AICore.Profiles;
 
 // The mod's side of profiles. It keeps the backlog of pawns waiting for one, seeded per ledger session from the
 // persona rows already written and fed by the first-relevance hooks (ProfilePatches). Tick, from the scheduled task
-// table, writes one pawn's profile at a time while the server is Online: the pawn is reflected on the game thread,
-// write_origin retells its life before the colony from the draft, write_persona invents its manner from that origin,
-// and each answer is stored on the game thread as its own row. A pawn whose origin exists already (the player wrote
-// one) goes straight to its persona. SagaFor writes one saga entry for an event a consolidation found remarkable.
+// table, writes profiles while the server is Online, as many pawns at once as the server answers jobs at once
+// (JobClient.MaxConcurrentJobs). Each pawn's chain is strictly ordered, the next job submitted from the previous
+// one's answer, and a pawn never has two jobs at once (its chain, its split or its saga entry): the pawn is reflected
+// on the game thread, write_origin weaves its life before the colony into one paragraph from the draft, split_origin
+// retells the stored paragraph as the Bio tab's childhood and adulthood texts, write_persona invents its manner from
+// the stored paragraph, and each answer is stored on the game thread. A pawn whose origin exists already (the player
+// wrote one) starts at the split when the row needs one, else at its persona. An origin the player edits, or a row
+// left without parts, is queued for the split alone (SplitAgain), which runs before the backlog's next pawn; an edit
+// keeps the old parts, marked stale, so the Bio tab shows them until the new split is stored. A step that fails is
+// tried again after the ProfileRetries backoff (1, 5, 15 minutes), then given up for the session. SagaFor writes one
+// saga entry for an event a consolidation found remarkable.
 // The rows (origin, persona, saga, profile_view and the player's notes) are read through a cache kept per session,
-// which every write here updates, so the Bio tab and the Profile tab can ask each frame. Game thread only.
+// which every write here updates, so the Bio tab and the Profile tab can ask each frame. Names in what the model and
+// the player write are stored as placeholders (NameTokens), against the names the job or the edit had (GameNames):
+// Origin, Persona and Saga hand out the text rendered with the current names, and every job is sent rendered text.
+// The first session of a timeline also runs NameMigrationRunner over the rows stored before placeholders. Game
+// thread only.
 public sealed class ProfileService
 {
     // A job that has not answered by then is given up, so one lost answer cannot stall the backlog.
@@ -21,24 +32,39 @@ public sealed class ProfileService
     // How many waiting pawns one tick may look up before it gives up for the tick (pawns no longer in the world).
     private const int TakesPerTick = 4;
 
+    // The pawn's events around a saga's moment that the server reads, on either side (profiles.py's SAGA_CONTEXT_*).
+    private const int SagaContextBefore = 4;
+    private const int SagaContextAfter = 2;
+
+    // What a saga job sends: the stored entries (which the reply's retire indexes), the origin, persona and entries
+    // rendered, and the placeholders the stored parts held.
+    private sealed record SagaInput(IReadOnlyList<SagaEntry> Stored, string Origin, Persona Persona, IReadOnlyList<SagaEntry> Rendered, IReadOnlyList<NamedText> Placeholders);
+
     private readonly Func<LedgerSession?> session;
     private readonly Func<bool> online;
     private readonly JobClient client;
     private readonly Dictionary<(string Kind, int Pawn), string?> rows = [];
     private readonly HashSet<int> sagas = [];
     private readonly Dictionary<int, long> waitingSagas = [];
+    private readonly List<int> splits = [];
+    private readonly Dictionary<int, Flight> flights = [];
+    private readonly ProfileRetries retries = new();
     private LedgerSession? seededFor;
-    private Flight? flight;
 
-    // One pawn's origin and persona being written.
-    private sealed class Flight(LedgerSession session, int pawn, ProfileFacts facts, bool force)
+    // One pawn's origin, split and persona being written, or its split alone (SplitOnly), which leaves the backlog be.
+    private sealed class Flight(LedgerSession session, int pawn, ProfileFacts facts, bool force, ProfileTrigger trigger, bool splitOnly = false)
     {
         public LedgerSession Session { get; } = session;
         public int Pawn { get; } = pawn;
         public ProfileFacts Facts { get; } = facts;
         public bool Force { get; } = force;
+        public ProfileTrigger Trigger { get; } = trigger;
+        public bool SplitOnly { get; } = splitOnly;
         public DateTime Started { get; } = DateTime.UtcNow;
         public uint? JobId { get; set; }
+
+        // The names the run's jobs had, which their replies are stored against.
+        public NameSet Names { get; set; } = NameSet.Empty;
     }
 
     public ProfileService(Func<LedgerSession?> session, Func<bool> online, JobClient client)
@@ -55,8 +81,13 @@ public sealed class ProfileService
 
     public LedgerSession? Session => session();
 
-    // The pawn whose profile is being written, if any.
-    public int? Writing => flight?.Pawn;
+    // Whether the pawn's origin, split or persona is being written.
+    public bool IsWriting(int pawn) => flights.ContainsKey(pawn);
+
+    public int WritingCount => flights.Count;
+
+    // Whether the pawn's failed profile was given up for this session.
+    public bool GaveUp(int pawn) => retries.GaveUp(pawn);
 
     public bool WritingSaga(int pawn) => sagas.Contains(pawn);
 
@@ -79,7 +110,8 @@ public sealed class ProfileService
     public static bool Eligible(Pawn pawn) => pawn is { RaceProps: { Humanlike: true, IsFlesh: true } };
 
     // A new session starts everything over: the backlog from the ledger's persona rows (a pawn with a persona is
-    // profiled), the read cache, and whatever was in flight for the old session.
+    // profiled), the split queue from the origin rows that need a split, the read cache, the retries, and whatever was
+    // in flight for the old session.
     public void Reseed()
     {
         var current = Session;
@@ -89,9 +121,18 @@ public sealed class ProfileService
         rows.Clear();
         sagas.Clear();
         waitingSagas.Clear();
-        flight = null;
+        splits.Clear();
+        flights.Clear();
+        retries.Clear();
         if (current is null) return;
+        GameNames.Refresh();
+        NameMigrationRunner.Start(current, () => Session, Forget);
         Backlog.Seed(ProfiledIds(current.Query.LatestStates(Profiles.Persona.Kind)));
+        foreach (var row in current.Query.LatestStates(PawnOrigin.Kind))
+        {
+            if (PawnOrigin.FromJson(row.PayloadJson) is { NeedsSplit: true } && int.TryParse(row.Key, NumberStyles.Integer, CultureInfo.InvariantCulture, out var pawn))
+                splits.Add(pawn);
+        }
         LogTool.Debug($"Profiles: backlog seeded, {Backlog.Count} waiting");
     }
 
@@ -100,6 +141,7 @@ public sealed class ProfileService
         ArgumentNullException.ThrowIfNull(pawn);
         if (!Eligible(pawn)) return;
         Reseed();
+        if (retries.Holds(pawn.thingIDNumber, DateTime.UtcNow)) return;
         if (Backlog.Offer(pawn.thingIDNumber, trigger, Find.TickManager.TicksGame))
             LogTool.Debug($"Profiles: {pawn.LabelShort} ({pawn.thingIDNumber}) waits for a profile ({trigger})");
     }
@@ -110,11 +152,26 @@ public sealed class ProfileService
         foreach (var pawn in pawns.ToList()) Offer(pawn, trigger);
     }
 
-    public PawnOrigin? Origin(int pawn) => Payload(PawnOrigin.Kind, pawn) is { } json ? PawnOrigin.FromJson(json) : null;
+    // The pawn's parts as they read now, every placeholder filled in with the current name.
+    public PawnOrigin? Origin(int pawn) => GameNames.Render(StoredOrigin(pawn));
 
-    public Persona? Persona(int pawn) => Payload(Profiles.Persona.Kind, pawn) is { } json ? Profiles.Persona.FromJson(json) : null;
+    public Persona? Persona(int pawn) => GameNames.Render(StoredPersona(pawn));
 
-    public PawnSaga? Saga(int pawn) => Payload(PawnSaga.Kind, pawn) is { } json ? PawnSaga.FromJson(json) : null;
+    public PawnSaga? Saga(int pawn) => GameNames.Render(StoredSaga(pawn));
+
+    private PawnOrigin? StoredOrigin(int pawn) => Payload(PawnOrigin.Kind, pawn) is { } json ? PawnOrigin.FromJson(json) : null;
+
+    private Persona? StoredPersona(int pawn) => Payload(Profiles.Persona.Kind, pawn) is { } json ? Profiles.Persona.FromJson(json) : null;
+
+    private PawnSaga? StoredSaga(int pawn) => Payload(PawnSaga.Kind, pawn) is { } json ? PawnSaga.FromJson(json) : null;
+
+    // Drops a cached row the migration replaced.
+    private void Forget(string kind, int pawn) => rows.Remove((kind, pawn));
+
+    // The names a player's edit of the pawn's parts is stored against: the pawn's, the colony's, its relatives' and the
+    // placeholders its stored parts hold (the edit starts from them rendered).
+    private NameSet EditNames(int pawn) => GameNames.ForJob(pawn, [],
+        StoredNames.Placeholders(StoredNames.Texts(StoredOrigin(pawn)), StoredNames.Texts(StoredPersona(pawn)), StoredNames.Texts(StoredSaga(pawn))));
 
     public ProfileRow? Notes(int pawn) => Payload(ProfileRow.Kind, pawn) is { } json ? ProfileRow.FromJson(json) : null;
 
@@ -123,19 +180,42 @@ public sealed class ProfileService
 
     public bool SetVanilla(int pawn, bool vanilla) => Store(ProfileView.Kind, pawn, new ProfileView(vanilla).ToJson());
 
-    // The player's writes: each is a new version with the player as its source, cut to the stored caps.
-    public bool WriteOrigin(int pawn, string childhood, string? adulthood) =>
-        Store(PawnOrigin.Kind, pawn, new PawnOrigin(childhood, adulthood, ProfileSource.Player, Now).Clipped().ToJson());
+    // The player's writes: each is a new version with the player as its source, cut to the stored caps. An edited
+    // origin keeps the parts split from the old text, marked stale, so the Bio tab shows them until the split queued
+    // again answers; the edit also clears the pawn's retry count.
+    public bool WriteOrigin(int pawn, string text)
+    {
+        var stored = EditNames(pawn).Tokenize(ProfileText.Clip(text, ProfileLimits.MaxOrigin));
+        var edited = StoredOrigin(pawn) is { } previous ? previous.Edited(stored, Now) : new PawnOrigin(stored, Source: ProfileSource.Player, Tick: Now);
+        var written = Store(PawnOrigin.Kind, pawn, edited.ToJson());
+        if (!written) return false;
+        retries.Succeeded(pawn);
+        _ = SplitAgain(pawn);
+        return true;
+    }
+
+    // Queues the pawn's stored origin for the split alone; it runs once the server is Online and the pawn has no
+    // other job. False when the pawn has no origin.
+    public bool SplitAgain(int pawn)
+    {
+        if (StoredOrigin(pawn) is not { Text.Length: > 0 }) return false;
+        if (!splits.Contains(pawn)) splits.Add(pawn);
+        return true;
+    }
+
+    public bool SplitPending(int pawn) => splits.Contains(pawn) || flights.TryGetValue(pawn, out var running) && running.SplitOnly;
 
     public bool WritePersona(int pawn, Persona persona)
     {
         ArgumentNullException.ThrowIfNull(persona);
-        var written = Store(Profiles.Persona.Kind, pawn, (persona with { Source = ProfileSource.Player, Tick = Now }).Clipped().ToJson());
-        if (written && flight?.Pawn != pawn) Backlog.Completed(pawn);
+        var clipped = (persona with { Source = ProfileSource.Player, Tick = Now }).Clipped();
+        var written = Store(Profiles.Persona.Kind, pawn, StoredNames.Map(clipped, EditNames(pawn).Tokenize).ToJson());
+        if (written && !flights.ContainsKey(pawn)) Backlog.Completed(pawn);
         return written;
     }
 
-    public bool WriteSaga(int pawn, PawnSaga? saga) => saga is not null && Store(PawnSaga.Kind, pawn, saga.ToJson());
+    // The saga as the player left it, its entries rendered (SagaRules.Edit and Add over Saga's text).
+    public bool WriteSaga(int pawn, PawnSaga? saga) => saga is not null && Store(PawnSaga.Kind, pawn, StoredNames.Map(saga, EditNames(pawn).Tokenize).ToJson());
 
     public bool WriteNotes(int pawn, string text)
     {
@@ -157,57 +237,85 @@ public sealed class ProfileService
 
     // The scheduled task: offers the colony's own people (a colonist who joined or was born, a prisoner taken, since
     // the last tick or before this load; the profiled ones cost a set lookup), gives up a job that never answered,
-    // then starts the next waiting pawn while the server is Online and nothing else is being written.
+    // releases the retries whose delay has passed, then while the server is Online starts queued splits and waiting
+    // pawns until as many pawns are in flight as the server answers jobs at once.
     public void Tick()
     {
         if (Verse.Current.ProgramState != ProgramState.Playing) return;
         Reseed();
         if (Session is not { } current) return;
+        var now = DateTime.UtcNow;
+        foreach (var running in flights.Values.Where(f => now - f.Started >= FlightLimit).ToList())
+        {
+            if (running.JobId is { } jobId) client.Cancel(jobId);
+            Unanswered(running, $"no answer in {FlightLimit.TotalMinutes:0} minutes");
+        }
+        foreach (var retry in retries.Due(now)) Release(retry);
         OfferAll(PawnsFinder.AllMaps_FreeColonists, ProfileTrigger.Joined);
         OfferAll(PawnsFinder.AllMaps_PrisonersOfColony, ProfileTrigger.Captured);
-        if (flight is { } running)
-        {
-            if (DateTime.UtcNow - running.Started < FlightLimit) return;
-            LogTool.Warning($"Profiles: {running.Facts.Name} ({running.Pawn}) got no answer in {FlightLimit.TotalMinutes:0} minutes; given up");
-            if (running.JobId is { } jobId) client.Cancel(jobId);
-            End(running, completed: false);
-        }
         if (!online()) return;
-        for (var i = 0; i < TakesPerTick && Backlog.Take() is { } request; i++)
+        var limit = client.MaxConcurrentJobs;
+        while (flights.Count < limit && BeginSplit(current)) { }
+        for (var i = 0; i < TakesPerTick && flights.Count < limit && Backlog.Take() is { } request; i++)
         {
-            if (PawnLookup.Find(request.Pawn) is { } pawn && Begin(current, pawn, force: false)) return;
+            if (Busy(request.Pawn))
+            {
+                // its split or saga entry runs first; the request waits for a later tick
+                Backlog.Failed(request.Pawn);
+                _ = Backlog.Offer(request.Pawn, request.Trigger, request.Tick);
+                continue;
+            }
+            if (PawnLookup.Find(request.Pawn) is { } pawn && Begin(current, pawn, force: false, request.Trigger)) continue;
             Backlog.Failed(request.Pawn);
         }
     }
 
+    // A pawn has a job in flight: its profile chain, its split or its saga entry.
+    private bool Busy(int pawn) => flights.ContainsKey(pawn) || sagas.Contains(pawn);
+
+    // A retry whose delay passed: a split goes back on the split queue, a profile back in the backlog.
+    private void Release(ProfileRetry retry)
+    {
+        LogTool.Message($"Profiles: trying pawn {retry.Pawn}'s {(retry.SplitOnly ? "split" : "profile")} again");
+        if (retry.SplitOnly) _ = SplitAgain(retry.Pawn);
+        else _ = Backlog.Offer(retry.Pawn, retry.Trigger, Now);
+    }
+
     // Writes the pawn's origin and persona now, out of turn, replacing any it has; false when no game, session or
-    // server is there, a profile is being written, or the pawn cannot be reflected now.
+    // server is there, the pawn has a job in flight, or it cannot be reflected now.
     public bool ProfileNow(Pawn pawn)
     {
         ArgumentNullException.ThrowIfNull(pawn);
         if (Verse.Current.ProgramState != ProgramState.Playing || !online()) return false;
         Reseed();
-        if (Session is not { } current || flight is not null) return false;
+        if (Session is not { } current || Busy(pawn.thingIDNumber)) return false;
         if (!Backlog.Claim(pawn.thingIDNumber)) return false;
-        if (Begin(current, pawn, force: true)) return true;
+        retries.Succeeded(pawn.thingIDNumber);
+        if (Begin(current, pawn, force: true, ProfileTrigger.Joined)) return true;
         Backlog.Failed(pawn.thingIDNumber);
         return false;
     }
 
     // One saga entry for an event the pawn would tell its grandchildren about, from the consolidation that scored it
     // (SagaRules.Candidate) or a developer's request. A pawn without an origin and persona yet is offered first and
-    // its entry written once they exist; one saga job per pawn runs at a time, and an event already in the saga is
-    // skipped. Nothing starts while the server is not Online. Returns whether an entry was started or set to wait.
+    // its entry written once they exist, as is one whose profile chain or split is in flight; one saga job per pawn
+    // runs at a time, and an event already in the saga is skipped. Nothing starts while the server is not Online.
+    // Returns whether an entry was started or set to wait.
     public bool SagaFor(int pawn, long eventSeq)
     {
         if (Verse.Current.ProgramState != ProgramState.Playing || !online()) return false;
         Reseed();
         if (Session is not { } current || sagas.Contains(pawn)) return false;
-        var saga = Saga(pawn);
+        var saga = StoredSaga(pawn);
         if (saga?.Holds(eventSeq) == true) return false;
-        var origin = Origin(pawn);
-        var persona = Persona(pawn);
+        var origin = StoredOrigin(pawn);
+        var persona = StoredPersona(pawn);
         var subject = PawnLookup.Find(pawn);
+        if (flights.ContainsKey(pawn))
+        {
+            waitingSagas[pawn] = eventSeq;
+            return true;
+        }
         if (origin is null || persona is null)
         {
             waitingSagas[pawn] = eventSeq;
@@ -220,7 +328,9 @@ public sealed class ProfileService
         var facts = Facts(subject);
         var entries = saga?.Entries ?? [];
         var now = (long)Find.TickManager.TicksGame;
-        _ = Task.Run(() => SubmitSaga(current, pawn, eventSeq, now, facts, origin, persona, entries));
+        var sent = new SagaInput(entries, GameNames.Render(origin.Text), GameNames.Render(persona)!, [.. entries.Select(e => StoredNames.Map(e, GameNames.Render))],
+            [.. StoredNames.Placeholders(StoredNames.Texts(origin), StoredNames.Texts(persona), StoredNames.Texts(saga))]);
+        _ = Task.Run(() => SubmitSaga(current, pawn, eventSeq, now, facts, sent));
         return true;
     }
 
@@ -269,105 +379,197 @@ public sealed class ProfileService
         return true;
     }
 
-    private bool Begin(LedgerSession current, Pawn pawn, bool force)
+    private bool Begin(LedgerSession current, Pawn pawn, bool force, ProfileTrigger trigger)
     {
         var id = pawn.thingIDNumber;
-        var run = new Flight(current, id, Facts(pawn), force);
-        if (!force && Origin(id) is { } origin)
+        var run = new Flight(current, id, Facts(pawn), force, trigger);
+        var stored = StoredOrigin(id);
+        run.Names = GameNames.ForJob(id, [], StoredNames.Placeholders(StoredNames.Texts(stored)));
+        if (!force && stored is { Text.Length: > 0 } origin)
         {
-            flight = run;
-            LogTool.Debug($"Profiles: {run.Facts.Name} ({id}) has an origin; writing the persona");
-            return SubmitPersona(run, origin.Parts);
+            flights[id] = run;
+            var submitted = origin.NeedsSplit ? SubmitSplit(run, origin.Text) : SubmitPersona(run, origin.Text);
+            if (!submitted)
+            {
+                _ = flights.Remove(id);
+                return false;
+            }
+            LogTool.Debug($"Profiles: {run.Facts.Name} ({id}) has an origin; {(origin.NeedsSplit ? "splitting it for the Bio tab" : "writing the persona")}");
+            return true;
         }
         if (PawnReflection.Reflect(pawn) is not { } clean) return false;
+        run.Names = run.Names.With(GameNames.People(clean));
         var draft = PawnDraft.RenderOrigin(PawnDigest.From(clean));
-        flight = run;
         var jobId = client.Submit<JobResult.Origin>(
             new Job.Origin(id, run.Facts, draft),
             result => GameThread.Perform(() => OriginWritten(run, result)),
             (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
-        if (jobId is null)
-        {
-            flight = null;
-            return false;
-        }
+        if (jobId is null) return false;
+        flights[id] = run;
         run.JobId = jobId;
         LogTool.Debug($"Profiles: writing {run.Facts.Name}'s ({id}) origin from a {draft.Length}-character draft");
         return true;
     }
 
-    private bool SubmitPersona(Flight run, OriginParts origin)
+    // The first queued split whose pawn has no job in flight and whose pawn and origin are still there, as a flight of
+    // its own; a split whose pawn is busy stays queued for a later tick.
+    private bool BeginSplit(LedgerSession current)
     {
-        var jobId = client.Submit<JobResult.Persona>(
-            new Job.Persona(run.Pawn, run.Facts, origin),
-            result => GameThread.Perform(() => PersonaWritten(run, result)),
-            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
-        if (jobId is null)
+        for (var i = 0; i < splits.Count; i++)
         {
-            if (ReferenceEquals(flight, run)) flight = null;
+            var id = splits[i];
+            if (Busy(id)) continue;
+            splits.RemoveAt(i);
+            if (PawnLookup.Find(id) is not { } pawn || StoredOrigin(id) is not { Text.Length: > 0 } origin)
+            {
+                i--;
+                continue;
+            }
+            var run = new Flight(current, id, Facts(pawn), force: false, ProfileTrigger.Joined, splitOnly: true)
+            {
+                Names = GameNames.ForJob(id, [], StoredNames.Placeholders(StoredNames.Texts(origin))),
+            };
+            flights[id] = run;
+            if (SubmitSplit(run, origin.Text))
+            {
+                LogTool.Debug($"Profiles: splitting {run.Facts.Name}'s ({id}) origin again for the Bio tab");
+                return true;
+            }
+            _ = flights.Remove(id);
+            splits.Insert(i, id);
             return false;
         }
+        return false;
+    }
+
+    // Each Submit leaves the flight to its caller when the client refuses the job (its backlog is full). Origin is the
+    // stored paragraph; the job is sent it rendered.
+    private bool SubmitSplit(Flight run, string origin)
+    {
+        var jobId = client.Submit<JobResult.OriginSplit>(
+            new Job.OriginSplit(run.Pawn, run.Facts, GameNames.Render(origin)),
+            result => GameThread.Perform(() => SplitWritten(run, origin, result)),
+            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
+        if (jobId is null) return false;
         run.JobId = jobId;
         return true;
     }
 
-    private bool IsLive(Flight run) => ReferenceEquals(flight, run) && ReferenceEquals(Session, run.Session);
+    private bool SubmitPersona(Flight run, string origin)
+    {
+        var jobId = client.Submit<JobResult.Persona>(
+            new Job.Persona(run.Pawn, run.Facts, GameNames.Render(origin)),
+            result => GameThread.Perform(() => PersonaWritten(run, result)),
+            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
+        if (jobId is null) return false;
+        run.JobId = jobId;
+        return true;
+    }
+
+    private bool IsCurrent(Flight run) => flights.TryGetValue(run.Pawn, out var current) && ReferenceEquals(current, run);
+
+    private bool IsLive(Flight run) => IsCurrent(run) && ReferenceEquals(Session, run.Session);
 
     private void OriginWritten(Flight run, JobResult.Origin result)
     {
         if (!IsLive(run)) return;
-        var origin = new PawnOrigin(result.Childhood, run.Facts.Adult ? result.Adulthood : null, ProfileSource.Model, Now).Clipped();
-        if (origin.Childhood.Length == 0)
+        var origin = new PawnOrigin(result.Text, Source: ProfileSource.Model, Tick: Now).Clipped();
+        if (origin.Text.Length == 0)
         {
             Unanswered(run, "the origin came back empty");
             return;
         }
+        origin = StoredNames.Map(origin, run.Names.Tokenize);
         _ = Store(PawnOrigin.Kind, run.Pawn, origin.ToJson());
-        LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) origin written");
-        if (!run.Force && Persona(run.Pawn) is not null)
+        LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) origin written, {origin.Text.Length} characters");
+        if (!SubmitSplit(run, origin.Text)) Unanswered(run, "the job queue is full");
+    }
+
+    // The parts join the stored origin they were split from; when the origin changed meanwhile, the answer is dropped
+    // (the change queued its own split) and the run goes on with the stored text.
+    private void SplitWritten(Flight run, string split, JobResult.OriginSplit result)
+    {
+        if (!IsLive(run)) return;
+        if (StoredOrigin(run.Pawn) is not { Text.Length: > 0 } stored)
+        {
+            Unanswered(run, "the origin is gone");
+            return;
+        }
+        if (string.Equals(stored.Text, split, StringComparison.Ordinal))
+        {
+            var parts = stored with { Childhood = Part(run, result.Childhood), Adulthood = run.Facts.Adult ? Part(run, result.Adulthood) : null, PartsStale = false };
+            if (!parts.HasParts)
+            {
+                Unanswered(run, "the split came back empty");
+                return;
+            }
+            _ = Store(PawnOrigin.Kind, run.Pawn, parts.ToJson());
+            LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) origin split for the Bio tab");
+        }
+        if (run.SplitOnly || (!run.Force && StoredPersona(run.Pawn) is not null))
         {
             End(run, completed: true);
             return;
         }
-        if (!SubmitPersona(run, origin.Parts)) Backlog.Failed(run.Pawn);
+        if (!SubmitPersona(run, stored.Text)) Unanswered(run, "the job queue is full");
     }
 
     private void PersonaWritten(Flight run, JobResult.Persona result)
     {
         if (!IsLive(run)) return;
         var persona = (result.Value with { Source = ProfileSource.Model, Tick = Now }).Clipped();
-        _ = Store(Profiles.Persona.Kind, run.Pawn, persona.ToJson());
+        _ = Store(Profiles.Persona.Kind, run.Pawn, StoredNames.Map(persona, run.Names.Tokenize).ToJson());
         LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) persona written: {persona.Temperament}, {persona.Speech}, {persona.Outlook}");
         End(run, completed: true);
     }
 
+    // One of the Bio tab's texts as stored: cut to its cap, then its names replaced; null when empty.
+    private static string? Part(Flight run, string? text) =>
+        string.IsNullOrWhiteSpace(text) ? null : run.Names.Tokenize(ProfileText.Clip(text, ProfileLimits.MaxOriginPart));
+
+    // A step that failed ends the pawn's flight and schedules the retry (ProfileRetries), or gives the pawn up for
+    // the session once the delays are spent.
     private void Unanswered(Flight run, string reason)
     {
-        if (!ReferenceEquals(flight, run)) return;
-        LogTool.Warning($"Profiles: {run.Facts.Name}'s ({run.Pawn}) profile was not written, {reason}");
+        if (!IsCurrent(run)) return;
+        var delay = retries.Failed(new ProfileRetry(run.Pawn, run.Trigger, run.SplitOnly), DateTime.UtcNow);
+        var what = run.SplitOnly ? "origin split" : "profile";
+        LogTool.Warning(delay is { } wait
+            ? $"Profiles: {run.Facts.Name}'s ({run.Pawn}) {what} was not written, {reason}; trying again in {wait.TotalMinutes:0} minutes"
+            : $"Profiles: {run.Facts.Name}'s ({run.Pawn}) {what} was not written, {reason}; given up for this session after {ProfileRetries.Delays.Count} retries");
         End(run, completed: false);
     }
 
     private void End(Flight run, bool completed)
     {
-        if (!ReferenceEquals(flight, run)) return;
-        flight = null;
-        if (completed) Backlog.Completed(run.Pawn);
-        else Backlog.Failed(run.Pawn);
-        if (completed && waitingSagas.Remove(run.Pawn, out var eventSeq)) _ = SagaFor(run.Pawn, eventSeq);
+        if (!IsCurrent(run)) return;
+        _ = flights.Remove(run.Pawn);
+        if (completed) retries.Succeeded(run.Pawn);
+        if (!run.SplitOnly)
+        {
+            if (completed) Backlog.Completed(run.Pawn);
+            else Backlog.Failed(run.Pawn);
+        }
+        if (waitingSagas.Remove(run.Pawn, out var eventSeq)) _ = SagaFor(run.Pawn, eventSeq);
     }
 
     // Worker: the server reads the event from the file, so the writer is flushed first; the event's tick dates the
     // entry, which keeps the saga in the order things happened.
-    private void SubmitSaga(LedgerSession current, int pawn, long eventSeq, long now, ProfileFacts facts, PawnOrigin origin, Persona persona, IReadOnlyList<SagaEntry> entries)
+    // The entries are sent rendered, with the score reason the server reads given its current names; the reply is
+    // stored against the pawn's names, the people around the event and the placeholders of what was sent.
+    private void SubmitSaga(LedgerSession current, int pawn, long eventSeq, long now, ProfileFacts facts, SagaInput input)
     {
         long tick;
+        IReadOnlyList<NamedText> people;
+        IReadOnlyList<NamedText> placeholders;
         try
         {
             if (!current.FlushAsync().Wait(TimeSpan.FromSeconds(5)))
                 LogTool.Warning("Ledger writer is behind; the saga entry may not find its event");
             var found = current.Query.EventsBySeq([eventSeq]);
             tick = found.Count > 0 ? found[0].Tick : now;
+            people = StoredNameInputs.PeopleAround(current, pawn, eventSeq, SagaContextBefore, SagaContextAfter);
+            placeholders = [.. input.Placeholders, .. NameTokens.Placeholders(current.Query.LatestSalience(pawn, eventSeq)?.Reason)];
         }
         catch (Exception ex)
         {
@@ -375,24 +577,25 @@ public sealed class ProfileService
             _ = GameThread.Perform(() => sagas.Remove(pawn));
             return;
         }
-        var job = new Job.Saga(current.File.Path, current.Chain, pawn, eventSeq, now, facts, origin.Parts, persona, entries, SagaLimits.MaxEntries);
+        var names = GameNames.Directory.Subset(placeholders.Select(p => p.Key));
+        var job = new Job.Saga(current.File.Path, current.Chain, pawn, eventSeq, now, facts, input.Origin, input.Persona, input.Rendered, SagaLimits.MaxEntries, names);
         var jobId = client.Submit<JobResult.Saga>(
             job,
-            result => GameThread.Perform(() => SagaWritten(current, pawn, entries, new SagaEntry(tick, result.Text, eventSeq), result.Retire)),
+            result => GameThread.Perform(() => SagaWritten(current, pawn, input.Stored, new SagaEntry(tick, result.Text, eventSeq), result.Retire, GameNames.ForJob(pawn, people, placeholders))),
             (outcome, reason) => _ = GameThread.Perform(() =>
             {
                 _ = sagas.Remove(pawn);
                 LogTool.Warning($"Profiles: the saga entry for {facts.Name} ({pawn}) was not written, {outcome}: {reason}");
             }));
         if (jobId is null) _ = GameThread.Perform(() => sagas.Remove(pawn));
-        else LogTool.Debug($"Profiles: writing a saga entry for {facts.Name} ({pawn}) from event {eventSeq}, {entries.Count} entries so far");
+        else LogTool.Debug($"Profiles: writing a saga entry for {facts.Name} ({pawn}) from event {eventSeq}, {input.Stored.Count} entries so far");
     }
 
-    private void SagaWritten(LedgerSession current, int pawn, IReadOnlyList<SagaEntry> sent, SagaEntry candidate, int? retire)
+    private void SagaWritten(LedgerSession current, int pawn, IReadOnlyList<SagaEntry> sent, SagaEntry candidate, int? retire, NameSet names)
     {
         _ = sagas.Remove(pawn);
         if (!ReferenceEquals(Session, current)) return;
-        var merged = SagaRules.Merge(Saga(pawn), sent, candidate, retire, Now);
+        var merged = SagaRules.Merge(StoredSaga(pawn), sent, candidate, retire, Now, store: names.Tokenize);
         if (merged is null)
         {
             LogTool.Debug($"Profiles: the saga entry for pawn {pawn} was not kept (retire {retire?.ToString(CultureInfo.InvariantCulture) ?? "none"} of {sent.Count})");

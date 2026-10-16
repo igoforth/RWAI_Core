@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Nainstalováno, nepřihlášeno</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Nainstalováno v tomto počítači, ale hra to odsud nemůže použít</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Přihlášeno pomocí vašeho plánu Claude, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Přihlášeno pomocí klíče API; žádosti jsou účtovány tomuto účtu</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Přihlášeno pomocí API klíče</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Použít</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code není nainstalován</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code není dosažitelný</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
 
 {2} může tyto podmínky změnit. Když se RimWorldAI přizpůsobí změně, zobrazí toto upozornění znovu, než použije vaše předplatné.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští Claude Code, program od Anthropicu, přesně v té podobě, v jaké ho Anthropic publikuje: verzi, kterou jste si sami nainstalovali, nebo – pokud ji hra nemůže spustit – verzi, kterou pro vás stáhne přímo od Anthropicu (cca 250 MB) a ověří její kontrolní součet s daty publikovanými Anthropicem. Přihlašujete se na vlastní stránce Anthropicu ve svém prohlížeči; RimWorldAI nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě Anthropicu nic neodesílá. Vaše používání se řídí podmínkami Anthropicu pro váš tarif (Spotřebitelské podmínky pro Pro a Max, Komerční podmínky pro Team a Enterprise) a jeho Zásadami používání. Podmínky Anthropicu vám umožňují v nastavení Clauda odhlásit trénování na vašich konverzacích. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, v rámci měsíčních kreditů API, které obsahují; Anthropic uvádí, že to může po upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. Pokud je Claude Code místo toho přihlášen pomocí klíče API, jsou požadavky účtovány tomuto účtu.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští Claude Code, program od společnosti Anthropic, přesně tak, jak jej Anthropic publikuje: buď kopii, kterou jste sami nainstalovali, nebo – pokud hra nemůže žádnou spustit – kopii, kterou pro vás stáhne přímo od Anthropicu (cca 250 MB) a ověří její kontrolní součet oproti údajům zveřejněným Anthropicem. Přihlašujete se na vlastní stránce Anthropicu ve svém prohlížeči; RimWorldAI nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě společnosti Anthropic nic neodesílá. Vaše používání se řídí podmínkami společnosti Anthropic pro váš tarif (Spotřebitelské podmínky pro Pro a Max, Komerční podmínky pro Team a Enterprise) a jejími Zásadami používání. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování modelů na vašich konverzacích v nastavení Clauad. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, z měsíčních API kreditů, které tyto tarify obsahují; Anthropic uvádí, že toto může po předchozím upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. RimWorldAI využívá pouze tarif Claude: pokud je Claude Code přihlášen pomocí API klíče, požádá vás o přihlášení pomocí vašeho tarifu a dokud tak neučiníte, nic neodešle.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Spusťte AI server a poté se zde přihlaste.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI server neběží.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProfileEdit>Upravit</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Napsat</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Uložit</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Jakmile vypravěč zapíše, odkud osoba pochází, naježděním myší na její dětství nebo dospělost v záložce Biografie se zobrazí tento příběh namísto původního textu hry. Název zázemí, dovednosti a zakázaná práce zůstanou zachovány. Malá ikona vedle zázemí přepne danou osobu zpět na původní text hry.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Jakmile vypravěč zapíše, odkud osoba pochází, najetí myší na její dětství nebo dospělost na kartě Bio zobrazí tuto část vyprávění namísto původního textu minulosti ze hry. Název minulosti, dovednosti a zakázaná práce zůstanou zachovány. Malá ikona vedle minulostí přepne danou osobu zpět na text hry.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Zobrazuje se příběh postavy z RimWorldAI. Kliknutím zobrazíte původní příběh ze hry.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Zobrazuje se vlastní příběh hry. Kliknutím zobrazíte příběh RimWorldAI.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Vypravěč píše příběh postavy {0}.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProfileSagaWriting>Vypravěč přidává novou kapitolu do ságy postavy {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Původ</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Odkud tato osoba pochází, vyprávěno jako příběh. Vypravěč ho napíše, když běží AI, nebo ho můžete napsat hned.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Dětství:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Dospělost:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Sága</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Velké skutky a rány v životě této postavy od doby, kdy přišla; ty, o kterých by vyprávěla svým vnoučatům. Vypravěč jeden přidá, kdykoliv se něco takového stane.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Přidat</RWAI_ProfileAdd>

@@ -51,7 +51,7 @@ public static class DevFeedRegistration
         return
         [
             $"{snapshot?.State.ToString() ?? "?"} ({snapshot?.Text ?? "?"}), tier {settings?.ActiveModelSize.ToString() ?? "?"}, provider {settings?.Provider.ToString() ?? "?"}, VRAM {AICoreMod.VramMb.ToString(CultureInfo.InvariantCulture)} MB",
-            $"Jobs: {board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {(board.InFlight is null ? "none" : "one")} in flight, {(AICoreMod.Client.IsConnected ? "connected" : "no connection")}",
+            $"Jobs: {board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {board.InFlight.Count.ToString(CultureInfo.InvariantCulture)} in flight (at most {AICoreMod.Client.MaxConcurrentJobs.ToString(CultureInfo.InvariantCulture)}), {(AICoreMod.Client.IsConnected ? "connected" : "no connection")}",
         ];
     }
 }

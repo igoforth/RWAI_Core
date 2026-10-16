@@ -28,6 +28,10 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
 
     public bool IsConnected => _connection?.IsOpen == true;
 
+    // How many jobs the server answers at once, from its hello; 1 before the handshake and from a server that
+    // does not say.
+    public int MaxConcurrentJobs => Math.Max(1, Server?.MaxConcurrentJobs ?? 1);
+
     // True once the server reports llamafile healthy; jobs sent before that wait on the server side.
     public bool Ready
     {
@@ -157,6 +161,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
                 Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
                 Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
                 Job.Origin origin => await SendAsync(connection, origin, request.Language, token).ConfigureAwait(false),
+                Job.OriginSplit split => await SendAsync(connection, split, request.Language, token).ConfigureAwait(false),
                 Job.Persona persona => await SendAsync(connection, persona, request.Language, token).ConfigureAwait(false),
                 Job.Saga saga => await SendAsync(connection, saga, request.Language, token).ConfigureAwait(false),
                 _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
@@ -186,7 +191,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         var wire = await connection.InvokeAsync(
             "consolidate",
             new ConsolidateParams(job.LedgerPath, chain.RootElement.Clone(), job.Pawn, job.SinceSeq, job.ThroughSeq, job.MaxEvents, job.NowTick,
-                job.Facts.Name, job.Facts.Age, job.Facts.Gender, job.Facts.Traits, job.Facts.Mood, language, job.Rebuild),
+                job.Facts.Name, job.Facts.Age, job.Facts.Gender, job.Facts.Traits, job.Facts.Mood, language, job.Rebuild, job.Names),
             RpcJsonContext.Default.ConsolidateParams,
             RpcJsonContext.Default.ConsolidateWireResult,
             token).ConfigureAwait(false);
@@ -200,9 +205,21 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             "write_origin",
             new WriteOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Draft, language),
             RpcJsonContext.Default.WriteOriginParams,
-            RpcJsonContext.Default.OriginWire,
+            RpcJsonContext.Default.WriteOriginResult,
             token).ConfigureAwait(false);
-        return new JobResult.Origin(job.Pawn, wire.Childhood ?? "", wire.Adulthood);
+        return new JobResult.Origin(job.Pawn, wire.Text ?? "");
+    }
+
+    private static async Task<JobResult.OriginSplit> SendAsync(JsonRpcConnection connection, Job.OriginSplit job, SupportedLanguage language, CancellationToken token)
+    {
+        var facts = job.Facts;
+        var wire = await connection.InvokeAsync(
+            "split_origin",
+            new SplitOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Text, language),
+            RpcJsonContext.Default.SplitOriginParams,
+            RpcJsonContext.Default.SplitOriginResult,
+            token).ConfigureAwait(false);
+        return new JobResult.OriginSplit(job.Pawn, wire.Childhood ?? "", wire.Adulthood);
     }
 
     private static async Task<JobResult.Persona> SendAsync(JsonRpcConnection connection, Job.Persona job, SupportedLanguage language, CancellationToken token)
@@ -210,7 +227,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         var facts = job.Facts;
         var wire = await connection.InvokeAsync(
             "write_persona",
-            new WritePersonaParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, new OriginWire(job.Background.Childhood, job.Background.Adulthood), language),
+            new WritePersonaParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Background, language),
             RpcJsonContext.Default.WritePersonaParams,
             RpcJsonContext.Default.PersonaWire,
             token).ConfigureAwait(false);
@@ -226,9 +243,9 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             "write_saga",
             new WriteSagaParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony,
                 job.LedgerPath, chain.RootElement.Clone(), job.Pawn, job.EventSeq, job.NowTick,
-                new OriginWire(job.Background.Childhood, job.Background.Adulthood),
+                job.Background,
                 new PersonaWire(persona.Temperament, persona.Speech, persona.Outlook, persona.Wants, persona.Fears, persona.Habit),
-                [.. job.Entries.Select(e => new SagaEntryWire(e.Tick, e.Text))], job.MaxEntries, language),
+                [.. job.Entries.Select(e => new SagaEntryWire(e.Tick, e.Text))], job.MaxEntries, language, job.Names),
             RpcJsonContext.Default.WriteSagaParams,
             RpcJsonContext.Default.WriteSagaResult,
             token).ConfigureAwait(false);

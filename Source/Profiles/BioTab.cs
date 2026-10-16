@@ -5,8 +5,9 @@ using Verse;
 
 namespace AICore.Profiles;
 
-// Which text a pawn's backstory rows show: its origin's part for the slot when the pawn has one, the global setting
-// is on and the pawn's own switch has not kept the game's text. Game thread (the Bio tab draws there).
+// Which text a pawn's backstory rows show: the part split from its origin for the slot when the pawn has one (the
+// childhood text on the childhood row, the adulthood text on the adulthood row; a slot without a part keeps the game's
+// text), the global setting is on and the pawn's own switch has not kept the game's text. Game thread (the Bio tab draws there).
 public static class BioBackstory
 {
     public static bool Showing(Pawn pawn)
@@ -14,7 +15,7 @@ public static class BioBackstory
         ArgumentNullException.ThrowIfNull(pawn);
         return AICoreMod.Settings?.ShowBackstories != false
             && AICoreMod.Profiles is { } profiles
-            && profiles.Origin(pawn.thingIDNumber) is not null
+            && profiles.Origin(pawn.thingIDNumber) is { HasParts: true }
             && !profiles.ShowsVanilla(pawn.thingIDNumber);
     }
 
@@ -82,8 +83,8 @@ public static class BackstoryDef_FullDescriptionFor_Patch
 }
 
 // The per-pawn switch beside the backstory rows: a small RimWorldAI icon, lit while the origin shows and dim while the
-// game's own text does; a click stores the choice as the pawn's profile_view row. Drawn only for a pawn that has an
-// origin, while the global setting is on, in a running game.
+// game's own text does; a click stores the choice as the pawn's profile_view row. Drawn only for a pawn whose origin
+// has been split for the Bio tab, while the global setting is on, in a running game.
 [HarmonyPatch(typeof(CharacterCardUtility), "DoLeftSection")]
 public static class CharacterCardUtility_DoLeftSection_Patch
 {
@@ -94,7 +95,7 @@ public static class CharacterCardUtility_DoLeftSection_Patch
         try
         {
             var id = pawn.thingIDNumber;
-            if (profiles.Origin(id) is null) return;
+            if (profiles.Origin(id) is not { HasParts: true }) return;
             var first = story.Childhood ?? story.Adulthood;
             if (first is null) return;
             var font = Text.Font;

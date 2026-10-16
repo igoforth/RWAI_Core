@@ -36,6 +36,7 @@ public class PythonInteropTests
             Assert.Equal(1, transport.Server!.ProtocolVersion);
             Assert.Equal("mini", transport.Server.ModelSize);
             Assert.Equal("local", transport.Server.Provider);
+            Assert.Equal(1, transport.MaxConcurrentJobs);
 
             var request = new JobRequest(1, DateTime.UtcNow, SupportedLanguage.Japanese, new Job.ArtDescription(123, "<saveable/>", "Untitled", "Plain"));
             var response = await transport.SendAsync(request, CancellationToken.None);
@@ -46,6 +47,66 @@ public class PythonInteropTests
 
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
+
+            Assert.True(await transport.ShutdownServerAsync(TimeSpan.FromSeconds(5)));
+            Assert.True(await Task.Run(() => server.WaitForExit(10_000)), "server did not exit on shutdown: " + await stderr);
+        }
+        finally
+        {
+            if (!server.HasExited) server.Kill(entireProcessTree: true);
+            if (File.Exists(socket)) File.Delete(socket);
+            if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
+        }
+    }
+}
+
+// Two jobs at once through the real server on a provider that answers two at once (the Claude Code stub, whose art
+// request takes a moment and names how many ran together): hello reports the concurrency, JobClient keeps both in
+// flight, and the server's job gate lets both run.
+public class PythonConcurrencyInteropTests
+{
+    private static bool Enabled => Environment.GetEnvironmentVariable("RWAI_INTEROP_TESTS") is not null && !OperatingSystem.IsWindows();
+
+    private static string ServerDir => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "AIServer"));
+
+    [Fact]
+    public async Task Two_jobs_run_at_once_on_a_provider_that_answers_two()
+    {
+        if (!Enabled) return;
+
+        var socket = Path.Combine(Path.GetTempPath(), $"rwai-interop-pair-{Environment.ProcessId}.sock");
+        var endpoint = new RpcEndpoint.Unix(socket);
+        var root = Path.Combine(Path.GetTempPath(), $"rwai-interop-pair-root-{Environment.ProcessId}");
+        using var server = Process.Start(new ProcessStartInfo("uv", $"run python tests/support/rpc_stub_server.py {endpoint} \"{root}\" claude_cli")
+        {
+            WorkingDirectory = ServerDir,
+            RedirectStandardError = true,
+            RedirectStandardOutput = true,
+            UseShellExecute = false,
+        })!;
+        var stderr = server.StandardError.ReadToEndAsync();
+        try
+        {
+            var transport = new JsonRpcTransport(endpoint, "test", new JsonRpcTransport.Options(
+                TimeSpan.FromSeconds(60), TimeSpan.FromMilliseconds(200), TimeSpan.FromMilliseconds(200), TimeSpan.FromSeconds(10)));
+            await using var client = new JobClient { Transport = transport };
+            await client.UpdateRunningStateAsync(true);
+            Assert.Equal(2, transport.MaxConcurrentJobs);
+            Assert.Equal(2, client.MaxConcurrentJobs);
+
+            var descriptions = new System.Collections.Concurrent.ConcurrentBag<string>();
+            var both = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            for (var hash = 1; hash <= 2; hash++)
+            {
+                Assert.True(client.AddJob<JobResult.ArtDescription>(new Job.ArtDescription(hash, "<saveable/>", "Untitled", "Plain"), art =>
+                {
+                    descriptions.Add(art.Description ?? "");
+                    if (descriptions.Count == 2) both.SetResult();
+                    return Task.CompletedTask;
+                }));
+            }
+            await both.Task.WaitAsync(TimeSpan.FromSeconds(30));
+            Assert.Contains(descriptions, d => d.Contains("peak 2", StringComparison.Ordinal));
 
             Assert.True(await transport.ShutdownServerAsync(TimeSpan.FromSeconds(5)));
             Assert.True(await Task.Run(() => server.WaitForExit(10_000)), "server did not exit on shutdown: " + await stderr);

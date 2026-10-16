@@ -35,7 +35,7 @@ public sealed record ProfileTabLayout(Rect Title, Rect Status, Rect Body)
     }
 }
 
-// The Profile tab on every humanlike pawn and its corpse: the pawn's origin (childhood and adulthood), its saga oldest
+// The Profile tab on every humanlike pawn and its corpse: the pawn's origin (one paragraph), its saga oldest
 // first and its persona, each with who wrote it and an Edit button, and the player's notes where an earlier version
 // of the tab kept some. Without a part, a plain note and a Write button. It reads through the profile service's
 // cache, so a just-saved edit shows at once.
@@ -92,7 +92,7 @@ public sealed class ITab_Profile : ITab
 
     private static string StatusLine(ProfileService profiles, int pawn, string name, bool empty)
     {
-        if (profiles.Writing == pawn) return "RWAI_ProfileWriting".Translate(name);
+        if (profiles.IsWriting(pawn)) return "RWAI_ProfileWriting".Translate(name);
         if (profiles.Backlog.IsPending(pawn)) return "RWAI_ProfileWaiting".Translate(name);
         if (profiles.WritingSaga(pawn)) return "RWAI_ProfileSagaWriting".Translate(name);
         return empty ? "RWAI_ProfileNone".Translate(name) : "";
@@ -133,8 +133,7 @@ public sealed class ITab_Profile : ITab
         if (clicked) EditOrigin(pawn, name, origin);
         if (origin is null) return Paragraph("RWAI_ProfileOriginNone".Translate(), width, y, gray: true) + ProfileTabLayout.Gap * 2f;
         y = Paragraph(WrittenBy(origin.Source, origin.Tick), width, y, gray: true);
-        y = Paragraph("RWAI_ProfileChildhood".Translate() + " " + origin.Childhood, width, y + 4f);
-        if (origin.Adulthood is { Length: > 0 } adulthood) y = Paragraph("RWAI_ProfileAdulthood".Translate() + " " + adulthood, width, y + 4f);
+        y = Paragraph(origin.Text, width, y + 4f);
         return y + ProfileTabLayout.Gap * 2f;
     }
 
@@ -182,7 +181,7 @@ public sealed class ITab_Profile : ITab
     }
 
     private static void EditOrigin(Pawn pawn, string name, PawnOrigin? origin) =>
-        Find.WindowStack.Add(ProfileEditor.Origin(pawn.thingIDNumber, name, origin, adult: pawn.story?.Adulthood is not null || origin?.Adulthood is not null));
+        Find.WindowStack.Add(ProfileEditor.Origin(pawn.thingIDNumber, name, origin));
 }
 
 // One text the editor edits: its label, the text it starts from, the stored cap, and whether it takes several lines.
@@ -202,13 +201,11 @@ public sealed class ProfileEditor(string title, IReadOnlyList<EditorField> field
 
     public override Vector2 InitialSize => new(600f, 560f);
 
-    public static ProfileEditor Origin(int pawn, string name, PawnOrigin? origin, bool adult)
-    {
-        List<EditorField> fields = [new("RWAI_ProfileChildhood".Translate(), origin?.Childhood ?? "", ProfileLimits.MaxOriginPart, Multiline: true)];
-        if (adult) fields.Add(new("RWAI_ProfileAdulthood".Translate(), origin?.Adulthood ?? "", ProfileLimits.MaxOriginPart, Multiline: true));
-        return new ProfileEditor("RWAI_ProfileEditOrigin".Translate(name), fields,
-            texts => AICoreMod.Profiles?.WriteOrigin(pawn, texts[0], texts.Count > 1 ? texts[1] : null) ?? false);
-    }
+    // The origin paragraph only: the Bio tab's two texts are split from it again once it is saved.
+    public static ProfileEditor Origin(int pawn, string name, PawnOrigin? origin) => new(
+        "RWAI_ProfileEditOrigin".Translate(name),
+        [new("RWAI_ProfileOrigin".Translate(), origin?.Text ?? "", ProfileLimits.MaxOrigin, Multiline: true)],
+        texts => AICoreMod.Profiles?.WriteOrigin(pawn, texts[0]) ?? false);
 
     public static ProfileEditor Persona(int pawn, string name, Persona? persona) => new(
         "RWAI_ProfileEditPersona".Translate(name),

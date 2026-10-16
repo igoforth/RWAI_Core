@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Zainstalowano, nie zalogowano</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Zainstalowano na tym komputerze, ale gra nie może tego stąd użyć</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Zalogowano przy użyciu planu Claude, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Zalogowano przy użyciu klucza API; opłaty za żądania są naliczane na tym koncie</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Zalogowano przy użyciu klucza API</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Użyj</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Program Claude Code nie jest zainstalowany</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code jest niedostępny</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
 
 {2} może zmienić te warunki. Gdy RimWorldAI dostosuje się do zmiany, wyświetli to powiadomienie ponownie, zanim skorzysta z Twojego planu.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Logowanie odbywa się za pomocą własnej strony OpenAI w Twojej przeglądarce. Korzystanie z usługi podlega Warunkom logowania przez ChatGPT oraz Warunkom korzystania z usługi ChatGPT wydanym przez OpenAI; Zużycie jest widoczne w sekcji Ustawienia &gt; Zużycie na stronie chatgpt.com, gdzie możesz również ustawić limit dla tej aplikacji lub ją odłączyć. Mod RimWorldAI przechowuje token logowania wyłącznie w folderze RWAI na tym komputerze.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI uruchamia Claude Code, program firmy Anthropic, dokładnie w takiej formie, w jakiej wydaje go Anthropic: kopię zainstalowaną samodzielnie przez Ciebie lub – gdy gra nie może jej uruchomić – kopię pobieraną dla Ciebie z serwerów Anthropic (około 250 MB) i weryfikowaną z sumą kontrolną opublikowaną przez Anthropic. Logujesz się na własnej stronie Anthropic w przeglądarce; RimWorldAI nigdy nie odczytuje ani nie przechowuje Twoich danych logowania Claude i nie wysyła niczego bezpośrednio do Anthropic. Twoje korzystanie z usługi podlega warunkom Anthropic odpowiednim dla Twojego planu (Warunkom Konsumenckim w planach Pro i Max, Warunkom Komercyjnym w planach Team i Enterprise) oraz jej Zasadom Użytkowania. Warunki Anthropic pozwalają na rezygnację z trenowania modeli na Twoich rozmowach w ustawieniach Claude. Każde zapytanie liczy się jako jedna tura w ramach limitów Twojego planu lub – w planach Max i Team – miesięcznych środków API w nich zawartych; Anthropic zastrzega, że może to zmienić po uprzednim powiadomieniu. Polecenie /usage w Claude Code pokazuje Twoje limity. Jeśli Claude Code jest zalogowany przy użyciu klucza API, zapytania są rozliczane na koncie powiązanym z tym kluczem.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI uruchamia Claude Code, program firmy Anthropic, dokładnie w takiej formie, w jakiej wydaje go Anthropic: kopię zainstalowaną samodzielnie przez Ciebie lub, gdy gra nie może jej uruchomić, kopię pobieraną dla Ciebie z serwerów Anthropic (około 250 MB) i weryfikowaną z sumą kontrolną opublikowaną przez Anthropic. Logujesz się na własnej stronie Anthropic w przeglądarce; RimWorldAI nigdy nie odczytuje ani nie przechowuje Twoich danych logowania Claude i nie wysyła niczego bezpośrednio do Anthropic. Twoje korzystanie z usługi podlega warunkom Anthropic odpowiednim dla Twego planu (Warunki Konsumenckie dla wersji Pro i Max, Warunki Komercyjne dla wersji Team i Enterprise) oraz Polityce Użytkowania. Warunki Anthropic pozwalają na rezygnację z trenowania modeli na Twoich rozmowach w ustawieniach Claude. Każde zapytanie stanowi jedną turę w ramach limitów Twojego planu lub, w planach Max i Team, comiesięcznych środków API w nich zawartych; Anthropic zastrzega, że może to zmienić po uprzednim powiadomieniu. Polecenie /usage w Claude Code pokazuje Twoje limity. RimWorldAI korzysta wyłącznie z planu Claude: jeśli Claude Code jest zalogowany przy użyciu klucza API, poprosi Cię o zalogowanie się na konto z planem i nie wyśle niczego, dopóki tego nie zrobisz.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Kontynuuj z ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Uruchom serwer AI, a następnie zaloguj się tutaj.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Serwer SI nie jest uruchomiony.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_ProfileEdit>Edytuj</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Napisz</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Zapisz</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Gdy narrator napisze już, skąd dana osoba pochodzi, najechanie kursorem na jej dzieciństwo lub dorosłość w karcie Biografia wyświetli tę historię zamiast standardowego tekstu z gry. Tytuł tła fabularnego, umiejętności i wyłączone prace pozostają bez zmian. Mała ikona obok tła fabularnego pozwala przełączyć danej osobie tekst z powrotem na ten z gry.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Gdy narrator opisze pochodzenie danej osoby, najechanie kursorem na jej dzieciństwo lub dorosłość w zakładce Biogram wyświetli ten fragment opowieści zamiast domyślnego tekstu historii z gry. Tytuł historii, umiejętności oraz wyłączone prace pozostają bez zmian. Mała ikona obok historii pozwala przełączyć daną osobę z powrotem na tekst z gry.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Wyświetlanie historii RimWorldAI. Kliknij, aby wyświetlić historię z gry.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Pokazywanie własnej historii gry. Kliknij, aby pokazać historię RimWorldAI.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Bajarz pisze historię postaci {0}.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_ProfileSagaWriting>Brak snuje dalszą część sagi {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Pochodzenie</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Skąd ta osoba pochodzi, opowiedziane jako historia. Narrator pisze ją, gdy SI pracuje, albo możesz napisać ją teraz.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Dzieciństwo:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Dorosłość:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Wielkie czyny i ciosy w życiu tej postaci od czasu jej przybycia – takie, o których opowiadałaby swoim wnukom. Narrator dodaje wpis, ilekroć wydarzy się coś takiego.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Dodaj</RWAI_ProfileAdd>

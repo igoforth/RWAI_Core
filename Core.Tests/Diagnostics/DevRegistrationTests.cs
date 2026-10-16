@@ -37,7 +37,7 @@ public class DevRegistrationTests
     {
         var cancelled = new List<string>();
         DevBoardRow row = new("7", "Kind", "Subject", "12:00:00", "1.0ms", DevBoardOutcome.Pending, "");
-        var registration = DevLog.RegisterBoard("DevRegistrationTests.Board", () => new DevBoard([row], null, [], "one queued"), cancelled.Add);
+        var registration = DevLog.RegisterBoard("DevRegistrationTests.Board", () => new DevBoard([row], [], [], "one queued"), cancelled.Add);
 
         var board = Assert.Single(DevLog.Boards, b => b.Name == "DevRegistrationTests.Board");
         Assert.Equal("one queued", board.Read().Status);

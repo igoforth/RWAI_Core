@@ -97,6 +97,8 @@
         <Compile Include="Perception\PerceptionPatches.cs" />
         <Compile Include="Perception\Witnesses.cs" />
         <Compile Include="Profiles\BioTab.cs" />
+        <Compile Include="Profiles\GameNames.cs" />
+        <Compile Include="Profiles\NameMigrationRunner.cs" />
         <Compile Include="Profiles\GameProfileResolver.cs" />
         <Compile Include="Profiles\PawnReflection.cs" />
         <Compile Include="Profiles\ProfilePatches.cs" />

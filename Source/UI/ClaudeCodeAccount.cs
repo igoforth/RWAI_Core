@@ -16,8 +16,12 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
 {
     public const string WireName = "claude_cli";
 
-    // The sign-in method the CLI reports for a Claude subscription; the others (api_key and the rest) bill elsewhere.
+    // The sign-in method the CLI reports for a Claude subscription, the only one RimWorldAI uses; the others
+    // (api_key and the rest) bill elsewhere, so the server treats them as not signed in.
     public const string SubscriptionMethod = "claude.ai";
+
+    // The method the CLI reports when nothing is signed in.
+    public const string NoMethod = "none";
 
     // Where a subscriber sees the plan's usage.
     public const string UsagePage = "https://claude.ai/settings/usage";
@@ -98,6 +102,16 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     public bool Limited => !string.Equals(Limit, "ok", StringComparison.Ordinal);
 
     public bool OnSubscription => SignedIn && string.Equals(Method, SubscriptionMethod, StringComparison.Ordinal);
+
+    // Claude Code is signed in, but not with a Claude plan (an API key, a token, a third-party provider): the
+    // account is NotSignedIn, and signing in with the plan is the way out.
+    public bool SignedInOffPlan
+    {
+        get
+        {
+            lock (gate) return Installed && !SignedIn && Method.Length > 0 && !string.Equals(Method, NoMethod, StringComparison.Ordinal) && !string.Equals(Method, SubscriptionMethod, StringComparison.Ordinal);
+        }
+    }
 
     public Phase Activity { get; private set; }
 
@@ -448,7 +462,8 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             Version = stored.Version;
             Sandboxed = stored.Sandboxed;
             Managed = stored.Managed;
-            SignedIn = stored.SignedIn;
+            // only a Claude plan counts as signed in, whatever the record says
+            SignedIn = stored.SignedIn && string.Equals(stored.Method, SubscriptionMethod, StringComparison.Ordinal);
             Method = stored.Method;
             AccountName = stored.Account;
             Detail = stored.Detail;

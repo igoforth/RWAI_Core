@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>已安装，未登录</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>已安装在此电脑上，但游戏无法从此处使用它</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>已使用您的 Claude 方案登录，{0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>已使用 API 密钥登录；费用将由该账户结算</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>已使用 API 密钥登录</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>使用</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>未安装 Claude Code</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>无法连接到 Claude Code</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@
 
 {2} 可能会更改这些条款。当 RimWorldAI 适应新的变更时，会在再次使用您的套餐前重新显示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登录将在浏览器中转至 OpenAI 的官方页面。您的使用受 OpenAI 的“通过 ChatGPT 登录条款”及 ChatGPT 条款约束；使用情况将显示在 chatgpt.com 的“设置 &gt; 使用量”下，您也可以在该处为本应用设置额度上限或断开连接。RimWorldAI 仅将登录令牌保存在此电脑的 RWAI 文件夹中。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的 Claude Code 是 Anthropic 发布的原版程序：要么使用您亲自安装的副本，要么在游戏无法运行本地副本时，由游戏为您从 Anthropic 下载副本（约 250 MB）并根据 Anthropic 发布的校验和进行核对。您将在浏览器中通过 Anthropic 的官方页面登录；RimWorldAI 绝不会读取或存储您的 Claude 登录凭据，也不会自行向 Anthropic 发送任何内容。您的使用行为受您所处套餐对应的 Anthropic 条款（Pro 和 Max 套餐适用《消费者条款》，Team 和 Enterprise 套餐适用《商业条款》）及其《使用政策》约束。Anthropic 的条款允许您在 Claude 设置中选择退出将其用于模型训练。每次请求都会消耗您套餐限额中的一次对话额度，或者在 Max 和 Team 套餐中消耗其包含的每月 API 额度；Anthropic 表示可能会在提前通知的情况下对此进行调整。在 Claude Code 中输入 /usage 可查看您的限额。如果 Claude Code 是使用 API 密钥登录的，则请求费用将计入该账户。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的 Claude Code 是 Anthropic 发布的原版程序：要么使用您自己安装的版本；当游戏无法运行该版本时，则会为您从 Anthropic 下载一个副本（约 250 MB），并根据 Anthropic 发布的校验和进行验证。您将在浏览器中通过 Anthropic 的官方页面登录；RimWorldAI 绝不会读取或存储您的 Claude 登录凭据，也不会自行向 Anthropic 发送任何内容。您的使用受您所选订阅计划对应的 Anthropic 条款（Pro 和 Max 适用于个人条款，Team 和 Enterprise 适用于商业条款）及其使用策略的约束。Anthropic 的条款允许您在 Claude 设置中选择不将对话用于模型训练。每次请求都会消耗您订阅计划配额中的一次对话额度，或者对于 Max 和 Team 计划，消耗其包含的每月 API 积分；Anthropic 表示可能会在通知后对此进行更改。在 Claude Code 中输入 /usage 可查看您的配额限制。RimWorldAI 仅使用 Claude 订阅计划：如果 Claude Code 使用 API 密钥登录，它会提示您使用订阅计划登录，并且在您登录完成前不会发送任何内容。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 继续</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>请先启动 AI 服务器，然后在此处登录。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI 服务器未运行。</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@
     <RWAI_ProfileEdit>编辑</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>书写</RWAI_ProfileWrite>
     <RWAI_ProfileSave>保存</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>一旦讲故事者写好了一个人的来源，在“传记”标签页中将鼠标悬停在其童年或成年背景上，就会显示该讲述内容，而非游戏自带的背景故事文本。背景故事的标题、技能和禁用工作将保持不变。背景故事旁的小图标可以将单个人的文本切换回游戏自带文本。</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>当讲故事者写好某个人的出身后，在“履历”标签页中将鼠标悬停在其童年或成年背景上，就会显示该讲述内容，而非游戏自带的背景故事文本。背景故事的名称、技能和禁用的工作类型将保持不变。背景故事旁的小图标可将该个人的文本切换回游戏原版文本。</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>正在显示 RimWorldAI 背景故事。点击以显示游戏原版背景故事。</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>正在显示游戏原版的背景故事。点击切换为显示 RimWorldAI 的背景故事。</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>叙事者正在撰写{0}的故事。</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@
     <RWAI_ProfileSagaWriting>叙事者正在为{0}的史诗添加新篇章。</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>起源</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>以故事形式讲述此人的来历。讲述者会在AI运行时撰写，或者你现在也可以撰写它。</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>童年：</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>成年期：</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>英雄故事</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>记录了此人自到来以来的伟大事迹与卓绝战斗，即那些他们会向子孙后代倾诉的故事。每当发生此类大事时，讲述者便会在此记录下一笔。</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>添加</RWAI_ProfileAdd>

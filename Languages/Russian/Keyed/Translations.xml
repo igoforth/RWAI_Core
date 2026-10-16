@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Установлено, вход не выполнен</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Установлено на этом компьютере, но игра не может использовать его отсюда</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Выполнен вход с использованием вашего плана Claude, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Выполнен вход с помощью API-ключа; счета за запросы выставляются этой учетной записи</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Выполнен вход с помощью API-ключа</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Использовать</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code не установлен</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code недоступен</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@
 
 {2} может изменять эти условия. Когда RimWorldAI адаптируется к изменениям, вы снова увидите это уведомление перед использованием вашей подписки.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Вход выполняется через собственную страницу OpenAI в вашем браузере. На использование распространяются Условия входа через ChatGPT и Условия использования ChatGPT от OpenAI; статистику использования можно посмотреть в разделе «Настройки» &gt; «Использование» на сайте chatgpt.com, где также можно установить лимит для этого приложения или отключить его. RimWorldAI хранит токен авторизации только в папке RWAI на этом компьютере.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает Claude Code, программу от Anthropic, в точности так, как ее публикует Anthropic: копию, которую вы установили сами, или, если игра не может её запустить, копию, которую она скачивает с сайта Anthropic для вас (около 250 МБ) и проверяет по контрольной сумме, опубликованной Anthropic. Вы входите в систему на собственной странице Anthropic в вашем браузере; RimWorldAI никогда не считывает и не хранит ваши учетные данные Claude и ничего не отправляет в Anthropic напрямую. На ваше использование распространяются условия Anthropic для вашего тарифного плана (Пользовательские условия для Pro и Max, Коммерческие условия для Team и Enterprise) и ее Политика использования (Usage Policy). Условия Anthropic позволяют вам отказаться от обучения моделей на ваших диалогах в настройках Claude. Каждый запрос — это один ход в рамках лимитов вашего тарифного плана или, на планах Max и Team, ежемесячных кредитов API, включенных в них; Anthropic заявляет, что может изменить это с предварительным уведомлением. Команда /usage в Claude Code показывает ваши лимиты. Если в Claude Code выполнен вход с помощью ключа API, запросы оплачиваются с этого аккаунта.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает Claude Code, программу от Anthropic, в точности так, как ее публикует Anthropic: копию, которую вы установили сами, или, если игра не может её запустить, копию, которую она скачивает с сайта Anthropic для вас (около 250 МБ) и проверяет по контрольной сумме, опубликованной Anthropic. Вы входите в систему на собственной странице Anthropic в вашем браузере; RimWorldAI никогда не читает и не хранит ваши учетные данные Claude и ничего не отправляет в Anthropic самостоятельно. На ваше использование распространяются условия Anthropic для вашего тарифного плана (Пользовательские условия для Pro и Max, Коммерческие условия для Team и Enterprise) и ее Политика использования. Условия Anthropic позволяют вам отказаться от обучения на ваших диалогах в настройках Claude. Каждый запрос — это один шаг в рамках лимитов вашего тарифного плана или, на планах Max и Team, ежемесячных кредитов API, которые в них входят; Anthropic заявляет, что может изменить это с предварительным уведомлением. Команда /usage в Claude Code показывает ваши лимиты. RimWorldAI использует только план Claude: если в Claude Code выполнен вход с помощью ключа API, она попросит вас войти с помощью вашего тарифного плана и ничего не отправит, пока вы этого не сделаете.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Продолжить с ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Запустите ИИ-сервер, затем войдите в систему здесь.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Сервер ИИ не запущен.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@
     <RWAI_ProfileEdit>Изменить</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Написать</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Сохранить</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Как только рассказчик напишет, откуда происходит персонаж, при наведении на его детство или взрослую жизнь во вкладке «Био» будет отображаться эта история вместо стандартного текста игры. Название предыстории, навыки и недоступные работы останутся без изменений. Маленькая иконка рядом с предысторией позволяет переключить отображение обратно на игровой текст для этого персонажа.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Как только рассказчик опишет происхождение персонажа, наведение курсора на его детство или взрослую жизнь во вкладке «Биография» будет отображать эту часть истории вместо стандартного текста игры. Название предыстории, навыки и недоступная работа останутся без изменений. Маленький значок рядом с предысторией позволяет вернуть стандартный игровой текст для этого персонажа.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Отображается предыстория RimWorldAI. Нажмите, чтобы показать предысторию самой игры.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Показывается предыстория из самой игры. Нажмите, чтобы показать предысторию RimWorldAI.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Рассказчик пишет историю персонажа {0}.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@
     <RWAI_ProfileSagaWriting>Рассказчик дополняет сагу {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Происхождение</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>История о том, откуда родом этот человек. Рассказчик пишет её, пока работает ИИ, либо вы можете написать её прямо сейчас.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Детство:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Совершеннолетие:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Сага</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Великие деяния и сражения, произошедшие с этим персонажем с момента прибытия, — то, о чём он стал бы рассказывать своим внукам. Сказитель добавляет запись каждый раз, когда происходит нечто подобное.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Добавить</RWAI_ProfileAdd>

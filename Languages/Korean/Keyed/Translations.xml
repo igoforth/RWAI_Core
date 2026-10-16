@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>설치됨, 로그인되지 않음</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>이 컴퓨터에 설치되어 있지만, 게임이 이 위치에서 사용할 수 없습니다.</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claude 플랜({0})으로 로그인되었습니다.</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>API 키로 로그인했습니다. 요청 비용은 해당 계정에 청구됩니다.</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>API 키로 로그인함</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>사용</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code가 설치되어 있지 않습니다</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code에 연결할 수 없습니다</RWAI_ClaudeNotReachable>
@@ -144,7 +144,7 @@
 
 {2}은(는) 이 약관을 변경할 수 있습니다. RimWorldAI가 변경 사항에 적응하면 요금제를 사용하기 전에 이 고지 사항을 다시 표시합니다.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>로그인은 브라우저에서 OpenAI 자체 페이지를 사용합니다. 사용 시 OpenAI의 ChatGPT 로그인 약관 및 ChatGPT 약관이 적용되며, 사용량은 chatgpt.com의 설정 &gt; 사용량에 표시됩니다. 해당 페이지에서 이 앱의 한도를 설정하거나 연결을 해제할 수도 있습니다. RimWorldAI는 이 컴퓨터의 RWAI 폴더에만 로그인 토큰을 보관합니다.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI는 Anthropic이 배포한 그대로 Anthropic의 프로그램인 Claude Code를 실행합니다. 사용자가 직접 설치한 복사본을 사용하거나, 게임에서 이를 실행할 수 없을 때는 Anthropic에서 대신 다운로드하고(약 250MB) Anthropic이 게시한 체크섬과 대조하여 확인한 복사본을 사용합니다. 로그인 브라우저에서 Anthropic의 자체 페이지를 통해 이루어지며, RimWorldAI는 사용자의 Claude 로그인 정보를 읽거나 저장하지 않고 Anthropic에 아무것도 직접 전송하지 않습니다. 사용자의 이용에는 사용 중인 요금제에 따른 Anthropic의 약관(Pro 및 Max의 경우 소비자 약관, Team 및 Enterprise의 경우 상업 약관)과 이용 정책이 적용됩니다. Anthropic의 약관에 따라 Claude 설정에서 대화 내용의 학습 활용을 거부(opt-out)할 수 있습니다. 각 요청은 사용 중인 요금제의 한도 내에서 1회 턴으로 차감되거나, Max 및 Team 요금제의 경우 포함된 월간 API 크레딧에서 차감됩니다. Anthropic은 사전 고지를 통해 이를 변경할 수 있다고 명시하고 있습니다. Claude Code에서 /usage를 입력하면 한도를 확인할 수 있습니다. Claude Code에 API 키로 로그인한 경우 요청 비용은 해당 계정으로 청구됩니다.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI는 Anthropic이 배포한 Anthropic의 프로그램인 Claude Code를 있는 그대로 실행합니다. 귀하가 직접 설치한 복사본을 사용하거나, 게임에서 실행할 수 없는 경우 Anthropic에서 대신 다운로드하고(약 250MB) Anthropic이 게시한 체크섬과 대조하여 확인한 복사본을 사용합니다. 귀하는 브라우저를 통해 Anthropic의 자체 페이지에서 로그인하며, RimWorldAI는 귀하의 Claude 자격 증명을 읽거나 저장하지 않고 Anthropic에 아무것도 직접 전송하지 않습니다. 귀하의 이용에는 귀하의 요금제에 따른 Anthropic의 약관(Pro 및 Max의 경우 소비자 약관, Team 및 Enterprise의 경우 상업 약관)과 사용 정책이 적용됩니다. Anthropic의 약관에 따라 Claude 설정에서 귀하의 대화 내용이 학습에 사용되지 않도록 거부할 수 있습니다. 각 요청은 귀하의 요금제 한도에서 1회로 차감되거나, Max 및 Team 요금제의 경우 포함된 월간 API 크레딧에서 차감됩니다. Anthropic은 사전 고지와 함께 이를 변경할 수 있다고 명시하고 있습니다. Claude Code에서 /usage를 입력하면 한도를 확인할 수 있습니다. RimWorldAI는 Claude 요금제만 사용합니다. Claude Code가 API 키로 로그인된 경우, 귀하의 요금제로 로그인하도록 요청하며 귀하가 로그인할 때까지 아무것도 전송하지 않습니다.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPT로 계속하기</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>AI 서버를 시작한 다음 여기서 로그인하세요.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI 서버가 실행 중이지 않습니다.</RWAI_ProviderServerNotRunning>
@@ -182,7 +182,7 @@
     <RWAI_ProfileEdit>편집</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>작성</RWAI_ProfileWrite>
     <RWAI_ProfileSave>저장</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>스토리텔러가 인물의 출신 성분을 작성하고 나면, 약력 탭의 유년기나 성년기에 마우스를 올렸을 때 게임 자체의 배경이야기 텍스트 대신 해당 내용이 표시됩니다. 배경이야기의 제목, 기술 및 결격 사항은 그대로 유지됩니다. 배경이야기 옆의 작은 아이콘을 누르면 해당 인물의 텍스트를 다시 게임의 기본 텍스트로 전환할 수 있습니다.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>스토리텔러가 인물의 출신 성분을 작성하고 나면, 약력 탭의 유년기나 성년기에 마우스를 올렸을 때 게임의 기본 배경 이야기 텍스트 대신 작성된 이야기가 표시됩니다. 배경 이야기의 직함, 기술 및 결격 사항은 그대로 유지됩니다. 배경 이야기 옆의 작은 아이콘을 사용해 해당 인물의 텍스트를 게임 기본 텍스트로 다시 전환할 수 있습니다.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>RimWorldAI 배경 이야기를 표시하는 중입니다. 게임 기본 배경 이야기를 보려면 클릭하세요.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>게임의 기본 배경이야기를 표시하는 중입니다. RimWorldAI 배경이야기를 보려면 클릭하세요.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>이야기꾼이 {0}의 이야기를 쓰는 중입니다.</RWAI_ProfileWriting>
@@ -190,8 +190,6 @@
     <RWAI_ProfileSagaWriting>이야기꾼이 {0}의 서사시에 내용을 추가하고 있습니다.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>기원</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>이 사람의 출신에 대해 이야기 형태로 기술합니다. 이야기꾼은 AI가 진행되는 동안 이것을 작성하거나, 당신이 지금 직접 작성할 수도 있습니다.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>유년기:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>성인기:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>사가</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>이곳에 온 이후 이 사람이 이룬 위대한 업적과 순간들로, 훗날 손주들에게 들려줄 법한 이야기입니다. 그러한 일이 일어날 때마다 이야기꾼이 하나씩 추가합니다.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>추가</RWAI_ProfileAdd>

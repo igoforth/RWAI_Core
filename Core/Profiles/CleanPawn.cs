@@ -152,8 +152,8 @@ public sealed record CleanPawn(
 }
 
 // Someone the subject's data names, once: the name the body refers to, who they are to the subject, and where
-// they stand now.
-public sealed record CleanPerson(string LoadId, ResolvedPawn Pawn, string? Relation, string Status)
+// they stand now. Kin is the relation's def name when it is close family (FamilyRelations), else null.
+public sealed record CleanPerson(string LoadId, ResolvedPawn Pawn, string? Relation, string Status, string? Kin = null)
 {
     public string Name => Pawn.FullName;
 
@@ -252,10 +252,23 @@ public sealed record CleanMemory(string Def, string Label, string? AboutLoadId, 
     public static string WithSign(int value) => value > 0 ? "+" + value.ToString(CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);
 }
 
-// A relation from the subject's point of view: "mother: Basil 'BB' Batter", or a name-only record.
-public sealed record CleanRelation(string Label, string Name, string? LoadId, bool KnownOnlyByName)
+// A relation from the subject's point of view: "mother: Basil 'BB' Batter", or a name-only record. Kin as on
+// CleanPerson.
+public sealed record CleanRelation(string Label, string Name, string? LoadId, bool KnownOnlyByName, string? Kin = null)
 {
     public string Line() => KnownOnlyByName ? Label + ": " + Name + " (known only by name)" : Label + ": " + Name;
+}
+
+// The close family the origin draft names, by relation def, in the order it names them: parents, siblings, the
+// spouse, children. Other relations (cousins, lovers, bonds) stay in the full draft's people block.
+public static class FamilyRelations
+{
+    private static readonly string[] Order = ["Parent", "Sibling", "HalfSibling", "Spouse", "Child"];
+
+    // The def name when the relation is close family, else null.
+    public static string? Kin(string? def) => def is not null && Array.IndexOf(Order, def) >= 0 ? def : null;
+
+    public static int Rank(string? kin) => kin is not null && Array.IndexOf(Order, kin) is >= 0 and var index ? index : Order.Length;
 }
 
 public sealed record CleanSkill(string Label, int Level, string? Passion, bool Disabled)

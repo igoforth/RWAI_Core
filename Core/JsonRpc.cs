@@ -325,8 +325,9 @@ public sealed record CancelParams(long Id);
 public sealed record HelloParams(int ProtocolVersion, string ClientVersion);
 
 // Accounts is every hosted provider's record on disk by wire name, read by the server without the network,
-// whatever provider it runs.
-public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider, ProviderStatusWire? ProviderStatus, IReadOnlyDictionary<string, ProviderAccountWire>? Accounts = null);
+// whatever provider it runs. MaxConcurrentJobs is how many jobs the server's provider answers at once (1 for the
+// local model and a server the player runs, 2 for ChatGPT and Claude Code); a server that predates it sends none.
+public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider, ProviderStatusWire? ProviderStatus, IReadOnlyDictionary<string, ProviderAccountWire>? Accounts = null, int MaxConcurrentJobs = 1);
 
 public sealed record PingResult(bool Ready, ProviderStatusWire? ProviderStatus);
 
@@ -410,7 +411,9 @@ public sealed record ArtDescriptionParams(int ThingHash, string XmlDef, string T
 
 public sealed record ArtDescriptionWireResult(int ThingHash, string XmlDef, string Title, string Description);
 
-// Chain is the JSON array [[timeline_id, up_to_seq], ...] that TimelineChain.Json holds, passed through as is.
+// Chain is the JSON array [[timeline_id, up_to_seq], ...] that TimelineChain.Json holds, passed through as is. Names
+// maps each placeholder key the rows the server reads may hold to its current name (NameTokens); a key it lacks is
+// rendered with the name the placeholder stored.
 public sealed record ConsolidateParams(
     string LedgerPath,
     JsonElement Chain,
@@ -425,13 +428,15 @@ public sealed record ConsolidateParams(
     IReadOnlyList<string> Traits,
     int Mood,
     SupportedLanguage Language,
-    bool Rebuild);
+    bool Rebuild,
+    IReadOnlyDictionary<string, string>? Names = null);
 
 public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory);
 
-// An origin both ways: write_origin's result and the origin write_persona and write_saga take. Adulthood travels as
-// an explicit null for a pawn that is not an adult.
-public sealed record OriginWire(string Childhood, [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Adulthood);
+public sealed record WriteOriginResult(string Text);
+
+// split_origin's result: Adulthood is null for a pawn that is not an adult.
+public sealed record SplitOriginResult(string Childhood, string? Adulthood);
 
 public sealed record PersonaWire(string Temperament, string Speech, string Outlook, string Wants, string Fears, string Habit);
 
@@ -441,7 +446,9 @@ public sealed record SagaEntryWire(long Tick, string Text);
 // born_in_colony).
 public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language);
 
-public sealed record WritePersonaParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, OriginWire Origin, SupportedLanguage Language);
+public sealed record SplitOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language);
+
+public sealed record WritePersonaParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language);
 
 public sealed record WriteSagaParams(
     string Name,
@@ -455,11 +462,12 @@ public sealed record WriteSagaParams(
     int Pawn,
     long EventSeq,
     long NowTick,
-    OriginWire Origin,
+    string Origin,
     PersonaWire Persona,
     IReadOnlyList<SagaEntryWire> Entries,
     int MaxEntries,
-    SupportedLanguage Language);
+    SupportedLanguage Language,
+    IReadOnlyDictionary<string, string>? Names = null);
 
 public sealed record WriteSagaResult(string Text, int? Retire);
 
@@ -474,7 +482,9 @@ public sealed record WriteSagaResult(string Text, int? Retire);
 [JsonSerializable(typeof(ConsolidateParams))]
 [JsonSerializable(typeof(ConsolidateWireResult))]
 [JsonSerializable(typeof(WriteOriginParams))]
-[JsonSerializable(typeof(OriginWire))]
+[JsonSerializable(typeof(WriteOriginResult))]
+[JsonSerializable(typeof(SplitOriginParams))]
+[JsonSerializable(typeof(SplitOriginResult))]
 [JsonSerializable(typeof(WritePersonaParams))]
 [JsonSerializable(typeof(PersonaWire))]
 [JsonSerializable(typeof(WriteSagaParams))]

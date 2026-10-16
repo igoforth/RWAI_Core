@@ -306,8 +306,11 @@ public class ProfileFixtureTests(ITestOutputHelper output)
         Assert.Contains("He has the trait ", origin, StringComparison.Ordinal);
         Assert.Contains("His skills: ", origin, StringComparison.Ordinal);
         Assert.DoesNotContain("kidnapped", origin, StringComparison.Ordinal);
-        Assert.DoesNotContain("Cheda", origin, StringComparison.Ordinal);
         Assert.DoesNotContain("injuries", origin, StringComparison.Ordinal);
+        Assert.DoesNotContain("remembers", origin, StringComparison.Ordinal);
+        // the close family, parents first, so the origin cannot invent caretakers that clash with them
+        Assert.Contains("\n\nHis mother, Basil 'BB' Batter, lives elsewhere, a member of Wi-Lom (rough pig union, hostile to the colony). His father, Hummingbird, is known only by name. His brother, Cheda Hummingbird, is a colonist, alive.\n\n", origin, StringComparison.Ordinal);
+        Assert.DoesNotContain("Tolcroi", origin, StringComparison.Ordinal);
         Assert.EndsWith(".\n", origin, StringComparison.Ordinal);
     }
 }
@@ -480,15 +483,46 @@ public class ProfileRowTests
     [Fact]
     public void Origin_round_trips_and_names_the_part_for_each_slot()
     {
-        var origin = new PawnOrigin("Born in a cave.", null, ProfileSource.Model, 5);
-        Assert.Equal("{\"childhood\":\"Born in a cave.\",\"source\":\"Model\",\"tick\":5}", origin.ToJson());
+        var origin = new PawnOrigin("Ana was born in a cave and grew up there.", "Ana was born in a cave.", null, ProfileSource.Model, 5);
+        Assert.Equal("{\"text\":\"Ana was born in a cave and grew up there.\",\"childhood\":\"Ana was born in a cave.\",\"source\":\"Model\",\"tick\":5}", origin.ToJson());
         Assert.Equal(origin, PawnOrigin.FromJson(origin.ToJson()));
-        Assert.Equal("Born in a cave.", origin.For(adulthood: false));
+        Assert.True(origin.HasParts);
+        Assert.Equal("Ana was born in a cave.", origin.For(adulthood: false));
         Assert.Null(origin.For(adulthood: true));
         Assert.Equal("origin", PawnOrigin.Kind);
-        var clipped = new PawnOrigin(new string('a', 400), "  ").Clipped();
-        Assert.Equal(ProfileLimits.MaxOriginPart, clipped.Childhood.Length);
+        var unsplit = new PawnOrigin("Ana was born in a cave.");
+        Assert.False(unsplit.HasParts);
+        Assert.Null(unsplit.For(adulthood: false));
+        var clipped = new PawnOrigin(new string('o', 700), new string('a', 400), "  ").Clipped();
+        Assert.Equal(ProfileLimits.MaxOrigin, clipped.Text.Length);
+        Assert.Equal(ProfileLimits.MaxOriginPart, clipped.Childhood!.Length);
         Assert.Null(clipped.Adulthood);
+    }
+
+    [Fact]
+    public void An_edited_origin_keeps_its_old_parts_marked_stale_until_the_split()
+    {
+        var split = new PawnOrigin("Ana was born in a cave.", "Ana grew up in a cave.", "She hunted.", ProfileSource.Model, 5);
+        Assert.False(split.NeedsSplit);
+
+        var edited = split.Edited("Ana was born on a boat.", 9);
+        Assert.Equal(new PawnOrigin("Ana was born on a boat.", "Ana grew up in a cave.", "She hunted.", ProfileSource.Player, 9, PartsStale: true), edited);
+        Assert.True(edited.NeedsSplit);
+        Assert.Equal("Ana grew up in a cave.", edited.For(adulthood: false));
+        Assert.Contains("\"parts_stale\":true", edited.ToJson(), StringComparison.Ordinal);
+        Assert.Equal(edited, PawnOrigin.FromJson(edited.ToJson()));
+
+        var unsplit = new PawnOrigin("Ana was born in a cave.").Edited("Ana was born on a boat.", 9);
+        Assert.False(unsplit.PartsStale);
+        Assert.True(unsplit.NeedsSplit);
+    }
+
+    [Fact]
+    public void A_two_part_origin_row_reads_with_its_parts_joined_as_the_text()
+    {
+        var old = PawnOrigin.FromJson("{\"childhood\":\"Whale grew up wild.\",\"adulthood\":\"He cooked.\",\"source\":\"Model\",\"tick\":9}");
+        Assert.Equal(new PawnOrigin("Whale grew up wild. He cooked.", "Whale grew up wild.", "He cooked.", ProfileSource.Model, 9), old);
+        Assert.Equal("Whale grew up wild.", PawnOrigin.FromJson("{\"childhood\":\"Whale grew up wild.\",\"adulthood\":null}")!.Text);
     }
 
     [Fact]
@@ -621,4 +655,47 @@ public class TagStrippingTests
     [InlineData("  <b>bold</b>  ", "bold")]
     [InlineData("<color=red></color>", null)]
     public void Plain_strips_the_games_tag_forms(string tagged, string? expected) => Assert.Equal(expected, ProfileClean.Plain(tagged));
+}
+
+public class ProfileRetriesTests
+{
+    private static readonly DateTime Start = new(2026, 10, 16, 12, 0, 0, DateTimeKind.Utc);
+
+    [Fact]
+    public void A_failed_pawn_waits_one_five_and_fifteen_minutes_then_is_given_up()
+    {
+        var retries = new ProfileRetries();
+        var retry = new ProfileRetry(7, ProfileTrigger.Joined, SplitOnly: false);
+        var now = Start;
+        foreach (var minutes in new[] { 1, 5, 15 })
+        {
+            Assert.Equal(TimeSpan.FromMinutes(minutes), retries.Failed(retry, now));
+            Assert.True(retries.Holds(7, now));
+            Assert.Empty(retries.Due(now.AddMinutes(minutes) - TimeSpan.FromSeconds(1)));
+            now = now.AddMinutes(minutes);
+            Assert.Equal([retry], retries.Due(now));
+            Assert.False(retries.Holds(7, now));
+            Assert.Empty(retries.Due(now));
+        }
+
+        Assert.Null(retries.Failed(retry, now));
+        Assert.True(retries.GaveUp(7));
+        Assert.True(retries.Holds(7, now.AddDays(1)));
+        Assert.Empty(retries.Due(now.AddDays(1)));
+    }
+
+    [Fact]
+    public void A_success_or_a_new_session_forgets_the_failures()
+    {
+        var retries = new ProfileRetries();
+        var split = new ProfileRetry(3, ProfileTrigger.Seen, SplitOnly: true);
+        _ = retries.Failed(split, Start);
+        _ = retries.Failed(split, Start);
+        retries.Succeeded(3);
+        Assert.False(retries.Holds(3, Start));
+        Assert.Equal(TimeSpan.FromMinutes(1), retries.Failed(split, Start));
+        retries.Clear();
+        Assert.False(retries.Holds(3, Start));
+        Assert.False(retries.Holds(99, Start));
+    }
 }

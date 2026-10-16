@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Geïnstalleerd, niet aangemeld</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Geïnstalleerd op deze computer, maar de game kan het vanaf hier niet gebruiken</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Ingelogd met je Claude-abonnement, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Ingelogd met een API-sleutel; verzoeken worden gefactureerd aan dat account</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Aangemeld met een API-sleutel</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Gebruiken</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code is niet geïnstalleerd</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code niet bereikbaar</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
 
 {2} kan deze voorwaarden wijzigen. Wanneer RimWorldAI zich aanpast aan een wijziging, wordt deze melding opnieuw weergegeven voordat je abonnement wordt gebruikt.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Aanmelden gebruikt de eigen pagina van OpenAI in je browser. Je gebruik valt onder de 'Sign in with ChatGPT Terms' en de ChatGPT-voorwaarden van OpenAI; het gebruik wordt weergegeven onder Instellingen &gt; Gebruik op chatgpt.com, waar je ook een limiet voor deze app kunt instellen of de verbinding kunt verbreken. RimWorldAI bewaart het aanmeldtoken alleen in de RWAI-map op deze computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI voert Claude Code, het programma van Anthropic, precies zo uit als Anthropic het publiceert: de kopie die je zelf hebt geïnstalleerd of, wanneer het spel er geen kan uitvoeren, een kopie die het voor jou downloadt van Anthropic (ongeveer 250 MB) en controleert aan de hand van de checksum die Anthropic publiceert. Je meldt je aan op Anthropics eigen pagina in je browser; RimWorldAI leest of bewaart je Claude-inloggegevens nooit en verstuurt zelf niets naar Anthropic. Je gebruik valt onder de voorwaarden van Anthropic voor jouw abonnement (de Consumentenvoorwaarden op Pro en Max, de Commerciële Voorwaarden op Team en Enterprise) en het Gebruiksbeleid. Volgens de voorwaarden van Anthropic kun je je in je Claude-instellingen afmelden voor het trainen op je gesprekken. Elke aanvraag telt als één beurt binnen de limieten van je abonnement of, bij Max- en Team-abonnementen, binnen de maandelijkse API-credits die daarin zijn inbegrepen; Anthropic geeft aan dit met een kennisgeving te kunnen wijzigen. /usage in Claude Code toont je limieten. Als Claude Code in plaats daarvan is ingelogd met een API-sleutel, worden aanvragen in rekening gebracht op dat account.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI voert Claude Code uit, het programma van Anthropic, precies zoals Anthropic het publiceert: het exemplaar dat je zelf hebt geïnstalleerd of, wanneer de game er geen kan uitvoeren, een exemplaar dat het voor jou downloadt van Anthropic (ongeveer 250 MB) en controleert aan de hand van de checksum die Anthropic publiceert. Je meldt je aan op Anthropics eigen pagina in je browser; RimWorldAI leest of slaat je Claude-inloggegevens nooit op en stuurt zelf niets naar Anthropic. Je gebruik valt onder de voorwaarden van Anthropic voor jouw abonnement (de Consumentenvoorwaarden bij Pro en Max, de Commerciële voorwaarden bij Team en Enterprise) en het Gebruiksbeleid. Met de voorwaarden van Anthropic kun je je afmelden voor het trainen op je gesprekken in je Claude-instellingen. Elk verzoek is één beurt die telt voor de limieten van je abonnement of, bij Max- en Team-abonnementen, de maandelijkse API-credits die ze bevatten; Anthropic geeft aan dit met een kennisgeving te kunnen wijzigen. /usage in Claude Code toont je limieten. RimWorldAI gebruikt alleen een Claude-abonnement: als Claude Code is aangemeld met een API-sleutel, vraagt het je om je aan te melden met je abonnement en verstuurt het niets totdat je dat doet.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Doorgaan met ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start de AI-server en meld u hier aan.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>De AI-server is niet actief.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProfileEdit>Bewerken</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Schrijven</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Opslaan</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Zodra de verteller heeft geschreven waar iemand vandaan komt, toont het zweven over hun kindertijd of volwassenheid in het tabblad Bio die vertelling in plaats van de eigen achtergrondtekst van het spel. De titel van de achtergrond, vaardigheden en uitgeschakeld werk blijven zoals ze zijn. Een klein pictogram naast de achtergronden schakelt één persoon terug naar de tekst van het spel.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Zodra de verteller heeft geschreven waar een persoon vandaan komt, toont het zweven over hun kindertijd of volwassenheid op het tabblad Biografie dat deel van het verhaal in plaats van de eigen achtergrondtekst van het spel. De titel, vaardigheden en uitgeschakelde werkzaamheden van de achtergrond blijven zoals ze zijn. Een klein pictogram naast de achtergronden schakelt één persoon terug naar de tekst van het spel.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Achtergrondverhaal van RimWorldAI wordt getoond. Klik om het eigen achtergrondverhaal van het spel te tonen.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Toont het achtergrondverhaal van het spel zelf. Klik om het RimWorldAI-achtergrondverhaal te tonen.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>De verhalenverteller is het verhaal van {0} aan het schrijven.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProfileSagaWriting>De verhalenverteller voegt iets toe aan het epos van {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Oorsprong</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Waar deze persoon vandaan komt, verteld als een verhaal. De verhalenverteller schrijft het wanneer de AI actief is, of je kunt het nu schrijven.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Jeugd:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Volwassenheid:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>De grote daden en klappen uit het leven van deze persoon sinds hun komst, de daden waar ze hun kleinkinderen over zouden vertellen. De verhalenverteller voegt er een toe wanneer zoiets gebeurt.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Toevoegen</RWAI_ProfileAdd>

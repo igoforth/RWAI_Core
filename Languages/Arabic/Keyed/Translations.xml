@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>مثبّت، غير مسجّل الدخول</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>مثبّتة على هذا الكمبيوتر، لكن لا يمكن للعبة استخدامها من هنا</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>تم تسجيل الدخول باستخدام خطة Claude الخاصة بك، {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>تم تسجيل الدخول باستخدام مفتاح API؛ تتم فواتير الطلبات لحساب هذا المفتاح</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>تم تسجيل الدخول باستخدام مفتاح API</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>استخدام</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code غير مثبت</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>يتعذر الوصول إلى Claude Code</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@
 
 يمكن لـ {2} تغيير هذه الشروط. عندما يتكيف RimWorldAI مع أي تغيير، سيُظهر هذا الإشعار مرة أخرى قبل استخدام خطتك.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>تستعين عملية تسجيل الدخول بصفحة OpenAI الخاصة في متصفحك. يرجع استخدامك لشروط تسجيل الدخول عبر ChatGPT وشروط ChatGPT الخاضعة لـ OpenAI؛ وتظهر نسبة الاستخدام ضمن الإعدادات &gt; الاستخدام على chatgpt.com، حيث يمكنك أيضًا وضع حد أقصى لهذا التطبيق أو فصله. يحتفظ RimWorldAI برمز تسجيل الدخول فقط في مجلد RWAI على هذا الكمبيوتر.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل Claude Code، وهو برنامج من شركة Anthropic، تمامًا كما تنشره Anthropic: إما النسخة التي قمت بتثبيتها بنفسك، أو عندما لا يتمكن اللعبة من تشغيل إحداها، نسخة يقوم بتنزيلها من Anthropic لأجلك (حوالي 250 ميغابايت) ويفحصها مقارنة بالمجموع الفحصي (checksum) الذي تنشره Anthropic. تقوم بتسجيل الدخول في صفحة Anthropic الخاصة في متصفحك؛ ولا يقرأ RimWorldAI أو يخزن بيانات اعتماد Claude الخاصة بك مطلقًا ولا يرسل أي شيء إلى Anthropic بنفسه. يخضع استخدامك لشروط Anthropic الخاصة بخطتك (الشروط الاستهلاكية في Pro وMax، والشروط التجارية في Team وEnterprise) وسياسة الاستخدام الخاصة بها. تتيح لك شروط Anthropic إلغاء الاشتراك من تدريب النموذج على محادثاتك في إعدادات Claude الخاصة بك. كل طلب يمثل دورة واحدة مقابل حدود خطتك، أو في خطط Max وTeam، رصيد API الشهري المضمن فيها؛ وتقول Anthropic إنها قد تغير هذا بإخطار سابق. يعرض الأمر /usage في Claude Code حدودك. إذا تم تسجيل الدخول إلى Claude Code باستخدام مفتاح API بدلاً من ذلك، فسيتم احتساب الطلبات على ذلك الحساب.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل Claude Code، وهو برنامج من شركة Anthropic، تمامًا كما تنشره Anthropic: النسخة التي قمت بتثبيتها بنفسك، أو، عندما لا يتمكن المحرك من تشغيل واحدة، نسخة يقوم بتنزيلها من Anthropic لأجلك (حوالي 250 ميغابايت) ويتحقق منها مقابل المجموع التدقيقي الذي تنشره Anthropic. يمكنك تسجيل الدخول في صفحة Anthropic الخاصة في متصفحك؛ لا يقرأ RimWorldAI أبدًا بيانات اعتماد Claude الخاصة بك أو يخزنها ولا يرسل أي شيء إلى Anthropic بنفسه. استخدامك مغطى بشروط Anthropic الخاصة بخطتك (الشروط الاستهلاكية في Pro وMax، والشروط التجارية في Team وEnterprise) وسياسة الاستخدام الخاصة بها. تتيح لك شروط Anthropic إمكانية إلغاء الاشتراك في التدريب على محادثاتك في إعدادات Claude الخاصة بك. كل طلب يمثل دورة واحدة مقابل حدود خطتك، أو على خطط Max وTeam، رصيد واجهة برمجة التطبيقات (API) الشهرية الشاملة لها؛ تقول Anthropic إنها قد تغير هذا بإشعار مسبق. يعرض الأمر /usage في Claude Code حدودك. يستخدم RimWorldAI خطة Claude فقط: إذا تم تسجيل الدخول إلى Claude Code باستخدام مفتاح API، فسوف يطلب منك تسجيل الدخول باستخدام خطتك ولا يرسل أي شيء حتى تفعل ذلك.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>المتابعة باستخدام ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>قم بتشغيل خادم الذكاء الاصطناعي، ثم قم بتسجيل الدخول هنا.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>خادم الذكاء الاصطناعي لا يعمل.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@
     <RWAI_ProfileEdit>تعديل</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>كتابة</RWAI_ProfileWrite>
     <RWAI_ProfileSave>حفظ</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>بمجرد أن يكتب راوي القصص خلفية المنشأ لشخص ما، فإن التحويم فوق مرحلة طفولته أو رشده في تبويب "السيرة الذاتية" سيعرض تلك القصة بدلاً من نص الخلفية الذاتية الخاص باللعبة. ستبقى ألقاب الخلفية والمهارات والأعمال المعطلة كما هي. يتيح لك رمز صغير بجوار الخلفيات إعادة شخص واحد إلى نص اللعبة الأصلي.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>بمجرد أن يكتب الراوي أصل الشخص، فإن التمرير فوق مرحلة طفولته أو رشده في تبويب "السيرة الذاتية" سيظهر ذلك الجزء من الرواية بدلاً من نص الخلفية الدرامية الخاص باللعبة نفسه. تظل عنوان الخلفية الدرامية ومهاراتها والأعمال المعطلة كما هي. توجد أيقونة صغيرة بجانب الخلفيات الدرامية تعيد شخصاً واحداً إلى نص اللعبة الأصلي.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>جاري عرض القصة الخلفية لـ RimWorldAI. انقر لعرض القصة الخاصة باللعبة نفسها.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>يعرض القصة الخلفية الخاصة باللعبة. انقر لعرض القصة الخلفية لـ RimWorldAI.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>الراوي يكتب قصة {0}.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@
     <RWAI_ProfileSagaWriting>يضيف الراوي إلى ملحمة {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>الأصل</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>من أين أتى هذا الشخص، مروية كقصة. يكتبها الراوي عندما يعمل الذكاء الاصطناعي، أو يمكنك كتابتها الآن.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>الطفولة:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>سن الرشد:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>ملحمة</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>الأعمال العظيمة والضربات القاضية في حياة هذا الشخص منذ قدومه، والتي سيرويها لأحفاده. يضيف الراوي واحدة عندما يحدث شيء من هذا القبيل.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>إضافة</RWAI_ProfileAdd>

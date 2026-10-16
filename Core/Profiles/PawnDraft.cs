@@ -7,13 +7,33 @@ namespace AICore.Profiles;
 // of the colony), then traits, skills and belief, then people, then condition and gear. The kidnapping or death gets
 // its own sentence with its own date, so no other period in the text can be read as the captivity. A persona, when
 // one exists, follows as lines, with its habit marked as one the pawn keeps when able. RenderOrigin is the part
-// before the colony, which the origin job retells: identity and backstories, then traits, skills and belief.
+// before the colony, which the origin job retells: identity and backstories, the close family (parents, siblings,
+// spouse, children, each with where they stand now, so the origin cannot invent caretakers that clash with them),
+// then traits, skills and belief.
 public static class PawnDraft
 {
     public static string RenderOrigin(PawnDigest digest)
     {
         ArgumentNullException.ThrowIfNull(digest);
-        return Identity(digest, withStatus: false) + "\n\n" + Character(digest) + "\n";
+        var family = Family(digest);
+        return Identity(digest, withStatus: false) + "\n\n" + (family is null ? "" : family + "\n\n") + Character(digest) + "\n";
+    }
+
+    // One sentence per close relative, as the people block words them; a relative known only by name says so.
+    private static string? Family(PawnDigest digest)
+    {
+        var pawn = digest.Pawn;
+        var His = Pronouns.Capitalize(Pronouns.Possessive(pawn.Subject.Gender));
+        var sentences = digest.People
+            .Where(person => person.Person.Kin is not null)
+            .Select(person => (Rank: FamilyRelations.Rank(person.Person.Kin), Text: His + " " + (person.Person.Relation ?? "relative") + ", " + person.Person.Name + ", " + person.Person.Predicate() + "."))
+            .Concat(pawn.Relations
+                .Where(relation => relation.KnownOnlyByName && relation.Kin is not null)
+                .Select(relation => (Rank: FamilyRelations.Rank(relation.Kin), Text: His + " " + relation.Label + ", " + relation.Name + ", is known only by name.")))
+            .OrderBy(sentence => sentence.Rank)
+            .Select(sentence => sentence.Text)
+            .ToList();
+        return sentences.Count == 0 ? null : string.Join(' ', sentences);
     }
 
     public static string Render(PawnDigest digest, Persona? persona = null)

@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>已安裝，未登入</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>已安裝在此電腦上，但遊戲無法從此處使用它</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>已使用您的 Claude 方案登入，{0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>已使用 API 金鑰登入；費用將記入該帳戶</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>已使用 API 金鑰登入</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>使用</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>未安裝 Claude Code</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>無法連線至 Claude Code</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@
 
 {2} 可能會變更這些條款。當 RimWorldAI 因應變更進行調整時，會在再次使用您的方案之前重新顯示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登入時會在您的瀏覽器中使用 OpenAI 的專屬頁面。您的使用受 OpenAI 的「使用 ChatGPT 登入條款」和「ChatGPT 條款」所約束；使用量會顯示在 chatgpt.com 的「設定 &gt; 使用量」下方，您也可以在該處設定此應用程式的使用上限或中斷連線。RimWorldAI 只會將登入權杖儲存在此電腦上的 RWAI 資料夾中。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI 運行的 Claude Code 完全是 Anthropic 所發布的原始程式：包含您自行安裝的版本，或者當遊戲無法執行該程式時，由系統為您從 Anthropic 下載並核對 Anthropic 所發布之雜湊值的版本（約 250 MB）。您會在瀏覽器中於 Anthropic 的官方頁面登入；RimWorldAI 絕不會讀取或儲存您的 Claude 登入憑證，也不會自行傳送任何內容給 Anthropic。您的使用受限於您的方案所適用的 Anthropic 條款（Pro 和 Max 方案適用消費者條款，Team 和 Enterprise 方案適用商業條款）及其使用政策。您可以在 Claude 設定中選擇退出 Anthropic 的對話訓練。每筆請求都會扣除您方案限額中的一次用量，或者在 Max 與 Team 方案中扣除其包含的每月 API 點數；Anthropic 表示可能會在通知後變更此機制。在 Claude Code 中輸入 /usage 可檢視您的限額。若 Claude Code 是使用 API 金鑰登入，則請求費用將由該帳戶支付。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI 運行 Claude Code（Anthropic 的程式）的方式與 Anthropic 發佈的完全一致：使用您自己安裝的版本，或是當遊戲無法運行該版本時，由系統為您從 Anthropic 下載一份（約 250 MB）並與 Anthropic 發佈的校驗碼進行比對。您需在瀏覽器中的 Anthropic 官方頁面進行登入；RimWorldAI 絕不會讀取或儲存您的 Claude 登入憑證，也不會自行向 Anthropic 傳送任何內容。您的使用受限於 Anthropic 針對您方案的條款（Pro 和 Max 方案適用消費者條款，Team 和 Enterprise 方案適用商業條款）及其使用政策。Anthropic 的條款允許您在 Claude 設定中選擇不參與對話訓練。每次請求皆算作消耗您方案限額的一回合；若使用 Max 和 Team 方案，則算作其包含的每月 API 點數；Anthropic 表示可能會在通知後變更此規則。在 Claude Code 中輸入 /usage 即可查看您的限額。RimWorldAI 僅限使用 Claude 方案：若 Claude Code 使用 API 金鑰登入，系統會要求您改用方案登入，且在您完成登入前不會傳送任何資料。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 繼續</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>請先啟動 AI 伺服器，然後在此登入。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI 伺服器未在執行中。</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@
     <RWAI_ProfileEdit>編輯</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>書寫</RWAI_ProfileWrite>
     <RWAI_ProfileSave>儲存</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>當講古者寫下某人的出身後，在「履歷」標籤頁中將游標懸停在其童年或成年背景上，就會顯示該故事而非遊戲原本的背景故事文字。背景故事的名稱、技能與停用的工作將保持不變。背景故事旁的小圖示可將該角色切換回遊戲原本的文字。</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>當敘述者寫下一個人的出身後，在「生平」分頁中將游標懸停在其童年或成年背景上，就會顯示該段敘述，而非遊戲原本的背景故事文字。背景故事的稱號、技能與禁用的工作種類將保持原樣。背景故事旁的小圖示可將該角色切換回遊戲原本的文字。</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>目前顯示的是 RimWorldAI 背景故事。點擊以顯示遊戲原本的背景故事。</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>顯示遊戲原本的背景故事。點擊以顯示 RimWorldAI 背景故事。</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>說書人正在撰寫 {0} 的故事。</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@
     <RWAI_ProfileSagaWriting>說書人正在為 {0} 的傳奇故事添增新篇章。</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>起源</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>以故事形式講述此人的背景。敘事者會在 AI 運作時撰寫此故事，或者你現在就可以撰寫。</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>童年：</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>成年期：</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>傳奇</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>此人來到這裡後，一生中最偉大的事蹟與創舉，也就是他們會向子孫炫耀的故事。每當發生類似事件時，說書人都會將其記錄下來。</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>新增</RWAI_ProfileAdd>

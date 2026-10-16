@@ -59,8 +59,9 @@ public static class SagaRules
     // retire indexes them: while the saga has room the candidate is added and retire ignored; once it is full, -1
     // drops the candidate, an index of a sent entry still in the saga swaps it for the candidate, and anything else
     // (no answer, out of range, an entry the player removed meanwhile) keeps the saga unchanged. The result is in
-    // tick order and never longer than max.
-    public static PawnSaga? Merge(PawnSaga? current, IReadOnlyList<SagaEntry> sent, SagaEntry candidate, int? retire, long tick, int max = SagaLimits.MaxEntries)
+    // tick order and never longer than max. Store turns the candidate's clipped text into the stored one (its names
+    // replaced by placeholders, NameTokens).
+    public static PawnSaga? Merge(PawnSaga? current, IReadOnlyList<SagaEntry> sent, SagaEntry candidate, int? retire, long tick, int max = SagaLimits.MaxEntries, Func<string, string>? store = null)
     {
         ArgumentNullException.ThrowIfNull(sent);
         ArgumentNullException.ThrowIfNull(candidate);
@@ -77,7 +78,7 @@ public static class SagaRules
             entries.RemoveAt(gone);
             while (entries.Count >= max) entries.RemoveAt(0);
         }
-        entries.Add(candidate with { Text = text });
+        entries.Add(candidate with { Text = store is null ? text : store(text) });
         return new PawnSaga([.. entries.OrderBy(e => e.Tick)], ProfileSource.Model, tick);
     }
 

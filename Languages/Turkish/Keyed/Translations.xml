@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Yüklendi, oturum açılmadı</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Bu bilgisayarda yüklü, ancak oyun buradan kullanamıyor</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claude planınız olan {0} ile oturum açıldı</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Bir API anahtarıyla oturum açıldı; istekler bu hesaba faturalandırılır</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Bir API anahtarı ile giriş yapıldı</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Kullan</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code yüklü değil</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code'a ulaşılamıyor</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
 
 {2} bu şartları değiştirebilir. RimWorldAI bir değişikliğe uyum sağladığında, planınızı kullanmadan önce bu bildirimi tekrar gösterir.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Oturum açma işlemi, tarayıcınızda OpenAI'ın kendi sayfasını kullanır. Kullanımınız OpenAI'ın ChatGPT ile Oturum Açma Şartları ve ChatGPT şartlarına tabidir; kullanım chatgpt.com adresinde Ayarlar &gt; Kullanım altında görünür, burada ayrıca bu uygulama için bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. RimWorldAI, oturum açma belirtecini yalnızca bu bilgisayardaki RWAI klasöründe tutar.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI, Anthropic'nin Claude Code programını tam olarak Anthropic'in yayınladığı şekilde çalıştırır: Kendinizin yüklediği kopyayı veya oyun bir tane çalıştıramadığında sizin için Anthropic'ten indirdiği (yaklaşık 250 MB) ve Anthropic'in yayınladığı denetim toplamıyla (checksum) doğruladığı kopyayı kullanır. Tarayıcınızda Anthropic'in kendi sayfasından giriş yaparsınız; RimWorldAI asla Claude kimlik bilgilerinizi okumaz veya saklamaz ve Anthropic'in kendisine doğrudan hiçbir şey göndermez. Kullanımınız, planınıza ait Anthropic şartları (Pro ve Max'te Tüketici Şartları, Team ve Enterprise'da Ticari Şartlar) ile Kullanım Politikası kapsamındadır. Anthropic'in şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza izin verir. Her istek, planınızın sınırlarına veya Max ve Team planlarında dahil edilen aylık API kredilerine karşı bir tur sayılır; Anthropic bunu bildirimde bulunarak değiştirebileceğini belirtmektedir. Claude Code içindeki /usage komutu sınırlarınızı gösterir. Claude Code'a bunun yerine bir API anahtarı ile giriş yapılmışsa, istekler o hesaba faturalandırılır.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI, Anthropic'nin Claude Code programını tam olarak Anthropic'nin yayınladığı şekilde çalıştırır: Kendinizin yüklediği kopyayı veya oyun bir tane çalıştıramadığında sizin için Anthropic'ten indirdiği (yaklaşık 250 MB) ve Anthropic'nin yayınladığı sağlama toplamı (checksum) ile kontrol ettiği kopyayı kullanır. Tarayıcınızda Anthropic'nin kendi sayfasından oturum açarsınız; RimWorldAI asla Claude kimlik bilgilerinizi okumaz veya saklamaz ve Anthropic'ye doğrudan hiçbir şey göndermez. Kullanımınız, planınız için geçerli olan Anthropic şartlarına (Pro ve Max'te Tüketici Şartları, Team ve Enterprise'da Ticari Şartlar) ve Kullanım Politikasına tabidir. Anthropic'nin şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza izin verir. Her istek, planınızın limitlerinden bir hak eksiltir veya Max ve Team planlarında dahil olan aylık API kredilerini kullanır; Anthropic bunu bildirimde bulunarak değiştirebileceğini belirtmektedir. Claude Code içindeki /usage komutu limitlerinizi gösterir. RimWorldAI yalnızca bir Claude planı kullanır: Claude Code bir API anahtarı ile oturum açmışsa sizden planınızla oturum açmanızı ister ve siz açana kadar hiçbir şey göndermez.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPT ile devam et</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Yapay zeka sunucusunu başlatın, ardından buradan giriş yapın.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Yapay zeka sunucusu çalışmıyor.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProfileEdit>Düzenle</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Yaz</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Kaydet</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Anlatıcı bir kişinin nereden geldiğini yazdıktan sonra, Biyografi sekmesinde çocukluğunun veya yetişkinliğinin üzerine gelindiğinde oyunun kendi öz geçmiş metni yerine bu anlatı gösterilir. Öz geçmişin unvanı, yetenekleri ve devre dışı bırakılan işleri olduğu gibi kalır. Öz geçmişlerin yanındaki küçük bir simge, kişiyi tekrar oyunun kendi metnine döndürür.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Anlatıcı bir kişinin nereden geldiğini yazdıktan sonra, Biyografi sekmesinde o kişinin çocukluğunun veya yetişkinliğinin üzerine gelindiğinde, oyunun kendi geçmiş hikayesi metni yerine anlatımın o kısmı gösterilir. Geçmiş hikayesinin başlığı, yetenekleri ve devre dışı bırakılan işleri olduğu gibi kalır. Geçmiş hikayelerinin yanındaki küçük bir simge, bir kişiyi tekrar oyunun metnine geri döndürür.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>RimWorldAI geçmiş hikayesi gösteriliyor. Oyunun kendi hikayesini göstermek için tıklayın.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Oyunun kendi arka plan hikayesi gösteriliyor. RimWorldAI arka plan hikayesini göstermek için tıklayın.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Hikâye anlatıcısı, {0} adlı kişinin hikâyesini yazıyor.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProfileSagaWriting>Hikâye anlatıcısı, {0} kişisinin destanına yeni detaylar ekliyor.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Köken</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Bu kişinin nereden geldiği, bir hikaye olarak anlatılır. Hikaye anlatıcısı bunu YZ çalışırken yazar veya siz şimdi yazabilirsiniz.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Çocukluk:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Yetişkinlik:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Destan</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Bu kişinin geldiğinden beri yaptığı büyük işler ve vurduğu darbeler; torunlarına anlatacağı türden şeyler. Masalcı, böyle bir şey olduğunda yeni bir tane ekler.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Ekle</RWAI_ProfileAdd>

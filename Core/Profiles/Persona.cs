@@ -17,6 +17,7 @@ public static class ProfileLimits
 {
     public const int MaxPersonaWord = 12;
     public const int MaxPersonaPhrase = 60;
+    public const int MaxOrigin = 600;
     public const int MaxOriginPart = 350;
     public const int MaxSagaEntry = 240;
     public const int MaxNotes = 4000;
@@ -32,9 +33,30 @@ public static class ProfileText
         var line = string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         if (line.Length <= max) return line;
         var cut = line[..max];
+        // never inside a name placeholder: a text is clipped before its names are replaced, so this only guards
+        var open = cut.LastIndexOf(NameTokens.Open);
+        if (open >= 0 && cut.LastIndexOf(NameTokens.Close) < open) cut = cut[..open];
         var space = cut.LastIndexOf(' ');
         return (space > max / 2 ? cut[..space] : cut).TrimEnd(' ', ',', ';', ':');
     }
+
+    // How far a rendered part may run past its cap: the cap holds the text as stored, and a name filled in at read
+    // time can be longer than the one it replaced ("New Tribe" renamed "The Kinship of the Lake").
+    public const int RenameSlack = 48;
+
+    // A rendered part held near its cap: whole while within the cap plus RenameSlack, else cut back to its last
+    // sentence end under the cap, or to a whole word when no sentence ends there.
+    public static string Fit(string? text, int max)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(max);
+        if (string.IsNullOrWhiteSpace(text)) return "";
+        var line = string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        if (line.Length <= max + RenameSlack) return line;
+        var end = line.LastIndexOfAny(SentenceEnds, max - 1);
+        return end >= max / 2 ? line[..(end + 1)] : Clip(line, max);
+    }
+
+    private static readonly char[] SentenceEnds = ['.', '!', '?', '。', '！', '？'];
 
     public static string Key(int pawn) => pawn.ToString(CultureInfo.InvariantCulture);
 }
@@ -67,21 +89,33 @@ public sealed record Persona(string Temperament, string Speech, string Outlook, 
     public static Persona? FromJson(string json) => ProfileJson.Read(json, ProfileJsonContext.Default.Persona);
 }
 
-// The pawn's life before the colony, a retelling of its vanilla childhood and adulthood backstories: Adulthood is
-// null for a child, and a pawn born in the colony has its birth in Childhood. Its parts replace the Bio tab's
-// backstory tooltips; it is never evicted, and a player's edit is a new version with Source = Player.
-public sealed record PawnOrigin(string Childhood, string? Adulthood, ProfileSource Source = ProfileSource.Model, long Tick = 0)
+// The pawn's life before the colony: Text is one paragraph woven from its vanilla childhood and adulthood backstories,
+// canon, and what the pawn card carries. Childhood and Adulthood are derived from Text by the split job for the Bio
+// tab's two backstory rows (Adulthood null for a child, both null until the split answers); a player edits only Text,
+// and the split runs again. PartsStale marks parts split from an earlier Text: an edit keeps them showing in the Bio
+// tab until the new split is stored. It is never evicted, and a player's edit is a new version with Source = Player.
+// A row written before the origin was one paragraph holds only the two parts, and reads with Text as the two joined.
+public sealed record PawnOrigin(string Text, string? Childhood = null, string? Adulthood = null, ProfileSource Source = ProfileSource.Model, long Tick = 0,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PartsStale = false)
 {
     public const string Kind = "origin";
 
     public static string Key(int pawn) => ProfileText.Key(pawn);
 
     [JsonIgnore]
-    public OriginParts Parts => new(Childhood, Adulthood);
+    public bool HasParts => !string.IsNullOrWhiteSpace(Childhood) || !string.IsNullOrWhiteSpace(Adulthood);
+
+    // Whether the split job is due: no parts yet, or parts from an earlier text.
+    [JsonIgnore]
+    public bool NeedsSplit => !HasParts || PartsStale;
+
+    // The player's new text, keeping this version's parts (marked stale when there are any) until the split answers.
+    public PawnOrigin Edited(string text, long tick) => this with { Text = text, Source = ProfileSource.Player, Tick = tick, PartsStale = HasParts };
 
     public PawnOrigin Clipped() => this with
     {
-        Childhood = ProfileText.Clip(Childhood, ProfileLimits.MaxOriginPart),
+        Text = ProfileText.Clip(Text, ProfileLimits.MaxOrigin),
+        Childhood = string.IsNullOrWhiteSpace(Childhood) ? null : ProfileText.Clip(Childhood, ProfileLimits.MaxOriginPart),
         Adulthood = string.IsNullOrWhiteSpace(Adulthood) ? null : ProfileText.Clip(Adulthood, ProfileLimits.MaxOriginPart),
     };
 
@@ -94,7 +128,12 @@ public sealed record PawnOrigin(string Childhood, string? Adulthood, ProfileSour
 
     public string ToJson() => JsonSerializer.Serialize(this, ProfileJsonContext.Default.PawnOrigin);
 
-    public static PawnOrigin? FromJson(string json) => ProfileJson.Read(json, ProfileJsonContext.Default.PawnOrigin);
+    public static PawnOrigin? FromJson(string json) =>
+        ProfileJson.Read(json, ProfileJsonContext.Default.PawnOrigin) is { } origin ? Joined(origin) : null;
+
+    private static PawnOrigin Joined(PawnOrigin origin) => string.IsNullOrWhiteSpace(origin.Text)
+        ? origin with { Text = string.Join(' ', new[] { origin.Childhood, origin.Adulthood }.Where(part => !string.IsNullOrWhiteSpace(part))) }
+        : origin;
 }
 
 // Whether the Bio tab shows the game's own backstory text for one pawn instead of its origin (kind "profile_view").
@@ -146,4 +185,5 @@ internal static class ProfileJson
 [JsonSerializable(typeof(ProfileView))]
 [JsonSerializable(typeof(ProfileRow))]
 [JsonSerializable(typeof(ColonySeed))]
+[JsonSerializable(typeof(NameMigrationMark))]
 public sealed partial class ProfileJsonContext : JsonSerializerContext;

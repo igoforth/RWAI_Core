@@ -55,7 +55,7 @@
     <RWAI_AccountInstalledNotSignedIn>Installed, not signed in</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Installed on this computer, but the game cannot use it from here</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Signed in with your Claude plan, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Signed in with an API key; requests are billed to that account</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Signed in with an API key</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Use</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code not installed</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code not reachable</RWAI_ClaudeNotReachable>
@@ -152,7 +152,7 @@ Memories are sorted while colonists sleep, stories are written as people come to
 
 {2} can change these terms. When RimWorldAI adapts to a change, it shows this notice again before using your plan.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Signing in uses OpenAI's own page in your browser. Your use is covered by OpenAI's Sign in with ChatGPT Terms and the ChatGPT terms; usage shows under Settings &gt; Usage on chatgpt.com, where you can also set a cap for this app or disconnect it. RimWorldAI keeps the sign-in token only in the RWAI folder on this computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs Claude Code, Anthropic's program, exactly as Anthropic publishes it: the copy you installed yourself or, when the game cannot run one, a copy it downloads from Anthropic for you (about 250 MB) and checks against the checksum Anthropic publishes. You sign in on Anthropic's own page in your browser; RimWorldAI never reads or stores your Claude credentials and sends nothing to Anthropic itself. Your use is covered by Anthropic's terms for your plan (the Consumer Terms on Pro and Max, the Commercial Terms on Team and Enterprise) and its Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits or, on Max and Team plans, the monthly API credits they include; Anthropic says it may change this with notice. /usage in Claude Code shows your limits. If Claude Code is signed in with an API key instead, requests are billed to that account.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs Claude Code, Anthropic's program, exactly as Anthropic publishes it: the copy you installed yourself or, when the game cannot run one, a copy it downloads from Anthropic for you (about 250 MB) and checks against the checksum Anthropic publishes. You sign in on Anthropic's own page in your browser; RimWorldAI never reads or stores your Claude credentials and sends nothing to Anthropic itself. Your use is covered by Anthropic's terms for your plan (the Consumer Terms on Pro and Max, the Commercial Terms on Team and Enterprise) and its Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits or, on Max and Team plans, the monthly API credits they include; Anthropic says it may change this with notice. /usage in Claude Code shows your limits. RimWorldAI uses only a Claude plan: if Claude Code is signed in with an API key, it asks you to sign in with your plan and sends nothing until you do.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continue with ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start the AI server, then sign in here.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>The AI server is not running.</RWAI_ProviderServerNotRunning>
@@ -192,7 +192,7 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProfileEdit>Edit</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Write</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Save</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Once the storyteller has written where a person comes from, hovering their childhood or adulthood in the Bio tab shows that telling instead of the game's own backstory text. The backstory's title, skills and disabled work stay as they are. A small icon beside the backstories switches one person back to the game's text.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Once the storyteller has written where a person comes from, hovering their childhood or adulthood in the Bio tab shows that part of the telling instead of the game's own backstory text. The backstory's title, skills and disabled work stay as they are. A small icon beside the backstories switches one person back to the game's text.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Showing the RimWorldAI backstory. Click to show the game's own.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Showing the game's own backstory. Click to show the RimWorldAI backstory.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>The storyteller is writing {0}'s story.</RWAI_ProfileWriting>
@@ -200,8 +200,6 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProfileSagaWriting>The storyteller is adding to {0}'s saga.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Origin</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Where this person comes from, told as a story. The storyteller writes it when the AI is running, or you can write it now.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Childhood:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Adulthood:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>The great deeds and blows of this person's life since they came, the ones they would tell their grandchildren about. The storyteller adds one when something like that happens.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Add</RWAI_ProfileAdd>

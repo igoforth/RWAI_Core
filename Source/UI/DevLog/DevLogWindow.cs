@@ -377,14 +377,14 @@ public sealed class DevLogWindow : Window_Dev
         Label(ref x, layout.Toolbar, board.Status, Dim);
 
         Rect area = new(layout.Filter.x, layout.Filter.y, layout.Filter.width, layout.Listing.yMax - layout.Filter.y);
-        var rowCount = 3 + board.Queued.Count + 1 + board.History.Count;
+        var rowCount = 3 + Math.Max(1, board.InFlight.Count) + Math.Max(1, board.Queued.Count) + Math.Max(1, board.History.Count);
         Rect viewRect = new(0f, 0f, area.width - DevLogLayout.ScrollbarWidth, Math.Max(area.height, rowCount * DevLogLayout.RowHeight));
         DevGUI.BeginScrollView(area, ref boardScroll, viewRect);
         var y = 0f;
         var cancel = provider.Cancel;
         BoardHeading(ref y, viewRect.width, "In flight");
-        if (board.InFlight is { } flying) BoardRow(ref y, viewRect.width, flying, cancel);
-        else BoardText(ref y, viewRect.width, "nothing running", Dim);
+        if (board.InFlight.Count == 0) BoardText(ref y, viewRect.width, "nothing running", Dim);
+        foreach (var row in board.InFlight) BoardRow(ref y, viewRect.width, row, cancel);
         BoardHeading(ref y, viewRect.width, "Queued");
         if (board.Queued.Count == 0) BoardText(ref y, viewRect.width, "empty", Dim);
         foreach (var row in board.Queued) BoardRow(ref y, viewRect.width, row, cancel);

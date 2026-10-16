@@ -111,10 +111,22 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Events = events;
         Consolidator = consolidator;
         // Profiles are written one pawn at a time under the same rule, except that on a hosted provider the player must
-        // have read the notice version that names them, since an earlier one did not.
-        var profiles = new ProfileService(() => ledger.Session,
-            () => runtime.Snapshot.Status == ServerStatus.Online && (settings.Provider == ModelProvider.Local || !ProviderNotice.Needed(settings)),
-            Client);
+        // have read the notice version that names them, since an earlier one did not: the first time profiles wait on
+        // it in a session, the notice shows by itself.
+        var noticeShown = false;
+        bool ProfilesAllowed()
+        {
+            if (runtime.Snapshot.Status != ServerStatus.Online) return false;
+            if (settings.Provider == ModelProvider.Local || !ProviderNotice.Needed(settings)) return true;
+            if (!noticeShown)
+            {
+                noticeShown = true;
+                LogTool.Message($"Profiles wait until the {ProviderNotice.ProviderName(settings.Provider)} notice is read");
+                _ = GameThread.Perform(() => ProviderNotice.Show(settings.Provider, settings, static () => { }));
+            }
+            return false;
+        }
+        var profiles = new ProfileService(() => ledger.Session, ProfilesAllowed, Client);
         consolidator.Remarkable = (pawn, eventSeq) => profiles.SagaFor(pawn, eventSeq);
         Profiles = profiles;
 #if DEVLOG

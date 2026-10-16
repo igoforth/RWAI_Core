@@ -100,14 +100,13 @@ public class PawnCardTests(ITestOutputHelper output)
         var card = PawnCard.Render(
             "Cheda",
             new Persona("warm", "plain", "hopeful", "a kitchen of his own", "drowning", "hums when he cooks"),
-            new PawnOrigin("He grew up scavenging.", "He cooked for a caravan."),
+            new PawnOrigin("Cheda grew up scavenging, then cooked for a caravan.", "He grew up scavenging.", "He cooked for a caravan."),
             new PawnSaga([new SagaEntry(200, "He held the gate."), new SagaEntry(100, "He found the colony.")]),
             "Cheda remembers the raid.",
             "Now: cooking.");
         Assert.Equal("""
             Cheda: warm temperament, plain speech, hopeful outlook. Wants: a kitchen of his own. Fears: drowning. Habit: hums when he cooks.
-            Childhood: He grew up scavenging.
-            Adulthood: He cooked for a caravan.
+            Origin: Cheda grew up scavenging, then cooked for a caravan.
             Saga:
             - He found the colony.
             - He held the gate.
@@ -124,7 +123,7 @@ public class PawnCardTests(ITestOutputHelper output)
         var phrase = Text(ProfileLimits.MaxPersonaPhrase);
         var word = new string('w', ProfileLimits.MaxPersonaWord);
         var persona = new Persona(word, word, word, phrase, phrase, phrase);
-        var origin = new PawnOrigin(Text(ProfileLimits.MaxOriginPart), Text(ProfileLimits.MaxOriginPart));
+        var origin = new PawnOrigin(Text(ProfileLimits.MaxOrigin), Text(ProfileLimits.MaxOriginPart), Text(ProfileLimits.MaxOriginPart));
         var saga = new PawnSaga([.. Enumerable.Range(0, SagaLimits.MaxEntries).Select(i => new SagaEntry(i, Text(ProfileLimits.MaxSagaEntry)))]);
         var situation = new string('s', (int)(PawnCard.SituationTokens * PawnCard.CharsPerToken));
         var card = PawnCard.Render("Treseapeco Lavexaga", persona, origin, saga, Text(ConsolidationLimits.MaxMemoryLength), situation);
@@ -132,7 +131,7 @@ public class PawnCardTests(ITestOutputHelper output)
         Assert.True(PawnCard.Tokens(card) <= PawnCard.BudgetTokens, $"{PawnCard.Tokens(card)} tokens");
 
         // over-long rows are held to the caps too, so the bound holds whatever the ledger holds
-        var bloated = PawnCard.Render("Treseapeco Lavexaga", persona with { Wants = Text(500) }, origin with { Childhood = Text(2000) },
+        var bloated = PawnCard.Render("Treseapeco Lavexaga", persona with { Wants = Text(500) }, origin with { Text = Text(2000) },
             new PawnSaga([.. Enumerable.Range(0, 20).Select(i => new SagaEntry(i, Text(1000)))]), Text(5000), situation);
         Assert.True(PawnCard.Tokens(bloated) <= PawnCard.BudgetTokens, $"{PawnCard.Tokens(bloated)} tokens");
     }

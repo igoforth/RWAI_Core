@@ -46,7 +46,8 @@ public enum DefKind
 // The subject's facts the XML lacks or hides, read from the live pawn: GameTick is the game's clock; the ages in
 // the XML stop at StatusTick for the dead and at MothballedTick for a mothballed world pawn. Relations are every
 // relation the game computes from the subject's point of view (PawnRelationUtility.GetRelations), including the
-// derived ones the XML never stores, each as the other pawn and the gendered label ("brother", "mother").
+// derived ones the XML never stores, each as the other pawn, the gendered label ("brother", "mother") and the
+// relation's def name.
 // IncapableOf carries the work the backstories and traits disable, labelled the way the bio does.
 public sealed record ProfileSubject(
     string LoadId,
@@ -72,7 +73,7 @@ public sealed record ProfileSubject(
     public bool Dead => Status == SubjectStatus.Dead;
 }
 
-public sealed record SubjectRelation(string LoadId, string Label);
+public sealed record SubjectRelation(string LoadId, string Label, string? Def = null);
 
 // Another pawn the subject's data names, as the game knows it now. Colonist means of the player's faction and with
 // the colony (on a player home map, in a player caravan or transport pod) or dead; WorldPawn means kept by the

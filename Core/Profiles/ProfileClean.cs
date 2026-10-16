@@ -99,11 +99,14 @@ public sealed partial class ProfileClean
         var pawn = Clean(resolver.Pawn(loadId));
         if (pawn is null) return null;
         var relation = pawn.Relation;
+        string? kin = null;
         foreach (var subjectRelation in subject.Relations)
         {
-            if (string.Equals(subjectRelation.LoadId, loadId, StringComparison.Ordinal)) relation = subjectRelation.Label;
+            if (!string.Equals(subjectRelation.LoadId, loadId, StringComparison.Ordinal)) continue;
+            relation = subjectRelation.Label;
+            kin = FamilyRelations.Kin(subjectRelation.Def);
         }
-        var person = new CleanPerson(loadId, pawn, relation, PeopleText.Status(pawn, subject.Status == SubjectStatus.Colonist));
+        var person = new CleanPerson(loadId, pawn, relation, PeopleText.Status(pawn, subject.Status == SubjectStatus.Colonist), kin);
         people.Add(person);
         peopleById[loadId] = person;
         return person;
@@ -315,7 +318,7 @@ public sealed partial class ProfileClean
         foreach (var relation in social?.Items("virtualRelations") ?? [])
         {
             if (relation.Text("def") is not { } def || relation.Text("record") is not { } recordId || resolver.RelationshipRecord(recordId) is not { } record) continue;
-            relations.Add(new CleanRelation(resolver.Relation(def, record.Gender) ?? Humanize(def), record.Name, null, true));
+            relations.Add(new CleanRelation(resolver.Relation(def, record.Gender) ?? Humanize(def), record.Name, null, true, FamilyRelations.Kin(def)));
         }
         foreach (var relation in subject.Relations)
         {

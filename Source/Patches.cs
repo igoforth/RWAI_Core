@@ -178,6 +178,8 @@ public static class UIRoot_UIRootUpdate_Patch
         {
             { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Refresh, true, Time.realtimeSinceStartup) },
             { "LedgerIdle", new UpdateTaskTime(() => 5.0f, LedgerIdle.Task, false, Time.realtimeSinceStartup) },
+            // the current names stored text is rendered with (GameNames); before the jobs, which read them
+            { "Names", new UpdateTaskTime(() => 2.0f, Profiles.GameNames.Refresh, true, Time.realtimeSinceStartup) },
             { "Consolidation", new UpdateTaskTime(() => 2.0f, () => AICoreMod.Consolidator?.Tick(), false, Time.realtimeSinceStartup) },
             { "Profiles", new UpdateTaskTime(() => 2.0f, () => AICoreMod.Profiles?.Tick(), false, Time.realtimeSinceStartup) },
             // a sign-in or Claude Code setup asked for by the welcome begins once that server is up, whether or not the

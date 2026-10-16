@@ -64,7 +64,9 @@ public abstract record Job
     // when there are more. NowTick dates the pawn's top memories for the anchors. Rebuild marks one window of a run
     // that re-sorts the pawn's history from the start: its anchors are only what the run wrote through SinceSeq (the
     // memory row written through exactly that seq and the scores of events up to it), so the earlier run's memory
-    // and scores never anchor the new ones.
+    // and scores never anchor the new ones. Names maps the placeholder keys of the rows the server reads (the pawn's
+    // state rows and score reasons) to their current names (NameTokens); null sends none, and the server renders
+    // each placeholder with the name it stored.
     public sealed record Consolidation(
         string LedgerPath,
         Ledger.TimelineChain Chain,
@@ -74,18 +76,25 @@ public abstract record Job
         int MaxEvents,
         long NowTick,
         PawnFacts Facts,
-        bool Rebuild = false) : Job;
+        bool Rebuild = false,
+        IReadOnlyDictionary<string, string>? Names = null) : Job;
 
-    // Retell the pawn's life before the colony from Draft, the pre-colony part of its draft (PawnDraft.RenderOrigin).
-    // Pawn is the mod's own correlation and does not travel.
+    // Weave the pawn's life before the colony into one paragraph from Draft, the pre-colony part of its draft
+    // (PawnDraft.RenderOrigin). Pawn is the mod's own correlation and does not travel.
     public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft) : Job;
 
-    // Invent how the pawn acts and speaks, seeded by its origin (Background) and traits; runs after Origin.
-    public sealed record Persona(int Pawn, ProfileFacts Facts, OriginParts Background) : Job;
+    // Retell the stored origin paragraph (Text) as the Bio tab's childhood and adulthood texts; runs after Origin and
+    // again whenever the origin changes.
+    public sealed record OriginSplit(int Pawn, ProfileFacts Facts, string Text) : Job;
+
+    // Invent how the pawn acts and speaks, seeded by its origin paragraph (Background) and traits; runs after the split.
+    public sealed record Persona(int Pawn, ProfileFacts Facts, string Background) : Job;
 
     // Write one saga entry for an event the pawn would tell its grandchildren about. The server reads the event and
     // the events around it from the ledger, as a consolidation does. Background is the origin, Character the persona;
     // Entries are the saga as it stands, oldest first, and once it holds MaxEntries the reply names one to retire.
+    // Background, Character and Entries travel rendered with the current names; Names maps the placeholder keys of
+    // what the server reads itself (the event's score reason) to their current names.
     public sealed record Saga(
         string LedgerPath,
         Ledger.TimelineChain Chain,
@@ -93,10 +102,11 @@ public abstract record Job
         long EventSeq,
         long NowTick,
         ProfileFacts Facts,
-        OriginParts Background,
+        string Background,
         Profiles.Persona Character,
         IReadOnlyList<Profiles.SagaEntry> Entries,
-        int MaxEntries) : Job;
+        int MaxEntries,
+        IReadOnlyDictionary<string, string>? Names = null) : Job;
 }
 
 public abstract record JobResult
@@ -106,8 +116,11 @@ public abstract record JobResult
     // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
     public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;
 
-    // Adulthood is null for a pawn that is not an adult.
-    public sealed record Origin(int Pawn, string Childhood, string? Adulthood) : JobResult;
+    // The origin paragraph.
+    public sealed record Origin(int Pawn, string Text) : JobResult;
+
+    // The Bio tab's two texts; Adulthood is null for a pawn that is not an adult.
+    public sealed record OriginSplit(int Pawn, string Childhood, string? Adulthood) : JobResult;
 
     public sealed record Persona(int Pawn, Profiles.Persona Value) : JobResult;
 
@@ -123,9 +136,6 @@ public sealed record PawnFacts(string Name, int Age, string? Gender, IReadOnlyLi
 // backstory and whether it was born in the colony.
 public sealed record ProfileFacts(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony);
 
-// An origin's two parts as the jobs carry them.
-public sealed record OriginParts(string Childhood, string? Adulthood);
-
 // The model's verdict on one event for one pawn: 0 to 10, a decay class by its wire name, and a one-clause reason.
 public sealed record ScoredEvent(long Seq, int Score, string Decay, string Reason);
 
@@ -134,10 +144,15 @@ public sealed record JobRequest(uint JobId, DateTime Time, SupportedLanguage Lan
 public sealed record JobResponse(uint JobId, TimeSpan Duration, SupportedLanguage Language, JobResult Result);
 
 // The wire transport between the mod and AIServer. JobClient owns connection state and
-// job bookkeeping; implementations only move one request to one response.
+// job bookkeeping; implementations only move one request to one response, and may be asked to move
+// MaxConcurrentJobs of them at once.
 public interface IJobTransport : IAsyncDisposable
 {
     bool IsConnected { get; }
+
+    // How many jobs the server answers at once, as its handshake reported it; 1 before the handshake.
+    int MaxConcurrentJobs => 1;
+
     Task ConnectAsync(CancellationToken token);
     Task DisconnectAsync();
     Task<JobResponse> SendAsync(JobRequest request, CancellationToken token);

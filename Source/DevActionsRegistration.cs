@@ -33,7 +33,7 @@ public static class DevActionsRegistration
             () =>
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one colonist first");
-                if (!(AICoreMod.Consolidator?.Consolidate(pawn) ?? false)) throw new InvalidOperationException("no game, ledger session or online server");
+                if (!(AICoreMod.Consolidator?.Consolidate(pawn) ?? false)) throw new InvalidOperationException("no game, ledger session or online server, or the pawn already has a consolidation in flight");
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Consolidator is { } consolidator
                 ? $"{pawn.LabelShort}: {consolidator.Waiting(pawn)} events waiting" : "select a pawn", StatusInterval),
@@ -42,7 +42,7 @@ public static class DevActionsRegistration
             () =>
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one colonist first");
-                var windows = AICoreMod.Consolidator?.Reconsolidate(pawn) ?? throw new InvalidOperationException("no game, ledger session or online server, or a rebuild of this pawn is running");
+                var windows = AICoreMod.Consolidator?.Reconsolidate(pawn) ?? throw new InvalidOperationException("no game, ledger session or online server, or a rebuild or consolidation of this pawn is in flight");
                 DevLog.Actions.Info($"{pawn.LabelShort}: reconsolidating from the beginning in {windows} windows");
             },
             () => SelectedPawn() is { } pawn && AICoreMod.Consolidator?.Rebuilding(pawn) is { } progress
@@ -135,12 +135,23 @@ public static class DevActionsRegistration
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
                 if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} is not a humanlike flesh pawn");
-                if (!profiles.ProfileNow(pawn)) throw new InvalidOperationException("no game, ledger session or online server, a profile is being written, or the pawn cannot be reflected now");
+                if (!profiles.ProfileNow(pawn)) throw new InvalidOperationException("no game, ledger session or online server, the pawn has a job in flight, or it cannot be reflected now");
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
-                ? profiles.Writing == pawn.thingIDNumber ? "writing" : profiles.Persona(pawn.thingIDNumber) is null ? "no persona" : "has a persona"
+                ? profiles.IsWriting(pawn.thingIDNumber) ? "writing" : profiles.GaveUp(pawn.thingIDNumber) ? "given up this session" : profiles.Persona(pawn.thingIDNumber) is null ? "no persona" : "has a persona"
                 : "select a pawn", StatusInterval),
-            () => SelectedPawn() is not null && AICoreMod.Profiles is { Writing: null }));
+            () => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles && !profiles.IsWriting(pawn.thingIDNumber)));
+        handles.Add(DevActions.Register("Profiles", "Split selected pawn's origin again",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
+                var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
+                if (!profiles.SplitAgain(pawn.thingIDNumber)) throw new InvalidOperationException($"{pawn.LabelShort} has no origin yet");
+            },
+            DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
+                ? profiles.SplitPending(pawn.thingIDNumber) ? "queued" : profiles.Origin(pawn.thingIDNumber) is { } origin ? origin.NeedsSplit ? origin.HasParts ? "stale split" : "not split" : "split" : "no origin"
+                : "select a pawn", StatusInterval),
+            () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));
         handles.Add(DevActions.Register("Profiles", "Write a saga entry from selected pawn's top event",
             () =>
             {
@@ -151,7 +162,7 @@ public static class DevActionsRegistration
                     .OrderByDescending(s => s.Score).ThenByDescending(s => s.EventSeq).FirstOrDefault()
                     ?? throw new InvalidOperationException($"{pawn.LabelShort} has no scored events; consolidate first");
                 if (!profiles.SagaFor(pawn.thingIDNumber, top.EventSeq)) throw new InvalidOperationException($"event {top.EventSeq} is in the saga already, a saga entry is being written, or no game is running");
-                DevLog.Actions.Info($"{pawn.LabelShort}: saga entry from event {top.EventSeq} (score {top.Score}, {top.Decay}): {top.Reason}");
+                DevLog.Actions.Info($"{pawn.LabelShort}: saga entry from event {top.EventSeq} (score {top.Score}, {top.Decay}): {(top.Reason is null ? null : GameNames.Render(top.Reason))}");
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
                 ? $"{profiles.Saga(pawn.thingIDNumber)?.Entries.Count ?? 0} of {SagaLimits.MaxEntries} entries{(profiles.WritingSaga(pawn.thingIDNumber) ? ", writing" : "")}"
@@ -164,7 +175,7 @@ public static class DevActionsRegistration
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
                 var id = pawn.thingIDNumber;
                 var memory = AICoreMod.Ledger?.Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(id)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson)?.Text : null;
-                var card = PawnCard.Render(pawn.LabelShort, profiles.Persona(id), profiles.Origin(id), profiles.Saga(id), memory);
+                var card = PawnCard.Render(pawn.LabelShort, profiles.Persona(id), profiles.Origin(id), profiles.Saga(id), memory, names: GameNames.Directory.Resolve);
                 WriteLog($"card-{id}", $"{card}\n({card.Length} characters, about {PawnCard.Tokens(card)} tokens)\n");
             },
             enabled: () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));

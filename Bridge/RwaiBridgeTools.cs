@@ -28,7 +28,7 @@ public sealed class RwaiBridgeTools
         return Reply.Ok([
             .. report.ToPayload(),
             new KeyValuePair<string, object?>("pid", Environment.ProcessId),
-            new KeyValuePair<string, object?>("jobs", new { queued = board.Queued.Count, inFlight = board.InFlight is null ? 0 : 1, finished = board.History.Count }),
+            new KeyValuePair<string, object?>("jobs", new { queued = board.Queued.Count, inFlight = board.InFlight.Count, maxConcurrent = AICoreMod.Client.MaxConcurrentJobs, finished = board.History.Count }),
             new KeyValuePair<string, object?>("feed", new { head = ring.Head, capacity = ring.Capacity, dropped = ring.Dropped, tick = DevLog.Tick }),
             new KeyValuePair<string, object?>("ledger", AICoreMod.Ledger?.Session is { } session
                 ? new { path = session.File.Path, timeline = session.TimelineId, chain = session.Chain.Json, writerFaulted = session.WriterFaulted }
@@ -138,7 +138,7 @@ public sealed class RwaiBridgeTools
         var top = session.Query.TopMemories(pawn, limit <= 0 ? 20 : limit, Math.Max(0, DevLog.Tick));
         return Reply.Ok(
             ("pawn", pawn),
-            ("memory", state is null ? null : new { text = state.Text, consolidatedThroughSeq = state.ConsolidatedThroughSeq, consolidatedTick = state.ConsolidatedTick, scored = state.Scored }),
+            ("memory", state is null ? null : new { text = GameNames.Render(state.Text), consolidatedThroughSeq = state.ConsolidatedThroughSeq, consolidatedTick = state.ConsolidatedTick, scored = state.Scored }),
             ("waiting", window.Count),
             ("topMemories", top.Select(m => new
             {
@@ -148,7 +148,7 @@ public sealed class RwaiBridgeTools
                 score = m.Salience.Score,
                 decay = m.Salience.Decay.ToString(),
                 weight = Math.Round(m.Weight, 3),
-                reason = m.Salience.Reason,
+                reason = m.Salience.Reason is null ? null : GameNames.Render(m.Salience.Reason),
                 payload = m.Event.PayloadJson,
             }).ToList()));
     }
@@ -175,8 +175,8 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/list_jobs",
-        Description = "What the job client holds: the queue in order, the job in flight (kind, subject, sent time, elapsed) and the newest finished jobs (duration, outcome, result summary).",
-        ResultDescription = "queued, inFlight, history and connected.",
+        Description = "What the job client holds: the queue in order, every job in flight in the order sent (kind, subject, sent time, elapsed), up to the server's maxConcurrent at once, and the newest finished jobs (duration, outcome, result summary).",
+        ResultDescription = "queued, inFlight (a list), history, maxConcurrent and connected.",
         Tags = ["rwai"])]
     public static object ListJobs()
     {
@@ -184,13 +184,14 @@ public sealed class RwaiBridgeTools
         var now = DateTime.UtcNow;
         return Reply.Ok(
             ("connected", AICoreMod.Client.IsConnected),
+            ("maxConcurrent", AICoreMod.Client.MaxConcurrentJobs),
             ("queued", board.Queued.Select(e => ShapeJob(e, now)).ToList()),
-            ("inFlight", board.InFlight is { } flying ? ShapeJob(flying, now) : null),
+            ("inFlight", board.InFlight.Select(e => ShapeJob(e, now)).ToList()),
             ("history", board.History.Select(e => ShapeJob(e, now)).ToList()));
     }
 
     [Tool("rwai/cancel_job",
-        Description = "Cancels a job by id: a queued job is dropped, the job in flight is cancelled on the server through $/cancelRequest.",
+        Description = "Cancels a job by id: a queued job is dropped, a job in flight is cancelled on the server through $/cancelRequest.",
         Tags = ["rwai"])]
     public static object CancelJob([ToolParameter(Description = "The job id from rwai/list_jobs", Required = true)] uint jobId)
     {
@@ -293,12 +294,12 @@ public sealed class RwaiBridgeTools
             {
                 return consolidator.Reconsolidate(found) is { } windows
                     ? Reply.Ok(("pawn", PawnLookup.Describe(found)), ("fromStart", true), ("windows", windows))
-                    : Reply.Error("no game, ledger session or online server, or a rebuild of this pawn is already running");
+                    : Reply.Error("no game, ledger session or online server, or a rebuild or consolidation of this pawn is in flight");
             }
             var waiting = consolidator.Waiting(found);
             return consolidator.Consolidate(found)
                 ? Reply.Ok(("pawn", PawnLookup.Describe(found)), ("waiting", waiting))
-                : Reply.Error("no game, ledger session or online server for a consolidation");
+                : Reply.Error("no game, ledger session or online server for a consolidation, or one of this pawn is in flight");
         }).ConfigureAwait(false);
     }
 
@@ -388,7 +389,7 @@ public sealed class RwaiBridgeTools
             account is null ? null : new AccountReport(account.SignedIn, account.AccountName, live?.NeedsLogin ?? !account.SignedIn, account.Limit, live?.LimitDetail ?? "", live?.LastError ?? "", live?.Model ?? ""));
     }
 
-    internal static object ShapeSalience(SalienceRow r) => new { seq = r.Seq, eventSeq = r.EventSeq, score = r.Score, decay = r.Decay.ToString(), reason = r.Reason };
+    internal static object ShapeSalience(SalienceRow r) => new { seq = r.Seq, eventSeq = r.EventSeq, score = r.Score, decay = r.Decay.ToString(), reason = r.Reason is null ? null : GameNames.Render(r.Reason) };
 
     internal static object ShapeEvent(StoredEvent e) => new
     {

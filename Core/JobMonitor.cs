@@ -27,10 +27,11 @@ public sealed record JobEntry(
     public TimeSpan Elapsed(DateTime now) => now - (Sent ?? Queued);
 }
 
-// What the client holds right now: the queue in order, the job on the server, and the newest finished jobs first.
-public sealed record JobBoard(IReadOnlyList<JobEntry> Queued, JobEntry? InFlight, IReadOnlyList<JobEntry> History)
+// What the client holds right now: the queue in order, the jobs on the server in the order they were sent, and the
+// newest finished jobs first.
+public sealed record JobBoard(IReadOnlyList<JobEntry> Queued, IReadOnlyList<JobEntry> InFlight, IReadOnlyList<JobEntry> History)
 {
-    public static JobBoard Empty { get; } = new([], null, []);
+    public static JobBoard Empty { get; } = new([], [], []);
 }
 
 // The client's bookkeeping for the Server jobs tab. JobClient reports each step; readers take a Board, one
@@ -44,8 +45,8 @@ public sealed class JobMonitor
 
     private readonly Lock gate = new();
     private readonly List<JobEntry> queued = [];
+    private readonly List<JobEntry> inFlight = [];
     private readonly LinkedList<JobEntry> history = [];
-    private JobEntry? inFlight;
     private JobBoard? board;
 
     // How many finished jobs the board keeps, newest first; 0 keeps none.
@@ -69,7 +70,7 @@ public sealed class JobMonitor
         {
             lock (gate)
             {
-                return board ??= new JobBoard([.. queued], inFlight, [.. history]);
+                return board ??= new JobBoard([.. queued], [.. inFlight], [.. history]);
             }
         }
     }
@@ -90,8 +91,23 @@ public sealed class JobMonitor
         {
             var index = queued.FindIndex(e => e.JobId == jobId);
             if (index < 0) return;
-            inFlight = queued[index] with { Sent = DateTime.UtcNow };
+            inFlight.Add(queued[index] with { Sent = DateTime.UtcNow });
             queued.RemoveAt(index);
+            board = null;
+        }
+    }
+
+    // A job whose connection dropped goes back to the queue, ahead of every job queued after it.
+    public void Requeued(uint jobId)
+    {
+        lock (gate)
+        {
+            var index = inFlight.FindIndex(e => e.JobId == jobId);
+            if (index < 0) return;
+            var entry = inFlight[index] with { Sent = null };
+            inFlight.RemoveAt(index);
+            var at = queued.FindIndex(e => e.JobId > jobId);
+            queued.Insert(at < 0 ? queued.Count : at, entry);
             board = null;
         }
     }
@@ -100,22 +116,7 @@ public sealed class JobMonitor
     {
         lock (gate)
         {
-            JobEntry? entry = null;
-            if (inFlight?.JobId == jobId)
-            {
-                entry = inFlight;
-                inFlight = null;
-            }
-            else
-            {
-                var index = queued.FindIndex(e => e.JobId == jobId);
-                if (index >= 0)
-                {
-                    entry = queued[index];
-                    queued.RemoveAt(index);
-                }
-            }
-            if (entry is null) return;
+            if ((Take(inFlight, jobId) ?? Take(queued, jobId)) is not { } entry) return;
             if (historyLimit > 0)
             {
                 _ = history.AddFirst(entry with { Finished = DateTime.UtcNow, Outcome = outcome, Summary = summary });
@@ -123,6 +124,15 @@ public sealed class JobMonitor
             }
             board = null;
         }
+    }
+
+    private static JobEntry? Take(List<JobEntry> entries, uint jobId)
+    {
+        var index = entries.FindIndex(e => e.JobId == jobId);
+        if (index < 0) return null;
+        var entry = entries[index];
+        entries.RemoveAt(index);
+        return entry;
     }
 }
 
@@ -138,6 +148,7 @@ public static class JobSummary
         Job.ArtDescription => "Art description",
         Job.Consolidation => "Consolidation",
         Job.Origin => "Origin",
+        Job.OriginSplit => "Bio tab",
         Job.Persona => "Persona",
         Job.Saga => "Saga entry",
         _ => job.GetType().Name,
@@ -149,6 +160,7 @@ public static class JobSummary
         Job.ArtDescription art => Clip(art.Title),
         Job.Consolidation consolidation => $"{Clip(consolidation.Facts.Name)} ({consolidation.Pawn})",
         Job.Origin origin => $"{Clip(origin.Facts.Name)} ({origin.Pawn})",
+        Job.OriginSplit split => $"{Clip(split.Facts.Name)} ({split.Pawn})",
         Job.Persona persona => $"{Clip(persona.Facts.Name)} ({persona.Pawn})",
         Job.Saga saga => $"{Clip(saga.Facts.Name)} ({saga.Pawn}), event {saga.EventSeq}",
         _ => "",
@@ -159,7 +171,8 @@ public static class JobSummary
         null => "",
         JobResult.ArtDescription art => art.Title ?? "",
         JobResult.Consolidation consolidation => $"{consolidation.Events.Count} scored; {consolidation.Memory}",
-        JobResult.Origin origin => origin.Adulthood is { } adulthood ? $"{origin.Childhood} / {adulthood}" : origin.Childhood,
+        JobResult.Origin origin => origin.Text,
+        JobResult.OriginSplit split => split.Adulthood is { } adulthood ? $"{split.Childhood} / {adulthood}" : split.Childhood,
         JobResult.Persona persona => $"{persona.Value.Temperament}, {persona.Value.Speech}, {persona.Value.Outlook}; wants {persona.Value.Wants}; fears {persona.Value.Fears}; {persona.Value.Habit}",
         JobResult.Saga saga => saga.Retire is { } retire ? $"{saga.Text} (retire {retire})" : saga.Text,
         _ => result.GetType().Name,
@@ -179,10 +192,10 @@ public static class JobBoardRows
     public static DevBoard ToDevBoard(JobBoard board, DateTime now, bool connected)
     {
         ArgumentNullException.ThrowIfNull(board);
-        var status = $"{board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {(board.InFlight is null ? "none" : "one")} in flight, {board.History.Count.ToString(CultureInfo.InvariantCulture)} finished, {(connected ? "connected" : "no connection")}";
+        var status = $"{board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {board.InFlight.Count.ToString(CultureInfo.InvariantCulture)} in flight, {board.History.Count.ToString(CultureInfo.InvariantCulture)} finished, {(connected ? "connected" : "no connection")}";
         return new DevBoard(
             [.. board.Queued.Select(e => Row(e, now))],
-            board.InFlight is { } flying ? Row(flying, now) : null,
+            [.. board.InFlight.Select(e => Row(e, now))],
             [.. board.History.Select(e => Row(e, now))],
             status);
     }

@@ -85,7 +85,7 @@ public sealed class ProfileFixture : IProfileResolver
             world,
             faction,
             kidnappedBy.TryGetValue(loadId, out var captor) ? Faction(captor)?.Name : null,
-            RelationLabel(subjectId, loadId)));
+            RelationLabel(subjectId, loadId)?.Label));
     }
 
     public ResolvedPawn? CorpseOf(int thingIdNumber)
@@ -255,32 +255,32 @@ public sealed class ProfileFixture : IProfileResolver
         foreach (var (otherId, _) in Data["pawns"]!.AsObject())
         {
             if (string.Equals(otherId, subjectId, StringComparison.Ordinal)) continue;
-            if (RelationLabel(subjectId, otherId) is { } label) relations.Add(new SubjectRelation(otherId, label));
+            if (RelationLabel(subjectId, otherId) is { } found) relations.Add(new SubjectRelation(otherId, found.Label, found.Def));
         }
         return relations;
     }
 
-    // What other is to subject ("mother", "brother"), or null.
-    private static string? RelationLabel(string subjectId, string otherId)
+    // What other is to subject ("mother", "brother") with the relation's def name, or null.
+    private static (string Label, string Def)? RelationLabel(string subjectId, string otherId)
     {
         if (Data["pawns"]![subjectId] is not { } subject || Data["pawns"]![otherId] is not { } other) return null;
         var otherGender = Gender((string?)other["gender"]);
         foreach (var relation in subject["directRelations"]!.AsArray())
         {
             if (string.Equals((string?)relation!["otherPawn"], otherId, StringComparison.Ordinal) && string.Equals((string?)relation["def"], "Parent", StringComparison.Ordinal))
-                return otherGender == PawnGender.Female ? "mother" : "father";
+                return (otherGender == PawnGender.Female ? "mother" : "father", "Parent");
         }
         foreach (var relation in other["directRelations"]!.AsArray())
         {
             if (string.Equals((string?)relation!["otherPawn"], subjectId, StringComparison.Ordinal) && string.Equals((string?)relation["def"], "Parent", StringComparison.Ordinal))
-                return otherGender == PawnGender.Female ? "daughter" : "son";
+                return (otherGender == PawnGender.Female ? "daughter" : "son", "Child");
         }
         var mine = Parents(subject);
         var theirs = Parents(other);
         var shared = mine.Intersect(theirs, StringComparer.Ordinal).Count();
         if (shared == 0) return null;
         var full = shared >= 2 && mine.Count == theirs.Count;
-        return (full ? "" : "half-") + (otherGender == PawnGender.Female ? "sister" : "brother");
+        return ((full ? "" : "half-") + (otherGender == PawnGender.Female ? "sister" : "brother"), full ? "Sibling" : "HalfSibling");
     }
 
     private static HashSet<string> Parents(JsonNode pawn)

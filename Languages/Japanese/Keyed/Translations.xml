@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>インストール済み、未サインイン</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>このコンピューターにインストールされていますが、ゲームはここから使用できません</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claudeプラン（{0}）でサインインしました</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>APIキーでサインインしました。リクエストの料金はそのアカウントに請求されます</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>APIキーでサインインしました</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>使用</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Codeがインストールされていません</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code に到達できません</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@
 
 {2}はこれらの規約を変更する場合があります。RimWorldAIが変更に対応する際、お使いのプランを使用する前にこの通知が再表示されます。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>サインインには、ブラウザ上でOpenAI独自のページを使用します。お客様による利用には、OpenAIのChatGPTサインイン利用規約およびChatGPT利用規約が適用されます。使用状況はchatgpt.comの「設定 &gt; 利用状況」に表示され、そこからこのアプリの利用上限の設定や連携解除を行うこともできます。RimWorldAIはサインイントークンをこのコンピュータ上のRWAIフォルダ内にのみ保存します。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAIは、Anthropicが公開している通りのプログラムであるClaude Codeを実行します。これには、自身でインストールしたコピーか、ゲームがそれを実行できない場合にAnthropicからダウンロードされ（約250 MB）、Anthropicが公開しているチェックサムと照合されたコピーが使用されます。サインインはブラウザ上のAnthropic独自のページで行われます。RimWorldAIがClaudeのログイン情報を読み取ったり保存したりすることはなく、RimWorldAI自体がAnthropicにデータを送信することもありません。ご利用には、ご加入のプランに応じたAnthropicの利用規約（ProおよびMaxプランでは個人向け利用規約、TeamおよびEnterpriseプランでは商用利用規約）および使用禁止領域ポリシーが適用されます。Anthropicの規約により、Claudeの設定で会話データがトレーニングに使用されるのをオプトアウトできます。各リクエストはプランの制限枠、またはMaxおよびTeamプランに含まれる月額APIクレジットの1回分として消費されます。Anthropicは通知の上でこれを変更する可能性があるとしています。Claude Code内で「/usage」を実行すると制限を確認できます。Claude Codeが代わりにAPIキーでサインインしている場合、リクエストはそのアカウントに請求されます。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAIはAnthropicのプログラムであるClaude Codeを、Anthropicが公開している通りに実行します。つまり、お客様自身がインストールしたコピー、またはゲームがそれを実行できない場合は、Anthropicからダウンロードされたコピー（約250MB）を使用し、Anthropicが公開しているチェックサムと照合します。ログインはブラウザ上のAnthropic自体のページで行われます。RimWorldAIがお客様のClaudeの認証情報を読み取ったり保存したりすることはなく、Anthropic自体へ直接何かを送信することもありません。お客様による利用は、お客様のプランに応じたAnthropicの利用規約（ProおよびMaxの場合は消費者利用規約、TeamおよびEnterpriseの場合は商用利用規約）および利用ポリシーの対象となります。Anthropicの規約により、Claudeの設定で会話データがトレーニングに使用されないようオプトアウトできます。各リクエストはお客様のプランの上限に対する1回分の利用としてカウントされるか、MaxおよびTeamプランの場合は含まれる月額APIクレジットを消費します。Anthropicは通知をもってこれを変更する場合があるとしています。Claude Code内で「/usage」と入力すると上限を確認できます。RimWorldAIはClaudeプランのみを使用します。Claude CodeがAPIキーでログインされている場合、プランでのログインを求められ、完了するまで何も送信されません。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPTで続行</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>AIサーバーを起動し、ここからサインインしてください。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AIサーバーが起動していません。</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@
     <RWAI_ProfileEdit>編集</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>書く</RWAI_ProfileWrite>
     <RWAI_ProfileSave>保存</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>語り部が人物の出自を書き終えると、「バイオ」タブでその人物の幼少期や成人期にカーソルを合わせたときに、ゲーム本来の生い立ちテキストではなく、その物語が表示されるようになります。生い立ちのタイトル、スキル、無効な作業はそのまま維持されます。生い立ちの横にある小さなアイコンで、元のゲームテキストに戻すことができます。</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>語り部が人物の生い立ちを執筆すると、「バイオ」タブでその人物の幼少期や成人期にカーソルを合わせた際に、ゲーム本来の生い立ちテキストの代わりにその物語が表示されるようになります。生い立ちの役職名、スキル、および無効化される作業は元のまま維持されます。生い立ちの横にある小さなアイコンを押すと、その人物のテキストをゲーム本来のものに戻すことができます。</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>RimWorldAIのバックストーリーを表示中。クリックでゲーム本来のものを表示します。</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>ゲーム本来の生い立ちを表示しています。クリックするとRimWorldAIの生い立ちが表示されます。</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>ストーリーテラーが{0}の物語を執筆しています。</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@
     <RWAI_ProfileSagaWriting>ストーリーテラーが{0}のサガを書き加えています。</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>出身</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>この人物の出身地を、物語として伝えます。AIの実行中に語り手が執筆しますが、今書くこともできます。</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>子供時代:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>成人期:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>サーガ</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>この地に来てからの偉業や受難、そして孫に語り継ぐであろう出来事。そのようなことが起きるたびに、語り部がこれを追加します。</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>追加</RWAI_ProfileAdd>

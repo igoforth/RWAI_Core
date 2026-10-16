@@ -127,3 +127,58 @@ public sealed class ProfileBacklog(int capacity = ProfileBacklog.DefaultCapacity
         return lowest;
     }
 }
+
+// A profile step to try again: the pawn, the trigger it came in on, and whether only its split failed.
+public sealed record ProfileRetry(int Pawn, ProfileTrigger Trigger, bool SplitOnly);
+
+// Profile jobs that failed (an error, no answer, an empty reply) are tried again after a bounded backoff in real
+// time, 1, 5 and 15 minutes after the first, second and third failure, and then not again this session. While a
+// pawn waits out its delay, or after it was given up, offers for it are ignored, so a colonist re-offered every tick
+// cannot hammer a provider that keeps failing. Succeeded forgets the pawn. Game thread only.
+public sealed class ProfileRetries
+{
+    public static IReadOnlyList<TimeSpan> Delays { get; } = [TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(5), TimeSpan.FromMinutes(15)];
+
+    private sealed record State(int Failures, DateTime? Due, ProfileRetry Retry);
+
+    private readonly Dictionary<int, State> states = [];
+
+    // Records a failure: the delay before the next try, or null when the pawn is given up for the session.
+    public TimeSpan? Failed(ProfileRetry retry, DateTime now)
+    {
+        ArgumentNullException.ThrowIfNull(retry);
+        var failures = states.TryGetValue(retry.Pawn, out var state) ? state.Failures + 1 : 1;
+        if (failures > Delays.Count)
+        {
+            states[retry.Pawn] = new State(failures, null, retry);
+            return null;
+        }
+        var delay = Delays[failures - 1];
+        states[retry.Pawn] = new State(failures, now + delay, retry);
+        return delay;
+    }
+
+    // Whether offers for the pawn wait: it is backing off, or was given up.
+    public bool Holds(int pawn, DateTime now) =>
+        states.TryGetValue(pawn, out var state) && (state.Due is not { } due ? state.Failures > Delays.Count : due > now);
+
+    public bool GaveUp(int pawn) => states.TryGetValue(pawn, out var state) && state.Failures > Delays.Count;
+
+    // The retries whose delay has passed; each is released (offers pass again) and
+    // keeps its failure count for the next failure.
+    public IReadOnlyList<ProfileRetry> Due(DateTime now)
+    {
+        var due = new List<ProfileRetry>();
+        foreach (var (pawn, state) in states.ToList())
+        {
+            if (state.Due is not { } at || at > now) continue;
+            states[pawn] = state with { Due = null };
+            due.Add(state.Retry);
+        }
+        return due;
+    }
+
+    public void Succeeded(int pawn) => states.Remove(pawn);
+
+    public void Clear() => states.Clear();
+}

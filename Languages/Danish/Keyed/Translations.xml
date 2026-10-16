@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Installeret, ikke logget ind</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Installeret på denne computer, men spillet kan ikke bruge det herfra</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Logget ind med din Claude-abonnementstype, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Logget ind med en API-nøgle; anmodninger faktureres til den konto</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Logget ind med en API-nøgle</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Brug</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code er ikke installeret</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code kan ikke nås</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
 
 {2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser det denne meddelelse igen, før det bruger dit abonnement.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Log ind bruger OpenAI's egen side i din browser. Din brug er dækket af OpenAI's vilkår for Log ind med ChatGPT samt ChatGPT-vilkårene; forbrug vises under Indstillinger &gt; Forbrug på chatgpt.com, hvor du også kan angive et loft for denne app eller afbryde forbindelsen. RimWorldAI gemmer kun din login-token i RWAI-mappen på denne computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI kører Claude Code, Anthropics program, nøjagtigt som Anthropic udgiver det: den kopi du selv har installeret eller, når spillet ikke kan køre én, en kopi det downloader fra Anthropic til dig (ca. 250 MB) og tjekker mod det kontroltal, Anthropic udgiver. Du logger ind på Anthropics egen side i din browser; RimWorldAI læser eller gemmer aldrig dine Claude-adgangsoplysninger og sender intet til Anthropic selv. Din brug er dækket af Anthropics vilkår for dit abonnement (Forbrugervilkårene på Pro og Max, de Kommercielle vilkår på Team og Enterprise) samt deres Anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning tæller som én tur mod dit abonnements grænser eller, på Max- og Team-abonnementer, de månedlige API-krediteringer, de indeholder; Anthropic oplyser, at de kan ændre dette med varsel. /usage i Claude Code viser dine grænser. Hvis Claude Code i stedet er logget ind med en API-nøgle, faktureres anmodninger til den pågældende konto.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI kører Claude Code, Anthropics program, nøjagtigt som Anthropic udgiver det: den kopi du selv har installeret eller, når spillet ikke kan køre en, en kopi det downloader fra Anthropic til dig (ca. 250 MB) og tjekker mod det checksum, Anthropic udgiver. Du logger ind på Anthropics egen side i din browser; RimWorldAI læser eller gemmer aldrig dine Claude-adgangsoplysninger og sender intet til Anthropic selv. Din brug er dækket af Anthropics vilkår for dit abonnement (forbrugervilkårene på Pro og Max, de kommercielle vilkår på Team og Enterprise) samt deres anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning tæller som én tur mod dit abonnements grænser eller, på Max- og Team-abonnementer, de månedlige API-kreditter, de indeholder; Anthropic oplyser, at de kan ændre dette med varsel. /usage i Claude Code viser dine grænser. RimWorldAI bruger kun et Claude-abonnement: Hvis Claude Code er logget ind med en API-nøgle, beder den dig om at logge ind med dit abonnement og sender intet, før du gør det.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsæt med ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start AI-serveren, og log ind her.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI-serveren kører ikke.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_ProfileEdit>Rediger</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Gem</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Når fortælleren har skrevet, hvor en person kommer fra, vil det at holde musen over deres barndom eller voksenliv i fanen Bio vise den fortælling i stedet for spillets egen baggrundshistorietekst. Baggrundshistoriens titel, færdigheder og deaktiverede arbejdstyper forbliver, som de er. Et lille ikon ved siden af baggrundshistorierne skifter én person tilbage til spillets tekst.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Når fortælleren har skrevet, hvor en person kommer fra, vil det at holde musen over deres barndom eller voksenliv i Bio-fanen vise den del af fortællingen i stedet for spillets egen baggrundshistorie. Baggrundshistoriens titel, færdigheder og deaktiverede arbejdstyper forbliver uændrede. Et lille ikon ved siden af baggrundshistorierne skifter én person tilbage til spillets tekst.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Viser RimWorldAI-baggrundshistorien. Klik for at vise spillets egen.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Viser spillets egen baggrundshistorie. Klik for at vise RimWorldAI-baggrundshistorien.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Historiefortælleren skriver {0}s historie.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_ProfileSagaWriting>Fortælleren føjer nyt til {0}s saga.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Oprindelse</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Hvor denne person kommer fra, fortalt som en historie. Fortælleren skriver den, når AI'en kører, eller du kan skrive den nu.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Barndom:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Voksenliv:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>De store bedrifter og slag i denne persons liv, siden vedkommende ankom – dem, de ville fortælle deres børnebørn om. Fortælleren tilføjer én, når noget lignende sker.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Tilføj</RWAI_ProfileAdd>

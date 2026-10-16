@@ -156,10 +156,9 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
                 {
                     ClaudeCodeAccount.State.NotInstalled => ("RWAI_AccountNotInstalled".Translate().ToString(), (IReadOnlyList<ButtonSpec>)[InstallForYou()]),
                     ClaudeCodeAccount.State.OutsideSandbox => ("RWAI_AccountOutsideSandbox".Translate().ToString(), [Details(), InstallForYou()]),
-                    ClaudeCodeAccount.State.NotSignedIn => ("RWAI_AccountInstalledNotSignedIn".Translate().ToString(), [SignIn()]),
+                    ClaudeCodeAccount.State.NotSignedIn => ((claude.SignedInOffPlan ? "RWAI_AccountClaudeOffPlan" : "RWAI_AccountInstalledNotSignedIn").Translate().ToString(), [SignIn()]),
                     ClaudeCodeAccount.State.Limited => ("RWAI_ProviderLimited".Translate().ToString(), [Details(), ManageUsage()]),
-                    _ => (claude.OnSubscription ? "RWAI_AccountClaudePlan".Translate(claude.AccountName).ToString() : "RWAI_AccountClaudeApiKey".Translate().ToString(),
-                        selected ? [ManageUsage()] : [Use(), ManageUsage()]),
+                    _ => ("RWAI_AccountClaudePlan".Translate(claude.AccountName).ToString(), selected ? [ManageUsage()] : [Use(), ManageUsage()]),
                 };
                 break;
         }

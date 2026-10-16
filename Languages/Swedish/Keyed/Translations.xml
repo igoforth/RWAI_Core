@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Installerat, inte inloggad</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Installerad på den här datorn, men spelet kan inte använda den härifrån</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Inloggad med din Claude-plan, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Inloggad med en API-nyckel; anrop debiteras det kontot</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Inloggad med en API-nyckel</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Använd</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code är inte installerat</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code kan inte nås</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
 
 {2} kan ändra dessa villkor. När RimWorldAI anpassar sig till en ändring visas detta meddelande igen innan din abonnemangsplan används.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Inloggningen använder OpenAI:s egen sida i din webbläsare. Din användning omfattas av OpenAI:s Sign in with ChatGPT Terms och ChatGPT-villkoren; användningen visas under Inställningar &gt; Användning på chatgpt.com, där du också kan ange en gräns för den här appen eller koppla från den. RimWorldAI sparar inloggningstoken endast i RWAI-mappen på den här datorn.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI kör Claude Code, Anthropics program, exakt som Anthropic publicerar det: kopian du själv installerade eller, om spelet inte kan köra en sådan, en kopia det laddar ner från Anthropic åt dig (cirka 250 MB) och kontrollerar mot kontrollsumman som Anthropic publicerar. Du loggar in på Anthropics egen sida i din webbläsare; RimWorldAI läser eller lagrar aldrig dina Claude-inloggningsuppgifter och skickar ingenting till Anthropic själv. Din användning omfattas av Anthropics villkor för din plan (Konsumentvillkoren för Pro och Max, de Kommersiella villkoren för Team och Enterprise) och dess Användningspolicy. Anthropics villkor tillåter dig att välja bort träning på dina konversationer i dina Claude-inställningar. Varje begäran räknas som en omgång mot din plans gränser eller, på Max- och Team-planer, de månatliga API-krediterna som ingår; Anthropic uppger att de kan ändra detta med förvarning. /usage i Claude Code visar dina gränser. Om Claude Code istället är inloggat med en API-nyckel debiteras begäranden det kontot.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI kör Claude Code, Anthropics program, exakt som Anthropic publicerar det: kopian du själv installerade eller, om spelet inte kan köra en, en kopia det laddar ner från Anthropic åt dig (cirka 250 MB) och kontrollerar mot kontrollsumman som Anthropic publicerar. Du loggar in på Anthropics egen sida i din webbläsare; RimWorldAI läser eller lagrar aldrig dina Claude-inloggningsuppgifter och skickar ingenting till Anthropic själv. Din användning omfattas av Anthropics villkor för din plan (konsumentvillkoren på Pro och Max, de kommersiella villkoren på Team och Enterprise) och dess användningspolicy. Anthropics villkor tillåter dig att välja bort träning på dina konversationer i dina Claude-inställningar. Varje begäran är en omgång mot din plans gränser eller, på Max- och Team-planer, de månatliga API-krediterna som ingår; Anthropic uppger att de kan ändra detta med förvarning. /usage i Claude Code visar dina gränser. RimWorldAI använder endast en Claude-plan: om Claude Code är inloggad med en API-nyckel ber den dig att logga in med din plan och skickar ingenting förrän du gör det.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsätt med ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Starta AI-servern och logga sedan in här.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI-servern körs inte.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_ProfileEdit>Redigera</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Spara</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>När berättaren har skrivit var en person kommer ifrån visas den berättelsen istället för spelets egen bakgrundstext när du för muspekaren över deras barndom eller vuxenliv i fliken Biografi. Bakgrundens titel, färdigheter och inaktiverade arbeten förblir som de är. En liten ikon bredvid bakgrunderna växlar tillbaka en person till spelets text.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>När berättaren väl har skrivit var en person kommer ifrån, visar en hovring över deras barndom eller vuxenliv i Bio-fliken den delen av berättelsen i stället för spelets egen bakgrundstext. Bakgrundens titel, färdigheter och inaktiverade arbeten förblir som de är. En liten ikon bredvid bakgrunderna växlar tillbaka en person till spelets text.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Visar RimWorldAI-bakgrundshistorian. Klicka för att visa spelets egen.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Visar spelets egen bakgrundshistoria. Klicka för att visa RimWorldAI-bakgrundshistorian.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Berättaren skriver på {0}s historia.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_ProfileSagaWriting>Berättaren lägger till i {0}s saga.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Ursprung</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Var den här personen kommer ifrån, berättat som en historia. Berättaren skriver den när AI:n körs, eller så kan du skriva den nu.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Barndom:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Vuxenålder:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>De stora dåd och slag i denna persons liv sedan de kom, sådant de skulle berätta om för sina barnbarn. Berättaren lägger till ett när något sådant händer.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Lägg till</RWAI_ProfileAdd>

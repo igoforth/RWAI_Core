@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Asennettu, ei kirjautunut sisään</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Asennettu tälle tietokoneelle, mutta peli ei voi käyttää sitä täältä</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Kirjautunut sisään Claude-tilauksellasi, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Kirjautunut sisään API-avaimella; pyynnöt laskutetaan kyseiseltä tililtä</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Kirjautunut sisään API-avaimella</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Käytä</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Codea ei ole asennettu</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code ei ole tavoitettavissa</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
 
 {2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttämistä.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Kirjautuminen käyttää OpenAI:n omaa sivua selaimessasi. Käyttöäsi koskevat OpenAI:n Sign in with ChatGPT -ehdot sekä ChatGPT:n ehdot. Käyttö näkyy chatgpt.com-sivustolla kohdassa Asetukset &gt; Käyttö, jossa voit myös asettaa rajoituksen tälle sovellukselle tai katkaista sen yhteyden. RimWorldAI säilyttää kirjautumistunnisteen vain tämän tietokoneen RWAI-kansioissa.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa Claude Codea, Anthropickin ohjelmaa, täsmälleen sellaisena kuin Anthropic sen julkaisee: joko itse asentamaasi kopiota tai, jos peli ei voi suorittaa sellaista, kopiota, jonka se lataa puolestasi Anthropicilta (noin 250 Mt) ja tarkistaa Anthropickin julkaisemaa tarkistussummaa vasten. Kirjaudut sisään Anthropickin omalla sivulla selaimessasi; RimWorldAI ei koskaan lue tai tallenna Claude-tunnuksiasi eikä lähetä mitään itse Anthropicille. Käyttöäsi koskevat tilausjaksosi mukaiset Anthropickin ehdot (kuluttajaehdot Pro- ja Max-tilauksissa, kaupalliset ehdot Team- ja Enterprise-tilauksissa) sekä sen käyttöpolitiikka. Anthropickin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi kysely tilausjaksosi rajoituksia vasten tai Max- ja Team-tilauksissa niihin sisältyviä kuukausittaisia API-luottoja vasten; Anthropic ilmoittaa voivansa muuttaa tätä ilmoittamalla siitä etukäteen. /usage Claude Codessa näyttää rajoituksesi. Jos Claude Codeen on sijaan kirjauduttu API-avaimella, pyynnöt laskutetaan kyseiseltä tililtä.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa Anthropicin Claude Code -ohjelmaa täsmälleen sellaisena kuin Anthropic sen julkaisee: joko itse asentamaasi kopiota tai, jos peli ei voi suorittaa sellaista, kopiota, jonka se lataa puolestasi Anthropicilta (noin 250 Mt) ja tarkistaa Anthropicin julkaisemaa tarkistussummaa vasten. Kirjaudut sisään Anthropicin omalla sivulla selaimessasi; RimWorldAI ei koskaan lue tai tallenna Claude-tunnuksiasi eikä lähetä mitään Anthropicille itselleen. Käyttöäsi koskevat Anthropicin ehdot tilaustasollesi (kuluttaja-ehdot Pro- ja Max-tasoilla, kaupalliset ehdot Team- ja Enterprise-tasoilla) sekä sen käyttöpolitiikka. Anthropicin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi vuoro tilaustasosi rajoja vasten tai, Max- ja Team-tasoilla, niihin sisältyviä kuukausittaisia API-krediittejä vasten; Anthropic ilmoittaa voivansa muuttaa tätä ilmoituksella. /usage Claude Codessa näyttää rajasi. RimWorldAI käyttää vain Claude-tilausta: jos Claude Codeen on kirjauduttu API-avaimella, se pyytää sinua kirjautumaan sisään tilauksellasi eikä lähetä mitään ennen kuin teet niin.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jatka ChatGPT:llä</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Käynnistä tekoälypalvelin ja kirjaudu sitten sisään tässä.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Tekoälypalvelin ei ole käynnissä.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProfileEdit>Muokkaa</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Kirjoita</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Tallenna</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Kun tarinankertoja on kirjoittanut, mistä henkilö on kotoisin, hänen lapsuutensa tai aikuisuutensa vieminen Bio-välilehdellä näyttää kyseisen kertomuksen pelin oman taustatarinatekstin sijaan. Taustatarinan otsikko, taidot ja käytöstä poistetut työt pysyvät ennallaan. Pieni kuvake taustatarinoiden vieressä vaihtaa yhden henkilön takaisin pelin tekstiin.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Kun tarinankertoja on kirjoittanut, mistä henkilö on kotoisin, hänen lapsuutensa tai aikuisuutensa vieminen Elämäkerta-välilehdellä näyttää kyseisen osan tarinasta pelin oman taustatarinatekstin sijaan. Taustatarinan otsikko, taidot ja käytöstä poistetut työt pysyvät ennallaan. Taustatarinoiden vieressä oleva pieni kuvake vaihtaa yhden henkilön takaisin pelin omaan tekstiin.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Näytetään RimWorldAI-taustatarina. Napsauta näyttääksesi pelin oman.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Näytetään pelin oma taustatarina. Napsauta näyttääksesi RimWorldAI-taustatarinan.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Tarinankertoja kirjoittaa hahmon {0} tarinaa.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProfileSagaWriting>Tarinankertoja täydentää hahmon {0} saagaa.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Alkuperä</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>Tämän henkilön tausta tarinan muodossa kerrottuna. Tarinankertoja kirjoittaa sen tekoälyn ollessa käynnissä, tai voit kirjoittaa sen nyt.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Lapsuus:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Aikuisuus:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saaga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Tämän henkilön suuret teot ja iskut sen jälkeen kun hän saapui, ne joista hän kertoisilapsenlapsilleen. Tarinankertoja lisää yhden aina kun jotain sellaista tapahtuu.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Lisää</RWAI_ProfileAdd>

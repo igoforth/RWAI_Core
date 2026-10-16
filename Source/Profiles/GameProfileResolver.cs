@@ -246,7 +246,7 @@ public sealed class GameProfileResolver : IProfileResolver
         foreach (var other in subject.relations?.RelatedPawns ?? [])
         {
             if (other == subject || subject.GetMostImportantRelation(other) is not { } def) continue;
-            relations.Add(new SubjectRelation(LoadId(other), def.GetGenderSpecificLabel(other)));
+            relations.Add(new SubjectRelation(LoadId(other), def.GetGenderSpecificLabel(other), def.defName));
         }
         return new ProfileSubject(
             LoadId(subject),

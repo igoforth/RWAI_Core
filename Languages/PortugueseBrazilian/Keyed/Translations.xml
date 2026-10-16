@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Instalado, não conectado</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Instalado neste computador, mas o jogo não pode usá-lo daqui</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Conectado com o seu plano Claude, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Conectado com uma chave de API; as solicitações serão cobradas nessa conta</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Conectado com uma chave de API</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Usar</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code não instalado</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code não alcançável</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ As memórias são organizadas enquanto os colonos dormem, as histórias são esc
 
 O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, ele exibirá este aviso novamente antes de usar seu plano.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>O login usa a própria página da OpenAI no seu navegador. O seu uso é coberto pelos Termos do Fazer login com o ChatGPT e pelos termos do ChatGPT da OpenAI; o uso aparece em Configurações &gt; Uso em chatgpt.com, onde você também pode definir um limite para este aplicativo ou desconectá-lo. O RimWorldAI mantém o token de login apenas na pasta RWAI neste computador.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>O RimWorldAI executa o Claude Code, o programa da Anthropic, exatamente como a Anthropic o publica: a cópia que você mesmo instalou ou, quando o jogo não consegue executar uma, uma cópia que ele baixa da Anthropic para você (cerca de 250 MB) e verifica contra o checksum publicado pela Anthropic. Você faz login na própria página da Anthropic no seu navegador; o RimWorldAI nunca lê ou armazena suas credenciais do Claude e não envia nada diretamente para a Anthropic. O seu uso é coberto pelos termos da Anthropic para o seu plano (os Termos do Consumidor nos planos Pro e Max, os Termos Comerciais nos planos Team e Enterprise) e por sua Política de Uso. Os termos da Anthropic permitem que você opte por não permitir o treinamento com suas conversas nas suas configurações do Claude. Cada solicitação conta como uma interação nos limites do seu plano ou, nos planos Max e Team, nos créditos mensais de API incluídos neles; a Anthropic afirma que pode alterar isso mediante aviso prévio. O comando /usage no Claude Code mostra seus limites. Se o Claude Code estiver conectado usando uma chave de API, as solicitações serão cobradas nessa conta.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>O RimWorldAI executa o Claude Code, programa da Anthropic, exatamente como a Anthropic o publica: a cópia que você mesmo instalou ou, quando o jogo não consegue executar uma, uma cópia que ele baixa da Anthropic para você (cerca de 250 MB) e verifica com a soma de verificação que a Anthropic publica. Você faz login na própria página da Anthropic no seu navegador; o RimWorldAI nunca lê nem armazena suas credenciais do Claude e não envia nada para a Anthropic por conta própria. Seu uso é coberto pelos termos da Anthropic para o seu plano (os Termos do Consumidor nos planos Pro e Max, os Termos Comerciais nos planos Team e Enterprise) e por sua Política de Uso. Os termos da Anthropic permitem que você opte por não permitir o treinamento com suas conversas nas configurações do Claude. Cada solicitação conta como uma interação nos limites do seu plano ou, nos planos Max e Team, nos créditos mensais de API incluídos; a Anthropic afirma que pode alterar isso mediante aviso prévio. O comando /usage no Claude Code mostra seus limites. O RimWorldAI usa apenas um plano do Claude: se o Claude Code estiver conectado com uma chave de API, ele pedirá que você faça login com seu plano e não enviará nada até que você o faça.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuar com o ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Inicie o servidor de IA e, em seguida, entre aqui.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>O servidor de IA não está em execução.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_ProfileEdit>Editar</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Escrever</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Salvar</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Assim que o contador de histórias escrever de onde uma pessoa vem, passar o mouse sobre a infância ou a vida adulta dela na aba Biografia mostrará essa história em vez do texto de passado do próprio jogo. O título, as habilidades e os trabalhos desativados do passado permanecem como estão. Um pequeno ícone ao lado dos passados alterna uma pessoa de volta ao texto do jogo.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Assim que o contador de histórias escrever de onde uma pessoa veio, passar o mouse sobre a infância ou a vida adulta na aba Biografia mostrará essa parte do relato em vez do próprio texto de história prévia do jogo. O título da história prévia, as habilidades e os trabalhos desativados permanecem como estão. Um pequeno ícone ao lado das histórias prévias alterna a pessoa de volta ao texto do jogo.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Exibindo a história de fundo do RimWorldAI. Clique para exibir a do próprio jogo.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Mostrando o passado do próprio jogo. Clique para mostrar o passado da RimWorldAI.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>O narrador está escrevendo a história de {0}.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_ProfileSagaWriting>O narrador está adicionando à saga de {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Origem</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>De onde esta pessoa vem, contada como uma história. O contador de histórias a escreve quando a IA está rodando, ou você pode escrevê-la agora.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Infância:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Fase adulta:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Os grandes feitos e golpes da vida desta pessoa desde que ela chegou, aqueles sobre os quais ela contaria aos seus netos. O contador de histórias adiciona um quando algo assim acontece.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Adicionar</RWAI_ProfileAdd>

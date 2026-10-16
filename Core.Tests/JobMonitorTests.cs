@@ -50,15 +50,35 @@ public class JobMonitorTests
 
         var board = JobBoardRows.ToDevBoard(monitor.Board, DateTime.UtcNow.AddSeconds(2), connected: true);
 
-        Assert.Equal("1 queued, one in flight, 1 finished, connected", board.Status);
-        var flying = Assert.IsType<AICore.Diagnostics.DevBoardRow>(board.InFlight);
+        Assert.Equal("1 queued, 1 in flight, 1 finished, connected", board.Status);
+        var flying = Assert.Single(board.InFlight);
         Assert.Equal(("2", "Grand sculpture", AICore.Diagnostics.DevBoardOutcome.Pending), (flying.Id, flying.Subject, flying.Outcome));
         Assert.StartsWith("sent ", flying.Time, StringComparison.Ordinal);
         Assert.StartsWith("queued ", Assert.Single(board.Queued).Time, StringComparison.Ordinal);
         var done = Assert.Single(board.History);
         Assert.Equal(("1", AICore.Diagnostics.DevBoardOutcome.Failed, "server gone"), (done.Id, done.Outcome, done.Summary));
         Assert.EndsWith("ms", done.Duration, StringComparison.Ordinal);
-        Assert.Equal("0 queued, none in flight, 0 finished, no connection", JobBoardRows.ToDevBoard(JobBoard.Empty, DateTime.UtcNow, connected: false).Status);
+        Assert.Equal("0 queued, 0 in flight, 0 finished, no connection", JobBoardRows.ToDevBoard(JobBoard.Empty, DateTime.UtcNow, connected: false).Status);
+    }
+
+    [Fact]
+    public void Several_jobs_fly_at_once_and_a_requeued_one_returns_ahead_of_later_ones()
+    {
+        var monitor = new JobMonitor { HistoryLimit = JobMonitor.DefaultHistoryLimit };
+        monitor.Enqueued(Art(1));
+        monitor.Enqueued(Art(2));
+        monitor.Enqueued(Art(3));
+        monitor.Sent(1);
+        monitor.Sent(2);
+        Assert.Equal([1u, 2u], monitor.Board.InFlight.Select(e => e.JobId));
+
+        monitor.Requeued(2);
+        monitor.Requeued(1);
+
+        var board = monitor.Board;
+        Assert.Empty(board.InFlight);
+        Assert.Equal([1u, 2u, 3u], board.Queued.Select(e => e.JobId));
+        Assert.All(board.Queued, e => Assert.Null(e.Sent));
     }
 
     [Fact]
@@ -70,20 +90,21 @@ public class JobMonitorTests
 
         var queued = monitor.Board;
         Assert.Equal([1u, 2u], queued.Queued.Select(e => e.JobId));
-        Assert.Null(queued.InFlight);
+        Assert.Empty(queued.InFlight);
         Assert.Equal("Art description", queued.Queued[0].Kind);
         Assert.Equal("Grand sculpture", queued.Queued[1].Subject);
 
         monitor.Sent(1);
         var flying = monitor.Board;
         Assert.Equal([2u], flying.Queued.Select(e => e.JobId));
-        Assert.Equal(1u, flying.InFlight!.JobId);
-        Assert.NotNull(flying.InFlight.Sent);
-        Assert.True(flying.InFlight.Elapsed(DateTime.UtcNow) >= TimeSpan.Zero);
+        var sent = Assert.Single(flying.InFlight);
+        Assert.Equal(1u, sent.JobId);
+        Assert.NotNull(sent.Sent);
+        Assert.True(sent.Elapsed(DateTime.UtcNow) >= TimeSpan.Zero);
 
         monitor.Finished(1, JobOutcome.Ok, "Named");
         var done = monitor.Board;
-        Assert.Null(done.InFlight);
+        Assert.Empty(done.InFlight);
         var entry = Assert.Single(done.History);
         Assert.Equal(JobOutcome.Ok, entry.Outcome);
         Assert.Equal("Named", entry.Summary);
@@ -130,12 +151,16 @@ public class JobMonitorTests
         var facts = new ProfileFacts("Ana", 30, "female", [], Adult: true, BornInColony: false);
         Assert.Equal("Origin", JobSummary.Kind(new Job.Origin(7, facts, "draft")));
         Assert.Equal("Ana (7)", JobSummary.Subject(new Job.Origin(7, facts, "draft")));
-        Assert.Equal("Persona", JobSummary.Kind(new Job.Persona(7, facts, new OriginParts("a", null))));
+        Assert.Equal("Bio tab", JobSummary.Kind(new Job.OriginSplit(7, facts, "Ana grew up.")));
+        Assert.Equal("Ana (7)", JobSummary.Subject(new Job.OriginSplit(7, facts, "Ana grew up.")));
+        Assert.Equal("Persona", JobSummary.Kind(new Job.Persona(7, facts, "Ana grew up.")));
         var persona = new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles");
-        var saga = new Job.Saga("ledger.db", Ledger.TimelineChain.Only("t1"), 7, 12, 1, facts, new OriginParts("a", "b"), persona, [], 6);
+        var saga = new Job.Saga("ledger.db", Ledger.TimelineChain.Only("t1"), 7, 12, 1, facts, "Ana grew up.", persona, [], 6);
         Assert.Equal("Saga entry", JobSummary.Kind(saga));
         Assert.Equal("Ana (7), event 12", JobSummary.Subject(saga));
-        Assert.Equal("Young. / Grown.", JobSummary.Result(new JobResult.Origin(7, "Young.", "Grown.")));
+        Assert.Equal("Ana grew up and went to sea.", JobSummary.Result(new JobResult.Origin(7, "Ana grew up and went to sea.")));
+        Assert.Equal("Young. / Grown.", JobSummary.Result(new JobResult.OriginSplit(7, "Young.", "Grown.")));
+        Assert.Equal("Young.", JobSummary.Result(new JobResult.OriginSplit(7, "Young.", null)));
         Assert.Equal("calm, terse, wary; wants a home; fears fire; whittles", JobSummary.Result(new JobResult.Persona(7, persona)));
         Assert.Equal("Held the gate. (retire 2)", JobSummary.Result(new JobResult.Saga(7, 12, "Held the gate.", 2)));
     }

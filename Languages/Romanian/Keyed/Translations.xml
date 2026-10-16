@@ -51,7 +51,7 @@
     <RWAI_AccountInstalledNotSignedIn>Instalat, neconectat</RWAI_AccountInstalledNotSignedIn>
     <RWAI_AccountOutsideSandbox>Instalat pe acest computer, dar jocul nu îl poate folosi de aici</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Conectat cu planul tău Claude, {0}</RWAI_AccountClaudePlan>
-    <RWAI_AccountClaudeApiKey>Autentificat cu o cheie API; solicitările sunt facturate acelui cont</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountClaudeOffPlan>Conectat cu o cheie API</RWAI_AccountClaudeOffPlan>
     <RWAI_AccountUse>Folosește</RWAI_AccountUse>
     <RWAI_ClaudeNotInstalled>Claude Code nu este instalat</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code nu poate fi accesat</RWAI_ClaudeNotReachable>
@@ -145,7 +145,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
 
 {2} poate modifica acești termeni. Când RimWorldAI se adaptează la o modificare, va afișa din nou această notificare înainte de a-ți utiliza planul.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Autentificarea folosește propria pagină OpenAI din browserul tău. Utilizarea ta este acoperită de Termenii de Autentificare cu ChatGPT ai OpenAI și de termenii ChatGPT; consumul apare la Setări &gt; Utilizare pe chatgpt.com, unde poți seta, de asemenea, o limită pentru această aplicație sau o poți deconecta. RimWorldAI păstrează tokenul de autentificare doar în folderul RWAI de pe acest calculator.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI rulează Claude Code, programul Anthropic, exact așa cum îl publică Anthropic: copia pe care ați instalat-o singur sau, când jocul nu poate rula una, o copie pe care o descarcă de la Anthropic pentru dumneavoastră (aproximativ 250 MB) și o verifică folosind suma de control publicată de Anthropic. Vă conectați pe pagina proprie Anthropic în browser; RimWorldAI nu citește și nu stochează niciodată credențialele dumneavoastră Claude și nu trimite nimic direct către Anthropic. Utilizarea dumneavoastră este acoperită de termenii Anthropic pentru planul dumneavoastră (Termenii pentru Consumatori pe Pro și Max, Termenii Comerciali pe Team și Enterprise) și de Politica sa de Utilizare. Termenii Anthropic vă permit să renunțați la instruirea modelelor pe baza conversațiilor dumneavoastră din setările Claude. Fiecare solicitare reprezintă o tură din limitele planului dumneavoastră sau, pe planurile Max și Team, din creditele API lunare incluse; Anthropic menționează că poate modifica acest lucru cu o notificare prealabilă. Comanda /usage în Claude Code afișează limitele dumneavoastră. Dacă Claude Code este conectat folosind o cheie API, solicitările sunt facturate în contul respectiv.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI rulează Claude Code, programul Anthropic, exact așa cum îl publică Anthropic: copia pe care ați instalat-o singur sau, când jocul nu poate rula una, o copie pe care o descarcă de la Anthropic pentru dumneavoastră (aproximativ 250 MB) și o verifică folosind suma de control publicată de Anthropic. Vă conectați pe propria pagină a celor de la Anthropic în browserul dumneavoastră; RimWorldAI nu citește și nu stochează niciodată datele de conectare Claude și nu trimite nimic direct către Anthropic. Utilizarea dumneavoastră este acoperită de termenii Anthropic pentru planul dumneavoastră (Termenii pentru consumatori pe Pro și Max, Termenii comerciali pe Team și Enterprise) și de Politica de utilizare a acestuia. Termenii Anthropic vă permit să renunțați la antrenarea pe conversațiile dumneavoastră din setările Claude. Fiecare solicitare reprezintă o tură din limitele planului dumneavoastră sau, pe planurile Max și Team, din creditele lunare API incluse; Anthropic menționează că poate modifica acest lucru cu o notificare prealabilă. /usage în Claude Code vă afișează limitele. RimWorldAI folosește doar un plan Claude: dacă Claude Code este conectat cu o cheie API, vă va cere să vă conectați cu planul dumneavoastră și nu trimite nimic până nu o faceți.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuă cu ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Pornește serverul AI, apoi conectează-te aici.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Serverul AI nu rulează.</RWAI_ProviderServerNotRunning>
@@ -183,7 +183,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProfileEdit>Editează</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Scrie</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Salvează</RWAI_ProfileSave>
-    <RWAI_ShowBackstoriesInfo>Odată ce povestitorul a scris de unde provine o persoană, trecerea cursormetului peste copilăria sau maturitatea sa în fila Bio va afișa acea poveste în locul textului original al jocului. Titlul, abilitățile și munca dezactivată ale poveștii de fundal rămân așa cum sunt. O mică pictogramă de lângă poveștile de fundal comută înapoi la textul jocului pentru persoana respectivă.</RWAI_ShowBackstoriesInfo>
+    <RWAI_ShowBackstoriesInfo>Odată ce povestitorul a scris de unde provine o persoană, plasarea cursorului peste copilăria sau maturitatea acesteia în fila Bio va afișa acea parte a poveștii în locul textului de fundal al jocului. Titlul fundalului, abilitățile și munca dezactivată rămân așa cum sunt. O pictogramă mică de lângă fundaluri comută o persoană înapoi la textul jocului.</RWAI_ShowBackstoriesInfo>
     <RWAI_BioShowingOrigin>Se afișează povestea de fundal RimWorldAI. Apasă pentru a o afișa pe cea a jocului.</RWAI_BioShowingOrigin>
     <RWAI_BioShowingVanilla>Se afișează povestea de fundal a jocului. Apasă pentru a afișa povestea de fundal RimWorldAI.</RWAI_BioShowingVanilla>
     <RWAI_ProfileWriting>Povestitorul scrie povestea lui {0}.</RWAI_ProfileWriting>
@@ -191,8 +191,6 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProfileSagaWriting>Povestitorul adaugă la saga lui {0}.</RWAI_ProfileSagaWriting>
     <RWAI_ProfileOrigin>Origine</RWAI_ProfileOrigin>
     <RWAI_ProfileOriginNone>De unde provine această persoană, povestit ca o istorisire. Povestitorul o scrie în timp ce AI-ul rulează, sau o poți scrie tu acum.</RWAI_ProfileOriginNone>
-    <RWAI_ProfileChildhood>Copilărie:</RWAI_ProfileChildhood>
-    <RWAI_ProfileAdulthood>Vârsta adultă:</RWAI_ProfileAdulthood>
     <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
     <RWAI_ProfileSagaNone>Faptele mărețe și loviturile din viața acestei persoane de când a sosit, cele despre care le-ar povesti nepoților. Povestitorul adaugă una când se întâmplă ceva de acest gen.</RWAI_ProfileSagaNone>
     <RWAI_ProfileAdd>Adaugă</RWAI_ProfileAdd>

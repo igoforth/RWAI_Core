@@ -30,15 +30,28 @@ public class ClaudeCodeAccountTests
         Assert.Null(account.Live);
     }
 
-    [Fact]
-    public void An_api_key_login_is_signed_in_but_not_on_the_subscription()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_login_that_is_not_a_claude_plan_is_not_signed_in_and_asks_for_the_plan(bool recordSaysSignedIn)
     {
+        // the server reports signed_in false for it; a record that said otherwise still does not count
         var account = new ClaudeCodeAccount(() => null);
-        account.Observe(Accounts(Record(installed: true, signedIn: true, method: "api_key")));
+        account.Observe(Accounts(Record(installed: true, signedIn: recordSaysSignedIn, method: "api_key")));
 
-        Assert.Equal(ClaudeCodeAccount.State.SignedIn, account.Current);
+        Assert.Equal(ClaudeCodeAccount.State.NotSignedIn, account.Current);
         Assert.False(account.OnSubscription);
-        Assert.Equal("api_key", account.AccountName);
+        Assert.True(account.SignedInOffPlan);
+        Assert.Equal(ClaudeCodeAccount.SetupStep.SignIn, ClaudeCodeAccount.NextStep(account.Current));
+
+        account.Observe(Status(ready: false, needsLogin: true, lastError: "signed in with an API key"));
+        Assert.True(account.SignedInOffPlan);
+
+        account.Observe(Accounts(Record(installed: true, signedIn: false, method: "none")));
+        Assert.False(account.SignedInOffPlan);
+        account.Observe(Accounts(Record(installed: true, signedIn: true)));
+        Assert.False(account.SignedInOffPlan);
+        Assert.Equal(ClaudeCodeAccount.State.SignedIn, account.Current);
     }
 
     [Fact]
