@@ -18,7 +18,25 @@ public sealed class Consolidator
     private readonly Func<bool> online;
     private readonly Func<bool> enabled;
     private readonly JobClient client;
+    private readonly Dictionary<int, Rebuild> rebuilds = [];
     private LedgerSession? seededFor;
+
+    // A run that re-sorts one pawn's history from the start, one window after another. Game thread state, except
+    // Cancelled, which the submitting worker reads.
+    private sealed class Rebuild(LedgerSession session, int pawn, PawnFacts facts, long tick, IReadOnlyList<ConsolidationRequest> windows)
+    {
+        public LedgerSession Session { get; } = session;
+        public int Pawn { get; } = pawn;
+        public PawnFacts Facts { get; } = facts;
+        public long Tick { get; } = tick;
+        public IReadOnlyList<ConsolidationRequest> Windows { get; } = windows;
+        public int Done { get; set; }
+        public uint? JobId { get; set; }
+        public volatile bool Cancelled;
+    }
+
+    // Where one pawn's rebuild stands: its windows and how many are applied.
+    public sealed record RebuildProgress(int Windows, int Done);
 
     public Consolidator(LullDetector detector, Func<LedgerSession?> session, Func<bool> online, Func<bool> enabled, JobClient client)
     {
@@ -38,11 +56,54 @@ public sealed class Consolidator
         ArgumentNullException.ThrowIfNull(pawn);
         if (Current.ProgramState != ProgramState.Playing || !enabled() || !online()) return false;
         if (session() is not { } current) return false;
+        if (rebuilds.ContainsKey(pawn.thingIDNumber)) return false;
         if (!ReferenceEquals(current, seededFor)) Reseed(current);
         var tick = (long)Find.TickManager.TicksGame;
         detector.Started(pawn.thingIDNumber, tick);
         Start(current, pawn, LullReason.HardCap, tick);
         return true;
+    }
+
+    // Re-sorts the pawn's whole history: windows of up to ConsolidationLimits.MaxEvents events oldest first, from
+    // seq 0 through the pawn's newest event now, each an ordinary consolidation marked Rebuild so only what this run
+    // wrote anchors it, applied as usual (new salience rows and a new memory row per window; nothing is overwritten,
+    // the newest visible row wins). No lull fires for the pawn while it runs. Returns the window count (0 when the
+    // pawn has no events), or null when no game, session or server is there, or a rebuild of the pawn is running.
+    // Game thread.
+    public int? Reconsolidate(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        if (Current.ProgramState != ProgramState.Playing || !enabled() || !online()) return null;
+        if (session() is not { } current) return null;
+        var id = pawn.thingIDNumber;
+        if (rebuilds.ContainsKey(id)) return null;
+        if (!ReferenceEquals(current, seededFor)) Reseed(current);
+        var tick = (long)Find.TickManager.TicksGame;
+        var windows = ConsolidationLedger.PlanRebuild(current, id);
+        if (windows.Count == 0) return 0;
+        var run = new Rebuild(current, id, Facts(pawn), tick, windows);
+        rebuilds[id] = run;
+        detector.Hold(id, tick);
+        LogTool.Debug($"Consolidation: rebuilding {run.Facts.Name} ({id}) from the start in {windows.Count} windows through seq {windows[^1].ThroughSeq}");
+        _ = Task.Run(() => SubmitWindow(run));
+        return windows.Count;
+    }
+
+    // Stops a pawn's rebuild: the window in flight is cancelled on the server and no further window is sent. The
+    // windows already applied stay. False when none is running.
+    public bool CancelReconsolidation(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        if (!rebuilds.TryGetValue(pawn.thingIDNumber, out var run)) return false;
+        run.Cancelled = true;
+        if (run.JobId is { } jobId) client.Cancel(jobId);
+        return true;
+    }
+
+    public RebuildProgress? Rebuilding(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        return rebuilds.TryGetValue(pawn.thingIDNumber, out var run) ? new RebuildProgress(run.Windows.Count, run.Done) : null;
     }
 
     // How many of the pawn's events wait for a consolidation, read from the ledger.
@@ -94,15 +155,80 @@ public sealed class Consolidator
         });
     }
 
+    private static PawnFacts Facts(Pawn pawn) => new(
+        pawn.LabelShort,
+        pawn.ageTracker?.AgeBiologicalYears ?? 0,
+        pawn.gender == Gender.None ? null : pawn.gender.GetLabel(),
+        [.. pawn.story?.traits?.allTraits?.Select(t => t.LabelCap) ?? []],
+        (int)Math.Round((pawn.needs?.mood?.CurLevelPercentage ?? 0.5f) * 100));
+
+    // Worker: sends the run's next window once the file holds everything the window before it wrote, since the
+    // server reads that memory row and those scores as the anchors.
+    private void SubmitWindow(Rebuild run)
+    {
+        if (run.Cancelled)
+        {
+            _ = GameThread.Perform(() => EndRebuild(run, "cancelled"));
+            return;
+        }
+        ConsolidationRequest request;
+        try
+        {
+            var window = run.Windows[run.Done];
+            request = window with { Previous = ConsolidationLedger.RebuiltSoFar(run.Session, window) };
+            if (!run.Session.FlushAsync().Wait(TimeSpan.FromSeconds(5)))
+                LogTool.Warning("Ledger writer is behind; the rebuild window may be anchored on less than the run wrote");
+        }
+        catch (Exception ex)
+        {
+            LogTool.Warning($"Consolidation rebuild for pawn {run.Pawn} could not read the ledger: {ex.Message}");
+            _ = GameThread.Perform(() => EndRebuild(run, "the ledger could not be read"));
+            return;
+        }
+        var job = new Job.Consolidation(run.Session.File.Path, run.Session.Chain, run.Pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, run.Tick, run.Facts, Rebuild: true);
+        var jobId = client.Submit<JobResult.Consolidation>(
+            job,
+            result => GameThread.Perform(() => ApplyWindow(run, request, result)),
+            (outcome, reason) => _ = GameThread.Perform(() => EndRebuild(run, $"{outcome}: {reason}")));
+        if (jobId is null)
+        {
+            _ = GameThread.Perform(() => EndRebuild(run, "the job backlog is full"));
+            return;
+        }
+        _ = GameThread.Perform(() => { run.JobId = jobId; });
+        LogTool.Debug($"Consolidation: rebuild of {run.Facts.Name} ({run.Pawn}) window {run.Done + 1} of {run.Windows.Count} submitted, {request.Count} events in ({request.SinceSeq}, {request.ThroughSeq}]");
+    }
+
+    private void ApplyWindow(Rebuild run, ConsolidationRequest request, JobResult.Consolidation result)
+    {
+        run.JobId = null;
+        if (!ReferenceEquals(session(), run.Session))
+        {
+            EndRebuild(run, "its game was left");
+            return;
+        }
+        var scored = ConsolidationLedger.Apply(run.Session, request, result, run.Tick);
+        run.Done++;
+        LogTool.Debug($"Consolidation: rebuild of {run.Facts.Name} ({run.Pawn}) window {run.Done} of {run.Windows.Count} scored {scored} of {request.Count} events through seq {request.ThroughSeq}; memory: {result.Memory}");
+        if (run.Done == run.Windows.Count) EndRebuild(run, null);
+        else _ = Task.Run(() => SubmitWindow(run));
+    }
+
+    // Ends a run: completed when stopped is null, else stopped for that reason with the windows applied so far kept.
+    private void EndRebuild(Rebuild run, string? stopped)
+    {
+        if (!rebuilds.TryGetValue(run.Pawn, out var known) || !ReferenceEquals(known, run)) return;
+        _ = rebuilds.Remove(run.Pawn);
+        var tick = Current.ProgramState == ProgramState.Playing ? (long)Find.TickManager.TicksGame : run.Tick;
+        detector.Release(run.Pawn, tick, completed: stopped is null);
+        if (stopped is null) LogTool.Message($"Consolidation: rebuilt {run.Facts.Name}'s memories from the start in {run.Windows.Count} windows");
+        else LogTool.Warning($"Consolidation: rebuild of {run.Facts.Name} ({run.Pawn}) stopped after {run.Done} of {run.Windows.Count} windows, {stopped}");
+    }
+
     private void Start(LedgerSession current, Pawn pawn, LullReason reason, long tick)
     {
         var id = pawn.thingIDNumber;
-        var facts = new PawnFacts(
-            pawn.LabelShort,
-            pawn.ageTracker?.AgeBiologicalYears ?? 0,
-            pawn.gender == Gender.None ? null : pawn.gender.GetLabel(),
-            [.. pawn.story?.traits?.allTraits?.Select(t => t.LabelCap) ?? []],
-            (int)Math.Round((pawn.needs?.mood?.CurLevelPercentage ?? 0.5f) * 100));
+        var facts = Facts(pawn);
         LogTool.Debug($"Consolidation: {facts.Name} ({id}) lull {reason} at tick {tick}");
         _ = Task.Run(() => Submit(current, id, facts, tick));
     }

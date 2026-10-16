@@ -21,6 +21,8 @@ public class LedgerWriterQueryTests : LedgerTest
         Assert.Equal(new EventPayload.Note("beta"), forSeven[0].DecodePayload());
         Assert.Equal(EventPayload.Format, forSeven[0].Fmt);
         Assert.Equal(session.TimelineId, forSeven[0].TimelineId);
+        Assert.Equal([new EventPawn(7, PawnRole.Subject)], forSeven[0].Pawns);
+        Assert.Equal([new EventPawn(7, PawnRole.Subject), new EventPawn(8, PawnRole.Subject)], forSeven[1].Pawns);
 
         Assert.Single(session.EventsForPawn(7, sinceTick: 15));
         Assert.Single(session.EventsForPawn(8, sinceTick: 0));
@@ -29,6 +31,8 @@ public class LedgerWriterQueryTests : LedgerTest
         var art = session.Query.EventsByKind(EventKind.ArtDescribed);
         Assert.Single(art);
         Assert.Equal(new EventPayload.ArtDescribed("SculptureGrand1", "Weight of Dawn"), art[0].DecodePayload());
+        Assert.Empty(art[0].Pawns);
+        Assert.Equal([new EventPawn(7, PawnRole.Subject), new EventPawn(8, PawnRole.Subject)], session.Query.EventsByKind(EventKind.Note)[1].Pawns);
 
         var counts = session.Query.CountByKind();
         Assert.Equal(2, counts[EventKind.Note]);

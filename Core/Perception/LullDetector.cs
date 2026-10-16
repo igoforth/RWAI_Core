@@ -58,6 +58,7 @@ public sealed class LullDetector(LullPolicy? policy = null)
         public long LastConsolidated;
         public long LastSevere = -1;
         public long InFlightSince = -1;
+        public bool Held;
     }
 
     private readonly Dictionary<int, Track> tracks = [];
@@ -67,7 +68,7 @@ public sealed class LullDetector(LullPolicy? policy = null)
 
     public int Tracked => tracks.Count;
 
-    public bool InFlight(int pawn) => tracks.TryGetValue(pawn, out var track) && track.InFlightSince >= 0;
+    public bool InFlight(int pawn) => tracks.TryGetValue(pawn, out var track) && (track.Held || track.InFlightSince >= 0);
 
     // The tick of a pawn's last consolidation as the ledger remembers it (the memory state row), so the hard cap
     // survives a reload. A pawn first seen without a seed counts from the moment it is first seen.
@@ -96,6 +97,7 @@ public sealed class LullDetector(LullPolicy? policy = null)
         }
         track.Asleep = asleep;
 
+        if (track.Held) return null;
         if (track.InFlightSince >= 0)
         {
             if (tick - track.InFlightSince < Policy.InFlightExpiryTicks) return null;
@@ -126,6 +128,18 @@ public sealed class LullDetector(LullPolicy? policy = null)
 
     // A consolidation started outside the rules (a dev action): the pawn is in flight until it completes or fails.
     public void Started(int pawn, long tick) => Get(pawn, tick).InFlightSince = tick;
+
+    // A run of consolidations (a rebuild from the start): no lull fires for the pawn, whatever the in-flight expiry
+    // says, until Release, which counts as a consolidation when the run completed.
+    public void Hold(int pawn, long tick) => Get(pawn, tick).Held = true;
+
+    public void Release(int pawn, long tick, bool completed)
+    {
+        var track = Get(pawn, tick);
+        track.Held = false;
+        if (completed) Completed(pawn, tick);
+        else Failed(pawn);
+    }
 
     // The consolidation ran (or found nothing to sort): the pawn's next lull counts from here.
     public void Completed(int pawn, long tick)

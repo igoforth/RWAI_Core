@@ -1,6 +1,7 @@
 using System.Globalization;
 using AICore.Profiles;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace AICore.Profiles;
@@ -60,6 +61,7 @@ public sealed class GameProfileResolver : IProfileResolver
         var humanlike = pawn.RaceProps.Humanlike;
         var faction = pawn.Faction is { } owner ? Describe(owner) : null;
         var relation = pawn == subject ? null : subject.GetMostImportantRelation(pawn)?.GetGenderSpecificLabel(pawn);
+        var withColony = WithColony(pawn);
         var result = new ResolvedPawn(
             loadId,
             pawn.Name?.ToStringFull ?? pawn.LabelCap,
@@ -68,8 +70,9 @@ public sealed class GameProfileResolver : IProfileResolver
             humanlike,
             humanlike ? null : pawn.def.label,
             pawn.Dead,
-            humanlike && faction?.Stance == FactionStance.Player,
-            !humanlike && faction?.Stance == FactionStance.Player,
+            humanlike && faction?.Stance == FactionStance.Player && (withColony || pawn.Dead),
+            !humanlike && faction?.Stance == FactionStance.Player && (withColony || pawn.Dead),
+            pawn.IsWorldPawn() && !withColony,
             faction,
             Captor(pawn)?.Name,
             relation);
@@ -261,6 +264,14 @@ public sealed class GameProfileResolver : IProfileResolver
             [.. subject.CombinedDisabledWorkTags.GetAllSelectedItems<WorkTags>().Where(t => t != WorkTags.None).Select(t => t.LabelTranslated())],
             relations);
     }
+
+    // Where the colony is: a player home map (spawned or held, as in a bed or a casket), a player caravan, or a
+    // transport pod the player sent. A world pawn of the player's faction (a relative generated with a colonist and
+    // never met, a starting pawn left out) is none of these.
+    private static bool WithColony(Pawn pawn) =>
+        pawn.MapHeld is { IsPlayerHome: true }
+        || pawn.IsPlayerControlledCaravanMember()
+        || (pawn.Faction is { IsPlayer: true } && PawnUtility.IsTravelingInTransportPodWorldObject(pawn));
 
     private RimWorld.Faction? Captor(Pawn pawn)
     {

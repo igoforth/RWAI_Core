@@ -221,6 +221,31 @@ public class ProfileFixtureTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void A_relative_the_world_keeps_lives_elsewhere()
+    {
+        var views = Run("Cheda", ProfileFixture.Cheda);
+        Assert.Contains("- Basil 'BB' Batter (mother): lives elsewhere, a member of Wi-Lom (", views.CleanText, StringComparison.Ordinal);
+        Assert.Contains("His mother, Basil 'BB' Batter, lives elsewhere, a member of Wi-Lom (", views.DraftText, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_relative_of_the_players_faction_who_never_joined_is_no_colonist()
+    {
+        // the backstory family the game generates with a colonist can carry the player's faction as a world pawn
+        var player = new ResolvedFaction("New Tribe", "tribe", FactionStance.Player);
+        var unmet = new ProfileFixture(ProfileFixture.Cheda, pawn => pawn.LoadId == "Thing_Human718" ? pawn with { Faction = player, Colonist = false } : pawn);
+        var views = ProfilePipeline.Run(ProfileFixture.Xml("Cheda"), unmet);
+        output.WriteLine(views.DraftText);
+        Assert.Contains("- Basil 'BB' Batter (mother): lives elsewhere\n", views.CleanText, StringComparison.Ordinal);
+        Assert.Contains("His mother, Basil 'BB' Batter, lives elsewhere.", views.DraftText, StringComparison.Ordinal);
+        Assert.DoesNotContain("Batter, is a fellow colonist", views.DraftText, StringComparison.Ordinal);
+
+        var lost = new ProfileFixture(ProfileFixture.Cheda, pawn => pawn.LoadId == "Thing_Human718" ? pawn with { Faction = null } : pawn);
+        var unknown = ProfilePipeline.Run(ProfileFixture.Xml("Cheda"), lost);
+        Assert.Contains("His mother, Basil 'BB' Batter, is alive, whereabouts unknown.", unknown.DraftText, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Lavexaga_carries_his_captivity_with_its_own_date()
     {
         var views = Run("Lavexaga", ProfileFixture.Lavexaga);
@@ -251,7 +276,7 @@ public class ProfileFixtureTests(ITestOutputHelper output)
         Assert.StartsWith("Roznovo Lavivon, called Lavivon, is a 46-year-old woman of Filth Army (waster pirates, hostile to the colony). She died 31 hours ago. As a child she was a urbworld urchin: ", views.DraftText, StringComparison.Ordinal);
         Assert.Contains("\n\nNow she is dead. She has ambrosia addiction (withdrawal), gained 2 hours before death.", views.DraftText, StringComparison.Ordinal);
         var bowman = views.Digest.People.Single();
-        Assert.Equal("alive, a member of Filth Army (waster pirates, hostile to the colony); she injured her", bowman.Summary);
+        Assert.Equal("lives elsewhere, a member of Filth Army (waster pirates, hostile to the colony); she injured her", bowman.Summary);
     }
 
     [Fact]
@@ -280,7 +305,7 @@ public class GenericCleanTests
     {
         public ProfileSubject Subject { get; } = new("Thing_Human1", "Ana Bell", "Ana", PawnGender.Female, 1000, 1000, "Colony", SubjectStatus.Colonist, null, null, false, null, [], []);
         public IReadOnlyList<ResolvedRecordDef> RecordDefs => [];
-        public ResolvedPawn? Pawn(string loadId) => loadId == "Thing_Human2" ? new ResolvedPawn(loadId, "Bo Crane", "Bo", PawnGender.Male, true, null, false, true, false, null, null, null) : null;
+        public ResolvedPawn? Pawn(string loadId) => loadId == "Thing_Human2" ? new ResolvedPawn(loadId, "Bo Crane", "Bo", PawnGender.Male, true, null, false, true, false, false, null, null, null) : null;
         public ResolvedPawn? CorpseOf(int thingIdNumber) => null;
         public ResolvedPawn? Attacker(string logEntryId) => null;
         public ResolvedFaction? Faction(string loadId) => loadId == "Faction_3" ? new ResolvedFaction("Dolemaia", "civil outlander union", FactionStance.Neutral) : null;

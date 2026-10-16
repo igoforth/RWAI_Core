@@ -99,19 +99,31 @@ public sealed class JobClient : IAsyncDisposable
     }
 
     // Returns false when the job was refused because the backlog is full; it will not be delivered.
-    public bool AddJob(Job job, Func<JobResponse, Task> callback)
+    public bool AddJob(Job job, Func<JobResponse, Task> callback) => Enqueue(job, callback, null) is not null;
+
+    // The typed form for a caller that waits on each answer in turn: the job's id (to cancel it), or null when the
+    // backlog refused it, and unanswered runs instead of the callback when the job is dropped without an answer
+    // (cancelled, or failed on a live connection). A job whose connection drops stays queued for the next one.
+    public uint? Submit<TResult>(Job job, Func<TResult, Task> callback, Action<JobOutcome, string> unanswered) where TResult : JobResult
+    {
+        ArgumentNullException.ThrowIfNull(callback);
+        ArgumentNullException.ThrowIfNull(unanswered);
+        return Enqueue(job, Typed(callback), unanswered);
+    }
+
+    private uint? Enqueue(Job job, Func<JobResponse, Task> callback, Action<JobOutcome, string>? unanswered)
     {
         ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(callback);
 
         var request = new JobRequest((uint)Interlocked.Increment(ref jobCounter), DateTime.UtcNow, UpdateLanguage.ActiveLanguage, job);
-        if (_queue.Writer.TryWrite(new PendingJob(request, callback)))
+        if (_queue.Writer.TryWrite(new PendingJob(request, callback, unanswered)))
         {
             Monitor.Enqueued(request);
-            return true;
+            return request.JobId;
         }
         LogTool.Warning($"JobClient backlog is full ({MaxPending}); dropping job {request.JobId}.");
-        return false;
+        return null;
     }
 
     // Cancels one job: a queued job is dropped when its turn comes, the job in flight is cancelled on the
@@ -154,10 +166,13 @@ public sealed class JobClient : IAsyncDisposable
     public bool AddJob<TResult>(Job job, Func<TResult, Task> callback) where TResult : JobResult
     {
         ArgumentNullException.ThrowIfNull(callback);
-        return AddJob(job, response => response.Result is TResult result
-            ? callback(result)
-            : throw new InvalidOperationException($"job {response.JobId} answered with {response.Result.GetType().Name}, not {typeof(TResult).Name}"));
+        return AddJob(job, Typed(callback));
     }
+
+    private static Func<JobResponse, Task> Typed<TResult>(Func<TResult, Task> callback) where TResult : JobResult =>
+        response => response.Result is TResult result
+            ? callback(result)
+            : throw new InvalidOperationException($"job {response.JobId} answered with {response.Result.GetType().Name}, not {typeof(TResult).Name}");
 
     // Runs for the life of one connection. A send that fails while the transport is still connected
     // drops that job and carries on; a lost connection ends the loop and leaves the rest queued for
@@ -175,6 +190,7 @@ public sealed class JobClient : IAsyncDisposable
                 {
                     _ = _queue.Reader.TryRead(out _);
                     Monitor.Finished(jobId, JobOutcome.Cancelled, "cancelled before it was sent");
+                    Unanswered(job, JobOutcome.Cancelled, "cancelled before it was sent");
                     continue;
                 }
 
@@ -190,6 +206,7 @@ public sealed class JobClient : IAsyncDisposable
                 {
                     _ = _queue.Reader.TryRead(out _);
                     Monitor.Finished(jobId, JobOutcome.Cancelled, "cancelled on the server");
+                    Unanswered(job, JobOutcome.Cancelled, "cancelled on the server");
                     continue;
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
@@ -198,6 +215,7 @@ public sealed class JobClient : IAsyncDisposable
                     Monitor.Finished(jobId, JobOutcome.Failed, JobSummary.Clip(ex.Message));
                     if (!transport.IsConnected) return;
                     _ = _queue.Reader.TryRead(out _);
+                    Unanswered(job, JobOutcome.Failed, ex.Message);
                     continue;
                 }
                 finally
@@ -242,5 +260,18 @@ public sealed class JobClient : IAsyncDisposable
         EndFlight();
     }
 
-    private sealed record PendingJob(JobRequest Request, Func<JobResponse, Task> Callback);
+    private static void Unanswered(PendingJob job, JobOutcome outcome, string reason)
+    {
+        if (job.Unanswered is not { } unanswered) return;
+        try
+        {
+            unanswered(outcome, reason);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            LogTool.Error($"Error processing unanswered job {job.Request.JobId}: {ex.Message}");
+        }
+    }
+
+    private sealed record PendingJob(JobRequest Request, Func<JobResponse, Task> Callback, Action<JobOutcome, string>? Unanswered);
 }

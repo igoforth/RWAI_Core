@@ -183,7 +183,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         var wire = await connection.InvokeAsync(
             "consolidate",
             new ConsolidateParams(job.LedgerPath, chain.RootElement.Clone(), job.Pawn, job.SinceSeq, job.ThroughSeq, job.MaxEvents, job.NowTick,
-                job.Facts.Name, job.Facts.Age, job.Facts.Gender, job.Facts.Traits, job.Facts.Mood, language),
+                job.Facts.Name, job.Facts.Age, job.Facts.Gender, job.Facts.Traits, job.Facts.Mood, language, job.Rebuild),
             RpcJsonContext.Default.ConsolidateParams,
             RpcJsonContext.Default.ConsolidateWireResult,
             token).ConfigureAwait(false);

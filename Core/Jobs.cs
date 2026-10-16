@@ -61,7 +61,10 @@ public abstract record Job
     // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
     // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:
     // the window is the pawn's events with SinceSeq < seq <= ThroughSeq, at most MaxEvents of them, most severe first
-    // when there are more. NowTick dates the pawn's top memories for the anchors.
+    // when there are more. NowTick dates the pawn's top memories for the anchors. Rebuild marks one window of a run
+    // that re-sorts the pawn's history from the start: its anchors are only what the run wrote through SinceSeq (the
+    // memory row written through exactly that seq and the scores of events up to it), so the earlier run's memory
+    // and scores never anchor the new ones.
     public sealed record Consolidation(
         string LedgerPath,
         Ledger.TimelineChain Chain,
@@ -70,7 +73,8 @@ public abstract record Job
         long ThroughSeq,
         int MaxEvents,
         long NowTick,
-        PawnFacts Facts) : Job;
+        PawnFacts Facts,
+        bool Rebuild = false) : Job;
 }
 
 public abstract record JobResult

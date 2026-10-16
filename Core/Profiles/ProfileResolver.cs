@@ -74,8 +74,10 @@ public sealed record ProfileSubject(
 
 public sealed record SubjectRelation(string LoadId, string Label);
 
-// Another pawn the subject's data names, as the game knows it now. Relation is the gendered label of what this
-// pawn is to the subject, or null for no relation.
+// Another pawn the subject's data names, as the game knows it now. Colonist means of the player's faction and with
+// the colony (on a player home map, in a player caravan or transport pod) or dead; WorldPawn means kept by the
+// world away from the colony, which is where the backstory family the game generates with a pawn lives even when
+// it carries the player's faction. Relation is the gendered label of what this pawn is to the subject, or null.
 public sealed record ResolvedPawn(
     string LoadId,
     string FullName,
@@ -86,6 +88,7 @@ public sealed record ResolvedPawn(
     bool Dead,
     bool Colonist,
     bool ColonyAnimal,
+    bool WorldPawn,
     ResolvedFaction? Faction,
     string? KidnappedBy,
     string? Relation);

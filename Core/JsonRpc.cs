@@ -411,7 +411,8 @@ public sealed record ConsolidateParams(
     string? Gender,
     IReadOnlyList<string> Traits,
     int Mood,
-    SupportedLanguage Language);
+    SupportedLanguage Language,
+    bool Rebuild);
 
 public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory);
 

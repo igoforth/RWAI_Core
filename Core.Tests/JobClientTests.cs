@@ -177,6 +177,30 @@ public class JobClientTests
     }
 
     [Fact]
+    public async Task A_submitted_job_that_fails_or_is_cancelled_reports_unanswered_instead_of_its_callback()
+    {
+        var transport = new FakeTransport { Reply = _ => throw new InvalidOperationException("server said no") };
+        await using var client = new JobClient { Transport = transport };
+        await client.UpdateRunningStateAsync(true);
+        var answered = false;
+        var failed = new TaskCompletionSource<(JobOutcome, string)>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var id = client.Submit<JobResult.ArtDescription>(ArtJob(1), _ => { answered = true; return Task.CompletedTask; }, (outcome, reason) => failed.SetResult((outcome, reason)));
+
+        Assert.NotNull(id);
+        Assert.Equal((JobOutcome.Failed, "server said no"), await failed.Task.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.False(answered);
+
+        var hanging = new HangingTransport();
+        await using var other = new JobClient { Transport = hanging };
+        await other.UpdateRunningStateAsync(true);
+        var cancelled = new TaskCompletionSource<JobOutcome>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var flying = other.Submit<JobResult.ArtDescription>(ArtJob(2), _ => Task.CompletedTask, (outcome, _) => cancelled.SetResult(outcome));
+        await hanging.SendStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        other.Cancel(flying!.Value);
+        Assert.Equal(JobOutcome.Cancelled, await cancelled.Task.WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
+    [Fact]
     public async Task Each_response_is_delivered_once()
     {
         await using var client = new JobClient { Transport = new FakeTransport() };

@@ -42,10 +42,13 @@ public sealed class ProfileFixture : IProfileResolver
 
     private readonly string subjectId;
     private readonly HashSet<string> disabledWork;
+    private readonly Func<ResolvedPawn, ResolvedPawn> adjust;
 
-    public ProfileFixture(string subjectId)
+    // adjust rewrites a resolved pawn, for a case the save does not hold.
+    public ProfileFixture(string subjectId, Func<ResolvedPawn, ResolvedPawn>? adjust = null)
     {
         this.subjectId = subjectId;
+        this.adjust = adjust ?? (pawn => pawn);
         disabledWork = DisabledWork(subjectId);
         Subject = BuildSubject();
         RecordDefs = [.. Data["recordOrder"]!.AsArray().Select(n => (string)n!).Select(def => new ResolvedRecordDef(def, (string)Data["records"]![def]!["label"]!, string.Equals((string?)Data["records"]![def]!["type"], "Time", StringComparison.Ordinal)))];
@@ -68,7 +71,8 @@ public sealed class ProfileFixture : IProfileResolver
         var factionId = (string?)pawn["faction"];
         var faction = factionId is null ? null : Faction(factionId);
         var dead = string.Equals((string?)pawn["healthState"], "Dead", StringComparison.Ordinal) || (bool?)pawn["inWorldDead"] == true;
-        return new ResolvedPawn(
+        var world = pawn["becameWorldPawnTickAbs"] is not null;
+        return adjust(new ResolvedPawn(
             loadId,
             FullName(pawn),
             ShortName(loadId, pawn),
@@ -76,11 +80,12 @@ public sealed class ProfileFixture : IProfileResolver
             humanlike,
             humanlike ? null : Label(DefKind.PawnKind, (string)pawn["def"]!),
             dead,
-            humanlike && faction?.Stance == FactionStance.Player,
-            !humanlike && faction?.Stance == FactionStance.Player,
+            humanlike && faction?.Stance == FactionStance.Player && (!world || dead),
+            !humanlike && faction?.Stance == FactionStance.Player && (!world || dead),
+            world,
             faction,
             kidnappedBy.TryGetValue(loadId, out var captor) ? Faction(captor)?.Name : null,
-            RelationLabel(subjectId, loadId));
+            RelationLabel(subjectId, loadId)));
     }
 
     public ResolvedPawn? CorpseOf(int thingIdNumber)

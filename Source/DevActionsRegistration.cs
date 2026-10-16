@@ -38,6 +38,23 @@ public static class DevActionsRegistration
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Consolidator is { } consolidator
                 ? $"{pawn.LabelShort}: {consolidator.Waiting(pawn)} events waiting" : "select a pawn", StatusInterval),
             () => SelectedPawn() is not null));
+        handles.Add(DevActions.Register("Perception", "Reconsolidate selected pawn from the beginning",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one colonist first");
+                var windows = AICoreMod.Consolidator?.Reconsolidate(pawn) ?? throw new InvalidOperationException("no game, ledger session or online server, or a rebuild of this pawn is running");
+                DevLog.Actions.Info($"{pawn.LabelShort}: reconsolidating from the beginning in {windows} windows");
+            },
+            () => SelectedPawn() is { } pawn && AICoreMod.Consolidator?.Rebuilding(pawn) is { } progress
+                ? $"{pawn.LabelShort}: {progress.Windows} windows, {progress.Done} done" : "",
+            () => SelectedPawn() is { } pawn && AICoreMod.Consolidator?.Rebuilding(pawn) is null));
+        handles.Add(DevActions.Register("Perception", "Cancel selected pawn's reconsolidation",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one colonist first");
+                if (!(AICoreMod.Consolidator?.CancelReconsolidation(pawn) ?? false)) throw new InvalidOperationException("no reconsolidation of this pawn is running");
+            },
+            enabled: () => SelectedPawn() is { } pawn && AICoreMod.Consolidator?.Rebuilding(pawn) is not null));
         handles.Add(DevActions.Register("Perception", "Dump selected pawn's events",
             () =>
             {

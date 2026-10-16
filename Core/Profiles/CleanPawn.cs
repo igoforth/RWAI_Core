@@ -163,8 +163,11 @@ public sealed record CleanPerson(string LoadId, ResolvedPawn Pawn, string? Relat
 
     public string Line() => Relation is { } relation ? Name + " (" + relation + "): " + Status : Name + ": " + Status;
 
-    // The status as a predicate: "was kidnapped by Filth Army and is alive", "is a fellow colonist, dead".
-    public string Predicate() => Pawn.KidnappedBy is { } captor ? "was kidnapped by " + captor + " and is " + (Pawn.Dead ? "dead" : "alive") : "is " + Status;
+    // The status as a predicate: "was kidnapped by Filth Army and is alive", "is a fellow colonist, dead",
+    // "lives elsewhere".
+    public string Predicate() => Pawn.KidnappedBy is { } captor ? "was kidnapped by " + captor + " and is " + (Pawn.Dead ? "dead" : "alive")
+        : Status.StartsWith(PeopleText.LivesElsewhere, StringComparison.Ordinal) ? Status
+        : "is " + Status;
 }
 
 public sealed record CleanItem(string Label, string? Quality, int HitPoints, int MaxHitPoints)
@@ -315,6 +318,9 @@ public static class PeopleText
         _ => "the player's own",
     };
 
+    // A pawn the world keeps away from the colony; the status reads as a verb phrase, so it takes no "is".
+    public const string LivesElsewhere = "lives elsewhere";
+
     // One of the status forms the profile lab settled on, from the subject's side of the colony line.
     public static string Status(ResolvedPawn pawn, bool subjectIsColonist)
     {
@@ -330,6 +336,15 @@ public static class PeopleText
         {
             var colonist = subjectIsColonist ? "a fellow colonist" : "a colonist";
             return pawn.Dead ? colonist + ", dead" : colonist + ", alive";
+        }
+        if (pawn.WorldPawn && !pawn.Dead)
+        {
+            return pawn.Faction switch
+            {
+                { Stance: FactionStance.Player } => LivesElsewhere,
+                { } other => LivesElsewhere + ", a member of " + other.Name + " (" + other.Kind + ", " + Stance(other.Stance) + " to the colony)",
+                null => "alive, whereabouts unknown",
+            };
         }
         if (pawn.Faction is { } faction)
         {

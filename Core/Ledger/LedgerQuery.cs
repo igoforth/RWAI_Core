@@ -114,7 +114,7 @@ public sealed class LedgerQuery : IDisposable
             _ = command.Parameters.AddWithValue("@pawn", pawn);
             _ = command.Parameters.AddWithValue("@since", sinceTick);
             _ = command.Parameters.AddWithValue("@limit", limit);
-            return ReadEvents(command);
+            return WithPawns(ReadEvents(command));
         }
     }
 
@@ -127,7 +127,7 @@ public sealed class LedgerQuery : IDisposable
                 $"SELECT {EventColumns} FROM events e CROSS JOIN {ChainOnEvents} WHERE e.kind = @kind ORDER BY e.seq DESC LIMIT @limit;");
             _ = command.Parameters.AddWithValue("@kind", (int)kind);
             _ = command.Parameters.AddWithValue("@limit", limit);
-            return ReadEvents(command);
+            return WithPawns(ReadEvents(command));
         }
     }
 
@@ -197,7 +197,7 @@ public sealed class LedgerQuery : IDisposable
             _ = command.Parameters.AddWithValue("@chain", Chain.Json);
             _ = command.Parameters.AddWithValue("@value", value);
             _ = command.Parameters.AddWithValue("@limit", limit);
-            return ReadEvents(command);
+            return WithPawns(ReadEvents(command));
         }
     }
 
@@ -315,6 +315,25 @@ public sealed class LedgerQuery : IDisposable
         }
     }
 
+    // The seqs of the pawn's visible events after a seq, oldest first: the windows of a consolidation that re-sorts
+    // the pawn's history from the start.
+    public IReadOnlyList<long> PawnEventSeqs(int pawn, long sinceSeq)
+    {
+        using var span = DevLog.Ledger.Method($"{pawn} since {sinceSeq}");
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT p.seq FROM event_pawns p CROSS JOIN events e ON e.seq = p.seq CROSS JOIN {ChainOnEvents} " +
+                "WHERE p.pawn = @pawn AND p.seq > @since ORDER BY p.seq;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            _ = command.Parameters.AddWithValue("@since", sinceSeq);
+            using var reader = command.ExecuteReader();
+            var seqs = new List<long>();
+            while (reader.Read()) seqs.Add(reader.GetInt64(0));
+            return seqs;
+        }
+    }
+
     // The visible events with the given seqs, with their pawns, oldest first.
     public IReadOnlyList<StoredEvent> EventsBySeq(IEnumerable<long> seqs)
     {
@@ -326,9 +345,7 @@ public sealed class LedgerQuery : IDisposable
             using var command = Command(
                 $"SELECT {EventColumns} FROM events e CROSS JOIN {ChainOnEvents} WHERE e.seq IN (SELECT value FROM json_each(@seqs)) ORDER BY e.seq;");
             _ = command.Parameters.AddWithValue("@seqs", json);
-            var events = ReadEvents(command);
-            var pawns = PawnsOf(events.Select(e => e.Seq));
-            return [.. events.Select(e => e with { Pawns = pawns[e.Seq] })];
+            return WithPawns(ReadEvents(command));
         }
     }
 
@@ -372,6 +389,13 @@ public sealed class LedgerQuery : IDisposable
 
     private static string SeqJson(IEnumerable<long> seqs) =>
         "[" + string.Join(',', seqs.Select(seq => seq.ToString(CultureInfo.InvariantCulture))) + "]";
+
+    // Scattered events with their pawns, which live in event_pawns rather than on the event row.
+    private List<StoredEvent> WithPawns(List<StoredEvent> events)
+    {
+        var pawns = PawnsOf(events.Select(e => e.Seq));
+        return [.. events.Select(e => e with { Pawns = pawns[e.Seq] })];
+    }
 
     // The pawns of scattered events, looked up through (seq) one event at a time rather than as a seq range.
     private Dictionary<long, IReadOnlyList<EventPawn>> PawnsOf(IEnumerable<long> seqs)

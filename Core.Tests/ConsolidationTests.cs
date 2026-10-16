@@ -122,6 +122,21 @@ public class LullDetectorTests
     }
 
     [Fact]
+    public void A_held_pawn_never_lulls_until_released()
+    {
+        var detector = new LullDetector();
+        _ = detector.Observe(Pawn, 0, false, true);
+        detector.Hold(Pawn, 0);
+        Assert.True(detector.InFlight(Pawn));
+        Assert.Null(Run(detector, 500, Policy.HardCapTicks + Policy.InFlightExpiryTicks * 2, asleep: true).Reason);
+
+        var end = Policy.HardCapTicks + (Policy.InFlightExpiryTicks * 2);
+        detector.Release(Pawn, end, completed: true);
+        Assert.False(detector.InFlight(Pawn));
+        Assert.Null(detector.Observe(Pawn, end + 500, true, true));
+    }
+
+    [Fact]
     public void Clear_forgets_every_pawn()
     {
         var detector = new LullDetector();
@@ -208,6 +223,48 @@ public class ConsolidationLedgerTests : LedgerTest
     }
 
     [Fact]
+    public async Task A_rebuild_splits_the_whole_history_into_windows_oldest_first()
+    {
+        await using var session = OpenSession(OpenFile());
+        var seqs = new List<long>();
+        for (var i = 0; i < 7; i++)
+        {
+            seqs.Add(session.Append(Seen(10 * (i + 1), 5, $"e{i}", Pawn)));
+            _ = session.Append(Seen(10 * (i + 1), 5, "other pawn", 8));
+        }
+        // a memory row through the newest event: an ordinary plan has nothing left, a rebuild starts over
+        _ = session.SetState(PawnMemoryState.Kind, PawnMemoryState.Key(Pawn), new PawnMemoryState("old text", seqs[^1], 80, 7).ToJson());
+        await session.FlushAsync();
+        Assert.Equal(0, ConsolidationLedger.Plan(session, Pawn).Count);
+
+        var windows = ConsolidationLedger.PlanRebuild(session, Pawn, windowSize: 3);
+
+        Assert.Equal([(0L, seqs[2], 3), (seqs[2], seqs[5], 3), (seqs[5], seqs[6], 1)], windows.Select(w => (w.SinceSeq, w.ThroughSeq, w.Count)));
+        Assert.All(windows, w => Assert.Null(w.Previous));
+        Assert.Equal((0L, seqs[6], 7), Assert.Single(ConsolidationLedger.PlanRebuild(session, Pawn)) is var whole ? (whole.SinceSeq, whole.ThroughSeq, whole.Count) : default);
+        Assert.Empty(ConsolidationLedger.PlanRebuild(session, 404));
+    }
+
+    [Fact]
+    public async Task A_rebuild_window_starts_from_the_memory_the_run_wrote_before_it()
+    {
+        await using var session = OpenSession(OpenFile());
+        var a = session.Append(Seen(10, 5, "a", Pawn));
+        var b = session.Append(Seen(20, 5, "b", Pawn));
+        _ = session.SetState(PawnMemoryState.Kind, PawnMemoryState.Key(Pawn), new PawnMemoryState("old text", b, 30, 2).ToJson());
+        await session.FlushAsync();
+        var windows = ConsolidationLedger.PlanRebuild(session, Pawn, windowSize: 1);
+
+        Assert.Null(ConsolidationLedger.RebuiltSoFar(session, windows[0]));
+        Assert.Null(ConsolidationLedger.RebuiltSoFar(session, windows[1]));
+
+        _ = ConsolidationLedger.Apply(session, windows[0], new JobResult.Consolidation(Pawn, a, [new ScoredEvent(a, 6, "lasting", "new verdict")], "Ana anew."), 40);
+        Assert.Equal("Ana anew.", ConsolidationLedger.RebuiltSoFar(session, windows[1])?.Text);
+        await session.FlushAsync();
+        Assert.Equal((6, MemoryDecay.Lasting), session.Query.LatestSalience(Pawn, a) is { } row ? (row.Score, row.Decay) : default);
+    }
+
+    [Fact]
     public void Decay_names_parse_case_insensitively_and_numbers_are_refused()
     {
         Assert.True(ConsolidationLedger.TryDecay("permanent", out var permanent));
@@ -261,5 +318,9 @@ public class ConsolidationTransportTests
         Assert.Equal(("Ana", 31, "female", 64), (wire.GetProperty("name").GetString(), wire.GetProperty("age").GetInt32(), wire.GetProperty("gender").GetString(), wire.GetProperty("mood").GetInt32()));
         Assert.Equal(["Kind", "Tough"], wire.GetProperty("traits").EnumerateArray().Select(t => t.GetString()));
         Assert.Equal((int)SupportedLanguage.French, wire.GetProperty("language").GetInt32());
+        Assert.False(wire.GetProperty("rebuild").GetBoolean());
+
+        _ = await transport.SendAsync(new JobRequest(6, DateTime.UtcNow, SupportedLanguage.French, job with { Rebuild = true }), CancellationToken.None);
+        Assert.True(server.Requests.Last(r => r.Method == "consolidate").Params!.Value.GetProperty("rebuild").GetBoolean());
     }
 }

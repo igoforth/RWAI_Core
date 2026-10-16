@@ -30,6 +30,38 @@ public static class ConsolidationLedger
         return new ConsolidationRequest(pawn, window.SinceSeq, window.ThroughSeq, window.Count, previous);
     }
 
+    // The windows of a run that re-sorts the pawn's whole visible history: up to MaxEvents events each, oldest first,
+    // from seq 0 through the newest event the pawn has now. Each window starts where the one before it ends, so the
+    // server's window holds exactly its events and none is left out by the cap. Previous is filled in as each
+    // window is submitted (null for the first, so the earlier run's text is never its fallback).
+    public static IReadOnlyList<ConsolidationRequest> PlanRebuild(LedgerSession session, int pawn, int windowSize = ConsolidationLimits.MaxEvents)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(windowSize);
+        var seqs = session.Query.PawnEventSeqs(pawn, 0);
+        var windows = new List<ConsolidationRequest>();
+        var since = 0L;
+        for (var start = 0; start < seqs.Count; start += windowSize)
+        {
+            var count = Math.Min(windowSize, seqs.Count - start);
+            var through = seqs[start + count - 1];
+            windows.Add(new ConsolidationRequest(pawn, since, through, count, null));
+            since = through;
+        }
+        return windows;
+    }
+
+    // The memory a rebuild window starts from: the row the run wrote for the window before (through exactly its
+    // SinceSeq), none for the first.
+    public static PawnMemoryState? RebuiltSoFar(LedgerSession session, ConsolidationRequest window)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        ArgumentNullException.ThrowIfNull(window);
+        if (window.SinceSeq <= 0) return null;
+        var row = session.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(window.Pawn));
+        return row is not null && PawnMemoryState.FromJson(row.PayloadJson) is { } state && state.ConsolidatedThroughSeq == window.SinceSeq ? state : null;
+    }
+
     // Returns how many events were scored.
     public static int Apply(LedgerSession session, ConsolidationRequest request, JobResult.Consolidation result, long tick)
     {
