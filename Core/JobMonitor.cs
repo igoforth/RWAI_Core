@@ -1,3 +1,6 @@
+using System.Globalization;
+using AICore.Diagnostics;
+
 namespace AICore;
 
 public enum JobOutcome
@@ -31,16 +34,34 @@ public sealed record JobBoard(IReadOnlyList<JobEntry> Queued, JobEntry? InFlight
 }
 
 // The client's bookkeeping for the Server jobs tab. JobClient reports each step; readers take a Board, one
-// immutable object rebuilt only after a change.
+// immutable object rebuilt only after a change. Finished jobs are kept only while HistoryLimit is above 0, which
+// the feed's registration sets in a Debug build.
 public sealed class JobMonitor
 {
-    public const int HistoryLimit = 50;
+    public const int DefaultHistoryLimit = 50;
+
+    private int historyLimit;
 
     private readonly Lock gate = new();
     private readonly List<JobEntry> queued = [];
     private readonly LinkedList<JobEntry> history = [];
     private JobEntry? inFlight;
     private JobBoard? board;
+
+    // How many finished jobs the board keeps, newest first; 0 keeps none.
+    public int HistoryLimit
+    {
+        get => historyLimit;
+        set
+        {
+            lock (gate)
+            {
+                historyLimit = Math.Max(0, value);
+                while (history.Count > historyLimit) history.RemoveLast();
+                board = null;
+            }
+        }
+    }
 
     public JobBoard Board
     {
@@ -95,14 +116,18 @@ public sealed class JobMonitor
                 }
             }
             if (entry is null) return;
-            _ = history.AddFirst(entry with { Finished = DateTime.UtcNow, Outcome = outcome, Summary = summary });
-            while (history.Count > HistoryLimit) history.RemoveLast();
+            if (historyLimit > 0)
+            {
+                _ = history.AddFirst(entry with { Finished = DateTime.UtcNow, Outcome = outcome, Summary = summary });
+                while (history.Count > historyLimit) history.RemoveLast();
+            }
             board = null;
         }
     }
 }
 
-// How a job and its result read on the tab.
+// How a job and its result read on the tab. A subject is clipped; a result or failure keeps its whole text (the
+// memory a consolidation wrote, the server's error), which the board truncates to its column and shows whole on hover.
 public static class JobSummary
 {
     public const int MaxLength = 120;
@@ -126,8 +151,8 @@ public static class JobSummary
     public static string Result(JobResult result) => result switch
     {
         null => "",
-        JobResult.ArtDescription art => Clip(art.Title),
-        JobResult.Consolidation consolidation => $"{consolidation.Events.Count} scored; {Clip(consolidation.Memory)}",
+        JobResult.ArtDescription art => art.Title ?? "",
+        JobResult.Consolidation consolidation => $"{consolidation.Events.Count} scored; {consolidation.Memory}",
         _ => result.GetType().Name,
     };
 
@@ -137,4 +162,43 @@ public static class JobSummary
         var line = text.ReplaceLineEndings(" ");
         return line.Length <= MaxLength ? line : line[..MaxLength] + "…";
     }
+}
+
+// The Server jobs tab as the feed draws it: AICore registers a board that reads the monitor through this.
+public static class JobBoardRows
+{
+    public static DevBoard ToDevBoard(JobBoard board, DateTime now, bool connected)
+    {
+        ArgumentNullException.ThrowIfNull(board);
+        var status = $"{board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {(board.InFlight is null ? "none" : "one")} in flight, {board.History.Count.ToString(CultureInfo.InvariantCulture)} finished, {(connected ? "connected" : "no connection")}";
+        return new DevBoard(
+            [.. board.Queued.Select(e => Row(e, now))],
+            board.InFlight is { } flying ? Row(flying, now) : null,
+            [.. board.History.Select(e => Row(e, now))],
+            status);
+    }
+
+    // A pending job shows when it was queued or sent and how long it has waited or run; a finished one its
+    // duration, outcome and result.
+    public static DevBoardRow Row(JobEntry entry, DateTime now)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        var id = entry.JobId.ToString(CultureInfo.InvariantCulture);
+        if (entry.Outcome is { } outcome)
+        {
+            return new DevBoardRow(id, entry.Kind, entry.Subject, Clock(entry.Finished ?? now),
+                entry.Duration is { } duration ? DevLogExport.Duration(duration) : "", Outcome(outcome), entry.Summary ?? "");
+        }
+        var when = (entry.Sent is null ? "queued " : "sent ") + Clock(entry.Sent ?? entry.Queued);
+        return new DevBoardRow(id, entry.Kind, entry.Subject, when, DevLogExport.Duration(entry.Elapsed(now)), DevBoardOutcome.Pending, "");
+    }
+
+    private static string Clock(DateTime utc) => utc.ToLocalTime().ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+
+    private static DevBoardOutcome Outcome(JobOutcome outcome) => outcome switch
+    {
+        JobOutcome.Ok => DevBoardOutcome.Ok,
+        JobOutcome.Cancelled => DevBoardOutcome.Cancelled,
+        _ => DevBoardOutcome.Failed,
+    };
 }

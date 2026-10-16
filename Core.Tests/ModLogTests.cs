@@ -21,11 +21,11 @@ public class ModLogTests
     {
         var log = new ModLog(prefix);
         log.Category.MinLevel = LogLevel.Trace;
-        return (log, new RecordingOutput(prefix), DevLog.Ring.Head);
+        return (log, new RecordingOutput(prefix), DevLog.Enable().Head);
     }
 
     private static List<TraceRecord> Feed(ModLog log, long since) =>
-        [.. DevLog.Ring.ReadSince(since).Where(r => ReferenceEquals(r.Category, log.Category))];
+        [.. DevLog.Enable().ReadSince(since).Where(r => ReferenceEquals(r.Category, log.Category))];
 
     [Fact]
     public void Message_warning_and_error_reach_the_output_with_prefix_and_level()

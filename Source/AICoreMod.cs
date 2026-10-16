@@ -38,6 +38,9 @@ public class AICoreMod : Mod, ISettingsCardProvider
         : base(content)
     {
         ArgumentNullException.ThrowIfNull(content);
+#if DEVLOG
+        DevFeedRegistration.Enable();
+#endif
         ModLog.Output = new GameLogOutput();
         UpdateLanguage.Install(GameLanguage.Current);
         LogTool.Debug("AICoreMod: Constructor called");
@@ -90,7 +93,9 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Events = events;
         Consolidator = consolidator;
         Profiles = new ProfileService(() => ledger.Session);
-        DevActionsRegistration.Install(forgetNotices: () => settings.AcceptedProviderNotice = 0);
+#if DEVLOG
+        DevFeedRegistration.Install(forgetNotices: () => settings.AcceptedProviderNotice = 0);
+#endif
 
         Harmony harmony = new("net.trojan.rimworld.mod.AICore");
         harmony.PatchAll();

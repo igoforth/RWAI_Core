@@ -24,11 +24,11 @@ public readonly struct TraceSpan : IDisposable, IEquatable<TraceSpan>
 
     public long Id => state?.Id ?? 0;
 
-    internal static TraceSpan Start(TraceCategory category, LogLevel level, string name)
+    internal static TraceSpan Start(TraceCategory category, TraceRing ring, LogLevel level, string name)
     {
-        var opened = new State(category, level, name, Interlocked.Increment(ref nextId), current.Value);
+        var opened = new State(category, ring, level, name, Interlocked.Increment(ref nextId), current.Value);
         current.Value = opened.Id;
-        _ = category.Ring.Write(category, level, TraceKind.SpanStart, name, opened.Id, opened.Parent);
+        _ = ring.Write(category, level, TraceKind.SpanStart, name, opened.Id, opened.Parent);
         return new TraceSpan(opened);
     }
 
@@ -64,7 +64,7 @@ public readonly struct TraceSpan : IDisposable, IEquatable<TraceSpan>
 
     public static bool operator !=(TraceSpan left, TraceSpan right) => !left.Equals(right);
 
-    private sealed class State(TraceCategory category, LogLevel level, string name, long id, long parent)
+    private sealed class State(TraceCategory category, TraceRing ring, LogLevel level, string name, long id, long parent)
     {
         private readonly long start = Stopwatch.GetTimestamp();
         private bool ended;
@@ -78,7 +78,7 @@ public readonly struct TraceSpan : IDisposable, IEquatable<TraceSpan>
             if (ended) return;
             ended = true;
             var message = outcome is null ? name : kind == TraceKind.SpanFail ? $"{name} ! {outcome}" : $"{name} = {outcome}";
-            _ = category.Ring.Write(category, level, kind, message, Id, Parent, Stopwatch.GetTimestamp() - start);
+            _ = ring.Write(category, level, kind, message, Id, Parent, Stopwatch.GetTimestamp() - start);
         }
     }
 }

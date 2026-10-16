@@ -59,7 +59,7 @@ public class DevActionsTests
         DevLog.Actions.MinLevel = LogLevel.Trace;
         var ran = 0;
         using var handle = DevActions.Register("Run", "count", () => ran++);
-        var since = DevLog.Ring.Head;
+        var since = DevLog.Enable().Head;
 
         var outcome = DevActions.Run(handle.Action!);
 
@@ -68,7 +68,7 @@ public class DevActionsTests
         Assert.Equal("done", outcome.Message);
         Assert.Same(outcome, DevActions.RecentOutcome(handle.Action!));
         Assert.True(outcome.Age < DevActions.OutcomeVisible);
-        var records = DevLog.Ring.ReadSince(since).Where(r => ReferenceEquals(r.Category, DevLog.Actions)).ToList();
+        var records = DevLog.Enable().ReadSince(since).Where(r => ReferenceEquals(r.Category, DevLog.Actions)).ToList();
         Assert.Equal([TraceKind.SpanStart, TraceKind.SpanEnd], records.Select(r => r.Kind));
         Assert.Contains("Run: count", records[0].Message, StringComparison.Ordinal);
     }
@@ -78,13 +78,13 @@ public class DevActionsTests
     {
         DevLog.Actions.MinLevel = LogLevel.Trace;
         using var handle = DevActions.Register("Fail", "boom", () => throw new InvalidOperationException("bad"));
-        var since = DevLog.Ring.Head;
+        var since = DevLog.Enable().Head;
 
         var outcome = DevActions.Run(handle.Action!);
 
         Assert.True(outcome.Failed);
         Assert.Equal("InvalidOperationException: bad", outcome.Message);
-        var fail = DevLog.Ring.ReadSince(since).Single(r => ReferenceEquals(r.Category, DevLog.Actions) && r.Kind == TraceKind.SpanFail);
+        var fail = DevLog.Enable().ReadSince(since).Single(r => ReferenceEquals(r.Category, DevLog.Actions) && r.Kind == TraceKind.SpanFail);
         Assert.Contains("Fail: boom", fail.Message, StringComparison.Ordinal);
         Assert.Contains("InvalidOperationException: bad", fail.Message, StringComparison.Ordinal);
     }
