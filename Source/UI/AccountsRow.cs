@@ -7,7 +7,7 @@ namespace AICore;
 // plain words and the one action that follows, visible whichever provider answers the jobs and in every runtime
 // state. Signing in or setting up from here selects that provider, starts the server when it is not running, and
 // shows the notice first when the player has not read this version of it.
-public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeCommands commands, ChatGptAccount account, CustomServerSetup setup)
+public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeCommands commands, ChatGptAccount account, ClaudeCodeAccount claude, CustomServerSetup setup)
 {
     private const float ButtonMinWidth = 90f;
     private const float ButtonPadding = 12f;
@@ -21,11 +21,13 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     {
         Widgets.DrawBoxSolid(rect, Background);
         account.Pump(runtime.State);
+        claude.Pump(runtime.State);
         var row = new Rect(rect.x, rect.y, rect.width, ShelfLayout.AccountRowHeight);
         foreach (var provider in ModelProviders.Offered)
         {
             if (provider == ModelProvider.Local) continue;
             if (provider == ModelProvider.ChatGpt) DrawChatGpt(row);
+            else if (provider == ModelProvider.ClaudeCode) DrawClaude(row);
             else if (provider == ModelProvider.CustomServer) DrawCustom(row);
             row.y += ShelfLayout.AccountRowHeight;
         }
@@ -110,6 +112,86 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
             buttons = [SignIn()];
         }
         DrawRow(row, "ChatGPT", text, selected, buttons);
+    }
+
+    // Claude Code on this machine, as the server's probe last reported it (every hello) and the Claude Code server's
+    // status while it runs, with the install or sign-in this row started. Install for you and Sign in select Claude
+    // Code, start its server when it is not running and ask the account to set up: the official release is installed
+    // when no copy runs, then Claude Code's own sign-in opens in the browser.
+    private void DrawClaude(Rect row)
+    {
+        var selected = settings.Provider == ModelProvider.ClaudeCode;
+        ButtonSpec InstallForYou() => new("RWAI_AccountInstallForYou".Translate(), () => SetUpClaude(settings, commands, runtime, claude));
+        ButtonSpec SignIn() => new("RWAI_AccountSignIn".Translate(), () => SetUpClaude(settings, commands, runtime, claude));
+        ButtonSpec Cancel() => new("RWAI_Cancel".Translate(), claude.Cancel);
+        ButtonSpec ManageUsage() => new("RWAI_ProviderManageUsage".Translate(), () => Application.OpenURL(ClaudeCodeAccount.UsagePage));
+        ButtonSpec Details() => new("RWAI_ShowDetails".Translate(), () => ClaudeCodeAccount.ShowError(claude));
+        ButtonSpec Use() => new("RWAI_AccountUse".Translate(), () =>
+        {
+            if (ProviderNotice.Needed(settings)) ProviderNotice.Show(ModelProvider.ClaudeCode, settings, () => UseClaude(settings, commands, runtime));
+            else UseClaude(settings, commands, runtime);
+        });
+        string text;
+        IReadOnlyList<ButtonSpec> buttons;
+        switch (claude.Activity)
+        {
+            case ClaudeCodeAccount.Phase.Starting:
+                text = "RWAI_AccountStarting".Translate();
+                buttons = [Cancel()];
+                break;
+            case ClaudeCodeAccount.Phase.Installing:
+                text = "RWAI_AccountInstallingClaude".Translate(claude.InstallPercent);
+                buttons = [];
+                break;
+            case ClaudeCodeAccount.Phase.SigningIn:
+                text = "RWAI_ProviderWaitingForBrowser".Translate();
+                buttons = [Cancel()];
+                break;
+            case ClaudeCodeAccount.Phase.Failed:
+                text = claude.InstallFailed ? "RWAI_AccountInstallFailed".Translate() : "RWAI_AccountSignInFailed".Translate();
+                buttons = [Details(), claude.InstallFailed ? InstallForYou() : SignIn()];
+                break;
+            default:
+                (text, buttons) = claude.Current switch
+                {
+                    ClaudeCodeAccount.State.NotInstalled => ("RWAI_AccountNotInstalled".Translate().ToString(), (IReadOnlyList<ButtonSpec>)[InstallForYou()]),
+                    ClaudeCodeAccount.State.OutsideSandbox => ("RWAI_AccountOutsideSandbox".Translate().ToString(), [Details(), InstallForYou()]),
+                    ClaudeCodeAccount.State.NotSignedIn => ("RWAI_AccountInstalledNotSignedIn".Translate().ToString(), [SignIn()]),
+                    ClaudeCodeAccount.State.Limited => ("RWAI_ProviderLimited".Translate().ToString(), [Details(), ManageUsage()]),
+                    _ => (claude.OnSubscription ? "RWAI_AccountClaudePlan".Translate(claude.AccountName).ToString() : "RWAI_AccountClaudeApiKey".Translate().ToString(),
+                        selected ? [ManageUsage()] : [Use(), ManageUsage()]),
+                };
+                break;
+        }
+        DrawRow(row, "Claude Code", text, selected, buttons);
+    }
+
+    // The setup shared with the welcome: the notice first when it is due, then Claude Code selected, its server
+    // started when it is not running, and the account asked to install and sign in, which the strip and the
+    // scheduled task pump until the Claude Code server is up.
+    public static void SetUpClaude(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime, ClaudeCodeAccount claude)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(commands);
+        ArgumentNullException.ThrowIfNull(runtime);
+        ArgumentNullException.ThrowIfNull(claude);
+        void Begin()
+        {
+            UseClaude(settings, commands, runtime);
+            claude.RequestSetup();
+        }
+        if (ProviderNotice.Needed(settings))
+        {
+            ProviderNotice.Show(ModelProvider.ClaudeCode, settings, Begin);
+            return;
+        }
+        Begin();
+    }
+
+    private static void UseClaude(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime)
+    {
+        if (settings.Provider != ModelProvider.ClaudeCode) commands.ChangeProvider(ModelProvider.ClaudeCode, "");
+        if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
     }
 
     // The saved server as last reported while it is not the one running; the live check's answer while it is.

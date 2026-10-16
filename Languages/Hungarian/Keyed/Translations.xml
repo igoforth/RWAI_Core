@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>A RimWorldAI művészeti leírásokat és a telepesek emlékeit írja meg egy nyelvi modell segítségével. Honnan származzanak a válaszai?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Futtat egy modellt a GPU-don. Semmi nem hagyja el ezt a számítógépet.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>A már kifizetett ChatGPT-csomagodat használja (Go, Plus, Pro). Legközelebb a böngésződben fogsz bejelentkezni.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>A már kifizetett Claude-előfizetésedet használja a Claude Code-on, az Anthropic saját programján keresztül. A folytatáskor telepítésre kerül; a következő lépésben a böngésződben kell majd bejelentkezned.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio vagy hasonló, itt vagy egy általad vezérelt számítógépen. A következő lépésben kell megadnod a címét.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>kb. {0} a letöltésig</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Neked ajánlott</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>Nem sikerült elérni a következőt: {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Nincs telepítve</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Hogyan kell telepíteni</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Telepítve, nincs bejelentkezve. Futtasd a claude parancsot egy terminálban, és jelentkezz be.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Telepítve van ezen a számítógépen, de a Steam homokozója nem tudja futtatni</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Telepítés magadnak</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Claude Code telepítése... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>A telepítés nem sikerült</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Telepítve, nincs bejelentkezve</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Telepítve van ezen a számítógépen, de a játék innen nem tudja használni</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Bejelentkezve a(z) {0} Claude-csomagoddal</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Bejelentkezve egy API-kulccsal; a kérések arra a fiókra lesznek kiszámlázva</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Használat</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>A Claude Code nincs telepítve</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code nem érhető el</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Claude Code telepítése</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>A Claude Code nem lett telepítve</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Az Anthropic-ról való letöltés nem fejeződött be, vagy nem egyezett az Anthropic által közzétett ellenőrző összeggel, így semmi sem került megőrzésre. Ellenőrizze a kapcsolatot, és próbálja újra; az alábbi részletek leírják, mi ment félre.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>A Claude Code nem fejezte be a bejelentkezést. Próbálj meg újra bejelentkezni; ha továbbra sem sikerül, az alábbi részletek megmutatják, mit válaszolt a Claude Code.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>A Claude Code nem használható innen</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>A játék nem tudja futtatni az ezen a számítógépre telepített Claude Code-ot; a Steam homokozója miatt elérhetetlen marad. A telepítés az ön számára opció az Anthropic programjának egy másolatát a RimWorldAI saját fájljai mellé helyezi, ahonnan a játék már eléri, és a böngészőjében csak egyszer kell bejelentkeznie hozzá.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, a RimWorldAI által telepítve</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, a saját telepítésed</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Claude Code frissítése</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>A Claude Code jelentése szerint elérted a csomagod felhasználási korlátját. A kérések a korlátozási időszak lejárta után folytatódnak.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code modell:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Az, hogy melyik Claude modell válaszol, a Claude Code által elfogadott álnevektől függ; az pedig, hogy ezek közül melyiket engedélyezi a csomagod, az Anthropic döntése. Amíg nem választasz egyet, a Claude Code saját alapértelmezett modellje válaszol.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Code alapértelmezettje</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Claude Code használatával</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI szerver online</RWAI_Online>
     <RWAI_Busy>AI szerver foglalt</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>Egy általad üzemeltetett szerver</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>a szerver, amit futtatsz</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>szerver</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Egy OpenAI chat API-t használó meglévő modellszerver címe (például llama.cpp, Ollama vagy LM Studio), amely ezen a számítógépen vagy egy másik, általad vezérelt gépen fut. Add meg http://gazdagép:port formátumban, add hozzá a kulcsot, ha a szerver kéri, majd válassz vagy írj be egy modellt. Az ellenőrzés eléri a szervert, és kilistázza annak kínálatát.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>A RimWorldAI elküldheti a kéréseit a(z) {0} címre a letöltött modell helyett. A kérések a megadott címre érkeznek; bárki is üzemelteti azt a szervert, látni fogja őket. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
 
 Ami elhagyja a számítógépedet:
@@ -103,7 +122,6 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a műtárgyak
     <RWAI_CustomCheck>Ellenőrzés</RWAI_CustomCheck>
     <RWAI_CustomChecking>Ellenőrzés...</RWAI_CustomChecking>
     <RWAI_CustomReachable>Elért szint: {0}; {1} modell felajánlva.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Nincs kész: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} kérés, {1} zseton ebben a munkamenetben</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>A szervered, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>még nincs cím</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a műalkotás
 
 {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmazkodik egy változáshoz, ismét megjeleníti ezt a figyelmeztetést, mielőtt használná a csomagodat.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>A bejelentkezés az OpenAI saját oldalát használja a böngésződben. A használatra az OpenAI Sign in with ChatGPT feltételei és a ChatGPT feltételei vonatkoznak; a használat a chatgpt.com Beállítások &gt; Használat menüpontjában látható, ahol korlátot is beállíthatsz ehhez az alkalmazáshoz, vagy lecsatlakoztathatod azt. A RimWorldAI a bejelentkezési tokent csak a számítógépen található RWAI mappában őrzi meg.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>A RimWorldAI a telepített és bejelentkezett Claude Code programot futtatja; soha nem olvassa el vagy tárolja a Claude hitelesítési adatait, és maga semmit nem küld az Anthropicnak. A használatra az Anthropic csomagodra vonatkozó feltételei (Pro és Max esetén a Fogyasztói feltételek, Team és Enterprise esetén a Kereskedelmi feltételek) és a Használati szabályzata érvényesek. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaiban leiratkozz a beszélgetéseid tanítási célú felhasználásáról. Minden kérés egy körnek számít a csomagod korlátaiból, vagy Max és Team csomagok esetén a benne foglalt havi API-keretből; az Anthropic fenntartja a jogot, hogy ezt előzetes értesítéssel módosítsa. A Claude Code-ban a /usage parancs megmutatja a korlátaidat. Ha a Claude Code ehelyett API-kulccsal van bejelentkeztetve, a kérések az adott fióknak kerülnek kiszámlázásra.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>A RimWorldAI a Claude Code-ot, az Anthropic programját pontosan úgy futtatja, ahogy azt az Anthropic közzéteszi: az Ön által telepített másolatot, vagy ha a játék nem tud ilyet futtatni, egy olyan másolatot, amelyet az Ön számára tölt le az Anthropic-tól (kb. 250 MB), és ellenőriz az Anthropic által közzétett ellenőrzőösszeg alapján. Ön az Anthropic saját oldalán jelentkezik be a böngészőjében; a RimWorldAI soha nem olvassa el és nem tárolja az Ön Claude hitelesítési adatait, és maga semmit sem küld az Anthropic-nak. Az Ön használatára az Anthropic adott csomagra vonatkozó feltételei (a Pro és Max csomagoknál a Consumer Terms, a Team és Enterprise csomagoknál a Commercial Terms) és annak Használati szabályzata (Usage Policy) vonatkoznak. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaiban leiratkozzon a beszélgetései tanítási célú felhasználásáról. Minden kérés egy-egy lépésnek számít a csomagja korlátaihoz képest, vagy a Max és Team csomagok esetében a bennük foglalt havi API-k kreditek terhére; az Anthropic fenntartja a jogot, hogy ezt előzetes értesítéssel módosítsa. A Claude Code-ban a /usage parancs megmutatja a korlátait. Ha a Claude Code Ehelyett API-kulccsal van bejelentkezve, a kérések arra a fiókra lesznek kiszámlázva.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Folytatás a ChatGPT-vel</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Indítsa el az AI szervert, majd jelentkezzen be itt.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Az AI-szerver nem fut.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a műalkotás
     <RWAI_ProviderSignOut>Kijelentkezés</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Elérted a használati korlátot</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>A ChatGPT jelenleg nem fogad kéréseket: {0}. Az emlékek várnak, és a művészeti leírások a jelenlegi állapotukban maradnak, amíg újra nem fogad.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>A bejelentkezés nem fejeződött be: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>Ez megpróbálja kijavítani a problémákat azáltal, hogy törli és újratölti az AI fájlokat.</RWAI_Reset>
     <RWAI_ResetTitle>Visszaállítod az MI futtatókörnyezetet?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Visszaállítás</RWAI_ResetConfirm>

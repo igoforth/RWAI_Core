@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>Мод RimWorldAI генерирует описания арт-объектов и воспоминания поселенцев с помощью языковой модели. Откуда должны поступать его ответы?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Запускает модель на вашем графическом процессоре. Никакие данные не покидают этот компьютер.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Использует подписку ChatGPT, которую вы уже оплатили (Go, Plus, Pro). В следующем шаге вы войдете в систему через ваш браузер.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Использует подписку Claude, которую вы уже оплачиваете, через Claude Code — собственную программу Anthropic. Она будет установлена при продолжении, после чего вам нужно будет войти через браузер.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio или аналогичные, локально или на управляемом вами компьютере. Вы введете адрес на следующем шаге.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>примерно {0} для скачивания</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Рекомендуем вам</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>Не удалось связаться с {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Не установлено</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Как установить</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Установлено, вход не выполнен. Запустите claude в терминале и выполните вход.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Установлено на этом компьютере, но песочница Steam не может это запустить</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Установить для себя</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Установка Claude Code... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Ошибка установки</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Установлено, вход не выполнен</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Установлено на этом компьютере, но игра не может использовать его отсюда</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Выполнен вход с использованием вашего плана Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Выполнен вход с помощью API-ключа; счета за запросы выставляются этой учетной записи</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Использовать</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code не установлен</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code недоступен</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Установка Claude Code</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code не был установлен</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Загрузка с Anthropic не была завершена или не совпала с контрольной суммой, опубликованной Anthropic, поэтому ничего не было сохранено. Проверьте свое подключение и попробуйте снова; подробные сведения о том, что пошло не так, приведены ниже.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code не завершил вход в систему. Попробуйте войти снова; если ошибка повторяется, подробности ниже показывают, что ответил Claude Code.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Отсюда нельзя использовать Claude Code</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>Игра не может запустить Claude Code, установленный на этом компьютере; песочница Steam блокирует доступ к нему. Установка вместо вас поместит копию программы от Anthropic рядом с собственными файлами RimWorldAI, откуда игра сможет её запустить, и вам нужно будет лишь единожды войти в систему через браузер.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, установлен RimWorldAI</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, ваша собственная установка</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Обновить Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code сообщает, что лимит использования вашего тарифного плана исчерпан. Запросы возобновятся после сброса лимита.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Модель Claude Code:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Какая именно модель Claude отвечает, определяется псевдонимами, которые принимает Claude Code; а то, какие из них доступны в вашем тарифном плане, зависит от Anthropic. Пока вы не выберете модель, отвечать будет модель по умолчанию самого Claude Code.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>По умолчанию Claude Code</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Использование Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Сервер ИИ в сети</RWAI_Online>
     <RWAI_Busy>Сервер ИИ занят</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>Запущенный вами сервер</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>сервер, который вы запускаете</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>сервер</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Адрес сервера моделей, поддерживающего OpenAI chat API (например, llama.cpp, Ollama или LM Studio), на этом компьютере или на другом под вашим управлением. Введите его в формате http://хост:порт, добавьте ключ, если сервер его требует, и выберите или введите название модели. Кнопка проверки выполняет запрос к серверу и выводит список доступных моделей.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI может отправлять свои запросы в {0} вместо скачиваемой им модели. Запросы отправляются по введенному вами адресу; тот, кто управляет этим сервером, видит их. Мод хранит адрес и ключ только на этом компьютере.
 
 Что покидает ваш компьютер:
@@ -103,7 +122,6 @@
     <RWAI_CustomCheck>Проверить</RWAI_CustomCheck>
     <RWAI_CustomChecking>Проверка...</RWAI_CustomChecking>
     <RWAI_CustomReachable>Достигнуто: {0}; предложено моделей: {1}.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Не готово: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>Запросов: {0}, токенов за эту сессию: {1}</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Ваш сервер, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>адрес еще не указан</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@
 
 {2} может изменить эти условия. Когда RimWorldAI адаптируется к изменениям, это уведомление появится снова, прежде чем продолжить использование вашего тарифного плана.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Вход выполняется через собственную страницу OpenAI в вашем браузере. На использование распространяются Условия входа через ChatGPT и Условия использования ChatGPT от OpenAI; статистику использования можно посмотреть в разделе «Настройки» &gt; «Использование» на сайте chatgpt.com, где также можно установить лимит для этого приложения или отключить его. RimWorldAI хранит токен авторизации только в папке RWAI на этом компьютере.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает программу Claude Code, которую вы установили и в которой авторизовались самостоятельно; мод никогда не считывает и не хранит ваши учетные данные Claude и ничего не отправляет в Anthropic напрямую. На ваше использование распространяются условия Anthropic для вашего тарифного плана (Пользовательские условия для Pro и Max, Коммерческие условия для Team и Enterprise) и Политика использования. Условия Anthropic позволяют отказаться от обучения моделей на ваших диалогах в настройках Claude. Каждый запрос считается как один ход в рамках лимитов вашего тарифного плана или (для планов Max и Team) в рамках включенных ежемесячных кредитов API; Anthropic оставляет за собой право изменить это с предварительным уведомлением. Команда /usage в Claude Code показывает ваши лимиты. Если авторизация в Claude Code выполнена с помощью API-ключа, оплата за запросы списывается с соответствующего аккаунта.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает Claude Code, программу от Anthropic, в точности так, как ее публикует Anthropic: копию, которую вы установили сами, или, если игра не может её запустить, копию, которую она скачивает с сайта Anthropic для вас (около 250 МБ) и проверяет по контрольной сумме, опубликованной Anthropic. Вы входите в систему на собственной странице Anthropic в вашем браузере; RimWorldAI никогда не считывает и не хранит ваши учетные данные Claude и ничего не отправляет в Anthropic напрямую. На ваше использование распространяются условия Anthropic для вашего тарифного плана (Пользовательские условия для Pro и Max, Коммерческие условия для Team и Enterprise) и ее Политика использования (Usage Policy). Условия Anthropic позволяют вам отказаться от обучения моделей на ваших диалогах в настройках Claude. Каждый запрос — это один ход в рамках лимитов вашего тарифного плана или, на планах Max и Team, ежемесячных кредитов API, включенных в них; Anthropic заявляет, что может изменить это с предварительным уведомлением. Команда /usage в Claude Code показывает ваши лимиты. Если в Claude Code выполнен вход с помощью ключа API, запросы оплачиваются с этого аккаунта.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Продолжить с ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Запустите ИИ-сервер, затем войдите в систему здесь.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Сервер ИИ не запущен.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@
     <RWAI_ProviderSignOut>Выйти</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Лимит использования достигнут</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>В данный момент ChatGPT не принимает запросы: {0}. Воспоминания ждут, а описания артов остаются без изменений, пока он снова не станет доступен.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Вход не был завершен: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>Это попытается исправить проблемы, удалив и повторно загрузив файлы ИИ.</RWAI_Reset>
     <RWAI_ResetTitle>Сбросить время выполнения ИИ?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Сброс</RWAI_ResetConfirm>

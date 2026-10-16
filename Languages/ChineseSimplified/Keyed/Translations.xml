@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAI 使用语言模型撰写艺术描述和殖民者的记忆。它的回答应该来自哪里？</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>在你的 GPU 上运行模型。没有数据会离开这台电脑。</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>使用您已付费的 ChatGPT 订阅计划（Go、Plus、Pro）。接下来您需要在浏览器中进行登录。</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>使用您已付费的 Claude 订阅方案，通过 Anthropic 的官方程序 Claude Code 进行操作。当您继续时将为您自动安装；接下来您需要在浏览器中登录。</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp、Ollama、LM Studio 或类似软件，运行在本地或您控制的计算机上。接下来您将输入其地址。</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>下载大约还需 {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>为你推荐</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>无法连接至{0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}，{1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>未安装</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>如何安装</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>已安装，未登录。请在终端中运行 claude 并登录。</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>已安装在此电脑上，但 Steam 的沙盒无法运行它</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>为你安装</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>正在安装 Claude Code... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>安装失败</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>已安装，未登录</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>已安装在此电脑上，但游戏无法从此处使用它</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>已使用您的 Claude 方案登录，{0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>已使用 API 密钥登录；费用将由该账户结算</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>使用</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>未安装 Claude Code</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>无法连接到 Claude Code</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>正在安装 Claude Code</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>未安装 Claude Code</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>从 Anthropic 下载未完成，或与 Anthropic 发布的校验和不匹配，因此未保留任何内容。请检查您的网络连接并重试；以下详细信息说明了具体问题。</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code 未完成登录。请尝试再次登录；如果持续失败，下面的详细信息显示了 Claude Code 的响应内容。</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>无法从此处使用 Claude Code</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>游戏无法运行安装在此电脑上的 Claude Code；Steam 的沙盒机制限制了访问权限。“为你安装”会在 RimWorldAI 自身的文件夹旁存放一份 Anthropic 程序副本，以便游戏可以运行它，随后你只需在浏览器中登录一次即可。</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}，已由 RimWorldAI 安装</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}，您自己的安装</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>更新 Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code 提示您的套餐已达使用上限。请求将在重置窗口开启后恢复。</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code 模型：</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>具体由哪个 Claude 模型进行回答，取决于 Claude Code 所支持的别名；而你的订阅方案允许使用其中的哪些模型，则由 Anthropic 决定。在你做出选择之前，将默认使用 Claude Code 自带的模型进行回答。</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Code 默认</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>使用 Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code，{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI 服务器在线</RWAI_Online>
     <RWAI_Busy>AI服务器繁忙</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>你运行的服务器</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>你运行的服务器</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>服务器</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>支持 OpenAI 对话 API 的模型服务器地址（例如 llama.cpp、Ollama 或 LM Studio），可以位于本机或您控制的其他计算机上。请输入格式为 http://host:port 的地址，如果服务器需要密钥请附上密钥，然后选择或输入模型。点击“检查”将连接服务器并列出其可用的模型。</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI 可以将其请求发送至 {0}，而非其下载的模型。请求将发送至您输入的地址；运行该服务器的人员将能看到这些内容。本模组仅在本机上存储该地址和密钥。
 
 离开您电脑的信息：
@@ -103,7 +122,6 @@
     <RWAI_CustomCheck>检查</RWAI_CustomCheck>
     <RWAI_CustomChecking>正在检查...</RWAI_CustomChecking>
     <RWAI_CustomReachable>已达到 {0}；已提供 {1} 个模型。</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>未准备就绪：{0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>本次会话已发送 {0} 次请求，消耗 {1} 个 Token</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>你的服务器，{0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>尚无地址</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@
 
 {2} 可能会变更这些条款。当 RimWorldAI 适应新的变更时，会在再次使用您的订阅计划前重新显示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登录将在浏览器中转至 OpenAI 的官方页面。您的使用受 OpenAI 的“通过 ChatGPT 登录条款”及 ChatGPT 条款约束；使用情况将显示在 chatgpt.com 的“设置 &gt; 使用量”下，您也可以在该处为本应用设置额度上限或断开连接。RimWorldAI 仅将登录令牌保存在此电脑的 RWAI 文件夹中。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的是您自行安装并登录的 Claude Code 程序；它绝不会读取或存储您的 Claude 凭据，其自身也不会向 Anthropic 发送任何内容。您的使用受您订阅计划对应的 Anthropic 条款（Pro 和 Max 计划适用消费者条款，Team 和 Enterprise 计划适用商业条款）及其使用政策约束。Anthropic 的条款允许您在 Claude 设置中选择不提供对话用于训练。每次请求都会消耗您计划限额中的一次对话数，或者在 Max 和 Team 计划中消耗其包含的每月 API 额度；Anthropic 表示可能会在通知后对此进行变更。在 Claude Code 中输入 /usage 可查看您的限额。如果 Claude Code 是使用 API 密钥登录的，则请求费用将计入该账户。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的 Claude Code 是 Anthropic 发布的原版程序：要么使用您亲自安装的副本，要么在游戏无法运行本地副本时，由游戏为您从 Anthropic 下载副本（约 250 MB）并根据 Anthropic 发布的校验和进行核对。您将在浏览器中通过 Anthropic 的官方页面登录；RimWorldAI 绝不会读取或存储您的 Claude 登录凭据，也不会自行向 Anthropic 发送任何内容。您的使用行为受您所处套餐对应的 Anthropic 条款（Pro 和 Max 套餐适用《消费者条款》，Team 和 Enterprise 套餐适用《商业条款》）及其《使用政策》约束。Anthropic 的条款允许您在 Claude 设置中选择退出将其用于模型训练。每次请求都会消耗您套餐限额中的一次对话额度，或者在 Max 和 Team 套餐中消耗其包含的每月 API 额度；Anthropic 表示可能会在提前通知的情况下对此进行调整。在 Claude Code 中输入 /usage 可查看您的限额。如果 Claude Code 是使用 API 密钥登录的，则请求费用将计入该账户。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 继续</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>请先启动 AI 服务器，然后在此处登录。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI 服务器未运行。</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@
     <RWAI_ProviderSignOut>退出登录</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>已达到使用限制</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT 目前无法处理请求：{0}。记忆和艺术描述将保持原样，直到它恢复响应。</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>登录未完成：{0}</RWAI_ProviderFailed>
     <RWAI_Reset>这将尝试通过删除并重新下载AI文件来解决问题。</RWAI_Reset>
     <RWAI_ResetTitle>重置 AI 运行时？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>重置</RWAI_ResetConfirm>

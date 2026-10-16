@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>يكتب RimWorldAI وصفًا للفنون وذكريات المستعمرين باستخدام نموذج لغوي. من أين ينبغي أن تأتي إجاباته؟</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>يقوم بتشغيل نموذج على وحدة معالجة الرسوميات (GPU) الخاصة بك. لا شيء يغادر هذا الكمبيوتر.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>يستخدم خطة ChatGPT التي تدفع ثمنها بالفعل (Go أو Plus أو Pro). ستسجل الدخول في متصفحك في الخطوة التالية.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>يستخدم خطة Claude التي تدفع ثمنها بالفعل، من خلال Claude Code، البرنامج الخاص بـ Anthropic. يتم تثبيته لك عند المتابعة؛ ستسجل الدخول في متصفحك بعد ذلك.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>‏llama.cpp أو Ollama أو LM Studio أو ما شابه، هنا أو على جهاز كمبيوتر تتحكم فيه. ستدخل عنوانه بعد ذلك.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>حوالي {0} للتنزيل</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>موصى به لك</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>التعذر في الوصول إلى {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}، {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>غير مثبت</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>كيفية التثبيت</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>مثبت، لكن لم يتم تسجيل الدخول. قم بتشغيل claude في موجه الأوامر (terminal) وسجل الدخول.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>مثبّت على هذا الكمبيوتر، ولكن بيئة معزول Steam لا يمكنها تشغيله</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>التثبيت لك</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>جاري تثبيت Claude Code... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>فشل التثبيت</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>مثبّت، غير مسجّل الدخول</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>مثبّتة على هذا الكمبيوتر، لكن لا يمكن للعبة استخدامها من هنا</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>تم تسجيل الدخول باستخدام خطة Claude الخاصة بك، {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>تم تسجيل الدخول باستخدام مفتاح API؛ تتم فواتير الطلبات لحساب هذا المفتاح</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>استخدام</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code غير مثبت</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>يتعذر الوصول إلى Claude Code</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>جاري تثبيت Claude Code</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>لم يتم تثبيت Claude Code</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>لم يكتمل التنزيل من Anthropic، أو لم يتطابق مع مجموع التحقق الذي تنشره Anthropic له، لذلك لم يتم الاحتفاظ بأي شيء. تحقق من اتصالك وحاول مرة أخرى؛ التفاصيل أدناه توضح ما حدث بشكل خاطئ.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>لم يكمل Claude Code عملية تسجيل الدخول. حاول تسجيل الدخول مرة أخرى؛ وإذا استمر الفشل، فإن التفاصيل أدناه توضح ما أجاب به Claude Code.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>لا يمكن استخدام Claude Code من هنا</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>لا يمكن للعبة تشغيل Claude Code المثبت على هذا الكمبيوتر؛ حيث تمنعه بيئة Steam المعزولة من الوصول إليه. يقوم الخيار "تثبيت لأجلك" بوضع نسخة من برنامج Anthropic بجانب ملفات RimWorldAI الخاصة، حيث يمكن للعبة تشغيلها، وتسجل الدخول إليها مرة واحدة في متصفحك.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>كود كلود {0}، مثبت بواسطة RimWorldAI</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>كلود كود {0}، تثبيتك الخاص</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>تحديث Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>يفيد Claude Code بأنه تم الوصول إلى حد الاستخدام لخطتك. تستأنف الطلبات عند إعادة ضبط النافذة.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>نموذج Claude Code:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>أي نموذج Claude يجيب، يتحدد وفقًا للألقاب المستعارة التي يقبلها Claude Code؛ وأي منها يسمح به اشتراكك أمر يعود لشركة Anthropic. إلى أن تختار نموذجًا، يجيب النموذج الافتراضي الخاص بـ Claude Code.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>الافتراضي لـ Claude Code</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>باستخدام Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>كود كلود، {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>الخادم الذكي على الإنترنت</RWAI_Online>
     <RWAI_Busy>خادم الذكاء الاصطناعي مشغول</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>خادم تقوم بتشغيله</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>الخادم الذي تقوم بتشغيله</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>خادم</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>عنوان خادم الطراز الذي يدعم واجهة برمجة تطبيقات الدردشة لـ OpenAI، مثل llama.cpp أو Ollama أو LM Studio، على هذا الكمبيوتر أو على كمبيوتر آخر تتحكم فيه. أدخله بالشكل http://host:port، وأضف المفتاح إذا طلب الخادم ذلك، واختر الطراز أو اكتبه. يُتحقق</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>يمكن لـ RimWorldAI إرسال طلباته إلى {0} بدلاً من النموذج الذي يقوم بتنزيله. تذهب الطلبات إلى العنوان الذي تدخله؛ وأي شخص يدير ذلك الخادم سيرى تلك الطلبات. يقوم التعديل بتخزين العنوان والمفتاح فقط على هذا الكمبيوتر.
 
 ما يغادر جهاز الكمبيوتر الخاص بك:
@@ -103,7 +122,6 @@
     <RWAI_CustomCheck>فحص</RWAI_CustomCheck>
     <RWAI_CustomChecking>جاري التحقق...</RWAI_CustomChecking>
     <RWAI_CustomReachable>تم الوصول إلى {0}؛ تم تقديم {1} نماذج.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>غير جاهز: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} من الطلبات، {1} من الرموز في هذه الجلسة</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>خادمك، {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>لا يوجد عنوان بعد</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@
 
 يمكن لـ {2} تغيير هذه الشروط. عندما يتكيف RimWorldAI مع أي تغيير، فإنه يعرض هذا الإشعار مرة أخرى قبل استخدام خطتك.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>تستعين عملية تسجيل الدخول بصفحة OpenAI الخاصة في متصفحك. يرجع استخدامك لشروط تسجيل الدخول عبر ChatGPT وشروط ChatGPT الخاضعة لـ OpenAI؛ وتظهر نسبة الاستخدام ضمن الإعدادات &gt; الاستخدام على chatgpt.com، حيث يمكنك أيضًا وضع حد أقصى لهذا التطبيق أو فصله. يحتفظ RimWorldAI برمز تسجيل الدخول فقط في مجلد RWAI على هذا الكمبيوتر.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل برنامج Claude Code الذي قمت بتثبيته وتسجيل الدخول إليه بنفسك؛ وهو لا يقرأ أو يخزن أبدًا بيانات اعتماد Claude الخاصة بك ولا يررسل أي شيء إلى Anthropic نفسه. يتم تغطية استخدامك بشروط Anthropic الخاصة بخطتك (الشروط الاستهلاكية في Pro وMax، والشروط التجارية في Team وEnterprise) وسياسة الاستخدام الخاصة بها. تسمح لك شروط Anthropic بإلغاء الاشتراك في التدريب على محادثاتك في إعدادات Claude الخاصة بك. كل طلب عبارة عن دورة واحدة مقابل حدود خطتك أو، في خطط Max وTeam، رصيد API الشهري الذي تتضمنه؛ تقول Anthropic إنها قد تغير هذا بإشعار. يعرض /usage في Claude Code حدودك. إذا تم تسجيل الدخول إلى Claude Code باستخدام مفتاح API بدلاً من ذلك، فيتم تجميع الطلبات إلى هذا الحساب.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل Claude Code، وهو برنامج من شركة Anthropic، تمامًا كما تنشره Anthropic: إما النسخة التي قمت بتثبيتها بنفسك، أو عندما لا يتمكن اللعبة من تشغيل إحداها، نسخة يقوم بتنزيلها من Anthropic لأجلك (حوالي 250 ميغابايت) ويفحصها مقارنة بالمجموع الفحصي (checksum) الذي تنشره Anthropic. تقوم بتسجيل الدخول في صفحة Anthropic الخاصة في متصفحك؛ ولا يقرأ RimWorldAI أو يخزن بيانات اعتماد Claude الخاصة بك مطلقًا ولا يرسل أي شيء إلى Anthropic بنفسه. يخضع استخدامك لشروط Anthropic الخاصة بخطتك (الشروط الاستهلاكية في Pro وMax، والشروط التجارية في Team وEnterprise) وسياسة الاستخدام الخاصة بها. تتيح لك شروط Anthropic إلغاء الاشتراك من تدريب النموذج على محادثاتك في إعدادات Claude الخاصة بك. كل طلب يمثل دورة واحدة مقابل حدود خطتك، أو في خطط Max وTeam، رصيد API الشهري المضمن فيها؛ وتقول Anthropic إنها قد تغير هذا بإخطار سابق. يعرض الأمر /usage في Claude Code حدودك. إذا تم تسجيل الدخول إلى Claude Code باستخدام مفتاح API بدلاً من ذلك، فسيتم احتساب الطلبات على ذلك الحساب.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>المتابعة باستخدام ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>قم بتشغيل خادم الذكاء الاصطناعي، ثم قم بتسجيل الدخول هنا.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>خادم الذكاء الاصطناعي لا يعمل.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@
     <RWAI_ProviderSignOut>تسجيل الخروج</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>تم الوصول إلى حد الاستخدام</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>لا يستقبل ChatGPT الطلبات حالياً: {0}. ستنتظر الذكريات، وستبقى أوصاف الفن كما هي، حتى يعود للعمل.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>لم تكتمل عملية تسجيل الدخول: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>سيحاول ذلك إصلاح المشكلات عن طريق حذف ملفات الذكاء الاصطناعي وإعادة تنزيلها.</RWAI_Reset>
     <RWAI_ResetTitle>هل تريد إعادة ضبط وقت تشغيل الذكاء الاصطناعي؟</RWAI_ResetTitle>
     <RWAI_ResetConfirm>إعادة ضبط</RWAI_ResetConfirm>

@@ -14,6 +14,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private const float ButtonHeight = 30f;
     private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
     private readonly ChatGptAccount account = AICoreMod.ChatGptAccount ?? new(() => AICoreMod.Server?.Transport);
+    private readonly ClaudeCodeAccount claude = AICoreMod.ClaudeCodeAccount ?? new(() => AICoreMod.Server?.Transport);
     private readonly CustomServerSetup setup = AICoreMod.CustomServerSetup ?? new(() => AICoreMod.Server?.Transport);
     // What the key field shows: one mark per typed character; the key itself stays in the setup
     private string keyMask = "";
@@ -48,6 +49,12 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             var known = AICoreMod.ChatGptAccount;
             var who = known is { SignedIn: true } ? known.AccountName : "RWAI_ProviderNotSignedIn".Translate().ToString();
             return "RWAI_RuntimeStatusChatGpt".Translate(who);
+        }
+        if (settings.Provider == ModelProvider.ClaudeCode)
+        {
+            var known = AICoreMod.ClaudeCodeAccount;
+            var who = known is { SignedIn: true } ? known.AccountName : "RWAI_ProviderNotSignedIn".Translate().ToString();
+            return "RWAI_RuntimeStatusClaude".Translate(who);
         }
         if (settings.Provider == ModelProvider.CustomServer)
         {
@@ -116,6 +123,10 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         {
             DrawCustom(listing);
         }
+        else if (settings.Provider == ModelProvider.ClaudeCode)
+        {
+            DrawClaude(listing);
+        }
         else
         {
             DrawChatGpt(listing);
@@ -140,6 +151,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     {
         files = null;
         account.Forget();
+        claude.Forget();
         setup.Forget();
         keyMask = "";
     }
@@ -182,9 +194,56 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             return;
         }
         if (account.Live is not { } live) return;
-        DrawModelPicker(listing, live);
+        DrawModelPicker(listing, ModelProvider.ChatGpt, "RWAI_ProviderModel".Translate(), "RWAI_ProviderModelInfo".Translate(),
+            DefaultModelLabel(live, account.Models), account.Models, account.RefreshModels);
+        UsageLines(listing, "RWAI_ProviderUsingPlan".Translate(), live);
+    }
+
+    // Claude Code's settings: which copy answers, and for the copy installed here its update and sign-out (Claude
+    // Code's own claude auth logout; the player's own install is signed out in Claude Code itself), then the model
+    // alias picker and the usage line while the Claude Code server is up. Installing and signing in are the accounts
+    // strip's; while the program is not ready the block only says so.
+    private void DrawClaude(Listing_Standard listing)
+    {
+        listing.Gap(4f);
+        if (claude.Installed && claude.Version.Length > 0)
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+            _ = listing.Label((claude.Managed ? "RWAI_ClaudeManagedCopy" : "RWAI_ClaudeOwnCopy").Translate(claude.Version));
+            GUI.color = Color.white;
+            if (claude.Managed && !claude.Busy)
+            {
+                var actions = new List<ButtonSpec> { new("RWAI_ClaudeUpdate".Translate(), claude.RequestUpdate) };
+                if (claude.SignedIn) actions.Add(new ButtonSpec("RWAI_ProviderSignOut".Translate(), claude.RequestSignOut));
+                Buttons(listing, actions);
+            }
+        }
+        if (claude.Current is not (ClaudeCodeAccount.State.SignedIn or ClaudeCodeAccount.State.Limited))
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+            _ = listing.Label(claude.Current switch
+            {
+                ClaudeCodeAccount.State.NotSignedIn => "RWAI_AccountInstalledNotSignedIn".Translate(),
+                ClaudeCodeAccount.State.OutsideSandbox => "RWAI_AccountOutsideSandbox".Translate(),
+                _ => "RWAI_AccountNotInstalled".Translate(),
+            });
+            GUI.color = Color.white;
+            return;
+        }
+        if (claude.Live is not { } live) return;
+        var models = claude.Models;
+        string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
+        var shown = settings.ProviderModel.Length > 0 ? Name(settings.ProviderModel)
+            : live.Model.Length > 0 ? "RWAI_ProviderModelDefault".Translate(Name(live.Model)).ToString()
+            : "RWAI_ProviderModelCliDefault".Translate().ToString();
+        DrawModelPicker(listing, ModelProvider.ClaudeCode, "RWAI_ProviderModelClaude".Translate(), "RWAI_ProviderModelClaudeInfo".Translate(), shown, models, claude.RefreshModels);
+        UsageLines(listing, "RWAI_ProviderUsingClaude".Translate(), live);
+    }
+
+    private static void UsageLines(Listing_Standard listing, string plan, ProviderStatusWire live)
+    {
         GUI.color = ColoredText.SubtleGrayColor;
-        _ = listing.Label("RWAI_ProviderUsingPlan".Translate() + " · " + "RWAI_ProviderUsage".Translate(live.Requests, live.TokensIn + live.TokensOut));
+        _ = listing.Label(plan + " · " + "RWAI_ProviderUsage".Translate(live.Requests, live.TokensIn + live.TokensOut));
         GUI.color = Color.white;
         if (!string.Equals(live.Limit, "ok", StringComparison.Ordinal))
         {
@@ -194,19 +253,17 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         }
     }
 
-    private void DrawModelPicker(Listing_Standard listing, ProviderStatusWire status)
+    // The picker row for a hosted provider's model: the list is fetched on the first click when it is not known yet.
+    private void DrawModelPicker(Listing_Standard listing, ModelProvider provider, string label, string info, string shown, IReadOnlyList<ProviderModelWire>? models, Action refresh)
     {
-        var label = "RWAI_ProviderModel".Translate();
-        var models = account.Models;
-        var shown = DefaultModelLabel(status, models);
-        if (!PickerRow(listing, label, shown, "RWAI_ProviderModelInfo".Translate())) return;
+        if (!PickerRow(listing, label, shown, info)) return;
         if (models is null || models.Count == 0)
         {
-            account.RefreshModels();
+            refresh();
             return;
         }
         var options = models
-            .Select(model => new FloatMenuOption(model.DisplayName, () => commands.ChangeProvider(ModelProvider.ChatGpt, model.Slug)))
+            .Select(model => new FloatMenuOption(model.DisplayName, () => commands.ChangeProvider(provider, model.Slug)))
             .ToList();
         Find.WindowStack.Add(new FloatMenu(options));
     }

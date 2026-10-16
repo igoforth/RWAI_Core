@@ -42,9 +42,11 @@ public sealed class FirstRunChoices
     public ModelProvider Recommended => RecommendedFor(AvailableTiers);
 
     // What choosing a provider downloads, as the catalog estimates it: the runtime files, plus the chosen tier's
-    // model for this computer. Nothing is asked of any server before the player presses Continue, so this is an
+    // model for this computer or Claude Code's release (installed only when no copy runs, which the welcome cannot
+    // know before the server is up). Nothing is asked of any server before the player presses Continue, so this is an
     // estimate shown as one (DownloadSize.Estimate); the real sizes come with the download itself.
-    public long DownloadBytes(ModelProvider provider) => RuntimeCatalog.DownloadBytes(provider == ModelProvider.Local ? ModelSize : null);
+    public long DownloadBytes(ModelProvider provider) =>
+        RuntimeCatalog.DownloadBytes(provider == ModelProvider.Local ? ModelSize : null) + (provider == ModelProvider.ClaudeCode ? RuntimeCatalog.ClaudeCodeExpectedBytes : 0L);
 
     public FirstRunResult Enable() => new(true, AutoUpdate, Provider, ModelSize);
 
@@ -233,6 +235,7 @@ public sealed class Welcome : Notice
     private static string Description(ModelProvider provider) => provider switch
     {
         ModelProvider.ChatGpt => "RWAI_WelcomeChatGpt".Translate(),
+        ModelProvider.ClaudeCode => "RWAI_WelcomeClaude".Translate(),
         ModelProvider.CustomServer => "RWAI_WelcomeCustom".Translate(),
         _ => "RWAI_WelcomeLocal".Translate(),
     };
@@ -250,6 +253,12 @@ public sealed class Welcome : Notice
                 // the same path the accounts strip runs: the notice once per version, then the sign-in waits for the server
                 if (ProviderNotice.Needed(settings)) ProviderNotice.Show(ModelProvider.ChatGpt, settings, account.RequestSignIn);
                 else account.RequestSignIn();
+                break;
+            case ModelProvider.ClaudeCode when AICoreMod.ClaudeCodeAccount is { } claude:
+                // the strip's path: the notice once per version, then the install (when no copy runs) and the sign-in
+                // wait for the Claude Code server
+                if (ProviderNotice.Needed(settings)) ProviderNotice.Show(ModelProvider.ClaudeCode, settings, claude.RequestSetup);
+                else claude.RequestSetup();
                 break;
             case ModelProvider.CustomServer:
                 AICoreMod.OpenRuntimeCard();

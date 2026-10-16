@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAI, sanat betimlemelerini ve koloni sakinlerinin anılarını bir dil modeliyle yazar. Cevapları nereden alınsın?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Bilgisayarınızın GPU'sunda bir model çalıştırır. Hiçbir veri bu bilgisayardan dışarı çıkmaz.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Hâlihazırda ödediğiniz ChatGPT planını kullanır (Go, Plus, Pro). Bir sonraki adımda tarayıcınızda oturum açacaksınız.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Anthropic'nin kendi programı olan Claude Code aracılığıyla, zaten ödemesini yaptığınız Claude planını kullanır. Devam ettiğinizde sizin için yüklenir; bir sonraki adımda tarayıcınızda oturum açacaksınız.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio veya benzeri, burada veya kontrol ettiğiniz bir bilgisayarda. Bir sonraki adımda adresini gireceksiniz.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>indirmek için yaklaşık {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Sizin için önerilenler</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>{0} konumuna ulaşılamadı</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Yüklü değil</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Nasıl kurulur</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Yüklendi, oturum açılmadı. Bir terminalde claude çalıştırın ve oturum açın.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Bu bilgisayarda yüklü, ancak Steam'in korumalı alanı (sandbox) bunu çalıştıramıyor</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Senin için kur</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Claude Code yükleniyor... %{0}</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Yükleme başarısız oldu</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Yüklendi, oturum açılmadı</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Bu bilgisayarda yüklü, ancak oyun buradan kullanamıyor</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claude planınız olan {0} ile oturum açıldı</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Bir API anahtarıyla oturum açıldı; istekler bu hesaba faturalandırılır</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Kullan</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code yüklü değil</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code'a ulaşılamıyor</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Claude Code Yükleniyor</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code yüklenmedi</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Anthropic indirmesi tamamlanmadı veya Anthropic'in bunun için yayınladığı denetimtoplamı ile eşleşmedi, bu nedenle hiçbir şey saklanmadı. Bağlantınızı kontrol edip tekrar deneyin; aşağıdaki ayrıntılar neyin yanlış gittiğini açıklamaktadır.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code oturum açma işlemini tamamlamadı. Tekrar oturum açmayı deneyin; sorun devam ederse aşağıdaki ayrıntılar Claude Code'un ne yanıt verdiğini açıklar.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Code buradan kullanılamaz</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>Oyun bu bilgisayarda yüklü olan Claude Code'u çalıştıramıyor; Steam'in korumalı alanı erişimi engelliyor. Sizin için yükleme işlemi, Anthropic'in programının bir kopyasını oyundan çalıştırılabileceği RimWorldAI'ın kendi dosyalarının yanına koyar ve tarayıcınızdan bir kez oturum açarsınız.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, RimWorldAI tarafından yüklendi</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, kendi kurulumunuz</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Claude Code'u Güncelle</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code, planınızın kullanım sınırına ulaşıldığını bildiriyor. İstekler, süre sıfırlandığında yeniden başlayacak.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code modeli:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Claude Code'un kabul ettiği takma adlara göre yanıtı hangi Claude modelinin vereceği belirlenir; planınızın bunlardan hangilerine izin verdiği Anthropic'e bağlıdır. Siz bir tane seçene kadar Claude Code'un kendi varsayılan modeli yanıt verir.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Code varsayılanı</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Claude Code Kullanarak</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online>
     <RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>Yönettiginiz bir sunucu</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>çalıştırdığınız sunucu</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>sunucu</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Bu bilgisayarda veya kontrol ettiğiniz başka bir bilgisayarda llama.cpp, Ollama veya LM Studio gibi OpenAI sohbet API'sini konuşan bir model sunucusunun adresi. http://sunucu:port şeklinde girin, sunucu istiyorsa anahtarı ekleyin ve modeli seçin veya yazın. Kontrol et, sunucuya ulaşır ve sunduklarını listeler.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI, isteklerini indirdiği model yerine {0} adresine gönderebilir. İstekler girdiğiniz adrese gider; bu sunucuyu işleten kişi bunları görür. Mod, adresi ve anahtarı yalnızca bu bilgisayarda saklar.
 
 Bilgisayarınızdan ayrılanlar:
@@ -103,7 +122,6 @@ Anılar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları açt�
     <RWAI_CustomCheck>Kontrol Et</RWAI_CustomCheck>
     <RWAI_CustomChecking>Kontrol ediliyor...</RWAI_CustomChecking>
     <RWAI_CustomReachable>{0} seviyesine ulaşıldı; {1} model sunuldu.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Hazır değil: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>Bu oturumda {0} istek, {1} simge</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Sunucun, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>henüz adres yok</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@ Hafızalar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları a�
 
 {2} bu şartları değiştirebilir. RimWorldAI bir değişikliğe uyum sağladığında, planınızı kullanmadan önce bu bildirimi tekrar gösterir.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Oturum açma işlemi, tarayıcınızda OpenAI'ın kendi sayfasını kullanır. Kullanımınız OpenAI'ın ChatGPT ile Oturum Açma Şartları ve ChatGPT şartlarına tabidir; kullanım chatgpt.com adresinde Ayarlar &gt; Kullanım altında görünür, burada ayrıca bu uygulama için bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. RimWorldAI, oturum açma belirtecini yalnızca bu bilgisayardaki RWAI klasöründe tutar.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI, kurduğunuz ve bizzat giriş yaptığınız Claude Code programını çalıştırır; Claude kimlik bilgilerinizi asla okumaz veya saklamaz ve Anthropic'in kendisine hiçbir şey göndermez. Kullanımınız, planınız için geçerli olan Anthropic şartlarına (Pro ve Max'te Tüketici Şartları, Team ve Enterprise'da Ticari Şartlar) ve Kullanım Politikasına tabidir. Anthropic'in şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza olanak tanır. Her istek, planınızın limitlerine karşı bir hak veya Max ve Team planlarında dahil edilen aylık API kredilerini harcar; Anthropic bunu bildirimde bulunarak değiştirebileceğini belirtmektedir. Claude Code'daki /usage komutu limitlerinizi gösterir. Claude Code'a bunun yerine bir API anahtarı ile giriş yapılmışsa, istekler o hesaba faturalandırılır.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI, Anthropic'nin Claude Code programını tam olarak Anthropic'in yayınladığı şekilde çalıştırır: Kendinizin yüklediği kopyayı veya oyun bir tane çalıştıramadığında sizin için Anthropic'ten indirdiği (yaklaşık 250 MB) ve Anthropic'in yayınladığı denetim toplamıyla (checksum) doğruladığı kopyayı kullanır. Tarayıcınızda Anthropic'in kendi sayfasından giriş yaparsınız; RimWorldAI asla Claude kimlik bilgilerinizi okumaz veya saklamaz ve Anthropic'in kendisine doğrudan hiçbir şey göndermez. Kullanımınız, planınıza ait Anthropic şartları (Pro ve Max'te Tüketici Şartları, Team ve Enterprise'da Ticari Şartlar) ile Kullanım Politikası kapsamındadır. Anthropic'in şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza izin verir. Her istek, planınızın sınırlarına veya Max ve Team planlarında dahil edilen aylık API kredilerine karşı bir tur sayılır; Anthropic bunu bildirimde bulunarak değiştirebileceğini belirtmektedir. Claude Code içindeki /usage komutu sınırlarınızı gösterir. Claude Code'a bunun yerine bir API anahtarı ile giriş yapılmışsa, istekler o hesaba faturalandırılır.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPT ile devam et</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Yapay zeka sunucusunu başlatın, ardından buradan giriş yapın.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Yapay zeka sunucusu çalışmıyor.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@ Hafızalar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları a�
     <RWAI_ProviderSignOut>Oturumu kapat</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Kullanım sınırına ulaşıldı</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT şu anda istek almıyor: {0}. Anılar bekletilir ve sanat tasvirleri o tekrar çalışana kadar olduğu gibi kalır.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Oturum açma tamamlanmadı: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>Bu, sorunları çözmek için AI dosyalarını silip yeniden indirerek deneme yapacak.</RWAI_Reset>
     <RWAI_ResetTitle>Yapay zeka çalışma zamanı sıfırlansın mı?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Sıfırla</RWAI_ResetConfirm>

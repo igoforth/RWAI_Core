@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAI schreibt Kunstbeschreibungen und Erinnerungen von Kolonisten mit einem Sprachmodell. Woher sollten dessen Antworten kommen?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Führt ein Modell auf deiner GPU aus. Nichts verlässt diesen Computer.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Nutzt das ChatGPT-Abonnement, für das du bereits bezahlst (Go, Plus, Pro). Du wirst dich als Nächstes in deinem Browser anmelden.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Nutzt den Claude-Tarif, den du bereits bezahlst, über Claude Code, Anthropics eigenes Programm. Wird für dich installiert, wenn du fortfährst; als Nächstes meldest du dich in deinem Browser an.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio oder ähnlich, hier oder auf einem von Ihnen gesteuerten Computer. Sie geben als Nächstes die Adresse ein.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>ungefähr {0} zum Herunterladen</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Für dich empfohlen</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>{0} konnte nicht erreicht werden</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Nicht installiert</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Wie zu installieren</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Installiert, nicht angemeldet. Führe „claude“ in einem Terminal aus und melde dich an.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Auf diesem Computer installiert, aber Steams Sandbox kann es nicht ausführen</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Für dich installieren</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Claude Code wird installiert... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Installation fehlgeschlagen</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Installiert, nicht angemeldet</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Auf diesem Computer installiert, aber das Spiel kann es von hier aus nicht verwenden</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Angemeldet mit deinem Claude-Abonnement, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Mit einem API-Schlüssel angemeldet; Anfragen werden diesem Konto in Rechnung gestellt</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Benutzen</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code ist nicht installiert</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code nicht erreichbar</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Claude Code wird installiert</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code wurde nicht installiert</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Der Download von Anthropic wurde nicht abgeschlossen oder stimmte nicht mit der von Anthropic veröffentlichten Prüfsumme überein, daher wurde nichts gespeichert. Überprüfe deine Verbindung und versuche es erneut. Die Details unten geben an, was schiefgelaufen ist.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code hat die Anmeldung nicht abgeschlossen. Versuchen Sie erneut, sich anzumelden. Wenn es weiterhin fehlschlägt, enthalten die folgenden Details die Antwort von Claude Code.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Code kann von hier aus nicht verwendet werden</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>Das Spiel kann das auf diesem Computer installierte Claude Code nicht ausführen; die Sandbox von Steam hält es außer Reichweite. „Für dich installieren“ legt eine Kopie des Programms von Anthropic neben den eigenen Dateien von RimWorldAI ab, wo das Spiel es ausführen kann, und du meldest dich einmalig in deinem Browser darin an.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, installiert von RimWorldAI</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, deine eigene Installation</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Claude Code aktualisieren</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code meldet, dass das Nutzungslimit Ihres Tarifs erreicht ist. Anfragen werden fortgesetzt, sobald das Zeitfenster zurückgesetzt wird.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code Modell:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Welches Claude-Modell antwortet, bestimmt sich nach den Aliasen, die Claude Code akzeptiert; welche davon Ihr Tarif zulässt, liegt bei Anthropic. Bis Sie eines auswählen, antwortet das eigene Standardmodell von Claude Code.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Codes Standard</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Claude Code verwenden</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>KI-Server Online</RWAI_Online>
     <RWAI_Busy>KI-Server beschäftigt</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>Ein Server, den Sie betreiben</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>der Server, den du betreibst</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>Server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Die Adresse eines Modellservers, der die OpenAI-Chat-API unterstützt (wie llama.cpp, Ollama oder LM Studio), auf diesem Computer oder einem anderen unter Ihrer Kontrolle. Geben Sie sie als http://host:port ein, fügen Sie den Schlüssel hinzu, falls der Server einen erfordert, und wählen oder tippen Sie das Modell. „Prüfen“ kontaktiert den Server und listet dessen Angebote auf.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das heruntergeladene Modell. Die Anfragen werden an die von Ihnen eingegebene Adresse gesendet; wer auch immer diesen Server betreibt, kann sie sehen. Die Mod speichert die Adresse und den Schlüssel nur auf diesem Computer.
 
 Was Ihren Computer verlässt:
@@ -103,7 +122,6 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird b
     <RWAI_CustomCheck>Prüfen</RWAI_CustomCheck>
     <RWAI_CustomChecking>Prüfen...</RWAI_CustomChecking>
     <RWAI_CustomReachable>{0} erreicht; {1} Modelle angeboten.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Nicht bereit: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} Anfragen, {1} Tokens in dieser Sitzung</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Dein Server, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>Noch keine Adresse</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird b
 
 {2} kann diese Bedingungen ändern. Wenn sich RimWorldAI an eine Änderung anpasst, wird dieser Hinweis erneut angezeigt, bevor Ihr Tarif genutzt wird.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Die Anmeldung erfolgt über die eigene Seite von OpenAI in Ihrem Browser. Ihre Nutzung unterliegt den Nutzungsbedingungen für "Mit ChatGPT anmelden" von OpenAI sowie den ChatGPT-Bedingungen. Die Nutzung wird unter Einstellungen &gt; Nutzung auf chatgpt.com angezeigt, wo Sie auch ein Limit für diese App festlegen oder sie trennen können. RimWorldAI speichert das Anmeldetoken nur im RWAI-Ordner auf diesem Computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI führt das Claude Code-Programm aus, das Sie selbst installiert und bei dem Sie sich angemeldet haben; es liest oder speichert Ihre Claude-Anmeldedaten niemals und sendet selbst nichts an Anthropic. Ihre Nutzung unterliegt den Bestimmungen von Anthropic für Ihren Tarif (den Verbraucherbestimmungen bei Pro und Max, den kommerziellen Bestimmungen bei Team und Enterprise) sowie den Nutzungsrichtlinien. Die Bestimmungen von Anthropic erlauben es Ihnen, dem Training mit Ihren Unterhaltungen in Ihren Claude-Einstellungen zu widersprechen. Jede Anfrage entspricht einem Zug im Rahmen der Limits Ihres Tarifs oder – bei den Tarifen Max und Team – den darin enthaltenen monatlichen API-Guthaben; Anthropic gibt an, dies mit Vorankündigung ändern zu können. /usage in Claude Code zeigt Ihre Limits an. Wenn Claude Code Stattdessen mit einem API-Schlüssel angemeldet ist, werden Anfragen diesem Konto in Rechnung gestellt.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI führt Claude Code, das Programm von Anthropic, genau so aus, wie Anthropic es veröffentlicht: entweder die Kopie, die Sie selbst installiert haben, oder, falls das Spiel keine ausführen kann, eine Kopie, die es für Sie von Anthropic herunterlädt (ca. 250 MB) und gegen die von Anthropic veröffentlichte Prüfsumme abgleicht. Sie melden sich auf der eigenen Seite von Anthropic in Ihrem Browser an; RimWorldAI liest oder speichert niemals Ihre Claude-Anmeldedaten und sendet selbst nichts an Anthropic. Ihre Nutzung unterliegt den Bedingungen von Anthropic für Ihren Tarif (den Nutzungsbedingungen für Verbraucher bei Pro und Max, den kommerziellen Bedingungen bei Team und Enterprise) sowie den Richtlinien für die angemessene Nutzung. Die Bedingungen von Anthropic ermöglichen es Ihnen, das Training mit Ihren Unterhaltungen in Ihren Claude-Einstellungen zu deaktivieren. Jede Anfrage entspricht einem Durchgang im Rahmen der Limits Ihres Tarifs oder – bei Max- und Team-Tarifen – den darin enthaltenen monatlichen API-Guthaben; Anthropic gibt an, dass dies mit vorheriger Ankündigung geändert werden kann. /usage in Claude Code zeigt Ihre Limits an. Wenn Claude Code stattdessen mit einem API-Schlüssel angemeldet ist, werden die Anfragen diesem Konto in Rechnung gestellt.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Mit ChatGPT fortfahren</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Starte den KI-Server und melde dich dann hier an.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Der KI-Server läuft nicht.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird b
     <RWAI_ProviderSignOut>Abmelden</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Nutzungslimit erreicht</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT nimmt derzeit keine Anfragen entgegen: {0}. Erinnerungen müssen warten und Kunstbeschreibungen bleiben unverändert, bis es wieder funktioniert.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Anmeldung nicht abgeschlossen: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>Dabei wird versucht, Probleme zu beheben, indem die AI-Dateien gelöscht und erneut heruntergeladen werden.</RWAI_Reset>
     <RWAI_ResetTitle>KI-Laufzeit zurücksetzen?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Zurücksetzen</RWAI_ResetConfirm>

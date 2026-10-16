@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAI kirjutab keelemudeliga kunstikirjeldusi ja asunike mälestusi. Kust peaksid selle vastused tulema?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Käivitab mudeli sinu graafikakaardil (GPU). Miski ei lahkugi sellest arvutist.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Kasutab ChatGPT paketti, mille eest te juba maksate (Go, Plus, Pro). Järgmisena logite sisse oma veebibrauseris.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Kasutab Claude'i paketti, mille eest te juba maksate, Claude Code'i ehk Anthropici enda programmi kaudu. Paigaldatakse teie jaoks, kui jätkate; järgmiseks logite sisse oma veebibrauseris.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio või sarnane, siin või sinu juhitavas arvutis. Sisestad selle aadressi järgmisena.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>allalaadimiseks umbes {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Sulle soovitatud</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>Kohta {0} ei jõutud</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Pole installitud</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Kuidas installida</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Paigaldatud, pole sisse logitud. Käivita claude terminalis ja logi sisse.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Sellesse arvutisse installitud, kuid Steami liivakast ei saa seda käivitada</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Paigalda endale</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Claude Code'i installimine... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Paigaldamine ebaõnnestus</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Paigaldatud, pole sisse logitud</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Sellesse arvutisse installitud, kuid mäng ei saa seda siit kasutada</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Sisse logitud sinu Claude paketiga, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Sisse logitud API võtmega; päringute eest esitatakse arve sellele kontole</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Kasuta</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code pole installed</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code ei ole kättesaadav</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Claude Code'i installimine</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code'i ei installitud</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Allalaadimine Anthropicust ei lõppenud või ei kattunud Anthropicu avaldatud kontrollsummaga, seega midagi ei salvestatud. Kontrolli oma ühendust ja proovi uuesti; allpool olevad üksikasjad selgitavad, mis läks valesti.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code ei viinud sisselogimist lõpule. Proovi uuesti sisse logida; kui see nurjub korduvalt, leiad altpoolt lisateavet Claude Code'i vastuse kohta.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Code'i ei saa siit kasutada</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>Mäng ei saa sellesse arvutisse installitud Claude Code'i käivitada; Steami liivakast hoiab seda kättesaamatus kohas. Valik "Installi sinu jaoks" paneb Anthropici programmi koopia otse RimWorldAI enda failide kõrvale, kus mäng saab seda käivitada, ning sa pead vaid korra oma veebibrauseris sisse logima.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, paigaldatud RimWorldAI poolt</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, sinu enda installatsioon</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Uuenda Claude Code'i</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code teatab, et sinu paketikasutuse limiit on täis. Päringuid saab uuesti teha pärast akna taastumist.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code mudel:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Milline Claude'i mudel vastab, seda määravad Claude Code'i poolt aktsepteeritavad pseudonüümid; milliseid neist sinu pakett lubab, sõltub Anthropicit. Kuni sa pole mudelit valinud, vastab Claude Code'i enda vaikimisi mudel.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Code'i vaikeväärtus</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Claude Code'i kasutamine</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
     <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>Server, mida sa käivitad</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>server, mida käitad</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Mudeliserveri aadress selles või mõnes teises sinu juhitavas arvutis, mis toetab OpenAI vestluse API-t (nt llama.cpp, Ollama või LM Studio). Sesta see kujul http://host:port, lisa võti, kui server seda nõuab, ning vali või sisesta mudel. Kontrollimine võtab serveriga ühendust ja kuvab selle pakkumised.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte mudelile, mille ta allalaadib. Päringud saadetakse teie sisestatud aadressile; igaüks, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
 
 Teie arvutist väljub:
@@ -103,7 +122,6 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse s
     <RWAI_CustomCheck>Kontrolli</RWAI_CustomCheck>
     <RWAI_CustomChecking>Kontrollimine...</RWAI_CustomChecking>
     <RWAI_CustomReachable>Jõutud kohani {0}; pakutakse {1} mudelit.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Pole valmis: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} päringut, selle sessiooni jooksul {1} žetooni</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Sinu server, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>aadress puudub veel</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse s
 
 {2} võib neid tingimusi muuta. Kui RimWorldAI kohandub muudatusega, kuvatakse see teade enne sinu paketi kasutamist uuesti.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Sisselogimiseks kasutatakse OpenAI enda lehte sinu brauseris. Sinu kasutusele kehtivad OpenAI teenuse Sign in with ChatGPT tingimused ja ChatGPT tingimused; kasutus kuvatakse veebilehel chatgpt.com jaotises Settings &gt; Usage, kus saad määrata sellele rakendusele limiidi või ühenduse katkestada. RimWorldAI säilitab sisselogimismärki ainult selle arvuti RWAI kaustas.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI käitab Claude Code'i programmi, mille ise installisid ja kuhu sisse logisid; see ei loe ega salvesta kunagi sinu Claude'i mandaate ega saada ise Anthropicule midagi. Sinu kasutusele kehtivad sinu paketile vastavad Anthropici tingimused (erakliendi tingimused Pro ja Max pakettidel, ärikliendi tingimused Team ja Enterprise pakettidel) ning selle kasutustingimused. Anthropici tingimused võimaldavad sul oma Claude'i seadetes vestluste andmetega treenimisest loobuda. Iga päring on üks samm sinu paketi limiitide vastu või Max ja Team pakettide puhul sisalduvate igakuiste API krediitide arvelt; Anthropic teatab, et võib seda ette teatamisega muuta. Claude Code'i käsk /usage kuvab sinu limiidid. Kui Claude Code'i on sisse logitud selle asemel API-võtmega, esitatakse päringute eest arve sellele kontole.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI käitab Anthropicu programmi Claude Code täpselt nii, nagu Anthropic selle avaldab: kas sinu enda installitud koopia või, kui mäng ei saa seda käivitada, koopia, mille see laadib sinu eest alla Anthropicust (umbes 250 MB) ja mida kontrollib Anthropicu avaldatud kontrollsumma suhtes. Sisselogimine toimub sinu veebibrauseris Anthropicu enda lehel; RimWorldAI ei loe ega salvesta kunagi sinu Claude'i mandaate ega saada ise Anthropicule midagi. Sinu kasutusele kehtivad Anthropicu tingimused vastavalt sinu paketile (tavakasutaja tingimused Pro ja Max pakettidel, äritingimused Team ja Enterprise pakettidel) ning selle kasutuspoliitika. Anthropicu tingimused võimaldavad sul oma Claude'i seadetes loobuda vestluste kasutamisest mudelite treenimiseks. Iga päring läheb arvesse sinu paketi limiitide hulka või Max ja Team pakettide puhul nendega kaasnevate igakuiste API-krediitide hulka; Anthropic teatab, et võib seda ette teatamisega muuta. Käsund /usage Claude Code'is kuvab sinu limiidid. Kui Claude Code'i on sisse logitud hoopis API-võtmega, esitatakse päringute eest arve sellele kontole.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jätka ChatGPT-ga</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Käivita tehisintellekti server ja logi seejärel siin sisse.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>Tekoälyserver ei tööta.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse s
     <RWAI_ProviderSignOut>Logi välja</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Kasutuslimiit on täis</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT ei võta praegu päringuid vastu: {0}. Mälestused ootavad ja kunstikirjeldused jäävad selliseks, nagu nad on, kuni see muutub.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Sisselogimine ei lõppenud: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset>
     <RWAI_ResetTitle>Kas taaskäivitada AI käituskeskkond?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Lähtesta</RWAI_ResetConfirm>

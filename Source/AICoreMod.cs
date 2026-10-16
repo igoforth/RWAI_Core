@@ -22,6 +22,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static ServerProcess? Server { get; private set; }
     // The hosted providers' accounts as the settings UI drives them, shared by the accounts strip and the Runtime card.
     public static ChatGptAccount? ChatGptAccount { get; private set; }
+    public static ClaudeCodeAccount? ClaudeCodeAccount { get; private set; }
     public static CustomServerSetup? CustomServerSetup { get; private set; }
     public static LedgerHost? Ledger { get; private set; }
     // The RWAI/ directory beside the game's config folder, where the runtime files, ledgers and exported bundles live.
@@ -59,20 +60,37 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Server = server;
         var runtime = new RuntimeSupervisor(install, server, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
         var chatGpt = new ChatGptAccount(() => server.Transport);
+        var claude = new ClaudeCodeAccount(() => server.Transport);
         var customServer = new CustomServerSetup(() => server.Transport);
+        static string ClaudeNotInstalled() => "RWAI_ClaudeNotInstalled".Translate();
+        static string ClaudeNotReachable() => "RWAI_ClaudeNotReachable".Translate();
+        static string ClaudeInstalling() => "RWAI_ClaudeInstallingShort".Translate();
+        // one delegate each, since the supervisor republishes only when the waiting text changes
+        Func<string> claudeNotInstalled = ClaudeNotInstalled;
+        Func<string> claudeNotReachable = ClaudeNotReachable;
+        Func<string> claudeInstalling = ClaudeInstalling;
         server.ProviderChanged = status =>
         {
-            runtime.SignInNeeded(status.NeedsLogin);
             chatGpt.Observe(status);
+            claude.Observe(status);
             customServer.Observe(status);
+            // what the chip says while Starting: Claude Code being installed, the sign-in the provider waits for, or
+            // the Claude Code the server could not find (the accounts strip has the details); anything else is "busy"
+            var isClaude = string.Equals(status.Name, AICore.ClaudeCodeAccount.WireName, StringComparison.Ordinal);
+            if (isClaude && claude.Activity == AICore.ClaudeCodeAccount.Phase.Installing) runtime.WaitingFor(claudeInstalling);
+            else if (status.NeedsLogin) runtime.SignInNeeded(true);
+            else if (isClaude && !status.Ready) runtime.WaitingFor(claude.Sandboxed ? claudeNotReachable : claudeNotInstalled);
+            else runtime.WaitingFor(null);
         };
         server.AccountsReported = accounts =>
         {
             chatGpt.Observe(accounts);
+            claude.Observe(accounts);
             customServer.Observe(accounts);
         };
         Runtime = runtime;
         ChatGptAccount = chatGpt;
+        ClaudeCodeAccount = claude;
         CustomServerSetup = customServer;
         commands = new RuntimeCommands(Settings, runtime, layout);
 

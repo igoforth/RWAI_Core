@@ -353,7 +353,8 @@ public sealed record ProviderStatusWire(
 // model the record names, ExpiresAt the access token's expiry when it has one.
 // A provider that is a program on the player's machine (Claude Code) adds Installed and its Version, Method (how it
 // is signed in, "claude.ai" for a subscription), Sandboxed when the program exists on the computer but the server
-// cannot run it (the Steam snap), and Detail in plain words.
+// cannot run it (the Steam snap), Detail in plain words (which copy answers when one runs), and Managed when the
+// copy that answers is the one the server installed for the player under RWAI/bin/claude/.
 public sealed record ProviderAccountWire(
     string Name,
     bool SignedIn,
@@ -364,12 +365,16 @@ public sealed record ProviderAccountWire(
     string Version = "",
     string Method = "",
     bool Sandboxed = false,
-    string Detail = "");
+    string Detail = "",
+    bool Managed = false);
 
 // BrowserLink is the authorization page the player opens; the server names it "url".
 public sealed record ProviderLoginResult(string LoginId, [property: JsonPropertyName("url")] string BrowserLink);
 
 public sealed record LoginIdParams(string LoginId);
+
+// provider_status with a provider named: that hosted provider's record instead of the running one's live status.
+public sealed record ProviderNameParams(string Provider);
 
 // State is pending, done, failed or cancelled. Leg is 1 for the registration or a plain reauthorization and 2 for
 // the returning authorization the server starts itself when a registration's one-time code is refused; the
@@ -377,6 +382,14 @@ public sealed record LoginIdParams(string LoginId);
 public sealed record ProviderLoginStatusResult(string State, string Error, ProviderStatusWire? ProviderStatus, int Leg = 1, [property: JsonPropertyName("url")] string? BrowserLink = null, string ErrorCode = "");
 
 public sealed record ProviderLogoutResult(bool Revoked);
+
+// Update true fetches the newest stable release over the installed one; false installs only when nothing is there.
+public sealed record ProviderInstallParams(bool Update);
+
+// The server's install of a provider's program (Claude Code): State is idle, resolving, downloading, verifying,
+// done or failed; Percent and the byte counts follow the download, Version is the release being installed and
+// Error says why a failed install stopped.
+public sealed record ProviderInstallStatusResult(string State, int Percent, long BytesDone, long TotalBytes, string Version, string Error);
 
 public sealed record ProviderModelWire(string Slug, string DisplayName);
 
@@ -430,8 +443,11 @@ public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyL
 [JsonSerializable(typeof(ProviderAccountWire))]
 [JsonSerializable(typeof(ProviderLoginResult))]
 [JsonSerializable(typeof(LoginIdParams))]
+[JsonSerializable(typeof(ProviderNameParams))]
 [JsonSerializable(typeof(ProviderLoginStatusResult))]
 [JsonSerializable(typeof(ProviderLogoutResult))]
+[JsonSerializable(typeof(ProviderInstallParams))]
+[JsonSerializable(typeof(ProviderInstallStatusResult))]
 [JsonSerializable(typeof(ProviderModelsResult))]
 [JsonSerializable(typeof(ProviderConfigResult))]
 [JsonSerializable(typeof(ProviderCheckParams))]

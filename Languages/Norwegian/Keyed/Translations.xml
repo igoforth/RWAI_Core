@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAI skriver kunstbeskrivelser og kolonistenes minner med en språkmodell. Hvor skal svarene komme fra?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Kjører en modell på GPU-en din. Ingenting forlater denne datamaskinen.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Bruker ChatGPT-abonnementet du allerede betaler for (Go, Plus, Pro). Du vil logge inn i nettleseren din i neste steg.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Bruker Claude-abonnementet du allerede betaler for, gjennom Claude Code, Anthropics eget program. Installeres for deg når du fortsetter; du logger inn i nettleseren din etterpå.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio eller lignende, her eller på en datamaskin du kontrollerer. Du oppgir adressen i neste trinn.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>omtrent {0} å laste ned</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Anbefalt for deg</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>Kunne ikke nå {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Ikke installert</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Slik installerer du</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Installert, ikke logget inn. Kjør claude i en terminal og logg inn.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Installert på denne datamaskinen, men Steams sandkasse kan ikke kjøre det</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Installer for deg</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Installerer Claude Code... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Installeringen mislyktes</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Installert, ikke logget inn</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Installert på denne datamaskinen, men spillet kan ikke bruke det herfra</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Logget inn med din Claude-abonnementstype, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Logget inn med en API-nøkkel; forespørsler blir fakturert til den kontoen</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Bruk</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code er ikke installert</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code er ikke tilgjengelig</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Installerer Claude Code</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code ble ikke installert</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Nedlastingen fra Anthropic ble ikke fullført, eller stemte ikke med sjekksummen Anthropic oppgir for den, så ingenting ble lagret. Sjekk tilkoblingen din og prøv igjen; detaljene nedenfor forklarer hva som gikk galt.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code fullførte ikke innloggingen. Prøv å logge inn på nytt. Hvis det fortsatt mislykkes, viser detaljene nedenfor hva Claude Code svarte.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Code kan ikke brukes herfra</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>Spillet kan ikke kjøre Claude Code som er installert på denne datamaskinen; Steams sandkasse holder det utilgjengelig. Velger du installering for deg, legges en kopi av Anthropics program ved siden av RimWorldAIs egne filer, hvor spillet kan kjøre det, og du logger på det én gang i nettleseren din.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, installert av RimWorldAI</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, din egen installasjon</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Oppdater Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code rapporterer at bruksgrensen for planen din er nådd. Forespørsler gjenopptas når tidsvinduet tilbakestilles.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code-modell:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Hvilken Claude-modell som svarer, ut fra aliasene Claude Code godtar; hvilke av dem abonnementet ditt tillater er opp til Anthropic. Inntil du velger én, er det Claude Codes egen standardmodell som svarer.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Codes standard</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Bruker Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Server på nett</RWAI_Online>
     <RWAI_Busy>AI-server opptatt</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>En tjener du driver</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>serveren du kjører</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>tjener</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Adressen til en modelltjener som snakker OpenAI chat-API-et, slik som llama.cpp, Ollama eller LM Studio, på denne datamaskinen eller en annen du kontrollerer. Skriv den inn som http://vert:port, legg til nøkkelen dersom tjeneren ber om det, og velg eller skriv inn modellen. Sjekk oppretter kontakt med tjeneren og lister opp hva den tilbyr.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende forespørslene sine til {0} i stedet for modellen den laster ned. Forespørsler sendes til adressen du oppgir; den som driver den serveren ser dem. Modden lagrer adressen og nøkkelen kun på denne datamaskinen.
 
 Hva som forlater datamaskinen din:
@@ -103,7 +122,6 @@ Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, s
     <RWAI_CustomCheck>Sjekk</RWAI_CustomCheck>
     <RWAI_CustomChecking>Sjekker...</RWAI_CustomChecking>
     <RWAI_CustomReachable>Nådde {0}; {1} modeller tilbudt.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Ikke klar: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} forespørsler, {1} tegn denne økten</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Serveren din, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>ingen adresse ennå</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@ Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, s
 
 {2} kan endre disse vilkårene. Når RimWorldAI tilpasser seg en endring, viser den denne meldingen igjen før abonnementet ditt brukes.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Innlogging bruker OpenAIs egen side i nettleseren din. Bruken din dekkes av OpenAIs vilkår for Logg inn med ChatGPT og ChatGPT-vilkårene; bruken vises under Innstillinger &gt; Bruk på chatgpt.com, hvor du også kan angi en grense for denne appen eller koble den fra. RimWorldAI lagrer innloggingstokenet kun i RWAI-mappen på denne datamaskinen.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI kjører Claude Code-programmet du installerte og logget på selv; det leser eller lagrer aldri Claude-legitimasjonen din, og sender ingenting til Anthropic selv. Bruken din dekkes av Anthropics vilkår for ditt abonnement (forbrukervilkårene på Pro og Max, de kommersielle vilkårene på Team og Enterprise) og deres retningslinjer for bruk. Anthropics vilkår lar deg velge bort trening på samtalene dine i Claude-innstillingene dine. Hver forespørsel teller som én tur mot abonnementets grenser eller, på Max- og Team-abonnementer, de månedlige API-kredittene som er inkludert; Anthropic oppgir at de kan endre dette med et varsel. /usage i Claude Code viser grensene dine. Hvis Claude Code i stedet er logget på med en API-nøkkel, blir forespørsler fakturert den kontoen.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI kjører Claude Code, Anthropics program, nøyaktig slik Anthropic publiserer det: enten kopien du installerte selv, eller hvis spillet ikke kan kjøre en, en kopi det laster ned fra Anthropic for deg (ca. 250 MB) og sjekker mot kontrollsummen Anthropic publiserer. Du logger inn på Anthropics egen side i nettleseren din; RimWorldAI leser eller lagrer aldri Claude-innloggingsopplysningene dine og sender ingenting til Anthropic selv. Bruken din dekkes av Anthropics vilkår for ditt abonnement (Consumer Terms på Pro og Max, Commercial Terms på Team og Enterprise) og deres Usage Policy. Anthropics vilkår lar deg velge bort trening på samtalene dine i Claude-innstillingene dine. Hver forespørsel teller som én tur mot abonnementets grenser eller, på Max- og Team-abonnementer, de månedlige API-kredittene som følger med; Anthropic oppgir at de kan endre dette med varsel. /usage i Claude Code viser grensene dine. Hvis Claude Code i stedet er logget inn med en API-nøkkel, faktureres forespørslene til den kontoen.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsett med ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start AI-serveren, og logg inn her.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI-serveren kjører ikke.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@ Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, s
     <RWAI_ProviderSignOut>Logg ut</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Bruksgrense nådd</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT tar ikke imot forespørsler akkurat nå: {0}. Minner venter, og kunstbeskrivelser forblir som de er, inntil den gjør det.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Innlogging ble ikke fullført: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>Dette vil forsøke å fikse problemer ved å slette og laste ned AI-filene på nytt.</RWAI_Reset>
     <RWAI_ResetTitle>Tilbakestille AI-kjøremiljøet?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Tilbakestill</RWAI_ResetConfirm>

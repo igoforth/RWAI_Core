@@ -88,7 +88,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
     private Run? _run;
     private ServerStatusSnapshot _snapshot = ServerStatusSnapshot.From(RuntimeState.Disabled, 0, statusText);
     private (ModelSize Size, bool Complete)? _installed;
-    private bool _signInNeeded;
+    private Func<string>? _waiting;
 
     public ServerStatusSnapshot Snapshot => Volatile.Read(ref _snapshot);
 
@@ -108,12 +108,17 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
 
     // The running server's provider waits for the player to sign in (or stopped waiting): while Starting, the
     // snapshot says so instead of "busy". The flag is dropped when a run ends.
-    public void SignInNeeded(bool needed)
+    public void SignInNeeded(bool needed) => WaitingFor(needed ? signInText : null);
+
+    // The running server's provider waits for the player to do something it names (install a program, sign in),
+    // or null when it stopped waiting: while Starting, the snapshot carries the text instead of "busy". Dropped
+    // when a run ends.
+    public void WaitingFor(Func<string>? text)
     {
         lock (_gate)
         {
-            if (_signInNeeded == needed) return;
-            _signInNeeded = needed;
+            if (ReferenceEquals(_waiting, text)) return;
+            _waiting = text;
             if (_snapshot.State == RuntimeState.Starting) Publish(RuntimeState.Starting);
         }
     }
@@ -293,8 +298,8 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         {
             _installed = null;
             if (_snapshot.State != state) DevLog.Runtime.Info($"{_snapshot.State} -> {state}");
-            if (state is not (RuntimeState.Starting or RuntimeState.Online)) _signInNeeded = false;
-            var snapshot = ServerStatusSnapshot.From(state, percent, statusText, _signInNeeded ? signInText : null, totalBytes);
+            if (state is not (RuntimeState.Starting or RuntimeState.Online)) _waiting = null;
+            var snapshot = ServerStatusSnapshot.From(state, percent, statusText, _waiting, totalBytes);
             Volatile.Write(ref _snapshot, snapshot);
             Published?.Invoke(snapshot);
         }

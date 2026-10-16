@@ -4,6 +4,7 @@
     <RWAI_WelcomeIntro>RimWorldAI writes art descriptions and colonists' memories with a language model. Where should its answers come from?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Runs a model on your GPU. Nothing leaves this computer.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Uses the ChatGPT plan you already pay for (Go, Plus, Pro). You'll sign in in your browser next.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Uses the Claude plan you already pay for, through Claude Code, Anthropic's own program. Installed for you when you continue; you'll sign in in your browser next.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio or similar, here or on a computer you control. You'll enter its address next.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>roughly {0} to download</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Recommended for you</RWAI_WelcomeRecommended>
@@ -47,11 +48,30 @@
     <RWAI_AccountCouldNotReach>Could not reach {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Not installed</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>How to install</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Installed, not signed in. Run claude in a terminal and sign in.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Installed on this computer, but Steam's sandbox cannot run it</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Install for you</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Installing Claude Code... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Install failed</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Installed, not signed in</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Installed on this computer, but the game cannot use it from here</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Signed in with your Claude plan, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Signed in with an API key; requests are billed to that account</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Use</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code not installed</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code not reachable</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Installing Claude Code</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code was not installed</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>The download from Anthropic did not finish, or did not match the checksum Anthropic publishes for it, so nothing was kept. Check your connection and try again; the details below say what went wrong.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code did not complete the sign-in. Try signing in again; if it keeps failing, the details below say what Claude Code answered.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Code cannot be used from here</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>The game cannot run the Claude Code installed on this computer; Steam's sandbox keeps it out of reach. Install for you puts a copy of Anthropic's program beside RimWorldAI's own files, where the game can run it, and you sign in to it once in your browser.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, installed by RimWorldAI</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, your own installation</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Update Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code reports that your plan's usage limit is reached. Requests resume when the window resets.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Code model:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Which Claude model answers, by the aliases Claude Code accepts; which of them your plan allows is up to Anthropic. Until you pick one, Claude Code's own default model answers.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Code's default</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Using Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Server Online</RWAI_Online>
     <RWAI_Busy>AI Server Busy</RWAI_Busy>
@@ -87,7 +107,6 @@
     <RWAI_ProviderCustom>A server you run</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>the server you run</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>The address of a model server that speaks the OpenAI chat API, such as llama.cpp, Ollama or LM Studio, on this computer or on another one you control. Enter it as http://host:port, add the key if the server asks for one, and pick or type the model. Check reaches the server and lists what it offers.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI can send its requests to {0} instead of the model it downloads. Requests go to the address you enter; whoever runs that server sees them. The mod stores the address and the key only on this computer.
 
 What leaves your computer:
@@ -110,7 +129,6 @@ Memories are sorted while colonists sleep and art is described when you open it,
     <RWAI_CustomCheck>Check</RWAI_CustomCheck>
     <RWAI_CustomChecking>Checking...</RWAI_CustomChecking>
     <RWAI_CustomReachable>Reached {0}; {1} models offered.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Not ready: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} requests, {1} tokens this session</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Your server, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>no address yet</RWAI_ProviderNoAddress>
@@ -131,7 +149,7 @@ Memories are sorted while colonists sleep and art is described when you open it,
 
 {2} can change these terms. When RimWorldAI adapts to a change, it shows this notice again before using your plan.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Signing in uses OpenAI's own page in your browser. Your use is covered by OpenAI's Sign in with ChatGPT Terms and the ChatGPT terms; usage shows under Settings &gt; Usage on chatgpt.com, where you can also set a cap for this app or disconnect it. RimWorldAI keeps the sign-in token only in the RWAI folder on this computer.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs the Claude Code program you installed and signed in to yourself; it never reads or stores your Claude credentials and sends nothing to Anthropic itself. Your use is covered by Anthropic's terms for your plan (the Consumer Terms on Pro and Max, the Commercial Terms on Team and Enterprise) and its Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits or, on Max and Team plans, the monthly API credits they include; Anthropic says it may change this with notice. /usage in Claude Code shows your limits. If Claude Code is signed in with an API key instead, requests are billed to that account.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI runs Claude Code, Anthropic's program, exactly as Anthropic publishes it: the copy you installed yourself or, when the game cannot run one, a copy it downloads from Anthropic for you (about 250 MB) and checks against the checksum Anthropic publishes. You sign in on Anthropic's own page in your browser; RimWorldAI never reads or stores your Claude credentials and sends nothing to Anthropic itself. Your use is covered by Anthropic's terms for your plan (the Consumer Terms on Pro and Max, the Commercial Terms on Team and Enterprise) and its Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits or, on Max and Team plans, the monthly API credits they include; Anthropic says it may change this with notice. /usage in Claude Code shows your limits. If Claude Code is signed in with an API key instead, requests are billed to that account.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continue with ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Start the AI server, then sign in here.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>The AI server is not running.</RWAI_ProviderServerNotRunning>
@@ -152,7 +170,6 @@ Memories are sorted while colonists sleep and art is described when you open it,
     <RWAI_ProviderSignOut>Sign out</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Usage limit reached</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT is not taking requests right now: {0}. Memories wait, and art descriptions stay as they are, until it does.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Sign-in did not finish: {0}</RWAI_ProviderFailed>
 
 
     <RWAI_Reset>This will attempt to fix issues by deleting and redownloading the AI files.</RWAI_Reset>

@@ -486,4 +486,29 @@ public class RuntimeSupervisorTests
         Assert.Equal(RuntimeState.Disabled, runtime.State);
         Assert.Equal("Offline", runtime.Snapshot.Text);
     }
+
+    [Fact]
+    public async Task Any_wait_on_the_player_replaces_the_starting_text()
+    {
+        var install = new FakeInstall { Complete = true };
+        var server = new FakeServer();
+        var runtime = new RuntimeSupervisor(install, server, status => status.ToString(), () => "sign in");
+        static string NotInstalled() => "not installed";
+        Func<string> notInstalled = NotInstalled;
+
+        runtime.Enable(ModelSize.MINI, checkForUpdates: false);
+        Assert.True(SpinWait.SpinUntil(() => runtime.State == RuntimeState.Starting, 2000));
+
+        runtime.WaitingFor(notInstalled);
+        Assert.Equal("not installed", runtime.Snapshot.Text);
+        runtime.SignInNeeded(true);
+        Assert.Equal("sign in", runtime.Snapshot.Text);
+        runtime.WaitingFor(null);
+        Assert.Equal("Busy", runtime.Snapshot.Text);
+
+        runtime.WaitingFor(notInstalled);
+        runtime.Disable();
+        await runtime.Activity.WaitAsync(TimeSpan.FromSeconds(2));
+        Assert.Equal("Offline", runtime.Snapshot.Text);
+    }
 }

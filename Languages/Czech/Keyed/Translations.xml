@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAI píše popisy uměleckých děl a vzpomínky kolonisátoru pomocí jazykového modelu. Odkud by měly pocházet jeho odpovědi?</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>Spustí model na vaší GPU. Tato počítač nic neopustí.</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>Používá tarif ChatGPT, který si již platíte (Go, Plus, Pro). V dalším kroku se přihlásíte ve svém prohlížeči.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Využívá předplatné Claude, které již platíte, prostřednictvím Claude Code, vlastního programu od společnosti Anthropic. Nainstaluje se, jakmile budete pokračovat; v dalším kroku se přihlásíte ve svém prohlížeči.</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio nebo podobné, zde nebo na počítači, který ovládáte. Jeho adresu zadáte v dalším kroku.</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>přibližně {0} ke stažení</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Doporučeno pro vás</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>Nelze se spojit s {0}</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>Není nainstalováno</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>Jak nainstalovat</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>Nainstalováno, nepřihlášeno. Spusťte claude v terminálu a přihlaste se.</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>Nainstalováno v tomto počítači, ale sandbox služby Steam tuto aplikaci nemůže spustit</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>Nainstalovat pro vás</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Instaluje se Claude Code... {0} %</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>Instalace selhala</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>Nainstalováno, nepřihlášeno</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>Nainstalováno v tomto počítači, ale hra to odsud nemůže použít</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Přihlášeno pomocí vašeho plánu Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>Přihlášeno pomocí klíče API; žádosti jsou účtovány tomuto účtu</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>Použít</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Code není nainstalován</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code není dosažitelný</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Instalace Claude Code</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code nebyl nainstalován</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Stahování ze serveru Anthropic nebylo dokončeno nebo neodpovídalo kontrolnímu součtu, který Anthropic publikuje, takže nebylo nic uloženo. Zkontrolujte své připojení a zkuste to znovu; níže uvedené podrobnosti popisují, co se nepodařilo.</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code nedokončil přihlášení. Zkuste se přihlásit znovu; pokud selhání přetrvává, níže uvedené podrobnosti uvádějí, co Claude Code odpověděl.</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Code odsud nelze použít</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>Hra nemůže spustit Claude Code nainstalovaný v tomto počítači; sandbox služby Steam k němu zamezuje přístup. Možnost "Nainstalovat pro vás" umístí kopii programu od společnosti Anthropic vedle vlastních souborů RimWorldAI, odkud ji hra může spustit, a vy se k ní pouze jednou přihlásíte ve svém prohlížeči.</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}, nainstalováno od RimWorldAI</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}, vaše vlastní instalace</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Aktualizovat Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code hlásí, že jste dosáhli limitu využití vašeho tarifu. Žádosti budou opět dostupné, jakmile se okno obnoví.</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Model Claude Code:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Který model Claude odpovídá, podle aliasů, které Claude Code přijímá; to, který z nich váš plán umožňuje, závisí na společnosti Anthropic. Dokud si jeden nevyberete, odpovídá vlastní výchozí model Claude Code.</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Výchozí nastavení Claude Code</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Použití Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Server AI online</RWAI_Online>
     <RWAI_Busy>Server AI je zaneprázdněn</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>Server, který provozujete</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>server, který provozujete</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>Adresa modelového serveru, který komunikuje přes OpenAI chat API, jako je llama.cpp, Ollama nebo LM Studio, na tomto počítači nebo na jiném, který ovládáte. Zadejte ji ve tvaru http://hostitel:port, přidejte klíč, pokud ho server vyžaduje, a vyberte nebo napište model. Tlačítko Zkontrolovat se spojí se serverem a zobrazí jeho nabídku.</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} místo modelu, který si stahuje. Požadavky odcházejí na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá adresu a klíč pouze v tomto počítači.
 
 Co opouští váš počítač:
@@ -103,7 +122,6 @@ Vzpomínky se třídí, zatímco kolonisté spí, a umělecká díla se popisuj�
     <RWAI_CustomCheck>Zkontrolovat</RWAI_CustomCheck>
     <RWAI_CustomChecking>Kontroluje se...</RWAI_CustomChecking>
     <RWAI_CustomReachable>Dosaženo {0}; nabízeno {1} modelů.</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>Není připraveno: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>{0} požadavků, {1} žetonů za tuto relaci</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>Váš server, {0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>dosud žádná adresa</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@ Vzpomínky se třídí, zatímco osadníci spí, a umění se popisuje, když ho
 
 Služba {2} může tyto podmínky změnit. Jakmile se RimWorldAI změně přizpůsobí, zobrazí toto upozornění znovu, než váš plán použije.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>Mod RimWorldAI spouští program Claude Code, který jste sami nainstalovali a do kterého jste se přihlásili; nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě neposílá společnosti Anthropic nic. Vaše používání se řídí podmínkami společnosti Anthropic pro váš tarif (Podmínky pro spotřebitele u tarifů Pro a Max, Obchodní podmínky u tarifů Team a Enterprise) a jejími Zásadami používání. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování na vašich konverzacích v nastavení Clouda. Každý požadavek představuje jedno kolo v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, měsíčních kreditů API, které obsahují; Anthropic uvádí, že toto může po upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. Pokud je Claude Code místo toho přihlášen pomocí klíče API, jsou požadavky účtovány na tento účet.</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští Claude Code, program od Anthropicu, přesně v té podobě, v jaké ho Anthropic publikuje: verzi, kterou jste si sami nainstalovali, nebo – pokud ji hra nemůže spustit – verzi, kterou pro vás stáhne přímo od Anthropicu (cca 250 MB) a ověří její kontrolní součet s daty publikovanými Anthropicem. Přihlašujete se na vlastní stránce Anthropicu ve svém prohlížeči; RimWorldAI nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě Anthropicu nic neodesílá. Vaše používání se řídí podmínkami Anthropicu pro váš tarif (Spotřebitelské podmínky pro Pro a Max, Komerční podmínky pro Team a Enterprise) a jeho Zásadami používání. Podmínky Anthropicu vám umožňují v nastavení Clauda odhlásit trénování na vašich konverzacích. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, v rámci měsíčních kreditů API, které obsahují; Anthropic uvádí, že to může po upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. Pokud je Claude Code místo toho přihlášen pomocí klíče API, jsou požadavky účtovány tomuto účtu.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>Spusťte AI server a poté se zde přihlaste.</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AI server neběží.</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@ Služba {2} může tyto podmínky změnit. Jakmile se RimWorldAI změně přizp�
     <RWAI_ProviderSignOut>Odhlásit se</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Dosáhnuto limitu použití</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT právě nepřijímá žádosti: {0}. Vzpomínky čekají a popisy umění zůstávají v současném stavu, dokud se to nezmění.</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>Přihlášení nebylo dokončeno: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>Tím se pokusí vyřešit problémy odstraněním a opětovným stažením souborů AI.</RWAI_Reset>
     <RWAI_ResetTitle>Resetovat běhové prostředí UI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetovat</RWAI_ResetConfirm>

@@ -179,13 +179,16 @@ public static class UIRoot_UIRootUpdate_Patch
             { "UpdateLanguage", new UpdateTaskTime(() => 5.0f, UpdateLanguage.Refresh, true, Time.realtimeSinceStartup) },
             { "LedgerIdle", new UpdateTaskTime(() => 5.0f, LedgerIdle.Task, false, Time.realtimeSinceStartup) },
             { "Consolidation", new UpdateTaskTime(() => 2.0f, () => AICoreMod.Consolidator?.Tick(), false, Time.realtimeSinceStartup) },
-            // a sign-in asked for by the welcome begins once the ChatGPT server is up, whether or not the settings page is open
+            // a sign-in or Claude Code setup asked for by the welcome begins once that server is up, whether or not the
+            // settings page is open
             { "SignIn", new UpdateTaskTime(() => 0.5f, PumpSignIn, false, Time.realtimeSinceStartup) },
         };
 
     private static void PumpSignIn()
     {
-        if (AICoreMod.ChatGptAccount is { } account && AICoreMod.Runtime is { } runtime) account.Pump(runtime.State);
+        if (AICoreMod.Runtime is not { } runtime) return;
+        AICoreMod.ChatGptAccount?.Pump(runtime.State);
+        AICoreMod.ClaudeCodeAccount?.Pump(runtime.State);
     }
 
     public static void Postfix()

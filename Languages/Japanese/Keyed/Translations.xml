@@ -3,6 +3,7 @@
     <RWAI_WelcomeIntro>RimWorldAIは言語モデルを使用して、芸術作品の説明や再入植者の記憶を記述します。その応答はどこから取得しますか？</RWAI_WelcomeIntro>
     <RWAI_WelcomeLocal>GPU上でモデルを実行します。データがこのコンピューター外に送信されることはありません。</RWAI_WelcomeLocal>
     <RWAI_WelcomeChatGpt>すでに支払っているChatGPTプラン（Go、Plus、Pro）を使用します。次にブラウザでサインインします。</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeClaude>Anthropic純正プログラムのClaude Codeを使い、契約済みのClaudeプランを利用します。続行すると自動的にインストールされ、次にブラウザでのサインイン画面が表示されます。</RWAI_WelcomeClaude>
     <RWAI_WelcomeCustom>llama.cpp、Ollama、LM Studio または類似のツール（このコンピューター上、または管理下にあるコンピューター上）。次にそのアドレスを入力します。</RWAI_WelcomeCustom>
     <RWAI_WelcomeDownload>ダウンロードに約{0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>あなたへのおすすめ</RWAI_WelcomeRecommended>
@@ -43,11 +44,30 @@
     <RWAI_AccountCouldNotReach>{0} に到達できませんでした</RWAI_AccountCouldNotReach>
     <RWAI_AccountServer>{0}、{1}</RWAI_AccountServer>
     <RWAI_AccountNotInstalled>未インストール</RWAI_AccountNotInstalled>
-    <RWAI_AccountHowToInstall>インストール方法</RWAI_AccountHowToInstall>
-    <RWAI_AccountInstalledNotSignedIn>インストール済み、未サインイン。ターミナルで claude を実行してサインインしてください。</RWAI_AccountInstalledNotSignedIn>
-    <RWAI_AccountOutsideSandbox>このコンピューターにインストールされていますが、Steamのサンドボックスを実行できません</RWAI_AccountOutsideSandbox>
+    <RWAI_AccountInstallForYou>あなた用にインストール</RWAI_AccountInstallForYou>
+    <RWAI_AccountInstallingClaude>Claude Codeをインストール中... {0}%</RWAI_AccountInstallingClaude>
+    <RWAI_AccountInstallFailed>インストールに失敗しました</RWAI_AccountInstallFailed>
+    <RWAI_AccountInstalledNotSignedIn>インストール済み、未サインイン</RWAI_AccountInstalledNotSignedIn>
+    <RWAI_AccountOutsideSandbox>このコンピューターにインストールされていますが、ゲームはここから使用できません</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claudeプラン（{0}）でサインインしました</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeApiKey>APIキーでサインインしました。リクエストの料金はそのアカウントに請求されます</RWAI_AccountClaudeApiKey>
+    <RWAI_AccountUse>使用</RWAI_AccountUse>
+    <RWAI_ClaudeNotInstalled>Claude Codeがインストールされていません</RWAI_ClaudeNotInstalled>
+    <RWAI_ClaudeNotReachable>Claude Code に到達できません</RWAI_ClaudeNotReachable>
+    <RWAI_ClaudeInstallingShort>Claude Code をインストール中</RWAI_ClaudeInstallingShort>
+    <RWAI_ClaudeInstallFailedTitle>Claude Code がインストールされていませんでした</RWAI_ClaudeInstallFailedTitle>
+    <RWAI_ClaudeInstallFailedReason>Anthropicからのダウンロードが完了しなかったか、Anthropicが公開しているチェックサムと一致しなかったため、何も保存されませんでした。接続を確認して再試行してください。詳細は以下の通りです。</RWAI_ClaudeInstallFailedReason>
+    <RWAI_ClaudeSignInFailedReason>Claude Code がサインインを完了できませんでした。もう一度サインインを試してください。失敗が続く場合は、以下の詳細に Claude Code の応答内容が表示されています。</RWAI_ClaudeSignInFailedReason>
+    <RWAI_ClaudeUnreachableTitle>Claude Codeはここからは使用できません</RWAI_ClaudeUnreachableTitle>
+    <RWAI_ClaudeUnreachableReason>ゲームはこのコンピューターにインストールされているClaude Codeを実行できません。Steamのサンドボックスによってアクセスが妨げられているためです。「代わりにインストール」を行うと、RimWorldAI自身のファイルの隣にAnthropicのプログラムのコピーが配置され、ゲームから実行できるようになります。その後、ブラウザで一度ログインしてください。</RWAI_ClaudeUnreachableReason>
+    <RWAI_ClaudeManagedCopy>Claude Code {0}（RimWorldAI によってインストール済み）</RWAI_ClaudeManagedCopy>
+    <RWAI_ClaudeOwnCopy>Claude Code {0}、あなた自身のインストール</RWAI_ClaudeOwnCopy>
+    <RWAI_ClaudeUpdate>Claude Codeを更新</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeLimitReason>Claude Code は、プランの使用上限に達したことを報告しています。リセット時間になるとリクエストが再開されます。</RWAI_ClaudeLimitReason>
+    <RWAI_ProviderModelClaude>Claude Codeモデル:</RWAI_ProviderModelClaude>
+    <RWAI_ProviderModelClaudeInfo>Claude Codeが受け付けるエイリアスに基づいて、どのClaudeモデルが回答するかを指定します。お使いのプランでどれが許可されているかはAnthropic次第です。いずれかを選択するまでは、Claude Code独自のデフォルトモデルが回答します。</RWAI_ProviderModelClaudeInfo>
+    <RWAI_ProviderModelCliDefault>Claude Codeのデフォルト</RWAI_ProviderModelCliDefault>
+    <RWAI_ProviderUsingClaude>Claude Code を使用</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code、{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AIサーバーオンライン</RWAI_Online>
     <RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy>
@@ -80,7 +100,6 @@
     <RWAI_ProviderCustom>あなたが運営するサーバー</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>あなたが実行しているサーバー</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>サーバー</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderCustomInfo>llama.cpp、Ollama、LM Studioなど、OpenAIチャットAPIに対応したモデルサーバーのアドレスを入力します（このコンピューター上、または管理下にある別のコンピューター上のもの）。http://host:portの形式で入力し、サーバーから求められた場合はキーを追加して、モデルを選択するか入力してください。「確認」を押すとサーバーに接続し、利用可能なモデルを一覧表示します。</RWAI_ProviderCustomInfo>
     <RWAI_ProviderNoticeBodyCustom>RimWorldAIは、ダウンロードしたモデルの代わりに{0}へリクエストを送信できます。リクエストは入力されたアドレスに送信され、そのサーバーの管理者が内容を閲覧できます。本モッドは、アドレスとキーをこのコンピューター上にのみ保存します。
 
 お使いのコンピューターから送信される情報:
@@ -103,7 +122,6 @@
     <RWAI_CustomCheck>確認</RWAI_CustomCheck>
     <RWAI_CustomChecking>確認中...</RWAI_CustomChecking>
     <RWAI_CustomReachable>{0} に到達しました。{1} 個のモデルが提供されています。</RWAI_CustomReachable>
-    <RWAI_CustomNotReady>準備未完了: {0}</RWAI_CustomNotReady>
     <RWAI_CustomUsage>このセッション：{0} 件のリクエスト、{1} トークン</RWAI_CustomUsage>
     <RWAI_RuntimeStatusCustom>あなたのサーバー、{0}</RWAI_RuntimeStatusCustom>
     <RWAI_ProviderNoAddress>まだアドレスがありません</RWAI_ProviderNoAddress>
@@ -124,7 +142,7 @@
 
 {2}によりこれらの規約は変更される場合があります。RimWorldAIが変更に適応した際、プランを使用する前にこの通知が再度表示されます。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>サインインには、ブラウザ上でOpenAI独自のページを使用します。お客様による利用には、OpenAIのChatGPTサインイン利用規約およびChatGPT利用規約が適用されます。使用状況はchatgpt.comの「設定 &gt; 利用状況」に表示され、そこからこのアプリの利用上限の設定や連携解除を行うこともできます。RimWorldAIはサインイントークンをこのコンピュータ上のRWAIフォルダ内にのみ保存します。</RWAI_ProviderTermsChatGpt>
-    <RWAI_ProviderTermsClaudeCode>RimWorldAIは、お客様自身がインストールしてサインインしたClaude Codeプログラムを実行します。お客様のClaude認証情報を読み取ったり保存したりすることはなく、Anthropic自体に何も送信しません。お客様による利用は、ご加入のプランに応じたAnthropicの規約（ProおよびMaxプランでは個人向け利用規約、TeamおよびEnterpriseプランでは商用利用規約）および利用ポリシーの適用を受けます。Anthropicの規約により、Claudeの設定で会話のトレーニングへの使用を無効にすることができます。各リクエストは、ご利用のプランの制限に対する1ターンとしてカウントされるか、MaxおよびTeamプランでは含まれる月額APIクレジットを消費します。Anthropicは通知を行った上でこれを変更する可能性があるとしています。Claude Codeで /usage と入力すると、制限を確認できます。Claude Codeが代わりにAPIキーでサインインしている場合、リクエストはそのアカウントに課金されます。</RWAI_ProviderTermsClaudeCode>
+    <RWAI_ProviderTermsClaudeCode>RimWorldAIは、Anthropicが公開している通りのプログラムであるClaude Codeを実行します。これには、自身でインストールしたコピーか、ゲームがそれを実行できない場合にAnthropicからダウンロードされ（約250 MB）、Anthropicが公開しているチェックサムと照合されたコピーが使用されます。サインインはブラウザ上のAnthropic独自のページで行われます。RimWorldAIがClaudeのログイン情報を読み取ったり保存したりすることはなく、RimWorldAI自体がAnthropicにデータを送信することもありません。ご利用には、ご加入のプランに応じたAnthropicの利用規約（ProおよびMaxプランでは個人向け利用規約、TeamおよびEnterpriseプランでは商用利用規約）および使用禁止領域ポリシーが適用されます。Anthropicの規約により、Claudeの設定で会話データがトレーニングに使用されるのをオプトアウトできます。各リクエストはプランの制限枠、またはMaxおよびTeamプランに含まれる月額APIクレジットの1回分として消費されます。Anthropicは通知の上でこれを変更する可能性があるとしています。Claude Code内で「/usage」を実行すると制限を確認できます。Claude Codeが代わりにAPIキーでサインインしている場合、リクエストはそのアカウントに請求されます。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPTで続行</RWAI_ContinueWithChatGpt>
     <RWAI_ProviderStartServer>AIサーバーを起動し、ここからサインインしてください。</RWAI_ProviderStartServer>
     <RWAI_ProviderServerNotRunning>AIサーバーが起動していません。</RWAI_ProviderServerNotRunning>
@@ -145,7 +163,6 @@
     <RWAI_ProviderSignOut>サインアウト</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>使用制限に達しました</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>現在ChatGPTはリクエストを受け付けていません: {0}。受け入れが再開されるまで、記憶の更新は保留され、アートの説明文も現在のまま維持されます。</RWAI_ProviderLimitDetail>
-    <RWAI_ProviderFailed>サインインが完了しませんでした: {0}</RWAI_ProviderFailed>
     <RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset>
     <RWAI_ResetTitle>AIランタイムをリセットしますか？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>リセット</RWAI_ResetConfirm>

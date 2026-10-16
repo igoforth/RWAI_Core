@@ -7,7 +7,7 @@ namespace AICore;
 
 // The mod's side of the server protocol: connect (retrying while the server is still starting),
 // shake hands, forward jobs, keep a heartbeat going, and ask the server to shut down.
-public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion, JsonRpcTransport.Options? options = null) : IJobTransport
+public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion, JsonRpcTransport.Options? options = null) : IJobTransport, IProviderServer
 {
     public const int ProtocolVersion = 1;
 
@@ -215,6 +215,10 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     public Task<ProviderStatusWire> ProviderStatusAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_status", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderStatusWire, token);
 
+    // One hosted provider's record, read by the server as hello's accounts are, whatever provider it runs.
+    public Task<ProviderAccountWire> ProviderAccountAsync(string provider, CancellationToken token) =>
+        Live().InvokeAsync("provider_status", new ProviderNameParams(provider), RpcJsonContext.Default.ProviderNameParams, RpcJsonContext.Default.ProviderAccountWire, token);
+
     public Task<ProviderLoginResult> ProviderLoginAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_login", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderLoginResult, token);
 
@@ -229,6 +233,14 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
 
     public Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_models", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderModelsResult, token);
+
+    // A provider that is a program on the player's machine (Claude Code): install it for them, or update it, and
+    // poll the install.
+    public Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token) =>
+        Live().InvokeAsync("provider_install", new ProviderInstallParams(update), RpcJsonContext.Default.ProviderInstallParams, RpcJsonContext.Default.ProviderInstallStatusResult, token);
+
+    public Task<ProviderInstallStatusResult> ProviderInstallStatusAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_install_status", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderInstallStatusResult, token);
 
     // A server the player runs: read the saved address and model, and save new ones while checking the endpoint.
     public Task<ProviderConfigResult> ProviderConfigAsync(CancellationToken token) =>
@@ -291,4 +303,29 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     }
 
     public async ValueTask DisposeAsync() => await DisconnectAsync().ConfigureAwait(false);
+}
+
+// The account calls a settings UI makes on the running server, as one seam so the account logic can be driven by a
+// fake in tests: the connection and the provider status it last reported, then one request per call.
+public interface IProviderServer
+{
+    bool IsConnected { get; }
+
+    ProviderStatusWire? Provider { get; }
+
+    Task<ProviderAccountWire> ProviderAccountAsync(string provider, CancellationToken token);
+
+    Task<ProviderLoginResult> ProviderLoginAsync(CancellationToken token);
+
+    Task<ProviderLoginStatusResult> ProviderLoginStatusAsync(string loginId, CancellationToken token);
+
+    Task<EmptyResult> ProviderLoginCancelAsync(string loginId, CancellationToken token);
+
+    Task<ProviderLogoutResult> ProviderLogoutAsync(CancellationToken token);
+
+    Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token);
+
+    Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token);
+
+    Task<ProviderInstallStatusResult> ProviderInstallStatusAsync(CancellationToken token);
 }
