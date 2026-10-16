@@ -39,6 +39,14 @@ public class EventPayloadTests
     }
 
     [Fact]
+    public void A_pawn_carries_its_gender_when_it_has_one()
+    {
+        var json = new EventPayload.Downed(new PawnRef(7, "Ana", "female"), "colonist", null, null).ToJson();
+        Assert.Contains("\"pawn\":{\"id\":7,\"name\":\"Ana\",\"gender\":\"female\"}", json, StringComparison.Ordinal);
+        Assert.Equal(new PawnRef(7, "Ana", "female"), ((EventPayload.Downed)EventPayload.FromJson(json)!).Pawn);
+    }
+
+    [Fact]
     public void Kind_numbers_are_stable()
     {
         Assert.Equal(

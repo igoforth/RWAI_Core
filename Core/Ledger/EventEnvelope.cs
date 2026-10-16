@@ -112,8 +112,9 @@ public abstract record EventPayload
     }
 }
 
-// A pawn as a payload names it: the thingIDNumber that event_pawns and salience key on, and the short name.
-public sealed record PawnRef(int Id, string Name);
+// A pawn as a payload names it: the thingIDNumber that event_pawns and salience key on, the short name, and the
+// gender's label in the game's language (null for a pawn without one), so a prompt can refer to the pawn rightly.
+public sealed record PawnRef(int Id, string Name, string? Gender = null);
 
 // What a producer hands to the writer: the fixed envelope plus the payload and the pawns it concerns.
 public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload, IReadOnlyList<EventPawn> Pawns)
