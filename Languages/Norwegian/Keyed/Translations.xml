@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(testversjon)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Inkluder AI-minne i lagringsfiler:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Registrer kolonihendelser:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Vis RimWorldAI-bakgrunnshistorier:</RWAI_ShowBackstories>
     <RWAI_ModelSize>AI-størrelse:</RWAI_ModelSize>
     <RWAI_ModelLarge>Stor (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medium (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>En tjener du driver</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>serveren du kjører</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>tjener</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende forespørslene sine til {0} i stedet for modellen den laster ned. Forespørsler sendes til adressen du oppgir; den som driver den serveren ser dem. Modden lagrer adressen og nøkkelen kun på denne datamaskinen.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende forespørslene sine til {0} i stedet for modellen den laster ned. Forespørsler sendes til adressen du oppgir; den som driver den serveren ser dem. Modden lagrer kun adressen og nøkkelen på denne datamaskinen.
 
 Hva som forlater datamaskinen din:
-- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, samt spillets egen tittel og beskrivelse av den.
-- Kolonistenes minner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har opplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raider og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
+- Kunstbeskrivelser: type gjenstand, dens materiale og kvalitet, samt spillets egen tittel og beskrivelse av den.
+- Kolonistenes minner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har gjenopplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raider og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
+- Personhistorier: en persons navn, alder, kjønn, trekk, ferdigheter, livssyn og spillets bakgrunnshistorier, for historien om hvor de kommer fra og hvordan de oppfører seg; og for en stor dåd eller et tap, den hendelsen sammen med det som skjedde rundt den, samt historien som er skrevet så langt.
 
-Hva som aldri forlater datamaskinen din: lagringsfilene dine, registeret over hendelser som lagres på denne datamaskinen, gjenstands-ID-er og alt fra andre modder.
+Hva som aldri forlater datamaskinen din: lagringsfilene dine, loggen over hendelser som oppbevares på denne datamaskinen, gjenstands-ID-er og alt fra andre modder.
 
-Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, så RimWorldAI sender forespørsler på egen hånd mens du spiller; Fortsett tillater dette.
+Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk blir relevante for kolonien, og kunst beskrives når du åpner den, så RimWorldAI sender forespørsler på egen hånd mens du spiller; Fortsett tillater dette.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Vilkårene som gjelder, er de som tilhører serveren du peker modden mot. Hvis det er et program på denne datamaskinen, går ingenting lenger enn det programmet; hvis det er en av dine egne maskiner et annet sted, reiser forespørslene dit over nettverket ditt.</RWAI_ProviderTermsCustom>
@@ -131,12 +133,13 @@ Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, s
     <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine forespørsler til {0} i stedet for modellen på datamaskinen din. Forespørsler teller mot abonnementet du allerede betaler for; modden tar ingenting betalt for dette og ser aldri kontopassordet ditt.
 
 Hva som forlater datamaskinen din:
-- Kunstbeskrivelser: type gjenstand, dens materiale og kvalitet, samt spillets egen tittel og beskrivelse av den.
-- Kolonistminner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de opplevde (brev og meldinger, dødsfall, skader, sammenbrudd, raad og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
+- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, samt spillets egen tittel og beskrivelse av den.
+- Kolonistminner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har gjenopplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raide og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
+- Personhistorier: en persons navn, alder, kjønn, trekk, ferdigheter, tro og spillets bakgrunnshistorier, for historien om hvor de kommer fra og hvordan de oppfører seg; og for en stor dåd eller et tap, den hendelsen sammen med det som skjedde rundt den og historien som er skrevet så langt.
 
 Hva som aldri forlater datamaskinen din: lagringsfilene dine, historikken over hendelser som oppbevares på denne datamaskinen, gjenstands-ID-er, kontoidentiteten din og alt fra andre modder.
 
-Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, så RimWorldAI sender forespørsler på egen hånd mens du spiller, uten å spørre hver gang; Fortsett tillater dette.
+Minner sorteres mens kolonistene sover, historier skrives når personer blir relevante for kolonien, og kunst beskrives når du åpner den, så RimWorldAI sender forespørsler på egen hånd mens du spiller, uten en bekreftelse hver gang; Fortsett tillater dette.
 
 {1}
 
@@ -175,13 +178,41 @@ Minner sorteres mens kolonistene sover, og kunst beskrives når du åpner den, s
     <RWAI_RecordEventsInfo>RimWorldAI noterer hva som skjer i kolonien etter hvert som det skjer: brev og meldinger, dødsfall og slåtte pawner, sammenbrudd, raider og andre hendelser, historiene kunst lages av, merkverdige samtaler og sterke minner. Hvert notat går til hovedboken med pawner det gjelder, og det er dette minnene til hver pawn bygges av mens de sover. Opptak er billig og gjør aldri spillet tregere. Slå det av for å stoppe å legge til notater; det som allerede er tatt opp blir værende.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} har ingen profil ennå.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>En profil er et kort portrett av denne personen: hvor de kommer fra, hvordan de er, og hvem som betyr noe for dem. Du kan skrive en nå.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Skrevet av deg, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Skrevet av fortelleren, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Rediger</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Lagre</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Profilen til {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Når fortelleren har skrevet hvor en person kommer fra, vil det å holde musepekeren over barndommen eller voksenlivet i Biografi-fanen vise den fortellingen i stedet for spillets egen bakgrunnstekst. Bakgrunnens tittel, ferdigheter og deaktivert arbeid forblir som de er. Et lite ikon ved siden av bakgrunnshistoriene bytter en person tilbake til spillets tekst.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Viser RimWorldAI-bakgrunnshistorien. Klikk for å vise spillets egen.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Viser spillets egen bakgrunnshistorie. Klikk for å vise RimWorldAI-bakgrunnshistorien.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Fortelleren skriver historien til {0}.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} venter på fortelleren.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Fortelleren legger til i sagaen til {0}.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Opprinnelse</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Hvor denne personen kommer fra, fortalt som en historie. Fortelleren skriver den når AI-en kjører, eller du kan skrive den nå.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Barndom:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Voksen alder:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>De store dådene og slagene i denne personens liv siden de kom, de de ville fortalt barnebarna sine om. Fortelleren legger til en når noe slikt skjer.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Legg til</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Hvordan denne personen oppfører seg og snakker. Fortelleren skriver det etter opprinnelsen, eller du kan skrive det nå.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Tale: {1}. Synspunkt: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Tale:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Utsikter:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Ønsker:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Frykt:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Vane:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Dine notater</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Opprinnelsen til {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Personaen til {0}</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Ny sagaoppføring for {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Saga-oppføring for {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Hva som skjedde:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Hva skjedde (la den stå tom for å fjerne denne oppføringen):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Notater om {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilen kan ikke lagres akkurat nå; koloniens arkiver er ikke åpne.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-størrelsen velger hvilken språkmodell tjeneren kjører. Mini krever ca. 2 GB videominne, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tar lengre tid å laste ned. Kun størrelsene skjermkortet ditt har plass til tilbys. Tilpasset kjører enhver .gguf-modellfil du plasserer i models-mappen i kjøremiljøkatalogen.</RWAI_ModelSizeInfo>
 </LanguageData>

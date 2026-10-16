@@ -429,6 +429,40 @@ public sealed record ConsolidateParams(
 
 public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory);
 
+// An origin both ways: write_origin's result and the origin write_persona and write_saga take. Adulthood travels as
+// an explicit null for a pawn that is not an adult.
+public sealed record OriginWire(string Childhood, [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Adulthood);
+
+public sealed record PersonaWire(string Temperament, string Speech, string Outlook, string Wants, string Fears, string Habit);
+
+public sealed record SagaEntryWire(long Tick, string Text);
+
+// The profile jobs' params open with the pawn's facts (the consolidate shape without the mood, plus adult and
+// born_in_colony).
+public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language);
+
+public sealed record WritePersonaParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, OriginWire Origin, SupportedLanguage Language);
+
+public sealed record WriteSagaParams(
+    string Name,
+    int Age,
+    string? Gender,
+    IReadOnlyList<string> Traits,
+    bool Adult,
+    bool BornInColony,
+    string LedgerPath,
+    JsonElement Chain,
+    int Pawn,
+    long EventSeq,
+    long NowTick,
+    OriginWire Origin,
+    PersonaWire Persona,
+    IReadOnlyList<SagaEntryWire> Entries,
+    int MaxEntries,
+    SupportedLanguage Language);
+
+public sealed record WriteSagaResult(string Text, int? Retire);
+
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(CancelParams))]
 [JsonSerializable(typeof(HelloParams))]
@@ -439,6 +473,12 @@ public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyL
 [JsonSerializable(typeof(ArtDescriptionWireResult))]
 [JsonSerializable(typeof(ConsolidateParams))]
 [JsonSerializable(typeof(ConsolidateWireResult))]
+[JsonSerializable(typeof(WriteOriginParams))]
+[JsonSerializable(typeof(OriginWire))]
+[JsonSerializable(typeof(WritePersonaParams))]
+[JsonSerializable(typeof(PersonaWire))]
+[JsonSerializable(typeof(WriteSagaParams))]
+[JsonSerializable(typeof(WriteSagaResult))]
 [JsonSerializable(typeof(ProviderStatusWire))]
 [JsonSerializable(typeof(ProviderAccountWire))]
 [JsonSerializable(typeof(ProviderLoginResult))]

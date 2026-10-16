@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(Testversion)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>KI-Speicher in Spielständen speichern:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Kolonie-Ereignisse aufzeichnen:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>RimWorldAI-Hintergrundgeschichten anzeigen:</RWAI_ShowBackstories>
     <RWAI_ModelSize>KI-Größe:</RWAI_ModelSize>
     <RWAI_ModelLarge>Groß (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Mittel (8 GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Ein Server, den Sie betreiben</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>der Server, den du betreibst</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>Server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das heruntergeladene Modell. Die Anfragen werden an die von Ihnen eingegebene Adresse gesendet; wer auch immer diesen Server betreibt, kann sie sehen. Die Mod speichert die Adresse und den Schlüssel nur auf diesem Computer.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das heruntergeladene Modell. Die Anfragen werden an die von Ihnen eingegebene Adresse gesendet; wer auch immer diesen Server betreibt, kann sie sehen. Mod speichert die Adresse und den Schlüssel nur auf diesem Computer.
 
 Was Ihren Computer verlässt:
 - Kunstbeschreibungen: Die Art des Gegenstands, sein Material und seine Qualität sowie der spielinterne Titel und die Beschreibung dafür.
-- Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die erlebten Ereignisse (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und starke Gedanken, einschließlich der Namen anderer beteiligter Kolonisten); sowie ihre früheren Erinnerungen.
+- Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die erlebten Ereignisse (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und tiefe Gedanken, einschließlich der Namen anderer beteiligter Kolonisten); sowie ihre früheren Erinnerungen.
+- Geschichten von Personen: Name, Alter, Geschlecht, Eigenschaften, Fähigkeiten, Glaube und die Hintergrundgeschichten des Spiels einer Person, für die Geschichte darüber, woher sie kommen und wie sie sich verhalten; und bei einer großen Tat oder einem Verlust dieses Ereignis zusammen mit den umliegenden Umständen und der bisher geschriebenen Geschichte.
 
-Was Ihren Computer niemals verlässt: Ihre Speicherstände, die Aufzeichnung der Ereignisse auf diesem Computer, Gegenstands-IDs und jegliche Inhalte anderer Mods.
+Was Ihren Computer niemals verlässt: Ihre Speicherstände, die auf diesem Computer geführte Chronik der Ereignisse, Gegenstands-IDs und jegliche Inhalte anderer Mods.
 
-Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird beschrieben, wenn Sie sie öffnen. RimWorldAI sendet daher während des Spielens eigenständig Anfragen; „Fortfahren“ erlaubt dies.
+Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werden geschrieben, wenn Personen in den Fokus der Kolonie rücken, und Kunst wird beschrieben, wenn Sie sie öffnen. RimWorldAI sendet daher während des Spielens eigenständig Anfragen; „Fortfahren“ erlaubt dies.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Es gelten jeweils die Bedingungen des Servers, auf den du den Mod richtest. Handelt es sich um ein Programm auf diesem Computer, gelangt nichts weiter als bis zu diesem Programm; handelt es sich um ein eigenes Gerät an einem anderen Ort, werden die Anfragen über dein Netzwerk dorthin übertragen.</RWAI_ProviderTermsCustom>
@@ -132,11 +134,12 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird b
 
 Was Ihren Computer verlässt:
 - Kunstbeschreibungen: Die Art des Gegenstands, sein Material und seine Qualität sowie der spieleigene Titel und die Beschreibung dafür.
-- Kolonistenerinnerungen: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die Ereignisse, die er erlebt hat (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und starke Gedanken, zusammen mit den Namen anderer beteiligter Kolonisten); sowie seine früheren Erinnerungen.
+- Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die Ereignisse, die er erlebt hat (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und starke Gedanken, zusammen mit den Namen anderer beteiligter Kolonisten); und seine früheren Erinnerungen.
+- Geschichten von Personen: Name, Alter, Geschlecht, Eigenschaften, Fähigkeiten, Glaube und die Hintergrundgeschichten des Spiels einer Person für die Geschichte darüber, woher sie kommt und wie sie sich verhält; und bei einer großen Tat oder einem Verlust dieses Ereignis zusammen mit den umliegenden Ereignissen und der bisher geschriebenen Geschichte.
 
 Was Ihren Computer niemals verlässt: Ihre Speicherdateien, die auf diesem Computer geführte Ereignisaufzeichnung, Gegenstands-IDs, Ihre Konto-Identität und jegliche Inhalte anderer Mods.
 
-Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird beschrieben, wenn Sie sie öffnen. RimWorldAI sendet daher während des Spielens eigenständig Anfragen, ohne jedes Mal nachzufragen; „Fortfahren“ erlaubt dies.
+Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werden geschrieben, wenn Personen in den Fokus der Kolonie rücken, und Kunst wird beschrieben, wenn Sie sie öffnen. Daher sendet RimWorldAI während des Spielens eigenständig Anfragen, ohne jedes Mal nachzufragen; „Fortfahren“ erlaubt dies.
 
 {1}
 
@@ -175,13 +178,41 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, und Kunst wird b
     <RWAI_RecordEventsInfo>RimWorldAI zeichnet das Koloniegeschehen in Echtzeit auf: Briefe und Nachrichten, Tode und bewusstlose Kolonisten, Zusammenbrüche, Überfälle und andere Vorfälle, die Geschichten, aus denen Kunst entsteht, bemerkenswerte Gespräche und tiefe Erinnerungen. Jeder Eintrag gelangt mit den beteiligten Kolonisten ins Hauptbuch und bildet die Grundlage für die Erinnerungen jedes Kolonisten, während er schläft. Die Aufzeichnung ist ressourcenschonend und verlangsamt das Spiel nie. Schalten Sie sie aus, um keine weiteren Einträge hinzuzufügen; Bereits Aufgezeichnetes bleibt erhalten.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} hat noch kein Profil.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Ein Profil ist ein kurzes Porträt dieser Person: woher sie kommt, wie sie ist und wer ihr wichtig ist. Du kannst jetzt eines schreiben.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Geschrieben von dir, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Geschrieben von dem Erzähler, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Bearbeiten</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Schreiben</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Speichern</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Profil von {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Sobald der Erzähler geschrieben hat, woher eine Person stammt, wird durch das Bewegen des Mauszeigers über ihre Kindheit oder ihr Erwachsenenalter im Biografie-Tab diese Erzählung anstelle des spiel-eigenen Hintergrundgeschichte-Textes angezeigt. Der Titel der Hintergrundgeschichte, die Fähigkeiten und die deaktivierten Arbeiten bleiben unverändert. Ein kleines Symbol neben den Hintergrundgeschichten schaltet eine Person wieder auf den Text des Spiels zurück.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Zeigt die RimWorldAI-Hintergrundgeschichte. Klicke, um die spielinterne Geschichte anzuzeigen.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Zeigt die eigene Hintergrundgeschichte des Spiels. Klicke, um die RimWorldAI-Hintergrundgeschichte anzuzeigen.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Der Erzähler schreibt die Geschichte von {0}.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} wartet auf den Erzähler.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Der Geschichtenerzähler fügt der Saga von {0} etwas hinzu.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Ursprung</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Woher diese Person stammt, als Geschichte erzählt. Die erzählende Person schreibt sie, während die KI läuft, oder du kannst sie jetzt schreiben.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Kindheit:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Erwachsenenalter:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>Die großen Taten und Treffer im Leben dieser Person seit ihrer Ankunft – jene, von denen sie ihren Enkeln erzählen würde. Der Geschichtenerzähler fügt einen hinzu, wenn so etwas passiert.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Hinzufügen</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Wie diese Person handelt und spricht. Erzähler schreiben dies nach der Herkunft, oder du kannst es jetzt schreiben.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Sprache: {1}. Einstellung: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Sprache:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Aussichten:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Sucht:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Ängste:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Gewohnheit:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Deine Notizen</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Ursprung von {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Persona von {0}</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Neuer Saga-Eintrag für {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Saga-Eintrag von {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Was passiert ist:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Was ist passiert (leer lassen, um diesen Eintrag zu entfernen):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Notizen zu {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Das Profil kann derzeit nicht gespeichert werden; die Akten der Kolonie sind nicht geöffnet.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Die KI-Größe bestimmt, welches Sprachmodell der Server ausführt. Mini benötigt etwa 2 GB Videospeicher, Small etwa 4 GB, Medium etwa 8 GB und Large etwa 20 GB; größere Modelle schreiben bessere Texte und dauern länger beim Herunterladen. Es werden nur die Größen angeboten, die deine Grafikkarte fassen kann. Benutzerdefiniert führt jede .gguf-Modelldatei aus, die du im Ordner "models" des Laufzeitverzeichnisses ablegst.</RWAI_ModelSizeInfo>
 </LanguageData>

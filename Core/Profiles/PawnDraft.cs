@@ -2,13 +2,20 @@ using System.Text;
 
 namespace AICore.Profiles;
 
-// The digest as plain sentences in a fixed order, for the backstory call to rewrite: identity and backstories (opening
+// The digest as plain sentences in a fixed order: identity and backstories (opening
 // with how long the pawn has been a colonist, then "before he joined", which keeps a 2B from making the pawn a child
 // of the colony), then traits, skills and belief, then people, then condition and gear. The kidnapping or death gets
 // its own sentence with its own date, so no other period in the text can be read as the captivity. A persona, when
-// one exists, follows as lines, with each quirk marked as a habit the pawn keeps when able.
+// one exists, follows as lines, with its habit marked as one the pawn keeps when able. RenderOrigin is the part
+// before the colony, which the origin job retells: identity and backstories, then traits, skills and belief.
 public static class PawnDraft
 {
+    public static string RenderOrigin(PawnDigest digest)
+    {
+        ArgumentNullException.ThrowIfNull(digest);
+        return Identity(digest, withStatus: false) + "\n\n" + Character(digest) + "\n";
+    }
+
     public static string Render(PawnDigest digest, Persona? persona = null)
     {
         ArgumentNullException.ThrowIfNull(digest);
@@ -21,7 +28,7 @@ public static class PawnDraft
         return text.ToString().TrimEnd() + "\n";
     }
 
-    private static string Identity(PawnDigest digest)
+    private static string Identity(PawnDigest digest, bool withStatus = true)
     {
         var pawn = digest.Pawn;
         var subject = pawn.Subject;
@@ -34,7 +41,7 @@ public static class PawnDraft
         if (colonist) who += " who joined " + subject.Colony + " " + GameTime.Ago(digest.TimeAsColonistTicks!.Value);
         else if (pawn.Faction is { } faction) who += " of " + PeopleText.Describe(faction);
         sentences.Add(who + ".");
-        if (pawn.StatusLine is { } status) sentences.Add(StatusSentence(digest, status));
+        if (withStatus && pawn.StatusLine is { } status) sentences.Add(StatusSentence(digest, status));
         var before = colonist ? "Before " + he + " joined " + subject.Colony + ", as a child " : "As a child ";
         if (pawn.Childhood is { } childhood) sentences.Add(before + he + " was a " + childhood.Title + ": " + childhood.Description);
         if (pawn.Adulthood is { } adulthood) sentences.Add("As an adult " + he + " was a " + adulthood.Title + ": " + adulthood.Description);
@@ -127,13 +134,12 @@ public static class PawnDraft
         var he = Pronouns.Subject(subject.Gender);
         var text = new StringBuilder();
         text.Append("Persona of ").Append(subject.FullName).Append(" (how ").Append(he).Append(" behaves when well):\n");
-        if (persona.Temperament.Count > 0) text.Append("temperament: ").AppendJoin(", ", persona.Temperament).Append('\n');
-        if (persona.Voice is { Length: > 0 } voice) text.Append("voice: ").Append(voice).Append('\n');
-        if (persona.Values.Count > 0) text.Append("values: ").AppendJoin(", ", persona.Values).Append('\n');
-        if (persona.Fears.Count > 0) text.Append("fears: ").AppendJoin("; ", persona.Fears).Append('\n');
-        if (persona.Desires.Count > 0) text.Append("desires: ").AppendJoin("; ", persona.Desires).Append('\n');
-        foreach (var quirk in persona.Quirks) text.Append("habit when able: ").Append(quirk).Append('\n');
-        foreach (var (name, stance) in persona.Stances) text.Append("toward ").Append(name).Append(": ").Append(stance).Append('\n');
+        if (persona.Temperament.Length > 0) text.Append("temperament: ").Append(persona.Temperament).Append('\n');
+        if (persona.Speech.Length > 0) text.Append("speech: ").Append(persona.Speech).Append('\n');
+        if (persona.Outlook.Length > 0) text.Append("outlook: ").Append(persona.Outlook).Append('\n');
+        if (persona.Wants.Length > 0) text.Append("wants: ").Append(persona.Wants).Append('\n');
+        if (persona.Fears.Length > 0) text.Append("fears: ").Append(persona.Fears).Append('\n');
+        if (persona.Habit.Length > 0) text.Append("habit when able: ").Append(persona.Habit).Append('\n');
         return text.ToString();
     }
 

@@ -125,6 +125,7 @@
         <Compile Include="Profiles\GameTime.cs" />
         <Compile Include="Profiles\MemoryVoice.cs" />
         <Compile Include="Profiles\PawnDigest.cs" />
+        <Compile Include="Profiles\PawnCard.cs" />
         <Compile Include="Profiles\PawnDraft.cs" />
         <Compile Include="Profiles\Persona.cs" />
         <Compile Include="Profiles\ProfileClean.cs" />
@@ -132,6 +133,7 @@
         <Compile Include="Profiles\ProfileBacklog.cs" />
         <Compile Include="Profiles\ProfileResolver.cs" />
         <Compile Include="Profiles\ReflectedNode.cs" />
+        <Compile Include="Profiles\Saga.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstall.cs" />
         <Compile Include="RuntimeInstaller.cs" />

@@ -69,6 +69,39 @@ public static class DevActionsRegistration
             },
             enabled: () => SelectedPawn() is not null && AICoreMod.Ledger?.Session is not null));
 
+        InstallProfiles();
+
+        handles.Add(DevActions.Register("Ledger", "Checkpoint now",
+            () =>
+            {
+                var session = AICoreMod.Ledger?.Session ?? throw new InvalidOperationException("no ledger session");
+                if (!session.CheckpointAsync().Wait(TimeSpan.FromSeconds(5))) throw new TimeoutException("the writer did not checkpoint within 5 s");
+            },
+            enabled: () => AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Ledger", "Show stats",
+            () =>
+            {
+                var session = AICoreMod.Ledger?.Session ?? throw new InvalidOperationException("no ledger session");
+                var counts = session.Query.CountByKind();
+                DevLog.Ledger.Info($"{session.File.Path}: {session.Query.CountVisibleEvents()} visible events, chain {session.Chain.Json}");
+                foreach (var (kind, count) in counts.OrderByDescending(p => p.Value)) DevLog.Ledger.Info($"  {kind}: {count}");
+                DevLog.Ledger.Info($"  state keys: art {session.CountStateKeys("art")}, memory {session.CountStateKeys("memory")}, origin {session.CountStateKeys(PawnOrigin.Kind)}, persona {session.CountStateKeys(Persona.Kind)}, saga {session.CountStateKeys(PawnSaga.Kind)}");
+            },
+            enabled: () => AICoreMod.Ledger?.Session is not null));
+
+        handles.Add(DevActions.Register("Feed", "Write a test record at every level", () =>
+        {
+            DevLog.Actions.Trace($"trace test record");
+            DevLog.Actions.Debug($"debug test record");
+            DevLog.Actions.Info($"info test record", new TraceField("test", "field"));
+            DevLog.Actions.Warning($"warning test record");
+            DevLog.Actions.Error($"error test record");
+        }));
+        handles.Add(DevActions.Register("Feed", "Fail a test span", () => throw new InvalidOperationException("the test span failed as asked")));
+    }
+
+    private static void InstallProfiles()
+    {
         handles.Add(DevActions.Register("Profiles", "Reflect selected pawn",
             () =>
             {
@@ -96,33 +129,45 @@ public static class DevActionsRegistration
                 ? profiles.Backlog.IsPending(pawn.thingIDNumber) ? "pending" : profiles.Backlog.IsKnown(pawn.thingIDNumber) ? "profiled" : "not profiled" : "select a pawn", StatusInterval),
             () => SelectedPawn() is not null && AICoreMod.Profiles is not null));
 
-        handles.Add(DevActions.Register("Ledger", "Checkpoint now",
+        handles.Add(DevActions.Register("Profiles", "Write selected pawn's origin and persona now",
             () =>
             {
-                var session = AICoreMod.Ledger?.Session ?? throw new InvalidOperationException("no ledger session");
-                if (!session.CheckpointAsync().Wait(TimeSpan.FromSeconds(5))) throw new TimeoutException("the writer did not checkpoint within 5 s");
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
+                var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
+                if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} is not a humanlike flesh pawn");
+                if (!profiles.ProfileNow(pawn)) throw new InvalidOperationException("no game, ledger session or online server, a profile is being written, or the pawn cannot be reflected now");
             },
-            enabled: () => AICoreMod.Ledger?.Session is not null));
-        handles.Add(DevActions.Register("Ledger", "Show stats",
+            DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
+                ? profiles.Writing == pawn.thingIDNumber ? "writing" : profiles.Persona(pawn.thingIDNumber) is null ? "no persona" : "has a persona"
+                : "select a pawn", StatusInterval),
+            () => SelectedPawn() is not null && AICoreMod.Profiles is { Writing: null }));
+        handles.Add(DevActions.Register("Profiles", "Write a saga entry from selected pawn's top event",
             () =>
             {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
+                var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
                 var session = AICoreMod.Ledger?.Session ?? throw new InvalidOperationException("no ledger session");
-                var counts = session.Query.CountByKind();
-                DevLog.Ledger.Info($"{session.File.Path}: {session.Query.CountVisibleEvents()} visible events, chain {session.Chain.Json}");
-                foreach (var (kind, count) in counts.OrderByDescending(p => p.Value)) DevLog.Ledger.Info($"  {kind}: {count}");
-                DevLog.Ledger.Info($"  state keys: art {session.CountStateKeys("art")}, memory {session.CountStateKeys("memory")}, profile {session.CountStateKeys(ProfileRow.Kind)}");
+                var top = session.Query.SalienceForPawn(pawn.thingIDNumber)
+                    .OrderByDescending(s => s.Score).ThenByDescending(s => s.EventSeq).FirstOrDefault()
+                    ?? throw new InvalidOperationException($"{pawn.LabelShort} has no scored events; consolidate first");
+                if (!profiles.SagaFor(pawn.thingIDNumber, top.EventSeq)) throw new InvalidOperationException($"event {top.EventSeq} is in the saga already, a saga entry is being written, or no game is running");
+                DevLog.Actions.Info($"{pawn.LabelShort}: saga entry from event {top.EventSeq} (score {top.Score}, {top.Decay}): {top.Reason}");
             },
-            enabled: () => AICoreMod.Ledger?.Session is not null));
-
-        handles.Add(DevActions.Register("Feed", "Write a test record at every level", () =>
-        {
-            DevLog.Actions.Trace($"trace test record");
-            DevLog.Actions.Debug($"debug test record");
-            DevLog.Actions.Info($"info test record", new TraceField("test", "field"));
-            DevLog.Actions.Warning($"warning test record");
-            DevLog.Actions.Error($"error test record");
-        }));
-        handles.Add(DevActions.Register("Feed", "Fail a test span", () => throw new InvalidOperationException("the test span failed as asked")));
+            DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
+                ? $"{profiles.Saga(pawn.thingIDNumber)?.Entries.Count ?? 0} of {SagaLimits.MaxEntries} entries{(profiles.WritingSaga(pawn.thingIDNumber) ? ", writing" : "")}"
+                : "select a pawn", StatusInterval),
+            () => SelectedPawn() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Profiles", "Dump selected pawn's card",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
+                var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
+                var id = pawn.thingIDNumber;
+                var memory = AICoreMod.Ledger?.Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(id)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson)?.Text : null;
+                var card = PawnCard.Render(pawn.LabelShort, profiles.Persona(id), profiles.Origin(id), profiles.Saga(id), memory);
+                WriteLog($"card-{id}", $"{card}\n({card.Length} characters, about {PawnCard.Tokens(card)} tokens)\n");
+            },
+            enabled: () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));
     }
 
     private static Pawn? SelectedPawn() => Current.ProgramState == ProgramState.Playing ? Find.Selector?.SingleSelectedThing as Pawn : null;

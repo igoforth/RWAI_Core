@@ -72,6 +72,62 @@ public class JsonRpcTransportTests
         Assert.Equal("Untitled", wire.GetProperty("title").GetString());
     }
 
+    private static Task<string> ProfileServer(FakeRpcServer.Received request) => request.Method switch
+    {
+        "write_origin" => Task.FromResult(FakeRpcServer.Json(new { childhood = "Raised by wolves.", adulthood = (string?)null })),
+        "write_persona" => Task.FromResult(FakeRpcServer.Json(new { temperament = "calm", speech = "terse", outlook = "wary", wants = "a home", fears = "fire", habit = "whittles" })),
+        "write_saga" => Task.FromResult(FakeRpcServer.Json(new { text = "She held the gate.", retire = 2 })),
+        _ => FakeRpcServer.Standard(request),
+    };
+
+    private static readonly ProfileFacts Facts = new("Ana", 14, "female", ["Tough"], Adult: false, BornInColony: true);
+
+    [Fact]
+    public async Task Profile_jobs_travel_in_the_wire_contract()
+    {
+        await using var server = FakeRpcServer.Start(ProfileServer);
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+
+        var origin = Assert.IsType<JobResult.Origin>((await transport.SendAsync(new JobRequest(1, DateTime.UtcNow, SupportedLanguage.German, new Job.Origin(7, Facts, "Ana, called Ana, ...")), CancellationToken.None)).Result);
+        Assert.Equal(new JobResult.Origin(7, "Raised by wolves.", null), origin);
+        var wire = Assert.Single(server.Requests, r => r.Method == "write_origin").Params!.Value;
+        Assert.Equal("Ana", wire.GetProperty("name").GetString());
+        Assert.Equal(14, wire.GetProperty("age").GetInt32());
+        Assert.Equal("female", wire.GetProperty("gender").GetString());
+        Assert.Equal("Tough", wire.GetProperty("traits")[0].GetString());
+        Assert.False(wire.GetProperty("adult").GetBoolean());
+        Assert.True(wire.GetProperty("born_in_colony").GetBoolean());
+        Assert.Equal("Ana, called Ana, ...", wire.GetProperty("draft").GetString());
+        Assert.Equal((int)SupportedLanguage.German, wire.GetProperty("language").GetInt32());
+        Assert.False(wire.TryGetProperty("pawn", out _));
+
+        var persona = Assert.IsType<JobResult.Persona>((await transport.SendAsync(new JobRequest(2, DateTime.UtcNow, SupportedLanguage.English, new Job.Persona(7, Facts, new OriginParts("Raised by wolves.", null))), CancellationToken.None)).Result);
+        Assert.Equal(new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles"), persona.Value);
+        wire = Assert.Single(server.Requests, r => r.Method == "write_persona").Params!.Value;
+        Assert.Equal("Raised by wolves.", wire.GetProperty("origin").GetProperty("childhood").GetString());
+        Assert.Equal(System.Text.Json.JsonValueKind.Null, wire.GetProperty("origin").GetProperty("adulthood").ValueKind);
+
+        var chain = new Ledger.TimelineChain([("tl-b", long.MaxValue), ("tl-a", 30)]);
+        var saga = new Job.Saga("/ledgers/w.db", chain, 7, 412, 90000, Facts, new OriginParts("Raised by wolves.", "Led a caravan."),
+            new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles"), [new Profiles.SagaEntry(100, "Came in winter.", 3)], 6);
+        var sung = Assert.IsType<JobResult.Saga>((await transport.SendAsync(new JobRequest(3, DateTime.UtcNow, SupportedLanguage.English, saga), CancellationToken.None)).Result);
+        Assert.Equal(new JobResult.Saga(7, 412, "She held the gate.", 2), sung);
+        wire = Assert.Single(server.Requests, r => r.Method == "write_saga").Params!.Value;
+        Assert.Equal("/ledgers/w.db", wire.GetProperty("ledger_path").GetString());
+        Assert.Equal("tl-a", wire.GetProperty("chain")[1][0].GetString());
+        Assert.Equal(7, wire.GetProperty("pawn").GetInt32());
+        Assert.Equal(412, wire.GetProperty("event_seq").GetInt64());
+        Assert.Equal(90000, wire.GetProperty("now_tick").GetInt64());
+        Assert.Equal("Led a caravan.", wire.GetProperty("origin").GetProperty("adulthood").GetString());
+        Assert.Equal("whittles", wire.GetProperty("persona").GetProperty("habit").GetString());
+        Assert.False(wire.GetProperty("persona").TryGetProperty("source", out _));
+        Assert.Equal(100, wire.GetProperty("entries")[0].GetProperty("tick").GetInt64());
+        Assert.Equal("Came in winter.", wire.GetProperty("entries")[0].GetProperty("text").GetString());
+        Assert.False(wire.GetProperty("entries")[0].TryGetProperty("event_seq", out _));
+        Assert.Equal(6, wire.GetProperty("max_entries").GetInt32());
+    }
+
     [Fact]
     public async Task Ready_follows_the_heartbeat()
     {

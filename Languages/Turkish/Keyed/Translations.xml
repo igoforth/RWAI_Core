@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(test sürümü)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Yapay zeka hafızasını kayıtlara dahil et:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Koloni olaylarını kaydet:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>RimWorldAI geçmiş hikayelerini göster:</RWAI_ShowBackstories>
     <RWAI_ModelSize>Yapay Zeka Boyutu:</RWAI_ModelSize>
     <RWAI_ModelLarge>Büyük (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Orta (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Yönettiginiz bir sunucu</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>çalıştırdığınız sunucu</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>sunucu</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI, isteklerini indirdiği model yerine {0} adresine gönderebilir. İstekler girdiğiniz adrese gider; bu sunucuyu işleten kişi bunları görür. Mod, adresi ve anahtarı yalnızca bu bilgisayarda saklar.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI, isteklerini indirdiği model yerine {0} adresine gönderebilir. İstekler girdiğiniz adrese gider; bu sunucuyu kim çalıştırıyorsa onları görür. Mod, adresi ve anahtarı yalnızca bu bilgisayarda saklar.
 
 Bilgisayarınızdan ayrılanlar:
-- Sanat eseri tanımları: Eşyanın türü, malzemesi ve kalitesi ile oyunun kendisinin buna verdiği başlık ve tanım.
-- Koloni sakini anıları: Koloni sakininin adı, yaşı, cinsiyeti, özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler, olaya dahil olan diğer koloni sakinlerinin adlarıyla birlikte) ve önceki anıları.
+- Sanat tasvirleri: Eşyanın türü, malzemesi ve kalitesi ile oyunun kendi başlığı ve açıklaması.
+- Koloni sakini hafızaları: Koloni sakininin adı, yaşı, cinsiyeti, kişilik özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler, katılan diğer koloni sakinlerinin adlarıyla birlikte) ve daha önceki hafızaları.
+- Kişilerin hikayeleri: Nereden geldiklerinin ve nasıl davrandıklarının hikayesi için bir kişinin adı, yaşı, cinsiyeti, kişilik özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; büyük bir başarı veya kayıp durumunda ise, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış olan hikaye.
 
 Bilgisayarınızdan asla ayrılmayanlar: Kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID) ve diğer modlara ait hiçbir şey.
 
-Anılar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları açtığınızda tanımlanır, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
+Hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin dikkatini çektikçe yazılır ve sanat eserleri siz onları açtığınızda tasvir edilir, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Geçerli olan şartlar, modu yönlendirdiğiniz sunucununkilerdir. Eğer bu bilgisayardaki bir programsa, hiçbir şey o programdan öteye gitmez; başka bir yerdeki size ait bir makineyse, istekler ağınız üzerinden oraya ulaşır.</RWAI_ProviderTermsCustom>
@@ -128,15 +130,16 @@ Anılar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları açt�
     <RWAI_ProviderPlanChatGpt>ChatGPT planı</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude planı</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>RimWorldAI için kendi {0} kullanın</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI, isteklerini bilgisayarınızdaki model yerine {0} hizmetine gönderebilir. İstekler, hâlihazırda ödediğiniz plandan düşer; mod bu işlem için hiçbir ücret talep etmez ve hesap şifrenizi asla görmez.
+    <RWAI_ProviderNoticeBody>RimWorldAI, isteklerini bilgisayarınızdaki model yerine {0} hizmetine gönderebilir. İstekler hâlihazırda ödediğiniz plandan düşer; mod bunun için hiçbir ücret talep etmez ve hesap şifrenizi asla görmez.
 
 Bilgisayarınızdan dışarı çıkanlar:
-- Sanat tasvirleri: Eşyanın türü, malzemesi ve kalitesi ile oyunun kendisinin o eşya için sunduğu başlık ve açıklama.
-- Koloni sakini hafızaları: Koloni sakininin adı, yaşı, cinsiyeti, kişilik özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları) ve önceki hafızaları.
+- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi ile oyunun kendisi tarafından verilen başlık ve betimleme.
+- Koloni sakini anıları: koloni sakininin adı, yaşı, cinsiyeti, özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, sinir krizleri, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları); ve önceki anıları.
+- Kişilerin hikayeleri: nereden geldikleri ve nasıl davrandıklarına dair hikaye için kişinin adı, yaşı, cinsiyeti, özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; ve büyük bir başarı veya kayıp durumunda, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış hikaye.
 
-Bilgisayarınızdan asla çıkmayanlar: Kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID), hesap kimliğiniz ve diğer modlara ait hiçbir şey.
+Bilgisayarınızdan asla çıkmayanlar: kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID), hesap kimliğiniz ve diğer modlara ait hiçbir şey.
 
-Hafızalar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları açtığınızda tasvir edilir; bu nedenle RimWorldAI, siz oynarken her defasında bir istem göstermeksizin kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
+Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikkatini çektiğinde yazılır ve sanat eserleri siz onları açtığınızda betimlenir; bu nedenle RimWorldAI, siz oynarken her seferinde bir komut beklemeden kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
 
 {1}
 
@@ -175,13 +178,41 @@ Hafızalar koloni sakinleri uyurken sıralanır ve sanat eserleri siz onları a�
     <RWAI_RecordEventsInfo>RimWorldAI, koloni içerisinde gerçekleşen olayları anında kaydeder: Mektuplar ve mesajlar, ölümler ve yere serilen piyonlar, zihinsel çöküşler, baskınlar ve diğer olaylar, sanat eserlerine işlenen hikayeler, dikkate değer konuşmalar ve güçlü anılar. Her not, ilgili piyonlarla birlikte deftere işlenir ve piyonlar uyurken anıları bu notlardan oluşturulur. Kayıt işlemi oldukça hafiftir ve oyunu asla yavaşlatmaz. Yeni not eklemeyi durdurmak için kapatabilirsiniz; zaten kaydedilmiş olanlar kalır.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} kullanıcısının henüz bir profili yok.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Profil, bu kişinin kısa bir portresidir: nereden geldikleri, nasıl biri oldukları ve kimleri önemsedikleri. Şimdi bir tane yazabilirsiniz.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Senin tarafından yazıldı, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Hikâye anlatıcısı {0} tarafından yazıldı</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Düzenle</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Yaz</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Kaydet</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>{0} Profili</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Anlatıcı bir kişinin nereden geldiğini yazdıktan sonra, Biyografi sekmesinde çocukluğunun veya yetişkinliğinin üzerine gelindiğinde oyunun kendi öz geçmiş metni yerine bu anlatı gösterilir. Öz geçmişin unvanı, yetenekleri ve devre dışı bırakılan işleri olduğu gibi kalır. Öz geçmişlerin yanındaki küçük bir simge, kişiyi tekrar oyunun kendi metnine döndürür.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>RimWorldAI geçmiş hikayesi gösteriliyor. Oyunun kendi hikayesini göstermek için tıklayın.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Oyunun kendi arka plan hikayesi gösteriliyor. RimWorldAI arka plan hikayesini göstermek için tıklayın.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Hikâye anlatıcısı, {0} adlı kişinin hikâyesini yazıyor.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} hikâye anlatıcısını bekliyor.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Hikâye anlatıcısı, {0} kişisinin destanına yeni detaylar ekliyor.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Köken</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Bu kişinin nereden geldiği, bir hikaye olarak anlatılır. Hikaye anlatıcısı bunu YZ çalışırken yazar veya siz şimdi yazabilirsiniz.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Çocukluk:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Yetişkinlik:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Destan</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>Bu kişinin geldiğinden beri yaptığı büyük işler ve vurduğu darbeler; torunlarına anlatacağı türden şeyler. Masalcı, böyle bir şey olduğunda yeni bir tane ekler.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Ekle</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Bu kişinin nasıl davrandığı ve konuştuğu. Anlatıcı bunu kökenden sonra yazar veya şimdi siz yazabilirsiniz.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Mizaç: {0}. Konuşma: {1}. Bakış Açısı: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Mizaç:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Konuşma:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Görünüm:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>İstekler:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Korkular:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Alışkanlık:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Notlarınız</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>{0} Kökeni</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>{0} Personası</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>{0} için yeni destan girdisi</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>{0} destanı girdisi</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Ne oldu:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Ne oldu (bu girdiyi kaldırmak için boş bırakın):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>{0} Hakkında Notlar</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil şu anda kaydedilemiyor; koloninin kayıtları erişime açık değil.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>YAZI boyutu, sunucunun çalıştırdığı dil modelini seçer. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleğine ihtiyaç duyar; daha büyük modeller daha iyi metinler yazar ve indirilmeleri daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel, çalışma zamanı dizininin models klasörüne yerleştirdiğiniz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
 </LanguageData>

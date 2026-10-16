@@ -156,6 +156,9 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             {
                 Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
                 Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
+                Job.Origin origin => await SendAsync(connection, origin, request.Language, token).ConfigureAwait(false),
+                Job.Persona persona => await SendAsync(connection, persona, request.Language, token).ConfigureAwait(false),
+                Job.Saga saga => await SendAsync(connection, saga, request.Language, token).ConfigureAwait(false),
                 _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
             };
             return span.Return(new JobResponse(request.JobId, clock.Elapsed, request.Language, result));
@@ -188,6 +191,48 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             RpcJsonContext.Default.ConsolidateWireResult,
             token).ConfigureAwait(false);
         return new JobResult.Consolidation(wire.Pawn, wire.ThroughSeq, wire.Events ?? [], wire.Memory ?? "");
+    }
+
+    private static async Task<JobResult.Origin> SendAsync(JsonRpcConnection connection, Job.Origin job, SupportedLanguage language, CancellationToken token)
+    {
+        var facts = job.Facts;
+        var wire = await connection.InvokeAsync(
+            "write_origin",
+            new WriteOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Draft, language),
+            RpcJsonContext.Default.WriteOriginParams,
+            RpcJsonContext.Default.OriginWire,
+            token).ConfigureAwait(false);
+        return new JobResult.Origin(job.Pawn, wire.Childhood ?? "", wire.Adulthood);
+    }
+
+    private static async Task<JobResult.Persona> SendAsync(JsonRpcConnection connection, Job.Persona job, SupportedLanguage language, CancellationToken token)
+    {
+        var facts = job.Facts;
+        var wire = await connection.InvokeAsync(
+            "write_persona",
+            new WritePersonaParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, new OriginWire(job.Background.Childhood, job.Background.Adulthood), language),
+            RpcJsonContext.Default.WritePersonaParams,
+            RpcJsonContext.Default.PersonaWire,
+            token).ConfigureAwait(false);
+        return new JobResult.Persona(job.Pawn, new Profiles.Persona(wire.Temperament ?? "", wire.Speech ?? "", wire.Outlook ?? "", wire.Wants ?? "", wire.Fears ?? "", wire.Habit ?? ""));
+    }
+
+    private static async Task<JobResult.Saga> SendAsync(JsonRpcConnection connection, Job.Saga job, SupportedLanguage language, CancellationToken token)
+    {
+        var facts = job.Facts;
+        var persona = job.Character;
+        using var chain = JsonDocument.Parse(job.Chain.Json);
+        var wire = await connection.InvokeAsync(
+            "write_saga",
+            new WriteSagaParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony,
+                job.LedgerPath, chain.RootElement.Clone(), job.Pawn, job.EventSeq, job.NowTick,
+                new OriginWire(job.Background.Childhood, job.Background.Adulthood),
+                new PersonaWire(persona.Temperament, persona.Speech, persona.Outlook, persona.Wants, persona.Fears, persona.Habit),
+                [.. job.Entries.Select(e => new SagaEntryWire(e.Tick, e.Text))], job.MaxEntries, language),
+            RpcJsonContext.Default.WriteSagaParams,
+            RpcJsonContext.Default.WriteSagaResult,
+            token).ConfigureAwait(false);
+        return new JobResult.Saga(job.Pawn, job.EventSeq, wire.Text ?? "", wire.Retire);
     }
 
     // Asks the server to exit on its own; the caller still owns the process and falls back to signals.

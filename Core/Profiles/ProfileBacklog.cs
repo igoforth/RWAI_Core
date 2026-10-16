@@ -85,6 +85,16 @@ public sealed class ProfileBacklog(int capacity = ProfileBacklog.DefaultCapacity
         return request;
     }
 
+    // Takes one pawn out of turn (a profile asked for now), whether or not it waits or is already profiled; it counts
+    // as in flight like a taken request. False when it is in flight already.
+    public bool Claim(int pawn)
+    {
+        if (inFlight.Contains(pawn)) return false;
+        _ = waiting.RemoveAll(r => r.Pawn == pawn);
+        _ = known.Remove(pawn);
+        return inFlight.Add(pawn);
+    }
+
     public void Completed(int pawn)
     {
         _ = inFlight.Remove(pawn);

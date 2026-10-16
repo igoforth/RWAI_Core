@@ -14,6 +14,7 @@
     <RWAI_TestVersion>（測試版本）</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>在存檔中包含 AI 記憶：</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>記錄殖民地事件：</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>顯示 RimWorldAI 背景故事：</RWAI_ShowBackstories>
     <RWAI_ModelSize>人工智慧大小：</RWAI_ModelSize>
     <RWAI_ModelLarge>大型 (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>中等 (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>由您運行的伺服器</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>您執行的伺服器</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>伺服器</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI 可以將其請求發送到 {0}，而非其下載的模型。請求會發送到您輸入的地址；運行該伺服器的任何人都能看到這些請求。此 Mod 僅在本機電腦上儲存該地址與金鑰。
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI 可以將其請求發送到 {0}，而非其下載的模型。請求將發送到您輸入的地址；運行該伺服器的任何人都能看到這些請求。本 Mod 僅在此電腦上儲存該地址與金鑰。
 
-離開您電腦的資訊：
+離開您電腦的內容：
 - 藝術品描述：物品的種類、材質與品質，以及遊戲本身為其提供的標題與描述。
-- 殖民者記憶：殖民者的姓名、年齡、性別、特質與情緒；他們經歷過的事件（信件與訊息、死亡、受傷、崩潰、襲擊與其他事件、故事、對話以及強烈的想法，包含涉及的其他殖民者姓名）；以及他們早期的記憶。
+- 殖民者記憶：殖民者的姓名、年齡、性別、特質與情緒；他們經歷過的事件（信件與訊息、死亡、受傷、精神崩潰、襲擊與其他事件、傳說、對話與強烈想法，以及涉及的其他殖民者姓名）；以及他們早期的記憶。
+- 人物故事：個人的姓名、年齡、性別、特質、技能、信仰以及遊戲的背景故事，用於講述他們來自何處以及行為方式的故事；對於偉大壯舉或重大損失，則包含該事件及其周圍事件和目前為止寫下的故事。
 
-絕不離開您電腦的資訊：您的存檔檔案、本機電腦上記錄的事件、物品 ID，以及來自其他 Mod 的任何內容。
+絕不離開您電腦的內容：您的存檔檔案、本電腦上保留的事件記錄、物品 ID，以及來自其他 Mod 的任何內容。
 
-殖民者睡眠時會整理記憶，當您開啟藝術品時會生成描述，因此 RimWorldAI 會在您遊玩時自動發送請求；按下「繼續」即表示允許此操作。
+殖民者睡覺時會整理記憶，當有人引起殖民地關注時會撰寫故事，當您打開藝術品時會對其進行描述，因此 RimWorldAI 會在您遊玩時自行發送請求；選擇「繼續」即代表允許此行為。
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>無論適用何種條款，皆取決於您將模組指向的伺服器。若伺服器為此電腦上的程式，資料絕不會傳輸至該程式之外；若為您位於他處的機器，請求則會透過您的網路傳輸至該處。</RWAI_ProviderTermsCustom>
@@ -128,19 +130,20 @@
     <RWAI_ProviderPlanChatGpt>ChatGPT 方案</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>克勞德計畫</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>針對 RimWorldAI 使用您自己的 {0}</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI 可以將其請求發送到 {0}，而不是您電腦上的模型。請求次數會計入您已付費的方案；本模組對此不收取任何費用，且絕不會取得您的帳戶密碼。
+    <RWAI_ProviderNoticeBody>RimWorldAI 可以將其請求發送到 {0}，而不是您電腦上的模型。請求次數會計入您已付費的方案中；此模組不對此收取任何費用，且絕不會存取您的帳號密碼。
 
-離開您電腦的資訊：
-- 藝術品描述：物品類型、材質與品質，以及遊戲本身為其生成的名稱與描述。
-- 殖民者記憶：殖民者的姓名、年齡、性別、特質與情緒；他們經歷過的事件（信件與訊息、死亡、受傷、崩潰、襲擊與其他事件、傳說、對話與強烈想法，包含涉及的其他殖民者姓名）；以及他們早期的記憶。
+傳出您電腦的內容：
+- 藝術品描述：物品種類、材質與品質，以及遊戲本身為其提供的標題與描述。
+- 殖民者記憶：殖民者的姓名、年齡、性別、特質與情緒；他們經歷過的事件（信件與訊息、死亡、受傷、崩潰、襲擊與其他事件、傳說、對話與強烈想法，以及參與其中的其他殖民者姓名）；以及他們先前的記憶。
+- 人物故事：人物的姓名、年齡、性別、特質、技能、信仰與遊戲背景故事（用於生成其出身與行為的故事）；以及對於重大事蹟或損失，該事件與周圍相關事件及目前已寫下的故事。
 
-絕不離開您電腦的資訊：您的存檔檔案、保留在此電腦上的事件記錄、物品 ID、您的帳戶身份，以及來自其他模組的任何內容。
+絕不離開您電腦的內容：您的存檔檔案、本電腦上保存的事件紀錄、物品 ID、您的帳號身分資訊，以及來自其他模組的任何內容。
 
-記憶會在殖民者睡覺時進行整理，而藝術品則會在您開啟時進行描述，因此 RimWorldAI 會在您遊玩時自動發送請求，每次都不會跳出提示；點擊「繼續」即表示允許此行為。
+記憶會在殖民者睡覺時進行整理，故事會在人物引起殖民地注意時撰寫，而藝術品則會在您開啟時進行描述，因此 RimWorldAI 會在您遊玩時自行發送請求，每次不會再跳出提示；點擊「繼續」即表示允許此操作。
 
 {1}
 
-{2} 可能會變更這些條款。當 RimWorldAI 因應變更進行調整時，會在再次使用您的方案前顯示此通知。</RWAI_ProviderNoticeBody>
+{2} 可能會變更這些條款。當 RimWorldAI 因應變更進行調整時，會在再次使用您的方案之前重新顯示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登入時會在您的瀏覽器中使用 OpenAI 的專屬頁面。您的使用受 OpenAI 的「使用 ChatGPT 登入條款」和「ChatGPT 條款」所約束；使用量會顯示在 chatgpt.com 的「設定 &gt; 使用量」下方，您也可以在該處設定此應用程式的使用上限或中斷連線。RimWorldAI 只會將登入權杖儲存在此電腦上的 RWAI 資料夾中。</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI 運行的 Claude Code 完全是 Anthropic 所發布的原始程式：包含您自行安裝的版本，或者當遊戲無法執行該程式時，由系統為您從 Anthropic 下載並核對 Anthropic 所發布之雜湊值的版本（約 250 MB）。您會在瀏覽器中於 Anthropic 的官方頁面登入；RimWorldAI 絕不會讀取或儲存您的 Claude 登入憑證，也不會自行傳送任何內容給 Anthropic。您的使用受限於您的方案所適用的 Anthropic 條款（Pro 和 Max 方案適用消費者條款，Team 和 Enterprise 方案適用商業條款）及其使用政策。您可以在 Claude 設定中選擇退出 Anthropic 的對話訓練。每筆請求都會扣除您方案限額中的一次用量，或者在 Max 與 Team 方案中扣除其包含的每月 API 點數；Anthropic 表示可能會在通知後變更此機制。在 Claude Code 中輸入 /usage 可檢視您的限額。若 Claude Code 是使用 API 金鑰登入，則請求費用將由該帳戶支付。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 繼續</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@
     <RWAI_RecordEventsInfo>RimWorldAI 會即時記錄殖民地發生的一切：信件與訊息、死亡與倒地的角色、精神崩潰、襲擊與其他事件、雕刻藝術所依據的傳說、值得注意的對話以及強烈的記憶。每條記錄都會與相關的角色一同記入帳簿，並成為角色睡眠時建構記憶的素材。記錄過程消耗極低，絕不會拖慢遊戲速度。關閉此功能即可停止新增記錄；已記錄的內容將會保留。</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>個人檔案</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} 目前尚無個人檔案。</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>個人檔案是對此人的簡短介紹：他們來自哪裡、性格如何，以及對他們而言誰最重要。您現在可以撰寫一份。</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>由你編寫，{0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>由說書人 {0} 所著</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>編輯</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>書寫</RWAI_ProfileWrite>
     <RWAI_ProfileSave>儲存</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>{0} 的個人檔案</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>當講古者寫下某人的出身後，在「履歷」標籤頁中將游標懸停在其童年或成年背景上，就會顯示該故事而非遊戲原本的背景故事文字。背景故事的名稱、技能與停用的工作將保持不變。背景故事旁的小圖示可將該角色切換回遊戲原本的文字。</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>目前顯示的是 RimWorldAI 背景故事。點擊以顯示遊戲原本的背景故事。</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>顯示遊戲原本的背景故事。點擊以顯示 RimWorldAI 背景故事。</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>說書人正在撰寫 {0} 的故事。</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} 正在等待說書人。</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>說書人正在為 {0} 的傳奇故事添增新篇章。</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>起源</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>以故事形式講述此人的背景。敘事者會在 AI 運作時撰寫此故事，或者你現在就可以撰寫。</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>童年：</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>成年期：</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>傳奇</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>此人來到這裡後，一生中最偉大的事蹟與創舉，也就是他們會向子孫炫耀的故事。每當發生類似事件時，說書人都會將其記錄下來。</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>新增</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>人格</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>此人的言行舉止。說書人會在出身之後撰寫，或是你現在就可以撰寫。</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>性情：{0}。言語：{1}。觀點：{2}。</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>性情：</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>交談：</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>外觀：</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>需求：</RWAI_ProfileWants>
+    <RWAI_ProfileFears>恐懼：</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>習慣：</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>你的筆記</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>{0}的起源</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>{0} 的人格面具</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>{0} 的新冒險日誌條目</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>{0} 的傳奇條目</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>發生了什麼事：</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>發生了什麼事（留空以移除此條目）：</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>關於 {0} 的筆記</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>目前無法儲存設定檔；殖民地的記錄尚未開放。</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI 大小會決定伺服器運行的語言模型。Mini 大約需要 2 GB 視訊記憶體，Small 約需 4 GB，Medium 約需 8 GB，Large 則約需 20 GB；較大的模型能撰寫品質更好的文字，但需要更長的下載時間。系統僅會提供您顯示卡所能容納的大小選項。「自訂」則可運行您放置於執行階段目錄中 models 資料夾內的任何 .gguf 模型檔案。</RWAI_ModelSizeInfo>
 </LanguageData>

@@ -14,6 +14,7 @@
     <RWAI_TestVersion>（テスト版）</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>AIのメモリーをセーブデータに含める:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>コロニーイベントを記録:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>RimWorldAIのバックストーリーを表示:</RWAI_ShowBackstories>
     <RWAI_ModelSize>AIサイズ:</RWAI_ModelSize>
     <RWAI_ModelLarge>大 (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>ミディアム（8GB）</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>あなたが運営するサーバー</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>あなたが実行しているサーバー</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>サーバー</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAIは、ダウンロードしたモデルの代わりに{0}へリクエストを送信できます。リクエストは入力されたアドレスに送信され、そのサーバーの管理者が内容を閲覧できます。本モッドは、アドレスとキーをこのコンピューター上にのみ保存します。
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAIは、ダウンロードしたモデルの代わりに{0}へリクエストを送信できます。リクエストは入力したアドレスに送信され、そのサーバーの管理者に参照されます。このモッドはアドレスとキーをこのコンピューター上にのみ保存します。
 
-お使いのコンピューターから送信される情報:
-- 芸術作品の説明: アイテムの種類、素材、品質、ゲーム内のタイトルおよび説明文。
-- 入植者の記憶: 入植者の名前、年齢、性別、素質、心情、体験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、叙事詩、会話、強い考え、関与した他の入植者の名前）、およびそれ以前の記憶。
+コンピューターから送信される情報:
+- 芸術作品の説明: アイテムの種類、素材、品質、ゲーム内でのタイトルおよび説明。
+- 入植者の記憶: 入植者の名前、年齢、性別、特性、心情。体験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語り草、会話、強い考え、関与した他の入植者の名前）、および過去の記憶。
+- 人物の物語: 人物の名前、年齢、性別、特性、スキル、生い立ちや行動様式に関するゲーム内のバックストーリー。偉業や喪失の際には、その出来事と周囲の状況、およびこれまでに執筆された物語。
 
-コンピューターから絶対に送信されない情報: セーブデータ、このコンピューターに保存された出来事の記録、アイテムID、他のモッドのデータ。
+コンピューターから送信されない情報: セーブデータ、このコンピューターに保存された出来事の記録、アイテムID、他モッドのあらゆるデータ。
 
-記憶は入植者が睡眠中に整理され、芸術作品は開いた時に説明が生成されます。そのため、RimWorldAIはプレイ中に自動でリクエストを送信します。「続行」を押すとこれを許可します。
+記憶は入植者が眠っている間に整理され、物語は人物がコロニーの目を引いたときに執筆され、芸術作品はその詳細を開いたときに説明が生成されます。そのため、RimWorldAIはプレイ中に自動的にリクエストを送信します。「続行」を選択するとこれを許可します。
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>適用される条件は、本モッドの接続先となるサーバーの規約に準拠します。接続先がこのコンピューター上のプログラムである場合、データがそのプログラムを超えて送信されることはありません。接続先が別の場所にあるご自身のマシンである場合、リクエストはお使いのネットワーク経由でそのマシンに送信されます。</RWAI_ProviderTermsCustom>
@@ -128,19 +130,20 @@
     <RWAI_ProviderPlanChatGpt>ChatGPTのプラン</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>クロードのプラン</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>RimWorldAIに独自の{0}を使用する</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAIは、お使いのコンピューター上のモデルではなく{0}へリクエストを送信できます。リクエストはすでにお支払い中のプランの消費としてカウントされます。このモッドが料金を請求することはなく、アカウントのパスワードを取得することもありません。
+    <RWAI_ProviderNoticeBody>RimWorldAIはお使いのコンピューター上のモデルの代わりに、リクエストを{0}へ送信できます。リクエストはすでに契約しているプランから消費されます。このモッドが費用を請求することはなく、アカウントのパスワードを取得することもありません。
 
-お使いのコンピューターから送信される情報：
-- 芸術作品の描写：アイテムの種類、素材、品質、ゲーム内でのタイトルおよび説明。
-- 入植者の記憶：入植者の名前、年齢、性別、素質、心情。経験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語りぐさ、会話や強い考えと、それに関与した他の入植者の名前）、および過去の記憶。
+コンピューターから送信される情報:
+- 芸術作品の説明: アイテムの種類、素材と品質、ゲーム内でのタイトルおよび説明文。
+- 入植者の記憶: 入植者の名前、年齢、性別、特性、心情、経験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語りぐさ、会話や強い考えと、それに関わった他の入植者の名前）、およびそれ以前の記憶。
+- 人物の物語: 人物の名前、年齢、性別、特性、スキル、生い立ち（出身や行動の背景となるバックストーリー）。また偉業や喪失については、その出来事と周辺の状況、これまでに書かれた物語。
 
-お使いのコンピューターから送信されない情報：セーブデータ、このコンピューターに保存された出来事の記録、アイテムID、アカウント識別情報、他のモッドのデータ。
+コンピューターから送信されない情報: セーブファイル、このコンピューターに保存されている出来事の記録、アイテムID、アカウントの識別情報、他のモッドのデータ。
 
-記憶は入植者の睡眠中に整理され、芸術作品は開いた時に描写されるため、RimWorldAIはプレイ中に都度確認することなく自動でリクエストを送信します。「続行」を押すとこれを許可します。
+記憶は入植者の睡眠中に整理され、物語は人物がコロニーの注目を集めた際に執筆され、芸術作品はその詳細を開いた際に説明されます。そのため、RimWorldAIはプレイ中に都度確認することなく自動でリクエストを送信します。「続行」を押すとこれを許可したことになります。
 
 {1}
 
-{2}によりこれらの規約は変更される場合があります。RimWorldAIが変更に適応した際、プランを使用する前にこの通知が再度表示されます。</RWAI_ProviderNoticeBody>
+{2}はこれらの規約を変更する場合があります。RimWorldAIが変更に対応する際、お使いのプランを使用する前にこの通知が再表示されます。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>サインインには、ブラウザ上でOpenAI独自のページを使用します。お客様による利用には、OpenAIのChatGPTサインイン利用規約およびChatGPT利用規約が適用されます。使用状況はchatgpt.comの「設定 &gt; 利用状況」に表示され、そこからこのアプリの利用上限の設定や連携解除を行うこともできます。RimWorldAIはサインイントークンをこのコンピュータ上のRWAIフォルダ内にのみ保存します。</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAIは、Anthropicが公開している通りのプログラムであるClaude Codeを実行します。これには、自身でインストールしたコピーか、ゲームがそれを実行できない場合にAnthropicからダウンロードされ（約250 MB）、Anthropicが公開しているチェックサムと照合されたコピーが使用されます。サインインはブラウザ上のAnthropic独自のページで行われます。RimWorldAIがClaudeのログイン情報を読み取ったり保存したりすることはなく、RimWorldAI自体がAnthropicにデータを送信することもありません。ご利用には、ご加入のプランに応じたAnthropicの利用規約（ProおよびMaxプランでは個人向け利用規約、TeamおよびEnterpriseプランでは商用利用規約）および使用禁止領域ポリシーが適用されます。Anthropicの規約により、Claudeの設定で会話データがトレーニングに使用されるのをオプトアウトできます。各リクエストはプランの制限枠、またはMaxおよびTeamプランに含まれる月額APIクレジットの1回分として消費されます。Anthropicは通知の上でこれを変更する可能性があるとしています。Claude Code内で「/usage」を実行すると制限を確認できます。Claude Codeが代わりにAPIキーでサインインしている場合、リクエストはそのアカウントに請求されます。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPTで続行</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@
     <RWAI_RecordEventsInfo>RimWorldAIはコロニーで起きた出来事をリアルタイムで記録します。手紙やメッセージ、死亡やダウン、精神崩壊、襲撃などのインシデント、芸術作品の題材となった物語、印象的な会話、強い記憶などが対象です。各記録は関連するポーンとともに台帳に保存され、ポーンが睡眠中に記憶を形成する基礎となります。記録処理は軽大で、ゲームの動作が重くなることはありません。オフにすると新しい記録の追加が停止しますが、すでに記録された内容は保持されます。</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>プロフィール</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} にはプロファイルがまだありません。</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>プロフィールとは、出身地、どのような人物か、誰を大切に思っているかなど、その人の短い人物像です。今すぐ作成できます。</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>著者：{0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>ストーリーテラー {0} の著作</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>編集</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>書く</RWAI_ProfileWrite>
     <RWAI_ProfileSave>保存</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>{0}のプロフィール</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>語り部が人物の出自を書き終えると、「バイオ」タブでその人物の幼少期や成人期にカーソルを合わせたときに、ゲーム本来の生い立ちテキストではなく、その物語が表示されるようになります。生い立ちのタイトル、スキル、無効な作業はそのまま維持されます。生い立ちの横にある小さなアイコンで、元のゲームテキストに戻すことができます。</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>RimWorldAIのバックストーリーを表示中。クリックでゲーム本来のものを表示します。</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>ゲーム本来の生い立ちを表示しています。クリックするとRimWorldAIの生い立ちが表示されます。</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>ストーリーテラーが{0}の物語を執筆しています。</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0}は語り部を待っています。</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>ストーリーテラーが{0}のサガを書き加えています。</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>出身</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>この人物の出身地を、物語として伝えます。AIの実行中に語り手が執筆しますが、今書くこともできます。</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>子供時代:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>成人期:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>サーガ</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>この地に来てからの偉業や受難、そして孫に語り継ぐであろう出来事。そのようなことが起きるたびに、語り部がこれを追加します。</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>追加</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>ペルソナ</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>この人物の行動や話し方。ストーリーテラーは出自の後に記述しますが、今すぐ書くこともできます。</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>気質: {0}。話し方: {1}。観点: {2}。</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>気質:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>スピーチ：</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>見た目:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>欲求:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>恐怖:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>習慣:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>メモ</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>{0}の起源</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>{0}のペルソナ</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>{0}の新しいサガエントリ</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>{0}のサガの記録</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>発生した事象:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>何が起きましたか (このエントリーを削除するには空欄のままにしてください):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>{0}に関するメモ</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>プロファイルは現在保存できません。入植地の記録が公開されていません。</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AIサイズは、サーバーが実行する言語モデルを選択します。Miniは約2 GB、Smallは約4 GB、Mediumは約8 GB、Largeは約20 GBのビデオメモリを必要とします。モデルが大きいほど優れたテキストを作成しますが、ダウンロードに時間がかかります。お使いのグラフィックボードで処理可能なサイズのみが表示されます。Customは、ランタイムディレクトリのmodelsフォルダーに配置した任意の.ggufモデルファイルを実行します。</RWAI_ModelSizeInfo>
 </LanguageData>

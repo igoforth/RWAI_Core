@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(testiversio)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Sisällytä tekoälyn muisti tallennuksiin:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Tallenna siirtokunnan tapahtumat:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Näytä RimWorldAI-taustatarinat:</RWAI_ShowBackstories>
     <RWAI_ModelSize>AI-koko:</RWAI_ModelSize>
     <RWAI_ModelLarge>Suuri (20 Gt)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Keskikokoinen (8 Gt)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Palvelin, jota pyörität</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>palvelin, jota pyörität</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>palvelin</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} sen mallin sijaan, jonka se lataa. Pyynnöt menevät syöttämääsi osoitteeseen; kuka tahansa palvelinta pyörittääkin, näkee ne. Modit tallentavat osoitteen ja avaimen vain tälle tietokoneelle.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} sen mallin sijaan, jonka se lataa. Pyynnöt menevät syöttämääsi osoitteeseen; palvelimen ylläpitäjä näkee ne. Moduuli tallentaa osoitteen ja avaimen vain tälle tietokoneelle.
 
 Mitä tietokoneeltasi lähtee:
 - Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
-- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän elämänsä tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorromahdukset, hyökkäykset ja muut välikohtaukset, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden mukana olleiden siirtolaisten nimet); ja heidän aiemmat muistonsa.
+- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermoromahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset, mukaan lukien muiden mukana olleiden siirtolaisten nimet); sekä heidän aiemmat muistonsa.
+- Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot tarinaa varten siitä, mistä he tulevat ja miten he toimivat; ja suuronnettomuuden tai -teon kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tilanteineen sekä tähän asti kirjoitettu tarina.
 
-Mitä ei koskaan lähde tietokoneeltasi: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden tunnisteet (ID:t) ja mikään muista modeista peräisin oleva.
+Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden ID:t ja mikään muista moduuleista peräisin oleva.
 
-Muistoja järjestellään siirtolaisten nukkuessa ja taideteoksia kuvataan, kun avaat ne, joten RimWorldAI lähettää pyyntöjä omatoimisesti pelatessasi; 'Jatka' sallii tämän.
+Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa siirtokunnan huomion kohteeksi ja taidetta kuvaillaan sitä avattaessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelaamisen aikana; Jatka-painike sallii tämän.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Sovellettavat ehdot ovat sen palvelimen ehtoja, johon osoitat modin. Jos kyseessä on tällä tietokoneella oleva ohjelma, mitään ei mene kyseistä ohjelmaa pidemmälle; jos se on jossain muualla sijaitseva koneesi, pyynnöt kulkevat sinne verkkoosi kautta.</RWAI_ProviderTermsCustom>
@@ -128,19 +130,20 @@ Muistoja järjestellään siirtolaisten nukkuessa ja taideteoksia kuvataan, kun 
     <RWAI_ProviderPlanChatGpt>ChatGPT-tilaus</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-suunnitelma</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Käytä omaa {0} RimWorldAI:lle</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI voi lähettää pyyntönsä palveluun {0} tietokoneellasi olevan mallin sijaan. Pyynnöt kuluttavat jo maksamaasi tilausta; modi ei veloita tästä mitään eikä koskaan näe tilisi salasanaa.
+    <RWAI_ProviderNoticeBody>RimWorldAI voi lähettää pyyntönsä palveluun {0} tietokoneellasi olevan mallin sijaan. Pyynnöt kuluttavat jo maksamaasi tilausta. Modi ei veloita tästä mitään eikä koskaan näe tilisi salasanaa.
 
 Mitä tietokoneeltasi lähtee:
-- Taideteosten kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
-- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän elämänsä tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden mukana olleiden siirtolaisten nimet) ja heidän aiemmat muistonsa.
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Siirtolaisen muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden niihin liittyvien siirtolaisten nimet); ja heidän aiemmat muistonsa.
+- Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot (tarinaan siitä, mistä he ovat kotoisin ja miten he käyttäytyvät); sekä suuren teon tai menetyksen kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tapahtumineen sekä siihen asti kirjoitettu tarina.
 
-Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennetut tapahtumatiedot, esineiden tunnisteet (id:t), tilisi henkilötiedot eikä mitään muista modeista.
+Mitä ei koskaan lähde tietokoneeltasi: pelitallennuksesi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden tunnisteet (ID:t), tilisi tunnistetiedot eikä mitään muista modeista.
 
-Muistot järjestellään siirtolaisten nukkuessa ja taide kuvaillaan, kun avaat sen, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta. Jatka-painike sallii tämän.
+Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa huomion kohteeksi ja taidetta kuvailtaessa avaat sen, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta; Jatka-painike sallii tämän.
 
 {1}
 
-{2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttöä.</RWAI_ProviderNoticeBody>
+{2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttämistä.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Kirjautuminen käyttää OpenAI:n omaa sivua selaimessasi. Käyttöäsi koskevat OpenAI:n Sign in with ChatGPT -ehdot sekä ChatGPT:n ehdot. Käyttö näkyy chatgpt.com-sivustolla kohdassa Asetukset &gt; Käyttö, jossa voit myös asettaa rajoituksen tälle sovellukselle tai katkaista sen yhteyden. RimWorldAI säilyttää kirjautumistunnisteen vain tämän tietokoneen RWAI-kansioissa.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa Claude Codea, Anthropickin ohjelmaa, täsmälleen sellaisena kuin Anthropic sen julkaisee: joko itse asentamaasi kopiota tai, jos peli ei voi suorittaa sellaista, kopiota, jonka se lataa puolestasi Anthropicilta (noin 250 Mt) ja tarkistaa Anthropickin julkaisemaa tarkistussummaa vasten. Kirjaudut sisään Anthropickin omalla sivulla selaimessasi; RimWorldAI ei koskaan lue tai tallenna Claude-tunnuksiasi eikä lähetä mitään itse Anthropicille. Käyttöäsi koskevat tilausjaksosi mukaiset Anthropickin ehdot (kuluttajaehdot Pro- ja Max-tilauksissa, kaupalliset ehdot Team- ja Enterprise-tilauksissa) sekä sen käyttöpolitiikka. Anthropickin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi kysely tilausjaksosi rajoituksia vasten tai Max- ja Team-tilauksissa niihin sisältyviä kuukausittaisia API-luottoja vasten; Anthropic ilmoittaa voivansa muuttaa tätä ilmoittamalla siitä etukäteen. /usage Claude Codessa näyttää rajoituksesi. Jos Claude Codeen on sijaan kirjauduttu API-avaimella, pyynnöt laskutetaan kyseiseltä tililtä.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jatka ChatGPT:llä</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@ Muistot järjestellään siirtolaisten nukkuessa ja taide kuvaillaan, kun avaat 
     <RWAI_RecordEventsInfo>RimWorldAI kirjaa siirtokunnan tapahtumat sitä mukaa kun ne tapahtuvat: kirjeet ja viestit, kuolemat ja toimintakyvyn menetykset, henkiset romahtamiset, hyökkäykset ja muut tapaukset, tarinat joista taidetta veistetään, merkittävät keskustelut sekä voimakkaat muistot. Jokainen merkintä menee kirjanpitoon siihen liittyvien hahmojen kera, ja niistä rakentuvat kunkin hahmon muistot heidän nukkuessaan. Tallennus on kevyttä eikä koskaan hidasta peliä. Kytke se pois päältä lopettaaksesi merkintöjen lisäämisen; jo tallennetut tiedot säilyvät.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profiili</RWAI_ProfileTab>
     <RWAI_ProfileNone>Käyttäjällä {0} ei ole vielä profiilia.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Profiili on lyhyt kuvaus tästä henkilöstä: mistä hän on kotoisin, millainen hän on ja ketkä ovat hänelle tärkeitä. Voit kirjoittaa sellaisen nyt.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Sinun kirjoittamasi, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Tarinankertojan {0} kirjoittama</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Muokkaa</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Kirjoita</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Tallenna</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Pelaajan {0} profiili</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Kun tarinankertoja on kirjoittanut, mistä henkilö on kotoisin, hänen lapsuutensa tai aikuisuutensa vieminen Bio-välilehdellä näyttää kyseisen kertomuksen pelin oman taustatarinatekstin sijaan. Taustatarinan otsikko, taidot ja käytöstä poistetut työt pysyvät ennallaan. Pieni kuvake taustatarinoiden vieressä vaihtaa yhden henkilön takaisin pelin tekstiin.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Näytetään RimWorldAI-taustatarina. Napsauta näyttääksesi pelin oman.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Näytetään pelin oma taustatarina. Napsauta näyttääksesi RimWorldAI-taustatarinan.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Tarinankertoja kirjoittaa hahmon {0} tarinaa.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} odottaa tarinankertojaa.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Tarinankertoja täydentää hahmon {0} saagaa.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Alkuperä</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Tämän henkilön tausta tarinan muodossa kerrottuna. Tarinankertoja kirjoittaa sen tekoälyn ollessa käynnissä, tai voit kirjoittaa sen nyt.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Lapsuus:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Aikuisuus:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saaga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>Tämän henkilön suuret teot ja iskut sen jälkeen kun hän saapui, ne joista hän kertoisilapsenlapsilleen. Tarinankertoja lisää yhden aina kun jotain sellaista tapahtuu.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Lisää</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Miten tämä henkilö toimii ja puhuu. Tarinankertoja kirjoittaa sen taustan jälkeen, tai voit kirjoittaa sen nyt.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperamentti: {0}. Puhe: {1}. Elämänkatsomus: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperamentti:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Puhe:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Näkymä:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Haluaa:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Pelot:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Tapa:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Muistiinpanosi</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Kohteen {0} alkuperä</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Hahmon {0} Persona</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Uusi saagamerkintä kohteelle {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Sagan merkintä: {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Mitä tapahtui:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Mitä tapahtui (jätä tyhjäksi poistaaksesi tämän merkinnän):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Muistiinpanot kohteesta {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profiilia ei voi tallentaa juuri nyt; siirtokunnan tiedot eivät ole avoinna.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
 </LanguageData>

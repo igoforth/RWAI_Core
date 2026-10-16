@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(teszt verzió)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>AI-memória megmentése a mentésekben:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Kolóniaesemények rögzítése:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>RimWorldAI háttértörténetek megjelenítése:</RWAI_ShowBackstories>
     <RWAI_ModelSize>AI méret:</RWAI_ModelSize>
     <RWAI_ModelLarge>Nagy (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Közepes (8 GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Egy általad üzemeltetett szerver</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>a szerver, amit futtatsz</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>szerver</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>A RimWorldAI elküldheti a kéréseit a(z) {0} címre a letöltött modell helyett. A kérések a megadott címre érkeznek; bárki is üzemelteti azt a szervert, látni fogja őket. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
+    <RWAI_ProviderNoticeBodyCustom>A RimWorldAI a(z) {0} részére is elküldheti a kéréseit a letöltött modell helyett. A kérések az általad megadott címre érkeznek; bárki, aki azt a szervert üzemelteti, láthatja azokat. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
 
 Ami elhagyja a számítógépedet:
-- Műtárgyleírások: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
-- Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; az átélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
+- Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
+- Személyek történetei: egy személy neve, kora, neme, jellemvonásai, jártasságai, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); hősies tettekről vagy veszteségekről szóló események a környező körülményekkel és az eddig megírt történettel együtt.
 
-Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyazonosítók és semmi más modokból.
+Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID-k) és bármilyen más modból származó adat.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a műtárgyak leírása pedig a megnyitásukkor készül el, így a RimWorldAI magától küld kéréseket játék közben; a Folytatás gomb ezt engedélyezi.
+Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások leírása pedig a megnyitásukkor készül el, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Bármilyen feltételek is érvényesek, azok annak a szervernek a feltételei, amelyre a modot irányítod. Ha ez egy program ezen a számítógépen, semmi sem jut túl azon a meglévő programon; ha a saját géped máshol, a kérések a hálózatodon keresztül utaznak oda.</RWAI_ProviderTermsCustom>
@@ -128,19 +130,20 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a műtárgyak
     <RWAI_ProviderPlanChatGpt>ChatGPT előfizetés</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude terv</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Használd a saját {0} az RimWorldAI-hoz</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>A RimWorldAI elküldheti a kéréseit a(z) {0} szolgáltatónak a számítógépeden lévő modell helyett. A kérések a már kifizetett csomagod terhére futnak; a mod semmit nem számol fel ezért, és soha nem látja a fiókod jelszavát.
+    <RWAI_ProviderNoticeBody>A RimWorldAI a számítógépeden lévő modell helyett a(z) {0} szolgáltatónak is elküldheti a kéréseit. A kérések a már kifizetett előfizetésed terhére futnak; a mod semmit nem számol fel ezért, és soha nem látja a fiókod jelszavát.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírása: a tárgy típusa, anyaga és minősége, valamint a játék által generált saját cím és leírás.
-- Telepesek emlékei: a telepes neve, kora, neme, jellembeli tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és mély gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása a tárgyról.
+- Telepesek emlékei: a telepes neve, kora, neme, tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
+- Személyek történetei: egy személy neve, kora, neme, tulajdonságai, képességei, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); illetve egy nagy tett vagy veszteség esetén maga az esemény a környező körülményekkel és az eddig megírt történettel együtt.
 
-Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID), a fiókod azonosítója és bármilyen más modból származó adat.
+Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgy-azonosítók, a fiókod azonosítója és bármi más modokból.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a műalkotások leírása pedig a megnyitásukkor generálódik, így a RimWorldAI önállóan küld kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gombbal ezt engedélyezed.
+Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások leírása pedig a megnyitásukkor készül. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
 
 {1}
 
-{2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmazkodik egy változáshoz, ismét megjeleníti ezt a figyelmeztetést, mielőtt használná a csomagodat.</RWAI_ProviderNoticeBody>
+A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmazkodik egy változáshoz, újra megjeleníti ezt a figyelmeztetést, mielőtt használná az előfizetésedet.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>A bejelentkezés az OpenAI saját oldalát használja a böngésződben. A használatra az OpenAI Sign in with ChatGPT feltételei és a ChatGPT feltételei vonatkoznak; a használat a chatgpt.com Beállítások &gt; Használat menüpontjában látható, ahol korlátot is beállíthatsz ehhez az alkalmazáshoz, vagy lecsatlakoztathatod azt. A RimWorldAI a bejelentkezési tokent csak a számítógépen található RWAI mappában őrzi meg.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>A RimWorldAI a Claude Code-ot, az Anthropic programját pontosan úgy futtatja, ahogy azt az Anthropic közzéteszi: az Ön által telepített másolatot, vagy ha a játék nem tud ilyet futtatni, egy olyan másolatot, amelyet az Ön számára tölt le az Anthropic-tól (kb. 250 MB), és ellenőriz az Anthropic által közzétett ellenőrzőösszeg alapján. Ön az Anthropic saját oldalán jelentkezik be a böngészőjében; a RimWorldAI soha nem olvassa el és nem tárolja az Ön Claude hitelesítési adatait, és maga semmit sem küld az Anthropic-nak. Az Ön használatára az Anthropic adott csomagra vonatkozó feltételei (a Pro és Max csomagoknál a Consumer Terms, a Team és Enterprise csomagoknál a Commercial Terms) és annak Használati szabályzata (Usage Policy) vonatkoznak. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaiban leiratkozzon a beszélgetései tanítási célú felhasználásáról. Minden kérés egy-egy lépésnek számít a csomagja korlátaihoz képest, vagy a Max és Team csomagok esetében a bennük foglalt havi API-k kreditek terhére; az Anthropic fenntartja a jogot, hogy ezt előzetes értesítéssel módosítsa. A Claude Code-ban a /usage parancs megmutatja a korlátait. Ha a Claude Code Ehelyett API-kulccsal van bejelentkezve, a kérések arra a fiókra lesznek kiszámlázva.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Folytatás a ChatGPT-vel</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a műalkotás
     <RWAI_RecordEventsInfo>A RimWorldAI feljegyzi a kolónia eseményeit, amint megtörténnek: a leveleket és üzeneteket, a haláleseteket és harcképtelenné válásokat, a mentális összeomlásokat, a rajtaütéseket és egyéb incidenseket, a műalkotások alapjául szolgáló történeteket, a figyelemreméltó beszélgetéseket és a mély emlékeket. Minden feljegyzés bekerül a főkönyvbe az érintett telepesekkel együtt, és a telepesek ebből építik fel az emlékeiket, miközben alszanak. A rögzítés erőforrás-igénye alacsony, és soha nem lassítja a játékot. Kapcsold ki a feljegyzések hozzáadásának leállításához; a már rögzített adatok megmaradnak.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} még nem rendelkezik profillal.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>A profil egy rövid jellemzés erről a személyről: honnan származik, milyen a személyisége és ki fontos a számára. Most megírhatsz egyet.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Írta: {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Írta a mesélő, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Szerkesztés</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Írás</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Mentés</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>{0} profilja</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Amiután a mesélő megírta, honnan származik egy személy, a gyermekkorára vagy felnőttkorára mutatva a Bió lapon ez a történet jelenik meg a játék saját háttértörténeti szövege helyett. A háttértörténet címe, a képességek és a letiltott munkák változatlanok maradnak. A háttértörténetek melletti kis ikon segítségével egy adott személynél visszaválthatsz a játék eredeti szövegére.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>A RimWorldAI háttértörténetének megjelenítése. Kattints a játék sajátjának megjelenítéséhez.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>A játék saját háttértörténetének megjelenítése. Kattints a RimWorldAI háttértörténetének megjelenítéséhez.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>A mesélő éppen {0} történetét írja.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} a mesélőre vár.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>A mesélő tovább bővíti {0} mondáját.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Eredet</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Ahonnan ez a személy származik, történetként elmesélve. A mesélő akkor írja meg, amikor az MI fut, vagy megírhatod most is.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Gyermekkor:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Felnőttkor:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Sága</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>E személy megérkezése óta végrehajtott nagy tettei és csapásai, amelyeket elmesélne az unokáinak. A mesélő hozzáad egyet, ha valami hasonló történik.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Hozzáadás</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Ahogyan ez a személy viselkedik és beszél. A mesélő az eredet után írja meg, vagy megírhatod most is.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Vércs Temperamentum: {0}. Beszéd: {1}. Szemlélet: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Vércsoport:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Beszéd:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Kilátások:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Szükségletei:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Félelmek:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Szokás:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Jegyzetek</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>{0} származása</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>{0} személyisége</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Új saga bejegyzés érhető el a következőhöz: {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>{0} szága bejegyzése</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Mi történik:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Mi történt (hadd üresen a bejegyzés eltávolításához):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Megjegyzések erről: {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>A profil jelenleg nem menthető; a kolónia nyilvántartása nem érhető el.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy a szerver melyik nyelvi modellt futtatja. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak a videokártyád által elbírt méretek érhetők el. A Custom opció bármilyen .gguf modellfájlt futtat, amelyet a futtatókörnyezet models mappájába helyezel.</RWAI_ModelSizeInfo>
 </LanguageData>

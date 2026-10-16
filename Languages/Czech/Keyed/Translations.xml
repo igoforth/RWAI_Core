@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(testovací verze)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Zahrnout paměť AI do uložených pozic:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Zaznamenat události kolonie:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Zobrazit příběhy RimWorldAI:</RWAI_ShowBackstories>
     <RWAI_ModelSize>Velikost AI:</RWAI_ModelSize>
     <RWAI_ModelLarge>Velká (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Střední (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Server, který provozujete</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>server, který provozujete</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} místo modelu, který si stahuje. Požadavky odcházejí na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá adresu a klíč pouze v tomto počítači.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} namísto modelu, který sama stahuje. Požadavky odcházejí na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá tuto adresu a klíč pouze v tomto počítači.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a také vlastní název a popis ze hry.
-- Vzpomínky kolonistů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a vlastní název a popis z hry.
+- Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, mentální zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
+- Příběhy lidí: jméno osoby, věk, pohlaví, rysy, dovednosti, přesvědčení a herní minulost pro příběh o tom, odkud pocházejí a jak se chovají; a v případě velkého činu nebo ztráty také tato událost s okolnostmi a dosud napsaným příběhem.
 
-Co počítač nikdy neopustí: vaše uložené pozice, záznam událostí uchovávaný v tomto počítači, ID předmětů a cokoli z jiných módů.
+Co nikdy neopustí váš počítač: vaše uložené pozice, záznam událostí uchovávaný v tomto počítači, ID předmětů a cokoliv z jiných módů.
 
-Vzpomínky se třídí, zatímco kolonisté spí, a umělecká díla se popisují při jejich otevření, takže RimWorldAI posílá požadavky sám během vaší hry; tlačítko Pokračovat to umožní.
+Vzpomínky se třídí, zatímco kolonisté spí, příběhy se píší, jakmile lidé padnou do oka kolonii, a umění se popisuje, když ho otevřete, takže RimWorldAI posílá požadavky sama během hraní; možnost Pokračovat to povolí.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Jakékoli platné podmínky jsou podmínkami serveru, na který mod nasměrujete. Pokud jde o program v tomto počítači, nic nejde dále než do tohoto programu; pokud jde o váš stroj někde jinde, požadavky tam putují přes vaši síť.</RWAI_ProviderTermsCustom>
@@ -128,19 +130,20 @@ Vzpomínky se třídí, zatímco kolonisté spí, a umělecká díla se popisuj�
     <RWAI_ProviderPlanChatGpt>Plán ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claudin plán</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Použijte vlastní {0} pro RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>Mód RimWorldAI může své požadavky odesílat do služby {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
+    <RWAI_ProviderNoticeBody>RimWorldAI může posílat své požadavky na {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita a vlastní název a popis ze hry.
-- Vzpomínky osadníků: jméno osadníka, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky se jmény ostatních zapojených osadníků); a jejich dřívější vzpomínky.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a vlastní název a popis ze hry.
+- Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, spolu se jmény ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
+- Příběhy lidí: jméno osoby, věk, pohlaví, rysy, dovednosti, přesvědčení a herní minulost pro příběh o tom, odkud pocházejí a jak se chovají; a v případě velkého skutku nebo ztráty i tato událost s okolnostmi a dosud napsaným příběhem.
 
-Co nikdy neopouští váš počítač: vaše uložené pozice, záznam událostí uložený v tomto počítači, ID předmětů, identita vašeho účtu a cokoliv z jiných módů.
+Co nikdy neopustí váš počítač: vaše uložené pozice, záznam událostí uložený v tomto počítači, ID předmětů, identita vašeho účtu a cokoli z jiných módů.
 
-Vzpomínky se třídí, zatímco osadníci spí, a umění se popisuje, když ho otevřete. RimWorldAI tedy během hraní odesílá požadavky sám od sebe, aniž by se pokaždé ptal; tlačítko Pokračovat to umožní.
+Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se lidé dostanou do povědomí kolonie, a umění se popisuje, když ho otevřete. RimWorldAI tedy posílá požadavky sám během hraní, aniž by se pokaždé ptal; tlačítko Pokračovat to umožní.
 
 {1}
 
-Služba {2} může tyto podmínky změnit. Jakmile se RimWorldAI změně přizpůsobí, zobrazí toto upozornění znovu, než váš plán použije.</RWAI_ProviderNoticeBody>
+{2} může tyto podmínky změnit. Když se RimWorldAI přizpůsobí změně, zobrazí toto upozornění znovu, než použije vaše předplatné.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští Claude Code, program od Anthropicu, přesně v té podobě, v jaké ho Anthropic publikuje: verzi, kterou jste si sami nainstalovali, nebo – pokud ji hra nemůže spustit – verzi, kterou pro vás stáhne přímo od Anthropicu (cca 250 MB) a ověří její kontrolní součet s daty publikovanými Anthropicem. Přihlašujete se na vlastní stránce Anthropicu ve svém prohlížeči; RimWorldAI nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě Anthropicu nic neodesílá. Vaše používání se řídí podmínkami Anthropicu pro váš tarif (Spotřebitelské podmínky pro Pro a Max, Komerční podmínky pro Team a Enterprise) a jeho Zásadami používání. Podmínky Anthropicu vám umožňují v nastavení Clauda odhlásit trénování na vašich konverzacích. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, v rámci měsíčních kreditů API, které obsahují; Anthropic uvádí, že to může po upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. Pokud je Claude Code místo toho přihlášen pomocí klíče API, jsou požadavky účtovány tomuto účtu.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@ Služba {2} může tyto podmínky změnit. Jakmile se RimWorldAI změně přizp�
     <RWAI_RecordEventsInfo>RimWorldAI zaznamenává dění v kolonii tak, jak k němu dochází: dopisy a zprávy, úmrtí a poražené postavy, mentální zhroucení, nájezdy a další incidenty, příběhy, z nichž se tvoří umění, pozoruhodné konverzace a silné vzpomínky. Každá poznámka se uloží do deníku k postavám, kterých se týkala, a právě z nich se během spánku vytvářejí vzpomínky jednotlivých postav. Nahrávání je nenáročné a hru nikdy nezpomaluje. Vypnutím zastavíte přidávání nových poznámek; to, co již bylo zaznamenáno, zůstane zachováno.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} zatím nemá žádný profil.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Profil je krátký portrét dané osoby: odkud pochází, jaká je a na kom jí záleží. Nyní můžete jeden napsat.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Napsal(a) vy, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Napsal vypravěč {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Upravit</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Napsat</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Uložit</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Profil hráče {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Jakmile vypravěč zapíše, odkud osoba pochází, naježděním myší na její dětství nebo dospělost v záložce Biografie se zobrazí tento příběh namísto původního textu hry. Název zázemí, dovednosti a zakázaná práce zůstanou zachovány. Malá ikona vedle zázemí přepne danou osobu zpět na původní text hry.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Zobrazuje se příběh postavy z RimWorldAI. Kliknutím zobrazíte původní příběh ze hry.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Zobrazuje se vlastní příběh hry. Kliknutím zobrazíte příběh RimWorldAI.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Vypravěč píše příběh postavy {0}.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} čeká na vypravěče.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Vypravěč přidává novou kapitolu do ságy postavy {0}.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Původ</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Odkud tato osoba pochází, vyprávěno jako příběh. Vypravěč ho napíše, když běží AI, nebo ho můžete napsat hned.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Dětství:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Dospělost:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Sága</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>Velké skutky a rány v životě této postavy od doby, kdy přišla; ty, o kterých by vyprávěla svým vnoučatům. Vypravěč jeden přidá, kdykoliv se něco takového stane.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Přidat</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Jak tato osoba jedná a mluví. Vypravěč to napíše po původu, nebo to můžete napsat hned.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Řeč: {1}. Pohled na svět: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Řeč:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Vyhlídka:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Chce:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Strachy:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Zvyk:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Vaše poznámky</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Původ předmětu {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Osobnost postavy {0}</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Nový záznam v sáze pro {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Záznam ságy pro {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Co se stalo:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Co se stalo (nechte prázdné pro odstranění této položky):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Poznámky k {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil nyní nelze uložit; záznamy kolonie nejsou přístupné.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Velikost UI určuje, který jazykový model server spouští. Verze Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou do vaší grafické karty. Možnost Custom spustí jakýkoli soubor modelu .gguf, který vložíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

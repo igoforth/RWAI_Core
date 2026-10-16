@@ -75,6 +75,28 @@ public abstract record Job
         long NowTick,
         PawnFacts Facts,
         bool Rebuild = false) : Job;
+
+    // Retell the pawn's life before the colony from Draft, the pre-colony part of its draft (PawnDraft.RenderOrigin).
+    // Pawn is the mod's own correlation and does not travel.
+    public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft) : Job;
+
+    // Invent how the pawn acts and speaks, seeded by its origin (Background) and traits; runs after Origin.
+    public sealed record Persona(int Pawn, ProfileFacts Facts, OriginParts Background) : Job;
+
+    // Write one saga entry for an event the pawn would tell its grandchildren about. The server reads the event and
+    // the events around it from the ledger, as a consolidation does. Background is the origin, Character the persona;
+    // Entries are the saga as it stands, oldest first, and once it holds MaxEntries the reply names one to retire.
+    public sealed record Saga(
+        string LedgerPath,
+        Ledger.TimelineChain Chain,
+        int Pawn,
+        long EventSeq,
+        long NowTick,
+        ProfileFacts Facts,
+        OriginParts Background,
+        Profiles.Persona Character,
+        IReadOnlyList<Profiles.SagaEntry> Entries,
+        int MaxEntries) : Job;
 }
 
 public abstract record JobResult
@@ -83,10 +105,26 @@ public abstract record JobResult
 
     // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
     public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;
+
+    // Adulthood is null for a pawn that is not an adult.
+    public sealed record Origin(int Pawn, string Childhood, string? Adulthood) : JobResult;
+
+    public sealed record Persona(int Pawn, Profiles.Persona Value) : JobResult;
+
+    // Text is the new entry; Retire is null while the saga had room, else the index of the sent entry to drop or -1
+    // to drop the new one. The mod enforces both whatever the server sent (SagaRules.Merge).
+    public sealed record Saga(int Pawn, long EventSeq, string Text, int? Retire) : JobResult;
 }
 
 // Who the pawn is, as plain facts the prompt states; numbers are inputs to the model, not verdicts.
 public sealed record PawnFacts(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, int Mood);
+
+// Who the pawn is for the profile jobs: the consolidation's facts without the mood, plus whether it has an adulthood
+// backstory and whether it was born in the colony.
+public sealed record ProfileFacts(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony);
+
+// An origin's two parts as the jobs carry them.
+public sealed record OriginParts(string Childhood, string? Adulthood);
 
 // The model's verdict on one event for one pawn: 0 to 10, a decay class by its wire name, and a one-clause reason.
 public sealed record ScoredEvent(long Seq, int Score, string Decay, string Reason);

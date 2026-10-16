@@ -280,22 +280,35 @@ public class ProfileFixtureTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void A_persona_follows_the_draft_with_its_habits_marked()
+    public void A_persona_follows_the_draft_with_its_habit_marked()
     {
-        var persona = new Persona(["tender", "defensive"], "He speaks softly.", ["kindness over strength"], ["drowning"], ["a body with no lungs"],
-            ["He hums a low tune when he cooks."], new Dictionary<string, string>(StringComparer.Ordinal) { ["Légua Tolcroi"] = "He remembers her insults with a sharp edge." });
+        var persona = new Persona("warm", "plain", "hopeful", "a kitchen of his own", "drowning", "hums a low tune when he cooks");
         var views = ProfilePipeline.Run(ProfileFixture.Xml("Cheda"), new ProfileFixture(ProfileFixture.Cheda), persona);
         Assert.EndsWith("""
             Persona of Cheda Hummingbird (how he behaves when well):
-            temperament: tender, defensive
-            voice: He speaks softly.
-            values: kindness over strength
+            temperament: warm
+            speech: plain
+            outlook: hopeful
+            wants: a kitchen of his own
             fears: drowning
-            desires: a body with no lungs
-            habit when able: He hums a low tune when he cooks.
-            toward Légua Tolcroi: He remembers her insults with a sharp edge.
+            habit when able: hums a low tune when he cooks
 
             """, views.DraftText, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_origin_draft_is_the_life_before_the_colony()
+    {
+        var views = Run("Lavexaga", ProfileFixture.Lavexaga);
+        var origin = PawnDraft.RenderOrigin(views.Digest);
+        output.WriteLine(origin);
+        Assert.StartsWith("Treseapeco Lavexaga, called Treseapeco, is a 52-year-old man who joined New Tribe 2 days ago. Before he joined New Tribe, as a child he was a scavenger: ", origin, StringComparison.Ordinal);
+        Assert.Contains("He has the trait ", origin, StringComparison.Ordinal);
+        Assert.Contains("His skills: ", origin, StringComparison.Ordinal);
+        Assert.DoesNotContain("kidnapped", origin, StringComparison.Ordinal);
+        Assert.DoesNotContain("Cheda", origin, StringComparison.Ordinal);
+        Assert.DoesNotContain("injuries", origin, StringComparison.Ordinal);
+        Assert.EndsWith(".\n", origin, StringComparison.Ordinal);
     }
 }
 
@@ -374,6 +387,23 @@ public class GenericCleanTests
 public class ProfileBacklogTests
 {
     [Fact]
+    public void Claim_takes_a_pawn_out_of_turn_whatever_its_state()
+    {
+        var backlog = new ProfileBacklog();
+        backlog.Seed([5]);
+        Assert.True(backlog.Offer(1, ProfileTrigger.Joined, 10));
+        Assert.True(backlog.Claim(5));
+        Assert.False(backlog.IsKnown(5));
+        Assert.True(backlog.IsPending(5));
+        Assert.False(backlog.Claim(5));
+        Assert.True(backlog.Claim(1));
+        Assert.Equal(0, backlog.Count);
+        Assert.True(backlog.Claim(9));
+        backlog.Completed(9);
+        Assert.True(backlog.IsKnown(9));
+    }
+
+    [Fact]
     public void Orders_by_trigger_then_arrival_and_tracks_flight()
     {
         var backlog = new ProfileBacklog();
@@ -427,13 +457,51 @@ public class ProfileRowTests
     [Fact]
     public void Persona_round_trips_in_snake_case()
     {
-        var persona = new Persona(["tender"], "He speaks softly.", ["kindness"], [], ["rest"], ["He hums."], new Dictionary<string, string>(StringComparer.Ordinal) { ["Bo"] = "He trusts him." });
+        var persona = new Persona("calm", "terse", "wary", "a quiet room", "fire", "counts the doors", ProfileSource.Player, 9);
         var json = persona.ToJson();
-        Assert.StartsWith("{\"temperament\":[\"tender\"],\"voice\":\"He speaks softly.\",\"values\":[\"kindness\"],\"fears\":[],", json, StringComparison.Ordinal);
-        Assert.Equal(json, Persona.FromJson(json)!.ToJson());
+        Assert.Equal("{\"temperament\":\"calm\",\"speech\":\"terse\",\"outlook\":\"wary\",\"wants\":\"a quiet room\",\"fears\":\"fire\",\"habit\":\"counts the doors\",\"source\":\"Player\",\"tick\":9}", json);
+        Assert.Equal(persona, Persona.FromJson(json));
         Assert.Null(Persona.FromJson("not json"));
         Assert.Equal("persona", Persona.Kind);
         Assert.Equal("12", Persona.Key(12));
+    }
+
+    [Fact]
+    public void Persona_slots_are_cut_to_their_caps()
+    {
+        var long60 = string.Join(' ', Enumerable.Repeat("longword", 12));
+        var clipped = new Persona("extraordinarily", "terse", "wary", long60, "fire", "  hums   softly ").Clipped();
+        Assert.True(clipped.Temperament.Length <= ProfileLimits.MaxPersonaWord);
+        Assert.True(clipped.Wants.Length <= ProfileLimits.MaxPersonaPhrase);
+        Assert.EndsWith("longword", clipped.Wants, StringComparison.Ordinal);
+        Assert.Equal("hums softly", clipped.Habit);
+    }
+
+    [Fact]
+    public void Origin_round_trips_and_names_the_part_for_each_slot()
+    {
+        var origin = new PawnOrigin("Born in a cave.", null, ProfileSource.Model, 5);
+        Assert.Equal("{\"childhood\":\"Born in a cave.\",\"source\":\"Model\",\"tick\":5}", origin.ToJson());
+        Assert.Equal(origin, PawnOrigin.FromJson(origin.ToJson()));
+        Assert.Equal("Born in a cave.", origin.For(adulthood: false));
+        Assert.Null(origin.For(adulthood: true));
+        Assert.Equal("origin", PawnOrigin.Kind);
+        var clipped = new PawnOrigin(new string('a', 400), "  ").Clipped();
+        Assert.Equal(ProfileLimits.MaxOriginPart, clipped.Childhood.Length);
+        Assert.Null(clipped.Adulthood);
+    }
+
+    [Fact]
+    public void Saga_and_view_rows_round_trip()
+    {
+        var saga = new PawnSaga([new SagaEntry(10, "Slew the thrumbo.", 44), new SagaEntry(20, "Lost an arm.")], ProfileSource.Player, 30);
+        Assert.Equal(saga.ToJson(), PawnSaga.FromJson(saga.ToJson())!.ToJson());
+        Assert.True(saga.Holds(44));
+        Assert.False(saga.Holds(45));
+        Assert.Equal("saga", PawnSaga.Kind);
+        Assert.Equal("{\"vanilla\":true}", new ProfileView(Vanilla: true).ToJson());
+        Assert.True(ProfileView.FromJson("{\"vanilla\":true}")!.Vanilla);
+        Assert.Equal("profile_view", ProfileView.Kind);
     }
 
     [Fact]

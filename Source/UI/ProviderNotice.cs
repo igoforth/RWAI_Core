@@ -8,7 +8,7 @@ namespace AICore;
 // Continue allows. Shown once per notice version; a newer version shows again.
 public sealed class ProviderNotice : Notice
 {
-    public const int Version = 1;
+    public const int Version = 2;
 
     private readonly AICoreSettings settings;
     private readonly Action onContinue;

@@ -137,6 +137,9 @@ public static class JobSummary
         null => "",
         Job.ArtDescription => "Art description",
         Job.Consolidation => "Consolidation",
+        Job.Origin => "Origin",
+        Job.Persona => "Persona",
+        Job.Saga => "Saga entry",
         _ => job.GetType().Name,
     };
 
@@ -145,6 +148,9 @@ public static class JobSummary
         null => "",
         Job.ArtDescription art => Clip(art.Title),
         Job.Consolidation consolidation => $"{Clip(consolidation.Facts.Name)} ({consolidation.Pawn})",
+        Job.Origin origin => $"{Clip(origin.Facts.Name)} ({origin.Pawn})",
+        Job.Persona persona => $"{Clip(persona.Facts.Name)} ({persona.Pawn})",
+        Job.Saga saga => $"{Clip(saga.Facts.Name)} ({saga.Pawn}), event {saga.EventSeq}",
         _ => "",
     };
 
@@ -153,6 +159,9 @@ public static class JobSummary
         null => "",
         JobResult.ArtDescription art => art.Title ?? "",
         JobResult.Consolidation consolidation => $"{consolidation.Events.Count} scored; {consolidation.Memory}",
+        JobResult.Origin origin => origin.Adulthood is { } adulthood ? $"{origin.Childhood} / {adulthood}" : origin.Childhood,
+        JobResult.Persona persona => $"{persona.Value.Temperament}, {persona.Value.Speech}, {persona.Value.Outlook}; wants {persona.Value.Wants}; fears {persona.Value.Fears}; {persona.Value.Habit}",
+        JobResult.Saga saga => saga.Retire is { } retire ? $"{saga.Text} (retire {retire})" : saga.Text,
         _ => result.GetType().Name,
     };
 

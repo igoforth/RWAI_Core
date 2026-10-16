@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(versão de teste)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Incluir memória da IA nos salvamentos:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Registrar eventos da colônia:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Exibir biografias do RimWorldAI:</RWAI_ShowBackstories>
     <RWAI_ModelSize>Tamanho da IA:</RWAI_ModelSize>
     <RWAI_ModelLarge>Grande (20GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Médio (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Um servidor que você executa</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>o servidor que você executa</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>servidor</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>O RimWorldAI pode enviar as requisições dele para {0} em vez do modelo que ele baixa. As requisições vão para o endereço que você digitar; quem quer que opere esse servidor terá acesso a elas. O mod armazena o endereço e a chave apenas neste computador.
+    <RWAI_ProviderNoticeBodyCustom>O RimWorldAI pode enviar suas solicitações para {0} em vez do modelo baixado. As solicitações vão para o endereço digitado; quem operar esse servidor poderá vê-las. O mod armazena o endereço e a chave apenas neste computador.
 
 O que sai do seu computador:
-- Descrições de arte: o tipo do item, o material e a qualidade dele, e o próprio título e descrição do jogo para ele.
-- Memórias dos colonos: o nome, a idade, o gênero, os traços e o humor do colono; os eventos que ele vivenciou (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e as memórias anteriores dele.
+- Descrições de arte: o tipo de item, seu material e qualidade, além do título e da descrição do próprio jogo para ele.
+- Memórias dos colonos: nome, idade, gênero, traços e humor do colono; os eventos pelos quais passaram (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e suas memórias anteriores.
+- Histórias de pessoas: nome, idade, gênero, traços, habilidades, crença e as biografias do jogo, para a história de onde vêm e como agem; e, para um grande feito ou perda, aquele evento com os acontecimentos ao redor e a história escrita até então.
 
 O que nunca sai do seu computador: seus arquivos de salvamento, o registro de eventos mantido neste computador, IDs de itens e qualquer coisa de outros mods.
 
-As memórias são organizadas enquanto os colonos dormem e a arte é descrita quando você a abre, então o RimWorldAI envia requisições por conta própria enquanto você joga; Continuar permite isso.
+As memórias são organizadas enquanto os colonos dormem, as histórias são escritas conforme as pessoas chamam a atenção da colônia e a arte é descrita quando você a abre, então o RimWorldAI envia solicitações por conta própria enquanto você joga; o botão Continuar permite isso.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Quaisquer termos que se apliquem são os do servidor para o qual você aponta o mod. Se for um programa neste computador, nada vai além desse programa; se for uma máquina sua em outro lugar, as solicitações viajam até lá através da sua rede.</RWAI_ProviderTermsCustom>
@@ -128,15 +130,16 @@ As memórias são organizadas enquanto os colonos dormem e a arte é descrita qu
     <RWAI_ProviderPlanChatGpt>Plano ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Plano Claude</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Use o seu próprio {0} para o RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>O RimWorldAI pode enviar solicitações para o {0} em vez do modelo no seu computador. As solicitações contam no plano que você já paga; o mod não cobra nada por isso e nunca vê a senha da sua conta.
+    <RWAI_ProviderNoticeBody>O RimWorldAI pode enviar suas solicitações para o {0} em vez do modelo no seu computador. As solicitações contam no plano que você já paga; o mod não cobra nada por isso e nunca vê a senha da sua conta.
 
 O que sai do seu computador:
 - Descrições de arte: o tipo de item, seu material e qualidade, e o próprio título e descrição do jogo para ele.
-- Memórias dos colonos: o nome, idade, gênero, traços e humor do colono; os eventos pelos quais passaram (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e suas memórias anteriores.
+- Memórias de colonos: o nome, idade, gênero, traços e humor do colono; os eventos que eles vivenciaram (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e suas memórias anteriores.
+- Histórias de pessoas: o nome, idade, gênero, traços, habilidades, crença e os antecedentes do jogo de uma pessoa, para a história de onde ela vem e como age; e, para um grande feito ou perda, aquele evento com os acontecimentos ao seu redor e a história escrita até agora.
 
 O que nunca sai do seu computador: seus arquivos de salvamento, o registro de eventos mantido neste computador, IDs de itens, a identidade da sua conta e qualquer coisa de outros mods.
 
-As memórias são organizadas enquanto os colonos dormem e a arte é descrita quando você a abre, então o RimWorldAI envia solicitações por conta própria enquanto você joga, sem um aviso a cada vez; 'Continuar' permite isso.
+As memórias são organizadas enquanto os colonos dormem, as histórias são escritas conforme as pessoas chamam a atenção da colônia e a arte é descrita quando você a abre, então o RimWorldAI envia solicitações por conta própria enquanto você joga, sem um aviso a cada vez; Continuar permite isso.
 
 {1}
 
@@ -175,13 +178,41 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_RecordEventsInfo>O RimWorldAI anota o que acontece na colônia conforme ocorre: cartas e mensagens, mortes e colonos incapacitados, colapsos mentais, incursões e outros incidentes, os contos a partir dos quais a arte é esculpida, conversas notáveis e memórias marcantes. Cada nota vai para o registro com os colonos envolvidos, e é a partir disso que as memórias de cada colono são construídas enquanto eles dormem. A gravação é leve e nunca reduz a velocidade do jogo. Desative-a para parar de adicionar notas; o que já foi gravado permanece.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Perfil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} ainda não possui um perfil.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Um perfil é um breve retrato desta pessoa: de onde ela vem, como ela é e quem importa para ela. Você pode escrever um agora.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Escrito por você, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Escrito pelo contador de histórias, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Editar</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Escrever</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Salvar</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Perfil de {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Assim que o contador de histórias escrever de onde uma pessoa vem, passar o mouse sobre a infância ou a vida adulta dela na aba Biografia mostrará essa história em vez do texto de passado do próprio jogo. O título, as habilidades e os trabalhos desativados do passado permanecem como estão. Um pequeno ícone ao lado dos passados alterna uma pessoa de volta ao texto do jogo.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Exibindo a história de fundo do RimWorldAI. Clique para exibir a do próprio jogo.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Mostrando o passado do próprio jogo. Clique para mostrar o passado da RimWorldAI.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>O narrador está escrevendo a história de {0}.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} está aguardando o contador de histórias.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>O narrador está adicionando à saga de {0}.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Origem</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>De onde esta pessoa vem, contada como uma história. O contador de histórias a escreve quando a IA está rodando, ou você pode escrevê-la agora.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Infância:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Fase adulta:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>Os grandes feitos e golpes da vida desta pessoa desde que ela chegou, aqueles sobre os quais ela contaria aos seus netos. O contador de histórias adiciona um quando algo assim acontece.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Adicionar</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Como esta pessoa age e fala. O narrador escreve isto após a origem, ou você pode escrever agora.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperamento: {0}. Fala: {1}. Perspectiva: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperamento:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Fala:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Perspectiva:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Deseja:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Medos:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Hábitats:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Suas notas</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Origem de {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Persona de {0}</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Nova entrada de saga para {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Entrada na saga de {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>O que aconteceu:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>O que aconteceu (deixe em branco para remover esta entrada):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Notas sobre {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>O perfil não pode ser salvo no momento; os registros da colônia não estão abertos.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual modelo de linguagem o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Pequeno cerca de 4 GB, o Médio cerca de 8 GB e o Grande cerca de 20 GB; modelos maiores escrevem textos melhores e demoram mais para baixar. Apenas os tamanhos que sua placa de vídeo suporta são oferecidos. O Personalizado executa qualquer arquivo de modelo .gguf que você colocar na pasta models do diretório do runtime.</RWAI_ModelSizeInfo>
 </LanguageData>

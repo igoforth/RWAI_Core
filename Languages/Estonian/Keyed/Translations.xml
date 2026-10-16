@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(testversioon)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Kaasa tehisintellekti mälu salvestustesse:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Salvesta koloonia sündmused:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Näita RimWorldAI taustalugusid:</RWAI_ShowBackstories>
     <RWAI_ModelSize>Tehisintellekti suurus:</RWAI_ModelSize>
     <RWAI_ModelLarge>Suur (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Keskmine (8 GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Server, mida sa käivitad</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>server, mida käitad</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte mudelile, mille ta allalaadib. Päringud saadetakse teie sisestatud aadressile; igaüks, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte allalaaditud mudelile. Päringud saadetakse sisestatud aadressile; see, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
 
-Teie arvutist väljub:
-- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
-- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste asjassepuutuvate kolonistide nimedega); ning nende varasemad mälestused.
+Mis sinu arvutist lahkub:
+- Kunstiteoste kirjeldused: eseme tüüp, materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
+- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; läbielatud sündmused (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
+- Inimeste lood: isiku nimi, vanus, sugu, iseloomujooned, oskused, veendumused ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
-Teie arvutist ei välju kunagi: teie salvestusfailid, sellesse arvutisse salvestatud sündmuste register, esemete ID-d ega midagi muudest modifikatsioonidest.
+Mis ei lahku kunagi sinu arvutist: sinu salvestusfailid, selles arvutis peetav sündmuste register, esemete ID-d ja mis tahes muu materjal teistest modifikatsioonidest.
 
-Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse siis, kui te selle avate, mistõttu RimWorldAI saadab mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
+Mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, ja kunsti kirjeldatakse selle avamisel, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Kehtivad need tingimused, mis rakenduvad serverile, kuhu sa modi suunad. Kui see on selles arvutis olev programm, ei liigu miski sellest programmist kaugemale; kui see on sinu masin kuskil mujal, liiguvad päringud sinna läbi sinu võrgu.</RWAI_ProviderTermsCustom>
@@ -128,19 +130,20 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse s
     <RWAI_ProviderPlanChatGpt>ChatGPT pakett</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude plaan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Kasuta modifikatsiooni RimWorldAI jaoks oma elemendi {0}</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI võib saata oma päringud arvutis oleva mudeli asemel teenusesse {0}. Päringud lähevad arvesse sinu olemasoleva paketi mahust; modifikatsioon ei võta selle eest tasu ega näe kunagi sinu konto parooli.
+    <RWAI_ProviderNoticeBody>RimWorldAI võib saata oma päringud aadressile {0}, selle asemel et kasutada sinu arvutis olevat mudelit. Päringud lähestavad arvesse tegevuskavast, mille eest sa juba maksad; modifikatsioon ei võta selle eest tasu ega näe kunagi sinu konto parooli.
 
-Sinu arvutist saadetakse välja:
+Sinu arvutist väljub:
 - Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
-- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
+- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste seotud kolonistide nimedega); ja nende varasemad mälestused.
+- Inimeste lood: inimese nimi, vanus, sugu, iseloomujooned, oskused, usk ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas nad käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
-Sinu arvutist ei lahkuta kunagi: sinu salvestusfailid, selles arvutis hoitav sündmuste register, esemete ID-d, sinu konto isikuandmed ega midagi muudest modifikatsioonidest.
+Sinu arvutist ei välju kunagi: sinu salvestusfailid, selles arvutis peetav sündmuste register, esemete ID-d, sinu konto identiteet ega midagi muudest modifikatsioonidest.
 
-Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse selle avamisel, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; valik „Jätka“ lubab seda.
+Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, ja kunsti kirjeldatakse siis, kui sa selle avad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; Jätka lubab seda.
 
 {1}
 
-{2} võib neid tingimusi muuta. Kui RimWorldAI kohandub muudatusega, kuvatakse see teade enne sinu paketi kasutamist uuesti.</RWAI_ProviderNoticeBody>
+{2} võib neid tingimusi muuta. Kui RimWorldAI kohandub muudatusega, kuvab see enne sinu tegevuskava kasutamist uuesti seda teadet.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Sisselogimiseks kasutatakse OpenAI enda lehte sinu brauseris. Sinu kasutusele kehtivad OpenAI teenuse Sign in with ChatGPT tingimused ja ChatGPT tingimused; kasutus kuvatakse veebilehel chatgpt.com jaotises Settings &gt; Usage, kus saad määrata sellele rakendusele limiidi või ühenduse katkestada. RimWorldAI säilitab sisselogimismärki ainult selle arvuti RWAI kaustas.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI käitab Anthropicu programmi Claude Code täpselt nii, nagu Anthropic selle avaldab: kas sinu enda installitud koopia või, kui mäng ei saa seda käivitada, koopia, mille see laadib sinu eest alla Anthropicust (umbes 250 MB) ja mida kontrollib Anthropicu avaldatud kontrollsumma suhtes. Sisselogimine toimub sinu veebibrauseris Anthropicu enda lehel; RimWorldAI ei loe ega salvesta kunagi sinu Claude'i mandaate ega saada ise Anthropicule midagi. Sinu kasutusele kehtivad Anthropicu tingimused vastavalt sinu paketile (tavakasutaja tingimused Pro ja Max pakettidel, äritingimused Team ja Enterprise pakettidel) ning selle kasutuspoliitika. Anthropicu tingimused võimaldavad sul oma Claude'i seadetes loobuda vestluste kasutamisest mudelite treenimiseks. Iga päring läheb arvesse sinu paketi limiitide hulka või Max ja Team pakettide puhul nendega kaasnevate igakuiste API-krediitide hulka; Anthropic teatab, et võib seda ette teatamisega muuta. Käsund /usage Claude Code'is kuvab sinu limiidid. Kui Claude Code'i on sisse logitud hoopis API-võtmega, esitatakse päringute eest arve sellele kontole.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jätka ChatGPT-ga</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse s
     <RWAI_RecordEventsInfo>RimWorldAI märgib koloonias toimuvat reaalajas: kirjad ja teated, surmjuhtumid ja teadvuse kaotanud asunikud, vaimsed murdumised, rünnakud ja muud vahejuhtumid, lood, millest luuakse kunsti, tähelepanuväärsed vestlused ning tugevad mälestused. Iga märge läheb sissekandena nimekirja koos asjaomaste asunikega ja sellest kujunevad asunike mälestused magamise ajal. Salvestamine on ressursisäästlik ega aeglusta kunagi mängu. Lülita see välja, et peatada märkmete lisamine; juba salvestatud andmed jäävad alles.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profiil</RWAI_ProfileTab>
     <RWAI_ProfileNone>Kasutajal {0} ei ole veel profiili.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Profiil on selle isiku lühike portree: kust ta pärit on, milline ta on ja kes on tema jaoks olulised. Võid selle nüüd kirjutada.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Sinu kirjutatud, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Kirjutanud jutustaja {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Muuda</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Kirjuta</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Salvesta</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Kasutaja {0} profiil</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Kui jutustaja on kirja pannud, kust inimene pärit on, kuvatakse eluloo vahekaardil tema lapsepõlve või täiskasvanuea kohal kursorit hoides seda lugu mängu enda taustaloo teksti asemel. Taustaloo pealkiri, oskused ja keelatud tööd jäävad samaks. Väike ikoon taustalugude kõrval lülitab ühe inimese puhul tagasi mängu tekstile.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Kuvatakse RimWorldAI taustalugu. Klõpsake, et kuvada mängu enda oma.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Kuvatakse mängu enda taustalugu. Klõpsake, et kuvada RimWorldAI taustalugu.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Jutuvestja kirjutab tegelase {0} lugu.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} ootab jutustajat.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Jutuvestja täiendab tegelase {0} saagat.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Päritolu</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Kust see inimene pärit on, jutustatuna loona. Jutuvestja kirjutab selle siis, kui tehisintellekt töötab, või saad selle ise praegu kirjutada.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Lapsepõlv:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Täiskasvanuiga:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saaga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>Selle isiku suuremad teod ja katsumused alates nende saabumisest – need, millest nad oma lastelastele räägiksid. Jutuvestja lisab siia ühe, kui midagi sellist juhtub.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Lisa</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Kuidas see isik käitub ja räägib. Jutuvestja kirjutab selle pärast päritolu või saad selle ise praegu kirjutada.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Kõne: {1}. Maailmavaade: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Kõne:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Väljavaade:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Soovid:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Hirmud:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Harjumus:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Sinu märkmed</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>{0} päritolu</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Tegelase {0} isiksus</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Uus saaga sissekanne tegelasele {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>{0} saaga sissekanne</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Mis juhtus:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Mis juhtus (jätke see tühjaks, et see kirje eemaldada):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Märkmed objekti {0} kohta</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profiili ei saa praegu salvestada; koloonia kirjed ei ole avatud.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Tekoäly suurus määrab, millist keelemudelit server käitab. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ja nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart suudab mahutada. Valik Kohandatud (Custom) käitab ükskõik millist .gguf mudelifaili, mille asetad käitusaaja kataloogi kausta models.</RWAI_ModelSizeInfo>
 </LanguageData>

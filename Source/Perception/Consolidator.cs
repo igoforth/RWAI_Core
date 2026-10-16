@@ -50,6 +50,10 @@ public sealed class Consolidator
 
     public LullDetector Detector => detector;
 
+    // Called on the game thread after a lull's consolidation is applied, with the pawn and the event SagaRules.Candidate
+    // picked from it (one the pawn would tell its grandchildren about); a rebuild re-sorts old history and never calls it.
+    public Action<int, long>? Remarkable { get; set; }
+
     // A consolidation now, whatever the lull rules say; false when no game, session or server is there for it.
     public bool Consolidate(Pawn pawn)
     {
@@ -267,6 +271,7 @@ public sealed class Consolidator
             var scored = ConsolidationLedger.Apply(current, request, result, tick);
             detector.Completed(pawn, tick);
             LogTool.Debug($"Consolidation: {facts.Name} ({pawn}) scored {scored} of {request.Count} events through seq {request.ThroughSeq}; memory: {result.Memory}");
+            if (Profiles.SagaRules.Candidate(request, result) is { } remarkable) Remarkable?.Invoke(pawn, remarkable);
         }));
         if (!accepted) _ = GameThread.Perform(() => detector.Failed(pawn));
         else LogTool.Debug($"Consolidation: {facts.Name} ({pawn}) submitted, {request.Count} events in ({request.SinceSeq}, {request.ThroughSeq}]");

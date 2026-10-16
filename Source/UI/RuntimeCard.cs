@@ -103,6 +103,11 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         InfoNotice.CheckboxWithInfo(listing, recordLabel, ref recordEvents, recordLabel, "RWAI_RecordEventsInfo".Translate());
         settings.RecordEvents = recordEvents;
 
+        var showBackstories = settings.ShowBackstories;
+        var backstoriesLabel = "RWAI_ShowBackstories".Translate();
+        InfoNotice.CheckboxWithInfo(listing, backstoriesLabel, ref showBackstories, backstoriesLabel, "RWAI_ShowBackstoriesInfo".Translate());
+        settings.ShowBackstories = showBackstories;
+
         listing.Gap(4f);
         DrawProvider(listing);
 

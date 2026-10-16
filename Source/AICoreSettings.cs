@@ -14,6 +14,7 @@ public class AICoreSettings : ModSettings
     private string providerModel = "";
     private int acceptedProviderNotice;
     private bool includePrereleases;
+    private bool showBackstories = true;
 
     public bool Enabled
     {
@@ -53,6 +54,14 @@ public class AICoreSettings : ModSettings
     {
         get => recordEvents;
         set => recordEvents = value;
+    }
+
+    // Whether a pawn's Bio tab shows its origin in place of the game's backstory text, where it has one; each pawn can
+    // still keep the game's text through its own switch there.
+    public bool ShowBackstories
+    {
+        get => showBackstories;
+        set => showBackstories = value;
     }
 
     // Who answers the jobs; a hosted provider is billed to a plan the player already has. A change applies through
@@ -104,6 +113,7 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref providerModel, "providerModel", "");
         Scribe_Values.Look(ref acceptedProviderNotice, "acceptedProviderNotice", 0);
         Scribe_Values.Look(ref includePrereleases, "includePrereleases", false);
+        Scribe_Values.Look(ref showBackstories, "showBackstories", true);
         providerModel ??= "";
     }
 

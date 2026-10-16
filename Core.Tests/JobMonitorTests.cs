@@ -123,4 +123,20 @@ public class JobMonitorTests
         Assert.Equal(new string('x', JobSummary.MaxLength) + "…", JobSummary.Clip(new string('x', 300)));
         Assert.Equal("", JobSummary.Clip(null));
     }
+
+    [Fact]
+    public void Profile_jobs_have_their_own_summaries()
+    {
+        var facts = new ProfileFacts("Ana", 30, "female", [], Adult: true, BornInColony: false);
+        Assert.Equal("Origin", JobSummary.Kind(new Job.Origin(7, facts, "draft")));
+        Assert.Equal("Ana (7)", JobSummary.Subject(new Job.Origin(7, facts, "draft")));
+        Assert.Equal("Persona", JobSummary.Kind(new Job.Persona(7, facts, new OriginParts("a", null))));
+        var persona = new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles");
+        var saga = new Job.Saga("ledger.db", Ledger.TimelineChain.Only("t1"), 7, 12, 1, facts, new OriginParts("a", "b"), persona, [], 6);
+        Assert.Equal("Saga entry", JobSummary.Kind(saga));
+        Assert.Equal("Ana (7), event 12", JobSummary.Subject(saga));
+        Assert.Equal("Young. / Grown.", JobSummary.Result(new JobResult.Origin(7, "Young.", "Grown.")));
+        Assert.Equal("calm, terse, wary; wants a home; fears fire; whittles", JobSummary.Result(new JobResult.Persona(7, persona)));
+        Assert.Equal("Held the gate. (retire 2)", JobSummary.Result(new JobResult.Saga(7, 12, "Held the gate.", 2)));
+    }
 }

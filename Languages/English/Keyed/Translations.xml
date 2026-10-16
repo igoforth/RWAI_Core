@@ -16,6 +16,7 @@
     <RWAI_TestVersion>(test version)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Include AI memory in saves:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Record colony events:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Show RimWorldAI backstories:</RWAI_ShowBackstories>
 
     <RWAI_ModelSize>AI Size:</RWAI_ModelSize>
     <RWAI_ModelLarge>Large (20GB)</RWAI_ModelLarge>
@@ -112,10 +113,11 @@
 What leaves your computer:
 - Art descriptions: the kind of item, its material and quality, and the game's own title and description for it.
 - Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
+- Stories of people: a person's name, age, gender, traits, skills, belief and the game's backstories, for the story of where they come from and how they act; and for a great deed or loss, that event with the ones around it and the story written so far.
 
 What never leaves your computer: your save files, the record of events kept on this computer, item ids, and anything from other mods.
 
-Memories are sorted while colonists sleep and art is described when you open it, so RimWorldAI sends requests on its own while you play; Continue allows that.
+Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art is described when you open it, so RimWorldAI sends requests on its own while you play; Continue allows that.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Whatever terms apply are those of the server you point the mod at. If it is a program on this computer, nothing goes further than that program; if it is a machine of yours elsewhere, the requests travel there over your network.</RWAI_ProviderTermsCustom>
@@ -140,10 +142,11 @@ Memories are sorted while colonists sleep and art is described when you open it,
 What leaves your computer:
 - Art descriptions: the kind of item, its material and quality, and the game's own title and description for it.
 - Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
+- Stories of people: a person's name, age, gender, traits, skills, belief and the game's backstories, for the story of where they come from and how they act; and for a great deed or loss, that event with the ones around it and the story written so far.
 
 What never leaves your computer: your save files, the record of events kept on this computer, item ids, your account identity, and anything from other mods.
 
-Memories are sorted while colonists sleep and art is described when you open it, so RimWorldAI sends requests on its own while you play, without a prompt each time; Continue allows that.
+Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art is described when you open it, so RimWorldAI sends requests on its own while you play, without a prompt each time; Continue allows that.
 
 {1}
 
@@ -184,13 +187,41 @@ Memories are sorted while colonists sleep and art is described when you open it,
     <RWAI_RecordEventsInfo>RimWorldAI notes what happens in the colony as it happens: letters and messages, deaths and downed pawns, mental breaks, raids and other incidents, the tales art is carved from, notable conversations and strong memories. Each note goes to the ledger with the pawns it involved, and it is what each pawn's memories are built from while they sleep. Recording is cheap and never slows the game. Turn it off to stop adding notes; what is already recorded stays.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profile</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} has no profile yet.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>A profile is a short portrait of this person: where they come from, what they are like and who matters to them. You can write one now.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Written by you, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Written by the storyteller, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Edit</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Write</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Save</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Profile of {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Once the storyteller has written where a person comes from, hovering their childhood or adulthood in the Bio tab shows that telling instead of the game's own backstory text. The backstory's title, skills and disabled work stay as they are. A small icon beside the backstories switches one person back to the game's text.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Showing the RimWorldAI backstory. Click to show the game's own.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Showing the game's own backstory. Click to show the RimWorldAI backstory.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>The storyteller is writing {0}'s story.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} is waiting for the storyteller.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>The storyteller is adding to {0}'s saga.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Origin</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Where this person comes from, told as a story. The storyteller writes it when the AI is running, or you can write it now.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Childhood:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Adulthood:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>The great deeds and blows of this person's life since they came, the ones they would tell their grandchildren about. The storyteller adds one when something like that happens.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Add</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>How this person acts and speaks. The storyteller writes it after the origin, or you can write it now.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Speech: {1}. Outlook: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Speech:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Outlook:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Wants:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Fears:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Habit:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Your notes</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Origin of {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Persona of {0}</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>New saga entry for {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Saga entry of {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>What happened:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>What happened (leave it empty to remove this entry):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Notes on {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>The profile cannot be saved right now; the colony's records are not open.</RWAI_ProfileUnavailable>
 
     <RWAI_ModelSizeInfo>The AI size picks which language model the server runs. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>

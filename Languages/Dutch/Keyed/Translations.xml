@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(testversie)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>AI-geheugen opnemen in opslagbestanden:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Kolonie-gebeurtenissen vastleggen:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Toon RimWorldAI-Achtergronden:</RWAI_ShowBackstories>
     <RWAI_ModelSize>AI Grootte:</RWAI_ModelSize>
     <RWAI_ModelLarge>Groot (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Medium (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>Een server die je beheert</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>de server die je draait</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken worden verstuurd naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken worden verzonden naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
 
 Wat je computer verlaat:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit ervan, en de eigen titel en beschrijving van de game ervoor.
-- Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en de stemming van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, mentale inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, inclusief de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de eigen titel en beschrijving van de game ervoor.
+- Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en het humeur van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
+- Verhalen van mensen: iemands naam, leeftijd, geslacht, eigenschappen, vaardigheden, overtuiging en de achtergrondverhalen van het spel, voor het verhaal over waar ze vandaan komen en hoe ze zich gedragen; en bij een grote daad of een groot verlies, die gebeurtenis met de omstandigheden eromheen en het verhaal dat tot nu toe is geschreven.
 
-Wat je computer nooit verlaat: je opslagbestanden, het archief van gebeurtenissen op deze computer, voorwerp-ID's en alles van andere mods.
+Wat je computer nooit verlaat: je opslagbestanden, het verslag van gebeurtenissen dat op deze computer wordt bijgehouden, voorwerp-ID's en alles uit andere mods.
 
-Herinneringen worden gesorteerd terwijl kolonisten slapen en kunst wordt beschreven wanneer je het opent, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt; Doorgaan staat dit toe.
+Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden geschreven wanneer mensen onder de aandacht van de kolonie komen en kunst wordt beschreven wanneer je deze opent, dus RimWorldAI stuurt zelfstandig verzoeken tijdens het spelen; met Ga door sta je dit toe.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Welke voorwaarden ook van toepassing zijn, het zijn die van de server waar je de mod naar verwijst. Als het een programma op deze computer is, gaat er niets verder dan dat programma; als het een eigen machine elders is, reizen de verzoeken via jouw netwerk daar naartoe.</RWAI_ProviderTermsCustom>
@@ -128,15 +130,16 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen en kunst wordt beschre
     <RWAI_ProviderPlanChatGpt>ChatGPT-abonnement</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Gebruik je eigen {0} voor RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model op je computer. Verzoeken tellen mee voor het abonnement waar je al voor betaalt; de mod brengt hiervoor niets in rekening en ziet nooit het wachtwoord van je account.
+    <RWAI_ProviderNoticeBody>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model op je computer. Verzoeken tellen mee voor het abonnement waar je al voor betaalt; de mod brengt hiervoor niets in rekening en ziet nooit je accountwachtwoord.
 
-Wat verlaat je computer:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de eigen titel en beschrijving van het spel daarvoor.
-- Herinneringen van bewoners: de naam, leeftijd, het geslacht, de eigenschappen en de gemoedstoestand van de bewoner; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken bewoners); en hun eerdere herinneringen.
+Wat je computer verlaat:
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de titel en beschrijving die het spel er zelf aan geeft.
+- Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en de stemming van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
+- Verhalen van mensen: iemands naam, leeftijd, geslacht, eigenschappen, vaardigheden, overtuiging en de achtergrondverhalen uit het spel, voor het verhaal over waar ze vandaan komen en hoe ze zich gedragen; en bij een grote daad of een groot verlies, die gebeurtenis met de omringende gebeurtenissen en het tot dan toe geschreven verhaal.
 
-Wat nooit je computer verlaat: je opslagbestanden, het overzicht van gebeurtenissen op deze computer, voorwerp-ID's, je accountidentiteit en alles van andere mods.
+Wat je computer nooit verlaat: je opslagbestanden, het archief van gebeurtenissen dat op deze computer wordt bewaard, item-ID's, je accountidentiteit en alles uit andere mods.
 
-Herinneringen worden gesorteerd terwijl bewoners slapen en kunst wordt beschreven wanneer je het opent, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt, zonder elke keer een bevestiging; 'Doorgaan' staat dit toe.
+Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden geschreven wanneer mensen onder de aandacht van de kolonie komen en kunst wordt beschreven wanneer je deze opent. RimWorldAI stuurt dus zelfstandig verzoeken terwijl je speelt, zonder dat er telkens om toestemming wordt gevraagd; met 'Doorgaan' sta je dit toe.
 
 {1}
 
@@ -175,13 +178,41 @@ Herinneringen worden gesorteerd terwijl bewoners slapen en kunst wordt beschreve
     <RWAI_RecordEventsInfo>RimWorldAI legt gebeurtenissen in de kolonie vast terwijl ze plaatsvinden: brieven en berichten, het overlijden of uitgeschakeld raken van bewoners, mentale inzinkingen, overvallen en andere incidenten, de verhalen waar kunst uit wordt gesneden, opmerkelijke gesprekken en sterke herinneringen. Elke notitie komt in het grootboek bij de betrokken bewoners te staan, en vormt de basis waaruit de herinneringen van elke bewoner worden opgebouwd terwijl ze slapen. Het vastleggen kost nauwelijks rekenkracht en vertraagt het spel nooit. Schakel het uit om te stoppen met het toevoegen van notities; wat al is vastgelegd, blijft bewaard.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profiel</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} heeft nog geen profiel.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>Een profiel is een kort portret van deze persoon: waar ze vandaan komen, hoe ze zijn en wie belangrijk voor ze zijn. Je kunt er nu een schrijven.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Geschreven door jou, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Geschreven door de verhalenverteller, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Bewerken</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Schrijven</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Opslaan</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Profiel van {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Zodra de verteller heeft geschreven waar iemand vandaan komt, toont het zweven over hun kindertijd of volwassenheid in het tabblad Bio die vertelling in plaats van de eigen achtergrondtekst van het spel. De titel van de achtergrond, vaardigheden en uitgeschakeld werk blijven zoals ze zijn. Een klein pictogram naast de achtergronden schakelt één persoon terug naar de tekst van het spel.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Achtergrondverhaal van RimWorldAI wordt getoond. Klik om het eigen achtergrondverhaal van het spel te tonen.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Toont het achtergrondverhaal van het spel zelf. Klik om het RimWorldAI-achtergrondverhaal te tonen.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>De verhalenverteller is het verhaal van {0} aan het schrijven.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} wacht op de verhalenverteller.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>De verhalenverteller voegt iets toe aan het epos van {0}.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Oorsprong</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Waar deze persoon vandaan komt, verteld als een verhaal. De verhalenverteller schrijft het wanneer de AI actief is, of je kunt het nu schrijven.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Jeugd:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Volwassenheid:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>De grote daden en klappen uit het leven van deze persoon sinds hun komst, de daden waar ze hun kleinkinderen over zouden vertellen. De verhalenverteller voegt er een toe wanneer zoiets gebeurt.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Toevoegen</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Hoe deze persoon handelt en spreekt. De verhalenverteller schrijft het na de oorsprong, of je kunt het nu schrijven.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Spraak: {1}. Kijk op het leven: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Spraak:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Vooruitzichten:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Wil:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Angsten:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Gewoonte:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Jouw notities</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Oorsprong van {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>Persona van {0}</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Nieuwe sage-invoer voor {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Saga-invoer van {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Wat er is gebeurd:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Wat is er gebeurd (laat dit leeg om deze vermelding te verwijderen):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Notities over {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Het profiel kan nu niet worden opgeslagen; de archieven van de kolonie zijn niet geopend.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel de server uitvoert. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en duren langer om te downloaden. Alleen de groottes die je videokaart aankan worden aangeboden. Custom voert elk .gguf-modelbestand uit dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
 </LanguageData>

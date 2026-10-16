@@ -14,6 +14,7 @@
     <RWAI_TestVersion>(testversion)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Inkluder AI-hukommelse i gemte spil:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Optag kolonibegivenheder:</RWAI_RecordEvents>
+    <RWAI_ShowBackstories>Vis RimWorldAI-baggrundshistorier:</RWAI_ShowBackstories>
     <RWAI_ModelSize>AI Størrelse:</RWAI_ModelSize>
     <RWAI_ModelLarge>Stor (20 GB)</RWAI_ModelLarge>
     <RWAI_ModelMedium>Mellem (8GB)</RWAI_ModelMedium>
@@ -100,15 +101,16 @@
     <RWAI_ProviderCustom>En server, du kører</RWAI_ProviderCustom>
     <RWAI_ProviderCustomInSentence>serveren du kører</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende sine anmodninger til {0} i stedet for den model, den downloader. Anmodninger sendes til den adresse, du indtaster; hvem der end kører den server, kan se dem. Moddet gemmer kun adressen og nøglen på denne computer.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende sine anmodninger til {0} i stedet for den model, den downloader. Anmodninger sendes til den adresse, du indtaster; hvem der end kører den server, ser dem. Moddet gemmer kun adressen og nøglen på denne computer.
 
 Hvad der forlader din computer:
 - Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
-- Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker med navnene på de andre involverede kolonister); samt deres tidligere minder.
+- Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
+- Personhistorier: en persons navn, alder, køn, træk, færdigheder, tro og spillets baggrundshistorier, til historien om hvor de kommer fra og hvordan de opfører sig; og ved en stor dåd eller et tab, den begivenhed sammen med de omkringliggende samt den historie, der er skrevet indtil videre.
 
-Hvad der aldrig forlader din computer: dine gemte filer, historikken over begivenheder gemt på denne computer, genstands-id'er og alt fra andre modder.
+Hvad der aldrig forlader din computer: dine gemte filer, fortegnelsen over begivenheder gemt på denne computer, genstands-id'er og alt fra andre mods.
 
-Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den, så RimWorldAI sender anmodninger af sig selv, mens du spiller; Fortsæt tillader dette.
+Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som folk fanger koloniens opmærksomhed, og kunst beskrives, når du åbner den, så RimWorldAI sender anmodninger af sig selv, mens du spiller; Fortsæt tillader dette.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>De vilkår, der måtte gælde, er dem for den server, du peger moddet mod. Hvis det er et program på denne computer, når intet videre end det program; hvis det er en af dine egne maskiner et andet sted, rejses anmodningerne dertil via dit netværk.</RWAI_ProviderTermsCustom>
@@ -131,16 +133,17 @@ Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den
     <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine anmodninger til {0} i stedet for modellen på din computer. Anmodninger tæller med i det abonnement, du allerede betaler for; moddet tager intet for dette og ser aldrig din kontoadgangskode.
 
 Hvad der forlader din computer:
-- Kunstbeskrivelser: genstandstypen, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
-- Kolonist-minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
+- Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
+- Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
+- Historier om personer: en persons navn, alder, køn, træk, færdigheder, tro og spillets baggrundshistorier til historien om, hvor de kommer fra, og hvordan de opfører sig; og ved en stor dåd eller et tab, den begivenhed sammen med de omkringliggende og den historie, der er skrevet indtil videre.
 
 Hvad der aldrig forlader din computer: dine gemte filer, registreringen af begivenheder gemt på denne computer, genstands-id'er, din kontoidentitet og alt fra andre modder.
 
-Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den, så RimWorldAI sender anmodninger af sig selv, mens du spiller, uden en meddelelse hver gang; Fortsæt tillader dette.
+Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som personer fanger koloniens opmærksomhed, og kunst beskrives, når du åbner den, så RimWorldAI sender anmodninger af sig selv, mens du spiller, uden en prompt hver gang; Fortsæt tillader dette.
 
 {1}
 
-{2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser det denne meddelelse igen, før dit abonnement tages i brug.</RWAI_ProviderNoticeBody>
+{2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser det denne meddelelse igen, før det bruger dit abonnement.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Log ind bruger OpenAI's egen side i din browser. Din brug er dækket af OpenAI's vilkår for Log ind med ChatGPT samt ChatGPT-vilkårene; forbrug vises under Indstillinger &gt; Forbrug på chatgpt.com, hvor du også kan angive et loft for denne app eller afbryde forbindelsen. RimWorldAI gemmer kun din login-token i RWAI-mappen på denne computer.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI kører Claude Code, Anthropics program, nøjagtigt som Anthropic udgiver det: den kopi du selv har installeret eller, når spillet ikke kan køre én, en kopi det downloader fra Anthropic til dig (ca. 250 MB) og tjekker mod det kontroltal, Anthropic udgiver. Du logger ind på Anthropics egen side i din browser; RimWorldAI læser eller gemmer aldrig dine Claude-adgangsoplysninger og sender intet til Anthropic selv. Din brug er dækket af Anthropics vilkår for dit abonnement (Forbrugervilkårene på Pro og Max, de Kommercielle vilkår på Team og Enterprise) samt deres Anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning tæller som én tur mod dit abonnements grænser eller, på Max- og Team-abonnementer, de månedlige API-krediteringer, de indeholder; Anthropic oplyser, at de kan ændre dette med varsel. /usage i Claude Code viser dine grænser. Hvis Claude Code i stedet er logget ind med en API-nøgle, faktureres anmodninger til den pågældende konto.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsæt med ChatGPT</RWAI_ContinueWithChatGpt>
@@ -175,13 +178,41 @@ Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den
     <RWAI_RecordEventsInfo>RimWorldAI noterer, hvad der sker i kolonien, mens det sker: breve og beskeder, dødsfald og væltede kolonister, sammenbrud, raids og andre hændelser, fortællingerne som kunst skabes af, bemærkelsesværdige samtaler og stærke minder. Hver note gemmes i hovedbogen sammen med de involverede kolonister, og det er ud fra dette, at hver kolonists minder opbygges, mens de sover. Optagelsen er ressourcelet og sløver aldrig spillet. Slå det fra for at stoppe med at tilføje noter; det, der allerede er optaget, forbliver gemt.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
     <RWAI_ProfileNone>{0} har ingen profil endnu.</RWAI_ProfileNone>
-    <RWAI_ProfileNoneHint>En profil er et kort portræt af denne person: hvor de kommer fra, hvordan de er, og hvem der betyder noget for dem. Du kan skrive en nu.</RWAI_ProfileNoneHint>
     <RWAI_ProfileByPlayer>Skrevet af dig, {0}</RWAI_ProfileByPlayer>
     <RWAI_ProfileByStoryteller>Skrevet af fortælleren, {0}</RWAI_ProfileByStoryteller>
     <RWAI_ProfileEdit>Rediger</RWAI_ProfileEdit>
     <RWAI_ProfileWrite>Skriv</RWAI_ProfileWrite>
     <RWAI_ProfileSave>Gem</RWAI_ProfileSave>
-    <RWAI_ProfileEditTitle>Profil for {0}</RWAI_ProfileEditTitle>
+    <RWAI_ShowBackstoriesInfo>Når fortælleren har skrevet, hvor en person kommer fra, vil det at holde musen over deres barndom eller voksenliv i fanen Bio vise den fortælling i stedet for spillets egen baggrundshistorietekst. Baggrundshistoriens titel, færdigheder og deaktiverede arbejdstyper forbliver, som de er. Et lille ikon ved siden af baggrundshistorierne skifter én person tilbage til spillets tekst.</RWAI_ShowBackstoriesInfo>
+    <RWAI_BioShowingOrigin>Viser RimWorldAI-baggrundshistorien. Klik for at vise spillets egen.</RWAI_BioShowingOrigin>
+    <RWAI_BioShowingVanilla>Viser spillets egen baggrundshistorie. Klik for at vise RimWorldAI-baggrundshistorien.</RWAI_BioShowingVanilla>
+    <RWAI_ProfileWriting>Historiefortælleren skriver {0}s historie.</RWAI_ProfileWriting>
+    <RWAI_ProfileWaiting>{0} venter på fortælleren.</RWAI_ProfileWaiting>
+    <RWAI_ProfileSagaWriting>Fortælleren føjer nyt til {0}s saga.</RWAI_ProfileSagaWriting>
+    <RWAI_ProfileOrigin>Oprindelse</RWAI_ProfileOrigin>
+    <RWAI_ProfileOriginNone>Hvor denne person kommer fra, fortalt som en historie. Fortælleren skriver den, når AI'en kører, eller du kan skrive den nu.</RWAI_ProfileOriginNone>
+    <RWAI_ProfileChildhood>Barndom:</RWAI_ProfileChildhood>
+    <RWAI_ProfileAdulthood>Voksenliv:</RWAI_ProfileAdulthood>
+    <RWAI_ProfileSaga>Saga</RWAI_ProfileSaga>
+    <RWAI_ProfileSagaNone>De store bedrifter og slag i denne persons liv, siden vedkommende ankom – dem, de ville fortælle deres børnebørn om. Fortælleren tilføjer én, når noget lignende sker.</RWAI_ProfileSagaNone>
+    <RWAI_ProfileAdd>Tilføj</RWAI_ProfileAdd>
+    <RWAI_ProfilePersona>Persona</RWAI_ProfilePersona>
+    <RWAI_ProfilePersonaNone>Hvordan denne person handler og taler. Fortælleren skriver det efter baggrunden, eller du kan skrive det nu.</RWAI_ProfilePersonaNone>
+    <RWAI_ProfilePersonaLine>Temperament: {0}. Tale: {1}. Livssyn: {2}.</RWAI_ProfilePersonaLine>
+    <RWAI_ProfileTemperament>Temperament:</RWAI_ProfileTemperament>
+    <RWAI_ProfileSpeech>Tale:</RWAI_ProfileSpeech>
+    <RWAI_ProfileOutlook>Udsigt:</RWAI_ProfileOutlook>
+    <RWAI_ProfileWants>Ønsker:</RWAI_ProfileWants>
+    <RWAI_ProfileFears>Frygt:</RWAI_ProfileFears>
+    <RWAI_ProfileHabit>Vane:</RWAI_ProfileHabit>
+    <RWAI_ProfileNotes>Dine noter</RWAI_ProfileNotes>
+    <RWAI_ProfileEditOrigin>Oprindelse af {0}</RWAI_ProfileEditOrigin>
+    <RWAI_ProfileEditPersona>{0}s persona</RWAI_ProfileEditPersona>
+    <RWAI_ProfileAddSaga>Ny saga-post for {0}</RWAI_ProfileAddSaga>
+    <RWAI_ProfileEditSaga>Saga-post for {0}</RWAI_ProfileEditSaga>
+    <RWAI_ProfileSagaEntry>Hvad der skete:</RWAI_ProfileSagaEntry>
+    <RWAI_ProfileSagaEntryRemove>Hvad skete der (efterlad feltet tomt for at fjerne denne indgang):</RWAI_ProfileSagaEntryRemove>
+    <RWAI_ProfileEditNotes>Noter om {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilen kan ikke gemmes lige nu; koloniens arkiver er ikke åbne.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-størrelsen vælger, hvilken sprogmodel serveren kører. Mini kræver ca. 2 GB videohukommelse, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tager længere tid at downloade. Kun de størrelser, dit grafikkort kan trække, er tilgængelige. Custom kører enhver .gguf-modelfil, du placerer i models-mappen i runtime-biblioteket.</RWAI_ModelSizeInfo>
 </LanguageData>
