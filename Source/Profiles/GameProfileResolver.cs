@@ -198,7 +198,7 @@ public sealed class GameProfileResolver : IProfileResolver
     public ResolvedThought? Thought(string defName)
     {
         var stage = DefDatabase<ThoughtDef>.GetNamedSilentFail(defName)?.stages is { Count: > 0 } stages ? stages[0] : null;
-        return stage is null ? null : new ResolvedThought(stage.label, stage.description, stage.baseMoodEffect);
+        return stage is null ? null : new ResolvedThought(stage.label.StripTags(), stage.description?.StripTags(), stage.baseMoodEffect);
     }
 
     public ResolvedSkill? Skill(string defName)
@@ -212,7 +212,7 @@ public sealed class GameProfileResolver : IProfileResolver
         var def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
         if (def is null) return null;
         var stuff = stuffDef is null ? null : DefDatabase<ThingDef>.GetNamedSilentFail(stuffDef);
-        return new ResolvedItem(GenLabel.ThingLabel(def, stuff), (int)Math.Round(def.GetStatValueAbstract(StatDefOf.MaxHitPoints, stuff)));
+        return new ResolvedItem(GenLabel.ThingLabel(def, stuff).StripTags(), (int)Math.Round(def.GetStatValueAbstract(StatDefOf.MaxHitPoints, stuff)));
     }
 
     public ResolvedGene? Gene(string defName)
@@ -284,7 +284,7 @@ public sealed class GameProfileResolver : IProfileResolver
 
     // The game's own rendering of backstory and trait prose for the subject: name and pronouns substituted,
     // sentences adjusted, as BackstoryDef.FullDescriptionFor renders its first paragraph.
-    private string Render(string? template) => string.IsNullOrEmpty(template) ? "" : template.Formatted(subject.Named("PAWN")).AdjustedFor(subject).Resolve();
+    private string Render(string? template) => string.IsNullOrEmpty(template) ? "" : template.Formatted(subject.Named("PAWN")).AdjustedFor(subject).Resolve().StripTags();
 
     private static PawnGender Gender(Verse.Gender gender) => gender switch
     {

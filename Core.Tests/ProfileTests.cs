@@ -163,7 +163,9 @@ public class ProfileFixtureTests(ITestOutputHelper output)
         Assert.Contains("- item: cloth tribalwear (normal)\n    hitPoints: 86/100 (the item's durability)\n", clean, StringComparison.Ordinal);
         Assert.Contains("age: 39 years and 10 days\n", clean, StringComparison.Ordinal);
         Assert.Contains("job: downed\n", clean, StringComparison.Ordinal);
-        Assert.Contains("time as a colonist: 2 days\n", clean, StringComparison.Ordinal);
+        Assert.Contains("records:\n  damage taken: 72\n  times in mental state: 3\n  time as a colonist: 2 days\nneeds:", clean, StringComparison.Ordinal);
+        Assert.DoesNotContain("nutrition eaten", clean, StringComparison.Ordinal);
+        Assert.DoesNotContain("time downed", clean, StringComparison.Ordinal);
         Assert.Contains("favoriteColor: light red\n", clean, StringComparison.Ordinal);
         Assert.Contains("- shooting: 3 (disabled)\n", clean, StringComparison.Ordinal);
         Assert.Contains("childhood: sole survivor: Cheda's entire tribe was wiped out in a raid. Though he was adopted", clean, StringComparison.Ordinal);
@@ -185,19 +187,21 @@ public class ProfileFixtureTests(ITestOutputHelper output)
         var insulted = tolcroi.Memories.Single(m => m.Label == "insulted");
         Assert.Equal(2, insulted.Count);
         Assert.True(insulted.Mood < 0 && insulted.Opinion < 0);
-        Assert.Equal("insulted (twice, weighed on his mood, turned Cheda against her, 26 hours ago)", insulted.Line(views.Clean, tolcroi.Person));
+        Assert.Equal("'insulted' (twice, weighed on his mood, turned Cheda against her, 26 hours ago)", insulted.Line(views.Clean, tolcroi.Person));
 
         var brother = views.Digest.People.Single(p => p.Person.ShortName == "Treseapeco");
         Assert.Equal("brother, kidnapped by Filth Army, alive; mixed memories, fond and bitter alike; the loss weighed on him", brother.Summary);
-        Assert.Contains(brother.Memories, m => m.Cumulative && m.Line(views.Clean, brother.Person) == "chitchat (ongoing)");
-        Assert.Contains(brother.Memories, m => m.Label == "my brother Treseapeco lost" && m.Loss);
+        Assert.Contains(brother.Memories, m => m.Cumulative && m.Line(views.Clean, brother.Person) == "'chitchat' (ongoing)");
+        Assert.Contains(brother.Memories, m => m.Label == "my brother Treseapeco lost" && m.Loss && m.Line(views.Clean, brother.Person) == "his brother Treseapeco lost (weighed on his mood, 30 hours ago)");
+        Assert.Contains("harmed him (turned Cheda against her, 26 hours ago)", views.DigestText, StringComparison.Ordinal);
 
         var zebra = views.Digest.People.Single(p => p.Person.ShortName == "Zebra");
         Assert.Equal("a fellow colonist, dead; fond memories; the loss weighed on him", zebra.Summary);
         Assert.Equal(2, views.Digest.Injuries.Count);
         Assert.Equal(["Légua Tolcroi", "Coquette"], views.Digest.Injuries.Select(g => g.By));
         Assert.Equal(149_520, views.Digest.TimeAsColonistTicks);
-        Assert.Contains("Other memories: initial optimism (lifted his mood, 2 days ago); ate without table (weighed on his mood, 6 hours ago)", views.DigestText, StringComparison.Ordinal);
+        Assert.Contains("Other memories: 'initial optimism' (lifted his mood, 2 days ago); 'ate without table' (weighed on his mood, 6 hours ago)", views.DigestText, StringComparison.Ordinal);
+        Assert.Contains("Records: damage taken 72, times in mental state 3, time as a colonist 2 days\n", views.DigestText, StringComparison.Ordinal);
         Assert.Contains("Gear: cloth tribalwear (normal, 86/100)\n", views.DigestText, StringComparison.Ordinal);
     }
 
@@ -435,4 +439,93 @@ public class ProfileRowTests
 
             """, seed.Render());
     }
+}
+
+public class MemoryVoiceTests
+{
+    [Theory]
+    [InlineData("harmed me", PawnGender.Male, "harmed him")]
+    [InlineData("harmed me", PawnGender.Female, "harmed her")]
+    [InlineData("my brother Treseapeco lost", PawnGender.Male, "his brother Treseapeco lost")]
+    [InlineData("my friend Zebra died", PawnGender.Female, "her friend Zebra died")]
+    [InlineData("I butchered humanlike", PawnGender.Male, "he butchered humanlike")]
+    [InlineData("rescued me", PawnGender.None, "rescued them")]
+    [InlineData("botched my surgery", PawnGender.Male, "botched his surgery")]
+    [InlineData("used drug", PawnGender.Male, "'used drug'")]
+    [InlineData("insulted", PawnGender.Female, "'insulted'")]
+    [InlineData("chitchat", PawnGender.Male, "'chitchat'")]
+    [InlineData("minor passion for my work", PawnGender.Male, "minor passion for his work")]
+    public void Labels_read_in_the_third_person_or_quoted(string label, PawnGender gender, string expected) =>
+        Assert.Equal(expected, MemoryVoice.ThirdPerson(label, gender));
+}
+
+public class RecordRuleTests
+{
+    [Theory]
+    [InlineData("Kills", false, 1, true)]
+    [InlineData("DamageTaken", false, 7, true)]
+    [InlineData("TimeAsColonistOrColonyAnimal", true, 1, true)]
+    [InlineData("TimeAsPrisoner", true, 2500, true)]
+    [InlineData("MessesCleaned", false, 42, false)]
+    [InlineData("MessesCleaned", false, 100, true)]
+    [InlineData("NutritionEaten", false, 4.5, false)]
+    [InlineData("TimeHauling", true, 72_000, false)]
+    [InlineData("TimeMining", true, 300_000, true)]
+    [InlineData("TimeUnderRoof", true, 120_000, false)]
+    [InlineData("Kills", false, 0, false)]
+    public void Notable_records_stay_and_the_rest_need_a_high_count(string def, bool isTime, double value, bool kept) =>
+        Assert.Equal(kept, RecordRule.Keep(def, isTime, value));
+}
+
+// Every string the game hands back wrapped in its rich-text tags, the way a pawn's name arrives in rendered prose.
+public sealed class TaggedResolver(IProfileResolver inner) : IProfileResolver
+{
+    private static string Tag(string text) => "<color=#D09B61FF>" + text + "</color>";
+
+    private static string? TagOrNull(string? text) => text is null ? null : Tag(text);
+
+    public ProfileSubject Subject => inner.Subject;
+    public IReadOnlyList<ResolvedRecordDef> RecordDefs => inner.RecordDefs;
+    public ResolvedPawn? Pawn(string loadId) => inner.Pawn(loadId) is { } p ? p with { FullName = Tag(p.FullName), ShortName = Tag(p.ShortName), Race = TagOrNull(p.Race), Faction = p.Faction is { } f ? f with { Name = Tag(f.Name) } : null } : null;
+    public ResolvedPawn? CorpseOf(int thingIdNumber) => inner.CorpseOf(thingIdNumber);
+    public ResolvedPawn? Attacker(string logEntryId) => inner.Attacker(logEntryId);
+    public ResolvedFaction? Faction(string loadId) => inner.Faction(loadId) is { } f ? f with { Name = Tag(f.Name), Kind = Tag(f.Kind) } : null;
+    public ResolvedIdeo? Ideo(string loadId) => inner.Ideo(loadId);
+    public string? Precept(string loadId) => inner.Precept(loadId);
+    public ResolvedRecord? RelationshipRecord(string loadId) => inner.RelationshipRecord(loadId);
+    public string? Label(DefKind kind, string defName) => inner.Label(kind, defName);
+    public string? Relation(string defName, PawnGender otherGender) => inner.Relation(defName, otherGender);
+    public ResolvedBackstory? Backstory(string defName) => inner.Backstory(defName) is { } b ? new ResolvedBackstory(Tag(b.Title), b.Description.Replace(Subject.ShortName, Tag(Subject.ShortName), StringComparison.Ordinal)) : null;
+    public ResolvedTrait? Trait(string defName, int degree) => inner.Trait(defName, degree) is { } t ? new ResolvedTrait(Tag(t.Label), Tag(t.Description)) : null;
+    public ResolvedHediff? Hediff(string defName, double severity) => inner.Hediff(defName, severity) is { } h ? h with { Label = Tag(h.Label), Stage = TagOrNull(h.Stage) } : null;
+    public string? BodyPart(string bodyDef, int index) => inner.BodyPart(bodyDef, index);
+    public ResolvedThought? Thought(string defName) => inner.Thought(defName) is { } t ? t with { Label = Tag(t.Label) } : null;
+    public ResolvedSkill? Skill(string defName) => inner.Skill(defName);
+    public ResolvedItem? Item(string defName, string? stuffDef) => inner.Item(defName, stuffDef) is { } i ? i with { Label = Tag(i.Label) } : null;
+    public ResolvedGene? Gene(string defName) => inner.Gene(defName);
+}
+
+public class TagStrippingTests
+{
+    [Fact]
+    public void No_rich_text_tag_survives_any_stage()
+    {
+        var views = ProfilePipeline.Run(ProfileFixture.Xml("Cheda"), new TaggedResolver(new ProfileFixture(ProfileFixture.Cheda)));
+        foreach (var text in new[] { views.CleanText, views.DigestText, views.DraftText })
+        {
+            Assert.DoesNotContain("<color", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("</", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("<", text, StringComparison.Ordinal);
+        }
+        Assert.Contains("childhood: sole survivor: Cheda's entire tribe was wiped out", views.CleanText, StringComparison.Ordinal);
+        Assert.Contains("- Légua Tolcroi: a fellow colonist, dead\n", views.CleanText, StringComparison.Ordinal);
+        Assert.Contains("- item: cloth tribalwear (normal)\n", views.CleanText, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("<color=#D09B61FF>Morg</color> grew up", "Morg grew up")]
+    [InlineData("(*Pawn_Human711)Cheda(/Pawn_Human711) slammed", "Cheda slammed")]
+    [InlineData("  <b>bold</b>  ", "bold")]
+    [InlineData("<color=red></color>", null)]
+    public void Plain_strips_the_games_tag_forms(string tagged, string? expected) => Assert.Equal(expected, ProfileClean.Plain(tagged));
 }

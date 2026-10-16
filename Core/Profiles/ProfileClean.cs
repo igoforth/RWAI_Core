@@ -53,7 +53,7 @@ public sealed partial class ProfileClean
         // the subject's relations come first in the people block, whatever the body names first
         foreach (var relation in subject.Relations) _ = PersonFor(relation.LoadId);
 
-        var faction = raw.Text("faction") is { } factionId ? resolver.Faction(factionId) : null;
+        var faction = raw.Text("faction") is { } factionId ? Clean(resolver.Faction(factionId)) : null;
         var story = raw.Child("story");
         var relations = Relations(raw.Child("social"));
         var (hediffs, psylinked) = Hediffs(raw);
@@ -96,7 +96,7 @@ public sealed partial class ProfileClean
     {
         if (loadId is null || string.Equals(loadId, "null", StringComparison.Ordinal)) return null;
         if (peopleById.TryGetValue(loadId, out var known)) return known;
-        var pawn = resolver.Pawn(loadId);
+        var pawn = Clean(resolver.Pawn(loadId));
         if (pawn is null) return null;
         var relation = pawn.Relation;
         foreach (var subjectRelation in subject.Relations)
@@ -108,6 +108,20 @@ public sealed partial class ProfileClean
         peopleById[loadId] = person;
         return person;
     }
+
+    private static ResolvedFaction? Clean(ResolvedFaction? faction) =>
+        faction is null ? null : faction with { Name = Words(faction.Name) ?? faction.Name, Kind = Words(faction.Kind) ?? faction.Kind };
+
+    private static ResolvedPawn? Clean(ResolvedPawn? pawn) =>
+        pawn is null ? null : pawn with
+        {
+            FullName = Words(pawn.FullName) ?? pawn.FullName,
+            ShortName = Words(pawn.ShortName) ?? pawn.ShortName,
+            Race = Words(pawn.Race),
+            Faction = Clean(pawn.Faction),
+            KidnappedBy = Words(pawn.KidnappedBy),
+            Relation = Words(pawn.Relation),
+        };
 
     private string? StatusLine()
     {
@@ -151,7 +165,7 @@ public sealed partial class ProfileClean
         {
             if (item.Text("def") is not { } def) continue;
             var resolved = resolver.Item(def, item.Text("stuff"));
-            var label = resolved?.Label ?? (item.Text("stuff") is { } stuff ? Humanize(stuff) + " " + Humanize(def) : Humanize(def));
+            var label = Words(resolved?.Label) ?? (item.Text("stuff") is { } stuff ? Humanize(stuff) + " " + Humanize(def) : Humanize(def));
             if (item.Whole("stackCount") is > 1 and var count) label += " x" + count.ToString(CultureInfo.InvariantCulture);
             var max = resolved?.MaxHitPoints ?? item.Whole("health") ?? 100;
             items.Add(new CleanItem(label, item.Text("quality") is { } quality ? Quality(quality) : null, item.Whole("health") ?? max, max));
@@ -167,9 +181,9 @@ public sealed partial class ProfileClean
         {
             if (trait.Text("def") is not { } def) continue;
             var resolved = resolver.Trait(def, trait.Whole("degree") ?? 0);
-            var label = resolved?.Label ?? Humanize(def);
+            var label = Words(resolved?.Label) ?? Humanize(def);
             if (trait.Text("suppressedBy") is not null) label += " (suppressed)";
-            traits.Add(new CleanTrait(label, resolved?.Description ?? ""));
+            traits.Add(new CleanTrait(label, Words(resolved?.Description) ?? ""));
         }
         return traits;
     }
@@ -186,7 +200,7 @@ public sealed partial class ProfileClean
     {
         if (def is null) return null;
         var resolved = resolver.Backstory(def);
-        return resolved is null ? new CleanBackstory(Humanize(def), "") : new CleanBackstory(resolved.Title, resolved.Description);
+        return resolved is null ? new CleanBackstory(Humanize(def), "") : new CleanBackstory(Words(resolved.Title) ?? Humanize(def), Words(resolved.Description) ?? "");
     }
 
     private (string Age, string? Chronological) Ages(ReflectedNode? tracker)
@@ -212,8 +226,8 @@ public sealed partial class ProfileClean
             if (hediff.Text("def") is not { } def) continue;
             if (def.StartsWith("PsychicAmplifier", StringComparison.Ordinal)) psylinked = true;
             var resolved = resolver.Hediff(def, hediff.Real("severity") ?? 0);
-            var label = resolved?.Label ?? Humanize(def);
-            if (resolved?.Stage is { } stage && !string.Equals(stage, label, StringComparison.Ordinal)) label += " (" + stage + ")";
+            var label = Words(resolved?.Label) ?? Humanize(def);
+            if (Words(resolved?.Stage) is { } stage && !string.Equals(stage, label, StringComparison.Ordinal)) label += " (" + stage + ")";
             var part = hediff.At("part") is { } partNode && partNode.Text("body") is { } body && partNode.Whole("index") is { } index
                 ? partNode.Text("customLabel") ?? resolver.BodyPart(body, index)
                 : null;
@@ -237,8 +251,9 @@ public sealed partial class ProfileClean
         var defs = resolver.RecordDefs;
         for (var i = 0; i < vals.Children.Count && i < defs.Count; i++)
         {
-            if (!double.TryParse(vals.Children[i].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) || value == 0) continue;
+            if (!double.TryParse(vals.Children[i].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var value)) continue;
             var def = defs[i];
+            if (!RecordRule.Keep(def.Def, def.IsTime, value)) continue;
             var text = def.IsTime ? GameTime.Span((long)value)
                 : Math.Abs(value - Math.Round(value)) < 0.05 ? Math.Round(value).ToString(CultureInfo.InvariantCulture)
                 : value.ToString("0.0", CultureInfo.InvariantCulture);
@@ -269,7 +284,7 @@ public sealed partial class ProfileClean
             if (memory.Text("def") is not { } def) continue;
             var cumulative = string.Equals(memory.TypeName, "Thought_MemorySocialCumulative", StringComparison.Ordinal);
             var thought = resolver.Thought(def);
-            var label = thought?.Label ?? Humanize(def);
+            var label = Words(thought?.Label) ?? Humanize(def);
             var about = PersonFor(memory.Text("otherPawn"));
             if (about is null && memory.Whole("targetThingID") is { } target && resolver.CorpseOf(target) is { } corpse) about = PersonFor(corpse.LoadId);
             string? aboutName = about?.Name;
@@ -425,16 +440,21 @@ public sealed partial class ProfileClean
         return string.Join(' ', words.Select(w => w.Length > 1 && w.All(char.IsUpper) ? w : char.ToLowerInvariant(w[0]) + w[1..]));
     }
 
+    // A game string without its rich-text tags (<color=...>, </color>, (*Tag)...(/Tag)); null when nothing is left.
     public static string? Plain(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
-        return TagRegex().Replace(text, "").Trim();
+        var plain = TagRegex().Replace(text, "").Trim();
+        return plain.Length == 0 ? null : plain;
     }
+
+    // Plain, for labels and prose the resolver hands back: the game's label tags never reach the clean model.
+    private static string? Words(string? text) => Plain(text);
 
     [GeneratedRegex(@"(?<=[a-z0-9])(?<upper>[A-Z])", RegexOptions.ExplicitCapture, 1000)]
     private static partial Regex HumanizeRegex();
 
-    [GeneratedRegex(@"<[^>]+>", RegexOptions.None, 1000)]
+    [GeneratedRegex(@"<[^>]+>|\(\*[^)]*\)|\(/[^)]*\)", RegexOptions.None, 1000)]
     private static partial Regex TagRegex();
 }
 

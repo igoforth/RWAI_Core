@@ -24,7 +24,8 @@ public sealed record DigestMemory(string Def, string Label, string? AboutLoadId,
             else if (Opinion < 0) parts.Add("turned " + pawn.Subject.ShortName + " against " + them);
         }
         if (When is { } when) parts.Add(when);
-        return parts.Count == 0 ? Label : Label + " (" + string.Join(", ", parts) + ")";
+        var label = MemoryVoice.ThirdPerson(Label, pawn.Subject.Gender);
+        return parts.Count == 0 ? label : label + " (" + string.Join(", ", parts) + ")";
     }
 }
 

@@ -122,6 +122,7 @@
         <Compile Include="Profiles\ColonySeed.cs" />
         <Compile Include="Profiles\GameTime.cs" />
         <Compile Include="Profiles\PawnDigest.cs" />
+        <Compile Include="Profiles\MemoryVoice.cs" />
         <Compile Include="Profiles\PawnDraft.cs" />
         <Compile Include="Profiles\Persona.cs" />
         <Compile Include="Profiles\ProfileClean.cs" />
