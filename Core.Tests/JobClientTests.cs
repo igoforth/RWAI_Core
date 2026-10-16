@@ -110,6 +110,7 @@ public class JobClientTests
     public async Task The_monitor_follows_a_job_through_to_its_result()
     {
         await using var client = new JobClient { Transport = new FakeTransport() };
+        client.Monitor.HistoryLimit = JobMonitor.DefaultHistoryLimit;
         await client.UpdateRunningStateAsync(true);
         var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         client.AddJob(ArtJob(), _ => { done.SetResult(); return Task.CompletedTask; });
@@ -129,6 +130,7 @@ public class JobClientTests
     public async Task A_queued_job_cancelled_before_it_is_sent_is_dropped_without_its_callback()
     {
         await using var client = new JobClient();
+        client.Monitor.HistoryLimit = JobMonitor.DefaultHistoryLimit;
         var first = false;
         var second = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         client.AddJob(ArtJob(1), _ => { first = true; return Task.CompletedTask; });
@@ -154,6 +156,7 @@ public class JobClientTests
     {
         var transport = new HangingTransport();
         await using var client = new JobClient { Transport = transport };
+        client.Monitor.HistoryLimit = JobMonitor.DefaultHistoryLimit;
         await client.UpdateRunningStateAsync(true);
         var hungCallback = false;
         var next = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

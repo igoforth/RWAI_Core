@@ -26,6 +26,11 @@
         <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     </ItemGroup>
 
+    <!-- The feed window compiles into AICore only in its Debug configuration, so its layout tests run there. -->
+    <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+        <Compile Remove="DevLogLayoutTests.cs" />
+    </ItemGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\Source\AICore.csproj" />
         <!-- LedgerTest, the temp-directory base class the ledger-backed game component tests share. -->

@@ -163,13 +163,13 @@ public class TraceSpanTests
     public void Spans_from_the_facade_write_to_the_shared_ring()
     {
         DevLog.Rpc.MinLevel = LogLevel.Trace;
-        var since = DevLog.Ring.Head;
+        var since = DevLog.Enable().Head;
 
         using (var span = DevLog.Rpc.Method($"facade"))
         {
             Assert.True(span.Enabled);
         }
 
-        Assert.Contains(DevLog.Ring.ReadSince(since), r => ReferenceEquals(r.Category, DevLog.Rpc) && r.Kind == TraceKind.SpanStart);
+        Assert.Contains(DevLog.Enable().ReadSince(since), r => ReferenceEquals(r.Category, DevLog.Rpc) && r.Kind == TraceKind.SpanStart);
     }
 }

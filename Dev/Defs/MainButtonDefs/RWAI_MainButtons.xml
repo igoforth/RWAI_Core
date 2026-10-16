@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The bottom-row tab that opens the diagnostics feed. Its worker shows it in dev mode only, so players never see
-       it; it floats the feed window rather than docking a tab. -->
+  <!-- The bottom-row tab that opens the diagnostics feed. Its worker exists only in a Debug build and shows the button
+       in dev mode only; it floats the feed window rather than docking a tab. This file and the icon sit in the Dev/
+       load folder, which the Workshop zip leaves out. -->
   <MainButtonDef>
     <defName>RWAI_Diagnostics</defName>
     <label>RWAI</label>

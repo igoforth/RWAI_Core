@@ -7,8 +7,8 @@ using Verse;
 namespace AICore;
 
 // The diagnostics feed: a dev-mode window over DevLog's ring with a Feed tab (filter, search, span folding, a
-// detail pane, copy and export) and a Server jobs tab (what JobClient has queued, in flight and finished, with
-// cancel). Draggable and resizable like the vanilla log, opened from the RWAI main button, the debug action or
+// detail pane, copy and export), one tab per registered board (AICore's Server jobs: queued, in flight and
+// finished, with cancel) and the Actions tab. It reads only what the feed holds and mods register. Draggable and resizable like the vanilla log, opened from the RWAI main button, the debug action or
 // the Runtime card. The view state is static so the window reopens where it was; the window reads the ring only
 // while it is open. Following is implicit: scrolled to the bottom, the listing stays pinned to the newest row;
 // scrolled anywhere else, it stays exactly there while the view pauses and counts what arrives, and scrolling
@@ -26,26 +26,23 @@ public sealed class DevLogWindow : Window_Dev
     private static readonly Color Failed = new(1f, 0.4f, 0.4f);
     private static readonly Color Cancelled = new(0.8f, 0.8f, 0.5f);
 
-    private static readonly DevLogView view = new(DevLog.Ring);
-    private static Tab tab = Tab.Feed;
+    private const string FeedTab = "Feed";
+    private const string ActionsTab = "Actions";
+
+    private static readonly DevLogView view = new(DevLog.Enable());
+    private static string tab = FeedTab;
     private static Vector2 listScroll;
     private static Vector2 detailScroll;
-    private static Vector2 jobsScroll;
+    private static Vector2 boardScroll;
     private static Vector2 actionsScroll;
     private static string actionSearch = "";
     private static float detailHeight = DevLogLayout.DefaultDetailHeight;
     private static TraceRecord? selected;
     private static string? lastExport;
+    private static Task<string>? export;
     private static readonly Dictionary<string, string> truncated = new(StringComparer.Ordinal);
     private static long foldRequest;
     private bool borderDragging;
-
-    private enum Tab
-    {
-        Feed,
-        Jobs,
-        Actions,
-    }
 
     public DevLogWindow()
     {
@@ -85,20 +82,14 @@ public sealed class DevLogWindow : Window_Dev
         Text.Anchor = TextAnchor.MiddleLeft;
         try
         {
-            var layout = DevLogLayout.Compute(inRect, tab == Tab.Feed && selected is not null, detailHeight);
-            DrawTabs(layout.Tabs);
-            switch (tab)
-            {
-                case Tab.Feed:
-                    DrawFeed(layout, inRect);
-                    break;
-                case Tab.Jobs:
-                    DrawJobs(layout);
-                    break;
-                default:
-                    DrawActions(layout);
-                    break;
-            }
+            var boards = DevLog.Boards;
+            var board = boards.FirstOrDefault(b => Is(b.Name));
+            if (board is null && !Is(ActionsTab)) tab = FeedTab;
+            var layout = DevLogLayout.Compute(inRect, Is(FeedTab) && selected is not null, detailHeight);
+            DrawTabs(layout.Tabs, boards);
+            if (Is(FeedTab)) DrawFeed(layout, inRect);
+            else if (board is not null) DrawBoard(layout, board);
+            else DrawActions(layout);
         }
         finally
         {
@@ -108,12 +99,17 @@ public sealed class DevLogWindow : Window_Dev
         }
     }
 
-    private static void DrawTabs(Rect rect)
+    private static bool Is(string name) => string.Equals(tab, name, StringComparison.Ordinal);
+
+    private static void DrawTabs(Rect rect, IReadOnlyList<DevBoardProvider> boards)
     {
         var x = rect.x;
-        if (TabButton(ref x, rect, "Feed", tab == Tab.Feed)) tab = Tab.Feed;
-        if (TabButton(ref x, rect, "Server jobs", tab == Tab.Jobs)) tab = Tab.Jobs;
-        if (TabButton(ref x, rect, "Actions", tab == Tab.Actions)) tab = Tab.Actions;
+        if (TabButton(ref x, rect, FeedTab, Is(FeedTab))) tab = FeedTab;
+        foreach (var board in boards)
+        {
+            if (TabButton(ref x, rect, board.Name, Is(board.Name))) tab = board.Name;
+        }
+        if (TabButton(ref x, rect, ActionsTab, Is(ActionsTab))) tab = ActionsTab;
     }
 
     private static bool TabButton(ref float x, Rect row, string label, bool current)
@@ -180,10 +176,32 @@ public sealed class DevLogWindow : Window_Dev
         }
         if (Button(ref x, row, "Copy", "Copy the visible rows as text."))
             GUIUtility.systemCopyBuffer = DevLogExport.Text([], view.Rows.Select(r => r.Record));
-        if (Button(ref x, row, "Export", "Write the whole ring and the runtime state to RWAI/logs/ and open the folder."))
-            DevLogBundle.Export(path => lastExport = path);
-        Label(ref x, row, $"ring {DevLog.Ring.Capacity.ToString(CultureInfo.InvariantCulture)}, dropped {DevLog.Ring.Dropped.ToString(CultureInfo.InvariantCulture)}, showing {view.Rows.Count.ToString(CultureInfo.InvariantCulture)}", Dim);
-        if (lastExport is { } exported) Label(ref x, row, "exported " + Path.GetFileName(exported), Dim);
+        if (export is null && Button(ref x, row, "Export", "Write the whole ring under the registered header sections to the export folder and open it."))
+            export = DevLogExport.Export(DateTime.UtcNow);
+        CollectExport();
+        var ring = DevLog.Enable();
+        Label(ref x, row, $"ring {ring.Capacity.ToString(CultureInfo.InvariantCulture)}, dropped {ring.Dropped.ToString(CultureInfo.InvariantCulture)}, showing {view.Rows.Count.ToString(CultureInfo.InvariantCulture)}", Dim);
+        if (lastExport is { } exported) Label(ref x, row, exported, Dim);
+    }
+
+    // The export runs on the thread pool; the window picks up its outcome on the game thread and opens the folder.
+    private static void CollectExport()
+    {
+        if (export is not { IsCompleted: true } done) return;
+        export = null;
+        if (done.IsCompletedSuccessfully)
+        {
+            var path = done.Result;
+            lastExport = "exported " + Path.GetFileName(path);
+            DevLog.UI.Info($"diagnostic bundle written to {path}");
+            if (Path.GetDirectoryName(path) is { } directory) Application.OpenURL(new Uri(directory).AbsoluteUri);
+        }
+        else
+        {
+            var error = done.Exception?.GetBaseException().Message ?? "cancelled";
+            lastExport = "export failed: " + error;
+            DevLog.UI.Warning($"could not write the diagnostic bundle: {error}");
+        }
     }
 
     private static void DrawFilter(Rect row)
@@ -191,7 +209,7 @@ public sealed class DevLogWindow : Window_Dev
         var x = row.x;
         if (Button(ref x, row, "Level: " + view.MinLevel, "The lowest level the view shows."))
         {
-            Find.WindowStack.Add(new FloatMenu([.. Enum.GetValues<LogLevel>().Select(level => new FloatMenuOption(level.ToString(), () => view.MinLevel = level))]));
+            Find.WindowStack.Add(new FloatMenu([.. Enum.GetValues<LogLevel>().Where(level => level != LogLevel.Off).Select(level => new FloatMenuOption(level.ToString(), () => view.MinLevel = level))]));
         }
         foreach (var category in DevLog.Categories.OrderBy(c => c.Name, StringComparer.Ordinal))
         {
@@ -224,7 +242,8 @@ public sealed class DevLogWindow : Window_Dev
         foreach (var level in Enum.GetValues<LogLevel>())
         {
             var chosen = level;
-            options.Add(new FloatMenuOption($"Capture {chosen} and above" + (category.MinLevel == chosen ? " (current)" : ""), () => category.MinLevel = chosen));
+            var label = chosen == LogLevel.Off ? "Capture nothing" : $"Capture {chosen} and above";
+            options.Add(new FloatMenuOption(label + (category.MinLevel == chosen ? " (current)" : ""), () => category.MinLevel = chosen));
         }
         return options;
     }
@@ -349,30 +368,29 @@ public sealed class DevLogWindow : Window_Dev
         return string.Join('\n', lines);
     }
 
-    // ---- Server jobs
+    // ---- Boards
 
-    private static void DrawJobs(DevLogLayout layout)
+    private static void DrawBoard(DevLogLayout layout, DevBoardProvider provider)
     {
-        var board = AICoreMod.Client.Monitor.Board;
-        var now = DateTime.UtcNow;
+        var board = provider.Read();
         var x = layout.Toolbar.x;
-        Label(ref x, layout.Toolbar, $"{board.Queued.Count} queued, {(board.InFlight is null ? "none" : "one")} in flight, {board.History.Count} finished", Dim);
-        Label(ref x, layout.Toolbar, AICoreMod.Client.IsConnected ? "connected" : "no connection", Dim);
+        Label(ref x, layout.Toolbar, board.Status, Dim);
 
         Rect area = new(layout.Filter.x, layout.Filter.y, layout.Filter.width, layout.Listing.yMax - layout.Filter.y);
         var rowCount = 3 + board.Queued.Count + 1 + board.History.Count;
         Rect viewRect = new(0f, 0f, area.width - DevLogLayout.ScrollbarWidth, Math.Max(area.height, rowCount * DevLogLayout.RowHeight));
-        DevGUI.BeginScrollView(area, ref jobsScroll, viewRect);
+        DevGUI.BeginScrollView(area, ref boardScroll, viewRect);
         var y = 0f;
-        JobHeading(ref y, viewRect.width, "In flight");
-        if (board.InFlight is { } flying) JobRow(ref y, viewRect.width, flying, now, cancel: true);
-        else JobText(ref y, viewRect.width, "nothing on the server", Dim);
-        JobHeading(ref y, viewRect.width, "Queued");
-        if (board.Queued.Count == 0) JobText(ref y, viewRect.width, "empty", Dim);
-        foreach (var entry in board.Queued) JobRow(ref y, viewRect.width, entry, now, cancel: true);
-        JobHeading(ref y, viewRect.width, "History (newest first)");
-        if (board.History.Count == 0) JobText(ref y, viewRect.width, "none yet", Dim);
-        foreach (var entry in board.History) JobRow(ref y, viewRect.width, entry, now, cancel: false);
+        var cancel = provider.Cancel;
+        BoardHeading(ref y, viewRect.width, "In flight");
+        if (board.InFlight is { } flying) BoardRow(ref y, viewRect.width, flying, cancel);
+        else BoardText(ref y, viewRect.width, "nothing running", Dim);
+        BoardHeading(ref y, viewRect.width, "Queued");
+        if (board.Queued.Count == 0) BoardText(ref y, viewRect.width, "empty", Dim);
+        foreach (var row in board.Queued) BoardRow(ref y, viewRect.width, row, cancel);
+        BoardHeading(ref y, viewRect.width, "History (newest first)");
+        if (board.History.Count == 0) BoardText(ref y, viewRect.width, "none yet", Dim);
+        foreach (var row in board.History) BoardRow(ref y, viewRect.width, row, cancel: null);
         DevGUI.EndScrollView();
     }
 
@@ -396,7 +414,7 @@ public sealed class DevLogWindow : Window_Dev
         Rect viewRect = new(0f, 0f, layout.Listing.width - DevLogLayout.ScrollbarWidth, Math.Max(layout.Listing.height, (rowCount * ActionRowHeight) + (shown.Count * 4f)));
         DevGUI.BeginScrollView(layout.Listing, ref actionsScroll, viewRect);
         var y = 0f;
-        if (shown.Count == 0) JobText(ref y, viewRect.width, groups.Count == 0 ? "nothing registered" : "nothing matches", Dim);
+        if (shown.Count == 0) BoardText(ref y, viewRect.width, groups.Count == 0 ? "nothing registered" : "nothing matches", Dim);
         foreach (var (category, actions) in shown)
         {
             y += 4f;
@@ -434,7 +452,7 @@ public sealed class DevLogWindow : Window_Dev
         y += ActionRowHeight;
     }
 
-    private static void JobHeading(ref float y, float width, string text)
+    private static void BoardHeading(ref float y, float width, string text)
     {
         y += 4f;
         GUI.color = Color.white;
@@ -442,7 +460,7 @@ public sealed class DevLogWindow : Window_Dev
         y += DevLogLayout.RowHeight;
     }
 
-    private static void JobText(ref float y, float width, string text, Color color)
+    private static void BoardText(ref float y, float width, string text, Color color)
     {
         GUI.color = color;
         DevGUI.Label(new Rect(16f, y, width, DevLogLayout.RowHeight), text);
@@ -450,40 +468,44 @@ public sealed class DevLogWindow : Window_Dev
         y += DevLogLayout.RowHeight;
     }
 
-    private static void JobRow(ref float y, float width, JobEntry entry, DateTime now, bool cancel)
+    private static void BoardRow(ref float y, float width, DevBoardRow row, Action<string>? cancel)
     {
         Rect rect = new(16f, y, width - 16f, DevLogLayout.RowHeight);
         DevGUI.DrawHighlightIfMouseover(rect);
         var x = rect.x;
         GUI.color = Dim;
-        Cell(ref x, rect, 46f, "#" + entry.JobId.ToString(CultureInfo.InvariantCulture));
+        Cell(ref x, rect, 46f, "#" + row.Id);
         GUI.color = Color.white;
-        Cell(ref x, rect, 110f, entry.Kind);
-        Cell(ref x, rect, 200f, entry.Subject);
+        Cell(ref x, rect, 110f, row.Kind);
+        Cell(ref x, rect, 200f, row.Subject);
+        // the whole subject and summary on hover: a row is one line, and a memory runs to 600 characters
+        if (row.Summary.Length > 0 || row.Subject.Length > 0) TooltipHandler.TipRegion(rect, RowTip(row));
         GUI.color = Dim;
-        if (entry.Outcome is { } outcome)
+        if (row.Outcome != DevBoardOutcome.Pending)
         {
-            Cell(ref x, rect, 70f, entry.Duration is { } duration ? DevLogExport.Duration(duration) : "");
-            GUI.color = outcome switch { JobOutcome.Ok => Color.white, JobOutcome.Cancelled => Cancelled, _ => Failed };
-            Cell(ref x, rect, 70f, outcome.ToString());
+            Cell(ref x, rect, 70f, row.Duration);
+            GUI.color = row.Outcome switch { DevBoardOutcome.Ok => Color.white, DevBoardOutcome.Cancelled => Cancelled, _ => Failed };
+            Cell(ref x, rect, 70f, row.Outcome.ToString());
             GUI.color = Color.white;
-            Cell(ref x, rect, Math.Max(0f, rect.xMax - x), entry.Summary ?? "");
+            Cell(ref x, rect, Math.Max(0f, rect.xMax - x), row.Summary);
         }
         else
         {
-            var when = (entry.Sent ?? entry.Queued).ToLocalTime().ToString("HH:mm:ss", CultureInfo.InvariantCulture);
-            Cell(ref x, rect, 150f, (entry.Sent is null ? "queued " : "sent ") + when);
-            Cell(ref x, rect, 90f, DevLogExport.Duration(entry.Elapsed(now)));
+            Cell(ref x, rect, 150f, row.Time);
+            Cell(ref x, rect, 90f, row.Duration);
             GUI.color = Color.white;
-            if (cancel && DevGUI.ButtonText(new Rect(x, rect.y, 60f, rect.height), "Cancel", TextAnchor.MiddleCenter)) AICoreMod.Client.Cancel(entry.JobId);
+            if (cancel is not null && DevGUI.ButtonText(new Rect(x, rect.y, 60f, rect.height), "Cancel", TextAnchor.MiddleCenter)) cancel(row.Id);
         }
         GUI.color = Color.white;
         y += DevLogLayout.RowHeight;
     }
 
+    // A cell keeps the feed's rule: the first line truncated to the column, with how many more lines there are.
     private static void Cell(ref float x, Rect row, float width, string text)
     {
-        DevGUI.Label(new Rect(x, row.y, width, row.height), text);
+        DevGUI.Label(new Rect(x, row.y, width, row.height), OneLine(text).Truncate(width, truncated));
         x += width + 4f;
     }
+
+    private static string RowTip(DevBoardRow row) => row.Summary.Length == 0 ? row.Subject : $"{row.Kind}: {row.Subject}\n\n{row.Summary}";
 }

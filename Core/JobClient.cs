@@ -212,7 +212,7 @@ public sealed class JobClient : IAsyncDisposable
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
                     LogTool.Error($"Error sending job {jobId}: {ex.Message}");
-                    Monitor.Finished(jobId, JobOutcome.Failed, JobSummary.Clip(ex.Message));
+                    Monitor.Finished(jobId, JobOutcome.Failed, ex.Message);
                     if (!transport.IsConnected) return;
                     _ = _queue.Reader.TryRead(out _);
                     Unanswered(job, JobOutcome.Failed, ex.Message);

@@ -132,6 +132,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             DrawChatGpt(listing);
         }
 
+#if DEVLOG
         if (Prefs.DevMode)
         {
             listing.GapLine();
@@ -139,6 +140,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             listing.Gap(4f);
             if (Button(listing, "Open diagnostics feed", active: true)) DevLogWindow.Toggle();
         }
+#endif
 
         contentHeight = listing.CurHeight + 8f;
         listing.End();

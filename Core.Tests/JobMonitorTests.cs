@@ -5,10 +5,66 @@ public class JobMonitorTests
     private static JobRequest Art(uint id, string title = "Sculpture") =>
         new(id, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(7, "<xml/>", title, "Plain"));
 
+    // A Release build never registers the feed, which is what raises the limit: the monitor keeps the queue and
+    // the job in flight but no finished jobs.
+    [Fact]
+    public void Without_a_history_limit_finished_jobs_are_not_kept()
+    {
+        var monitor = new JobMonitor();
+        monitor.Enqueued(Art(1));
+        monitor.Enqueued(Art(2));
+        monitor.Sent(1);
+        monitor.Finished(1, JobOutcome.Ok, "done");
+
+        var board = monitor.Board;
+        Assert.Equal(0, monitor.HistoryLimit);
+        Assert.Empty(board.History);
+        Assert.Equal(2u, Assert.Single(board.Queued).JobId);
+    }
+
+    [Fact]
+    public void Lowering_the_limit_trims_the_history()
+    {
+        var monitor = new JobMonitor { HistoryLimit = 3 };
+        for (var i = 1u; i <= 3; i++)
+        {
+            monitor.Enqueued(Art(i));
+            monitor.Finished(i, JobOutcome.Ok, "done");
+        }
+
+        monitor.HistoryLimit = 1;
+
+        Assert.Equal(3u, Assert.Single(monitor.Board.History).JobId);
+    }
+
+    [Fact]
+    public void The_board_the_feed_shows_carries_the_queue_the_job_in_flight_and_the_history()
+    {
+        var monitor = new JobMonitor { HistoryLimit = JobMonitor.DefaultHistoryLimit };
+        monitor.Enqueued(Art(1));
+        monitor.Enqueued(Art(2, "Grand sculpture"));
+        monitor.Enqueued(Art(3));
+        monitor.Sent(1);
+        monitor.Finished(1, JobOutcome.Failed, "server gone");
+        monitor.Sent(2);
+
+        var board = JobBoardRows.ToDevBoard(monitor.Board, DateTime.UtcNow.AddSeconds(2), connected: true);
+
+        Assert.Equal("1 queued, one in flight, 1 finished, connected", board.Status);
+        var flying = Assert.IsType<AICore.Diagnostics.DevBoardRow>(board.InFlight);
+        Assert.Equal(("2", "Grand sculpture", AICore.Diagnostics.DevBoardOutcome.Pending), (flying.Id, flying.Subject, flying.Outcome));
+        Assert.StartsWith("sent ", flying.Time, StringComparison.Ordinal);
+        Assert.StartsWith("queued ", Assert.Single(board.Queued).Time, StringComparison.Ordinal);
+        var done = Assert.Single(board.History);
+        Assert.Equal(("1", AICore.Diagnostics.DevBoardOutcome.Failed, "server gone"), (done.Id, done.Outcome, done.Summary));
+        Assert.EndsWith("ms", done.Duration, StringComparison.Ordinal);
+        Assert.Equal("0 queued, none in flight, 0 finished, no connection", JobBoardRows.ToDevBoard(JobBoard.Empty, DateTime.UtcNow, connected: false).Status);
+    }
+
     [Fact]
     public void A_job_moves_from_queued_to_in_flight_to_history()
     {
-        var monitor = new JobMonitor();
+        var monitor = new JobMonitor { HistoryLimit = JobMonitor.DefaultHistoryLimit };
         monitor.Enqueued(Art(1));
         monitor.Enqueued(Art(2, "Grand sculpture"));
 
@@ -39,8 +95,8 @@ public class JobMonitorTests
     [Fact]
     public void A_queued_job_can_finish_cancelled_and_history_is_bounded_newest_first()
     {
-        var monitor = new JobMonitor();
-        for (var i = 1u; i <= JobMonitor.HistoryLimit + 5; i++)
+        var monitor = new JobMonitor { HistoryLimit = JobMonitor.DefaultHistoryLimit };
+        for (var i = 1u; i <= JobMonitor.DefaultHistoryLimit + 5; i++)
         {
             monitor.Enqueued(Art(i));
             monitor.Finished(i, JobOutcome.Cancelled, "dropped");
@@ -49,8 +105,8 @@ public class JobMonitorTests
 
         var board = monitor.Board;
         Assert.Empty(board.Queued);
-        Assert.Equal(JobMonitor.HistoryLimit, board.History.Count);
-        Assert.Equal(JobMonitor.HistoryLimit + 5u, board.History[0].JobId);
+        Assert.Equal(JobMonitor.DefaultHistoryLimit, board.History.Count);
+        Assert.Equal(JobMonitor.DefaultHistoryLimit + 5u, board.History[0].JobId);
         Assert.All(board.History, e => Assert.Null(e.Duration));
     }
 
@@ -61,7 +117,9 @@ public class JobMonitorTests
         var consolidation = new Job.Consolidation("ledger.db", new Ledger.TimelineChain([("t1", long.MaxValue)]), 42, 0, 10, 40, 1, facts);
         Assert.Equal("Consolidation", JobSummary.Kind(consolidation));
         Assert.Equal("Ada (42)", JobSummary.Subject(consolidation));
-        Assert.Equal("2 scored; Ada slept well.", JobSummary.Result(new JobResult.Consolidation(42, 10, [new ScoredEvent(1, 5, "Ordinary", "r"), new ScoredEvent(2, 3, "Fleeting", "r")], "Ada slept\nwell.")));
+        Assert.Equal("2 scored; Ada slept\nwell.", JobSummary.Result(new JobResult.Consolidation(42, 10, [new ScoredEvent(1, 5, "Ordinary", "r"), new ScoredEvent(2, 3, "Fleeting", "r")], "Ada slept\nwell.")));
+        var memory = "Ada " + new string('x', 590) + ".";
+        Assert.Equal("1 scored; " + memory, JobSummary.Result(new JobResult.Consolidation(42, 10, [new ScoredEvent(1, 5, "Ordinary", "r")], memory)));
         Assert.Equal(new string('x', JobSummary.MaxLength) + "…", JobSummary.Clip(new string('x', 300)));
         Assert.Equal("", JobSummary.Clip(null));
     }

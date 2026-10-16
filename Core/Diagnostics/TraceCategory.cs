@@ -4,11 +4,12 @@ using System.Runtime.CompilerServices;
 namespace AICore.Diagnostics;
 
 // One area of the code (Rpc, Ledger, ...) with its own capture level. A write below MinLevel costs the level check
-// and nothing else: the interpolated message is never built. Trace and Debug writes compile away without the
-// DEVLOG symbol, so a Release build pays nothing for them at all.
-public sealed class TraceCategory(string name, TraceRing ring, LogLevel? minLevel = null)
+// and nothing else: the interpolated message is never built. A category made before the feed is enabled has no
+// ring and sits at Off, so a Release build, which never enables the feed, pays one level check per write and
+// allocates nothing; Trace and Debug writes compile away there altogether without the DEVLOG symbol.
+public sealed class TraceCategory(string name, TraceRing? ring = null, LogLevel? minLevel = null)
 {
-    private int minLevel = (int)(minLevel ?? DefaultMinLevel);
+    private int minLevel = (int)(minLevel ?? (ring is null ? LogLevel.Off : DefaultMinLevel));
 
     // Where a category starts: everything in a DEVLOG build, Info and above otherwise, which is all that is
     // written there anyway.
@@ -20,7 +21,8 @@ public sealed class TraceCategory(string name, TraceRing ring, LogLevel? minLeve
 
     public string Name { get; } = name ?? throw new ArgumentNullException(nameof(name));
 
-    public TraceRing Ring { get; } = ring ?? throw new ArgumentNullException(nameof(ring));
+    // Where the records go; null until the feed is enabled.
+    public TraceRing? Ring { get; internal set; } = ring;
 
     // The capture level: records below it are never written. The feed window changes it.
     public LogLevel MinLevel
@@ -62,7 +64,7 @@ public sealed class TraceCategory(string name, TraceRing ring, LogLevel? minLeve
         [InterpolatedStringHandlerArgument("")] ref TraceMessage<Levels.Debug> args,
         [CallerMemberName] string member = "",
         [CallerFilePath] string file = "") =>
-        args.Enabled ? TraceSpan.Start(this, LogLevel.Debug, SpanName(member, file, args.ToStringAndClear())) : default;
+        args.Enabled && Ring is { } ring ? TraceSpan.Start(this, ring, LogLevel.Debug, SpanName(member, file, args.ToStringAndClear())) : default;
 
     // The same at Info level, for the operations a Release build's feed should still show: a job send, a server
     // start or stop.
@@ -70,7 +72,7 @@ public sealed class TraceCategory(string name, TraceRing ring, LogLevel? minLeve
         [InterpolatedStringHandlerArgument("")] ref TraceMessage<Levels.Info> args,
         [CallerMemberName] string member = "",
         [CallerFilePath] string file = "") =>
-        args.Enabled ? TraceSpan.Start(this, LogLevel.Info, SpanName(member, file, args.ToStringAndClear())) : default;
+        args.Enabled && Ring is { } ring ? TraceSpan.Start(this, ring, LogLevel.Info, SpanName(member, file, args.ToStringAndClear())) : default;
 
     private static string SpanName(string member, string file, string args)
     {
@@ -82,14 +84,15 @@ public sealed class TraceCategory(string name, TraceRing ring, LogLevel? minLeve
     // level is below the capture level.
     public long Write(LogLevel level, string message, IReadOnlyList<TraceField>? fields = null, TraceKind kind = TraceKind.Message)
     {
-        if (!IsEnabled(level)) return 0;
-        return Ring.Write(this, level, kind, message, parentSpanId: TraceSpan.Current, fields: TraceFormat.Redacted(fields));
+        if (!IsEnabled(level) || Ring is not { } ring) return 0;
+        return ring.Write(this, level, kind, message, parentSpanId: TraceSpan.Current, fields: TraceFormat.Redacted(fields));
     }
 
     private void Publish<TLevel>(LogLevel level, ref TraceMessage<TLevel> message, TraceField[]? fields) where TLevel : struct, ITraceLevel
     {
         if (!message.Enabled) return;
-        _ = Ring.Write(this, level, TraceKind.Message, message.ToStringAndClear(), parentSpanId: TraceSpan.Current, fields: TraceFormat.Redacted(fields));
+        var text = message.ToStringAndClear();
+        if (Ring is { } ring) _ = ring.Write(this, level, TraceKind.Message, text, parentSpanId: TraceSpan.Current, fields: TraceFormat.Redacted(fields));
     }
 
     public override string ToString() => Name;

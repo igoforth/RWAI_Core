@@ -87,8 +87,6 @@
     <ItemGroup>
         <Compile Include="AICoreMod.cs" />
         <Compile Include="AICoreSettings.cs" />
-        <Compile Include="DevActionsRegistration.cs" />
-        <Compile Include="DevLogDebugActions.cs" />
         <Compile Include="GameComponent_RWAI.cs" />
         <Compile Include="GameLog.cs" />
         <Compile Include="GameThread.cs" />
@@ -105,10 +103,6 @@
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="UI\CardShelf.cs" />
         <Compile Include="UI\Confirmation.cs" />
-        <Compile Include="UI\DevLog\DevLogBundle.cs" />
-        <Compile Include="UI\DevLog\DevLogLayout.cs" />
-        <Compile Include="UI\DevLog\DevLogWindow.cs" />
-        <Compile Include="UI\DevLog\MainButtonWorker_DevLog.cs" />
         <Compile Include="UI\ErrorNotice.cs" />
         <Compile Include="UI\InfoNotice.cs" />
         <Compile Include="UI\ModelSizePicker.cs" />
@@ -129,6 +123,18 @@
         <Compile Include="UI\StatusBar.cs" />
         <Compile Include="UI\StatusChip.cs" />
         <Compile Include="UI\Welcome.cs" />
+    </ItemGroup>
+
+    <!-- The dev feed's window, its main button worker, debug action and AICore's registrations compile only where DEVLOG
+         is defined (the Debug configuration); a Release build carries none of them and never enables the feed. The
+         main button's def and icon live in the Dev/ load folder, which the Workshop zip does not ship. -->
+    <ItemGroup Condition="$(DefineConstants.Contains('DEVLOG'))">
+        <Compile Include="DevActionsRegistration.cs" />
+        <Compile Include="DevFeedRegistration.cs" />
+        <Compile Include="DevLogDebugActions.cs" />
+        <Compile Include="UI\DevLog\DevLogLayout.cs" />
+        <Compile Include="UI\DevLog\DevLogWindow.cs" />
+        <Compile Include="UI\DevLog\MainButtonWorker_DevLog.cs" />
     </ItemGroup>
 
     <ItemGroup>

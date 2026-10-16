@@ -130,7 +130,7 @@ public static class DevActionsRegistration
     // Writes a text file into RWAI/logs/ and opens the folder.
     private static void WriteLog(string name, string text)
     {
-        var directory = Path.Combine(AICoreMod.Layout?.Root ?? Path.GetTempPath(), DevLogBundle.Folder);
+        var directory = DevFeedRegistration.LogsDirectory;
         _ = Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, $"{name}-{DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)}.txt");
         File.WriteAllText(path, text, new UTF8Encoding(false));

@@ -1,6 +1,7 @@
 namespace AICore.Diagnostics;
 
-// Trace < Debug < Info < Warning < Error. Info is what a ModLog message carries; Trace and Debug stay in the feed.
+// Trace < Debug < Info < Warning < Error < Off. Info is what a ModLog message carries; Trace and Debug stay in the
+// feed; Off is the capture level of a category while the feed is not enabled, which no record reaches.
 public enum LogLevel
 {
     Trace,
@@ -8,6 +9,7 @@ public enum LogLevel
     Info,
     Warning,
     Error,
+    Off,
 }
 
 // A span writes two records: SpanStart with its arguments, SpanEnd or SpanFail with the result and the duration,
