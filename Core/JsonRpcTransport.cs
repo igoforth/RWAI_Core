@@ -49,6 +49,9 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     // Called on the thread pool with each heartbeat's provider status.
     public Action<ProviderStatusWire>? ProviderChanged { get; set; }
 
+    // Called on the thread pool with the hosted providers' records on disk, as the handshake reported them.
+    public Action<IReadOnlyDictionary<string, ProviderAccountWire>>? AccountsReported { get; set; }
+
     // Called once when the connection is lost outside of DisconnectAsync.
     public Action<Exception>? Faulted { get; set; }
 
@@ -83,6 +86,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             connection = null; // owned by the transport now
             _ = Task.Run(() => HeartbeatAsync(live, heartbeat.Token), CancellationToken.None);
             PublishProvider(hello.ProviderStatus);
+            if (hello.Accounts is { } accounts) AccountsReported?.Invoke(accounts);
             Ready = hello.Ready;
             _ = span.Return(hello);
         }

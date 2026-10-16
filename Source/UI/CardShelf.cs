@@ -30,6 +30,16 @@ public sealed class CardShelf
         else DrawShelf(content);
     }
 
+    // Opens the first card with a page that the predicate picks, as a click on it would; no such card leaves the shelf as it is.
+    public void Open(Func<SettingsCard, bool> which)
+    {
+        ArgumentNullException.ThrowIfNull(which);
+        var card = cards.FirstOrDefault(c => c.Page is not null && which(c));
+        if (card is null || ReferenceEquals(open, card)) return;
+        Close();
+        open = card;
+    }
+
     // The player went back, or the hosting window is closing: the open page persists its settings and the
     // shelf shows again next time.
     public void Close()

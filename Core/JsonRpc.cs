@@ -324,7 +324,9 @@ public sealed record CancelParams(long Id);
 
 public sealed record HelloParams(int ProtocolVersion, string ClientVersion);
 
-public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider, ProviderStatusWire? ProviderStatus);
+// Accounts is every hosted provider's record on disk by wire name, read by the server without the network,
+// whatever provider it runs.
+public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider, ProviderStatusWire? ProviderStatus, IReadOnlyDictionary<string, ProviderAccountWire>? Accounts = null);
 
 public sealed record PingResult(bool Ready, ProviderStatusWire? ProviderStatus);
 
@@ -345,6 +347,11 @@ public sealed record ProviderStatusWire(
     bool NeedsLogin,
     // the job preferences in force on a hosted provider (request name -> model), empty when the player picked a model
     IReadOnlyDictionary<string, string>? PreferredModels = null);
+
+// A hosted provider's record on disk: SignedIn says the record lets the provider answer (a ChatGPT account with
+// the plan permission, a server with an address), Account is its label (the email or the address), Model the
+// model the record names, ExpiresAt the access token's expiry when it has one.
+public sealed record ProviderAccountWire(string Name, bool SignedIn, string Account, string Model, string ExpiresAt);
 
 // BrowserLink is the authorization page the player opens; the server names it "url".
 public sealed record ProviderLoginResult(string LoginId, [property: JsonPropertyName("url")] string BrowserLink);
@@ -406,6 +413,7 @@ public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyL
 [JsonSerializable(typeof(ConsolidateParams))]
 [JsonSerializable(typeof(ConsolidateWireResult))]
 [JsonSerializable(typeof(ProviderStatusWire))]
+[JsonSerializable(typeof(ProviderAccountWire))]
 [JsonSerializable(typeof(ProviderLoginResult))]
 [JsonSerializable(typeof(LoginIdParams))]
 [JsonSerializable(typeof(ProviderLoginStatusResult))]

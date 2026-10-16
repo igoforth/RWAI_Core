@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Tere tulemast RimWorldAI-sse!
-
-Olete alla laadinud mooduli, nüüd laseme AI käivitada! "Jätka" laadib vajalikud AI failid taustal alla. See võib natuke aega võtta, kuna AI suurus on valitud suuruse põhjal 2 kuni 8 GB - tänud kannatlikkuse eest!
-
-Kui seadistus on valmis, saab RimWorldAI töötada täielikult võrguühenduseta. Kui keelata automaatsed värskendused, pole internetiühendust vaja, hoides teie AI suhtluse sama privaatseks kui teie koloonia saladused!
-
-Eelistate värskendusi kontrollida oma graafiku järgi? Lihtsalt minge seadetesse, et käsitsi kontrollida, millal soovite.
-
-Lubage automaatsed värskendused, et hoida oma AI probleemideta töökorras, tagades, et teil on alati parimad ja uusimad funktsioonid.
-
-Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI kirjutab keelemudeliga kunstikirjeldusi ja asunike mälestusi. Kust peaksid selle vastused tulema?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Käivitab mudeli sinu graafikakaardil (GPU). Miski ei lahkugi sellest arvutist.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Kasutab ChatGPT paketti, mille eest te juba maksate (Go, Plus, Pro). Järgmisena logite sisse oma veebibrauseris.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio või sarnane, siin või sinu juhitavas arvutis. Sisestad selle aadressi järgmisena.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>allalaadimiseks umbes {0}</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Sulle soovitatud</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Parim kvaliteet ilma võimsa graafikakaardita</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Kontrolli värskendusi automaatselt:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Kaasa katseversioonid:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Tekoälyserveri testiversioonid ilmuvad enne, kui versioon on kõigi jaoks valmis, ning neis võib esineda probleeme. Jätke see väljalülitatuks, v.a juhul, kui soovite testimisel aidata. Selle hilisem väljalülitamine säilitab teie olemasoleva versiooni, kuni tavapärane väljaanne on sellest uuem.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
     <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
+    <RWAI_DownloadOf>{0}-st</RWAI_DownloadOf>
     <RWAI_Error>AI serveri viga</RWAI_Error>
     <RWAI_Offline>AI server on ühenduseta</RWAI_Offline>
+    <RWAI_Paused>Pausil</RWAI_Paused>
     <RWAI_Install>Paigalda</RWAI_Install>
     <RWAI_Start>Alusta</RWAI_Start>
     <RWAI_Stop>Peata</RWAI_Stop>
+    <RWAI_Pause>Paus</RWAI_Pause>
+    <RWAI_PauseTip>Peatab päringute saatmise kohale {0}; midagi ei saadeta enne, kui vajutad Start.</RWAI_PauseTip>
     <RWAI_Restart>Taaskäivita</RWAI_Restart>
     <RWAI_Update>Otsi uuendusi</RWAI_Update>
     <RWAI_ResetButton>Lähtesta</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Head lugude jutustamist ja las teie koloonia õitseb!</RWAI_Welcome>
     <RWAI_ProviderLocal>See arvuti</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Kust AI vastused pärinevad. "See arvuti" käitab mudelit, mille RimWorldAI alla laadib, ja miski ei lahkuta sinu seadmest. "ChatGPT" saadab päringud OpenAI-le ja kasutab ChatGPT paketti, mille eest sa juba maksad: logid oma brauseris ühe korra sisse ning lehel chatgpt.com näed, mida see modifikatsioon kasutas, saad määrata sellele limiidi või ühenduse katkestada. Päringud saadetakse vaid siis, kui on midagi vastata, seega vaikne koloonia ei maksa midagi.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Server, mida sa käivitad</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>server, mida käitad</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Mudeliserveri aadress selles või mõnes teises sinu juhitavas arvutis, mis toetab OpenAI vestluse API-t (nt llama.cpp, Ollama või LM Studio). Sesta see kujul http://host:port, lisa võti, kui server seda nõuab, ning vali või sisesta mudel. Kontrollimine võtab serveriga ühendust ja kuvab selle pakkumised.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte mudelile, mille ta alla laadib. Päringud saadetakse teie sisestatud aadressile; igaüks, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte mudelile, mille ta allalaadib. Päringud saadetakse teie sisestatud aadressile; igaüks, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
 
 Teie arvutist väljub:
-- Kunstikirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
-- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; nende läbielatud sündmused (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ja nende varasemad mälestused.
+- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
+- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste asjassepuutuvate kolonistide nimedega); ning nende varasemad mälestused.
 
 Teie arvutist ei välju kunagi: teie salvestusfailid, sellesse arvutisse salvestatud sündmuste register, esemete ID-d ega midagi muudest modifikatsioonidest.
 
-Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI päringuid iseseisvalt teie mängimise ajal.
+Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse siis, kui te selle avate, mistõttu RimWorldAI saadab mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Kehtivad need tingimused, mis rakenduvad serverile, kuhu sa modi suunad. Kui see on selles arvutis olev programm, ei liigu miski sellest programmist kaugemale; kui see on sinu masin kuskil mujal, liiguvad päringud sinna läbi sinu võrgu.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI p
     <RWAI_ProviderPlanChatGpt>ChatGPT pakett</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude plaan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Kasuta modifikatsiooni RimWorldAI jaoks oma elemendi {0}</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI võib saata oma päringud aadressile {0}, mitte sinu arvutis olevasse mudelisse. Päringud lähevad arvesse paketis, mille eest sa juba maksad; modifikatsioon ei võta selle eest tasu ega näe kunagi sinu konto parooli.
+    <RWAI_ProviderNoticeBody>RimWorldAI võib saata oma päringud arvutis oleva mudeli asemel teenusesse {0}. Päringud lähevad arvesse sinu olemasoleva paketi mahust; modifikatsioon ei võta selle eest tasu ega näe kunagi sinu konto parooli.
 
-Mis sinu arvutist lahkub:
+Sinu arvutist saadetakse välja:
 - Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
-- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mille nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
+- Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
 
-Mis ei lahku kunagi sinu arvutist: sinu salvestusfailid, sellesse arvutisse salvestatud sündmuste ajalugu, esemete ID-d, sinu konto isikuandmed ja mis tahes andmed teistest modifikatsioonidest.
+Sinu arvutist ei lahkuta kunagi: sinu salvestusfailid, selles arvutis hoitav sündmuste register, esemete ID-d, sinu konto isikuandmed ega midagi muudest modifikatsioonidest.
 
-Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI päringuid mängimise ajal iseseisvalt, ilma iga kord viipa kuvamata. Märgi allolev kast, et seda lubada; jätta see märkimata ja saadetakse ainult need kunstiteoste kirjeldused, mille sa avad.
+Mälestusi sorteeritakse siis, kui kolonistid magavad, ja kunsti kirjeldatakse selle avamisel, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; valik „Jätka“ lubab seda.
 
 {1}
 
-{2} võib neid tingimusi muuta. Kui RimWorldAI kohandub muudatusega, kuvab see enne sinu paketi kasutamist uuesti seda teadet.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Luba RimWorldAI-l kasutada minu plaani mängimise ajal, ilma iga kord küsimata</RWAI_ProviderNoticeConsent>
+{2} võib neid tingimusi muuta. Kui RimWorldAI kohandub muudatusega, kuvatakse see teade enne sinu paketi kasutamist uuesti.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Sisselogimiseks kasutatakse OpenAI enda lehte sinu brauseris. Sinu kasutusele kehtivad OpenAI teenuse Sign in with ChatGPT tingimused ja ChatGPT tingimused; kasutus kuvatakse veebilehel chatgpt.com jaotises Settings &gt; Usage, kus saad määrata sellele rakendusele limiidi või ühenduse katkestada. RimWorldAI säilitab sisselogimismärki ainult selle arvuti RWAI kaustas.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI käitab Claude Code'i programmi, mille ise installisite ja kuhu sisse logisite; see ei loe ega salvesta kunagi teie Claude'i sisselogimisandmeid. Teie kasutamisele kehtivad Anthropicu tarbijatingimused ja kasutuspoliitika. Anthropicu tingimused võimaldavad teil oma Claude'i seadetes loobuda oma vestluste kasutamisest mudelite treenimiseks. Iga päring on üks tsükkel teie paketi limiitide vastu, mida näitab /usage Claude Code'is.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jätka ChatGPT-ga</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, seega saadab RimWorldAI p
     <RWAI_ProviderLimited>Kasutuslimiit on täis</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT ei võta praegu päringuid vastu: {0}. Mälestused ootavad ja kunstikirjeldused jäävad selliseks, nagu nad on, kuni see muutub.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Sisselogimine ei lõppenud: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Kasuta minu plaani, kui ma mängin:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Kolonistide mälestused sorteeritakse nende magamise ajal, mis saadab päringu automaatselt ilma igal korral sinult küsimata. Kui see on sisse lülitatud, kasutavad need päringud mängimise ajal sinu ChatGPT paketti. Kui see on välja lülitatud, saadetakse ainult need kunstikirjeldused, mille sa avad, ja mälestused ootavad, kuni lülitud tagasi selle arvuti mudelile või lülitad selle sisse.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset>
     <RWAI_ResetTitle>Kas taaskäivitada AI käituskeskkond?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Lähtesta</RWAI_ResetConfirm>

@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Üdvözöllek a RimWorldAI-ban!
-
-Letöltötted a modot, most indítsuk el az AI-t! A „Folytatás” letölti a szükséges AI fájlokat a háttérben. Ez egy kis időt vehet igénybe, mivel az AI mérete a kiválasztott mérettől függően 2 és 8 GB között van - köszönjük türelmedet!
-
-Miután beállítottad, a RimWorldAI teljesen offline módban is futtatható. Ha kikapcsolod az automatikus frissítéseket, nincs szükség internetkapcsolatra, így a AI-val való interakcióid olyan privátak maradnak, mint a kolóniád titkai!
-
-Inkább saját időbeosztásod szerint frissítenél? Egyszerűen menj a beállításokba, hogy manuálisan ellenőrizd, amikor csak szeretnéd.
-
-Engedélyezd az automatikus frissítéseket, hogy erőfeszítés nélkül tartsd AI-dat kiváló állapotban, biztosítva, hogy mindig a legjobb és legújabb funkciókkal rendelkezz.
-
-Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>A RimWorldAI művészeti leírásokat és a telepesek emlékeit írja meg egy nyelvi modell segítségével. Honnan származzanak a válaszai?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Futtat egy modellt a GPU-don. Semmi nem hagyja el ezt a számítógépet.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>A már kifizetett ChatGPT-csomagodat használja (Go, Plus, Pro). Legközelebb a böngésződben fogsz bejelentkezni.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio vagy hasonló, itt vagy egy általad vezérelt számítógépen. A következő lépésben kell megadnod a címét.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>kb. {0} a letöltésig</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Neked ajánlott</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>A legjobb minőség erős GPU nélkül</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Automatikus frissítések keresése:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Tesztverziók beleszámítása:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Az AI-szerver tesztverziói még az előtt megjelennek, hogy a kiadás mindenki számára készen állna, így problémák léphetnek fel velük. Hagyja ezt kikapcsolva, kivéve, ha segíteni szeretne a tesztelésben. Ha később kapcsolja ki, a meglévő verzió megmarad mindaddig, amíg egy rendes kiadás újabb nem lesz nála.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI szerver online</RWAI_Online>
     <RWAI_Busy>AI szerver foglalt</RWAI_Busy>
+    <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
     <RWAI_Error>Mesterséges intelligencia szerverhiba</RWAI_Error>
     <RWAI_Offline>AI Szerver Nem Elérhető</RWAI_Offline>
+    <RWAI_Paused>Szüneteltetve</RWAI_Paused>
     <RWAI_Install>Telepítés</RWAI_Install>
     <RWAI_Start>Indítás</RWAI_Start>
     <RWAI_Stop>Leállítás</RWAI_Stop>
+    <RWAI_Pause>Szünet</RWAI_Pause>
+    <RWAI_PauseTip>Kérések küldésének leállítása a következőnek: {0}; semmi sem kerül elküldésre, amíg meg nem nyomja az Indítás gombot.</RWAI_PauseTip>
     <RWAI_Restart>Újraindítás</RWAI_Restart>
     <RWAI_Update>Frissítések keresése</RWAI_Update>
     <RWAI_ResetButton>Visszaállítás</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Boldog történetmesélést és virágzó kolóniát!</RWAI_Welcome>
     <RWAI_ProviderLocal>Ez a számítógép</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Ahonnan az MI válaszai származnak. Az "Ez a számítógép" opció egy olyan modellt futtat, amelyet a RimWorldAI tölt le, és semmi sem hagyja el a gépedet. A "ChatGPT" az OpenAI-nak küldi el a kéréseket, és azt a ChatGPT-előfizetést használja, amelyért már fizetsz: egyszer kell bejelentkezned a böngésződben, a chatgpt.com oldalon pedig láthatod, mit használt ez a mod, korlátot állíthatsz be hozzá, vagy leválaszthatod. A kérések csak akkor mennek ki, ha van mit megválaszolni, így egy csendes kolónia semmibe sem kerül.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Egy általad üzemeltetett szerver</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>a szerver, amit futtatsz</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>szerver</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Egy OpenAI chat API-t használó meglévő modellszerver címe (például llama.cpp, Ollama vagy LM Studio), amely ezen a számítógépen vagy egy másik, általad vezérelt gépen fut. Add meg http://gazdagép:port formátumban, add hozzá a kulcsot, ha a szerver kéri, majd válassz vagy írj be egy modellt. Az ellenőrzés eléri a szervert, és kilistázza annak kínálatát.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>A RimWorldAI elküldheti a kéréseit a(z) {0} címre a letöltött modell helyett. A kérések a megadott címre érkeznek; bárki is üzemelteti azt a szervert, látni fogja azokat. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
+    <RWAI_ProviderNoticeBodyCustom>A RimWorldAI elküldheti a kéréseit a(z) {0} címre a letöltött modell helyett. A kérések a megadott címre érkeznek; bárki is üzemelteti azt a szervert, látni fogja őket. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
-- Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
+- Műtárgyleírások: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
+- Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; az átélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
 
-Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen vezetett eseménynapló, a tárgyak azonosítói és semmi más modokból.
+Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyazonosítók és semmi más modokból.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, így a RimWorldAI magától küld kéréseket játék közben.
+Az emlékek rendszerezése a telepesek alvása közben történik, a műtárgyak leírása pedig a megnyitásukkor készül el, így a RimWorldAI magától küld kéréseket játék közben; a Folytatás gomb ezt engedélyezi.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Bármilyen feltételek is érvényesek, azok annak a szervernek a feltételei, amelyre a modot irányítod. Ha ez egy program ezen a számítógépen, semmi sem jut túl azon a meglévő programon; ha a saját géped máshol, a kérések a hálózatodon keresztül utaznak oda.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ Az emlékek rendszerezése a telepesek alvása közben történik, így a RimWor
     <RWAI_ProviderPlanChatGpt>ChatGPT előfizetés</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude terv</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Használd a saját {0} az RimWorldAI-hoz</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>A RimWorldAI elküldheti a kéréseit a(z) {0} részére a számítógépeden lévő modell helyett. A kérések a már kifizetett csomagod terhére futnak; a mod nem számít fel semmit ezért, és soha nem látja a fiókod jelszavát.
+    <RWAI_ProviderNoticeBody>A RimWorldAI elküldheti a kéréseit a(z) {0} szolgáltatónak a számítógépeden lévő modell helyett. A kérések a már kifizetett csomagod terhére futnak; a mod semmit nem számol fel ezért, és soha nem látja a fiókod jelszavát.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
-- Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; az átélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
+- Műalkotások leírása: a tárgy típusa, anyaga és minősége, valamint a játék által generált saját cím és leírás.
+- Telepesek emlékei: a telepes neve, kora, neme, jellembeli tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és mély gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
 
-Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID-k), a fiókod azonosítója, és bármi más modokból.
+Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID), a fiókod azonosítója és bármilyen más modból származó adat.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, így a RimWorldAI automatikusan küld kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne. Jelöld be az alábbi négyzetet ennek engedélyezéséhez; ha üresen hagyod, csak a megnyitott műalkotások leírásai kerülnek elküldésre.
+Az emlékek rendszerezése a telepesek alvása közben történik, a műalkotások leírása pedig a megnyitásukkor generálódik, így a RimWorldAI önállóan küld kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gombbal ezt engedélyezed.
 
 {1}
 
-A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmazkodik egy változáshoz, újra megmutatja ezt az értesítést, mielőtt használná a csomagodat.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Hadd használja a RimWorldAI a tervemet játék közben, anélkül, hogy minden alkalommal megkérdezné</RWAI_ProviderNoticeConsent>
+{2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmazkodik egy változáshoz, ismét megjeleníti ezt a figyelmeztetést, mielőtt használná a csomagodat.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>A bejelentkezés az OpenAI saját oldalát használja a böngésződben. A használatra az OpenAI Sign in with ChatGPT feltételei és a ChatGPT feltételei vonatkoznak; a használat a chatgpt.com Beállítások &gt; Használat menüpontjában látható, ahol korlátot is beállíthatsz ehhez az alkalmazáshoz, vagy lecsatlakoztathatod azt. A RimWorldAI a bejelentkezési tokent csak a számítógépen található RWAI mappában őrzi meg.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>A RimWorldAI az általad telepített és bejelentkezett Claude Code programot futtatja; soha nem olvassa el és nem tárolja a Claude hitelesítési adataidat. A használatodra az Anthropic Fogyasztói Feltételei és Használati Szabályzata vonatkozik. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaidban leiratkozz a beszélgetéseid tanítási célú felhasználásáról. Minden egyes kérés egy fordulónak számít a csomagod korlátai szempontjából, amelyeket a Claude Code-ban a /usage paranccsal tekinthetsz meg.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Folytatás a ChatGPT-vel</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProviderLimited>Elérted a használati korlátot</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>A ChatGPT jelenleg nem fogad kéréseket: {0}. Az emlékek várnak, és a művészeti leírások a jelenlegi állapotukban maradnak, amíg újra nem fogad.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>A bejelentkezés nem fejeződött be: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Használd a tervemet, amíg játszom:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>A telepesek emlékei alvás közben rendeződnek, ami külön kérés küldése nélkül történik, így nem kérdez meg minden alkalommal. Ha ez be van kapcsolva, ezek a kérések a ChatGPT-előfizetésedet használják játék közben. Ha ki van kapcsolva, csak a megnyitott művészeti leírások kerülnek elküldésre, az emlékek pedig várnak, amíg visszaváltasz az ezen a számítógépen lévő modellre, vagy be nem kapcsolod ezt.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Ez megpróbálja kijavítani a problémákat azáltal, hogy törli és újratölti az AI fájlokat.</RWAI_Reset>
     <RWAI_ResetTitle>Visszaállítod az MI futtatókörnyezetet?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Visszaállítás</RWAI_ResetConfirm>

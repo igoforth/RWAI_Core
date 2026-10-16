@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>RimWorldAIへようこそ！
-
-モッドをダウンロードしていただきありがとうございます。次に、AIを起動してみましょう！「続ける」をクリックすると、必要なAIファイルがバックグラウンドでダウンロードされます。AIのサイズによっては2〜8GBかかるため、少々お時間をいただく場合があります。ご理解とご協力に感謝します！
-
-セットアップが完了すると、RimWorldAIは完全にオフラインで動作することができます。自動更新を無効にすると、インターネット接続は不要になり、AIとのやり取りがあなたのコロニーの秘密と同じようにプライベートに保たれます！
-
-自分のペースで更新を確認したいですか？設定に移動して、好きな時に手動でチェックしてください。
-
-自動更新を有効にして、常に最新で最高の機能を備えたAIを簡単に保ちましょう。
-
-ストーリーテリングを楽しみ、あなたのコロニーが繁栄しますように！</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAIは言語モデルを使用して、芸術作品の説明や再入植者の記憶を記述します。その応答はどこから取得しますか？</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>GPU上でモデルを実行します。データがこのコンピューター外に送信されることはありません。</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>すでに支払っているChatGPTプラン（Go、Plus、Pro）を使用します。次にブラウザでサインインします。</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp、Ollama、LM Studio または類似のツール（このコンピューター上、または管理下にあるコンピューター上）。次にそのアドレスを入力します。</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>ダウンロードに約{0}</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>あなたへのおすすめ</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>強力なGPUがなくても最高の品質を実現</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>自動的に更新を確認:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>テストバージョンを含める：</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>AIサーバーのテストバージョンは一般公開前にリリースされるため、問題が発生する可能性があります。テストに協力したい場合を除き、この設定はオフのままにしてください。後でオフにした場合、通常のリリースが新しくなるまで現在のバージョンが保持されます。</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@
     <RWAI_AccountServer>{0}、{1}</RWAI_AccountServer>
     <RWAI_Online>AIサーバーオンライン</RWAI_Online>
     <RWAI_Busy>AIサーバーがビジー状態です。</RWAI_Busy>
+    <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
     <RWAI_Error>AIサーバーエラー</RWAI_Error>
     <RWAI_Offline>AIサーバーがオフラインです</RWAI_Offline>
+    <RWAI_Paused>一時停止中</RWAI_Paused>
     <RWAI_Install>インストール</RWAI_Install>
     <RWAI_Start>開始</RWAI_Start>
     <RWAI_Stop>停止</RWAI_Stop>
+    <RWAI_Pause>一時停止</RWAI_Pause>
+    <RWAI_PauseTip>{0} へのリクエスト送信を停止します。開始を押すまで何も送信されません。</RWAI_PauseTip>
     <RWAI_Restart>リスタート</RWAI_Restart>
     <RWAI_Update>更新を確認</RWAI_Update>
     <RWAI_ResetButton>リセット</RWAI_ResetButton>
@@ -71,17 +71,18 @@
     <RWAI_ProviderLocal>このコンピュータ</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>AIの回答の参照元。「このコンピューター」はRimWorldAIがダウンロードしたモデルを実行し、外部にデータが送信されることはありません。「ChatGPT」はOpenAIにリクエストを送信し、既に契約しているChatGPTのプランを使用します。ブラウザで一度サインインすれば、chatgpt.com上でこのモッドの使用状況の確認、上限の設定、連携の解除が行えます。リクエストは回答が必要な時にのみ送信されるため、静かな入植地で費用が発生することはありません。</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>あなたが運営するサーバー</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>あなたが実行しているサーバー</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>サーバー</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>llama.cpp、Ollama、LM Studioなど、OpenAIチャットAPIに対応したモデルサーバーのアドレスを入力します（このコンピューター上、または管理下にある別のコンピューター上のもの）。http://host:portの形式で入力し、サーバーから求められた場合はキーを追加して、モデルを選択するか入力してください。「確認」を押すとサーバーに接続し、利用可能なモデルを一覧表示します。</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAIはダウンロードしたモデルの代わりに、{0}へリクエストを送信できます。リクエストは入力したアドレスに送信され、そのサーバーの管理者が内容を参照できます。このモッドはアドレスとキーをこのコンピューター上にのみ保存します。
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAIは、ダウンロードしたモデルの代わりに{0}へリクエストを送信できます。リクエストは入力されたアドレスに送信され、そのサーバーの管理者が内容を閲覧できます。本モッドは、アドレスとキーをこのコンピューター上にのみ保存します。
 
-コンピューター外部に送信される情報:
-- 芸術作品の説明: アイテムの種類、素材、品質、ゲーム内でのタイトルおよび説明。
-- 入植者の記憶: 入植者の名前、年齢、性別、素質、心情。経験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語り草、会話や強い思い、関与した他の入植者の名前）、および過去の記憶。
+お使いのコンピューターから送信される情報:
+- 芸術作品の説明: アイテムの種類、素材、品質、ゲーム内のタイトルおよび説明文。
+- 入植者の記憶: 入植者の名前、年齢、性別、素質、心情、体験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、叙事詩、会話、強い考え、関与した他の入植者の名前）、およびそれ以前の記憶。
 
-コンピューター外部に送信されない情報: セーブデータ、このコンピューター上に保存された出来事の記録、アイテムID、他のモッドのデータ。
+コンピューターから絶対に送信されない情報: セーブデータ、このコンピューターに保存された出来事の記録、アイテムID、他のモッドのデータ。
 
-記憶は入植者が睡眠中に整理されるため、プレイ中にRimWorldAIが自動的にリクエストを送信します。
+記憶は入植者が睡眠中に整理され、芸術作品は開いた時に説明が生成されます。そのため、RimWorldAIはプレイ中に自動でリクエストを送信します。「続行」を押すとこれを許可します。
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>適用される条件は、本モッドの接続先となるサーバーの規約に準拠します。接続先がこのコンピューター上のプログラムである場合、データがそのプログラムを超えて送信されることはありません。接続先が別の場所にあるご自身のマシンである場合、リクエストはお使いのネットワーク経由でそのマシンに送信されます。</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@
     <RWAI_ProviderPlanChatGpt>ChatGPTのプラン</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>クロードのプラン</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>RimWorldAIに独自の{0}を使用する</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAIは、お使いのコンピューター上のモデルの代わりに{0}へリクエストを送信できます。リクエストはすでに支払い済みのプランから消費されます。このMODが追加料金を請求することはなく、アカウントのパスワードを取得することもありません。
+    <RWAI_ProviderNoticeBody>RimWorldAIは、お使いのコンピューター上のモデルではなく{0}へリクエストを送信できます。リクエストはすでにお支払い中のプランの消費としてカウントされます。このモッドが料金を請求することはなく、アカウントのパスワードを取得することもありません。
 
-お使いのコンピューターから送信される情報:
-- 芸術品の説明: アイテムの種類、素材と品質、ゲーム内のタイトルと説明。
-- 入植者の記憶: 入植者の名前、年齢、性別、素質、心情。体験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語りぐさ、会話、強い考え、および関与した他の入植者の名前）、および過去の記憶。
+お使いのコンピューターから送信される情報：
+- 芸術作品の描写：アイテムの種類、素材、品質、ゲーム内でのタイトルおよび説明。
+- 入植者の記憶：入植者の名前、年齢、性別、素質、心情。経験した出来事（手紙やメッセージ、死亡、負傷、精神崩壊、襲撃などの事件、語りぐさ、会話や強い考えと、それに関与した他の入植者の名前）、および過去の記憶。
 
-お使いのコンピューターから送信されない情報: セーブファイル、このコンピューターに保存された出来事の記録、アイテムID、アカウント情報、他のMODのあらゆるデータ。
+お使いのコンピューターから送信されない情報：セーブデータ、このコンピューターに保存された出来事の記録、アイテムID、アカウント識別情報、他のモッドのデータ。
 
-記憶は入植者の睡眠中に整理されるため、RimWorldAIはプレイ中に毎回確認することなく自動的にリクエストを送信します。これを許可する場合は下のボックスにチェックを入れてください。チェックを外した場合は、開いた芸術品の説明のみが送信されます。
+記憶は入植者の睡眠中に整理され、芸術作品は開いた時に描写されるため、RimWorldAIはプレイ中に都度確認することなく自動でリクエストを送信します。「続行」を押すとこれを許可します。
 
 {1}
 
-{2}はこれらの利用規約を変更する場合があります。RimWorldAIが変更に対応した際、お客様のプランを使用する前にこの通知が再表示されます。</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>プレイ中に毎回確認することなく、RimWorldAIが私の計画を使用できるようにする</RWAI_ProviderNoticeConsent>
+{2}によりこれらの規約は変更される場合があります。RimWorldAIが変更に適応した際、プランを使用する前にこの通知が再度表示されます。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>サインインには、ブラウザ上でOpenAI独自のページを使用します。お客様による利用には、OpenAIのChatGPTサインイン利用規約およびChatGPT利用規約が適用されます。使用状況はchatgpt.comの「設定 &gt; 利用状況」に表示され、そこからこのアプリの利用上限の設定や連携解除を行うこともできます。RimWorldAIはサインイントークンをこのコンピュータ上のRWAIフォルダ内にのみ保存します。</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAIは、お客様自身がインストールしてサインインしたClaude Codeプログラムを実行します。お客様のClaudeログイン情報を読み取ったり保存したりすることは決してありません。ご利用にはAnthropicの消費者利用規約および利用ポリシーが適用されます。Anthropicの規約により、Claudeの設定で会話のトレーニングへの利用をオプトアウトできます。各リクエストはプランの制限に対して1ターンとしてカウントされ、その詳細はClaude Code内で /usage を実行すると確認できます。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPTで続行</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@
     <RWAI_ProviderLimited>使用制限に達しました</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>現在ChatGPTはリクエストを受け付けていません: {0}。受け入れが再開されるまで、記憶の更新は保留され、アートの説明文も現在のまま維持されます。</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>サインインが完了しませんでした: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>プレイ中は私のプランを使用する:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>入植者の記憶は彼らが寝ている間に整理され、その際あなたに毎回確認することなく自動的にリクエストが送信されます。これがオンになっていると、プレイ中にそれらのリクエストであなたのChatGPTプランが使用されます。オフにすると、あなたが開いたアートの説明のみが送信され、記憶の整理はこのコンピューター上のモデルに切り替えるか、これをオンにするまで待機します。</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>これにより、AIファイルを削除して再ダウンロードすることで問題の修正を試みます。</RWAI_Reset>
     <RWAI_ResetTitle>AIランタイムをリセットしますか？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>リセット</RWAI_ResetConfirm>

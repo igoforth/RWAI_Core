@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>림월드AI에 오신 것을 환영합니다!
-
-모드를 다운로드하셨다면, 이제 AI를 실행해봅시다! "계속"을 클릭하면 필요한 AI 파일이 백그라운드에서 다운로드됩니다. 선택한 크기에 따라 AI 파일은 2GB에서 8GB 사이이며, 시간이 조금 걸릴 수 있습니다. 인내심을 가져주셔서 감사합니다!
-
-설치가 완료되면, RimWorldAI는 완전히 오프라인에서 실행될 수 있습니다. 자동 업데이트를 비활성화하면 인터넷 연결이 필요 없으며, AI와의 상호작용이 콜로니 비밀처럼 프라이빗하게 유지됩니다!
-
-업데이트를 직접 확인하고 싶으신가요? 설정으로 이동하여 원하는 시간에 직접 업데이트를 확인하실 수 있습니다.
-
-자동 업데이트를 활성화하여 최신 기능과 성능을 언제나 손쉽게 유지해보세요.
-
-즐거운 스토리텔링 되시고, 여러분의 콜로니가 번창하길 바랍니다!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI는 언어 모델을 사용하여 예술품 설명과 정착민의 기억을 작성합니다. 답변을 어디에서 가져와야 합니까?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>사용자의 GPU에서 모델을 실행합니다. 이 컴퓨터 외부로 아무것도 전송되지 않습니다.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>이미 결제 중인 ChatGPT 플랜(Go, Plus, Pro)을 사용합니다. 다음 화면에서 브라우저를 통해 로그인하게 됩니다.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio 또는 이와 유사한 프로그램을 현재 기기나 직접 관리하는 컴퓨터에서 실행하세요. 다음 단계에서 해당 주소를 입력하게 됩니다.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>다운로드까지 약 {0}</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>추천 콘텐츠</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>성능이 뛰어난 GPU 없이 최상의 품질을 구현</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>자동으로 업데이트 확인:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>테스트 버전 포함:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>AI 서버의 테스트 버전은 정식 출시 전에 제공되며 문제가 발생할 수 있습니다. 테스트를 돕고 싶지 않다면 이 옵션을 끔 상태로 두세요. 나중에 이 옵션을 끄면 일반 정식 버전이 더 최신 버전이 될 때까지 현재 버전을 유지합니다.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI 서버 온라인</RWAI_Online>
     <RWAI_Busy>AI 서버가 바쁩니다.</RWAI_Busy>
+    <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
     <RWAI_Error>AI 서버 오류</RWAI_Error>
     <RWAI_Offline>AI 서버 오프라인</RWAI_Offline>
+    <RWAI_Paused>일시 정지됨</RWAI_Paused>
     <RWAI_Install>설치</RWAI_Install>
     <RWAI_Start>시작</RWAI_Start>
     <RWAI_Stop>정지</RWAI_Stop>
+    <RWAI_Pause>일시 정지</RWAI_Pause>
+    <RWAI_PauseTip>{0}(으)로 요청 보내기를 중지합니다. [시작]을 누를 때까지 아무것도 전송되지 않습니다.</RWAI_PauseTip>
     <RWAI_Restart>재시작</RWAI_Restart>
     <RWAI_Update>업데이트 확인</RWAI_Update>
     <RWAI_ResetButton>초기화</RWAI_ResetButton>
@@ -71,17 +71,18 @@
     <RWAI_ProviderLocal>이 컴퓨터</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>AI의 답변 출처입니다. "이 컴퓨터"는 RimWorldAI가 다운로드한 모델을 실행하며, 사용자의 기기 밖으로 아무것도 전송되지 않습니다. "ChatGPT"는 OpenAI로 요청을 보내며 이미 결제 중인 ChatGPT 요금제를 사용합니다. 브라우저에서 한 번만 로그인하면 chatgpt.com에서 이 모드가 사용한 내역을 확인하거나, 사용량을 제한하거나, 연결을 해제할 수 있습니다. 답변할 내용이 있을 때만 요청이 전송되므로, 정적인 정착지에서는 아무런 비용도 발생하지 않습니다.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>내가 운영하는 서버</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>당신이 실행하는 서버</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>서버</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>이 컴퓨터 또는 사용자가 제어하는 다른 컴퓨터에서 실행 중인 llama.cpp, Ollama, LM Studio와 같은 OpenAI 채팅 API 지원 모델 서버의 주소입니다. http://host:port 형식으로 입력하고, 서버에서 요구하는 경우 키를 추가한 후 모델을 선택하거나 직접 입력하세요. '확인'을 누르면 서버 접속 여부를 확인하고 제공되는 항목 목록을 가져옵니다.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI는 다운로드한 모델 대신 {0}(으)로 요청을 보낼 수 있습니다. 요청은 입력하신 주소로 전송되며, 해당 서버를 운영하는 사람에게 내용이 노출됩니다. 이 모드는 해당 주소와 키를 이 컴퓨터에만 저장합니다.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI는 다운로드한 모델 대신 {0}(으)로 요청을 보낼 수 있습니다. 요청은 입력하신 주소로 전송되며, 해당 서버를 운영하는 사람이 이를 볼 수 있습니다. 이 모드는 주소와 키를 이 컴퓨터에만 저장합니다.
 
-컴퓨터 외부로 전송되는 항목:
-- 예술품 설명: 아이템의 종류, 재질, 등급, 게임 내 자체 이름 및 설명.
-- 정착민의 기억: 정착민의 이름, 나이, 성별, 특성 및 기분, 정착민이 겪은 사건(편지 및 메시지, 사망, 부상, 정신 붕괴, 습격 및 기타 사건, 전승, 대화 및 강렬한 생각, 관련된 다른 정착민의 이름 포함), 그리고 이전 기억.
+컴퓨터에서 전송되는 항목:
+- 예술품 설명: 아이템의 종류, 재질 및 등급, 게임 자체의 제목과 설명.
+- 정착민의 기억: 정착민의 이름, 나이, 성별, 특성 및 기분, 정착민이 겪은 사건(편지 및 메시지, 사망, 부상, 정신 붕괴, 습격 및 기타 사건, 이야기, 대화 및 강렬한 생각, 관련 정착민의 이름 포함), 이전 기억.
 
-컴퓨터 외부로 절대 전송되지 않는 항목: 저장 파일, 이 컴퓨터에 기록된 사건 기록, 아이템 ID, 기타 다른 모드의 모든 데이터.
+컴퓨터 밖으로 절대 나가지 않는 항목: 저장 파일, 이 컴퓨터에 기록된 사건 기록, 아이템 ID, 기타 다른 모드의 모든 정보.
 
-기억은 정착민이 자는 동안 정리되므로, 플레이하는 동안 RimWorldAI가 자동으로 요청을 보냅니다.
+기억은 정착민이 자는 동안 정리되고 예술품은 클릭하여 열 때 설명되므로, RimWorldAI는 플레이 중에 자체적으로 요청을 보냅니다. 계속을 누르면 이를 허용합니다.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>적용되는 모든 약관은 모드가 연결된 서버의 약관입니다. 이 컴퓨터에 있는 프로그램인 경우 해당 프로그램 이상으로 전송되는 것은 없으며, 다른 곳에 있는 귀하의 머신인 경우 요청은 귀하의 네트워크를 통해 해당 머신으로 전송됩니다.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@
     <RWAI_ProviderPlanChatGpt>ChatGPT 요금제</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>클로드 계획</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>RimWorldAI용 사용자 지정 {0} 사용</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI는 컴퓨터의 모델 대신 {0}(으)로 요청을 보낼 수 있습니다. 요청 횟수는 이미 결제 중인 요금제에 반영됩니다. 이 모드는 이에 대한 비용을 청구하지 않으며 귀하의 계정 비밀번호를 절대 확인하지 않습니다.
+    <RWAI_ProviderNoticeBody>RimWorldAI는 컴퓨터의 모델 대신 {0}(으)로 요청을 보낼 수 있습니다. 요청 횟수는 이미 결제 중인 요금제에서 차감되며, 이 모드는 이에 대해 어떠한 비용도 청구하지 않으며 계정 비밀번호에도 절대 접근하지 않습니다.
 
-컴퓨터 외부로 전송되는 항목:
-- 예술품 설명: 아이템의 종류, 재질 및 품질, 게임 내 자체 제목 및 설명.
-- 정착민의 기억: 정착민의 이름, 나이, 성별, 특성 및 기분, 정착민이 겪은 사건(편지 및 메시지, 사망, 부상, 정신 붕괴, 습격 및 기타 사건, 이야기, 대화 및 강렬한 생각, 관련된 다른 정착민의 이름 포함), 그리고 이전 기억.
+컴퓨터에서 전송되는 정보:
+- 예술품 설명: 아이템 종류, 재질 및 등급, 게임 내 자체 제목 및 설명.
+- 정착민의 기억: 정착민의 이름, 나이, 성별, 특성 및 기분; 이들이 겪은 사건(편지 및 메시지, 사망, 부상, 정신 붕괴, 습격 및 기타 사건, 전승, 대화 및 강렬한 생각, 관련된 다른 정착민의 이름 포함); 그리고 이들의 이전 기억.
 
-컴퓨터 외부로 절대 전송되지 않는 항목: 저장 파일, 이 컴퓨터에 기록된 사건 기록, 아이템 ID, 계정 신원 정보, 다른 모드의 데이터.
+컴퓨터 밖으로 절대 나가지 않는 정보: 저장 파일, 이 컴퓨터에 기록된 사건 기록, 아이템 ID, 계정 신원 정보 및 다른 모드의 모든 데이터.
 
-기억은 정착민이 자는 동안 정리되므로, RimWorldAI는 매번 묻지 않고 게임 진행 중에 자체적으로 요청을 보냅니다. 이를 허용하려면 아래 상자에 체크하세요. 체크를 해제하면 열어본 예술품 설명만 전송됩니다.
+기억은 정착민이 자는 동안 정리되고 예술품은 열어볼 때 설명되므로, RimWorldAI는 플레이 중에 매번 묻지 않고 자체적으로 요청을 보냅니다. '계속'을 누르면 이를 허용하게 됩니다.
 
 {1}
 
-{2}은(는) 이 약관을 변경할 수 있습니다. RimWorldAI가 변경 사항에 적응하면 요금제를 사용하기 전에 이 공지를 다시 표시합니다.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>내가 플레이하는 동안 매번 묻지 않고 RimWorldAI가 내 계획을 사용하도록 허용합니다</RWAI_ProviderNoticeConsent>
+{2}에서 이 약관을 변경할 수 있습니다. RimWorldAI가 변경 사항에 맞게 업데이트되면 요금제를 사용하기 전에 이 알림을 다시 표시합니다.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>로그인은 브라우저에서 OpenAI 자체 페이지를 사용합니다. 사용 시 OpenAI의 ChatGPT 로그인 약관 및 ChatGPT 약관이 적용되며, 사용량은 chatgpt.com의 설정 &gt; 사용량에 표시됩니다. 해당 페이지에서 이 앱의 한도를 설정하거나 연결을 해제할 수도 있습니다. RimWorldAI는 이 컴퓨터의 RWAI 폴더에만 로그인 토큰을 보관합니다.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI는 사용자께서 직접 설치하고 로그인한 Claude Code 프로그램을 실행하며, 사용자의 Claude 자격 증명을 절대로 읽거나 저장하지 않습니다. 사용자의 이용에는 Anthropic의 소비약관 및 이용 정책이 적용됩니다. Anthropic의 약관에 따라 Claude 설정에서 대화 내용의 학습 활용을 거부(opt out)할 수 있습니다. 각 요청은 플랜 한도에서 1회로 차감되며, 사용량은 Claude Code의 /usage 명령어로 확인할 수 있습니다.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPT로 계속하기</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@
     <RWAI_ProviderLimited>사용 한도에 도달했습니다</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>지금은 ChatGPT가 요청을 받지 않고 있습니다: {0}. ChatGPT가 다시 작동할 때까지 기억은 대기 상태로 유지되며, 아트 설명도 그대로 유지됩니다.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>로그인을 완료하지 못했습니다: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>내가 플레이하는 동안 내 계획 사용:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>정착민의 기억은 수면 중에 정리되며, 매번 묻지 않고 자동으로 요청을 보냅니다. 이 옵션을 켜면 게임을 플레이하는 동안 해당 요청에 ChatGPT 요금제를 사용합니다. 옵션을 끄면 직접 열어본 예술품 설명만 전송되며, 기억 정리는 이 컴퓨터의 모델로 다시 전환하거나 이 옵션을 켤 때까지 대기합니다.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>이 작업은 AI 파일을 삭제하고 재다운로드하여 문제를 해결하려고 시도할 것입니다.</RWAI_Reset>
     <RWAI_ResetTitle>AI 런타임을 초기화하시겠습니까?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>초기화</RWAI_ResetConfirm>

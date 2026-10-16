@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Bem-vindo ao RimWorldAI!
-
-Você baixou o mod, agora vamos colocar a IA para funcionar! "Continuar" irá baixar os arquivos necessários da IA em segundo plano. Isso pode levar algum tempo, pois a IA, dependendo do tamanho selecionado, fica entre 2 a 8 GB - obrigado pela paciência!
-
-Uma vez configurado, o RimWorldAI pode funcionar totalmente offline. Se você desativar as atualizações automáticas, nenhuma conexão com a internet será necessária, mantendo suas interações com a IA tão privadas quanto os segredos da sua colônia!
-
-Prefere verificar as atualizações no seu próprio ritmo? Basta ir às configurações para verificar manualmente sempre que desejar.
-
-Habilite as atualizações automáticas para manter sua IA em excelente forma, garantindo que você sempre tenha os melhores e mais recentes recursos.
-
-Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>O RimWorldAI escreve descrições de arte e memórias dos colonos com um modelo de linguagem. De onde suas respostas devem vir?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Executa um modelo na sua GPU. Nada sai deste computador.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Usa o plano do ChatGPT pelo qual você já paga (Go, Plus, Pro). Você entrará no seu navegador a seguir.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio ou similar, aqui ou em um computador que você controla. Você inserirá o endereço dele a seguir.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>aproximadamente {0} para baixar</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Recomendado para você</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Melhor qualidade sem uma GPU potente</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Verificar atualizações automaticamente:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Incluir versões de teste:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Versões de teste do servidor de IA saem antes que uma atualização esteja pronta para todos e podem ter problemas. Mantenha isto desativado, a menos que queira ajudar a testar. Desativá-lo mais tarde manterá a versão que você tem até que um lançamento regular seja mais recente.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Servidor de IA Online</RWAI_Online>
     <RWAI_Busy>Servidor de IA Ocupado</RWAI_Busy>
+    <RWAI_DownloadOf>de {0}</RWAI_DownloadOf>
     <RWAI_Error>Erro de Servidor de IA</RWAI_Error>
     <RWAI_Offline>Servidor de IA offline</RWAI_Offline>
+    <RWAI_Paused>Pausado</RWAI_Paused>
     <RWAI_Install>Instalar</RWAI_Install>
     <RWAI_Start>Iniciar</RWAI_Start>
     <RWAI_Stop>Parar</RWAI_Stop>
+    <RWAI_Pause>Pausar</RWAI_Pause>
+    <RWAI_PauseTip>Para de enviar solicitações para {0}; nada é enviado até que você pressione Iniciar.</RWAI_PauseTip>
     <RWAI_Restart>Reiniciar</RWAI_Restart>
     <RWAI_Update>Verificar se há atualizações</RWAI_Update>
     <RWAI_ResetButton>Redefinir</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Feliz narrativa e que sua colônia prospere!</RWAI_Welcome>
     <RWAI_ProviderLocal>Este computador</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>De onde vêm as respostas da IA. "Este computador" roda um modelo que o RimWorldAI baixa, e nada sai da sua máquina. "ChatGPT" envia as requisições para a OpenAI e usa o plano do ChatGPT que você já paga: você faz login uma vez no seu navegador, e em chatgpt.com você pode ver o que este mod usou, definir um limite para ele ou desconectá-lo. As requisições só são enviadas quando há algo para responder, então uma colônia tranquila não custa nada.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Um servidor que você executa</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>o servidor que você executa</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>servidor</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>O endereço de um servidor de modelos que suporte a API de chat da OpenAI, como llama.cpp, Ollama ou LM Studio, neste computador ou em outro que você controle. Insira como http://host:porta, adicione a chave se o servidor solicitar uma e escolha ou digite o modelo. O teste verifica se alcança o servidor e lista o que ele oferece.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>O RimWorldAI pode enviar suas solicitações para {0} em vez do modelo baixado por ele. As solicitações vão para o endereço digitado; quem operar esse servidor poderá vê-las. O mod armazena o endereço e a chave apenas neste computador.
+    <RWAI_ProviderNoticeBodyCustom>O RimWorldAI pode enviar as requisições dele para {0} em vez do modelo que ele baixa. As requisições vão para o endereço que você digitar; quem quer que opere esse servidor terá acesso a elas. O mod armazena o endereço e a chave apenas neste computador.
 
 O que sai do seu computador:
-- Descrições de arte: o tipo de item, seu material e qualidade, além do próprio título e descrição do jogo para ele.
-- Memórias dos colonos: o nome, idade, gênero, traços e humor do colono; os eventos que ele viveu (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e suas memórias anteriores.
+- Descrições de arte: o tipo do item, o material e a qualidade dele, e o próprio título e descrição do jogo para ele.
+- Memórias dos colonos: o nome, a idade, o gênero, os traços e o humor do colono; os eventos que ele vivenciou (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e as memórias anteriores dele.
 
 O que nunca sai do seu computador: seus arquivos de salvamento, o registro de eventos mantido neste computador, IDs de itens e qualquer coisa de outros mods.
 
-As memórias são organizadas enquanto os colonos dormem, então o RimWorldAI envia solicitações por conta própria enquanto você joga.
+As memórias são organizadas enquanto os colonos dormem e a arte é descrita quando você a abre, então o RimWorldAI envia requisições por conta própria enquanto você joga; Continuar permite isso.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Quaisquer termos que se apliquem são os do servidor para o qual você aponta o mod. Se for um programa neste computador, nada vai além desse programa; se for uma máquina sua em outro lugar, as solicitações viajam até lá através da sua rede.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ As memórias são organizadas enquanto os colonos dormem, então o RimWorldAI en
     <RWAI_ProviderPlanChatGpt>Plano ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Plano Claude</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Use o seu próprio {0} para o RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>O RimWorldAI pode enviar suas solicitações para {0} em vez do modelo no seu computador. As solicitações contam no plano que você já paga; o mod não cobra nada por isso e nunca vê a senha da sua conta.
+    <RWAI_ProviderNoticeBody>O RimWorldAI pode enviar solicitações para o {0} em vez do modelo no seu computador. As solicitações contam no plano que você já paga; o mod não cobra nada por isso e nunca vê a senha da sua conta.
 
 O que sai do seu computador:
-- Descrições de arte: o tipo de item, seu material e qualidade, e o título e a descrição do próprio jogo para ele.
+- Descrições de arte: o tipo de item, seu material e qualidade, e o próprio título e descrição do jogo para ele.
 - Memórias dos colonos: o nome, idade, gênero, traços e humor do colono; os eventos pelos quais passaram (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e suas memórias anteriores.
 
 O que nunca sai do seu computador: seus arquivos de salvamento, o registro de eventos mantido neste computador, IDs de itens, a identidade da sua conta e qualquer coisa de outros mods.
 
-As memórias são organizadas enquanto os colonos dormem, então o RimWorldAI envia solicitações por conta própria enquanto você joga, sem um aviso a cada vez. Marque a caixa abaixo para permitir isso; deixe-a desmarcada e apenas as descrições de arte que você abrir serão enviadas.
+As memórias são organizadas enquanto os colonos dormem e a arte é descrita quando você a abre, então o RimWorldAI envia solicitações por conta própria enquanto você joga, sem um aviso a cada vez; 'Continuar' permite isso.
 
 {1}
 
-{2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, ele mostrará este aviso novamente antes de usar o seu plano.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Permitir que o RimWorldAI use meu plano enquanto jogo, sem perguntar a cada vez</RWAI_ProviderNoticeConsent>
+O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, ele exibirá este aviso novamente antes de usar seu plano.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>O login usa a própria página da OpenAI no seu navegador. O seu uso é coberto pelos Termos do Fazer login com o ChatGPT e pelos termos do ChatGPT da OpenAI; o uso aparece em Configurações &gt; Uso em chatgpt.com, onde você também pode definir um limite para este aplicativo ou desconectá-lo. O RimWorldAI mantém o token de login apenas na pasta RWAI neste computador.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>O RimWorldAI executa o programa Claude Code que você instalou e no qual fez login; ele nunca lê ou armazena suas credenciais da Claude. Seu uso é coberto pelos Termos do Consumidor e pela Política de Uso da Anthropic. Os termos da Anthropic permitem que você opte por não permitir o treinamento com suas conversas nas configurações da Claude. Cada solicitação conta como um turno em relação aos limites do seu plano, que o comando /usage no Claude Code exibe.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuar com o ChatGPT</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ As memórias são organizadas enquanto os colonos dormem, então o RimWorldAI en
     <RWAI_ProviderLimited>Limite de uso atingido</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>O ChatGPT não está aceitando solicitações no momento: {0}. As memórias aguardam, e as descrições das artes permanecem como estão, até que ele volte.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>O início de sessão não foi concluído: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Usar meu plano enquanto eu jogo:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>As memórias dos colonos são ordenadas enquanto eles dormem, o que envia uma solicitação por conta própria sem perguntar a você a cada vez. Com isso ativado, essas solicitações usam seu plano do ChatGPT enquanto você joga. Com isso desativado, apenas as descrições de arte que você abrir serão enviadas, e as memórias aguardarão até que você alterne de volta para o modelo neste computador ou ative esta opção.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Isso tentará corrigir problemas excluindo e baixando novamente os arquivos de IA.</RWAI_Reset>
     <RWAI_ResetTitle>Redefinir o tempo de execução da IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Redefinir</RWAI_ResetConfirm>

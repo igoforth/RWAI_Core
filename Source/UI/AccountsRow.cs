@@ -54,94 +54,101 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
         account.RequestSignIn();
     }
 
+    // The sign-out: the record is the ChatGPT server's to delete, so the server is started when it is not up and
+    // the request waits for it the way a sign-in does.
+    private static void SignOutOfChatGpt(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime, ChatGptAccount account)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(commands);
+        ArgumentNullException.ThrowIfNull(runtime);
+        ArgumentNullException.ThrowIfNull(account);
+        commands.ChangeProvider(ModelProvider.ChatGpt, settings.ProviderModel);
+        if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
+        account.RequestSignOut();
+    }
+
+    // The account's state in plain words and the actions that follow; the limit and the sign-in phases come from
+    // the live ChatGPT server, the signed-in state from whatever was last reported about the record.
     private void DrawChatGpt(Rect row)
     {
         var selected = settings.Provider == ModelProvider.ChatGpt;
-        var status = selected ? account.Status : null;
+        ButtonSpec SignIn() => new("RWAI_AccountSignIn".Translate(), () => SignInToChatGpt(settings, commands, runtime, account));
+        ButtonSpec Cancel() => new("RWAI_Cancel".Translate(), account.CancelSignIn);
+        ButtonSpec ManageUsage() => new("RWAI_ProviderManageUsage".Translate(), () => Application.OpenURL(ChatGptAccount.UsagePage));
+        ButtonSpec SignOut() => new("RWAI_ProviderSignOut".Translate(), () => SignOutOfChatGpt(settings, commands, runtime, account));
+        ButtonSpec Details() => new("RWAI_ShowDetails".Translate(), () => ChatGptAccount.ShowError(account));
         string text;
-        string? button = null;
-        Action? action = null;
+        IReadOnlyList<ButtonSpec> buttons;
         if (account.Pending)
         {
             text = "RWAI_AccountStarting".Translate();
-            button = "RWAI_Cancel".Translate();
-            action = account.CancelSignIn;
+            buttons = [Cancel()];
         }
         else if (account.Current is ChatGptAccount.Phase.WaitingForBrowser or ChatGptAccount.Phase.Finishing)
         {
             text = (account.Current == ChatGptAccount.Phase.Finishing ? "RWAI_AccountFinishing" : "RWAI_ProviderWaitingForBrowser").Translate();
-            button = "RWAI_Cancel".Translate();
-            action = account.CancelSignIn;
+            buttons = [Cancel()];
+        }
+        else if (account.Current == ChatGptAccount.Phase.Failed && account.Error.Length > 0 && account.PlanNeeded)
+        {
+            text = "RWAI_AccountPlanNeeded".Translate();
+            buttons = [Details(), new ButtonSpec("RWAI_SeePlans".Translate(), () => Application.OpenURL(ChatGptAccount.PlansPage))];
         }
         else if (account.Current == ChatGptAccount.Phase.Failed && account.Error.Length > 0)
         {
-            text = (account.PlanNeeded ? "RWAI_AccountPlanNeeded" : "RWAI_AccountSignInFailed").Translate();
-            button = account.PlanNeeded ? "RWAI_SeePlans".Translate() : "RWAI_AccountSignIn".Translate();
-            action = account.PlanNeeded ? () => Application.OpenURL(ChatGptAccount.PlansPage) : () => SignInToChatGpt(settings, commands, runtime, account);
-            DrawRow(row, "ChatGPT", text, selected, button, action, ("RWAI_ShowDetails".Translate(), () => ChatGptAccount.ShowError(account)));
-            return;
+            text = "RWAI_AccountSignInFailed".Translate();
+            buttons = [Details(), SignIn()];
         }
-        else if (status is { NeedsLogin: false, Account.Length: > 0 })
+        else if (account.SignedIn)
         {
-            text = string.Equals(status.Limit, "ok", StringComparison.Ordinal)
-                ? "RWAI_ProviderSignedIn".Translate(status.Account)
-                : "RWAI_ProviderLimited".Translate() + ", " + status.Account;
-            button = "RWAI_ProviderSignOut".Translate();
-            action = account.SignOut;
+            text = account.Limited ? "RWAI_ProviderLimited".Translate() + ", " + account.AccountName : "RWAI_ProviderSignedIn".Translate(account.AccountName);
+            buttons = [ManageUsage(), SignOut()];
         }
         else
         {
             text = "RWAI_AccountNotSignedIn".Translate();
-            button = "RWAI_AccountSignIn".Translate();
-            action = () => SignInToChatGpt(settings, commands, runtime, account);
+            buttons = [SignIn()];
         }
-        DrawRow(row, "ChatGPT", text, selected, button, action);
+        DrawRow(row, "ChatGPT", text, selected, buttons);
     }
 
+    // The saved server as last reported while it is not the one running; the live check's answer while it is.
     private void DrawCustom(Rect row)
     {
         var selected = settings.Provider == ModelProvider.CustomServer;
-        var status = selected ? setup.Status : null;
+        var status = selected ? setup.Live : null;
+        ButtonSpec Check() => new("RWAI_CustomCheck".Translate(), setup.Check);
         string text;
-        string? button;
-        Action? action;
+        IReadOnlyList<ButtonSpec> buttons;
         if (!selected || runtime.State is RuntimeState.Disabled or RuntimeState.Faulted)
         {
-            text = "RWAI_AccountNotSetUp".Translate();
-            button = "RWAI_AccountSetUp".Translate();
-            action = SetUpCustom;
+            text = setup.SetUp ? "RWAI_AccountServer".Translate(setup.KnownAddress, setup.KnownModel) : "RWAI_AccountNotSetUp".Translate();
+            buttons = [new ButtonSpec("RWAI_AccountSetUp".Translate(), SetUpCustom)];
         }
         else if (status is { Account.Length: 0 })
         {
             setup.LoadOnce();
             text = "RWAI_AccountEnterAddress".Translate();
-            button = null;
-            action = null;
+            buttons = [];
         }
         else if (status is { Ready: true })
         {
             text = "RWAI_AccountServer".Translate(status.Account, status.Model);
-            button = "RWAI_CustomCheck".Translate();
-            action = setup.Check;
+            buttons = [Check()];
         }
         else if (status is not null)
         {
-            text = status.Account.Length > 0 ? "RWAI_AccountCouldNotReach".Translate(status.Account) : "RWAI_AccountStarting".Translate();
-            button = "RWAI_CustomCheck".Translate();
-            action = setup.Check;
-            if (status.Account.Length > 0 && (status.LimitDetail.Length > 0 || status.LastError.Length > 0))
-            {
-                DrawRow(row, "RWAI_ProviderCustom".Translate(), text, selected, button, action, ("RWAI_ShowDetails".Translate(), ShowCheckError));
-                return;
-            }
+            text = "RWAI_AccountCouldNotReach".Translate(status.Account);
+            buttons = status.LimitDetail.Length > 0 || status.LastError.Length > 0
+                ? [new ButtonSpec("RWAI_ShowDetails".Translate(), ShowCheckError), Check()]
+                : [Check()];
         }
         else
         {
             text = "RWAI_AccountStarting".Translate();
-            button = null;
-            action = null;
+            buttons = [];
         }
-        DrawRow(row, "RWAI_ProviderCustom".Translate(), text, selected, button, action);
+        DrawRow(row, "RWAI_ProviderCustom".Translate(), text, selected, buttons);
     }
 
     private void SetUpCustom()
@@ -160,15 +167,12 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     }
 
     // The provider's name and state on the left, its buttons (sized to their labels) packed on the right.
-    private static void DrawRow(Rect row, string name, string text, bool selected, string? button, Action? action, (string Label, Action Action)? details = null)
+    private static void DrawRow(Rect row, string name, string text, bool selected, IReadOnlyList<ButtonSpec> buttons)
     {
         var anchor = Text.Anchor;
         var font = Text.Font;
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleLeft;
-        List<ButtonSpec> buttons = [];
-        if (details is { } d) buttons.Add(new ButtonSpec(d.Label, d.Action));
-        if (button is not null && action is not null) buttons.Add(new ButtonSpec(button, action));
         var buttonRow = new Rect(row.x + Padding, row.y + ((row.height - ButtonHeight) / 2f), row.width - (2 * Padding), ButtonHeight);
         var layout = ButtonRow.Layout(buttonRow, buttons, minWidth: ButtonMinWidth, padding: ButtonPadding);
         var buttonsLeft = layout.Buttons.Count > 0 ? layout.Buttons[0].x : row.xMax - Padding;
@@ -184,7 +188,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
 
     private void ShowCheckError()
     {
-        var status = setup.Status;
+        var status = setup.Live;
         var details = setup.Error.Length > 0 ? setup.Error : status?.LimitDetail.Length > 0 ? status.LimitDetail : status?.LastError ?? "";
         ErrorNotice.Show("RWAI_CheckFailedTitle".Translate(), "RWAI_CheckFailedReason".Translate(), details);
     }

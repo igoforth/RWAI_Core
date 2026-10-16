@@ -14,13 +14,23 @@ public sealed class SettingsPage(AICoreSettings settings, RuntimeSupervisor runt
         AICoreMod.ChatGptAccount ?? new ChatGptAccount(() => AICoreMod.Server?.Transport),
         AICoreMod.CustomServerSetup ?? new CustomServerSetup(() => AICoreMod.Server?.Transport));
     private CardShelf? shelf;
+    private bool openRuntimeCard;
+
+    // The next draw opens the Runtime card's page, for a flow that needs its fields in front of the player.
+    public void OpenRuntimeCard() => openRuntimeCard = true;
 
     public void Draw(Rect inRect)
     {
         var (barRect, accountsRect, content) = ShelfLayout.Split(inRect, AccountsRow.Rows);
         bar.Draw(barRect);
         accounts.Draw(accountsRect);
-        (shelf ??= new CardShelf(SettingsCards.Collect(providers()))).Draw(content);
+        var cards = shelf ??= new CardShelf(SettingsCards.Collect(providers()));
+        if (openRuntimeCard)
+        {
+            openRuntimeCard = false;
+            cards.Open(card => card.Order == SettingsCards.RuntimeOrder);
+        }
+        cards.Draw(content);
     }
 
     // The hosting window is closing: the open card's page persists its settings and the shelf shows next time.

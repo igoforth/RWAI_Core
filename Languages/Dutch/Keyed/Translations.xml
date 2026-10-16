@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Welkom bij RimWorldAI!
-
-Je hebt de mod gedownload, laten we nu de AI aan de praat krijgen! "Doorgaan" zal de nodige AI-bestanden op de achtergrond downloaden. Dit kan even duren aangezien de AI, afhankelijk van de geselecteerde grootte, tussen de 2 en 8 GB is - bedankt voor je geduld!
-
-Eenmaal ingesteld kan RimWorldAI volledig offline werken. Als je automatische updates uitschakelt, is er geen internetverbinding nodig, waardoor je AI-interacties net zo privé blijven als de geheimen van je kolonie!
-
-Geef je er de voorkeur aan om updates op je eigen schema te controleren? Ga gewoon naar instellingen om handmatig te controleren wanneer je maar wilt.
-
-Schakel automatische updates in om moeiteloos je AI in topvorm te houden, zodat je altijd de beste en nieuwste functies hebt.
-
-Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI schrijft kunstbeschrijvingen en herinneringen van kolonisten met een taalmodel. Waar moeten de antwoorden vandaan komen?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Voert een model uit op je GPU. Niets verlaat deze computer.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Gebruikt het ChatGPT-abonnement waar je al voor betaalt (Go, Plus, Pro). Je meldt je zometeen aan in je browser.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio of vergelijkbaar, hier of op een computer die je beheert. Je voert het adres in de volgende stap in.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>ongeveer {0} om te downloaden</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Aanbevolen voor jou</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Beste kwaliteit zonder een krachtige GPU</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Automatisch op updates controleren:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Testversies opnemen:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Testversies van de AI-server verschijnen voordat een release voor iedereen klaar is en kunnen problemen bevatten. Laat dit uitgeschakeld behalve als je wilt helpen testen. Als je het later uitschakelt, behoud je de versie die je hebt totdat een reguliere release nieuwer is.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI Server Online</RWAI_Online>
     <RWAI_Busy>AI-server bezig</RWAI_Busy>
+    <RWAI_DownloadOf>van {0}</RWAI_DownloadOf>
     <RWAI_Error>AI Serverfout</RWAI_Error>
     <RWAI_Offline>AI-server offline</RWAI_Offline>
+    <RWAI_Paused>Gepauzeerd</RWAI_Paused>
     <RWAI_Install>Installeren</RWAI_Install>
     <RWAI_Start>Starten</RWAI_Start>
     <RWAI_Stop>Stop</RWAI_Stop>
+    <RWAI_Pause>Pauzeer</RWAI_Pause>
+    <RWAI_PauseTip>Stopt het verzenden van verzoeken naar {0}; er wordt niets verzonden totdat u op Start drukt.</RWAI_PauseTip>
     <RWAI_Restart>Opnieuw starten</RWAI_Restart>
     <RWAI_Update>Controleren op updates</RWAI_Update>
     <RWAI_ResetButton>Resetten</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Veel plezier met verhalen vertellen en moge je kolonie bloeien!</RWAI_Welcome>
     <RWAI_ProviderLocal>Deze computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Waar de AI-antwoorden vandaan komen. "Deze computer" draait een model dat RimWorldAI downloadt, en er verlaat niets je machine. "ChatGPT" stuurt de verzoeken naar OpenAI en gebruikt het ChatGPT-abonnement waar je al voor betaalt: je logt eenmalig in via je browser, en op chatgpt.com kun je zien wat deze mod heeft gebruikt, een limiet instellen of de verbinding verbreken. Verzoeken worden alleen verzonden wanneer er iets te beantwoorden valt, dus een rustige kolonie kost niets.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Een server die je beheert</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>de server die je draait</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Het adres van een modelserver die de OpenAI chat-API ondersteunt, zoals llama.cpp, Ollama of LM Studio, op deze computer of op een andere die je beheert. Voer het in als http://host:poort, voeg de sleutel toe als de server erom vraagt, en kies of typ het model. Controleren maakt verbinding met de server en geeft een overzicht van het aanbod.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken gaan naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken worden verstuurd naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
 
 Wat je computer verlaat:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de titel en beschrijving die het spel er zelf aan geeft.
-- Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en het humeur van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, inclusief de namen van andere betrokken kolonisten); en hun eerdere herinneringen.
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit ervan, en de eigen titel en beschrijving van de game ervoor.
+- Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en de stemming van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, mentale inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, inclusief de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
 
-Wat je computer nooit verlaat: je opslagbestanden, het overzicht van gebeurtenissen dat op deze computer wordt bewaard, voorwerp-ID's en alles van andere mods.
+Wat je computer nooit verlaat: je opslagbestanden, het archief van gebeurtenissen op deze computer, voorwerp-ID's en alles van andere mods.
 
-Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt.
+Herinneringen worden gesorteerd terwijl kolonisten slapen en kunst wordt beschreven wanneer je het opent, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt; Doorgaan staat dit toe.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Welke voorwaarden ook van toepassing zijn, het zijn die van de server waar je de mod naar verwijst. Als het een programma op deze computer is, gaat er niets verder dan dat programma; als het een eigen machine elders is, reizen de verzoeken via jouw netwerk daar naartoe.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt
     <RWAI_ProviderPlanChatGpt>ChatGPT-abonnement</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Gebruik je eigen {0} voor RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI kan de verzoeken naar {0} sturen in plaats van naar het model op je computer. Verzoeken tellen mee voor het abonnement waar je al voor betaalt; de mod rekent hier niets voor en ziet nooit je accountwachtwoord.
+    <RWAI_ProviderNoticeBody>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model op je computer. Verzoeken tellen mee voor het abonnement waar je al voor betaalt; de mod brengt hiervoor niets in rekening en ziet nooit het wachtwoord van je account.
 
 Wat verlaat je computer:
 - Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de eigen titel en beschrijving van het spel daarvoor.
-- Herinneringen van kolonisten: de naam, leeftijd, geslacht, eigenschappen en stemming van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
+- Herinneringen van bewoners: de naam, leeftijd, het geslacht, de eigenschappen en de gemoedstoestand van de bewoner; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken bewoners); en hun eerdere herinneringen.
 
-Wat nooit je computer verlaat: je opslagbestanden, het archief van gebeurtenissen op deze computer, voorwerp-ID's, je accountidentiteit en alles van andere mods.
+Wat nooit je computer verlaat: je opslagbestanden, het overzicht van gebeurtenissen op deze computer, voorwerp-ID's, je accountidentiteit en alles van andere mods.
 
-Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt, zonder elke keer een melding. Vink het vakje hieronder aan om dat toe te staan; laat het leeg en alleen kunstbeschrijvingen die je opent worden verzonden.
+Herinneringen worden gesorteerd terwijl bewoners slapen en kunst wordt beschreven wanneer je het opent, dus RimWorldAI stuurt zelfstandig verzoeken terwijl je speelt, zonder elke keer een bevestiging; 'Doorgaan' staat dit toe.
 
 {1}
 
 {2} kan deze voorwaarden wijzigen. Wanneer RimWorldAI zich aanpast aan een wijziging, wordt deze melding opnieuw weergegeven voordat je abonnement wordt gebruikt.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Laat RimWorldAI mijn plan gebruiken terwijl ik speel, zonder het elke keer te vragen</RWAI_ProviderNoticeConsent>
     <RWAI_ProviderTermsChatGpt>Aanmelden gebruikt de eigen pagina van OpenAI in je browser. Je gebruik valt onder de 'Sign in with ChatGPT Terms' en de ChatGPT-voorwaarden van OpenAI; het gebruik wordt weergegeven onder Instellingen &gt; Gebruik op chatgpt.com, waar je ook een limiet voor deze app kunt instellen of de verbinding kunt verbreken. RimWorldAI bewaart het aanmeldtoken alleen in de RWAI-map op deze computer.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI voert het Claude Code-programma uit dat je zelf hebt geïnstalleerd en waarbij je bent aangemeld; het leest of bewaart nooit je Claude-inloggegevens. Je gebruik valt onder de Consumer Terms en het Usage Policy van Anthropic. De voorwaarden van Anthropic stellen je in staat om je af te melden voor het trainen op je gesprekken in je Claude-instellingen. Elk verzoek is één beurt die telt voor de limieten van je abonnement, die /usage in Claude Code toont.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Doorgaan met ChatGPT</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, dus RimWorldAI stuurt
     <RWAI_ProviderLimited>Gebruikslimiet bereikt</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT neemt op dit moment geen verzoeken aan: {0}. Herinneringen moeten wachten en kunstbeschrijvingen blijven zoals ze zijn, totdat het weer werkt.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Aanmelden is niet voltooid: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Gebruik mijn plan terwijl ik speel:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Herinneringen van kolonisten worden gesorteerd terwijl ze slapen, waardoor er automatisch een verzoek wordt verzonden zonder dat je dit elke keer wordt gevraagd. Als dit is ingeschakeld, gebruiken die verzoeken je ChatGPT-abonnement terwijl je speelt. Als dit is uitgeschakeld, worden alleen de kunstbeschrijvingen verzonden die je opent, en wachten herinneringen totdat je terugschakelt naar het model op deze computer of dit inschakelt.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Dit zal proberen problemen op te lossen door de AI-bestanden te verwijderen en opnieuw te downloaden.</RWAI_Reset>
     <RWAI_ResetTitle>AI-runtime resetten?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetten</RWAI_ResetConfirm>

@@ -19,7 +19,7 @@ public class HttpDownloaderTests : IDisposable
         var handler = new FakeHttpHandler().Bytes(Url, payload);
         using var http = handler.CreateClient();
         var seen = new List<int>();
-        var progress = new DownloadProgress([1], seen.Add);
+        var progress = new DownloadProgress([1], p => seen.Add(p.Percent));
 
         await new HttpDownloader(http).DownloadFileAsync(Url, Destination, progress: progress, token: CancellationToken.None);
 

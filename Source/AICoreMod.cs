@@ -2,6 +2,7 @@ using AICore.Ledger;
 using AICore.Perception;
 using AICore.Profiles;
 using HarmonyLib;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -56,11 +57,23 @@ public class AICoreMod : Mod, ISettingsCardProvider
             () => install.ServerVersion,
             () => settings.ProviderChoice);
         Server = server;
-        var runtime = new RuntimeSupervisor(install, server, status => ("RWAI_" + status).Translate(), () => "RWAI_SignInNeeded".Translate());
-        server.ProviderChanged = status => runtime.SignInNeeded(status.NeedsLogin);
+        var runtime = new RuntimeSupervisor(install, server, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
+        var chatGpt = new ChatGptAccount(() => server.Transport);
+        var customServer = new CustomServerSetup(() => server.Transport);
+        server.ProviderChanged = status =>
+        {
+            runtime.SignInNeeded(status.NeedsLogin);
+            chatGpt.Observe(status);
+            customServer.Observe(status);
+        };
+        server.AccountsReported = accounts =>
+        {
+            chatGpt.Observe(accounts);
+            customServer.Observe(accounts);
+        };
         Runtime = runtime;
-        ChatGptAccount = new ChatGptAccount(() => server.Transport);
-        CustomServerSetup = new CustomServerSetup(() => server.Transport);
+        ChatGptAccount = chatGpt;
+        CustomServerSetup = customServer;
         commands = new RuntimeCommands(Settings, runtime, layout);
 
         // The native SQLite is loaded once here, before any game can attach a ledger session.
@@ -68,11 +81,10 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
         Ledger = ledger;
         var events = new EventFeed(() => ledger.Session, () => Settings?.RecordEvents ?? true);
-        // Memories are sorted on their own while the player plays: on a paid plan only once the player allowed
-        // that in the notice (ProviderNotice.AsksForBackgroundUse); otherwise the lull waits as it does offline.
+        // Memories are sorted on their own while the player plays whenever the server is Online, which on a hosted
+        // provider means signed in and ready; the notice's Continue covers that use.
         var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
-            () => runtime.Snapshot.Status == ServerStatus.Online
-                && (settings.Provider == ModelProvider.Local || !ProviderNotice.AsksForBackgroundUse(settings.Provider) || settings.AllowBackgroundProviderUse),
+            () => runtime.Snapshot.Status == ServerStatus.Online,
             () => Settings?.RecordEvents ?? true, Client);
         events.Written = consolidator.Perceived;
         Events = events;
@@ -101,8 +113,18 @@ public class AICoreMod : Mod, ISettingsCardProvider
     // Core's own card on the shelf, found by the same scan as every other provider's.
     public SettingsCard SettingsCard => runtimeCard ??= RuntimeCardPage.Card(Content, Settings!, Runtime!, install, commands);
 
-    public override void DoSettingsWindowContents(Rect inRect) =>
-        (settingsPage ??= new SettingsPage(Settings!, Runtime!, commands, LoadedModManager.ModHandles.OfType<ISettingsCardProvider>)).Draw(inRect);
+    public override void DoSettingsWindowContents(Rect inRect) => Page.Draw(inRect);
+
+    private SettingsPage Page => settingsPage ??= new SettingsPage(Settings!, Runtime!, commands, LoadedModManager.ModHandles.OfType<ISettingsCardProvider>);
+
+    // Opens the mod's settings with the Runtime card's page in front: the welcome sends a player who runs their
+    // own server here, where the address field and Check are.
+    public static void OpenRuntimeCard()
+    {
+        if (Instance is not { } mod) return;
+        mod.Page.OpenRuntimeCard();
+        Find.WindowStack.Add(new Dialog_ModSettings(mod));
+    }
 
     // Called by the hosting dialog as it closes.
     public override void WriteSettings()

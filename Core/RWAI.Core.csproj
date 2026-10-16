@@ -91,6 +91,7 @@
         <Compile Include="DownloadProgress.cs" />
         <Compile Include="GitHubReleases.cs" />
         <Compile Include="HttpDownloader.cs" />
+        <Compile Include="InstalledManifest.cs" />
         <Compile Include="JobClient.cs" />
         <Compile Include="JobMonitor.cs" />
         <Compile Include="Jobs.cs" />
@@ -121,8 +122,8 @@
         <Compile Include="Profiles\CleanPawn.cs" />
         <Compile Include="Profiles\ColonySeed.cs" />
         <Compile Include="Profiles\GameTime.cs" />
-        <Compile Include="Profiles\PawnDigest.cs" />
         <Compile Include="Profiles\MemoryVoice.cs" />
+        <Compile Include="Profiles\PawnDigest.cs" />
         <Compile Include="Profiles\PawnDraft.cs" />
         <Compile Include="Profiles\Persona.cs" />
         <Compile Include="Profiles\ProfileClean.cs" />

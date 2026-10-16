@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Witamy w RimWorldAI!
-
-Pobrałeś moda, teraz uruchommy AI! Kliknięcie "Kontynuuj" pobierze w tle niezbędne pliki AI. Może to chwilę potrwać, ponieważ AI, w zależności od wybranego rozmiaru, ma od 2 do 8 GB - dziękujemy za cierpliwość!
-
-Po skonfigurowaniu, RimWorldAI może działać całkowicie offline. Jeśli wyłączysz automatyczne aktualizacje, nie będzie potrzebne połączenie z internetem, zachowując Twoje interakcje z AI tak prywatnymi jak tajemnice Twojej kolonii!
-
-Wolisz sprawdzać aktualizacje samodzielnie? Wystarczy przejść do ustawień, aby ręcznie sprawdzić, kiedy tylko chcesz.
-
-Włącz automatyczne aktualizacje, aby bez wysiłku utrzymać swoje AI w doskonałym stanie, zapewniając zawsze najlepsze i najnowsze funkcje.
-
-Szczęśliwego tworzenia opowieści i niech Twoja kolonia prosperuje!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>Mod RimWorldAI pisze opisy dzieł sztuki i wspomnienia kolonistów za pomocą modelu językowego. Skąd powinny pochodzić jego odpowiedzi?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Uruchamia model na Twojej karcie graficznej. Nic nie opuszcza tego komputera.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Używa planu ChatGPT, za który już płacisz (Go, Plus, Pro). W następnym kroku zalogujesz się w swojej przeglądarce.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio lub podobny, tutaj lub na kontrolowanym przez Ciebie komputerze. W następnym kroku wprowadzisz jego adres.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>około {0} do pobrania</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Polecane dla Ciebie</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Najlepsza jakość bez mocnej karty graficznej</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Automatycznie sprawdzaj aktualizacje:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Uwzględnij wersje testowe:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Wersje testowe serwera SI ukazują się, zanim wydanie będzie gotowe dla wszystkich, i mogą stwarzać problemy. Pozostaw tę opcję wyłączoną, chyba że chcesz pomóc w testach. Jej późniejsze wyłączenie zachowuje posiadaną wersję do momentu, gdy zwykłe wydanie będzie nowsze.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Szczęśliwego tworzenia opowieści i niech Twoja kolonia prosperuje!</RWAI_Welc
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Serwer AI online</RWAI_Online>
     <RWAI_Busy>Serwer AI zajęty</RWAI_Busy>
+    <RWAI_DownloadOf>z {0}</RWAI_DownloadOf>
     <RWAI_Error>Błąd serwera AI</RWAI_Error>
     <RWAI_Offline>Serwer AI jest offline.</RWAI_Offline>
+    <RWAI_Paused>Wstrzymano</RWAI_Paused>
     <RWAI_Install>Zainstaluj</RWAI_Install>
     <RWAI_Start>Start</RWAI_Start>
     <RWAI_Stop>Zatrzymaj</RWAI_Stop>
+    <RWAI_Pause>Pauza</RWAI_Pause>
+    <RWAI_PauseTip>Zatrzymuje wysyłanie żądań do {0}; nic nie zostanie wysłane, dopóki nie naciśniesz przycisku Start.</RWAI_PauseTip>
     <RWAI_Restart>Uruchom ponownie</RWAI_Restart>
     <RWAI_Update>Sprawdź aktualizacje</RWAI_Update>
     <RWAI_ResetButton>Zresetuj</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Szczęśliwego tworzenia opowieści i niech Twoja kolonia prosperuje!</RWAI_Welc
     <RWAI_ProviderLocal>Ten komputer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Skąd pochodzą odpowiedzi SI. „Ten komputer” uruchamia model pobrany przez RimWorldAI i nic nie opuszcza Twojego urządzenia. „ChatGPT” wysyła zapytania do OpenAI i korzysta z planu ChatGPT, za który już płacisz: logujesz się raz w przeglądarce, a na chatgpt.com możesz zobaczyć, z czego korzystał ten mod, ustawić dla niego limit lub go odłączyć. Zapytania są wysyłane tylko wtedy, gdy jest na co odpowiedzieć, więc spokojna kolonia nic nie kosztuje.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Serwer, który prowadzisz</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>serwer, który prowadzisz</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>serwer</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Adres serwera modelu obsługującego API czatu OpenAI (takiego jak llama.cpp, Ollama lub LM Studio), znajdującego się na tym komputerze lub innym, którym zarządzasz. Wprowadź go w formacie http://host:port, dodaj klucz, jeśli serwer go wymaga, oraz wybierz lub wpisz model. Przycisk Sprawdź łączy się z serwerem i wyświetla jego ofertę.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI może wysyłać swoje zapytania do {0} zamiast do pobieranego modelu. Zapytania trafiają pod wprowadzony adres; osoba prowadząca ten serwer będzie miała do nich dostęp. Mod przechowuje ten adres i klucz wyłącznie na tym komputerze.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI może wysyłać swoje żądania do {0} zamiast do pobranego modelu. Żądania trafiają pod wprowadzony adres; osoba zarządzająca tym serwerem ma do nich dostęp. Modyfikacja zapisuje adres oraz klucz wyłącznie na tym komputerze.
 
 Co opuszcza Twój komputer:
-- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, a także tytuł i opis z samej gry.
-- Wspomnienia kolonisów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); oraz ich wcześniejsze wspomnienia.
+- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, a także grający tytuł i opis z samej gry.
+- Wspomnienia kolonialistów: imię, wiek, płeć, cechy i nastrój kolonialisty; wydarzenia, które przeżyli (listy i wiadomości, zgony, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy oraz silne przemyślenia, wraz z imionami innych zaangażowanych kolonialistów); a także ich wcześniejsze wspomnienia.
 
-Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, rejestr wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów i cokolwiek pochodzące z innych modów.
+Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisu, zapis wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów ani cokolwiek z innych modyfikacji.
 
-Wspomnienia są sortowane, gdy koloniści śpią, więc RimWorldAI wysyła zapytania automatycznie podczas Twojej gry.
+Wspomnienia są sortowane, gdy koloniści śpią, a dzieła sztuki są opisywane po ich otwarciu, więc RimWorldAI wysyła żądania samodzielnie podczas gry; przycisk Kontynuuj na to pozwala.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Zastosowanie mają takie warunki, jakie obowiązują na serwerze, na który wskazuje mod. Jeśli jest to program na tym komputerze, nic nie wychodzi poza ten program; jeśli jest to Twój serwer w innej lokalizacji, żądania przesyłane są tam przez Twoją sieć.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ Wspomnienia są sortowane, gdy koloniści śpią, więc RimWorldAI wysyła zapyt
     <RWAI_ProviderPlanChatGpt>Plan ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Plan Claudii</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Użyj własnego {0} dla RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI może wysyłać swoje zapytania do {0} zamiast do modelu na Twoim komputerze. Zapytania są wliczane do planu, za który już płacisz; modyfikator nie pobiera za to żadnych opłat i nigdy nie widzi hasła do Twojego konta.
+    <RWAI_ProviderNoticeBody>Mod RimWorldAI może wysyłać swoje żądania do serwisu {0} zamiast do modelu na Twoim komputerze. Żądania te wliczają się do planu, za który już płacisz; mod nie pobiera za to żadnych opłat i nigdy nie ma dostępu do hasła Twojego konta.
 
 Co opuszcza Twój komputer:
-- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, a także tytuł i opis z samej gry.
-- Wspomnienia kolonialistów: imię, wiek, płeć, cechy i nastroje kolonisty; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); oraz ich wcześniejsze wspomnienia.
+- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, a także zawarte w grze tytuł i opis przedmiotu.
+- Wspomnienia kolonialistów: imię, wiek, płeć, cechy i nastrój kolonisty; wydarzenia, których przeżył (listy i wiadomości, zgony, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy oraz silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); a także ich wcześniejsze wspomnienia.
 
-Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisu, rejestr wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów, tożsamość Twojego konta ani cokolwiek z innych modów.
+Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisu, rejestr wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów, dane identyfikacyjne Twojego konta oraz cokolwiek pochodzącego z innych modów.
 
-Wspomnienia są sortowane podczas snu kolonistów, więc RimWorldAI wysyła zapytania samodzielnie podczas gry, bez wyświetlania monitu za każdym razem. Zaznacz poniższe pole, aby na to zezwolić; jeśli pozostawisz je odznaczone, wysyłane będą tylko otwierane przez Ciebie opisy dzieł sztuki.
+Wspomnienia są porządkowane podczas snu kolonistów, a dzieła sztuki opisywane przy ich otwarciu, dlatego RimWorldAI wysyła żądania samodzielnie podczas gry, bez wyświetlania monitu za każdym razem; opcja Kontynuuj na to zezwala.
 
 {1}
 
 {2} może zmienić te warunki. Gdy RimWorldAI dostosuje się do zmiany, ponownie wyświetli to powiadomienie przed użyciem Twojego planu.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Pozwól RimWorldAI korzystać z mojego planu podczas gry, bez pytania za każdym razem</RWAI_ProviderNoticeConsent>
     <RWAI_ProviderTermsChatGpt>Logowanie odbywa się za pomocą własnej strony OpenAI w Twojej przeglądarce. Korzystanie z usługi podlega Warunkom logowania przez ChatGPT oraz Warunkom korzystania z usługi ChatGPT wydanym przez OpenAI; Zużycie jest widoczne w sekcji Ustawienia &gt; Zużycie na stronie chatgpt.com, gdzie możesz również ustawić limit dla tej aplikacji lub ją odłączyć. Mod RimWorldAI przechowuje token logowania wyłącznie w folderze RWAI na tym komputerze.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI uruchamia program Claude Code, który został zainstalowany i do którego zalogowano się samodzielnie; nigdy nie odczytuje ani nie przechowuje Twoich danych logowania Claude. Korzystanie z usługi podlega Warunkom Konsumenckim i Zasadom Użytkowania firmy Anthropic. Warunki Anthropic pozwalają na rezygnację z trenowania modeli na Twoich rozmowach w ustawieniach Claude. Każde zapytanie stanowi jedną turę w ramach limitów Twojego planu, które można sprawdzić za pomocą polecenia /usage w Claude Code.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Kontynuuj z ChatGPT</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Wspomnienia są sortowane podczas snu kolonistów, więc RimWorldAI wysyła zapy
     <RWAI_ProviderLimited>Osiągnięto limit użycia</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT nie przyjmuje teraz próśb: {0}. Wspomnienia czekają, a opisy grafiki pozostają bez zmian, dopóki tego nie zrobi.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Logowanie nie zostało zakończone: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Używaj mojego planu podczas mojej gry:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Wspomnienia kolonistów są sortowane podczas ich snu, co wysyła zapytanie automatycznie, bez pytania Cię za każdym razem. Gdy ta opcja jest włączona, te zapytania zużywają Twój plan ChatGPT podczas gry. Wyłączenie jej sprawia, że wysyłane są tylko otwierane przez Ciebie opisy dzieł sztuki, a wspomnienia czekają, aż przełączysz się z powrotem na model na tym komputerze lub włączysz tę opcję.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Spróbuje to naprawić problemy poprzez usunięcie i ponowne pobranie plików AI.</RWAI_Reset>
     <RWAI_ResetTitle>Zresetować środowisko uruchomieniowe SI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Zresetuj</RWAI_ResetConfirm>

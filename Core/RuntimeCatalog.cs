@@ -93,6 +93,15 @@ public static class RuntimeCatalog
         return useChineseDomains ? model with { Hub = ModelHub.ModelScope } : model;
     }
 
+    // What an install downloads as the catalog estimates it: the runtime files every provider needs (python,
+    // llamafile, the server), plus the tier's model for this computer (none for a hosted provider). The welcome
+    // quotes these as rounded estimates before the player consents to any download; the sizes that count
+    // afterwards are the servers' (installed.json), never these.
+    public static long RuntimeFilesBytes => PythonExpectedBytes + Llamafile.ExpectedBytes + Server.ExpectedBytes;
+
+    public static long DownloadBytes(ModelSize? size) =>
+        RuntimeFilesBytes + (size is { } tier ? SelectModel(tier, useChineseDomains: false).ExpectedBytes : 0L);
+
     // The file the server loads for a tier. CUSTOM returns null: the server then takes the largest .gguf
     // under models/, which is whatever the player dropped in.
     public static string? ModelFileFor(ModelSize size) =>

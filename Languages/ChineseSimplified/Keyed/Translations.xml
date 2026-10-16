@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>欢迎使用RimWorldAI！
-
-你已经下载了这个模组，现在让我们启动AI吧！点击“继续”将会在后台下载必要的AI文件。这可能会花费一些时间，因为AI的文件大小取决于你选择的版本，约2到8 GB - 感谢你的耐心等待！
-
-设置完毕后，RimWorldAI可以完全离线运行。如果你禁用自动更新，就不需要连接互联网，这样可以让你的AI互动像你的殖民地秘密一样私密！
-
-喜欢按自己的时间检查更新？只需前往设置，随时手动检查。
-
-启用自动更新，可轻松保持你的AI处于最佳状态，确保你始终拥有最新最好的功能。
-
-祝你讲故事愉快，愿你的殖民地繁荣昌盛！</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI 使用语言模型撰写艺术描述和殖民者的记忆。它的回答应该来自哪里？</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>在你的 GPU 上运行模型。没有数据会离开这台电脑。</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>使用您已付费的 ChatGPT 订阅计划（Go、Plus、Pro）。接下来您需要在浏览器中进行登录。</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp、Ollama、LM Studio 或类似软件，运行在本地或您控制的计算机上。接下来您将输入其地址。</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>下载大约还需 {0}</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>为你推荐</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>无需强劲 GPU 即可获得的最佳画质</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>自动检查更新:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>包含测试版本：</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>AI 服务器的测试版本会在面向所有人正式发布前推出，可能存在一些问题。除非你想协助测试，否则请保持关闭状态。稍后关闭此选项将保留你当前拥有的版本，直到常规发布版本更新为止。</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@
     <RWAI_AccountServer>{0}，{1}</RWAI_AccountServer>
     <RWAI_Online>AI 服务器在线</RWAI_Online>
     <RWAI_Busy>AI服务器繁忙</RWAI_Busy>
+    <RWAI_DownloadOf>共 {0} 个</RWAI_DownloadOf>
     <RWAI_Error>AI服务器错误</RWAI_Error>
     <RWAI_Offline>AI服务器离线</RWAI_Offline>
+    <RWAI_Paused>已暂停</RWAI_Paused>
     <RWAI_Install>安装</RWAI_Install>
     <RWAI_Start>开始</RWAI_Start>
     <RWAI_Stop>停止</RWAI_Stop>
+    <RWAI_Pause>暂停</RWAI_Pause>
+    <RWAI_PauseTip>停止向 {0} 发送请求；在你按下“开始”之前不会发送任何内容。</RWAI_PauseTip>
     <RWAI_Restart>重新开始</RWAI_Restart>
     <RWAI_Update>检查更新</RWAI_Update>
     <RWAI_ResetButton>重置</RWAI_ResetButton>
@@ -71,17 +71,18 @@
     <RWAI_ProviderLocal>这台电脑</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>AI 回答的来源。“这台电脑”运行的是 RimWorldAI 下载的模型，且没有任何数据会离开你的机器。“ChatGPT”则会将请求发送给 OpenAI，并使用你已付费的 ChatGPT 订阅：只需在浏览器中登录一次即可，你可以在 chatgpt.com 上查看此模组的使用记录、设置额度限制或断开连接。只有在需要回答时才会发送请求，因此平静的殖民地不会产生任何消耗。</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>你运行的服务器</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>你运行的服务器</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>服务器</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>支持 OpenAI 对话 API 的模型服务器地址（例如 llama.cpp、Ollama 或 LM Studio），可以位于本机或您控制的其他计算机上。请输入格式为 http://host:port 的地址，如果服务器需要密钥请附上密钥，然后选择或输入模型。点击“检查”将连接服务器并列出其可用的模型。</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI 可以将其请求发送至 {0}，而非其下载的模型。请求将发送至你输入的地址；运行该服务器的人均可查看这些请求。本 Mod 仅在此电脑上存储该地址和密钥。
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI 可以将其请求发送至 {0}，而非其下载的模型。请求将发送至您输入的地址；运行该服务器的人员将能看到这些内容。本模组仅在本机上存储该地址和密钥。
 
-离开你电脑的数据包括：
-- 艺术品描述：物品类型、材质与品质，以及游戏原本的名称和描述。
-- 殖民者记忆：殖民者的姓名、年龄、性别、特质与情绪；他们经历过的事件（信件与消息、死亡、受伤、精神崩溃、袭击及其他事件、故事、对话和强烈想法，包含涉及的其他殖民者姓名）；以及他们早期的记忆。
+离开您电脑的信息：
+- 艺术品描述：物品类型、材质和品质，以及游戏自带的标题与描述。
+- 殖民者记忆：殖民者的姓名、年龄、性别、特质与情绪；他们经历过的事件（信件和消息、死亡、受伤、精神崩溃、袭击及其他事件、传说、对话与强烈想法，包括涉及的其他殖民者姓名）；以及他们先前的记忆。
 
-绝不离开你电脑的数据包括：你的存档文件、在此电脑上保存的事件记录、物品 ID，以及来自其他 Mod 的任何内容。
+绝不离开您电脑的信息：您的存档文件、本机保留的事件记录、物品 ID 以及其他模组的任何内容。
 
-记忆会在殖民者睡觉时进行整理，因此 RimWorldAI 会在你游玩时自行发送请求。
+记忆会在殖民者睡觉时进行整理，艺术品描述则会在您打开它时生成，因此 RimWorldAI 会在您游玩时自行发送请求；点击“继续”即表示允许此行为。
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>适用于本模组的条款取决于您所指向的服务器。如果该服务器是本计算机上的程序，则数据不会超出该程序的范围；如果它是您位于别处的机器，则请求将通过您的网络传输到那里。</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@
     <RWAI_ProviderPlanChatGpt>ChatGPT 计划</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>克劳德计划</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>使用你自己的 {0}（用于 RimWorldAI）</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI 可以将请求发送至 {0}，而非您电脑上的模型。请求次数将计入您已付费的套餐中；此 Mod 不对此收取任何费用，且绝不会获取您的账户密码。
+    <RWAI_ProviderNoticeBody>RimWorldAI 可以将请求发送至 {0}，而非您电脑上的模型。请求次数将计入您已付费的订阅计划中；本 Mod 对此不收取任何费用，且绝不会获取您的账号密码。
 
-离开您电脑的数据：
-- 艺术品描述：物品类型、材质与品质，以及游戏自带的标题和描述。
-- 殖民者记忆：殖民者的姓名、年龄、性别、特质与情绪；他们经历过的事件（信件与消息、死亡、受伤、精神崩溃、袭击及其他事件、传说、对话和强烈想法，包含涉及的其他殖民者姓名）；以及他们早期的记忆。
+发送离开您电脑的数据包含：
+- 艺术品描述：物品类型、材质与品质，以及游戏原本生成的标题和描述。
+- 殖民者记忆：殖民者的姓名、年龄、性别、特质与情绪；他们经历过的事件（信件与消息、死亡、受伤、精神崩溃、袭击及其他事件、传说、对话和强烈想法，包含涉及的其他殖民者姓名）；以及他们先前的记忆。
 
-绝不离开您电脑的数据：您的存档文件、本机保存的事件记录、物品 ID、您的账户身份，以及来自其他 Mod 的任何内容。
+绝不会发送离开您电脑的数据包含：您的存档文件、本电脑上保留的事件记录、物品 ID、您的账号身份，以及来自其他 Mod 的任何内容。
 
-记忆会在殖民者睡觉时进行整理，因此 RimWorldAI 会在您游玩时自动发送请求，无需每次都提示。勾选下方选框即表示允许该行为；若取消勾选，则仅发送您打开的艺术品描述。
+殖民者睡眠时会整理记忆，您打开艺术品时会生成描述，因此 RimWorldAI 会在您游玩时自动发送请求，无需每次都进行提示；点击“继续”即表示允许此行为。
 
 {1}
 
-{2} 可能会更改这些条款。当 RimWorldAI 适应新的更改时，在使用您的套餐之前会再次显示此通知。</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>在我游玩时让 RimWorldAI 直接使用我的计划，无需每次询问</RWAI_ProviderNoticeConsent>
+{2} 可能会变更这些条款。当 RimWorldAI 适应新的变更时，会在再次使用您的订阅计划前重新显示此通知。</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>登录将在浏览器中转至 OpenAI 的官方页面。您的使用受 OpenAI 的“通过 ChatGPT 登录条款”及 ChatGPT 条款约束；使用情况将显示在 chatgpt.com 的“设置 &gt; 使用量”下，您也可以在该处为本应用设置额度上限或断开连接。RimWorldAI 仅将登录令牌保存在此电脑的 RWAI 文件夹中。</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的是您自行安装并登录的 Claude Code 程序；它绝不会读取或存储您的 Claude 凭据。您的使用受 Anthropic 的《消费者条款》和《使用政策》约束。Anthropic 的条款允许您在 Claude 设置中选择不将您的对话用于模型训练。每次请求都会占用您套餐配额中的一次对话次数，您可以在 Claude Code 中输入 /usage 查看额度。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 继续</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@
     <RWAI_ProviderLimited>已达到使用限制</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT 目前无法处理请求：{0}。记忆和艺术描述将保持原样，直到它恢复响应。</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>登录未完成：{0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>在我游玩时使用我的计划：</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>殖民者的记忆会在他们睡觉时进行整理，这会自动发送请求，而无需每次都询问你。开启此选项后，这些请求会在你游玩时使用你的 ChatGPT 订阅计划。关闭此选项后，仅会发送你打开的艺术作品描述，且记忆整理将暂停，直到你切换回此电脑上的模型或重新开启此选项。</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>这将尝试通过删除并重新下载AI文件来解决问题。</RWAI_Reset>
     <RWAI_ResetTitle>重置 AI 运行时？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>重置</RWAI_ResetConfirm>

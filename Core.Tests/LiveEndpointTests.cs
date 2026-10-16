@@ -41,7 +41,7 @@ public class LiveEndpointTests
         {
             var path = Path.Combine(dir, RuntimeCatalog.PythonFileName);
             var seen = new List<int>();
-            await new HttpDownloader(http).DownloadFileAsync(RuntimeCatalog.PythonUrl, path, progress: new DownloadProgress([RuntimeCatalog.PythonExpectedBytes], seen.Add), token: CancellationToken.None);
+            await new HttpDownloader(http).DownloadFileAsync(RuntimeCatalog.PythonUrl, path, progress: new DownloadProgress([RuntimeCatalog.PythonExpectedBytes], p => seen.Add(p.Percent)), token: CancellationToken.None);
             RuntimeInstaller.EnsureExecutable(path);
 
             Assert.True(new FileInfo(path).Length > 1_000_000);

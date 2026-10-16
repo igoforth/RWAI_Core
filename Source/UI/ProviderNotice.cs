@@ -4,23 +4,20 @@ using Verse;
 namespace AICore;
 
 // What the player reads before a hosted provider is used: what leaves the computer, whose terms apply, that the
-// plan is their own and the mod charges nothing, and the one choice they make here, whether memories may be
-// sorted on their own while they play. Shown once per notice version; a newer version shows again.
+// plan is their own and the mod charges nothing, and that requests go out on their own while they play, which
+// Continue allows. Shown once per notice version; a newer version shows again.
 public sealed class ProviderNotice : Notice
 {
     public const int Version = 1;
 
     private readonly AICoreSettings settings;
     private readonly Action onContinue;
-    private bool allowBackground;
 
     public ProviderNotice(ModelProvider provider, AICoreSettings settings, Action onContinue)
     {
         ArgumentNullException.ThrowIfNull(settings);
         this.settings = settings;
         this.onContinue = onContinue;
-        this.provider = provider;
-        allowBackground = settings.AllowBackgroundProviderUse;
         var name = ProviderName(provider);
         Title = "RWAI_ProviderNoticeTitle".Translate(PlanName(provider));
         Body = (provider == ModelProvider.CustomServer ? "RWAI_ProviderNoticeBodyCustom" : "RWAI_ProviderNoticeBody").Translate(name, TermsFor(provider), name);
@@ -31,15 +28,9 @@ public sealed class ProviderNotice : Notice
         ];
     }
 
-    private readonly ModelProvider provider;
-
-    // The background-use choice is about a paid plan; a server the player runs themselves needs none.
-    public static bool AsksForBackgroundUse(ModelProvider provider) => provider != ModelProvider.CustomServer;
-
-    public override Vector2 InitialSize => new(640f, 620f);
+    public override Vector2 InitialSize => new(640f, 600f);
     protected override string? Title { get; }
     protected override string Body { get; }
-    protected override float ExtraContentHeight => AsksForBackgroundUse(provider) ? 32f : 0f;
     protected override IReadOnlyList<NoticeButton> Buttons { get; }
     protected override NoticeButton? CancelButton => Buttons[^1];
 
@@ -60,6 +51,10 @@ public sealed class ProviderNotice : Notice
         ModelProvider.CustomServer => "RWAI_ProviderCustom".Translate(),
         _ => "RWAI_ProviderLocal".Translate(),
     };
+
+    // The provider as the object of a sentence ("requests to ...").
+    public static string ProviderNameInSentence(ModelProvider provider) =>
+        provider == ModelProvider.CustomServer ? "RWAI_ProviderCustomInSentence".Translate() : ProviderName(provider);
 
     // What the player pays for or runs, as the title names it.
     public static string PlanName(ModelProvider provider) => provider switch
@@ -82,12 +77,8 @@ public sealed class ProviderNotice : Notice
         _ => "",
     };
 
-    protected override void DoExtraContents(Rect rect) =>
-        Widgets.CheckboxLabeled(rect, "RWAI_ProviderNoticeConsent".Translate(), ref allowBackground);
-
     private void Accept()
     {
-        if (AsksForBackgroundUse(provider)) settings.AllowBackgroundProviderUse = allowBackground;
         settings.AcceptedProviderNotice = Version;
         settings.Write();
         onContinue();

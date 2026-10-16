@@ -15,10 +15,33 @@ public enum RuntimeAction
 }
 
 // Which actions the status bar offers for a runtime state: at most two buttons, the first of them
-// greyed while a stop is in flight, and the rest behind the overflow menu.
+// greyed while a stop is in flight, and the rest behind the overflow menu; and the words for them, which
+// follow the provider: stopping the server on a hosted provider pauses the sending of requests, so the
+// button reads Pause, with a tooltip, and the resting state reads Paused.
 public sealed record RuntimeActions(RuntimeAction? Primary, bool PrimaryActive, RuntimeAction? Secondary, IReadOnlyList<RuntimeAction> Overflow)
 {
     public int ButtonCount => (Primary is null ? 0 : 1) + (Secondary is null ? 0 : 1);
+
+    // The translation key for an action's label.
+    public static string LabelKey(RuntimeAction action, ModelProvider provider) => action switch
+    {
+        RuntimeAction.Install => "RWAI_Install",
+        RuntimeAction.Start => "RWAI_Start",
+        RuntimeAction.Stop => provider == ModelProvider.Local ? "RWAI_Stop" : "RWAI_Pause",
+        RuntimeAction.Restart => "RWAI_Restart",
+        RuntimeAction.Update => "RWAI_Update",
+        RuntimeAction.Reset => "RWAI_ResetButton",
+        RuntimeAction.OpenLogFolder => "RWAI_OpenLogFolder",
+        _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
+    };
+
+    // The translation key for an action's tooltip (its {0} is the provider's name), or null when it needs none.
+    public static string? TooltipKey(RuntimeAction action, ModelProvider provider) =>
+        action == RuntimeAction.Stop && provider != ModelProvider.Local ? "RWAI_PauseTip" : null;
+
+    // The translation key for the chip's and the status bar's text in a state.
+    public static string StatusKey(ServerStatus status, ModelProvider provider) =>
+        status == ServerStatus.Offline && provider != ModelProvider.Local ? "RWAI_Paused" : "RWAI_" + status;
 
     public static RuntimeActions For(RuntimeState state, bool installed) => state switch
     {
@@ -36,17 +59,10 @@ public sealed record RuntimeActions(RuntimeAction? Primary, bool PrimaryActive, 
 // instance, so a button and its menu entry behave the same wherever they are pressed.
 public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeLayout layout)
 {
-    public static string Label(RuntimeAction action) => action switch
-    {
-        RuntimeAction.Install => "RWAI_Install".Translate(),
-        RuntimeAction.Start => "RWAI_Start".Translate(),
-        RuntimeAction.Stop => "RWAI_Stop".Translate(),
-        RuntimeAction.Restart => "RWAI_Restart".Translate(),
-        RuntimeAction.Update => "RWAI_Update".Translate(),
-        RuntimeAction.Reset => "RWAI_ResetButton".Translate(),
-        RuntimeAction.OpenLogFolder => "RWAI_OpenLogFolder".Translate(),
-        _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
-    };
+    public string Label(RuntimeAction action) => RuntimeActions.LabelKey(action, settings.Provider).Translate();
+
+    public string? Tooltip(RuntimeAction action) =>
+        RuntimeActions.TooltipKey(action, settings.Provider) is { } key ? key.Translate(ProviderNotice.ProviderNameInSentence(settings.Provider)) : null;
 
     public void Run(RuntimeAction action)
     {
@@ -86,7 +102,8 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
             runtime.Enable(size, checkForUpdates: false);
     }
 
-    // A new provider or model takes effect the same way; the server is launched for it, so a running one restarts.
+    // A new provider or model takes effect the same way; the server is launched for it, so a running one restarts,
+    // and one at rest publishes its state again so its text follows the provider (Paused or Offline).
     public void ChangeProvider(ModelProvider provider, string model)
     {
         var changed = settings.Provider != provider || !string.Equals(settings.ProviderModel, model, StringComparison.Ordinal);
@@ -95,6 +112,7 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
         settings.Write();
         runtime.ForgetInstalled();
         if (!changed) return;
+        runtime.RefreshSnapshot();
         if (settings.Enabled && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted))
         {
             runtime.Disable();

@@ -23,10 +23,12 @@ public enum RuntimeState
     Faulted,
 }
 
-// What the UI shows: the state, the icon it maps to, its translated text, and whether that text carries
-// a download percentage (the chip is wider then). Published as one object so a reader never sees a torn pair.
-// Text is produced on first read: the first snapshot exists before the game has an active language.
-public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Status, Func<string> TextFactory, bool ShowsProgress)
+// What the UI shows: the state, the icon it maps to, its translated text, whether that text carries a download
+// percentage (the chip is wider then), and while Installing the download's total in bytes once every file's
+// server has reported its size (the status bar adds it after the text; the chip keeps the short form).
+// Published as one object so a reader never sees a torn pair. Text is produced on first read: the first
+// snapshot exists before the game has an active language.
+public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Status, Func<string> TextFactory, bool ShowsProgress, long? TotalBytes = null)
 {
     private string? text;
 
@@ -41,14 +43,14 @@ public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Statu
     };
 
     // signInText, when given, replaces the Starting text: the server is up but its provider waits for the player's sign-in.
-    public static ServerStatusSnapshot From(RuntimeState state, int percent, Func<ServerStatus, string> statusText, Func<string>? signInText = null)
+    public static ServerStatusSnapshot From(RuntimeState state, int percent, Func<ServerStatus, string> statusText, Func<string>? signInText = null, long? totalBytes = null)
     {
         ArgumentNullException.ThrowIfNull(statusText);
         var status = StatusOf(state);
         var showsProgress = state == RuntimeState.Installing;
         if (signInText is not null && state == RuntimeState.Starting)
             return new ServerStatusSnapshot(state, status, signInText, false);
-        return new ServerStatusSnapshot(state, status, () => showsProgress ? $"{statusText(status)} {percent}%" : statusText(status), showsProgress);
+        return new ServerStatusSnapshot(state, status, () => showsProgress ? $"{statusText(status)} {percent}%" : statusText(status), showsProgress, showsProgress ? totalBytes : null);
     }
 }
 
@@ -58,7 +60,7 @@ public interface IRuntimeInstall
 {
     bool IsComplete(ModelSize size);
     Task<bool> UpdateAvailableAsync(CancellationToken token);
-    Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token);
+    Task InstallAsync(ModelSize size, Action<InstallProgress> onProgress, CancellationToken token);
     void Delete();
 }
 
@@ -120,6 +122,16 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
     public void ForgetInstalled()
     {
         lock (_gate) _installed = null;
+    }
+
+    // Publishes a resting state again, for a settings change (the provider) that alters its words: the snapshot's
+    // text is made once, so readers need a fresh one. A run in progress is restarted by such a change instead.
+    public void RefreshSnapshot()
+    {
+        lock (_gate)
+        {
+            if (_snapshot.State is RuntimeState.Disabled or RuntimeState.Faulted) Publish(_snapshot.State);
+        }
     }
 
     // Answered from the disk check memoised until the next transition, since the settings page asks every frame.
@@ -225,10 +237,10 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
             if (!complete)
             {
                 Publish(RuntimeState.Installing, 0);
-                await install.InstallAsync(run.Size, percent =>
+                await install.InstallAsync(run.Size, progress =>
                 {
                     // a download that reports after the stop request must not pull the state back from Stopping
-                    if (!token.IsCancellationRequested) Publish(RuntimeState.Installing, percent);
+                    if (!token.IsCancellationRequested) Publish(RuntimeState.Installing, progress.Percent, progress.TotalBytes);
                 }, token).ConfigureAwait(false);
                 // A download that finished but left something missing must not launch a server.
                 if (!install.IsComplete(run.Size))
@@ -275,14 +287,14 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
     }
 
-    private void Publish(RuntimeState state, int percent = 0)
+    private void Publish(RuntimeState state, int percent = 0, long? totalBytes = null)
     {
         lock (_gate)
         {
             _installed = null;
             if (_snapshot.State != state) DevLog.Runtime.Info($"{_snapshot.State} -> {state}");
             if (state is not (RuntimeState.Starting or RuntimeState.Online)) _signInNeeded = false;
-            var snapshot = ServerStatusSnapshot.From(state, percent, statusText, _signInNeeded ? signInText : null);
+            var snapshot = ServerStatusSnapshot.From(state, percent, statusText, _signInNeeded ? signInText : null, totalBytes);
             Volatile.Write(ref _snapshot, snapshot);
             Published?.Invoke(snapshot);
         }

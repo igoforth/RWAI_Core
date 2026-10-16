@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Tervetuloa RimWorldAI:n pariin!
-
-Olet nyt ladannut modin, joten käynnistetään AI! "Jatka" -painikkeella voit ladata tarvittavat AI-tiedostot taustalla. Tämä voi kestää hetken riippuen valitun AI:n koosta, joka on 2–8 GB – kiitos kärsivällisyydestäsi!
-
-Käyttöönoton jälkeen RimWorldAI voi toimia täysin offline-tilassa. Jos poistat automaattiset päivitykset käytöstä, internet-yhteyttä ei tarvita, mikä pitää AI-vuorovaikutuksesi yhtä yksityisinä kuin siirtokuntasi salaisuudet!
-
-Haluatko tarkistaa päivitykset omalla aikataulullasi? Mene asetuksiin tarkistaaksesi manuaalisesti milloin haluat.
-
-Ota automaattiset päivitykset käyttöön, jotta AI pysyy huippukunnossa vaivattomasti ja sinulla on aina parhaat ja uusimmat ominaisuudet käytettävissäsi.
-
-Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI kirjoittaa taidekuvauksia ja siirtolaisten muistoja kielimallin avulla. Mistä sen vastauksien pitäisi olla peräisin?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Suorittaa mallin näytönohjaimellasi. Mitään ei lähde tältä tietokoneelta.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Käyttää jo maksamaasi ChatGPT-tilausta (Go, Plus, Pro). Kirjaudut seuraavaksi sisään selaimessasi.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio tai vastaava, täällä tai hallitsemallasi tietokoneella. Syötät sen osoitteen seuraavaksi.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>lataamiseen menee noin {0}</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Suositellaan sinulle</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Paras laatu ilman tehokasta näytönohjainta</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Tarkista päivitykset automaattisesti:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Sisällytä testiversiot:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Tekoälypalvelimen testiversiot julkaistaan ennen kuin päivitys on valmis kaikille, ja niissä voi olla ongelmia. Pidä tämä pois päältä, ellet halua auttaa testaamisessa. Sen ottaminen pois päältä myöhemmin säilyttää nykyisen versiosi, kunnes tavallinen julkaisu on sitä uudempi.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI-palvelin verkossa</RWAI_Online>
     <RWAI_Busy>AI-palvelin varattu</RWAI_Busy>
+    <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
     <RWAI_Error>AI-palvelinvirhe</RWAI_Error>
     <RWAI_Offline>AI-palvelin offline-tilassa</RWAI_Offline>
+    <RWAI_Paused>Tauotettu</RWAI_Paused>
     <RWAI_Install>Asenna</RWAI_Install>
     <RWAI_Start>Aloita</RWAI_Start>
     <RWAI_Stop>Pysäytä</RWAI_Stop>
+    <RWAI_Pause>Tauko</RWAI_Pause>
+    <RWAI_PauseTip>Lopettaa pyyntöjen lähettämisen kohteeseen {0}; mitään ei lähetetä ennen kuin painat Käynnistä.</RWAI_PauseTip>
     <RWAI_Restart>Käynnistä uudelleen</RWAI_Restart>
     <RWAI_Update>Tarkista päivitykset</RWAI_Update>
     <RWAI_ResetButton>Nollaa</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Mukavia tarinankerrontahetkiä ja menestystä siirtokunnallesi!</RWAI_Welcome>
     <RWAI_ProviderLocal>Tämä tietokone</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Mistä tekoälyn vastaukset tulevat. "Tämä tietokone" ajaa mallia, jonka RimWorldAI lataa, eikä mitään lähde koneeltasi. "ChatGPT" lähettää pyynnöt OpenAI:lle ja käyttää ChatGPT-tilausta, josta jo maksat: kirjaudut vain kerran selaimessasi, ja osoitteessa chatgpt.com näet, mitä tämä modi on käyttänyt, voit asettaa sille rajan tai katkaista yhteyden. Pyyntöjä lähetetään vain silloin, kun johonkin täytyy vastata, joten hiljainen siirtokunta ei maksa mitään.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Palvelin, jota pyörität</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>palvelin, jota pyörität</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>palvelin</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>OpenAI chat API -rajapintaa tukevan mallipalvelimen (kuten llama.cpp, Ollama tai LM Studio) osoite tällä tai toisella hallitsemallasi tietokoneella. Syötä se muodossa http://isäntä:portti, lisää avain, jos palvelin vaatii sitä, ja valitse tai kirjoita malli. Tarkista-painike ottaa yhteyden palvelimeen ja listaa sen tarjonnan.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} lataamansa mallin sijaan. Pyynnöt menevät syöttämääsi osoitteeseen, ja kyseisen palvelimen ylläpitäjä näkee ne. Modi tallentaa osoitteen ja avaimen vain tälle tietokoneelle.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} sen mallin sijaan, jonka se lataa. Pyynnöt menevät syöttämääsi osoitteeseen; kuka tahansa palvelinta pyörittääkin, näkee ne. Modit tallentavat osoitteen ja avaimen vain tälle tietokoneelle.
 
 Mitä tietokoneeltasi lähtee:
-- Taideteosten kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
-- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden osallisten siirtolaisten nimet); sekä heidän aiemmat muistonsa.
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän elämänsä tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorromahdukset, hyökkäykset ja muut välikohtaukset, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden mukana olleiden siirtolaisten nimet); ja heidän aiemmat muistonsa.
 
-Mitä ei koskaan lähde tietokoneeltasi: tallennustiedostosi, tälle tietokoneelle tallennetut tapahtumatiedot, esineiden ID:t ja mikään muista modeista peräisin oleva.
+Mitä ei koskaan lähde tietokoneeltasi: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden tunnisteet (ID:t) ja mikään muista modeista peräisin oleva.
 
-Muistoja järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi.
+Muistoja järjestellään siirtolaisten nukkuessa ja taideteoksia kuvataan, kun avaat ne, joten RimWorldAI lähettää pyyntöjä omatoimisesti pelatessasi; 'Jatka' sallii tämän.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Sovellettavat ehdot ovat sen palvelimen ehtoja, johon osoitat modin. Jos kyseessä on tällä tietokoneella oleva ohjelma, mitään ei mene kyseistä ohjelmaa pidemmälle; jos se on jossain muualla sijaitseva koneesi, pyynnöt kulkevat sinne verkkoosi kautta.</RWAI_ProviderTermsCustom>
@@ -105,17 +106,16 @@ Muistoja järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää 
     <RWAI_ProviderNoticeBody>RimWorldAI voi lähettää pyyntönsä palveluun {0} tietokoneellasi olevan mallin sijaan. Pyynnöt kuluttavat jo maksamaasi tilausta; modi ei veloita tästä mitään eikä koskaan näe tilisi salasanaa.
 
 Mitä tietokoneeltasi lähtee:
-- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
-- Siirtolaisen muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän elämänsä tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohdukset, hyökkäykset ja muut välikohtaukset, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden mukana olleiden siirtolaisten nimet); sekä heidän aiemmat muistonsa.
+- Taideteosten kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän elämänsä tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden mukana olleiden siirtolaisten nimet) ja heidän aiemmat muistonsa.
 
-Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden ID:t, tilisi tunnistetiedot ja mitkään tiedot muista modeista.
+Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennetut tapahtumatiedot, esineiden tunnisteet (id:t), tilisi henkilötiedot eikä mitään muista modeista.
 
-Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä ilmoitusta joka kerta. Rastita alla oleva ruutu salliaksesi tämän; jos jätät sen tyhjäksi, vain avaamiesi taideteosten kuvaukset lähetetään.
+Muistot järjestellään siirtolaisten nukkuessa ja taide kuvaillaan, kun avaat sen, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta. Jatka-painike sallii tämän.
 
 {1}
 
-{2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttämistä.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Anna RimWorldAI:n käyttää suunnitelmaani pelatessani kysymättä joka kerta</RWAI_ProviderNoticeConsent>
+{2} voi muuttaa näitä ehtoja. Kun RimWorldAI mukautuu muutokseen, se näyttää tämän ilmoituksen uudelleen ennen tilauksesi käyttöä.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Kirjautuminen käyttää OpenAI:n omaa sivua selaimessasi. Käyttöäsi koskevat OpenAI:n Sign in with ChatGPT -ehdot sekä ChatGPT:n ehdot. Käyttö näkyy chatgpt.com-sivustolla kohdassa Asetukset &gt; Käyttö, jossa voit myös asettaa rajoituksen tälle sovellukselle tai katkaista sen yhteyden. RimWorldAI säilyttää kirjautumistunnisteen vain tämän tietokoneen RWAI-kansioissa.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa asentamasi Claude Code -ohjelman, johon olet kirjautunut sisään; se ei koskaan lue tai tallenna Claude-tunnistetietojasi. Käyttöäsi koskevat Anthropicsin kuluttajaehdot ja käyttökäytännöt. Anthropicin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi kysely tilauspakettisi rajoja vasten, jotka voit tarkistaa komennolla /usage Claude Codessa.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jatka ChatGPT:llä</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Muistot järjestellään siirtolaisten nukkuessa, joten RimWorldAI lähettää p
     <RWAI_ProviderLimited>Käyttöraja saavutettu</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT ei ota vastaan pyyntöjä juuri nyt: {0}. Muistot odottavat ja taidekuvaukset pysyvät sellaisinaan, kunnes se ottaa.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Sisäänkirjautuminen ei valmistunut: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Käytä suunnitelmaani pelatessani:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Siirtolaisten muistoja järjestellään heidän nukkuessaan, mikä lähettää pyynnön itsekseen kysymättä sinulta joka kerta. Kun tämä on päällä, nuo pyynnöt käyttävät ChatGPT-tilaustasi pelatessasi. Kun se on pois päältä, vain avaamasi taiteen kuvaukset lähetetään, ja muistot odottavat, kunnes vaihdat takaisin tällä tietokoneella olevaan malliin tai kytketämän päälle.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Tämä yrittää korjata ongelmat poistamalla ja lataamalla AI-tiedostot uudelleen.</RWAI_Reset>
     <RWAI_ResetTitle>Nollataanko tekoälyn suoritusaika?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Nollaa</RWAI_ResetConfirm>

@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Välkommen till RimWorldAI!
-
-Du har laddat ner modden, nu låt oss få AI igång! "Fortsätt" kommer ladda ner de nödvändiga AI-filerna i bakgrunden. Detta kan ta lite tid då AI-filerna, beroende på vald storlek, är mellan 2 till 8 GB - tack för ditt tålamod!
-
-När installationen är klar kan RimWorldAI köras helt offline. Om du inaktiverar automatiska uppdateringar behövs ingen internetanslutning, vilket håller dina AI-interaktioner lika privata som dina kolonihemligheter!
-
-Föredrar du att söka efter uppdateringar enligt ditt eget schema? Gå helt enkelt till inställningarna för att manuellt söka när du vill.
-
-Aktivera automatiska uppdateringar för att enkelt hålla din AI i toppskick, vilket säkerställer att du alltid har de bästa och senaste funktionerna.
-
-Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI skriver konstbeskrivningar och kolonisternas minnen med en språkmodell. Varifrån ska dess svar komma?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Kör en modell på ditt grafikkort. Ingenting lämnar den här datorn.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Använder ChatGPT-abonnemanget du redan betalar för (Go, Plus, Pro). Du loggar in i din webbläsare härnäst.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio eller liknande, här eller på en dator du kontrollerar. Du anger dess adress i nästa steg.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>ungefär {0} att ladda ner</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Rekommenderat för dig</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Bästa kvalitet utan ett starkt GPU</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Sök efter uppdateringar automatiskt:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Inkludera testversioner:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Testversioner av AI-servern släpps innan en version är redo för alla och kan ha problem. Låt detta vara avstängt om du inte vill hjälpa till att testa. Om du stänger av det senare behåller du den version du har tills en vanlig release är nyare.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI-server online</RWAI_Online>
     <RWAI_Busy>AI-servern är upptagen</RWAI_Busy>
+    <RWAI_DownloadOf>av {0}</RWAI_DownloadOf>
     <RWAI_Error>AI-serverfel</RWAI_Error>
     <RWAI_Offline>AI-servern är offline</RWAI_Offline>
+    <RWAI_Paused>Pausad</RWAI_Paused>
     <RWAI_Install>Installera</RWAI_Install>
     <RWAI_Start>Starta</RWAI_Start>
     <RWAI_Stop>Stoppa</RWAI_Stop>
+    <RWAI_Pause>Pausa</RWAI_Pause>
+    <RWAI_PauseTip>Slutar skicka förfrågningar till {0}; ingenting skickas förrän du trycker på Start.</RWAI_PauseTip>
     <RWAI_Restart>Starta om</RWAI_Restart>
     <RWAI_Update>Sök efter uppdateringar</RWAI_Update>
     <RWAI_ResetButton>Återställ</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Lycka till med berättandet och må din koloni blomstra!</RWAI_Welcome>
     <RWAI_ProviderLocal>Den här datorn</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Var AI-svaren kommer ifrån. "Den här datorn" kör en modell som RimWorldAI laddar ner, och ingenting lämnar din maskin. "ChatGPT" skickar förfrågningarna till OpenAI och använder den ChatGPT-prenumeration du redan betalar för: du loggar in en gång i din webbläsare, och på chatgpt.com kan du se vad denna mod har använt, ställa in en gräns för den eller koppla från den. Förfrågningar skickas endast när det finns något att svara på, så en lugn koloni kostar ingenting.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>En server du kör</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>servern du kör</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Adressen till en modellserver som talar OpenAI chat API, som llama.cpp, Ollama eller LM Studio, på den här datorn eller på en annan som du kontrollerar. Ange den som http://host:port, lägg till nyckeln om servern ber om en, och välj eller skriv in modellen. Kontrollera når servern och listar vad den erbjuder.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan skicka sina förfrågningar till {0} i stället för modellen den laddar ner. Förfrågningar skickas till adressen du anger; den som driver den servern ser dem. Modden sparar endast adressen och nyckeln på den här datorn.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan skicka sina förfrågningar till {0} i stället för modellen den laddar ned. Förfrågningar skickas till adressen du anger; den som driver den servern ser dem. Modden lagrar endast adressen och nyckeln på den här datorn.
 
-Detta lämnar din dator:
-- Konstbeskrivningar: typ av föremål, dess material och kvalitet, samt spelets egen titel och beskrivning av det.
-- Kolonisatörers minnen: kolonisatörens namn, ålder, kön, drag och humör; händelserna de var med om (brev och meddelanden, dödsfall, skador, sammanbrott, räder och andra incidenter, berättelser, konversationer och starka tankar, med namnen på de andra involverade kolonisatörerna); samt deras tidigare minnen.
+Det som lämnar din dator:
+- Konstbeskrivningar: typen av föremål, dess material och kvalitet, samt spelets egen titel och beskrivning för det.
+- Kolonisternas minnen: kolonistens namn, ålder, kön, karaktärsdrag och humör; händelserna de var med om (brev och meddelanden, dödsfall, skador, sammanbrott, räder och andra incidenter, berättelser, konversationer och starka tankar, med namnen på andra involverade kolonister); samt deras tidigare minnen.
 
-Detta lämnar aldrig din dator: dina sparfiler, registret över händelser som förs på den här datorn, föremåls-ID:n och något från andra moddar.
+Det som aldrig lämnar din dator: dina spara-filer, historiken över händelser som sparas på den här datorn, föremåls-ID:n och allt från andra moddar.
 
-Minnen sorteras medan kolonisatörerna sover, så RimWorldAI skickar förfrågningar på egen hand medan du spelar.
+Minnen sorteras medan kolonisterna sover och konst beskrivs när du öppnar den, så RimWorldAI skickar förfrågningar på egen hand medan du spelar; Fortsätt tillåter det.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Vilka villkor som än gäller är de för den server som du riktar modden mot. Om det är ett program på den här datorn går ingenting längre än till det programmet; om det är en av dina maskiner någon annanstans färdas begärandena dit över ditt nätverk.</RWAI_ProviderTermsCustom>
@@ -106,16 +107,15 @@ Minnen sorteras medan kolonisatörerna sover, så RimWorldAI skickar förfrågni
 
 Vad som lämnar din dator:
 - Konstbeskrivningar: typen av föremål, dess material och kvalitet, samt spelets egen titel och beskrivning av det.
-- Kolonisters minnen: kolonistens namn, ålder, kön, drag och humör; händelserna de har varit med om (brev och meddelanden, dödsfall, skador, sammanbrott, räder och andra incidenter, berättelser, konversationer och starka tankar, med namnen på de andra inblandade kolonisterna); samt deras tidigare minnen.
+- Kolonisternas minnen: kolonistens namn, ålder, kön, drag och humör; händelserna de har varit med om (brev och meddelanden, dödsfall, skador, sammanbrott, räder och andra incidenter, berättelser, konversationer och starka tankar, tillsammans med namnen på övriga inblandade kolonister); samt deras tidigare minnen.
 
 Vad som aldrig lämnar din dator: dina sparfiler, historiken över händelser som sparas på den här datorn, föremåls-ID:n, din kontoidentitet och allt från andra moddar.
 
-Minnen sorteras medan kolonister sover, så RimWorldAI skickar förfrågningar på egen hand medan du spelar, utan en prompt varje gång. Markera rutan nedan för att tillåta det; lämna den omarkerad så skickas endast konstbeskrivningar som du öppnar.
+Minnen sorteras medan kolonisterna sover och konst beskrivs när du öppnar den, så RimWorldAI skickar förfrågningar på egen hand medan du spelar utan en ny fråga varje gång; Fortsätt tillåter detta.
 
 {1}
 
 {2} kan ändra dessa villkor. När RimWorldAI anpassas till en ändring visas detta meddelande igen innan din prenumeration används.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Låt RimWorldAI använda min plan medan jag spelar, utan att fråga varje gång</RWAI_ProviderNoticeConsent>
     <RWAI_ProviderTermsChatGpt>Inloggningen använder OpenAI:s egen sida i din webbläsare. Din användning omfattas av OpenAI:s Sign in with ChatGPT Terms och ChatGPT-villkoren; användningen visas under Inställningar &gt; Användning på chatgpt.com, där du också kan ange en gräns för den här appen eller koppla från den. RimWorldAI sparar inloggningstoken endast i RWAI-mappen på den här datorn.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI kör Claude Code-programmet du installerade och loggade in på själv; det läser eller lagrar aldrig dina Claude-inloggningsuppgifter. Din användning omfattas av Anthropics konsumentvillkor och användningspolicy. Anthropics villkor tillåter dig att välja bort träning på dina konversationer i dina Claude-inställningar. Varje begäran är en omgång mot din plans gränser, vilket /usage i Claude Code visar.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsätt med ChatGPT</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Minnen sorteras medan kolonister sover, så RimWorldAI skickar förfrågningar p
     <RWAI_ProviderLimited>Användningsgränsen har nåtts</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT tar inte emot begäranden just nu: {0}. Minnen väntar, och konstbeskrivningar förblir som de är, tills den gör det.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Inloggningen slutfördes inte: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Använd min plan när jag spelar:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Kolonatörers minnen sorteras medan de sover, vilket skickar en förfrågan automatiskt utan att fråga dig varje gång. Med detta aktiverat använder dessa förfrågningar din ChatGPT-plan medan du spelar. Med det inaktiverat skickas endast de konstbeskrivningar du öppnar, och minnen väntar tills du växlar tillbaka till modellen på den här datorn eller aktiverar detta.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Detta kommer att försöka åtgärda problem genom att radera och ladda ner AI-filerna på nytt.</RWAI_Reset>
     <RWAI_ResetTitle>Återställ AI-körtidsmiljön?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Återställ</RWAI_ResetConfirm>

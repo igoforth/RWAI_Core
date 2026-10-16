@@ -24,10 +24,10 @@ public class RuntimeSupervisorTests
             return Task.FromResult(UpdateAvailable);
         }
 
-        public async Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token)
+        public async Task InstallAsync(ModelSize size, Action<InstallProgress> onProgress, CancellationToken token)
         {
             Installs++;
-            foreach (var percent in Percents) onPercent(percent);
+            foreach (var percent in Percents) onProgress(new InstallProgress(percent, null));
             InstallStarted.TrySetResult();
             if (InstallGate is { } gate) await gate.Task.WaitAsync(token);
             Complete = true;
@@ -419,7 +419,7 @@ public class RuntimeSupervisorTests
     {
         public bool IsComplete(ModelSize size) => false;
         public Task<bool> UpdateAvailableAsync(CancellationToken token) => inner.UpdateAvailableAsync(token);
-        public Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token) => inner.InstallAsync(size, onPercent, token);
+        public Task InstallAsync(ModelSize size, Action<InstallProgress> onProgress, CancellationToken token) => inner.InstallAsync(size, onProgress, token);
         public void Delete() => inner.Delete();
     }
 

@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Vítejte v RimWorldAI!
-
-Stáhli jste si mod, teď spustíme AI! "Pokračovat" stáhne potřebné AI soubory na pozadí. To může chvíli trvat, protože AI má velikost mezi 2 a 8 GB v závislosti na zvoleném rozsahu - díky za trpělivost!
-
-Jakmile je nastaveno, RimWorldAI může běžet zcela offline. Pokud deaktivujete automatické aktualizace, není potřeba žádné připojení k internetu, což udrží vaše interakce s AI stejně soukromé jako tajemství vaší kolonie!
-
-Raději kontrolujete aktualizace podle vlastního plánu? Jednoduše jděte do nastavení a zkontrolujte manuálně, kdykoliv budete chtít.
-
-Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a vždy nabízela nejlepší a nejnovější funkce.
-
-Šťastné vyprávění a ať vaše kolonie prosperuje!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI píše popisy uměleckých děl a vzpomínky kolonisátoru pomocí jazykového modelu. Odkud by měly pocházet jeho odpovědi?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Spustí model na vaší GPU. Tato počítač nic neopustí.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Používá tarif ChatGPT, který si již platíte (Go, Plus, Pro). V dalším kroku se přihlásíte ve svém prohlížeči.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio nebo podobné, zde nebo na počítači, který ovládáte. Jeho adresu zadáte v dalším kroku.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>přibližně {0} ke stažení</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Doporučeno pro vás</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Nejvyšší kvalita bez silné grafické karty</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Automaticky kontrolovat aktualizace:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Zahrnout testovací verze:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Testovací verze AI serveru vycházejí předtím, než je vydání připraveno pro všechny, a mohou mít problémy. Nechte tuto možnost vypnutou, pokud nechcete pomoci s testováním. Pokud ji vypnete později, zůstane vám stávající verze, dokud nebude běžné vydání novější.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>Server AI online</RWAI_Online>
     <RWAI_Busy>Server AI je zaneprázdněn</RWAI_Busy>
+    <RWAI_DownloadOf>z {0}</RWAI_DownloadOf>
     <RWAI_Error>Chyba serveru AI</RWAI_Error>
     <RWAI_Offline>AI server offline</RWAI_Offline>
+    <RWAI_Paused>Pozastaveno</RWAI_Paused>
     <RWAI_Install>Nainstalovat</RWAI_Install>
     <RWAI_Start>Start</RWAI_Start>
     <RWAI_Stop>Zastavit</RWAI_Stop>
+    <RWAI_Pause>Pauza</RWAI_Pause>
+    <RWAI_PauseTip>Zastaví odesílání požadavků do {0}; dokud nestisknete Start, nic se neodešle.</RWAI_PauseTip>
     <RWAI_Restart>Restartovat</RWAI_Restart>
     <RWAI_Update>Zkontrolovat aktualizace</RWAI_Update>
     <RWAI_ResetButton>Obnovit</RWAI_ResetButton>
@@ -71,17 +71,18 @@ Zapněte automatické aktualizace, aby vaše AI zůstala v perfektním stavu a v
     <RWAI_ProviderLocal>Tento počítač</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Odkud pocházejí odpovědi AI. „Tento počítač“ spouští model, který RimWorldAI stahuje, a nic neopouští vaše zařízení. „ChatGPT“ odesílá požadavky do OpenAI a využívá předplatné ChatGPT, které si již platíte: přihlásíte se jednou v prohlížeči a na chatgpt.com můžete vidět, co tento mód využil, nastavit pro něj limit nebo jej odpojit. Požadavky se odesílají pouze v případě, že je co zodpovědět, takže klidná kolonie nic nestojí.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>Server, který provozujete</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>server, který provozujete</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Adresa modelového serveru, který komunikuje přes OpenAI chat API, jako je llama.cpp, Ollama nebo LM Studio, na tomto počítači nebo na jiném, který ovládáte. Zadejte ji ve tvaru http://hostitel:port, přidejte klíč, pokud ho server vyžaduje, a vyberte nebo napište model. Tlačítko Zkontrolovat se spojí se serverem a zobrazí jeho nabídku.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} namísto modelu, který stahuje. Požadavky směřují na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá tuto adresu a klíč pouze v tomto počítači.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} místo modelu, který si stahuje. Požadavky odcházejí na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá adresu a klíč pouze v tomto počítači.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a také vlastní název a popis z hry.
-- Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a také vlastní název a popis ze hry.
+- Vzpomínky kolonistů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
 
-Co nikdy neopustí váš počítač: vaše uložené pozice, záznam událostí uchovávaný v tomto počítači, ID předmětů a cokoliv z jiných módů.
+Co počítač nikdy neopustí: vaše uložené pozice, záznam událostí uchovávaný v tomto počítači, ID předmětů a cokoli z jiných módů.
 
-Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá požadavky automaticky během vaší hry.
+Vzpomínky se třídí, zatímco kolonisté spí, a umělecká díla se popisují při jejich otevření, takže RimWorldAI posílá požadavky sám během vaší hry; tlačítko Pokračovat to umožní.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Jakékoli platné podmínky jsou podmínkami serveru, na který mod nasměrujete. Pokud jde o program v tomto počítači, nic nejde dále než do tohoto programu; pokud jde o váš stroj někde jinde, požadavky tam putují přes vaši síť.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá po�
     <RWAI_ProviderPlanChatGpt>Plán ChatGPT</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claudin plán</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Použijte vlastní {0} pro RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI může posílat své požadavky na {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
+    <RWAI_ProviderNoticeBody>Mód RimWorldAI může své požadavky odesílat do služby {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a také název a popis přímo ze hry.
-- Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, konverzace a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita a vlastní název a popis ze hry.
+- Vzpomínky osadníků: jméno osadníka, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky se jmény ostatních zapojených osadníků); a jejich dřívější vzpomínky.
 
 Co nikdy neopouští váš počítač: vaše uložené pozice, záznam událostí uložený v tomto počítači, ID předmětů, identita vašeho účtu a cokoliv z jiných módů.
 
-Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá požadavky sám během hraní, aniž by se pokaždé ptal. Zaškrtněte políčko níže, abyste to povolili; pokud jej necháte nezaškrtnuté, budou se odesílat pouze popisy uměleckých děl, které sami otevřete.
+Vzpomínky se třídí, zatímco osadníci spí, a umění se popisuje, když ho otevřete. RimWorldAI tedy během hraní odesílá požadavky sám od sebe, aniž by se pokaždé ptal; tlačítko Pokračovat to umožní.
 
 {1}
 
-{2} může tyto podmínky změnit. Když se RimWorldAI přizpůsobí změně, zobrazí toto upozornění znovu, než začne vaše předplatné využívat.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Umožnit RimWorldAI používat můj plán během hraní bez každodenního dotazování</RWAI_ProviderNoticeConsent>
+Služba {2} může tyto podmínky změnit. Jakmile se RimWorldAI změně přizpůsobí, zobrazí toto upozornění znovu, než váš plán použije.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští program Claude Code, který jste sami nainstalovali a přihlásili se do něj; nikdy nečte ani neukládá vaše přihlašovací údaje k účtu Claude. Vaše používání se řídí Uživatelskými podmínkami a Zásadami používání společnosti Anthropic. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování na vašich konverzacích v nastavení účtu Claude. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu, které zobrazí příkaz /usage v Claude Code.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Vzpomínky se třídí, zatímco kolonisté spí, takže RimWorldAI posílá po�
     <RWAI_ProviderLimited>Dosáhnuto limitu použití</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT právě nepřijímá žádosti: {0}. Vzpomínky čekají a popisy umění zůstávají v současném stavu, dokud se to nezmění.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Přihlášení nebylo dokončeno: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Použít můj plán během hraní:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Vzpomínky kolonistů se třídí, zatímco spí, což automaticky odesílá požadavek, aniž by se vás to pokaždé ptalo. Když je tato možnost zapnutá, tyto požadavky během hraní využívají váš tarif ChatGPT. Když je vypnutá, odesílají se pouze popisy uměleckých děl, které otevřete, a vzpomínky čekají, dokud se nepřepnete zpět na model v tomto počítači nebo tuto možnost nezapnete.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Tím se pokusí vyřešit problémy odstraněním a opětovným stažením souborů AI.</RWAI_Reset>
     <RWAI_ResetTitle>Resetovat běhové prostředí UI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetovat</RWAI_ResetConfirm>

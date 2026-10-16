@@ -25,6 +25,18 @@ public class ButtonRowLayoutTests
     }
 
     [Fact]
+    public void A_signed_in_account_row_packs_manage_usage_before_sign_out_at_the_edge()
+    {
+        var layout = ButtonRowLayout.Compute(["Manage usage", "Sign out"], Measure, Row, gap: 8f, minWidth: 90f, padding: 12f);
+
+        Assert.Equal(["Manage usage", "Sign out"], layout.Labels);
+        Assert.Equal(Row.xMax, layout.Buttons[1].xMax);
+        Assert.Equal(layout.Buttons[1].x - 8f, layout.Buttons[0].xMax);
+        Assert.Equal((12 * 10f) + 24f, layout.Buttons[0].width);
+        Assert.Equal((8 * 10f) + 24f, layout.Buttons[1].width);
+    }
+
+    [Fact]
     public void Buttons_pack_against_the_right_edge_in_order_with_the_last_at_the_edge()
     {
         var layout = ButtonRowLayout.Compute(["Sign in", "Sign out", "Cancel"], Measure, Row);

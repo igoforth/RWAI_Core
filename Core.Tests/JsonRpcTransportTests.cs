@@ -174,6 +174,23 @@ public class JsonRpcTransportTests
     }
 
     [Fact]
+    public async Task The_handshake_brings_every_hosted_account_on_disk()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        var reported = new TaskCompletionSource<IReadOnlyDictionary<string, ProviderAccountWire>>();
+        transport.AccountsReported = accounts => reported.TrySetResult(accounts);
+
+        await transport.ConnectAsync(CancellationToken.None);
+
+        var accounts = await reported.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(["chatgpt", "custom"], accounts.Keys.Order(StringComparer.Ordinal));
+        Assert.Equal(("chatgpt", true, "player@example.com", "", "2026-10-15T13:00:00Z"), (accounts["chatgpt"].Name, accounts["chatgpt"].SignedIn, accounts["chatgpt"].Account, accounts["chatgpt"].Model, accounts["chatgpt"].ExpiresAt));
+        Assert.False(accounts["custom"].SignedIn);
+        Assert.Same(accounts, transport.Server!.Accounts);
+    }
+
+    [Fact]
     public async Task The_account_methods_round_trip()
     {
         await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));

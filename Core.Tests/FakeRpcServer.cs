@@ -64,10 +64,17 @@ internal sealed class FakeRpcServer : IAsyncDisposable
         limit = "ok", limit_detail = "", last_error = "", needs_login = false, preferred_models = new Dictionary<string, string>(StringComparer.Ordinal) { ["consolidate"] = "gpt-6-luna" },
     };
 
+    // The hosted providers' records on disk the way hello reports them: a signed-in ChatGPT account and no server set up.
+    public static object Accounts => new
+    {
+        chatgpt = new { name = "chatgpt", signed_in = true, account = "player@example.com", model = "", expires_at = "2026-10-15T13:00:00Z" },
+        custom = new { name = "custom", signed_in = false, account = "", model = "", expires_at = "" },
+    };
+
     // Answers hello/ping/shutdown the way the real server does; art_description echoes with a fixed title.
     public static Task<string> Standard(Received request, bool ready = true) => Task.FromResult(request.Method switch
     {
-        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini", provider = "local", provider_status = ProviderStatus(ready) }),
+        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini", provider = "local", provider_status = ProviderStatus(ready), accounts = Accounts }),
         "ping" => Json(new { ready, provider_status = ProviderStatus(ready) }),
         "shutdown" => "{}",
         "provider_status" => Json(ProviderStatus(ready)),

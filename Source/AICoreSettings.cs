@@ -12,7 +12,6 @@ public class AICoreSettings : ModSettings
     private bool recordEvents = true;
     private ModelProvider provider;
     private string providerModel = "";
-    private bool allowBackgroundProviderUse;
     private int acceptedProviderNotice;
     private bool includePrereleases;
 
@@ -71,14 +70,6 @@ public class AICoreSettings : ModSettings
         set => providerModel = value;
     }
 
-    // The notice's checkbox: whether a hosted provider may be used while the player plays, without a prompt each
-    // time. Off, only art descriptions the player opens are sent; memories wait.
-    public bool AllowBackgroundProviderUse
-    {
-        get => allowBackgroundProviderUse;
-        set => allowBackgroundProviderUse = value;
-    }
-
     // The version of the provider notice the player accepted; a newer notice shows again before a hosted provider is used.
     public int AcceptedProviderNotice
     {
@@ -88,13 +79,15 @@ public class AICoreSettings : ModSettings
 
     public ProviderChoice ProviderChoice => new(provider, string.IsNullOrWhiteSpace(providerModel) ? null : providerModel.Trim());
 
-    // The welcome dialog's answer.
+    // The welcome dialog's answer; the provider is saved as ChangeProvider saves it (a new one drops the chosen model).
     public void ApplyFirstRun(FirstRunResult result)
     {
         ArgumentNullException.ThrowIfNull(result);
         enabled = result.Enabled;
         autoUpdateCheck = result.AutoUpdate;
         activeModelSize = result.ModelSize;
+        if (provider != result.Provider) providerModel = "";
+        provider = result.Provider;
         Write();
     }
 
@@ -109,7 +102,6 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref recordEvents, "recordEvents", true);
         Scribe_Values.Look(ref provider, "provider", ModelProvider.Local);
         Scribe_Values.Look(ref providerModel, "providerModel", "");
-        Scribe_Values.Look(ref allowBackgroundProviderUse, "allowBackgroundProviderUse", false);
         Scribe_Values.Look(ref acceptedProviderNotice, "acceptedProviderNotice", 0);
         Scribe_Values.Look(ref includePrereleases, "includePrereleases", false);
         providerModel ??= "";

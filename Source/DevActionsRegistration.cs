@@ -24,8 +24,8 @@ public static class DevActionsRegistration
         if (handles.Count > 0) return;
 
         handles.Add(DevActions.Register("Runtime", "Show welcome dialog",
-            () => Find.WindowStack.Add(new Welcome(AICoreMod.Settings!, AICoreMod.Runtime!)),
-            enabled: () => AICoreMod.Settings is not null && AICoreMod.Runtime is not null));
+            () => Find.WindowStack.Add(new Welcome(AICoreMod.Settings!, AICoreMod.Runtime!, AICoreMod.ChatGptAccount!)),
+            enabled: () => AICoreMod.Settings is not null && AICoreMod.Runtime is not null && AICoreMod.ChatGptAccount is not null));
         handles.Add(DevActions.Register("Runtime", "Open RWAI folder", () => OpenFolder(AICoreMod.Layout!.Root), enabled: () => AICoreMod.Layout is not null));
         handles.Add(DevActions.Register("Runtime", "Forget accepted notices", forgetNotices));
 

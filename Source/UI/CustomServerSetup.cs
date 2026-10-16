@@ -4,10 +4,13 @@ namespace AICore;
 
 // The fields for a server the player runs, as the Runtime card edits them: the address, the key (kept only as the
 // player types it, never shown back) and the model, loaded from the server's record when the page opens and
-// saved with a check of the endpoint when the player presses Check. Requests run on the thread pool against the
+// saved with a check of the endpoint when the player presses Check; and what is known about the saved server
+// whatever server runs (every hello reports the record on disk, the custom server's heartbeat its live status),
+// kept across provider switches and while the server is stopped. Requests run on the thread pool against the
 // live transport; the card reads the fields each frame under the lock.
 public sealed class CustomServerSetup(Func<JsonRpcTransport?> transport)
 {
+    public const string WireName = "custom";
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(15);
     private readonly Lock gate = new();
     private bool loaded;
@@ -44,7 +47,37 @@ public sealed class CustomServerSetup(Func<JsonRpcTransport?> transport)
 
     public string Error { get; private set; } = "";
 
-    public ProviderStatusWire? Status => transport()?.Provider;
+    // The custom server's live status, or null while the server up is not that one.
+    public ProviderStatusWire? Live => transport() is { IsConnected: true, Provider: { Name: WireName } status } ? status : null;
+
+    // The saved server's address and model as last reported; empty while none is saved.
+    public string KnownAddress { get; private set; } = "";
+
+    public string KnownModel { get; private set; } = "";
+
+    public bool SetUp => KnownAddress.Length > 0;
+
+    public void Observe(IReadOnlyDictionary<string, ProviderAccountWire> accounts)
+    {
+        ArgumentNullException.ThrowIfNull(accounts);
+        if (!accounts.TryGetValue(WireName, out var stored)) return;
+        lock (gate)
+        {
+            KnownAddress = stored.Account;
+            KnownModel = stored.Model;
+        }
+    }
+
+    public void Observe(ProviderStatusWire status)
+    {
+        ArgumentNullException.ThrowIfNull(status);
+        if (!string.Equals(status.Name, WireName, StringComparison.Ordinal)) return;
+        lock (gate)
+        {
+            KnownAddress = status.Account;
+            KnownModel = status.Model;
+        }
+    }
 
     // Fill the fields from the server's record once per page opening; call each frame, it returns at once after that.
     public void LoadOnce()

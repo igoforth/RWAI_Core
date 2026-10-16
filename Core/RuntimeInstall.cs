@@ -52,8 +52,7 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http, Func<M
     }
 
     // The python, llamafile, server archive and version pin: what every provider needs, model or not.
-    public bool HasRuntimeFiles =>
-        File.Exists(Layout.Python) && File.Exists(Layout.Llamafile) && File.Exists(Layout.Server) && File.Exists(Layout.Version);
+    public bool HasRuntimeFiles => Layout.HasRuntimeFiles;
 
     // Compares the server release the installer would choose (ServerReleases.Choose over the release list,
     // test versions only when asked for) against .version, so turning test versions off never offers a
@@ -95,11 +94,11 @@ public sealed class RuntimeInstall(RuntimeLayout layout, HttpClient http, Func<M
         }
     }
 
-    public async Task InstallAsync(ModelSize size, Action<int> onPercent, CancellationToken token)
+    public async Task InstallAsync(ModelSize size, Action<InstallProgress> onProgress, CancellationToken token)
     {
         var model = Hosted ? null : SelectModel(size);
         LogTool.Message("RWAI has begun bootstrapping!");
-        var tag = await _installer.InstallAsync(Layout, model, IncludePrereleases, onPercent, token).ConfigureAwait(false);
+        var tag = await _installer.InstallAsync(Layout, model, IncludePrereleases, onProgress, token).ConfigureAwait(false);
         _serverVersion = ParseVersion(tag);
         LogTool.Message($"RWAI bootstrap complete: server {_serverVersion}, model {model?.FileName ?? "none (hosted provider)"}");
     }

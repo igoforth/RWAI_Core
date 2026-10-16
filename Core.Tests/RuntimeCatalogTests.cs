@@ -16,6 +16,17 @@ public class RuntimeCatalogTests
         Assert.Equal(expectedFile, RuntimeCatalog.SelectModel(size, useChineseDomains: true).FileName);
     }
 
+    [Fact]
+    public void The_download_is_the_runtime_files_plus_the_tier_model_or_the_files_alone_for_a_hosted_provider()
+    {
+        var files = RuntimeCatalog.PythonExpectedBytes + RuntimeCatalog.Llamafile.ExpectedBytes + RuntimeCatalog.Server.ExpectedBytes;
+
+        Assert.Equal(files, RuntimeCatalog.RuntimeFilesBytes);
+        Assert.Equal(files, RuntimeCatalog.DownloadBytes(null));
+        Assert.Equal(files + RuntimeCatalog.Medium.ExpectedBytes, RuntimeCatalog.DownloadBytes(ModelSize.MEDIUM));
+        Assert.Equal(files + RuntimeCatalog.Mini.ExpectedBytes, RuntimeCatalog.DownloadBytes(ModelSize.CUSTOM));
+    }
+
     [Theory]
     [InlineData(ModelSize.LARGE, "gemma-4-26B_q4_0-it.gguf")]
     [InlineData(ModelSize.MEDIUM, "Qwen3.5-9B-Q4_K_M.gguf")]

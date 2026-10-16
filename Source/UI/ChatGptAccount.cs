@@ -3,17 +3,29 @@ using Verse;
 
 namespace AICore;
 
-// The ChatGPT sign-in as the Runtime card drives it: start it on the server, open the page the server names in
-// the browser, poll until the browser came back, and keep the account's model list. Everything runs on the thread
-// pool against the live transport; the card reads the fields each frame under the lock.
+// The ChatGPT account as the settings UI drives it: the sign-in (start it on the server, open the page the
+// server names in the browser, poll until the browser came back, keep the account's model list), the sign-out,
+// and what is known about the account whatever server runs: every hello reports the record on disk and the
+// ChatGPT server's heartbeat reports the live status, and the last of those stays known across provider
+// switches and while the server is stopped. Everything runs on the thread pool against the live transport; the
+// strip and the card read the fields each frame under the lock.
 public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
 {
+    public const string WireName = "chatgpt";
     private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
     private readonly Lock gate = new();
     private string? loginId;
     // Each sign-in attempt gets a number; a poll loop stops once a newer attempt or a cancel moved it on.
     private int attempt;
+    private Request pending;
+
+    private enum Request
+    {
+        None,
+        SignIn,
+        SignOut,
+    }
 
     public enum Phase
     {
@@ -27,10 +39,48 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
 
     public Phase Current { get; private set; }
 
-    // A sign-in asked for before the ChatGPT server was up: the strip and the card pump it until the server answers.
-    public bool Pending { get; private set; }
+    // A sign-in or sign-out asked for before the ChatGPT server was up: the strip and the card pump it until the
+    // server answers.
+    public bool Pending => pending != Request.None;
 
     private DateTime pendingSince;
+
+    // What is known about the account: the label (the email) and whether it is signed in with plan use granted,
+    // from the last record or live status reported; Limit is the live status's while the ChatGPT server runs
+    // and "ok" otherwise.
+    public string AccountName { get; private set; } = "";
+
+    public bool SignedIn { get; private set; }
+
+    public string Limit { get; private set; } = "ok";
+
+    public bool Limited => !string.Equals(Limit, "ok", StringComparison.Ordinal);
+
+    // The record on disk, as every hello reports it whatever provider the server runs.
+    public void Observe(IReadOnlyDictionary<string, ProviderAccountWire> accounts)
+    {
+        ArgumentNullException.ThrowIfNull(accounts);
+        if (!accounts.TryGetValue(WireName, out var stored)) return;
+        lock (gate)
+        {
+            SignedIn = stored.SignedIn;
+            AccountName = stored.Account;
+            Limit = "ok";
+        }
+    }
+
+    // The live status, as the ChatGPT server's hello and heartbeat report it; another provider's status says nothing here.
+    public void Observe(ProviderStatusWire status)
+    {
+        ArgumentNullException.ThrowIfNull(status);
+        if (!string.Equals(status.Name, WireName, StringComparison.Ordinal)) return;
+        lock (gate)
+        {
+            SignedIn = status is { NeedsLogin: false, Account.Length: > 0 };
+            AccountName = status.Account;
+            Limit = status.Limit;
+        }
+    }
 
     // What went wrong with the last sign-in, sign-out or model request, for the card.
     public string Error { get; private set; } = "";
@@ -40,6 +90,9 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     public string ErrorCode { get; private set; } = "";
 
     public const string PlansPage = "https://chatgpt.com/#pricing";
+
+    // Where the player sees what this mod used, caps it or disconnects it.
+    public const string UsagePage = "https://chatgpt.com/settings/usage";
 
     public bool PlanNeeded => Current == Phase.Failed && string.Equals(ErrorCode, "plan_required", StringComparison.Ordinal);
 
@@ -55,43 +108,46 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
 
     public IReadOnlyList<ProviderModelWire>? Models { get; private set; }
 
-    // The last status the heartbeat brought, or null while no server is up.
-    public ProviderStatusWire? Status => transport()?.Provider;
-
-    public bool SignedIn => Status is { NeedsLogin: false, Account.Length: > 0 };
+    // The ChatGPT server's live status (usage, limit, model), or null while the server up is not that one.
+    public ProviderStatusWire? Live => transport() is { IsConnected: true, Provider: { Name: WireName } status } ? status : null;
 
     // Ask for a sign-in whatever the server's state; Pump starts it once the ChatGPT server is connected.
-    public void RequestSignIn()
+    public void RequestSignIn() => Ask(Request.SignIn);
+
+    // Ask for a sign-out the same way: the record is the server's to delete, so the ChatGPT server has to be up.
+    public void RequestSignOut() => Ask(Request.SignOut);
+
+    private void Ask(Request request)
     {
         lock (gate)
         {
             if (Current is Phase.Starting or Phase.WaitingForBrowser or Phase.Finishing) return;
-            Pending = true;
+            pending = request;
             pendingSince = DateTime.UtcNow;
             Error = "";
         }
     }
 
-    // Called each frame by whoever draws the account: a pending sign-in begins when the ChatGPT server is up, and
+    // Called each frame by whoever draws the account: a pending request begins when the ChatGPT server is up, and
     // is dropped when the runtime has come to rest without one (after a short grace for the start to be queued).
     public void Pump(RuntimeState state)
     {
-        bool begin;
+        Request begin;
         lock (gate)
         {
-            if (!Pending) return;
-            var live = transport();
-            begin = live is { IsConnected: true } && live.Provider is { Name: "chatgpt" };
-            if (!begin && state is RuntimeState.Disabled or RuntimeState.Faulted && DateTime.UtcNow - pendingSince > TimeSpan.FromSeconds(3))
+            if (pending == Request.None) return;
+            begin = Live is not null ? pending : Request.None;
+            if (begin == Request.None && state is RuntimeState.Disabled or RuntimeState.Faulted && DateTime.UtcNow - pendingSince > TimeSpan.FromSeconds(3))
             {
-                Pending = false;
+                pending = Request.None;
                 Current = Phase.Failed;
                 Error = "RWAI_ProviderServerNotRunning".Translate();
                 return;
             }
-            if (begin) Pending = false;
+            if (begin != Request.None) pending = Request.None;
         }
-        if (begin) BeginSignIn();
+        if (begin == Request.SignIn) BeginSignIn();
+        else if (begin == Request.SignOut) SignOut();
     }
 
     public void BeginSignIn()
@@ -111,7 +167,7 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
         string? id;
         lock (gate)
         {
-            Pending = false;
+            pending = Request.None;
             if (Current is not (Phase.Starting or Phase.WaitingForBrowser or Phase.Finishing)) return;
             id = loginId;
             attempt++;
@@ -121,10 +177,20 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
             _ = Task.Run(async () => await Attempt(t => t.ProviderLoginCancelAsync(id, Token())).ConfigureAwait(false), CancellationToken.None);
     }
 
+    // Sign out on the ChatGPT server that is up; the account is forgotten here as soon as the server confirms.
     public void SignOut()
     {
         lock (gate) Models = null;
-        _ = Task.Run(async () => await Attempt(t => t.ProviderLogoutAsync(Token())).ConfigureAwait(false), CancellationToken.None);
+        _ = Task.Run(async () =>
+        {
+            if (await Attempt(t => t.ProviderLogoutAsync(Token())).ConfigureAwait(false) is null) return;
+            lock (gate)
+            {
+                SignedIn = false;
+                AccountName = "";
+                Limit = "ok";
+            }
+        }, CancellationToken.None);
     }
 
     public void RefreshModels()

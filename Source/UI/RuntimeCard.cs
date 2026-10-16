@@ -5,14 +5,13 @@ using Verse;
 namespace AICore;
 
 // Core's own card. On the shelf it shows the server version and the update preference; behind it sit the
-// knobs the player rarely touches: automatic updates, the tier, where the files are, the update check and
-// the reset. The day-to-day actions stay in the status bar.
+// knobs the player rarely touches: automatic updates, the tier, where the files are, where the answers come
+// from and the chosen provider's settings. Every action (start, stop, update, reset, the accounts) lives in
+// the status bar and the accounts strip above the shelf.
 public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeInstall install, RuntimeCommands commands) : SettingsCardPage
 {
     private const float ButtonWidth = 180f;
     private const float ButtonHeight = 30f;
-    private static readonly Color DestructiveColor = new(1f, 0.3f, 0.35f);
-    private const string UsagePage = "https://chatgpt.com/settings/usage";
     private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
     private readonly ChatGptAccount account = AICoreMod.ChatGptAccount ?? new(() => AICoreMod.Server?.Transport);
     private readonly CustomServerSetup setup = AICoreMod.CustomServerSetup ?? new(() => AICoreMod.Server?.Transport);
@@ -46,14 +45,14 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         if (!runtime.IsInstalled(settings.ActiveModelSize)) return "RWAI_RuntimeNotInstalled".Translate();
         if (settings.Provider == ModelProvider.ChatGpt)
         {
-            var status = AICoreMod.Server?.Transport?.Provider;
-            var who = status is { Account.Length: > 0 } ? status.Account : "RWAI_ProviderNotSignedIn".Translate().ToString();
+            var known = AICoreMod.ChatGptAccount;
+            var who = known is { SignedIn: true } ? known.AccountName : "RWAI_ProviderNotSignedIn".Translate().ToString();
             return "RWAI_RuntimeStatusChatGpt".Translate(who);
         }
         if (settings.Provider == ModelProvider.CustomServer)
         {
-            var status = AICoreMod.Server?.Transport?.Provider;
-            var where = status is { Account.Length: > 0 } ? status.Account : "RWAI_ProviderNoAddress".Translate().ToString();
+            var known = AICoreMod.CustomServerSetup;
+            var where = known is { SetUp: true } ? known.KnownAddress : "RWAI_ProviderNoAddress".Translate().ToString();
             return "RWAI_RuntimeStatusCustom".Translate(where);
         }
         var updates = (settings.AutoUpdateCheck ? "RWAI_AutoUpdateOn" : "RWAI_AutoUpdateOff").Translate();
@@ -122,11 +121,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             DrawChatGpt(listing);
         }
 
-        listing.Gap(12f);
-        var installed = runtime.IsInstalled(settings.ActiveModelSize);
-        var canUpdate = RuntimeActions.For(runtime.State, installed).Overflow.Contains(RuntimeAction.Update);
-        if (Button(listing, RuntimeCommands.Label(RuntimeAction.Update), canUpdate)) commands.Run(RuntimeAction.Update);
-
         if (Prefs.DevMode)
         {
             listing.GapLine();
@@ -134,14 +128,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             listing.Gap(4f);
             if (Button(listing, "Open diagnostics feed", active: true)) DevLogWindow.Toggle();
         }
-
-        listing.GapLine();
-        _ = listing.Label("RWAI_Reset".Translate());
-        listing.Gap(4f);
-        GUI.color = DestructiveColor;
-        var reset = Button(listing, RuntimeCommands.Label(RuntimeAction.Reset), active: true);
-        GUI.color = Color.white;
-        if (reset) commands.Run(RuntimeAction.Reset);
 
         contentHeight = listing.CurHeight + 8f;
         listing.End();
@@ -180,63 +166,33 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         commands.ChangeProvider(provider, settings.ProviderModel);
     }
 
-    // The ChatGPT account: sign in, the model, the plan's state, sign out, and whether the plan may be used while
-    // the player plays. Everything here reads the status the heartbeat brought; nothing blocks the frame.
+    // The ChatGPT provider's settings: the model picker, and the usage and limit lines while the ChatGPT server is
+    // up. Signing in and out, the limit's action and the usage page are the accounts strip's; while the account is
+    // not signed in the block only says so.
     private void DrawChatGpt(Listing_Standard listing)
     {
         listing.Gap(4f);
-        var status = account.Status;
-        if (status is null || AICoreMod.Server?.Transport is null)
+        if (!account.SignedIn)
         {
             GUI.color = ColoredText.SubtleGrayColor;
-            _ = listing.Label("RWAI_ProviderStartServer".Translate());
+            _ = listing.Label(account.AccountName.Length > 0
+                ? "RWAI_ProviderPlanNotGranted".Translate(account.AccountName)
+                : "RWAI_ProviderSignIn".Translate());
             GUI.color = Color.white;
             return;
         }
-
-        if (account.Current is ChatGptAccount.Phase.WaitingForBrowser or ChatGptAccount.Phase.Finishing)
-        {
-            _ = listing.Label((account.Current == ChatGptAccount.Phase.Finishing ? "RWAI_AccountFinishing" : "RWAI_ProviderWaitingForBrowser").Translate());
-            Buttons(listing, [new ButtonSpec("RWAI_Cancel".Translate(), account.CancelSignIn)]);
-            return;
-        }
-
-        if (status.NeedsLogin)
-        {
-            _ = listing.Label(status.Account.Length > 0
-                ? "RWAI_ProviderPlanNotGranted".Translate(status.Account)
-                : "RWAI_ProviderSignIn".Translate());
-            Buttons(listing, [new ButtonSpec(ProviderNotice.ContinueLabel(ModelProvider.ChatGpt), StartSignIn, account.Current != ChatGptAccount.Phase.Starting)]);
-            DrawAccountError(listing);
-            return;
-        }
-
-        _ = listing.Label("RWAI_ProviderSignedIn".Translate(status.Account));
-        DrawModelPicker(listing, status);
-
-        var allow = settings.AllowBackgroundProviderUse;
-        var allowLabel = "RWAI_AllowBackground".Translate();
-        InfoNotice.CheckboxWithInfo(listing, allowLabel, ref allow, allowLabel, "RWAI_AllowBackgroundInfo".Translate());
-        settings.AllowBackgroundProviderUse = allow;
-
+        if (account.Live is not { } live) return;
+        DrawModelPicker(listing, live);
         GUI.color = ColoredText.SubtleGrayColor;
-        _ = listing.Label("RWAI_ProviderUsingPlan".Translate() + " · " + "RWAI_ProviderUsage".Translate(status.Requests, status.TokensIn + status.TokensOut));
+        _ = listing.Label("RWAI_ProviderUsingPlan".Translate() + " · " + "RWAI_ProviderUsage".Translate(live.Requests, live.TokensIn + live.TokensOut));
         GUI.color = Color.white;
-        if (!string.Equals(status.Limit, "ok", StringComparison.Ordinal))
+        if (!string.Equals(live.Limit, "ok", StringComparison.Ordinal))
         {
             GUI.color = ColoredText.WarningColor;
-            _ = listing.Label("RWAI_ProviderLimitDetail".Translate(status.LimitDetail));
+            _ = listing.Label("RWAI_ProviderLimitDetail".Translate(live.LimitDetail));
             GUI.color = Color.white;
         }
-        Buttons(listing,
-        [
-            new ButtonSpec("RWAI_ProviderManageUsage".Translate(), () => Application.OpenURL(UsagePage)),
-            new ButtonSpec("RWAI_ProviderSignOut".Translate(), account.SignOut),
-        ]);
-        DrawAccountError(listing);
     }
-
-    private void StartSignIn() => AccountsRow.SignInToChatGpt(settings, commands, runtime, account);
 
     private void DrawModelPicker(Listing_Standard listing, ProviderStatusWire status)
     {
@@ -304,7 +260,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         var checking = setup.Current == CustomServerSetup.Phase.Checking;
         Buttons(listing, [new ButtonSpec((checking ? "RWAI_CustomChecking" : "RWAI_CustomCheck").Translate(), setup.Check, !checking)]);
 
-        var status = setup.Checked ?? setup.Status;
+        var status = setup.Checked ?? setup.Live;
         if (setup.Error.Length > 0 && (status is null || !status.Ready))
         {
             GUI.color = ColoredText.WarningColor;
@@ -354,18 +310,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         if (status.PreferredModels is { } preferred && preferred.TryGetValue("consolidate", out var memories) && !string.Equals(memories, status.Model, StringComparison.Ordinal))
             return "RWAI_ProviderModelDefaultMemories".Translate(Name(status.Model), Name(memories));
         return "RWAI_ProviderModelDefault".Translate(Name(status.Model));
-    }
-
-    private void DrawAccountError(Listing_Standard listing)
-    {
-        if (account.Current != ChatGptAccount.Phase.Failed || account.Error.Length == 0) return;
-        var planNeeded = account.PlanNeeded;
-        GUI.color = ColoredText.WarningColor;
-        _ = listing.Label((planNeeded ? "RWAI_AccountPlanNeeded" : "RWAI_AccountSignInFailed").Translate());
-        GUI.color = Color.white;
-        List<ButtonSpec> buttons = [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ChatGptAccount.ShowError(account))];
-        if (planNeeded) buttons.Insert(0, new ButtonSpec("RWAI_SeePlans".Translate(), () => Application.OpenURL(ChatGptAccount.PlansPage)));
-        Buttons(listing, buttons);
     }
 
     // A row of buttons sized to their labels, packed to the left of the listing by drawing the row mirrored:

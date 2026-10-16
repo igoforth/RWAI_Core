@@ -8,9 +8,11 @@ public sealed class HttpDownloader(HttpClient http)
 {
     private const int BufferSize = 1 << 16;
 
-    // Streams to "<destination>.part" and renames on success. With resume, an existing .part is
-    // continued with a Range request and kept on failure; without it, any partial file is discarded.
-    public async Task DownloadFileAsync(
+    // Streams to "<destination>.part" and renames on success, returning the finished file's size in bytes
+    // (Content-Length when the server sent one, else what was written; a resumed download counts the whole
+    // file). With resume, an existing .part is continued with a Range request and kept on failure; without
+    // it, any partial file is discarded.
+    public async Task<long> DownloadFileAsync(
         Uri url,
         string destination,
         bool resume = false,
@@ -59,6 +61,7 @@ public sealed class HttpDownloader(HttpClient http)
 
             File.Move(partial, destination, overwrite: true);
             progress?.Complete(progressItem);
+            return written;
         }
         catch when (!resume)
         {

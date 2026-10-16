@@ -38,7 +38,8 @@ public sealed record StatusBarLayout(Rect Icon, Rect Text, IReadOnlyList<Rect> B
 }
 
 // The slim bar at the top of the settings page: the runtime's state and tier, and the actions that
-// follow from the state (RuntimeActions), with the rarely used ones behind an overflow menu.
+// follow from the state (RuntimeActions) in the provider's words, with the rarely used ones behind an
+// overflow menu.
 public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeCommands commands)
 {
     private const float TierGap = 12f;
@@ -54,12 +55,12 @@ public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime
         if (actions.Secondary is { } secondary) shown.Add((secondary, true));
         var font = Text.Font;
         Text.Font = GameFont.Small;
-        var layout = StatusBarLayout.Compute(bar, [.. shown.Select(s => RuntimeCommands.Label(s.Action))], label => Text.CalcSize(label).x, actions.Overflow.Count > 0);
+        var layout = StatusBarLayout.Compute(bar, [.. shown.Select(s => commands.Label(s.Action))], label => Text.CalcSize(label).x, actions.Overflow.Count > 0);
         Text.Font = font;
 
         Widgets.DrawBoxSolid(bar, Background);
         if (StatusChip.Icon(snapshot.Status) is { } icon) GUI.DrawTexture(layout.Icon, icon);
-        DrawText(layout.Text, snapshot.Text, TierName());
+        DrawText(layout.Text, snapshot.TotalBytes is { } total ? snapshot.Text + " " + "RWAI_DownloadOf".Translate(DownloadSize.Exact(total)) : snapshot.Text, TierName());
 
         for (var i = 0; i < shown.Count; i++)
             DrawButton(layout.Buttons[i], layout.Labels[i], shown[i].Action, shown[i].Active);
@@ -88,6 +89,7 @@ public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime
 
     private void DrawButton(Rect rect, string label, RuntimeAction action, bool active)
     {
+        if (commands.Tooltip(action) is { } tip) TooltipHandler.TipRegion(rect, tip);
         if (Widgets.ButtonText(rect, label, active: active)) commands.Run(action);
     }
 
@@ -97,7 +99,7 @@ public sealed class StatusBar(AICoreSettings settings, RuntimeSupervisor runtime
         if (!Widgets.ButtonText(rect, "...")) return;
         List<FloatMenuOption> options = [];
         foreach (var action in actions)
-            options.Add(new FloatMenuOption(RuntimeCommands.Label(action), () => commands.Run(action)));
+            options.Add(new FloatMenuOption(commands.Label(action), () => commands.Run(action)));
         Find.WindowStack.Add(new FloatMenu(options));
     }
 

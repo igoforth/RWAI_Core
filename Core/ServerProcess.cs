@@ -20,6 +20,10 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     // Called on the thread pool with each provider status the server reports (hello and every heartbeat).
     public Action<ProviderStatusWire>? ProviderChanged { get; set; }
 
+    // Called on the thread pool with the hosted providers' records on disk, which every hello reports whatever
+    // provider the server runs.
+    public Action<IReadOnlyDictionary<string, ProviderAccountWire>>? AccountsReported { get; set; }
+
     public async Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
         ArgumentNullException.ThrowIfNull(onReady);
@@ -81,6 +85,10 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
                 ProviderChanged = status =>
                 {
                     if (!lifetime.IsCancellationRequested) ProviderChanged?.Invoke(status);
+                },
+                AccountsReported = accounts =>
+                {
+                    if (!lifetime.IsCancellationRequested) AccountsReported?.Invoke(accounts);
                 },
             };
             client.Transport = transport;

@@ -81,4 +81,38 @@ public class RuntimeActionsTests
         foreach (var state in Enum.GetValues<RuntimeState>())
             Assert.NotNull(RuntimeActions.For(state, installed).Primary);
     }
+
+    [Theory]
+    [InlineData(ModelProvider.ChatGpt)]
+    [InlineData(ModelProvider.CustomServer)]
+    [InlineData(ModelProvider.ClaudeCode)]
+    public void Stop_reads_pause_with_a_tooltip_on_a_hosted_provider(ModelProvider provider)
+    {
+        Assert.Equal("RWAI_Pause", RuntimeActions.LabelKey(RuntimeAction.Stop, provider));
+        Assert.Equal("RWAI_PauseTip", RuntimeActions.TooltipKey(RuntimeAction.Stop, provider));
+        Assert.Equal("RWAI_Paused", RuntimeActions.StatusKey(ServerStatus.Offline, provider));
+    }
+
+    [Fact]
+    public void Stop_reads_stop_without_a_tooltip_on_the_local_provider()
+    {
+        Assert.Equal("RWAI_Stop", RuntimeActions.LabelKey(RuntimeAction.Stop, ModelProvider.Local));
+        Assert.Null(RuntimeActions.TooltipKey(RuntimeAction.Stop, ModelProvider.Local));
+        Assert.Equal("RWAI_Offline", RuntimeActions.StatusKey(ServerStatus.Offline, ModelProvider.Local));
+    }
+
+    [Theory]
+    [InlineData(ModelProvider.Local)]
+    [InlineData(ModelProvider.ChatGpt)]
+    public void Only_stop_and_the_resting_text_follow_the_provider(ModelProvider provider)
+    {
+        foreach (var action in Enum.GetValues<RuntimeAction>().Where(a => a != RuntimeAction.Stop))
+        {
+            Assert.Equal(RuntimeActions.LabelKey(action, ModelProvider.Local), RuntimeActions.LabelKey(action, provider));
+            Assert.Null(RuntimeActions.TooltipKey(action, provider));
+        }
+        Assert.Equal("RWAI_Start", RuntimeActions.LabelKey(RuntimeAction.Start, provider));
+        foreach (var status in Enum.GetValues<ServerStatus>().Where(s => s != ServerStatus.Offline))
+            Assert.Equal("RWAI_" + status, RuntimeActions.StatusKey(status, provider));
+    }
 }

@@ -4,16 +4,17 @@ using System.Net.Http;
 namespace AICore;
 
 // Downloads a complete runtime: the cosmopolitan python that hosts the server, the latest llamafile
-// and AIServer releases, the server version pin, and the chosen model (none for a hosted provider).
-// Returns the server release tag.
+// and AIServer releases, the server version pin, and the chosen model (none for a hosted provider),
+// recording each finished file's size and source in installed.json as it goes. Returns the server release tag.
 public sealed class RuntimeInstaller(HttpClient http)
 {
     private readonly GitHubReleaseClient _releases = new(http);
     private readonly HttpDownloader _downloader = new(http);
 
-    public async Task<string> InstallAsync(RuntimeLayout layout, ModelSpec? model, bool includePrereleases, Action<int>? onPercent, CancellationToken token)
+    public async Task<string> InstallAsync(RuntimeLayout layout, ModelSpec? model, bool includePrereleases, Action<InstallProgress>? onProgress, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(layout);
+        var installed = InstalledManifest.Load(layout.Installed);
 
         _ = Directory.CreateDirectory(layout.Bin);
         _ = Directory.CreateDirectory(layout.Models);
@@ -26,22 +27,34 @@ public sealed class RuntimeInstaller(HttpClient http)
 
         List<long> sizes = [RuntimeCatalog.PythonExpectedBytes, RuntimeCatalog.Llamafile.ExpectedBytes, RuntimeCatalog.Server.ExpectedBytes];
         if (model is not null) sizes.Add(model.ExpectedBytes);
-        var progress = new DownloadProgress(sizes, onPercent ?? (_ => { }));
+        var progress = new DownloadProgress(sizes, onProgress ?? (_ => { }));
 
-        await _downloader.DownloadFileAsync(RuntimeCatalog.PythonUrl, layout.Python, progress: progress, progressItem: 0, token: token).ConfigureAwait(false);
+        var pythonBytes = await _downloader.DownloadFileAsync(RuntimeCatalog.PythonUrl, layout.Python, progress: progress, progressItem: 0, token: token).ConfigureAwait(false);
         EnsureExecutable(layout.Python);
+        Record(installed, layout, layout.Python, pythonBytes, RuntimeCatalog.PythonUrl.AbsoluteUri);
 
-        await _downloader.DownloadFileAsync(llamafileUrl, layout.Llamafile, progress: progress, progressItem: 1, token: token).ConfigureAwait(false);
+        var llamafileBytes = await _downloader.DownloadFileAsync(llamafileUrl, layout.Llamafile, progress: progress, progressItem: 1, token: token).ConfigureAwait(false);
         EnsureExecutable(layout.Llamafile);
+        Record(installed, layout, layout.Llamafile, llamafileBytes, llamafile.TagName);
 
-        await _downloader.DownloadFileAsync(serverUrl, layout.Server, progress: progress, progressItem: 2, token: token).ConfigureAwait(false);
+        var serverBytes = await _downloader.DownloadFileAsync(serverUrl, layout.Server, progress: progress, progressItem: 2, token: token).ConfigureAwait(false);
         await File.WriteAllTextAsync(layout.Version, server.TagName, token).ConfigureAwait(false);
+        Record(installed, layout, layout.Server, serverBytes, server.TagName);
 
         // Models are gigabytes; keep the partial file so an interrupted download continues next time.
         if (model is not null)
-            await _downloader.DownloadFileAsync(model.Url, layout.ModelPath(model), resume: true, progress: progress, progressItem: 3, token: token).ConfigureAwait(false);
+        {
+            var modelBytes = await _downloader.DownloadFileAsync(model.Url, layout.ModelPath(model), resume: true, progress: progress, progressItem: 3, token: token).ConfigureAwait(false);
+            Record(installed, layout, layout.ModelPath(model), modelBytes, model.FileName);
+        }
 
         return server.TagName;
+    }
+
+    private static void Record(InstalledManifest installed, RuntimeLayout layout, string path, long bytes, string source)
+    {
+        installed.Record(path, bytes, source, DateTime.UtcNow);
+        installed.Save(layout.Installed);
     }
 
     // Unix: mode 755. Windows: drop the Mark of the Web and lower the integrity level, both of which

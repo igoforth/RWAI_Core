@@ -65,6 +65,18 @@ public class StatusBarLayoutTests
     }
 
     [Fact]
+    public void A_hosted_provider_online_lays_out_pause_and_restart_before_the_overflow()
+    {
+        var layout = StatusBarLayout.Compute(Bar, ["Pause", "Restart"], Measure, hasOverflow: true);
+
+        Assert.Equal(["Pause", "Restart"], layout.Labels);
+        Assert.Equal(2, layout.Buttons.Count);
+        Assert.Equal(layout.Overflow.x - StatusBarLayout.Gap, layout.Buttons[1].xMax);
+        Assert.Equal(layout.Buttons[1].x - StatusBarLayout.Gap, layout.Buttons[0].xMax);
+        Assert.All(layout.Buttons, button => Assert.Equal(StatusBarLayout.ButtonMinWidth, button.width));
+    }
+
+    [Fact]
     public void A_long_action_label_widens_its_button()
     {
         var layout = StatusBarLayout.Compute(Bar, ["Check for updates now please", "Stop"], Measure, hasOverflow: false);

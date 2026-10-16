@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <RWAI_Welcome>Velkommen til RimWorldAI!
-
-Du har downloadet modulet, nu lad os få AI'en i gang! "Fortsæt" vil downloade de nødvendige AI-filer i baggrunden. Dette kan tage lidt tid, da AI'en, afhængigt af den valgte størrelse, er mellem 2 til 8 GB – tak for din tålmodighed!
-
-Når den er sat op, kan RimWorldAI køre helt offline. Hvis du deaktiverer automatiske opdateringer, er der ikke brug for internetforbindelse, hvilket holder dine AI-interaktioner lige så private som dine kolonihemmeligheder!
-
-Foretrækker du at tjekke for opdateringer efter din egen tidsplan? Gå blot til indstillinger for at tjekke manuelt, når du ønsker det.
-
-Aktivér automatiske opdateringer for ubesværet at holde din AI i topform, og sikre at du altid har de bedste og nyeste funktioner.
-
-God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
+    <RWAI_WelcomeIntro>RimWorldAI skriver kunstbeskrivelser og kolonisters minder med en sprogmodel. Hvor skal dens svar komme fra?</RWAI_WelcomeIntro>
+    <RWAI_WelcomeLocal>Kører en model på dit GPU. Intet forlader denne computer.</RWAI_WelcomeLocal>
+    <RWAI_WelcomeChatGpt>Bruger den ChatGPT-abonnement, du allerede betaler for (Go, Plus, Pro). Du skal logge ind i din browser som det næste.</RWAI_WelcomeChatGpt>
+    <RWAI_WelcomeCustom>llama.cpp, Ollama, LM Studio eller lignende, her eller på en computer, du kontrollerer. Du skal indtaste adressen i næste trin.</RWAI_WelcomeCustom>
+    <RWAI_WelcomeDownload>omtrent {0} at downloade</RWAI_WelcomeDownload>
+    <RWAI_WelcomeRecommended>Anbefalet til dig</RWAI_WelcomeRecommended>
+    <RWAI_WelcomeNoGpu>Bedste kvalitet uden et stærkt GPU</RWAI_WelcomeNoGpu>
     <RWAI_AutoUpdate>Kontroller for opdateringer automatisk:</RWAI_AutoUpdate>
     <RWAI_IncludePrereleases>Inkluder testversioner:</RWAI_IncludePrereleases>
     <RWAI_IncludePrereleasesInfo>Testversioner af AI-serveren udgives, før en udgivelse er klar til alle, og kan have problemer. Lad denne være slået fra, medmindre du vil hjælpe med at teste. Hvis du slår den fra senere, beholder du den version, du har, indtil en almindelig udgivelse er nyere.</RWAI_IncludePrereleasesInfo>
@@ -48,11 +44,15 @@ God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_AccountServer>{0}, {1}</RWAI_AccountServer>
     <RWAI_Online>AI-server online</RWAI_Online>
     <RWAI_Busy>AI-serveren er optaget.</RWAI_Busy>
+    <RWAI_DownloadOf>af {0}</RWAI_DownloadOf>
     <RWAI_Error>AI Serverfejl</RWAI_Error>
     <RWAI_Offline>AI-server offline</RWAI_Offline>
+    <RWAI_Paused>Sat på pause</RWAI_Paused>
     <RWAI_Install>Installer</RWAI_Install>
     <RWAI_Start>Start</RWAI_Start>
     <RWAI_Stop>Stop</RWAI_Stop>
+    <RWAI_Pause>Pause</RWAI_Pause>
+    <RWAI_PauseTip>Stoppe med at sende anmodninger til {0}; intet sendes, før du trykker på Start.</RWAI_PauseTip>
     <RWAI_Restart>Genstart</RWAI_Restart>
     <RWAI_Update>Søg efter opdateringer</RWAI_Update>
     <RWAI_ResetButton>Nulstil</RWAI_ResetButton>
@@ -71,17 +71,18 @@ God historiefortælling og må din koloni blomstre!</RWAI_Welcome>
     <RWAI_ProviderLocal>Denne computer</RWAI_ProviderLocal>
     <RWAI_ProviderInfo>Hvor AI-svarene kommer fra. "Denne computer" kører en model, som RimWorldAI downloader, og intet lader din maskine. "ChatGPT" sender anmodningerne til OpenAI og bruger den ChatGPT-aftale, du allerede betaler for: du logger ind én gang i din browser, og på chatgpt.com kan du se, hvad denne mod har brugt, sætte en grænse for den eller afbryde forbindelsen. Anmodninger sendes kun ud, når der er noget at svare på, så en stille koloni koster ingenting.</RWAI_ProviderInfo>
     <RWAI_ProviderCustom>En server, du kører</RWAI_ProviderCustom>
+    <RWAI_ProviderCustomInSentence>serveren du kører</RWAI_ProviderCustomInSentence>
     <RWAI_ProviderPlanCustom>server</RWAI_ProviderPlanCustom>
     <RWAI_ProviderCustomInfo>Adressen på en model-server, der taler OpenAI chat-API'en, såsom llama.cpp, Ollama eller LM Studio, på denne computer eller en anden du kontrollerer. Indtast den som http://host:port, tilføj nøglen hvis serveren beder om en, og vælg eller indtast modellen. Kontroller forbinder til serveren og viser, hvad den tilbyder.</RWAI_ProviderCustomInfo>
-    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende sine anmodninger til {0} i stedet for den model, den downloader. Anmodninger sendes til den adresse, du indtaster; hvem der end kører den server, kan se dem. Modden gemmer kun adressen og nøglen på denne computer.
+    <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende sine anmodninger til {0} i stedet for den model, den downloader. Anmodninger sendes til den adresse, du indtaster; hvem der end kører den server, kan se dem. Moddet gemmer kun adressen og nøglen på denne computer.
 
 Hvad der forlader din computer:
-- Kunstbeskrivelser: genstandstypen, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
-- Kolonisters erindringer: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, inklusive navnene på andre involverede kolonister); samt deres tidligere erindringer.
+- Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
+- Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker med navnene på de andre involverede kolonister); samt deres tidligere minder.
 
-Hvad der aldrig forlader din computer: dine gemte filer, historikken over begivenheder gemt på denne computer, genstands-ID'er og alt fra andre modder.
+Hvad der aldrig forlader din computer: dine gemte filer, historikken over begivenheder gemt på denne computer, genstands-id'er og alt fra andre modder.
 
-Erindringer sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger af sig selv, mens du spiller.
+Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den, så RimWorldAI sender anmodninger af sig selv, mens du spiller; Fortsæt tillader dette.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>De vilkår, der måtte gælde, er dem for den server, du peger moddet mod. Hvis det er et program på denne computer, når intet videre end det program; hvis det er en af dine egne maskiner et andet sted, rejses anmodningerne dertil via dit netværk.</RWAI_ProviderTermsCustom>
@@ -102,20 +103,19 @@ Erindringer sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger
     <RWAI_ProviderPlanChatGpt>ChatGPT-abonnement</RWAI_ProviderPlanChatGpt>
     <RWAI_ProviderPlanClaude>Claude-plan</RWAI_ProviderPlanClaude>
     <RWAI_ProviderNoticeTitle>Brug din egen {0} til RimWorldAI</RWAI_ProviderNoticeTitle>
-    <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine anmodninger til {0} i stedet for modellen på din computer. Anmodninger tæller med i det abonnement, du allerede betaler for; modden tager intet gebyr for dette og ser aldrig din kontoadgangskode.
+    <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine anmodninger til {0} i stedet for modellen på din computer. Anmodninger tæller med i det abonnement, du allerede betaler for; moddet tager intet for dette og ser aldrig din kontoadgangskode.
 
 Hvad der forlader din computer:
-- Kunstbeskrivelser: genstandens type, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
-- Kolonisternes meinder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker med navnene på de andre involverede kolonister); samt deres tidligere minder.
+- Kunstbeskrivelser: genstandstypen, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
+- Kolonist-minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
 
-Hvad der aldrig forlader din computer: dine gemte filer, registreringen af begivenheder på denne computer, genstands-id'er, din kontoidentitet og alt fra andre modder.
+Hvad der aldrig forlader din computer: dine gemte filer, registreringen af begivenheder gemt på denne computer, genstands-id'er, din kontoidentitet og alt fra andre modder.
 
-Minder sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger på egen hånd, mens du spiller, uden en prompt hver gang. Marker feltet nedenfor for at tillade det; lad det være umarkeret, og kun kunstbeskrivelser, du åbner, vil blive sendt.
+Minder sorteres, mens kolonisterne sover, og kunst beskrives, når du åbner den, så RimWorldAI sender anmodninger af sig selv, mens du spiller, uden en meddelelse hver gang; Fortsæt tillader dette.
 
 {1}
 
-{2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser den denne meddelelse igen, før dit abonnement bruges.</RWAI_ProviderNoticeBody>
-    <RWAI_ProviderNoticeConsent>Lad RimWorldAI bruge min plan, mens jeg spiller, uden at spørge hver gang</RWAI_ProviderNoticeConsent>
+{2} kan ændre disse vilkår. Når RimWorldAI tilpasser sig en ændring, viser det denne meddelelse igen, før dit abonnement tages i brug.</RWAI_ProviderNoticeBody>
     <RWAI_ProviderTermsChatGpt>Log ind bruger OpenAI's egen side i din browser. Din brug er dækket af OpenAI's vilkår for Log ind med ChatGPT samt ChatGPT-vilkårene; forbrug vises under Indstillinger &gt; Forbrug på chatgpt.com, hvor du også kan angive et loft for denne app eller afbryde forbindelsen. RimWorldAI gemmer kun din login-token i RWAI-mappen på denne computer.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI kører Claude Code-programmet, du selv har installeret og logget ind på; det læser eller gemmer aldrig dine Claude-adgangsoplysninger. Din brug er dækket af Anthropics forbrugervilkår og anvendelsespolitik. Anthropics vilkår giver dig mulighed for at fravælge træning på dine samtaler i dine Claude-indstillinger. Hver anmodning er én tur mod din plans grænser, som visest af /usage i Claude Code.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsæt med ChatGPT</RWAI_ContinueWithChatGpt>
@@ -139,8 +139,6 @@ Minder sorteres, mens kolonisterne sover, så RimWorldAI sender anmodninger på 
     <RWAI_ProviderLimited>Brugsgrænse nået</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT tager ikke imod anmodninger lige nu: {0}. Minder venter, og kunstbeskrivelser forbliver som de er, indtil den gør.</RWAI_ProviderLimitDetail>
     <RWAI_ProviderFailed>Login blev ikke gennemført: {0}</RWAI_ProviderFailed>
-    <RWAI_AllowBackground>Brug min plan, mens jeg spiller:</RWAI_AllowBackground>
-    <RWAI_AllowBackgroundInfo>Kolonisters minder sorteres, mens de sover, hvilket sender en anmodning af sig selv uden at spørge dig hver gang. Når dette er slået til, bruger disse anmodninger din ChatGPT-plan, mens du spiller. Når det er slået fra, sendes kun de kunstbeskrivelser, du åbner, og minder venter, indtil du skifter tilbage til modellen på denne computer eller slår dette til.</RWAI_AllowBackgroundInfo>
     <RWAI_Reset>Dette vil forsøge at løse problemer ved at slette og gen-downloade AI-filerne.</RWAI_Reset>
     <RWAI_ResetTitle>Nulstil AI-kørselstiden?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Nulstil</RWAI_ResetConfirm>

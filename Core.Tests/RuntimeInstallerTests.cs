@@ -41,9 +41,10 @@ public class RuntimeInstallerTests : IDisposable
         var handler = Routes(model);
         using var http = handler.CreateClient();
         var layout = new RuntimeLayout(_root);
-        var percents = new List<int>();
+        var reported = new List<InstallProgress>();
 
-        var tag = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, percents.Add, CancellationToken.None);
+        var tag = await new RuntimeInstaller(http).InstallAsync(layout, model, includePrereleases: true, reported.Add, CancellationToken.None);
+        var percents = reported.Select(p => p.Percent).ToList();
 
         Assert.Equal("v0.9.0-alpha", tag);
         Assert.Equal(_python, await File.ReadAllBytesAsync(layout.Python));
@@ -55,7 +56,16 @@ public class RuntimeInstallerTests : IDisposable
         Assert.True(layout.IsComplete(model));
 
         Assert.Equal(100, percents[^1]);
-        Assert.True(percents.Zip(percents.Skip(1)).All(pair => pair.Second > pair.First), "percent must only increase");
+        Assert.True(percents.Zip(percents.Skip(1)).All(pair => pair.Second >= pair.First), "percent must never decrease");
+        Assert.Equal(_python.Length + _llamafile.Length + _server.Length + _model.Length, reported[^1].TotalBytes);
+
+        // the record carries each file as its server sized it, with where it came from
+        var installed = InstalledManifest.Load(layout.Installed);
+        Assert.Equal(_python.Length, installed.Files[RuntimeCatalog.PythonFileName].Bytes);
+        Assert.Equal(("0.8.13", _llamafile.Length), (installed.Files[RuntimeCatalog.Llamafile.FileName].Source, installed.Files[RuntimeCatalog.Llamafile.FileName].Bytes));
+        Assert.Equal(("v0.9.0-alpha", _server.Length), (installed.Files["AIServer.pyz"].Source, installed.Files["AIServer.pyz"].Bytes));
+        Assert.Equal((model.FileName, (long)_model.Length), (installed.Files[model.FileName].Source, installed.Files[model.FileName].Bytes));
+        Assert.All(installed.Files.Values, file => Assert.Equal(DateTimeKind.Utc, file.InstalledAt.Kind));
 
         // two release lookups, four downloads, nothing else
         Assert.Equal(6, handler.Requests.Count);
