@@ -323,6 +323,31 @@ public static class StoredNames
         return memory with { Text = map(memory.Text) };
     }
 
+    // The encounter's free texts: the labels and the letter (def names, biome and kinds hold no names).
+    public static PawnEncounter Map(PawnEncounter encounter, Func<string, string> map)
+    {
+        ArgumentNullException.ThrowIfNull(encounter);
+        ArgumentNullException.ThrowIfNull(map);
+        return encounter with
+        {
+            Where = encounter.Where with { Label = Optional(encounter.Where.Label, map), Faction = Optional(encounter.Where.Faction, map) },
+            How = encounter.How with
+            {
+                Label = Optional(encounter.How.Label, map),
+                Faction = Optional(encounter.How.Faction, map),
+                LetterLabel = Optional(encounter.How.LetterLabel, map),
+                Letter = Optional(encounter.How.Letter, map),
+            },
+            PawnFaction = Optional(encounter.PawnFaction, map),
+        };
+    }
+
+    private static string? Optional(string? text, Func<string, string> map) => text is null ? null : map(text);
+
+    public static IEnumerable<string?> Texts(PawnEncounter? encounter) => encounter is null
+        ? []
+        : [encounter.Where.Label, encounter.Where.Faction, encounter.How.Label, encounter.How.Faction, encounter.How.LetterLabel, encounter.How.Letter, encounter.PawnFaction];
+
     // Every placeholder in the texts given, for the names a job's input carried.
     public static IEnumerable<NamedText> Placeholders(params IEnumerable<string?>[] texts) =>
         texts.SelectMany(t => t).SelectMany(NameTokens.Placeholders);

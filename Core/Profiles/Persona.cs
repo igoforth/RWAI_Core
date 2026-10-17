@@ -185,5 +185,6 @@ internal static class ProfileJson
 [JsonSerializable(typeof(ProfileView))]
 [JsonSerializable(typeof(ProfileRow))]
 [JsonSerializable(typeof(ColonySeed))]
+[JsonSerializable(typeof(PawnEncounter))]
 [JsonSerializable(typeof(NameMigrationMark))]
 public sealed partial class ProfileJsonContext : JsonSerializerContext;

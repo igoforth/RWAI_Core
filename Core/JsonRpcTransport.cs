@@ -203,7 +203,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         var facts = job.Facts;
         var wire = await connection.InvokeAsync(
             "write_origin",
-            new WriteOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Draft, language),
+            new WriteOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Draft, language, job.Encounter),
             RpcJsonContext.Default.WriteOriginParams,
             RpcJsonContext.Default.WriteOriginResult,
             token).ConfigureAwait(false);

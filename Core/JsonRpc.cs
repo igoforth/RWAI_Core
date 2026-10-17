@@ -444,7 +444,8 @@ public sealed record SagaEntryWire(long Tick, string Text);
 
 // The profile jobs' params open with the pawn's facts (the consolidate shape without the mood, plus adult and
 // born_in_colony).
-public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language);
+// Encounter is omitted when the pawn has no encounter row (a pawn born in the colony).
+public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language, string? Encounter = null);
 
 public sealed record SplitOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language);
 

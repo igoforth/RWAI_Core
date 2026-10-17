@@ -304,7 +304,7 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/reflect_pawn",
-        Description = "Runs the profile pipeline on a pawn (raw, clean, digest, draft) and returns the sizes with the digest and draft texts.",
+        Description = "Runs the profile pipeline on a pawn (raw, clean, digest, draft) and returns the sizes with the digest and draft texts, and the pawn's encounter (where and how the player first met it) as the origin job receives it, with the stored row.",
         Tags = ["rwai"])]
     public static async Task<object> ReflectPawn(
         IRimBridgeContext ctx,
@@ -319,12 +319,15 @@ public sealed class RwaiBridgeTools
             var views = PawnReflection.Views(found);
             if (views is null) return Reply.Error("the pawn cannot be reflected now (not playing, or a save is in progress)");
             var measure = views.Measure;
+            var encounter = AICoreMod.Profiles?.Encounters.Read(found.thingIDNumber);
             return Reply.Ok(
                 ("pawn", PawnLookup.Describe(found)),
                 ("measure", new { raw = measure.Raw, clean = measure.Clean, digest = measure.Digest, draft = measure.Draft }),
                 ("draft", views.DraftText),
                 ("digest", views.DigestText),
                 ("clean", includeClean ? views.CleanText : null),
+                ("encounter", encounter is null ? null : EncounterRecorder.Render(encounter)),
+                ("encounterRow", encounter?.ToJson()),
                 ("backlog", AICoreMod.Profiles is { } profiles ? new { waiting = profiles.Backlog.Count, inFlight = profiles.Backlog.InFlightCount } : null));
         }).ConfigureAwait(false);
     }

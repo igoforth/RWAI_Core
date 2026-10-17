@@ -80,8 +80,9 @@ public abstract record Job
         IReadOnlyDictionary<string, string>? Names = null) : Job;
 
     // Weave the pawn's life before the colony into one paragraph from Draft, the pre-colony part of its draft
-    // (PawnDraft.RenderOrigin). Pawn is the mod's own correlation and does not travel.
-    public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft) : Job;
+    // (PawnDraft.RenderOrigin), closing with where and how the player first met the pawn when Encounter (its
+    // encounter row rendered, PawnEncounter.Render) is given. Pawn is the mod's own correlation and does not travel.
+    public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft, string? Encounter = null) : Job;
 
     // Retell the stored origin paragraph (Text) as the Bio tab's childhood and adulthood texts; runs after Origin and
     // again whenever the origin changes.

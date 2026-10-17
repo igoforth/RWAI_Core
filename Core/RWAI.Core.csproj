@@ -122,6 +122,7 @@
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="Profiles\CleanPawn.cs" />
         <Compile Include="Profiles\ColonySeed.cs" />
+        <Compile Include="Profiles\Encounter.cs" />
         <Compile Include="Profiles\GameTime.cs" />
         <Compile Include="Profiles\MemoryVoice.cs" />
         <Compile Include="Profiles\NameTokens.cs" />

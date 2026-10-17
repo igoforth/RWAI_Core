@@ -168,6 +168,22 @@ public static class DevActionsRegistration
                 ? $"{profiles.Saga(pawn.thingIDNumber)?.Entries.Count ?? 0} of {SagaLimits.MaxEntries} entries{(profiles.WritingSaga(pawn.thingIDNumber) ? ", writing" : "")}"
                 : "select a pawn", StatusInterval),
             () => SelectedPawn() is not null && AICoreMod.Ledger?.Session is not null));
+        handles.Add(DevActions.Register("Profiles", "Dump selected pawn's encounter",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
+                var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
+                var id = pawn.thingIDNumber;
+                var stored = profiles.Encounters.Read(id) ?? throw new InvalidOperationException(ProfileService.BornInColony(pawn)
+                    ? $"{pawn.LabelShort} was born in the colony and has no encounter"
+                    : $"{pawn.LabelShort} has no encounter yet; the backlog or the colonist sweep writes the fallback");
+                var rendered = EncounterRecorder.Render(stored);
+                WriteLog($"encounter-{id}", $"{rendered}\n\n==== stored\n{stored.ToJson()}\n");
+                DevLog.Actions.Info($"{pawn.LabelShort}: {rendered}");
+            },
+            DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
+                ? profiles.Encounters.Has(pawn.thingIDNumber) ? "recorded" : "none" : "select a pawn", StatusInterval),
+            () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));
         handles.Add(DevActions.Register("Profiles", "Dump selected pawn's card",
             () =>
             {

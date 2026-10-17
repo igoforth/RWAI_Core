@@ -125,6 +125,13 @@ public class JsonRpcTransportTests
         Assert.Equal("Ana, called Ana, ...", wire.GetProperty("draft").GetString());
         Assert.Equal((int)SupportedLanguage.German, wire.GetProperty("language").GetInt32());
         Assert.False(wire.TryGetProperty("pawn", out _));
+        Assert.False(wire.TryGetProperty("encounter", out _));
+
+        const string Met = "where: a site, Bandit camp (boreal forest); how: raid (enemy), by the Iron Bloods, as a pirate gunner of the Iron Bloods";
+        _ = await transport.SendAsync(new JobRequest(5, DateTime.UtcNow, SupportedLanguage.English, new Job.Origin(8, Facts, "Ana, called Ana, ...", Met)), CancellationToken.None);
+        wire = server.Requests.Last(r => r.Method == "write_origin").Params!.Value;
+        Assert.Equal(Met, wire.GetProperty("encounter").GetString());
+        Assert.Equal("Ana, called Ana, ...", wire.GetProperty("draft").GetString());
 
         var split = Assert.IsType<JobResult.OriginSplit>((await transport.SendAsync(new JobRequest(2, DateTime.UtcNow, SupportedLanguage.English, new Job.OriginSplit(7, Facts, "Ana was raised by wolves.")), CancellationToken.None)).Result);
         Assert.Equal(new JobResult.OriginSplit(7, "Ana was raised by wolves.", null), split);

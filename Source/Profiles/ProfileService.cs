@@ -75,7 +75,11 @@ public sealed class ProfileService
         this.session = session;
         this.online = online;
         this.client = client;
+        Encounters = new EncounterRecorder(session);
     }
+
+    // Where and how the player first met each pawn, which the origin job closes with.
+    public EncounterRecorder Encounters { get; }
 
     public ProfileBacklog Backlog { get; } = new();
 
@@ -114,6 +118,7 @@ public sealed class ProfileService
     // in flight for the old session.
     public void Reseed()
     {
+        Encounters.Reseed();
         var current = Session;
         if (ReferenceEquals(current, seededFor)) return;
         seededFor = current;
@@ -223,16 +228,19 @@ public sealed class ProfileService
         return Store(ProfileRow.Kind, pawn, new ProfileRow(text.Trim().Length <= ProfileLimits.MaxNotes ? text.Trim() : text.Trim()[..ProfileLimits.MaxNotes], ProfileSource.Player, Now).ToJson());
     }
 
-    // A new game: the starting colonists wait for profiles first, and the scenario's own text is kept as the
-    // colony's seed for the chronicle's first entry.
+    // A new game: the scenario's own text is kept as the colony's seed for the chronicle's first entry and as the
+    // starting colonists' encounter, and they wait for profiles first.
     public void GameStarted()
     {
         Reseed();
+        if (Session is { } current)
+        {
+            var seed = ColonySeedCapture.Capture(Find.TickManager.TicksGame);
+            _ = current.SetState(ColonySeed.Kind, ColonySeed.Key, seed.ToJson());
+            Encounters.Founders(PawnsFinder.AllMaps_FreeColonists, seed);
+            LogTool.Debug($"Profiles: colony seed stored for scenario '{seed.Scenario}' with {seed.Colonists.Count} colonists");
+        }
         OfferAll(PawnsFinder.AllMaps_FreeColonists, ProfileTrigger.Joined);
-        if (Session is not { } current) return;
-        var seed = ColonySeedCapture.Capture(Find.TickManager.TicksGame);
-        _ = current.SetState(ColonySeed.Kind, ColonySeed.Key, seed.ToJson());
-        LogTool.Debug($"Profiles: colony seed stored for scenario '{seed.Scenario}' with {seed.Colonists.Count} colonists");
     }
 
     // The scheduled task: offers the colony's own people (a colonist who joined or was born, a prisoner taken, since
@@ -251,6 +259,8 @@ public sealed class ProfileService
             Unanswered(running, $"no answer in {FlightLimit.TotalMinutes:0} minutes");
         }
         foreach (var retry in retries.Due(now)) Release(retry);
+        Encounters.Sweep(PawnsFinder.AllMaps_FreeColonists);
+        Encounters.Sweep(PawnsFinder.AllMaps_PrisonersOfColony);
         OfferAll(PawnsFinder.AllMaps_FreeColonists, ProfileTrigger.Joined);
         OfferAll(PawnsFinder.AllMaps_PrisonersOfColony, ProfileTrigger.Captured);
         if (!online()) return;
@@ -400,8 +410,10 @@ public sealed class ProfileService
         if (PawnReflection.Reflect(pawn) is not { } clean) return false;
         run.Names = run.Names.With(GameNames.People(clean));
         var draft = PawnDraft.RenderOrigin(PawnDigest.From(clean));
+        var encounter = EncounterFor(pawn, run.Facts);
+        if (encounter is not null) run.Names = run.Names.With(GameNames.Directory.Known(StoredNames.Placeholders(StoredNames.Texts(encounter))));
         var jobId = client.Submit<JobResult.Origin>(
-            new Job.Origin(id, run.Facts, draft),
+            new Job.Origin(id, run.Facts, draft, encounter is null ? null : EncounterRecorder.Render(encounter)),
             result => GameThread.Perform(() => OriginWritten(run, result)),
             (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
         if (jobId is null) return false;
@@ -409,6 +421,15 @@ public sealed class ProfileService
         run.JobId = jobId;
         LogTool.Debug($"Profiles: writing {run.Facts.Name}'s ({id}) origin from a {draft.Length}-character draft");
         return true;
+    }
+
+    // The encounter the origin closes with, written now from the fallback when the game never showed the pawn through
+    // the sighting hook; none for a pawn born in the colony, whose origin is its birth.
+    private PawnEncounter? EncounterFor(Pawn pawn, ProfileFacts facts)
+    {
+        if (facts.BornInColony) return null;
+        Encounters.Ensure(pawn);
+        return Encounters.Read(pawn.thingIDNumber);
     }
 
     // The first queued split whose pawn has no job in flight and whose pawn and origin are still there, as a flight of

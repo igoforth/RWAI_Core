@@ -27,6 +27,7 @@ public static class Archive_Add_Patch
             {
                 case Letter letter:
                     if (!letter.CanShowInLetterStack) return;
+                    AICoreMod.Profiles?.Encounters.Letter(archivable.ArchivedLabel, archivable.ArchivedTooltip);
                     Record(tick, EventSeverity.Letter(letter.def?.defName, Capture.Urgency(letter.def)), letter.def?.defName ?? nameof(Letter), archivable, letter.relatedFaction?.Name, letter.lookTargets);
                     break;
                 case Message message:
