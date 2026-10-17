@@ -130,7 +130,8 @@ public sealed class EncounterRecorder(Func<LedgerSession?> session)
         Reseed();
         if (session() is null) return;
         ColonySeed? seed = null;
-        foreach (var pawn in pawns)
+        // a copy: PawnsFinder hands out its cached list, which a write's own PawnsFinder calls rebuild mid-loop
+        foreach (var pawn in pawns.ToList())
         {
             if (pawn is null || known.Contains(pawn.thingIDNumber)) continue;
             Ensure(pawn, ref seed);
