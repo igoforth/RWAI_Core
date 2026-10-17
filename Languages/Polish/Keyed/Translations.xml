@@ -159,6 +159,9 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_ProviderModelInfo>Który model ChatGPT odpowiada. Lista pochodzi z Twojego konta ChatGPT; pierwszy z nich jest używany, dopóki nie wybierzesz innego.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Domyślnie ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Domyślnie ({0}; {1} dla wspomnień)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Domyślnie ({0}; {1} dla rozmów)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Domyślnie ({0}; {1} dla wspomnień i rozmów)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Domyślnie ({0}; {1} dla wspomnień, {2} dla rozmów)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Wczytywanie modeli...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Korzysta z planu ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} żądań, {1} tokenów w tej sesji</RWAI_ProviderUsage>

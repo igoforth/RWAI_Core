@@ -159,6 +159,9 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProviderModelInfo>Ktorý model ChatGPT odpovedá. Zoznam pochádza z vášho účtu ChatGPT; prvý sa použije, kým nevyberiete iný.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Predvolené ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Predvolené ({0}; {1} pre spomienky)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Predvolené ({0}; {1} pre rozhovory)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Predvolené ({0}; {1} pre spomienky a rozhovory)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Predvolené ({0}; {1} pre spomienky, {2} pre rozhovory)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Načítavajú sa vaše modely...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Použiť plán ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} požiadaviek, {1} žetónov túto reláciu</RWAI_ProviderUsage>

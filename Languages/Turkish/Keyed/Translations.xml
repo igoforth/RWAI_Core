@@ -159,6 +159,9 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProviderModelInfo>Cevapları hangi ChatGPT modelinin vereceği. Bu liste ChatGPT hesabınızdan alınır; siz başka bir tane seçene kadar ilki kullanılır.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Varsayılan ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Varsayılan ({0}; anılar için {1})</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Varsayılan ({0}; konuşmalar için {1})</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Varsayılan ({0}; anılar ve konuşmalar için {1})</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Varsayılan ({0}; anılar için {1}, konuşmalar için {2})</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Modelleriniz yükleniyor...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>ChatGPT planı kullanılıyor</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>Bu oturumda {0} istek, {1} simge</RWAI_ProviderUsage>

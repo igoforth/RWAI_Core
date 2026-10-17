@@ -36,6 +36,9 @@ public sealed class EventThrottle(Func<EventKind, long>? window = null)
         // RimTalk holds a spoken thought back 60,000 to 150,000 ticks; half a day keeps a daily repeat (kibble,
         // a dead relative's thought re-stacking) to at most two rows a day per pawn
         EventKind.Thought => 30_000,
+        // a conversation's subject is its own key, so the window only guards against applying one reply twice; the
+        // pair throttles live in the conversation scheduler
+        EventKind.Conversation => 60,
         _ => 0,
     };
 

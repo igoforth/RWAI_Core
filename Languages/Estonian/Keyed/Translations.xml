@@ -159,6 +159,9 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProviderModelInfo>Milline ChatGPT mudel vastab. Nimekiri pärineb sinu ChatGPT kontolt; esimest kasutatakse seni, kuni valid mõne teise.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Vaikimisi ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Vaikimisi ({0}; {1} mälestuste jaoks)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Vaikimisi ({0}; vestluste jaoks {1})</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Vaikimisi ({0}; {1} mälestuste ja vestluste jaoks)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Vaikimisi ({0}; {1} mälestuste jaoks, {2} vestluste jaoks)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Mudelite laadimine...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>ChatGPT paketi kasutamine</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} päringut, selle sessiooni jooksul {1} märki</RWAI_ProviderUsage>

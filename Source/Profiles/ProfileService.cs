@@ -164,6 +164,20 @@ public sealed class ProfileService
 
     public PawnSaga? Saga(int pawn) => GameNames.Render(StoredSaga(pawn));
 
+    // The pawn's card for a job that voices it (PawnCard.Render without the situation, which the caller renders apart):
+    // the persona, origin, saga and condensed memory as they read now. Null when the pawn has none of them yet, so the
+    // caller writes a thin card from the game's own facts. Game thread, like every reader here.
+    public string? Card(int pawn, string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        var persona = Persona(pawn);
+        var origin = Origin(pawn);
+        var saga = Saga(pawn);
+        var memory = Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(pawn)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson)?.Text : null;
+        if (persona is null && origin is null && (saga is null || saga.Entries.Count == 0) && string.IsNullOrWhiteSpace(memory)) return null;
+        return PawnCard.Render(name, persona, origin, saga, memory, names: GameNames.Directory.Resolve);
+    }
+
     private PawnOrigin? StoredOrigin(int pawn) => Payload(PawnOrigin.Kind, pawn) is { } json ? PawnOrigin.FromJson(json) : null;
 
     private Persona? StoredPersona(int pawn) => Payload(Profiles.Persona.Kind, pawn) is { } json ? Profiles.Persona.FromJson(json) : null;

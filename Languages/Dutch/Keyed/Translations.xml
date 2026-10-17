@@ -159,6 +159,9 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProviderModelInfo>Welk ChatGPT-model antwoordt. De lijst is afkomstig uit je ChatGPT-account; het eerste model wordt gebruikt totdat je een ander kiest.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Standaard ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Standaard ({0}; {1} voor herinneringen)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Standaard ({0}; {1} voor gesprekken)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Standaard ({0}; {1} voor herinneringen en gesprekken)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Standaard ({0}; {1} voor herinneringen, {2} voor gesprekken)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Je modellen worden geladen...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Gebruikt ChatGPT-abonnement</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} verzoeken, {1} tokens deze sessie</RWAI_ProviderUsage>

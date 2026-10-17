@@ -159,6 +159,9 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_ProviderModelInfo>Welches ChatGPT-Modell antwortet. Die Liste stammt aus Ihrem ChatGPT-Konto; das erste wird verwendet, bis Sie ein anderes auswählen.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} für Erinnerungen)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Standard ({0}; {1} für Gespräche)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Standard ({0}; {1} für Erinnerungen und Unterhaltungen)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Standard ({0}; {1} für Erinnerungen, {2} für Gespräche)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Deine Modelle werden geladen...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Nutzt ChatGPT-Abo</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} Anfragen, {1} Token in dieser Sitzung</RWAI_ProviderUsage>

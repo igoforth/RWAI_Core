@@ -159,6 +159,9 @@
     <RWAI_ProviderModelInfo>Какая модель ChatGPT отвечает. Список берется из вашего аккаунта ChatGPT; первая используется до тех пор, пока вы не выберете другую.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>По умолчанию ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>По умолчанию ({0}; {1} для воспоминаний)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>По умолчанию ({0}; {1} для разговоров)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>По умолчанию ({0}; {1} для воспоминаний и разговоров)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>По умолчанию ({0}; {1} для воспоминаний, {2} для разговоров)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Загрузка ваших моделей...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Использование плана ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>Запросов: {0}, токенов за эту сессию: {1}</RWAI_ProviderUsage>

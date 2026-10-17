@@ -18,6 +18,7 @@ public enum EventKind
     Tale = 8,
     Interaction = 9,
     Thought = 10,
+    Conversation = 11,
 }
 
 public enum PawnRole
@@ -46,6 +47,7 @@ public readonly record struct EventPawn(int Pawn, PawnRole Role);
 [JsonDerivedType(typeof(Tale), "tale")]
 [JsonDerivedType(typeof(Interaction), "interaction")]
 [JsonDerivedType(typeof(Thought), "thought")]
+[JsonDerivedType(typeof(Conversation), "conversation")]
 public abstract record EventPayload
 {
     // Payload layout version written to events.fmt; bump when a case changes shape in a way a reader must know about.
@@ -65,6 +67,7 @@ public abstract record EventPayload
         Tale => EventKind.Tale,
         Interaction => EventKind.Interaction,
         Thought => EventKind.Thought,
+        Conversation => EventKind.Conversation,
         _ => throw new InvalidOperationException($"unmapped payload {GetType().Name}"),
     };
 
@@ -103,6 +106,27 @@ public abstract record EventPayload
     // A memory a pawn gained, with its mood effect rounded to whole points.
     public sealed record Thought(PawnRef Pawn, string Def, string Label, int Mood, PawnRef? Other) : EventPayload;
 
+    // What pawns said to each other, written by a conversation feature mod when the reply is applied (the envelope's
+    // tick is the apply tick; TriggerTick is when it was said). Trigger names what started it ("interaction", ...),
+    // Def the vanilla InteractionDef and LogId its PlayLogEntry when there is one. Speakers lists the voiced pawns,
+    // initiator first, and each line's Speaker indexes it; About is a pawn talked about who has no voice. Lines hold
+    // name placeholders (NameTokens); every other field keeps the names as they stood. Decision is a consequential
+    // outcome's answer (yes, no or void), Sides the opinion each speaker took of another, Escalation none,
+    // cold_shoulder or social_fight.
+    public sealed record Conversation(
+        string Trigger,
+        string? Def,
+        int? LogId,
+        long TriggerTick,
+        PawnRef Initiator,
+        IReadOnlyList<PawnRef> Speakers,
+        PawnRef? About,
+        string Place,
+        IReadOnlyList<ConversationLine> Lines,
+        ConversationDecision? Decision,
+        IReadOnlyList<ConversationSide>? Sides,
+        string Escalation) : EventPayload;
+
     public string ToJson() => JsonSerializer.Serialize(this, LedgerJsonContext.Default.EventPayload);
 
     public static EventPayload? FromJson(string json)
@@ -111,6 +135,18 @@ public abstract record EventPayload
         return JsonSerializer.Deserialize(json, LedgerJsonContext.Default.EventPayload);
     }
 }
+
+// One line of a conversation: the index of its speaker in the conversation's speakers and the words.
+public sealed record ConversationLine(int Speaker, string Text);
+
+// How one speaker (From, an index into the speakers) came away about another (To): a thought tag from the fixed set
+// (ConversationThoughts) and the opinion it carries, already inside the trigger's bounds.
+public sealed record ConversationSide(int From, int To, string Thought, int Opinion);
+
+// A consequential outcome as the conversation decided it: the kind (romance, proposal, breakup, social_fight, ...),
+// the answer (yes, no, or void when the outcome could not apply), the vanilla prior the prompt carried, and whether
+// the answer was the only one offered (the floor or ceiling left one).
+public sealed record ConversationDecision(string Kind, string Answer, float Prior, bool Forced);
 
 // A pawn as a payload names it: the thingIDNumber that event_pawns and salience key on, the short name, and the
 // gender's label in the game's language (null for a pawn without one), so a prompt can refer to the pawn rightly.

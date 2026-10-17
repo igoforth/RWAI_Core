@@ -159,6 +159,9 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_ProviderModelInfo>Vilken ChatGPT-modell som svarar. Listan hämtas från ditt ChatGPT-konto; den första används tills du väljer en annan.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} för minnen)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Standard ({0}; {1} för konversationer)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Standard ({0}; {1} för minnen och konversationer)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Standard ({0}; {1} för minnen, {2} för konversationer)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Laddar dina modeller...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Använder ChatGPT-prenumeration</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} förfrågningar, {1} token under denna session</RWAI_ProviderUsage>

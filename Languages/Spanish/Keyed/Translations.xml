@@ -159,6 +159,9 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_ProviderModelInfo>Qué modelo de ChatGPT responde. La lista procede de tu cuenta de ChatGPT; el primero se usará hasta que elijas otro.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Predeterminado ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Predeterminado ({0}; {1} para recuerdos)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Predeterminado ({0}; {1} para conversaciones)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Predeterminado ({0}; {1} para recuerdos y conversaciones)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Predeterminado ({0}; {1} para recuerdos, {2} para conversaciones)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Cargando tus modelos...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Usando el plan de ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} solicitudes, {1} fichas esta sesión</RWAI_ProviderUsage>

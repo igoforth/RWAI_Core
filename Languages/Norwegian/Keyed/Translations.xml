@@ -159,6 +159,9 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_ProviderModelInfo>Hvilken ChatGPT-modell som svarer. Listen hentes fra ChatGPT-kontoen din; den første brukes til du velger en annen.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} for minner)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Standard ({0}; {1} for samtaler)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Standard ({0}; {1} for minner og samtaler)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Standard ({0}; {1} for minner, {2} for samtaler)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Laster inn modellene dine...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Bruker ChatGPT-abonnement</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} forespørsler, {1} poletter denne økten</RWAI_ProviderUsage>

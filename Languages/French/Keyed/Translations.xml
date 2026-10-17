@@ -159,6 +159,9 @@ Les souvenirs sont triés pendant que les colons dorment, les histoires sont ré
     <RWAI_ProviderModelInfo>Quel modèle ChatGPT répond. La liste provient de votre compte ChatGPT ; le premier est utilisé jusqu'à ce que vous en choisissiez un autre.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Par défaut ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Par défaut ({0} ; {1} pour les souvenirs)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Par défaut ({0} ; {1} pour les conversations)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Par défaut ({0} ; {1} pour les souvenirs et les conversations)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Par défaut ({0} ; {1} pour les souvenirs, {2} pour les conversations)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Chargement de vos modèles...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Utiliser le forfait ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} requêtes, {1} jetons cette session</RWAI_ProviderUsage>

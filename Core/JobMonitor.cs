@@ -151,6 +151,7 @@ public static class JobSummary
         Job.OriginSplit => "Bio tab",
         Job.Persona => "Persona",
         Job.Saga => "Saga entry",
+        Job.Conversation => "Conversation",
         _ => job.GetType().Name,
     };
 
@@ -163,6 +164,7 @@ public static class JobSummary
         Job.OriginSplit split => $"{Clip(split.Facts.Name)} ({split.Pawn})",
         Job.Persona persona => $"{Clip(persona.Facts.Name)} ({persona.Pawn})",
         Job.Saga saga => $"{Clip(saga.Facts.Name)} ({saga.Pawn}), event {saga.EventSeq}",
+        Job.Conversation conversation => Clip($"{conversation.Trigger.Def ?? conversation.Trigger.Kind}: {string.Join(", ", conversation.Speakers.Select(s => s.Name))}"),
         _ => "",
     };
 
@@ -175,6 +177,7 @@ public static class JobSummary
         JobResult.OriginSplit split => split.Adulthood is { } adulthood ? $"{split.Childhood} / {adulthood}" : split.Childhood,
         JobResult.Persona persona => $"{persona.Value.Temperament}, {persona.Value.Speech}, {persona.Value.Outlook}; wants {persona.Value.Wants}; fears {persona.Value.Fears}; {persona.Value.Habit}",
         JobResult.Saga saga => saga.Retire is { } retire ? $"{saga.Text} (retire {retire})" : saga.Text,
+        JobResult.Conversation conversation => $"{(conversation.Decision is { } decision ? decision + "; " : "")}{string.Join(" / ", conversation.Lines.Select(l => l.Text))}; {conversation.Escalation}",
         _ => result.GetType().Name,
     };
 

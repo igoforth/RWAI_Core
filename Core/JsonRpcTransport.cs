@@ -164,6 +164,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
                 Job.OriginSplit split => await SendAsync(connection, split, request.Language, token).ConfigureAwait(false),
                 Job.Persona persona => await SendAsync(connection, persona, request.Language, token).ConfigureAwait(false),
                 Job.Saga saga => await SendAsync(connection, saga, request.Language, token).ConfigureAwait(false),
+                Job.Conversation conversation => await SendAsync(connection, conversation, request.Language, token).ConfigureAwait(false),
                 _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
             };
             return span.Return(new JobResponse(request.JobId, clock.Elapsed, request.Language, result));
@@ -250,6 +251,17 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             RpcJsonContext.Default.WriteSagaResult,
             token).ConfigureAwait(false);
         return new JobResult.Saga(job.Pawn, job.EventSeq, wire.Text ?? "", wire.Retire);
+    }
+
+    private static async Task<JobResult.Conversation> SendAsync(JsonRpcConnection connection, Job.Conversation job, SupportedLanguage language, CancellationToken token)
+    {
+        var wire = await connection.InvokeAsync(
+            ConverseWire.Method,
+            ConverseWire.Params(job, language),
+            RpcJsonContext.Default.ConverseParams,
+            RpcJsonContext.Default.ConverseWireResult,
+            token).ConfigureAwait(false);
+        return ConverseWire.Result(job, wire);
     }
 
     // Asks the server to exit on its own; the caller still owns the process and falls back to signals.

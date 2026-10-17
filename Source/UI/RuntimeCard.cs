@@ -371,8 +371,17 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
         if (settings.ProviderModel.Length > 0) return Name(settings.ProviderModel);
         if (status.Model.Length == 0) return "RWAI_ProviderModelsLoading".Translate();
-        if (status.PreferredModels is { } preferred && preferred.TryGetValue("consolidate", out var memories) && !string.Equals(memories, status.Model, StringComparison.Ordinal))
-            return "RWAI_ProviderModelDefaultMemories".Translate(Name(status.Model), Name(memories));
+        string? Elsewhere(string job) => status.PreferredModels is { } preferred && preferred.TryGetValue(job, out var model) && !string.Equals(model, status.Model, StringComparison.Ordinal) ? model : null;
+        var memories = Elsewhere("consolidate");
+        var conversations = Elsewhere("converse");
+        if (memories is not null && conversations is not null)
+        {
+            return string.Equals(memories, conversations, StringComparison.Ordinal)
+                ? "RWAI_ProviderModelDefaultMemoriesConversations".Translate(Name(status.Model), Name(memories))
+                : "RWAI_ProviderModelDefaultSplit".Translate(Name(status.Model), Name(memories), Name(conversations));
+        }
+        if (memories is not null) return "RWAI_ProviderModelDefaultMemories".Translate(Name(status.Model), Name(memories));
+        if (conversations is not null) return "RWAI_ProviderModelDefaultConversations".Translate(Name(status.Model), Name(conversations));
         return "RWAI_ProviderModelDefault".Translate(Name(status.Model));
     }
 

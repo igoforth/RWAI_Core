@@ -108,6 +108,20 @@ public abstract record Job
         IReadOnlyList<Profiles.SagaEntry> Entries,
         int MaxEntries,
         IReadOnlyDictionary<string, string>? Names = null) : Job;
+
+    // One exchange between pawns (CONVERSATION.md 4): the trigger with the effects it offers, the voiced speakers'
+    // cards and situations, who else hears it, the scene and the shared recent events, and how many lines to write.
+    // Names are the names the request holds (speakers, listeners, the colony), which the mod tokenizes the reply's
+    // lines against on store; the server does not need them. Key is the mod's own correlation and does not travel.
+    public sealed record Conversation(
+        string Key,
+        AICore.Conversations.ConversationTrigger Trigger,
+        IReadOnlyList<AICore.Conversations.ConversationSpeaker> Speakers,
+        IReadOnlyList<AICore.Conversations.ConversationListener> Listeners,
+        string Scene,
+        string Shared,
+        AICore.Conversations.LineBounds Lines,
+        IReadOnlyList<Profiles.NamedText> Names) : Job;
 }
 
 public abstract record JobResult
@@ -128,6 +142,17 @@ public abstract record JobResult
     // Text is the new entry; Retire is null while the saga had room, else the index of the sent entry to drop or -1
     // to drop the new one. The mod enforces both whatever the server sent (SagaRules.Merge).
     public sealed record Saga(int Pawn, long EventSeq, string Text, int? Retire) : JobResult;
+
+    // The exchange as written: the decision's answer when one was asked, the lines (speaker indexes into the
+    // request's speakers), the sides' thoughts and opinions, the escalation chosen and an optional note. The mod
+    // checks every part against what the request offered (ConversationEffects) before anything applies.
+    public sealed record Conversation(
+        string Key,
+        string? Decision,
+        IReadOnlyList<Ledger.ConversationLine> Lines,
+        IReadOnlyList<Ledger.ConversationSide> Sides,
+        string Escalation,
+        string? Note) : JobResult;
 }
 
 // Who the pawn is, as plain facts the prompt states; numbers are inputs to the model, not verdicts.

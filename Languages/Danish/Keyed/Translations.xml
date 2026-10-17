@@ -159,6 +159,9 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_ProviderModelInfo>Hvilken ChatGPT-model der svarer. Listen kommer fra din ChatGPT-konto; den første bruges, indtil du vælger en anden.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} for minder)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Standard ({0}; {1} for samtaler)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Standard ({0}; {1} for minder og samtaler)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Standard ({0}; {1} for minder, {2} for samtaler)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Indlæser dine modeller...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Bruger ChatGPT-abonnement</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} anmodninger, {1} tokens i denne session</RWAI_ProviderUsage>

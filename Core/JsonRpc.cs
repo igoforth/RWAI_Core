@@ -490,6 +490,8 @@ public sealed record WriteSagaResult(string Text, int? Retire);
 [JsonSerializable(typeof(PersonaWire))]
 [JsonSerializable(typeof(WriteSagaParams))]
 [JsonSerializable(typeof(WriteSagaResult))]
+[JsonSerializable(typeof(ConverseParams))]
+[JsonSerializable(typeof(ConverseWireResult))]
 [JsonSerializable(typeof(ProviderStatusWire))]
 [JsonSerializable(typeof(ProviderAccountWire))]
 [JsonSerializable(typeof(ProviderLoginResult))]

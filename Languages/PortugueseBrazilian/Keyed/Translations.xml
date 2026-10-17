@@ -159,6 +159,9 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_ProviderModelInfo>Qual modelo do ChatGPT responde. A lista vem da sua conta do ChatGPT; o primeiro é usado até que você escolha outro.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Padrão ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Padrão ({0}; {1} para memórias)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Padrão ({0}; {1} para conversas)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Padrão ({0}; {1} para memórias e conversas)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Padrão ({0}; {1} para memórias, {2} para conversas)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Carregando seus modelos...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Usando o plano do ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} solicitações, {1} tokens nesta sessão</RWAI_ProviderUsage>

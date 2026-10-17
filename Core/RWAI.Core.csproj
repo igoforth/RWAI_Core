@@ -77,6 +77,13 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="Conversations\ConversationBudget.cs" />
+        <Compile Include="Conversations\ConversationJob.cs" />
+        <Compile Include="Conversations\ConversationRules.cs" />
+        <Compile Include="Conversations\ConversationScheduler.cs" />
+        <Compile Include="Conversations\ConverseWire.cs" />
+        <Compile Include="Conversations\DecisionOdds.cs" />
+        <Compile Include="Conversations\SituationText.cs" />
         <Compile Include="DataMigrations.cs" />
         <Compile Include="Diagnostics\DevActions.cs" />
         <Compile Include="Diagnostics\DevBoard.cs" />

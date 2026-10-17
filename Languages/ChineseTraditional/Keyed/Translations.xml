@@ -159,6 +159,9 @@
     <RWAI_ProviderModelInfo>由哪一個 ChatGPT 模型回答。此列表來自您的 ChatGPT 帳號；在您選擇其他模型之前，將預設使用第一個。</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>預設 ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>預設 ({0}；記憶為 {1})</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>預設 ({0}；對話為 {1})</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>預設 ({0}；回憶與對話為 {1})</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>預設（{0}；記憶為 {1}，對話為 {2}）</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>正在載入您的模型...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>使用 ChatGPT 方案</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>此會話共有 {0} 個請求，{1} 個 Token</RWAI_ProviderUsage>

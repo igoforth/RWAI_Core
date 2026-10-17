@@ -159,6 +159,9 @@
     <RWAI_ProviderModelInfo>用于回答的 ChatGPT 模型。该列表来自你的 ChatGPT 账号；在选择其他模型之前，将默认使用第一个。</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>默认（{0}）</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>默认（{0}；记忆为 {1}）</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>默认（{0}；对话为 {1}）</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>默认（{0}；记忆与对话为 {1}）</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>默认（{0}；记忆为 {1}，对话为 {2}）</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>正在加载您的模型...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>使用 ChatGPT 方案</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>本会话共有 {0} 个请求，{1} 个 token</RWAI_ProviderUsage>

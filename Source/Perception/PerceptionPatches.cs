@@ -251,13 +251,31 @@ public static class PlayLog_Add_Patch
 {
     public static void Postfix(LogEntry entry)
     {
+        if (InteractionCapture.Held) return;
+        InteractionCapture.Record(entry);
+    }
+}
+
+// The interaction event the log hook writes, open to a feature mod that holds an interaction: while Held is set (a
+// conversation mod's hold around TryInteractWith, game thread only) the hook leaves the entry alone, and the mod calls
+// Record itself if the hold falls back to vanilla, so consolidation sees one event, not two.
+public static class InteractionCapture
+{
+    public static bool Held { get; set; }
+
+    // Writes the entry's Interaction event as the log hook would: only defs EventSeverity records, only with a colony
+    // pawn on either side, with the initiator as Doer, the recipients as Subjects and the listeners around the
+    // initiator. Returns the event's seq, or 0 when nothing was written.
+    public static long Record(LogEntry entry)
+    {
         var (def, initiator, packs) = entry switch
         {
             PlayLogEntry_Interaction interaction => (interaction.intDef, interaction.initiator, interaction.extraSentencePacks),
             PlayLogEntry_InteractionSinglePawn single => (single.intDef, single.initiator, single.extraSentencePacks),
             _ => (null, null, null),
         };
-        if (def is null || initiator is null || EventSeverity.Interaction(def.defName) == 0) return;
+        if (def is null || initiator is null || EventSeverity.Interaction(def.defName) == 0) return 0;
+        long seq = 0;
         Capture.Run("PlayLog.Add", () =>
         {
             List<Pawn> recipients = entry switch
@@ -274,8 +292,9 @@ public static class PlayLog_Add_Patch
             var single = recipients.Count == 1 && entry is not PlayLogEntry_InteractionWithMany ? Capture.Ref(recipients[0]) : null;
             var payload = new EventPayload.Interaction(def.defName, def.label ?? def.defName, Capture.Ref(initiator), single, outcomes);
             var subject = $"{def.defName}:{initiator.ThingID}:{(single is null ? "many" : recipients[0].ThingID)}";
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Interaction(def.defName, outcomes), payload, pawns), subject);
+            seq = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Interaction(def.defName, outcomes), payload, pawns), subject);
         });
+        return seq;
     }
 }
 

@@ -5,8 +5,9 @@ using Verse;
 namespace AICore.Perception;
 
 // The game side of Perceivers: the colony's humanlikes on the event's map as observers, GenSight for line of
-// sight, and GenClamor's region walk for earshot. Game thread only, called from a hook's postfix.
-internal static class Witnesses
+// sight, and GenClamor's region walk for earshot. Game thread only, called from a hook's postfix. Public for the
+// feature mods that record who heard them (a conversation's listeners).
+public static class Witnesses
 {
     // GenClamor.DoClamor's cap on the regions a sound walks through. RegionTraverser counts only regions that are not
     // doorways toward it (ShouldCountRegion), the origin included, so the reached set holds up to this many room
@@ -38,7 +39,7 @@ internal static class Witnesses
     }
 
     // Appends the perceivers of an event at the cell to its pawns, skipping those already involved.
-    public static void Add(List<EventPawn> pawns, Map? map, IntVec3 cell, PerceptionKind kind) =>
+    internal static void Add(List<EventPawn> pawns, Map? map, IntVec3 cell, PerceptionKind kind) =>
         pawns.AddRange(Around(map, cell, kind, pawns.Select(p => p.Pawn).ToHashSet()));
 
     private static Observer Read(Pawn pawn)

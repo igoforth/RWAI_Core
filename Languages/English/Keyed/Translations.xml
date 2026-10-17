@@ -166,6 +166,9 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProviderModelInfo>Which ChatGPT model answers. The list comes from your ChatGPT account. Until you pick one, the first is used, and colonists' memories go to the faster model ChatGPT offers for that; a model you pick is used for everything.</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>Default ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>Default ({0}; {1} for memories)</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>Default ({0}; {1} for conversations)</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>Default ({0}; {1} for memories and conversations)</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>Default ({0}; {1} for memories, {2} for conversations)</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>Loading your models...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>Using ChatGPT plan</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} requests, {1} tokens this session</RWAI_ProviderUsage>

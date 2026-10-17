@@ -159,6 +159,9 @@
     <RWAI_ProviderModelInfo>回答に使用するChatGPTモデル。リストはご自身のChatGPTアカウントから取得されます。別のモデルを選択するまでは最初のモデルが使用されます。</RWAI_ProviderModelInfo>
     <RWAI_ProviderModelDefault>デフォルト ({0})</RWAI_ProviderModelDefault>
     <RWAI_ProviderModelDefaultMemories>デフォルト（{0}。思い出は{1}）</RWAI_ProviderModelDefaultMemories>
+    <RWAI_ProviderModelDefaultConversations>デフォルト ({0}; 会話は {1})</RWAI_ProviderModelDefaultConversations>
+    <RWAI_ProviderModelDefaultMemoriesConversations>デフォルト ({0}; メモリと会話は {1})</RWAI_ProviderModelDefaultMemoriesConversations>
+    <RWAI_ProviderModelDefaultSplit>デフォルト（{0}。記憶は{1}、会話は{2}）</RWAI_ProviderModelDefaultSplit>
     <RWAI_ProviderModelsLoading>モデルを読み込んでいます...</RWAI_ProviderModelsLoading>
     <RWAI_ProviderUsingPlan>ChatGPTプランを使用中</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>このセッション: {0} 件のリクエスト、{1} 個のトークン</RWAI_ProviderUsage>

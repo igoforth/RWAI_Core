@@ -89,7 +89,7 @@ public sealed class RwaiBridgeTools
         Tags = ["rwai"])]
     public static object ListEvents(
         [ToolParameter(Description = "A pawn id number; 0 for any pawn")] int pawn = 0,
-        [ToolParameter(Description = "An EventKind name (Letter, Message, Death, Downed, MentalState, Incident, Tale, Interaction, Thought, Note, ArtDescribed)")] string? kind = null,
+        [ToolParameter(Description = "An EventKind name (Letter, Message, Death, Downed, MentalState, Incident, Tale, Interaction, Thought, Conversation, Note, ArtDescribed)")] string? kind = null,
         [ToolParameter(Description = "Only events at or after this game tick, for a pawn")] long sinceTick = 0,
         [ToolParameter(Description = "At most this many events from the query")] int limit = 100,
         [ToolParameter(Description = "Page offset")] int offset = 0)
@@ -106,6 +106,24 @@ public sealed class RwaiBridgeTools
         else events = session.Query.RecentEvents(most);
         var (items, page) = BridgePaging.Take(events, offset, most, ShapeEvent);
         return Reply.Page("events", items, page);
+    }
+
+    [Tool("rwai/list_conversations",
+        Description = "Conversations the ledger holds for the current game, newest first: who spoke, the trigger, the lines with the current names, the sides' thoughts and the escalation. A pawn id limits them to its own.",
+        ResultDescription = "conversations (seq, tick, triggerTick, trigger, def, logId, place, speakers, lines, sides, decision, escalation, pawns with roles) and page.",
+        Tags = ["rwai"])]
+    public static object ListConversations(
+        [ToolParameter(Description = "A pawn id number; 0 for any pawn")] int pawn = 0,
+        [ToolParameter(Description = "At most this many conversations from the query")] int limit = 50,
+        [ToolParameter(Description = "Page offset")] int offset = 0)
+    {
+        if (AICoreMod.Ledger?.Session is not { } session) return Reply.Error(NoSession);
+        var most = limit <= 0 ? 50 : limit;
+        var events = pawn != 0
+            ? [.. session.Query.EventsForPawn(pawn, 0, most * 4).Where(e => e.Kind == EventKind.Conversation).Take(most)]
+            : session.Query.EventsByKind(EventKind.Conversation, most);
+        var (items, page) = BridgePaging.Take(events, offset, most, ShapeConversation);
+        return Reply.Page("conversations", items, page);
     }
 
     [Tool("rwai/list_salience",
@@ -403,6 +421,29 @@ public sealed class RwaiBridgeTools
         pawns = e.Pawns.Select(p => new { id = p.Pawn, role = p.Role.ToString() }).ToList(),
         payload = e.PayloadJson,
     };
+
+    internal static object ShapeConversation(StoredEvent e)
+    {
+        if (e.DecodePayload() is not EventPayload.Conversation c) return ShapeEvent(e);
+        string Speaker(int index) => index >= 0 && index < c.Speakers.Count ? GameNames.Render(NameTokens.Token(NameKeys.Pawn(c.Speakers[index].Id), c.Speakers[index].Name)) : "?";
+        return new
+        {
+            seq = e.Seq,
+            tick = e.Tick,
+            triggerTick = c.TriggerTick,
+            trigger = c.Trigger,
+            def = c.Def,
+            logId = c.LogId,
+            place = c.Place,
+            severity = e.Severity,
+            speakers = c.Speakers.Select(p => new { id = p.Id, name = p.Name }).ToList(),
+            lines = c.Lines.Select(l => $"{Speaker(l.Speaker)}: {GameNames.Render(l.Text)}").ToList(),
+            sides = c.Sides?.Select(s => new { from = Speaker(s.From), to = Speaker(s.To), thought = s.Thought, opinion = s.Opinion }).ToList(),
+            decision = c.Decision,
+            escalation = c.Escalation,
+            pawns = e.Pawns.Select(p => new { id = p.Pawn, role = p.Role.ToString() }).ToList(),
+        };
+    }
 
     private static object ShapeJob(JobEntry e, DateTime now) => new
     {
