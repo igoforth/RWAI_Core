@@ -3,7 +3,7 @@ namespace AICore.Tests;
 public class JobMonitorTests
 {
     private static JobRequest Art(uint id, string title = "Sculpture") =>
-        new(id, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(7, "<xml/>", title, "Plain"));
+        new(id, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(7, TestArt.Piece, title, "Plain"));
 
     // A Release build never registers the feed, which is what raises the limit: the monitor keeps the queue and
     // the job in flight but no finished jobs.

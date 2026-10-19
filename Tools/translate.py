@@ -6,7 +6,8 @@
 """Translate this mod's Keyed strings from English into the other RimWorld languages.
 
 Only strings that are missing or empty are sent to the model, so a run after adding one key costs
-one request per language; ``--all`` redoes everything and ``--key`` limits a run to given keys. Translations come from
+one request per language; a comment right before a key in the English file is sent with it as context (what the
+string is for, what its placeholders stand for), which a short or ambiguous string needs; ``--all`` redoes everything and ``--key`` limits a run to given keys. Translations come from
 OpenRouter (``OPENROUTER_API_KEY``) through its Python SDK.
 
 Run from the mod root (the directory holding ``Languages/``)::
@@ -125,7 +126,7 @@ class Translator:
     async def __aexit__(self, *exc: object) -> None:
         await self._client.__aexit__(*exc)
 
-    async def translate(self, text: str, language: str) -> str:
+    async def translate(self, text: str, language: str, context: str | None = None) -> str:
         async with self._slots:
             await self._limiter.acquire()
             response = await self._client.chat.send_async(
@@ -139,6 +140,7 @@ class Translator:
                             f"Translate the input text into {language}. "
                             "Keep line breaks, placeholders such as {0} and markup exactly as they are. "
                             "Give one translation, no alternatives, no notes."
+                            + (f" Context for this string: {context}" if context else "")
                         ),
                     },
                     {"role": "user", "content": text},
@@ -173,7 +175,25 @@ def read_keyed(path: Path) -> dict[str, str]:
     if not path.exists():
         return {}
     root = ET.parse(path).getroot()
-    return {element.tag: element.text or "" for element in root}
+    return {element.tag: element.text or "" for element in root if isinstance(element.tag, str)}
+
+
+def read_contexts(path: Path) -> dict[str, str]:
+    """Key -> the comment right before it in a Keyed XML file, for the keys that have one."""
+    if not path.exists():
+        return {}
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+    root = ET.parse(path, parser).getroot()
+    contexts: dict[str, str] = {}
+    comment: str | None = None
+    for node in root:
+        if node.tag is ET.Comment:
+            comment = (node.text or "").strip() or None
+            continue
+        if comment:
+            contexts[str(node.tag)] = comment
+        comment = None
+    return contexts
 
 
 def write_keyed(path: Path, strings: dict[str, str]) -> None:
@@ -196,6 +216,7 @@ async def process_language(
     translated = pending = 0
     failures: list[str] = []
     for source_path, english in sources.items():
+        contexts = read_contexts(source_path)
         target_path = LANGUAGES_DIR / language / source_path.relative_to(LANGUAGES_DIR / SOURCE_LANGUAGE)
         existing = read_keyed(target_path)
         result: dict[str, str] = {}
@@ -211,7 +232,7 @@ async def process_language(
                 pending += 1  # a dry run leaves the key out rather than planting English text
                 continue
             result[key] = text
-            jobs[key] = asyncio.create_task(translator.translate(text, LANGUAGE_NAMES[language]))
+            jobs[key] = asyncio.create_task(translator.translate(text, LANGUAGE_NAMES[language], contexts.get(key)))
         for key, job in jobs.items():
             try:
                 result[key] = await job

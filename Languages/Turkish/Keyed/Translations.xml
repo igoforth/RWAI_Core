@@ -216,4 +216,126 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProfileEditNotes>{0} Hakkında Notlar</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil şu anda kaydedilemiyor; koloninin kayıtları erişime açık değil.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>YAZI boyutu, sunucunun çalıştırdığı dil modelini seçer. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleğine ihtiyaç duyar; daha büyük modeller daha iyi metinler yazar ve indirilmeleri daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel, çalışma zamanı dizininin models klasörüne yerleştirdiğiniz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} mizaçlı</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} konuşma biçimi</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} bakış açısı</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>İstekleri: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Korkuları: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Alışkanlık: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Köken: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Destan:</RWAI_CardSaga>
+    <RWAI_CardMemory>Hafıza: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{1} olarak anılan {0}, {4} {3} kolonisine katılmış {2} yaşında bir erkektir.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{1} olarak anılan {0}, {4} {3} kolonisine katılmış {2} yaşında bir kadındır.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{1} olarak çağrılan {0}, {4} {3} kolonisine katılmış {2} yaşında bir kişidir.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{1} olarak anılan {0}, {3} topluluğuna mensup {2} yaşında bir erkektir.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{1} olarak çağrılan {0}, {3} grubundan {2} yaşında bir kadındır.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{1} olarak çağrılan {0}, {3} topluluğuna mensup {2} yaşında bir kişidir.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{1} olarak anılan {0}, {2} yaşında bir adamdır.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{1} olarak anılan {0}, {2} yaşında bir kadındır.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{1} olarak çağrılan {0}, {2} yaşında bir kişidir.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>{0} kolonisine katılmadan önce, çocukluğunda {1} idi: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>{0} kolonisine katılmadan önce, çocukluğunda bir {1} idi: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>{0} kolonisine katılmadan önce, çocukken {1} idiler: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Çocukluğunda o {0} biriydi: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Çocukluğunda o {0} biriydi: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Çocukluğunda {0} idi: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Yetişkinliğinde {0} olarak çalıştı: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Yetişkinliğinde {0} olarak çalıştı: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Yetişkinliklerinde {0} idiler: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>{0} olan {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>{0} {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>{0} olan {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Onun {0}i {1}, yalnızca ismiyle bilinmektedir.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Onun {0} {1}, yalnızca ismiyle bilinmektedir.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Onların {0} olan {1}, yalnızca ismiyle bilinmektedir.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>akraba</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Kendi {0} özelliğine sahiptir: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Kendisi {0} özelliğine sahiptir: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>{0} kişilik özelliğine sahipler: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>{0} kişilik özelliğine sahip.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>{0} kişilik özelliğine sahip.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>{0} kişilik özelliğine sahipler.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Yetenekleri: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Yetenekleri: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Becerileri: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (küçük tutku)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (büyük tutku)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (devre dışı)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (küçük tutku) (devre dışı)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (büyük tutku) (devre dışı)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>{0} işleri yapamaz.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>{0} işleri yapabilecek kapasitede değil.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>{0} iş türlerini yapamazlar.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>%{0} inancını %{1} kesinlikle takip ediyor.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>%{0} inancına %{1} kesinlikle bağlıdır.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>%{0} inancını %{1} kesinlikle takip ediyorlar.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>%{0}</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (oyuncunun grubu)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>koloniye karşı düşmanca</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>koloni ile müttefik</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>koloniye karşı tarafsız</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>oyuncunun grubu</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>bir hayvan</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>bir {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>{0} türünde ve öldü</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>bir koloni hayvanı olan {0} olarak duruyor</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>bir koloni hayvanı olan {0}, ölü</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>{0} tarafından kaçırıldı ve hâlâ hayatta</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>{0} tarafından kaçırıldı ve öldü</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>da hayatta olan bir koloni üyesidir</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>da aynı koloni üyesiydi, öldü</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>bir koloni sakini, hayatta</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>bir koloni sakini, ölü</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>başka bir yerde yaşıyor</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>başka bir yerde yaşıyor, {0} üyesi</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>hayatta, nerede olduğu bilinmiyor</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>hayatta ve {0} üyesi</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>öldü, {0} ({1}) üyesiydi</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>hayatta</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>öldü</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>bir saatten az</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>bir saatten az önce</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>bir saat</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} saat</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>bir gün</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} gün</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>bir yıl</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} yıl</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} ve {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} önce</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>nerede: {0}; nasıl: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>nerede: {0}; nasıl: {1}; mektup: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>koloninin evi</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>bir yerleşim yeri</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>bir görev bölgesi</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>bir kamp</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>koloninin kervanıyla karşılaşılan yol üstündeki bir mola yeri</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>yörünge haritası</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>küçük bir harita alanı</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>bir harita</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>yoldaki bir kervan</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>herhangi bir haritanın uzağında</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{1} grubuna ait {0}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>koloninin kurucularından biri</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>koloninin kurucularından biri, senaryo: {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>bir olay</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{1} tarafından düzenlenen {0}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>{0} görevi</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>{1} grubunun {0} görevi</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>tanıştı</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, {2} grubunun {1} bir üyesi olarak</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, bir gruba ait olmayan {1} olarak</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, {1} grubundan bir yabancı olarak</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, bir gruba ait olmayan bir yabancı olarak</RWAI_EncounterAsStranger>
 </LanguageData>

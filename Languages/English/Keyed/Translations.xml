@@ -227,4 +227,250 @@ Memories are sorted while colonists sleep, stories are written as people come to
 
     <RWAI_ModelSizeInfo>The AI size picks which language model the server runs. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>
 
+    <!-- In a short character description for a language model: {0} is a one-word temperament (calm, fierce). Example: calm temperament. -->
+    <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
+    <!-- In a short character description: {0} is a one-word manner of speaking (terse, blunt). Example: terse speech. -->
+    <RWAI_CardSpeech>{0} speech</RWAI_CardSpeech>
+    <!-- In a short character description: {0} is a one-word outlook on the future (hopeful, wary). Example: hopeful outlook. -->
+    <RWAI_CardOutlook>{0} outlook</RWAI_CardOutlook>
+    <!-- Opens a character description: {0} is the person's name, {1} the list of temperament, speech and outlook. -->
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <!-- In a character description: {0} is what the person wants most. -->
+    <RWAI_CardWants>Wants: {0}.</RWAI_CardWants>
+    <!-- In a character description: {0} is what the person dreads most. -->
+    <RWAI_CardFears>Fears: {0}.</RWAI_CardFears>
+    <!-- In a character description: {0} is one small habit of the person. -->
+    <RWAI_CardHabit>Habit: {0}.</RWAI_CardHabit>
+    <!-- In a character description: {0} is the person's life story before joining the colony. -->
+    <RWAI_CardOrigin>Origin: {0}</RWAI_CardOrigin>
+    <!-- In a character description: the heading over a list of the person's great deeds and losses. -->
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <!-- In a character description: {0} is what the person remembers of recent days. -->
+    <RWAI_CardMemory>Memory: {0}</RWAI_CardMemory>
+    <!-- The comma that separates items of a list in this language, alone (a full-width comma in Chinese or Japanese). -->
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <!-- The full stop that ends a sentence in this language, alone (。 in Chinese and Japanese). -->
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The opening sentence for a colonist. {0} is the full name (Cheda Hummingbird), {1} the short name (Cheda), {2} the age in years (39), {3} the colony's name (New Tribe), {4} how long ago the person joined (2 days ago). -->
+    <RWAI_DraftIdentityColonistMale>{0}, called {1}, is a {2}-year-old man who joined {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The opening sentence for a colonist. {0} is the full name (Cheda Hummingbird), {1} the short name (Cheda), {2} the age in years (39), {3} the colony's name (New Tribe), {4} how long ago the person joined (2 days ago). -->
+    <RWAI_DraftIdentityColonistFemale>{0}, called {1}, is a {2}-year-old woman who joined {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The opening sentence for a colonist. {0} is the full name (Cheda Hummingbird), {1} the short name (Cheda), {2} the age in years (39), {3} the colony's name (New Tribe), {4} how long ago the person joined (2 days ago). -->
+    <RWAI_DraftIdentityColonistOther>{0}, called {1}, is a {2}-year-old person who joined {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The opening sentence for someone who is not a colonist. {0} is the full name, {1} the short name, {2} the age in years, {3} the person's faction with a note (Filth Army (waster pirates, hostile to the colony)). -->
+    <RWAI_DraftIdentityMemberMale>{0}, called {1}, is a {2}-year-old man of {3}.</RWAI_DraftIdentityMemberMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The opening sentence for someone who is not a colonist. {0} is the full name, {1} the short name, {2} the age in years, {3} the person's faction with a note (Filth Army (waster pirates, hostile to the colony)). -->
+    <RWAI_DraftIdentityMemberFemale>{0}, called {1}, is a {2}-year-old woman of {3}.</RWAI_DraftIdentityMemberFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The opening sentence for someone who is not a colonist. {0} is the full name, {1} the short name, {2} the age in years, {3} the person's faction with a note (Filth Army (waster pirates, hostile to the colony)). -->
+    <RWAI_DraftIdentityMemberOther>{0}, called {1}, is a {2}-year-old person of {3}.</RWAI_DraftIdentityMemberOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The opening sentence for someone with no faction. {0} is the full name, {1} the short name, {2} the age in years. -->
+    <RWAI_DraftIdentityMale>{0}, called {1}, is a {2}-year-old man.</RWAI_DraftIdentityMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The opening sentence for someone with no faction. {0} is the full name, {1} the short name, {2} the age in years. -->
+    <RWAI_DraftIdentityFemale>{0}, called {1}, is a {2}-year-old woman.</RWAI_DraftIdentityFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The opening sentence for someone with no faction. {0} is the full name, {1} the short name, {2} the age in years. -->
+    <RWAI_DraftIdentityOther>{0}, called {1}, is a {2}-year-old person.</RWAI_DraftIdentityOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The person's childhood backstory, for a colonist. {0} is the colony's name, {1} the backstory's title (in English with its article: a scavenger), {2} the backstory's description, which ends with its own full stop. -->
+    <RWAI_DraftChildhoodJoinedMale>Before he joined {0}, as a child he was {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The person's childhood backstory, for a colonist. {0} is the colony's name, {1} the backstory's title (in English with its article: a scavenger), {2} the backstory's description, which ends with its own full stop. -->
+    <RWAI_DraftChildhoodJoinedFemale>Before she joined {0}, as a child she was {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The person's childhood backstory, for a colonist. {0} is the colony's name, {1} the backstory's title (in English with its article: a scavenger), {2} the backstory's description, which ends with its own full stop. -->
+    <RWAI_DraftChildhoodJoinedOther>Before they joined {0}, as a child they were {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The person's childhood backstory. {0} is the backstory's title (in English with its article: a scavenger), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftChildhoodMale>As a child he was {0}: {1}</RWAI_DraftChildhoodMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The person's childhood backstory. {0} is the backstory's title (in English with its article: a scavenger), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftChildhoodFemale>As a child she was {0}: {1}</RWAI_DraftChildhoodFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The person's childhood backstory. {0} is the backstory's title (in English with its article: a scavenger), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftChildhoodOther>As a child they were {0}: {1}</RWAI_DraftChildhoodOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The person's adulthood backstory. {0} is the backstory's title (in English with its article: a stew keeper), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftAdulthoodMale>As an adult he was {0}: {1}</RWAI_DraftAdulthoodMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The person's adulthood backstory. {0} is the backstory's title (in English with its article: a stew keeper), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftAdulthoodFemale>As an adult she was {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The person's adulthood backstory. {0} is the backstory's title (in English with its article: a stew keeper), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftAdulthoodOther>As an adult they were {0}: {1}</RWAI_DraftAdulthoodOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. A close relative of the person. {0} is the relation (mother), {1} the relative's name, {2} where the relative stands now (lives elsewhere; is a colonist, alive). Example: His mother, Basil Batter, lives elsewhere. -->
+    <RWAI_DraftFamilyMale>His {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. A close relative of the person. {0} is the relation (mother), {1} the relative's name, {2} where the relative stands now (lives elsewhere; is a colonist, alive). Example: His mother, Basil Batter, lives elsewhere. -->
+    <RWAI_DraftFamilyFemale>Her {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. A close relative of the person. {0} is the relation (mother), {1} the relative's name, {2} where the relative stands now (lives elsewhere; is a colonist, alive). Example: His mother, Basil Batter, lives elsewhere. -->
+    <RWAI_DraftFamilyOther>Their {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. A relative of the person about whom nothing is known but the name. {0} is the relation (father), {1} the name. -->
+    <RWAI_DraftFamilyByNameMale>His {0}, {1}, is known only by name.</RWAI_DraftFamilyByNameMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. A relative of the person about whom nothing is known but the name. {0} is the relation (father), {1} the name. -->
+    <RWAI_DraftFamilyByNameFemale>Her {0}, {1}, is known only by name.</RWAI_DraftFamilyByNameFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. A relative of the person about whom nothing is known but the name. {0} is the relation (father), {1} the name. -->
+    <RWAI_DraftFamilyByNameOther>Their {0}, {1}, is known only by name.</RWAI_DraftFamilyByNameOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. The word for a family member when the game gives no relation; it fills {0} of RWAI_DraftFamily. -->
+    <RWAI_DraftRelative>relative</RWAI_DraftRelative>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. One of the person's character traits. {0} is the trait's name (cannibal), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftTraitMale>He has the trait {0}: {1}</RWAI_DraftTraitMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. One of the person's character traits. {0} is the trait's name (cannibal), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftTraitFemale>She has the trait {0}: {1}</RWAI_DraftTraitFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. One of the person's character traits. {0} is the trait's name (cannibal), {1} its description, which ends with its own full stop. -->
+    <RWAI_DraftTraitOther>They have the trait {0}: {1}</RWAI_DraftTraitOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. One of the person's character traits, without a description. {0} is the trait's name. -->
+    <RWAI_DraftTraitBareMale>He has the trait {0}.</RWAI_DraftTraitBareMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. One of the person's character traits, without a description. {0} is the trait's name. -->
+    <RWAI_DraftTraitBareFemale>She has the trait {0}.</RWAI_DraftTraitBareFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. One of the person's character traits, without a description. {0} is the trait's name. -->
+    <RWAI_DraftTraitBareOther>They have the trait {0}.</RWAI_DraftTraitBareOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The person's skills. {0} is the list of skills with their levels (Shooting 5, Cooking 12 (major passion)). -->
+    <RWAI_DraftSkillsMale>His skills: {0}.</RWAI_DraftSkillsMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The person's skills. {0} is the list of skills with their levels (Shooting 5, Cooking 12 (major passion)). -->
+    <RWAI_DraftSkillsFemale>Her skills: {0}.</RWAI_DraftSkillsFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The person's skills. {0} is the list of skills with their levels (Shooting 5, Cooking 12 (major passion)). -->
+    <RWAI_DraftSkillsOther>Their skills: {0}.</RWAI_DraftSkillsOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. One skill in the list of skills. {0} is the skill's name (Cooking), {1} its level from 0 to 20. -->
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. One skill in the list of skills with a minor passion for it. {0} is the skill's name (Cooking), {1} its level from 0 to 20. -->
+    <RWAI_DraftSkillMinor>{0} {1} (minor passion)</RWAI_DraftSkillMinor>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. One skill in the list of skills with a major passion for it. {0} is the skill's name (Cooking), {1} its level from 0 to 20. -->
+    <RWAI_DraftSkillMajor>{0} {1} (major passion)</RWAI_DraftSkillMajor>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. One skill in the list of skills, a skill the person cannot use. {0} is the skill's name (Cooking), {1} its level from 0 to 20. -->
+    <RWAI_DraftSkillDisabled>{0} {1} (disabled)</RWAI_DraftSkillDisabled>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. One skill in the list of skills, with a minor passion but unable to use it. {0} is the skill's name (Cooking), {1} its level from 0 to 20. -->
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (minor passion) (disabled)</RWAI_DraftSkillMinorDisabled>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. One skill in the list of skills, with a major passion but unable to use it. {0} is the skill's name (Cooking), {1} its level from 0 to 20. -->
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (major passion) (disabled)</RWAI_DraftSkillMajorDisabled>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The kinds of work the person cannot do. {0} is the list of kinds (violent, caring). -->
+    <RWAI_DraftIncapableMale>He is incapable of {0} work.</RWAI_DraftIncapableMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The kinds of work the person cannot do. {0} is the list of kinds (violent, caring). -->
+    <RWAI_DraftIncapableFemale>She is incapable of {0} work.</RWAI_DraftIncapableFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The kinds of work the person cannot do. {0} is the list of kinds (violent, caring). -->
+    <RWAI_DraftIncapableOther>They are incapable of {0} work.</RWAI_DraftIncapableOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a man. The person's religion or ideology. {0} is its name, perhaps with its tenets (Chelisi Doctrine (ideological, collectivist)), {1} how certain the person is of it (64%). -->
+    <RWAI_DraftBeliefMale>He follows the {0} with {1} certainty.</RWAI_DraftBeliefMale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person is a woman. The person's religion or ideology. {0} is its name, perhaps with its tenets (Chelisi Doctrine (ideological, collectivist)), {1} how certain the person is of it (64%). -->
+    <RWAI_DraftBeliefFemale>She follows the {0} with {1} certainty.</RWAI_DraftBeliefFemale>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Variant used when the person has no gender. The person's religion or ideology. {0} is its name, perhaps with its tenets (Chelisi Doctrine (ideological, collectivist)), {1} how certain the person is of it (64%). -->
+    <RWAI_DraftBeliefOther>They follow the {0} with {1} certainty.</RWAI_DraftBeliefOther>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A belief with its tenets. {0} is the belief's name, {1} its tenets as a list. -->
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A percentage. {0} is the number. -->
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A faction with a note. {0} is the faction's name (Wi-Lom), {1} its kind (rough pig union), {2} its stance (hostile to the colony). -->
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. The player's own faction. {0} is its name. -->
+    <RWAI_DraftFactionPlayer>{0} (the player's faction)</RWAI_DraftFactionPlayer>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A faction's stance toward the player's colony, as the last part of a note after a faction's name. -->
+    <RWAI_DraftStanceHostile>hostile to the colony</RWAI_DraftStanceHostile>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A faction's stance toward the player's colony, as the last part of a note after a faction's name. -->
+    <RWAI_DraftStanceAllied>allied to the colony</RWAI_DraftStanceAllied>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A faction's stance toward the player's colony, as the last part of a note after a faction's name. -->
+    <RWAI_DraftStanceNeutral>neutral to the colony</RWAI_DraftStanceNeutral>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. A faction's stance toward the player's colony, as the last part of a note after a faction's name. -->
+    <RWAI_DraftStancePlayer>the player's faction</RWAI_DraftStancePlayer>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. An animal whose species is unknown; it fills {0} of the RWAI_DraftPredicate*Animal* phrases. -->
+    <RWAI_DraftAnAnimal>an animal</RWAI_DraftAnAnimal>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the animal's species (in English with its article: a muffalo). -->
+    <RWAI_DraftPredicateAnimal>is {0}</RWAI_DraftPredicateAnimal>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the animal's species (in English with its article: a muffalo). -->
+    <RWAI_DraftPredicateAnimalDead>is {0}, dead</RWAI_DraftPredicateAnimalDead>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the animal's species (in English with its article: a muffalo). -->
+    <RWAI_DraftPredicateColonyAnimal>is {0}, a colony animal</RWAI_DraftPredicateColonyAnimal>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the animal's species (in English with its article: a muffalo). -->
+    <RWAI_DraftPredicateColonyAnimalDead>is {0}, a colony animal, dead</RWAI_DraftPredicateColonyAnimalDead>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the kidnappers' faction (Filth Army). -->
+    <RWAI_DraftPredicateKidnappedAlive>was kidnapped by {0} and is alive</RWAI_DraftPredicateKidnappedAlive>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the kidnappers' faction (Filth Army). -->
+    <RWAI_DraftPredicateKidnappedDead>was kidnapped by {0} and is dead</RWAI_DraftPredicateKidnappedDead>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). Both people are colonists. -->
+    <RWAI_DraftPredicateFellowColonistAlive>is a fellow colonist, alive</RWAI_DraftPredicateFellowColonistAlive>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). Both people are colonists. -->
+    <RWAI_DraftPredicateFellowColonistDead>is a fellow colonist, dead</RWAI_DraftPredicateFellowColonistDead>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). The relative is a colonist. -->
+    <RWAI_DraftPredicateColonistAlive>is a colonist, alive</RWAI_DraftPredicateColonistAlive>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). The relative is a colonist. -->
+    <RWAI_DraftPredicateColonistDead>is a colonist, dead</RWAI_DraftPredicateColonistDead>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). The relative lives away from the colony. -->
+    <RWAI_DraftPredicateLivesElsewhere>lives elsewhere</RWAI_DraftPredicateLivesElsewhere>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the relative's faction with a note (Wi-Lom (rough pig union, hostile to the colony)). -->
+    <RWAI_DraftPredicateLivesElsewhereMember>lives elsewhere, a member of {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). -->
+    <RWAI_DraftPredicateWhereaboutsUnknown>is alive, whereabouts unknown</RWAI_DraftPredicateWhereaboutsUnknown>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the relative's faction with a note (Wi-Lom (rough pig union, hostile to the colony)). -->
+    <RWAI_DraftPredicateAliveMember>is alive, a member of {0}</RWAI_DraftPredicateAliveMember>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). {0} is the faction's name, {1} its kind (rough pig union). -->
+    <RWAI_DraftPredicateDeadMember>is dead, was a member of {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). -->
+    <RWAI_DraftPredicateAlive>is alive</RWAI_DraftPredicateAlive>
+    <!-- In a person's record that a language model reads to write the person's life story; never shown to the player. Where a relative stands now, the end of a sentence that names the relative (His mother, Basil Batter, ...). -->
+    <RWAI_DraftPredicateDead>is dead</RWAI_DraftPredicateDead>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. -->
+    <RWAI_DraftTimeLessThanHour>less than an hour</RWAI_DraftTimeLessThanHour>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. A moment in the past. -->
+    <RWAI_DraftTimeLessThanHourAgo>less than an hour ago</RWAI_DraftTimeLessThanHourAgo>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. -->
+    <RWAI_DraftTimeHour>an hour</RWAI_DraftTimeHour>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. {0} is a number of hours, 2 or more. -->
+    <RWAI_DraftTimeHours>{0} hours</RWAI_DraftTimeHours>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. -->
+    <RWAI_DraftTimeDay>a day</RWAI_DraftTimeDay>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. {0} is a number of days, 2 or more. -->
+    <RWAI_DraftTimeDays>{0} days</RWAI_DraftTimeDays>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. -->
+    <RWAI_DraftTimeYear>a year</RWAI_DraftTimeYear>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. {0} is a number of years, 2 or more. -->
+    <RWAI_DraftTimeYears>{0} years</RWAI_DraftTimeYears>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. {0} is a number of years (2 years), {1} the days beyond them (12 days). -->
+    <RWAI_DraftTimeYearsAndDays>{0} and {1}</RWAI_DraftTimeYearsAndDays>
+    <!-- A period of time in a person's record that a language model reads, also shown on the Profile tab. A moment in the past. {0} is how long ago (2 days, a year and 12 days). -->
+    <RWAI_DraftTimeAgo>{0} ago</RWAI_DraftTimeAgo>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the place (a settlement, Kaltrop (desert)), {1} how the meeting came about (a raid, by Iron Bloods, as a pirate gunner of Iron Bloods). -->
+    <RWAI_EncounterLine>where: {0}; how: {1}</RWAI_EncounterLine>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the place, {1} how the meeting came about, {2} the game's message about it. -->
+    <RWAI_EncounterLineWithLetter>where: {0}; how: {1}; letter: {2}</RWAI_EncounterLineWithLetter>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A game message: {0} is its title, {1} its text. -->
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place. -->
+    <RWAI_EncounterHome>the colony's home</RWAI_EncounterHome>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place: another faction's town. -->
+    <RWAI_EncounterSettlement>a settlement</RWAI_EncounterSettlement>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place: a quest site. -->
+    <RWAI_EncounterSite>a site</RWAI_EncounterSite>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place. -->
+    <RWAI_EncounterCamp>a camp</RWAI_EncounterCamp>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place. -->
+    <RWAI_EncounterTemporaryMap>a stop on the road, where the colony's caravan was met</RWAI_EncounterTemporaryMap>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place in orbit. -->
+    <RWAI_EncounterSpace>an orbital map</RWAI_EncounterSpace>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place: a small separate area, such as an underground cave. -->
+    <RWAI_EncounterPocketMap>a pocket map</RWAI_EncounterPocketMap>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place: some area of the world. -->
+    <RWAI_EncounterMap>a map</RWAI_EncounterMap>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place. -->
+    <RWAI_EncounterCaravan>a caravan on the road</RWAI_EncounterCaravan>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. A place: nowhere in particular. -->
+    <RWAI_EncounterWorld>away from any map</RWAI_EncounterWorld>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the kind of place (a settlement), {1} its name (Kaltrop). -->
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the place so far (a settlement, Kaltrop), {1} the faction it belongs to. -->
+    <RWAI_EncounterPlaceFaction>{0}, of {1}</RWAI_EncounterPlaceFaction>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the place so far, {1} its landscape (desert). -->
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. How the meeting came about: the person started the colony. -->
+    <RWAI_EncounterFounder>one of the colony's founders</RWAI_EncounterFounder>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. How the meeting came about: the person started the colony. {0} is the name of the game's starting scenario (Crashlanded). -->
+    <RWAI_EncounterFounderScenario>one of the colony's founders, scenario {0}</RWAI_EncounterFounderScenario>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. How the meeting came about, when the event has no name. -->
+    <RWAI_EncounterAnIncident>an incident</RWAI_EncounterAnIncident>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is an event (raid), {1} the faction behind it (Iron Bloods). -->
+    <RWAI_EncounterIncidentBy>{0}, by {1}</RWAI_EncounterIncidentBy>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is an event so far, {1} how a raid went (immediate attack, edge walk-in). -->
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the quest's title. -->
+    <RWAI_EncounterQuest>the quest {0}</RWAI_EncounterQuest>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is the quest's title, {1} the faction that gave it. -->
+    <RWAI_EncounterQuestOf>the quest {0}, of {1}</RWAI_EncounterQuestOf>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. How the meeting came about, when nothing is known: the two simply met. -->
+    <RWAI_EncounterMet>met</RWAI_EncounterMet>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is how the meeting came about, {1} what the person was (in English with its article: a pirate gunner), {2} the person's faction. -->
+    <RWAI_EncounterAsKindOf>{0}, as {1} of {2}</RWAI_EncounterAsKindOf>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is how the meeting came about, {1} what the person was (in English with its article: a wild man). -->
+    <RWAI_EncounterAsKind>{0}, as {1} without a faction</RWAI_EncounterAsKind>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is how the meeting came about, {1} the person's faction. -->
+    <RWAI_EncounterAsStrangerOf>{0}, as a stranger of {1}</RWAI_EncounterAsStrangerOf>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is how the meeting came about. -->
+    <RWAI_EncounterAsStranger>{0}, as a stranger without a faction</RWAI_EncounterAsStranger>
+
 </LanguageData>

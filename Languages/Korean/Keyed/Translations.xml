@@ -215,4 +215,126 @@
     <RWAI_ProfileEditNotes>{0}에 대한 메모</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>정착지 기록이 열려 있지 않아 지금은 프로필을 저장할 수 없습니다.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI 크기는 서버가 실행할 언어 모델을 선택합니다. Mini는 약 2GB, Small은 약 4GB, Medium은 약 8GB, Large는 약 20GB의 비디오 메모리가 필요하며, 모델 크기가 클수록 더 나은 텍스트를 작성하지만 다운로드 시간이 더 오래 걸립니다. 그래픽 카드가 감당할 수 있는 크기만 제공됩니다. Custom은 런타임 디렉토리의 models 폴더에 넣은 모든 .gguf 모델 파일을 실행합니다.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} 성격</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} 말투</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} 전망</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>원하는 것: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>두려워하는 것: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>습관: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>출신: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>영웅담:</RWAI_CardSaga>
+    <RWAI_CardMemory>기억: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{1}(으)로 불리는 {0}은(는) {4}에 {3}에 합류한 {2}세 남성입니다.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{1}(으)로 불리는 {0}은(는) {4}에 {3}에 합류한 {2}세 여성입니다.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{1}(으)로 불리는 {0}님은 {4}에 {3}에 합류한 {2}세의 인물입니다.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}(통칭 {1})은(는) {3} 소속의 {2}세 남성입니다.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{1}(이)라고 불리는 {0}은(는) {3} 소속의 {2}세 여성입니다.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{1}(으)로 불리는 {0}은(는) {3} 소속의 {2}세 인물입니다.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{1}(이)라고 불리는 {0}은(는) {2}세의 남성이다.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{1}(이)라고 불리는 {0}은(는) {2}세 여성입니다.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{1}(으)로도 불리는 {0}(은)는 {2}세의 사람입니다.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>{0}에 합류하기 전, 그의 어린 시절 배경은 {1}이었습니다. {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>{0}에 합류하기 전, 그녀의 어린 시절 직업은 {1}입니다. {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>{0}에 합류하기 전, 어린 시절에는 {1}이었습니다: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>어린 시절 그는 {0}였습니다. {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>어린 시절 그녀는 {0}였습니다. {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>어린 시절 그(녀)는 {0}이었습니다: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>성인이 되었을 때 그는 {0}였습니다: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>성인이 되었을 때 그녀는 {0}였습니다: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>성인이 되었을 때 이들은 {0}였습니다: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>그의 {0}인 {1}(은)는 {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>그녀의 {0}인 {1}은(는) {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>그들의 {0}인 {1}(은)는 {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>그의 {0}인 {1}은(는) 이름으로만 알려져 있습니다.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>그녀의 {0}인 {1}은(는) 이름만 알려져 있습니다.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>그들의 {0}인 {1}은(는) 이름으로만 알려져 있습니다.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>친척</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>그는 {0} 특성을 가지고 있습니다: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>그녀는 {0} 특성을 가지고 있습니다: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>이 인물은 {0} 특성을 지니고 있습니다: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>그는 {0} 특성을 가지고 있습니다.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>그녀는 {0} 성격 특성을 가지고 있습니다.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>이 인물은 {0} 특성을 가지고 있습니다.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>그의 기술: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>그녀의 기술: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>기술: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (소질 있음)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (큰 열정)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (비활성화됨)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (작은 열정) (비활성화됨)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (주요 열정) (비활성화됨)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>그는 {0} 관련 일을 할 수 없습니다.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>그녀는 {0} 작업을 할 수 없습니다.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>이 사람은 {0} 작업에 적성이 맞지 않습니다.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>그는 {1}의 확신을 가지고 {0}을(를) 따릅니다.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>그녀는 {1}의 확신으로 {0}을(를) 따릅니다.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>이들은 {1}의 확신으로 {0}을(를) 따릅니다.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0}(플레이어 파벌)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>정착지에 적대적</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>정착지와 동맹 관계</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>정착지에 대해 중립적임</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>플레이어 세력</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>어떤 동물</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>(은)는 {0}입니다</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>은(는) {0}이며, 사망했습니다</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>은(는) 정착지 동물인 {0}입니다</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>은(는) 정착지 동물인 {0}(이)며, 사망했습니다.</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>{0}(으)로 납치당했으며 생존해 있음</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>{0}에 의해 납치되어 사망함</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>은(는) 동료 정착민이며 생존해 있습니다</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>은(는) 동료 정착민이며, 사망했습니다</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>은(는) 살아있는 정착민입니다</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>은(는) 사망한 정착민입니다</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>다른 곳에 살고 있습니다.</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>다른 곳에 살고 있으며, {0}의 구성원임</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>생존해 있으나 소재를 알 수 없음</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>생존해 있으며, {0}의 구성원입니다</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>사망했으며, {0}({1})의 구성원이었습니다</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>은(는) 살아 있습니다</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>은(는) 사망했습니다.</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>1시간 미만</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>1시간 미만 전</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>1시간</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0}시간</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>하루</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0}일</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>1년</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0}년</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} 전</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>장소: {0}, 계기: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>만난 장소: {0}; 만난 계기: {1}; 편지: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>정착지의 집</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>어느 정착지</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>어느 퀘스트 지역</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>야영지</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>정착지 상단을 만났던 길가의 정류장</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>궤도 지도</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>포켓 맵</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>지도</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>길 위의 상단</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>어느 지도에도 없는 곳에서</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0} {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{1}의 {0}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0}({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>정착지의 창립자 중 한 명</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>정착지의 창립자 중 한 명, 시나리오: {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>어떤 사건</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{1}의 {0}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>퀘스트 {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>{1}의 퀘스트 {0}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>만났습니다</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{2}의 {1}(으)로 {0}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, 파벌이 없는 {1}(으)로</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{1}의 낯선 이로서, {0}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, 소속 파벌이 없는 외지인으로서</RWAI_EncounterAsStranger>
 </LanguageData>

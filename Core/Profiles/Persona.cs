@@ -15,7 +15,8 @@ public enum ProfileSource
 // and schema hold the same numbers, and a player's edit is cut to them as it is saved.
 public static class ProfileLimits
 {
-    public const int MaxPersonaWord = 12;
+    // the server's word rule (profiles.py MAX_WORD_CHARS), room for a long word in German or Finnish
+    public const int MaxPersonaWord = 24;
     public const int MaxPersonaPhrase = 60;
     public const int MaxOrigin = 600;
     public const int MaxOriginPart = 350;
@@ -67,7 +68,10 @@ public static class ProfileText
 // Temperament, speech and outlook are one word each (the job picks from a closed list, a player writes any word);
 // wants, fears and habit one short phrase each. Stances toward other people are not part of it: they change with
 // opinion, so a job computes them live.
-public sealed record Persona(string Temperament, string Speech, string Outlook, string Wants, string Fears, string Habit, ProfileSource Source = ProfileSource.Model, long Tick = 0)
+// Language is the one the six slots were written in (TextLanguage; null for a row written before languages were
+// recorded), which a translation changes without touching Source or Tick.
+public sealed record Persona(string Temperament, string Speech, string Outlook, string Wants, string Fears, string Habit, ProfileSource Source = ProfileSource.Model, long Tick = 0,
+    SupportedLanguage? Language = null)
 {
     public const string Kind = "persona";
 
@@ -95,8 +99,11 @@ public sealed record Persona(string Temperament, string Speech, string Outlook, 
 // and the split runs again. PartsStale marks parts split from an earlier Text: an edit keeps them showing in the Bio
 // tab until the new split is stored. It is never evicted, and a player's edit is a new version with Source = Player.
 // A row written before the origin was one paragraph holds only the two parts, and reads with Text as the two joined.
+// Language is the one Text was written in and PartsLanguage the one the parts were (TextLanguage; null for a row
+// written before languages were recorded): the split runs in its job's language, which may differ from the text's.
 public sealed record PawnOrigin(string Text, string? Childhood = null, string? Adulthood = null, ProfileSource Source = ProfileSource.Model, long Tick = 0,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PartsStale = false)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PartsStale = false,
+    SupportedLanguage? Language = null, SupportedLanguage? PartsLanguage = null)
 {
     public const string Kind = "origin";
 
@@ -109,8 +116,10 @@ public sealed record PawnOrigin(string Text, string? Childhood = null, string? A
     [JsonIgnore]
     public bool NeedsSplit => !HasParts || PartsStale;
 
-    // The player's new text, keeping this version's parts (marked stale when there are any) until the split answers.
-    public PawnOrigin Edited(string text, long tick) => this with { Text = text, Source = ProfileSource.Player, Tick = tick, PartsStale = HasParts };
+    // The player's new text in the language it was typed in, keeping this version's parts (marked stale when there are
+    // any) until the split answers.
+    public PawnOrigin Edited(string text, long tick, SupportedLanguage language) =>
+        this with { Text = text, Source = ProfileSource.Player, Tick = tick, PartsStale = HasParts, Language = language };
 
     public PawnOrigin Clipped() => this with
     {

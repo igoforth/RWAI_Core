@@ -165,6 +165,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
                 Job.Persona persona => await SendAsync(connection, persona, request.Language, token).ConfigureAwait(false),
                 Job.Saga saga => await SendAsync(connection, saga, request.Language, token).ConfigureAwait(false),
                 Job.Conversation conversation => await SendAsync(connection, conversation, request.Language, token).ConfigureAwait(false),
+                Job.Translation translation => await SendAsync(connection, translation, request.Language, token).ConfigureAwait(false),
                 _ => throw new ArgumentOutOfRangeException(nameof(request), $"no RPC method for {request.Job.GetType().Name}"),
             };
             return span.Return(new JobResponse(request.JobId, clock.Elapsed, request.Language, result));
@@ -179,11 +180,11 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     {
         var wire = await connection.InvokeAsync(
             "art_description",
-            new ArtDescriptionParams(job.ThingHash, job.XmlDef, job.Title, job.Description, language),
+            new ArtDescriptionParams(job.ThingHash, job.Title, job.Description, job.Piece, language),
             RpcJsonContext.Default.ArtDescriptionParams,
             RpcJsonContext.Default.ArtDescriptionWireResult,
             token).ConfigureAwait(false);
-        return new JobResult.ArtDescription(wire.ThingHash, wire.XmlDef, wire.Title, wire.Description);
+        return new JobResult.ArtDescription(wire.ThingHash, wire.Title, wire.Description);
     }
 
     private static async Task<JobResult.Consolidation> SendAsync(JsonRpcConnection connection, Job.Consolidation job, SupportedLanguage language, CancellationToken token)
@@ -262,6 +263,22 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             RpcJsonContext.Default.ConverseWireResult,
             token).ConfigureAwait(false);
         return ConverseWire.Result(job, wire);
+    }
+
+    private static async Task<JobResult.Translation> SendAsync(JsonRpcConnection connection, Job.Translation job, SupportedLanguage language, CancellationToken token)
+    {
+        var wire = await connection.InvokeAsync(
+            "translate_texts",
+            new TranslateTextsParams(job.Name, [.. job.Texts.Select(t => new TranslateTextWire(t.Key, t.Text, Profiles.TranslationKinds.WireName(t.Kind), t.Source))], language, job.Names),
+            RpcJsonContext.Default.TranslateTextsParams,
+            RpcJsonContext.Default.TranslateTextsResult,
+            token).ConfigureAwait(false);
+        var texts = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var text in wire.Texts ?? [])
+        {
+            if (text?.Key is { } key && text.Text is { } translated) texts[key] = translated;
+        }
+        return new JobResult.Translation(job.Pawn, texts);
     }
 
     // Asks the server to exit on its own; the caller still owns the process and falls back to signals.

@@ -34,16 +34,28 @@ public class PythonInteropTests
             await transport.ConnectAsync(CancellationToken.None);
             Assert.True(transport.Ready);
             Assert.Equal(1, transport.Server!.ProtocolVersion);
-            Assert.Equal("mini", transport.Server.ModelSize);
             Assert.Equal("local", transport.Server.Provider);
             Assert.Equal(1, transport.MaxConcurrentJobs);
 
-            var request = new JobRequest(1, DateTime.UtcNow, SupportedLanguage.Japanese, new Job.ArtDescription(123, "<saveable/>", "Untitled", "Plain"));
+            // English: the stub runs from the source tree, which has no translation blob for the other languages
+            var request = new JobRequest(1, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(123, TestArt.Piece, "Untitled", "Plain"));
             var response = await transport.SendAsync(request, CancellationToken.None);
             var art = Assert.IsType<JobResult.ArtDescription>(response.Result);
             Assert.Equal(123, art.ThingHash);
-            Assert.Equal("Named Untitled", art.Title);
-            Assert.Equal("Plain (language 13)", art.Description);
+            // one structured request through the local provider, in the job's language
+            Assert.Equal("Stub Title", art.Title);
+            Assert.Contains("in language 6,", art.Description, StringComparison.Ordinal);
+
+            // the stub gives each text back as the prompt showed it: names as markers, which the server writes back as the
+            // current names, and words lowercased
+            var translation = new Job.Translation(7, "Anabel",
+            [
+                new Profiles.TranslationText("origin", "⟦pawn:7|Ana⟧ grew up among the reeds.", Profiles.TranslationKind.Origin, SupportedLanguage.German),
+                new Profiles.TranslationText("speech", "Knapp", Profiles.TranslationKind.PersonaWord, null),
+            ], new Dictionary<string, string>(StringComparer.Ordinal) { ["pawn:7"] = "Anabel" });
+            var translated = Assert.IsType<JobResult.Translation>((await transport.SendAsync(new JobRequest(2, DateTime.UtcNow, SupportedLanguage.English, translation), CancellationToken.None)).Result);
+            Assert.Equal("Anabel grew up among the reeds.", translated.Texts["origin"]);
+            Assert.Equal("knapp", translated.Texts["speech"]);
 
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
@@ -98,7 +110,7 @@ public class PythonConcurrencyInteropTests
             var both = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             for (var hash = 1; hash <= 2; hash++)
             {
-                Assert.True(client.AddJob<JobResult.ArtDescription>(new Job.ArtDescription(hash, "<saveable/>", "Untitled", "Plain"), art =>
+                Assert.True(client.AddJob<JobResult.ArtDescription>(new Job.ArtDescription(hash, TestArt.Piece, "Untitled", "Plain"), art =>
                 {
                     descriptions.Add(art.Description ?? "");
                     if (descriptions.Count == 2) both.SetResult();
@@ -106,7 +118,7 @@ public class PythonConcurrencyInteropTests
                 }));
             }
             await both.Task.WaitAsync(TimeSpan.FromSeconds(30));
-            Assert.Contains(descriptions, d => d.Contains("peak 2", StringComparison.Ordinal));
+            Assert.Contains(descriptions, d => d.Contains("Peak 2.", StringComparison.Ordinal));
 
             Assert.True(await transport.ShutdownServerAsync(TimeSpan.FromSeconds(5)));
             Assert.True(await Task.Run(() => server.WaitForExit(10_000)), "server did not exit on shutdown: " + await stderr);

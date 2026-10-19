@@ -97,6 +97,8 @@
         <Compile Include="Perception\PerceptionPatches.cs" />
         <Compile Include="Perception\Witnesses.cs" />
         <Compile Include="Profiles\BioTab.cs" />
+        <Compile Include="Profiles\CardLabels.cs" />
+        <Compile Include="Profiles\DraftLabels.cs" />
         <Compile Include="Profiles\EncounterRecorder.cs" />
         <Compile Include="Profiles\GameNames.cs" />
         <Compile Include="Profiles\NameMigrationRunner.cs" />
@@ -104,6 +106,7 @@
         <Compile Include="Profiles\PawnReflection.cs" />
         <Compile Include="Profiles\ProfilePatches.cs" />
         <Compile Include="Profiles\ProfileService.cs" />
+        <Compile Include="Profiles\RecordTranslator.cs" />
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="UI\CardShelf.cs" />
         <Compile Include="UI\Confirmation.cs" />

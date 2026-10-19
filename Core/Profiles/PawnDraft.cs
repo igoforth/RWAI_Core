@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 namespace AICore.Profiles;
@@ -9,66 +10,85 @@ namespace AICore.Profiles;
 // one exists, follows as lines, with its habit marked as one the pawn keeps when able. RenderOrigin is the part
 // before the colony, which the origin job retells: identity and backstories, the close family (parents, siblings,
 // spouse, children, each with where they stand now, so the origin cannot invent caretakers that clash with them),
-// then traits, skills and belief.
+// then traits, skills and belief. RenderOrigin reaches a prompt, so every sentence of it comes from DraftPhrases in
+// the game's language. Render is the whole draft for the dev views (ProfilePipeline) and no prompt takes it: its
+// status, people, condition and persona sentences stay English.
 public static class PawnDraft
 {
-    public static string RenderOrigin(PawnDigest digest)
+    public static string RenderOrigin(PawnDigest digest, DraftPhrases? phrases = null)
     {
         ArgumentNullException.ThrowIfNull(digest);
-        var family = Family(digest);
-        return Identity(digest, withStatus: false) + "\n\n" + (family is null ? "" : family + "\n\n") + Character(digest) + "\n";
+        var p = phrases ?? DraftPhrases.English;
+        var family = Family(digest, p);
+        return Identity(digest, p, withStatus: false) + "\n\n" + (family is null ? "" : family + "\n\n") + Character(digest, p) + "\n";
     }
 
     // One sentence per close relative, as the people block words them; a relative known only by name says so.
-    private static string? Family(PawnDigest digest)
+    private static string? Family(PawnDigest digest, DraftPhrases p)
     {
         var pawn = digest.Pawn;
-        var His = Pronouns.Capitalize(Pronouns.Possessive(pawn.Subject.Gender));
+        var gender = pawn.Subject.Gender;
+        var fellow = pawn.Subject.Status == SubjectStatus.Colonist;
         var sentences = digest.People
             .Where(person => person.Person.Kin is not null)
-            .Select(person => (Rank: FamilyRelations.Rank(person.Person.Kin), Text: His + " " + (person.Person.Relation ?? "relative") + ", " + person.Person.Name + ", " + person.Person.Predicate() + "."))
+            .Select(person => (Rank: FamilyRelations.Rank(person.Person.Kin),
+                Text: TextFrame.Format(p.Family.For(gender), person.Person.Relation ?? p.Relative, person.Person.Name, p.Predicate(person.Person.Pawn, fellow))))
             .Concat(pawn.Relations
                 .Where(relation => relation.KnownOnlyByName && relation.Kin is not null)
-                .Select(relation => (Rank: FamilyRelations.Rank(relation.Kin), Text: His + " " + relation.Label + ", " + relation.Name + ", is known only by name.")))
+                .Select(relation => (Rank: FamilyRelations.Rank(relation.Kin), Text: TextFrame.Format(p.FamilyByName.For(gender), relation.Label, relation.Name))))
             .OrderBy(sentence => sentence.Rank)
             .Select(sentence => sentence.Text)
             .ToList();
-        return sentences.Count == 0 ? null : string.Join(' ', sentences);
+        return sentences.Count == 0 ? null : TextFrame.Sentences(sentences);
     }
 
-    public static string Render(PawnDigest digest, Persona? persona = null)
+    public static string Render(PawnDigest digest, Persona? persona = null, DraftPhrases? phrases = null)
     {
         ArgumentNullException.ThrowIfNull(digest);
+        var p = phrases ?? DraftPhrases.English;
         var text = new StringBuilder();
-        text.Append(Identity(digest)).Append("\n\n");
-        text.Append(Character(digest)).Append("\n\n");
+        text.Append(Identity(digest, p)).Append("\n\n");
+        text.Append(Character(digest, p)).Append("\n\n");
         if (People(digest) is { } people) text.Append(people).Append("\n\n");
         text.Append(Condition(digest));
         if (persona is not null) text.Append("\n\n").Append(PersonaLines(digest, persona));
         return text.ToString().TrimEnd() + "\n";
     }
 
-    private static string Identity(PawnDigest digest, bool withStatus = true)
+    private static string Identity(PawnDigest digest, DraftPhrases p, bool withStatus = true)
     {
         var pawn = digest.Pawn;
         var subject = pawn.Subject;
-        var he = Pronouns.Subject(subject.Gender);
-        var He = Pronouns.Capitalize(he);
+        var gender = subject.Gender;
         var sentences = new List<string>();
-        var years = pawn.Age.Split(' ')[0];
-        var who = subject.FullName + ", called " + subject.ShortName + ", is a " + years + "-year-old " + Pronouns.Noun(subject.Gender);
+        var years = Years(pawn.Age);
         var colonist = digest.TimeAsColonistTicks is { } ticks && ticks > 0;
-        if (colonist) who += " who joined " + subject.Colony + " " + GameTime.Ago(digest.TimeAsColonistTicks!.Value);
-        else if (pawn.Faction is { } faction) who += " of " + PeopleText.Describe(faction);
-        sentences.Add(who + ".");
+        sentences.Add(colonist
+            ? TextFrame.Format(p.IdentityColonist.For(gender), subject.FullName, subject.ShortName, years, subject.Colony, GameTime.Ago(digest.TimeAsColonistTicks!.Value, p.Time))
+            : pawn.Faction is { } faction
+                ? TextFrame.Format(p.IdentityMember.For(gender), subject.FullName, subject.ShortName, years, p.Describe(faction))
+                : TextFrame.Format(p.Identity.For(gender), subject.FullName, subject.ShortName, years));
         if (withStatus && pawn.StatusLine is { } status) sentences.Add(StatusSentence(digest, status));
-        var before = colonist ? "Before " + he + " joined " + subject.Colony + ", as a child " : "As a child ";
-        if (pawn.Childhood is { } childhood) sentences.Add(before + he + " was a " + childhood.Title + ": " + childhood.Description);
-        if (pawn.Adulthood is { } adulthood) sentences.Add("As an adult " + he + " was a " + adulthood.Title + ": " + adulthood.Description);
-        _ = He;
-        return string.Join(' ', sentences);
+        if (pawn.Childhood is { } childhood)
+        {
+            sentences.Add(colonist
+                ? TextFrame.Format(p.ChildhoodJoined.For(gender), subject.Colony, p.Article(childhood.Title), childhood.Description)
+                : TextFrame.Format(p.Childhood.For(gender), p.Article(childhood.Title), childhood.Description));
+        }
+        if (pawn.Adulthood is { } adulthood) sentences.Add(TextFrame.Format(p.Adulthood.For(gender), p.Article(adulthood.Title), adulthood.Description));
+        return TextFrame.Sentences(sentences);
     }
 
+    // The whole years of the clean pass's age ("39 years and 10 days", "a year", "24 days").
+    private static string Years(string age)
+    {
+        var first = age.Split(' ')[0];
+        return int.TryParse(first, NumberStyles.None, CultureInfo.InvariantCulture, out _) ? first
+            : age.StartsWith("a year", StringComparison.Ordinal) ? "1"
+            : "0";
+    }
+
+    // English only: Render's status line, which no prompt takes.
     private static string StatusSentence(PawnDigest digest, string status)
     {
         var subject = digest.Pawn.Subject;
@@ -82,23 +102,25 @@ public static class PawnDraft
         };
     }
 
-    private static string Character(PawnDigest digest)
+    private static string Character(PawnDigest digest, DraftPhrases p)
     {
         var pawn = digest.Pawn;
-        var subject = pawn.Subject;
-        var he = Pronouns.Subject(subject.Gender);
-        var He = Pronouns.Capitalize(he);
-        var His = Pronouns.Capitalize(Pronouns.Possessive(subject.Gender));
+        var gender = pawn.Subject.Gender;
         var sentences = new List<string>();
         foreach (var trait in pawn.Traits)
-            sentences.Add(He + " has the trait " + trait.Label + (trait.Description.Length == 0 ? "." : ": " + trait.Description));
-        var skills = string.Join(", ", pawn.Skills.Select(s => s.Line().Replace(": ", " ", StringComparison.Ordinal)));
-        if (skills.Length > 0) sentences.Add(His + " skills: " + skills + ".");
-        if (subject.IncapableOf.Count > 0) sentences.Add(He + " is incapable of " + string.Join(", ", subject.IncapableOf) + " work.");
-        if (pawn.Belief is { } belief) sentences.Add(He + " follows the " + belief.Line() + " with " + CleanPawn.Percent(belief.CertaintyPercent) + " certainty.");
-        return string.Join(' ', sentences);
+        {
+            sentences.Add(trait.Description.Length == 0
+                ? TextFrame.Format(p.TraitBare.For(gender), trait.Label)
+                : TextFrame.Format(p.Trait.For(gender), trait.Label, trait.Description));
+        }
+        if (pawn.Skills.Count > 0) sentences.Add(TextFrame.Format(p.Skills.For(gender), string.Join(p.ListSeparator, pawn.Skills.Select(p.SkillLine))));
+        if (pawn.Subject.IncapableOf.Count > 0) sentences.Add(TextFrame.Format(p.Incapable.For(gender), string.Join(p.ListSeparator, pawn.Subject.IncapableOf)));
+        if (pawn.Belief is { } belief)
+            sentences.Add(TextFrame.Format(p.Belief.For(gender), p.BeliefLine(belief), TextFrame.Format(p.Percent, belief.CertaintyPercent)));
+        return TextFrame.Sentences(sentences);
     }
 
+    // English only, like StatusSentence, Condition and PersonaLines: Render's, which no prompt takes.
     private static string? People(PawnDigest digest)
     {
         if (digest.People.Count == 0 && digest.OtherMemories.Count == 0) return null;

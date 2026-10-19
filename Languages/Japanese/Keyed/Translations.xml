@@ -216,4 +216,126 @@
     <RWAI_ProfileEditNotes>{0}に関するメモ</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>プロファイルは現在保存できません。入植地の記録が公開されていません。</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AIサイズは、サーバーが実行する言語モデルを選択します。Miniは約2 GB、Smallは約4 GB、Mediumは約8 GB、Largeは約20 GBのビデオメモリを必要とします。モデルが大きいほど優れたテキストを作成しますが、ダウンロードに時間がかかります。お使いのグラフィックボードで処理可能なサイズのみが表示されます。Customは、ランタイムディレクトリのmodelsフォルダーに配置した任意の.ggufモデルファイルを実行します。</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0}な気質</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0}な話し方</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0}な見通し</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}：{1}。</RWAI_CardPersona>
+    <RWAI_CardWants>望むもの: {0}</RWAI_CardWants>
+    <RWAI_CardFears>恐れているもの：{0}</RWAI_CardFears>
+    <RWAI_CardHabit>癖：{0}。</RWAI_CardHabit>
+    <RWAI_CardOrigin>生い立ち: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>英雄伝:</RWAI_CardSaga>
+    <RWAI_CardMemory>記憶: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>、</RWAI_CardComma>
+    <RWAI_CardFullStop>。</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{1}と呼ばれる{0}は、{4}に{3}に加わった{2}歳の男性です。</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{1}こと{0}は{2}歳の女性で、{4}に{3}に加わりました。</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{1}と呼ばれる{0}は、{4}に{3}に加入した{2}歳の人物です。</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}（通称{1}）は{3}に所属する{2}歳の男性である。</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{1}と呼ばれる{0}は、{3}に所属する{2}歳の女性です。</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}（通称：{1}）は、{3}の{2}歳の人物です。</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{1}と呼ばれる{0}は、{2}歳の男性である。</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}（愛称：{1}）は{2}歳の女性です。</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}（通称：{1}）は{2}歳の人物である。</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>{0}に参加する前、彼は子供時代{1}でした：{2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>{0}に加入する前の子供時代、彼女は{1}でした：{2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>{0}に参加する前、子供時代は{1}でした：{2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>子供時代、彼は{0}でした。{1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>子供時代、彼女は{0}だった。{1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>子供時代は{0}だった。{1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>大人になった彼は{0}だった。{1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>大人になると、彼女は{0}でした。{1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>大人になると、この者は{0}でした。{1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>彼の{0}である{1}は、{2}。</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>彼女の{0}である{1}は{2}。</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>本人との関係：{0}（{1}）。状況：{2}。</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>彼の{0}である{1}については、名前しか知られていません。</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>彼女の{0}である{1}については、名前しか分かっていない。</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>その人物の{0}である{1}については、名前しか知られていない。</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>親族</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>彼には「{0}」の特質がある：{1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>彼女には「{0}」の特性があります。{1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>この人物には特性「{0}」がある：{1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>彼は{0}の特質を持っている。</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>彼女は「{0}」の特質を持っています。</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>この人物は「{0}」の特質を持っています。</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>彼のスキル：{0}</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>彼女のスキル: {0}。</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>スキル: {0}。</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0}レベル{1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1}（情熱・小）</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (情熱大)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0}レベル{1}（無効）</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1}（興味：小）（無効）</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1}（大情熱）（無効）</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>彼は{0}仕事に適していません。</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>彼女は{0}仕事に適していません。</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>この人物は{0}の仕事に適していません。</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>彼は{0}を{1}の確信度で信奉しています。</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>彼女は{0}を{1}の確信を持って信仰しています。</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>その人は確信度{1}で{0}を信仰しています。</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0}（{1}、{2}）</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0}（プレイヤーの派閥）</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>コロニーに対して敵対的</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>入植地と同盟関係</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>入植地に対して中立</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>プレイヤーの派閥</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>動物</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>は{0}です</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>は{0}で、死亡している</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>は入植地の動物である{0}です</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>はコロニーの動物である{0}であり、死亡している</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>{0}に拉致されたが、生存している</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>は{0}に誘拐され、死亡した</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>は入植者仲間で、生存しています</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>は入植者仲間であり、死亡しています</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>は生存している入植者です</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>は入植者で、死亡しています</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>は別の場所で暮らしている</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>は別の場所に住んでおり、{0}の一員です</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>は存命ですが、所在は不明です</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>は存命で、{0}のメンバーです</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>は死亡しました。かつて{0}（{1}）のメンバーでした</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>は存命である</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>は死亡している</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>1時間未満</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>1時間未満前</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>1時間</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0}時間</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>1日</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0}日間</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>1年間</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0}年間</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0}{1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0}前</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>場所: {0}; 経緯: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>出会った場所: {0}、経緯: {1}、手紙: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>コロニーの拠点</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>入植地</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>あるクエスト場所</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>キャンプ地</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>入植地のキャラバンと出会った街道の停留所</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>軌道マップ</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>ポケットマップ</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>マップ</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>街道上のキャラバン</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>特定のマップ外</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}の{1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{1}の{0}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0}（{1}）</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>入植地の創設者のひとり</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>コロニーの創設者の一人、シナリオ「{0}」</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>ある事件</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{1}による{0}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>クエスト「{0}」</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>{1}のクエスト「{0}」</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>出会った</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}（{2}の{1}として）</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>派閥に属さない{1}として{0}</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}、{1}の知らぬ者として</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}、派閥に属さない見知らぬ人として</RWAI_EncounterAsStranger>
 </LanguageData>

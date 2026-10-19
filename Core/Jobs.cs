@@ -56,7 +56,8 @@ public static class UpdateLanguage
 // case here and in JobResult, and one arm in JsonRpcTransport.SendAsync.
 public abstract record Job
 {
-    public sealed record ArtDescription(int ThingHash, string XmlDef, string Title, string Description) : Job;
+    // Title and Description are the game's own for the artwork's image, without rich-text tags; Piece holds its facts.
+    public sealed record ArtDescription(int ThingHash, ArtPiece Piece, string Title, string Description) : Job;
 
     // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
     // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:
@@ -109,6 +110,12 @@ public abstract record Job
         int MaxEntries,
         IReadOnlyDictionary<string, string>? Names = null) : Job;
 
+    // Write one pawn's stored texts (Texts, each with its name placeholders, PawnTranslation) again in the job's
+    // language: the same facts, details and names, each under its key. Name is the pawn's for the prompt; Names maps
+    // the placeholder keys the texts hold to their current names, which the server shows the model and checks the
+    // reply keeps. Pawn is the mod's own correlation and does not travel.
+    public sealed record Translation(int Pawn, string Name, IReadOnlyList<Profiles.TranslationText> Texts, IReadOnlyDictionary<string, string>? Names = null) : Job;
+
     // One exchange between pawns (CONVERSATION.md 4): the trigger with the effects it offers, the voiced speakers'
     // cards and situations, who else hears it, the scene and the shared recent events, and how many lines to write.
     // Names are the names the request holds (speakers, listeners, the colony), which the mod tokenizes the reply's
@@ -126,7 +133,7 @@ public abstract record Job
 
 public abstract record JobResult
 {
-    public sealed record ArtDescription(int ThingHash, string XmlDef, string Title, string Description) : JobResult;
+    public sealed record ArtDescription(int ThingHash, string Title, string Description) : JobResult;
 
     // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
     public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;
@@ -142,6 +149,10 @@ public abstract record JobResult
     // Text is the new entry; Retire is null while the saga had room, else the index of the sent entry to drop or -1
     // to drop the new one. The mod enforces both whatever the server sent (SagaRules.Merge).
     public sealed record Saga(int Pawn, long EventSeq, string Text, int? Retire) : JobResult;
+
+    // Each sent text's key with its text in the job's language, its names written out (the mod stores it with them
+    // replaced by placeholders again).
+    public sealed record Translation(int Pawn, IReadOnlyDictionary<string, string> Texts) : JobResult;
 
     // The exchange as written: the decision's answer when one was asked, the lines (speaker indexes into the
     // request's speakers), the sides' thoughts and opinions, the escalation chosen and an optional note. The mod

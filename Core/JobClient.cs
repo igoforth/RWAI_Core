@@ -108,14 +108,19 @@ public sealed class JobClient : IAsyncDisposable
     // The typed form for a caller that waits on each answer in turn: the job's id (to cancel it), or null when the
     // backlog refused it, and unanswered runs instead of the callback when the job is dropped without an answer
     // (cancelled, or failed on a live connection). A job whose connection drops stays queued for the next one.
-    public uint? Submit<TResult>(Job job, Func<TResult, Task> callback, Action<JobOutcome, string> unanswered) where TResult : JobResult
+    // Language is the one the job is written in, which a caller that records it on what it stores passes so the two
+    // agree; without it the job takes the active language when it is queued.
+    public uint? Submit<TResult>(Job job, Func<TResult, Task> callback, Action<JobOutcome, string> unanswered) where TResult : JobResult =>
+        Submit(job, callback, unanswered, null);
+
+    public uint? Submit<TResult>(Job job, Func<TResult, Task> callback, Action<JobOutcome, string> unanswered, SupportedLanguage? language) where TResult : JobResult
     {
         ArgumentNullException.ThrowIfNull(callback);
         ArgumentNullException.ThrowIfNull(unanswered);
-        return Enqueue(job, Typed(callback), unanswered);
+        return Enqueue(job, Typed(callback), unanswered, language);
     }
 
-    private uint? Enqueue(Job job, Func<JobResponse, Task> callback, Action<JobOutcome, string>? unanswered)
+    private uint? Enqueue(Job job, Func<JobResponse, Task> callback, Action<JobOutcome, string>? unanswered, SupportedLanguage? language = null)
     {
         ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(callback);
@@ -129,7 +134,7 @@ public sealed class JobClient : IAsyncDisposable
                 return null;
             }
             // the id is taken under the lock, so the queue stays ordered by id
-            request = new JobRequest((uint)Interlocked.Increment(ref jobCounter), DateTime.UtcNow, UpdateLanguage.ActiveLanguage, job);
+            request = new JobRequest((uint)Interlocked.Increment(ref jobCounter), DateTime.UtcNow, language ?? UpdateLanguage.ActiveLanguage, job);
             _ = _queue.AddLast(new PendingJob(request, callback, unanswered));
             Monitor.Enqueued(request);
         }
@@ -191,11 +196,14 @@ public sealed class JobClient : IAsyncDisposable
         Land(job.Request.JobId);
     }
 
-    // The typed form: the callback receives the result case that matches the job kind.
-    public bool AddJob<TResult>(Job job, Func<TResult, Task> callback) where TResult : JobResult
+    // The typed form: the callback receives the result case that matches the job kind. Language is the job's, as
+    // for Submit.
+    public bool AddJob<TResult>(Job job, Func<TResult, Task> callback) where TResult : JobResult => AddJob(job, callback, null);
+
+    public bool AddJob<TResult>(Job job, Func<TResult, Task> callback, SupportedLanguage? language) where TResult : JobResult
     {
         ArgumentNullException.ThrowIfNull(callback);
-        return AddJob(job, Typed(callback));
+        return Enqueue(job, Typed(callback), null, language) is not null;
     }
 
     private static Func<JobResponse, Task> Typed<TResult>(Func<TResult, Task> callback) where TResult : JobResult =>

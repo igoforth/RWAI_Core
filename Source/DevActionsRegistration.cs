@@ -190,11 +190,30 @@ public static class DevActionsRegistration
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
                 var id = pawn.thingIDNumber;
-                var memory = AICoreMod.Ledger?.Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(id)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson)?.Text : null;
-                var card = PawnCard.Render(pawn.LabelShort, profiles.Persona(id), profiles.Origin(id), profiles.Saga(id), memory, names: GameNames.Directory.Resolve);
+                // the card a job reads: only the parts in the current language
+                var card = profiles.Card(id, pawn.LabelShort) ?? "(no card: the pawn has no part in the current language yet)";
                 WriteLog($"card-{id}", $"{card}\n({card.Length} characters, about {PawnCard.Tokens(card)} tokens)\n");
             },
             enabled: () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));
+        handles.Add(DevActions.Register("Profiles", "Translate selected pawn's records now",
+            () =>
+            {
+                var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
+                var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
+                if (!profiles.Translations.Now(pawn.thingIDNumber))
+                    throw new InvalidOperationException("its records are all in the current language already, a translation of them is running, or no ledger session or online server is there");
+                DevLog.Actions.Info($"{pawn.LabelShort}: translating its records into {RecordTranslator.Language}");
+            },
+            DevActions.Throttled(() =>
+            {
+                if (AICoreMod.Profiles is not { } profiles) return "";
+                var (rows, pawns) = profiles.Translations.Census();
+                var selected = SelectedPawn() is { } pawn
+                    ? $"; {pawn.LabelShort}: {(profiles.Translations.InFlight(pawn.thingIDNumber) ? "translating" : profiles.StoredRecords(pawn.thingIDNumber).Mismatched(RecordTranslator.Language) is var own and > 0 ? $"{own} rows in another language" : "in the current language")}"
+                    : "";
+                return $"{rows} rows of {pawns} pawns in another language than {RecordTranslator.Language}, {profiles.Translations.Waiting} waiting, {profiles.Translations.Running} running{selected}";
+            }, StatusInterval),
+            () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));
     }
 
     private static Pawn? SelectedPawn() => Current.ProgramState == ProgramState.Playing ? Find.Selector?.SingleSelectedThing as Pawn : null;

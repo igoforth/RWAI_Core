@@ -50,7 +50,7 @@ public sealed class EncounterRecorder(Func<LedgerSession?> session)
         session()?.LatestState(PawnEncounter.Kind, PawnEncounter.Key(pawn)) is { } row ? PawnEncounter.FromJson(row.PayloadJson) : null;
 
     // The row with the current names, as the origin job takes it.
-    public static string Render(PawnEncounter encounter) => StoredNames.Map(encounter, GameNames.Render).Render();
+    public static string Render(PawnEncounter encounter) => StoredNames.Map(encounter, GameNames.Render).Render(DraftLabels.Encounter);
 
     public void EnterIncident(IncidentDef def, IncidentParms parms) => frames.Push(new IncidentScope(def, parms));
 

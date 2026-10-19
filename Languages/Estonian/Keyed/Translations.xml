@@ -216,4 +216,126 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProfileEditNotes>Märkmed objekti {0} kohta</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profiili ei saa praegu salvestada; koloonia kirjed ei ole avatud.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Tekoäly suurus määrab, millist keelemudelit server käitab. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ja nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart suudab mahutada. Valik Kohandatud (Custom) käitab ükskõik millist .gguf mudelifaili, mille asetad käitusaaja kataloogi kausta models.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} temperamendiga</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} kõne</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} suhtumine tulevikku</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Soovid: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Hirmud: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Harjumus: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Päritolu: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saaga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Mälu: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, hüüdnimega {1}, on {2}-aastane mees, kes liitus asundusega {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, hüüdnimega {1}, on {2}-aastane naine, kes liitus asundusega {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, hüüdnimega {1}, on {2}-aastane isik, kes liitus asundusega {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, hüüdnimega {1}, on {2}-aastane mees fraktsioonist {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, hüüdnimega {1}, on {2}-aastane naine rühmitusest {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, hüüdnimega {1}, on {2}-aastane isik rühmitusest {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, keda kutsutakse nimega {1}, on {2}-aastane mees.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, keda kutsutakse nimega {1}, on {2}-aastane naine.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, keda kutsutakse nimega {1}, on {2}-aastane isik.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Enne {0} asundusega liitumist oli ta lapsena {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Enne {0} asundusega liitumist oli ta lapsepõlves {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Enne asulaga {0} liitumist oli ta lapsena {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Lapsena oli ta {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Lapsena oli ta {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Lapsena oli tema taustaks {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Täiskasvanuna oli ta {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Täiskasvanuna oli ta {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Täiskasvanuna oli tema taustaks {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Tema {0} {1} {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Tema {0} {1} {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Nende {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Tema {0} {1} on tuntud ainult nime poolest.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Tema {0} {1} on tuntud ainult nime poolest.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Nende {0} {1} on tuntud ainult nime poolest.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>sugulane</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Tal on iseloomujoon {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Tal on iseloomujoon {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Neil on iseloomujoon {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Tal on iseloomujoon {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Tal on iseloomujoon {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Neil on iseloomujoon {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Tema oskused: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Tema oskused: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Nende oskused: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (väike kirg)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (suur kirg)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (keelatud)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (väike kirg) (välja lülitatud)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (suur kirg) (keelatud)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Ta ei ole võimeline tegema {0} tööd.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Teda ei saa panna tegema tööd, mis on seotud valdkonnaga {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Nad ei ole võimelised tegema järgmist tüüpi tööd: {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Ta järgib usku {0} {1} veendumusega.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Ta järgib usku {0} {1} kindlusega.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Nad järgivad usku/ideoloogiat {0} {1} kindlusega.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (mängija fraktsioon)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>vaenulik koloonia suhtes</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>koloonia liitlane</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>koloonia suhtes neutraalne</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>mängija fraktsioon</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>üks loom</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>on {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>on {0}, surnud</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>on {0}, asunduse loom</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>on {0}, asunduse loom, surnud</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>rööviti rühmituse {0} poolt ja on elus</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>rööviti rühmituse {0} poolt ja on surnud</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>on kaaskolonist ja elus</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>on kaasasustunik, surnud</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>on kolonist, elus</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>on kolonisatsiooniliige, surnud</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>elab mujal</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>elab mujal ja kuulub rühmitusse {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>on elus, asukoht teadmata</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>on elus ja kuulub rühmitusse {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>on surnud, oli fraktsiooni {0} ({1}) liige</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>on elus</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>on surnud</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>vähem kui tund</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>vähem kui tund aega tagasi</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>tund</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} tundi</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>päev</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} päeva</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>aasta</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} aastat</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} ja {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} tagasi</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>koht: {0}; viis: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>kus: {0}; kuidas: {1}; kiri: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>koloonia kodu</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>asulas</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>otsingukoht</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>laager</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>peatus tee peal, kus kohati koloonia karavani</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>orbiidikaardil</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>taskukaart</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>kaart</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>karavan teel</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>eemal ühestki kaardist</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, mis kuulub fraktsioonile {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>üks koloonia asutajatest</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>üks koloonia asutajatest, stsenaarium {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>vahejuhtum</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, mille korraldas {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>kvest {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>ülesanne „{0}“, mille andis {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>kohtusid</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, nagu {2} {1}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, kui ilma fraktsioonita {1}</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, võõrana fraktsioonist {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, võõrana ilma fraktsioonita</RWAI_EncounterAsStranger>
 </LanguageData>

@@ -1,4 +1,5 @@
 using AICore.Profiles;
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -64,6 +65,8 @@ public sealed class ITab_Profile : ITab
         var layout = ProfileTabLayout.Compute(new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin));
         var id = pawn.thingIDNumber;
         var name = pawn.Name?.ToStringFull ?? pawn.LabelCap;
+        // the parts show as stored; any in another language than the game's is queued for its translation
+        profiles.Translations.Notice(id);
         var origin = profiles.Origin(id);
         var persona = profiles.Persona(id);
         var saga = profiles.Saga(id);
@@ -100,7 +103,7 @@ public sealed class ITab_Profile : ITab
 
     public static string WrittenBy(ProfileSource source, long tick)
     {
-        var when = GameTime.Ago(Math.Max(0, Find.TickManager.TicksGame - tick));
+        var when = GameTime.Ago(Math.Max(0, Find.TickManager.TicksGame - tick), DraftLabels.Time);
         return (source == ProfileSource.Player ? "RWAI_ProfileByPlayer" : "RWAI_ProfileByStoryteller").Translate(when);
     }
 
@@ -149,7 +152,7 @@ public sealed class ITab_Profile : ITab
         {
             var (_, button) = ProfileTabLayout.Header(width, y);
             GUI.color = Color.gray;
-            Widgets.Label(new Rect(0f, y, button.x, ProfileTabLayout.HeaderHeight), GameTime.Ago(Math.Max(0, Find.TickManager.TicksGame - entry.Tick)).CapitalizeFirst());
+            Widgets.Label(new Rect(0f, y, button.x, ProfileTabLayout.HeaderHeight), GameTime.Ago(Math.Max(0, Find.TickManager.TicksGame - entry.Tick), DraftLabels.Time).CapitalizeFirst());
             GUI.color = Color.white;
             if (Widgets.ButtonText(button, "RWAI_ProfileEdit".Translate())) Find.WindowStack.Add(ProfileEditor.SagaEntry(pawn.thingIDNumber, name, entry));
             y = Paragraph(entry.Text, width, y + ProfileTabLayout.HeaderHeight) + ProfileTabLayout.Gap;
@@ -228,9 +231,10 @@ public sealed class ProfileEditor(string title, IReadOnlyList<EditorField> field
             if (AICoreMod.Profiles is not { } profiles) return false;
             var current = profiles.Saga(pawn);
             var now = (long)Find.TickManager.TicksGame;
+            var language = UpdateLanguage.ActiveLanguage;
             var changed = entry is null
-                ? SagaRules.Add(current, texts[0], now)
-                : SagaRules.Edit(current, current?.Entries.ToList().IndexOf(entry) ?? -1, texts[0], now);
+                ? SagaRules.Add(current, texts[0], now, language: language)
+                : SagaRules.Edit(current, current?.Entries.ToList().IndexOf(entry) ?? -1, texts[0], now, language);
             return profiles.WriteSaga(pawn, changed);
         });
 
@@ -306,11 +310,12 @@ public sealed class ProfileEditor(string title, IReadOnlyList<EditorField> field
 }
 
 // Adds the Profile tab to every humanlike race and its corpse in code, after the defs have resolved their tabs, so
-// races that replace the inherited tab list are covered too.
-[StaticConstructorOnStartup]
+// races that replace the inherited tab list are covered too. It runs after every load of the game's data, the first at
+// startup and again after a language change, which loads every def anew (a static constructor would run only once).
+[HarmonyPatch(typeof(StaticConstructorOnStartupUtility), nameof(StaticConstructorOnStartupUtility.CallAll))]
 public static class ProfileTabs
 {
-    static ProfileTabs() => Install(DefDatabase<ThingDef>.AllDefsListForReading);
+    public static void Postfix() => Install(DefDatabase<ThingDef>.AllDefsListForReading);
 
     public static int Install(IEnumerable<ThingDef> defs)
     {

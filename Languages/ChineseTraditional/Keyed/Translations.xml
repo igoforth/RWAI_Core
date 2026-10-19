@@ -216,4 +216,126 @@
     <RWAI_ProfileEditNotes>關於 {0} 的筆記</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>目前無法儲存設定檔；殖民地的記錄尚未開放。</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI 大小會決定伺服器運行的語言模型。Mini 大約需要 2 GB 視訊記憶體，Small 約需 4 GB，Medium 約需 8 GB，Large 則約需 20 GB；較大的模型能撰寫品質更好的文字，但需要更長的下載時間。系統僅會提供您顯示卡所能容納的大小選項。「自訂」則可運行您放置於執行階段目錄中 models 資料夾內的任何 .gguf 模型檔案。</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0}的性格</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0}的言談</RWAI_CardSpeech>
+    <RWAI_CardOutlook>抱持{0}的前景</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}：{1}。</RWAI_CardPersona>
+    <RWAI_CardWants>渴望：{0}。</RWAI_CardWants>
+    <RWAI_CardFears>恐懼：{0}。</RWAI_CardFears>
+    <RWAI_CardHabit>習慣：{0}。</RWAI_CardHabit>
+    <RWAI_CardOrigin>出身：{0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>英雄事蹟：</RWAI_CardSaga>
+    <RWAI_CardMemory>記憶：{0}</RWAI_CardMemory>
+    <RWAI_CardComma>，</RWAI_CardComma>
+    <RWAI_CardFullStop>。</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}，綽號{1}，是一名{2}歲的男性，於{4}加入了{3}。</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}，暱稱{1}，是一位{2}歲的女性，於{4}加入了{3}。</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}，綽號{1}，現年{2}歲，於{4}加入了{3}。</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}，人稱{1}，是一名{2}歲的男子，隸屬於{3}。</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}，人稱{1}，是一名來自{3}的{2}歲女性。</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}，綽號{1}，現年{2}歲，來自{3}。</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}，被稱為{1}，是一名{2}歲的男子。</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}，人稱 {1}，是一名 {2} 歲的女性。</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}，被稱為{1}，是一位{2}歲的人士。</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>在加入{0}之前，他童年時是{1}：{2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>在加入{0}之前，她在孩童時期曾是一名{1}：{2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>在加入{0}之前，他們在童年時期曾是{1}：{2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>孩提時期，他是位{0}：{1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>童年時的她是{0}：{1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>其童年背景為{0}：{1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>成年後，他是{0}：{1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>成年後，她是{0}：{1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>成年時，他們曾是{0}：{1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>他的{0}{1}{2}。</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>她的{0}{1}{2}。</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>其{0}{1}，{2}。</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>他的{0}{1}僅有名稱留存。</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>關於她的{0}{1}，人們只知道其姓名。</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>他們的{0}{1}只留下姓名，其餘一概不知。</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>親屬</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>他具有{0}特質：{1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>她具有{0}特質：{1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>他們擁有「{0}」特質：{1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>他擁有{0}特質。</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>她具有「{0}」特質。</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>他們具有「{0}」特質。</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>他的技能：{0}。</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>她的技能：{0}。</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>他們的技能：{0}。</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1}（微小興趣）</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1}（極大興趣）</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1}（已禁用）</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1}（次要興趣）（已停用）</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (強烈興趣) (已停用)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>他無法從事{0}工作。</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>她無法從事{0}工作。</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>他們無法從事{0}工作。</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>他信仰{0}的確定程度為{1}。</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>她信仰{0}，確定度為{1}。</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>他們信仰 {0}，確定度為 {1}。</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0}（{1}）</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0}（{1}，{2}）</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0}（玩家的派系）</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>對殖民地持敵對態度</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>與殖民地同盟</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>對殖民地持中立態度</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>玩家派系</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>一隻動物</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>是一隻{0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>是一隻{0}，已死亡</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>是一隻{0}，屬於殖民地動物</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>是一隻殖民地動物{0}，現已死亡</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>已被{0}綁架且依然活著</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>被{0}綁架且已死亡</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>也是一名殖民者，目前活著</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>也是殖民者，已死亡</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>是一位殖民者，目前活著</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>是一位殖民者，已故</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>住在別處</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>住在別處，是{0}的成員</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>尚在人世，下落不明</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>尚在人世，是{0}的一員</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>已故，曾是 {0}（{1}）的成員</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>尚在人世</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>已故</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>不到一小時</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>不到一小時前</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>一小時</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} 小時</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>一天</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} 天</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>一年</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} 年</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0}又{1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0}前</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>地點：{0}；方式：{1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>地點：{0}；方式：{1}；信件：{2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}：{1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>殖民地的家園</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>一座聚落</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>一個任務地點</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>營地</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>旅途中的中途停靠站，也是在此處遇到殖民地的遠征隊</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>星系軌道圖</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>一張口袋地圖</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>某張地圖</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>路上的一個商隊</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>不在任何地圖上的某處</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}，{1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>屬於{1}的{0}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0}（{1}）</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>殖民地的創立者之一</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>殖民地的創立者之一，劇本為{0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>事件</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{1}發起的{0}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0}（{1}）</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>任務 {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>任務「{0}」（屬於{1}）</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>相遇</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}，當時是{2}的{1}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}，當時對方是無派系的{1}</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}，當時對方是來自{1}的陌生人</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}，當時是個不屬於任何派系的陌生人</RWAI_EncounterAsStranger>
 </LanguageData>

@@ -13,9 +13,10 @@ public static class SagaLimits
     public const int MinScore = 9;
 }
 
-// One deed in the saga: the event's tick (which orders the entries), the text, and the event it came from (null for
-// an entry the player added).
-public sealed record SagaEntry(long Tick, string Text, long? EventSeq = null);
+// One deed in the saga: the event's tick (which orders the entries), the text, the event it came from (null for an
+// entry the player added) and the language the text was written in (TextLanguage; null for an entry written before
+// languages were recorded).
+public sealed record SagaEntry(long Tick, string Text, long? EventSeq = null, SupportedLanguage? Language = null);
 
 // The pawn's later canon (kind "saga", keyed by the pawn id): at most SagaLimits.MaxEntries entries, oldest first,
 // held as one versioned value so the current state stays bounded while the ledger keeps every earlier version.
@@ -82,25 +83,26 @@ public static class SagaRules
         return new PawnSaga([.. entries.OrderBy(e => e.Tick)], ProfileSource.Model, tick);
     }
 
-    // A player's change to one entry: new text in place (a new version with Source = Player), or removal when the text
-    // is empty. Index is the entry's place in the current saga; anything out of range leaves it as it is.
-    public static PawnSaga? Edit(PawnSaga? current, int index, string text, long tick)
+    // A player's change to one entry: new text in place in the language it was typed in (a new version with Source =
+    // Player), or removal when the text is empty. Index is the entry's place in the current saga; anything out of
+    // range leaves it as it is.
+    public static PawnSaga? Edit(PawnSaga? current, int index, string text, long tick, SupportedLanguage? language = null)
     {
         var entries = (current ?? PawnSaga.Empty).Entries.ToList();
         if (index < 0 || index >= entries.Count) return null;
         var clipped = ProfileText.Clip(text, ProfileLimits.MaxSagaEntry);
         if (clipped.Length == 0) entries.RemoveAt(index);
-        else entries[index] = entries[index] with { Text = clipped };
+        else entries[index] = entries[index] with { Text = clipped, Language = language ?? entries[index].Language };
         return new PawnSaga(entries, ProfileSource.Player, tick);
     }
 
-    // A player's new entry, dated now; refused (null) once the saga is full.
-    public static PawnSaga? Add(PawnSaga? current, string text, long tick, int max = SagaLimits.MaxEntries)
+    // A player's new entry, dated now, in the language it was typed in; refused (null) once the saga is full.
+    public static PawnSaga? Add(PawnSaga? current, string text, long tick, int max = SagaLimits.MaxEntries, SupportedLanguage? language = null)
     {
         var entries = (current ?? PawnSaga.Empty).Entries.ToList();
         var clipped = ProfileText.Clip(text, ProfileLimits.MaxSagaEntry);
         if (clipped.Length == 0 || entries.Count >= max) return null;
-        entries.Add(new SagaEntry(tick, clipped));
+        entries.Add(new SagaEntry(tick, clipped, Language: language));
         return new PawnSaga([.. entries.OrderBy(e => e.Tick)], ProfileSource.Player, tick);
     }
 }

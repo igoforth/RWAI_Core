@@ -216,4 +216,126 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProfileEditNotes>Notities over {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Het profiel kan nu niet worden opgeslagen; de archieven van de kolonie zijn niet geopend.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel de server uitvoert. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en duren langer om te downloaden. Alleen de groottes die je videokaart aankan worden aangeboden. Custom voert elk .gguf-modelbestand uit dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} manier van spreken</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} kijk op de toekomst</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Wil: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Angsten: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Gewoonte: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Herkomst: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Herinnering: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, genaamd {1}, is een {2}-jarige man die zich {4} bij {3} heeft gevoegd.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, genaamd {1}, is een {2}-jarige vrouw die zich {4} bij {3} heeft gevoegd.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, genaamd {1}, is een {2}-jarig persoon die zich {4} bij {3} heeft gevoegd.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, genaamd {1}, is een {2}-jarige man van {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, genaamd {1}, is een {2}-jarige vrouw van {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, genaamd {1}, is een {2}-jarig persoon van {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, genaamd {1}, is een {2}-jarige man.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, genaamd {1}, is een {2}-jarige vrouw.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, genaamd {1}, is een {2}-jarig persoon.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Voordat hij zich bij {0} voegde, was hij als kind {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Voordat ze zich aansloot bij {0}, was ze als kind {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Voordat die zich bij {0} aansloot, was die als kind {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Als kind was hij {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Als kind was zij {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Als kind waren ze {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Als volwassene was hij {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Als volwassene was zij {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Als volwassene waren ze {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Zijn {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Haar {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Hun {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Zijn {0}, {1}, is alleen van naam bekend.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Haar {0}, {1}, is alleen bij naam bekend.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Hun {0}, {1}, is alleen bij naam bekend.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>familielid</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Hij heeft de eigenschap {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Zij heeft de eigenschap {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Die heeft de eigenschap {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Hij heeft de eigenschap {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Zij heeft de eigenschap {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Die heeft de eigenschap {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Zijn vaardigheden: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Haar vaardigheden: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Hun vaardigheden: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (kleine passie)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (grote passie)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (uitgeschakeld)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (kleine passie) (uitgeschakeld)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (grote passie) (uitgeschakeld)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Hij is niet in staat tot {0} werk.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Zij is niet in staat tot {0} werk.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Die is niet in staat tot {0} werk.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Hij hangt het {0} aan met {1} zekerheid.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Zij volgt het {0} met {1} zekerheid.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Hen aanhangt de {0} met {1} zekerheid.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (de fractie van de speler)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>vijandig tegenover de kolonie</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>geallieerd met de kolonie</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutraal tegenover de kolonie</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>de fractie van de speler</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>een dier</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>is {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>is {0}, overleden</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>is {0}, een koloniedier</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>is {0}, een koloniedier, dat is overleden</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>is ontvoerd door {0} en is nog in leven</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>werd ontvoerd door {0} en is overleden</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>is een medekolonist, in leven</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>is een mede-kolonist, overleden</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>is een kolonist, in leven</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>is een kolonist, overleden</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>woont elders</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>woont elders, een lid van {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>is in leven, verblijfplaats onbekend</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>is in leven, een lid van {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>is overleden, was lid van {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>is in leven</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>is overleden</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>minder dan een uur</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>minder dan een uur geleden</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>een uur</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} uur</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>een dag</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} dagen</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>een jaar</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} jaar</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} en {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} geleden</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>waar: {0}; hoe: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>waar: {0}; hoe: {1}; brief: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>het thuis van de kolonie</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>een nederzetting</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>een locatie</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>een kamp</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>een tussenstop op de weg, waar de karavaan van de kolonie werd ontmoet</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>een orbitale kaart</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>een kleine kaart</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>een kaart</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>een karavaan onderweg</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>nergens op een kaart</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, van {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>één van de stichters van de kolonie</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>een van de oprichters van de kolonie, scenario {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>een incident</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, door {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>de quest {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>de quest {0}, van {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>elkaar hebben ontmoet</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, als {1} van {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, als {1} zonder fractie</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, als een vreemde van {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, als een vreemdeling zonder fractie</RWAI_EncounterAsStranger>
 </LanguageData>

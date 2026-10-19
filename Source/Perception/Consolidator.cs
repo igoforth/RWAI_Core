@@ -52,6 +52,11 @@ public sealed class Consolidator
 
     public LullDetector Detector => detector;
 
+    // Runs the job once the pawn's stored parts are in the current language (the server reads them from the ledger
+    // as the anchors, so a part in another language is translated and stored first); without it the job goes at once.
+    // Game thread.
+    public Action<int, Action>? Prepare { get; set; }
+
     // Called on the game thread after a lull's consolidation is applied, with the pawn and the event SagaRules.Candidate
     // picked from it (one the pawn would tell its grandchildren about); a rebuild re-sorts old history and never calls it.
     public Action<int, long>? Remarkable { get; set; }
@@ -95,7 +100,7 @@ public sealed class Consolidator
         rebuilds[id] = run;
         detector.Hold(id, tick);
         LogTool.Debug($"Consolidation: rebuilding {run.Facts.Name} ({id}) from the start in {windows.Count} windows through seq {windows[^1].ThroughSeq}");
-        _ = Task.Run(() => SubmitWindow(run));
+        Prepared(id, () => _ = Task.Run(() => SubmitWindow(run)));
         return windows.Count;
     }
 
@@ -189,7 +194,7 @@ public sealed class Consolidator
             request = window with { Previous = ConsolidationLedger.RebuiltSoFar(run.Session, window) };
             if (!run.Session.FlushAsync().Wait(TimeSpan.FromSeconds(5)))
                 LogTool.Warning("Ledger writer is behind; the rebuild window may be anchored on less than the run wrote");
-            names = JobNames.Read(run.Session, run.Pawn, request);
+            names = JobNames.Read(run.Session, run.Pawn, request, run.Tick, rebuild: true);
         }
         catch (Exception ex)
         {
@@ -198,10 +203,12 @@ public sealed class Consolidator
             return;
         }
         var job = new Job.Consolidation(run.Session.File.Path, run.Session.Chain, run.Pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, run.Tick, run.Facts, Rebuild: true, names.Current);
+        var language = UpdateLanguage.ActiveLanguage;
         var jobId = client.Submit<JobResult.Consolidation>(
             job,
-            result => GameThread.Perform(() => ApplyWindow(run, request, result, names)),
-            (outcome, reason) => _ = GameThread.Perform(() => EndRebuild(run, $"{outcome}: {reason}")));
+            result => GameThread.Perform(() => ApplyWindow(run, request, result, names, language)),
+            (outcome, reason) => _ = GameThread.Perform(() => EndRebuild(run, $"{outcome}: {reason}")),
+            language);
         if (jobId is null)
         {
             _ = GameThread.Perform(() => EndRebuild(run, "the job backlog is full"));
@@ -211,7 +218,7 @@ public sealed class Consolidator
         LogTool.Debug($"Consolidation: rebuild of {run.Facts.Name} ({run.Pawn}) window {run.Done + 1} of {run.Windows.Count} submitted, {request.Count} events in ({request.SinceSeq}, {request.ThroughSeq}]");
     }
 
-    private void ApplyWindow(Rebuild run, ConsolidationRequest request, JobResult.Consolidation result, JobNames names)
+    private void ApplyWindow(Rebuild run, ConsolidationRequest request, JobResult.Consolidation result, JobNames names, SupportedLanguage language)
     {
         run.JobId = null;
         if (!ReferenceEquals(session(), run.Session))
@@ -219,7 +226,7 @@ public sealed class Consolidator
             EndRebuild(run, "its game was left");
             return;
         }
-        var scored = ConsolidationLedger.Apply(run.Session, request, result, run.Tick, names.Set(run.Pawn));
+        var scored = ConsolidationLedger.Apply(run.Session, request, result, run.Tick, names.Set(run.Pawn), language);
         run.Done++;
         LogTool.Debug($"Consolidation: rebuild of {run.Facts.Name} ({run.Pawn}) window {run.Done} of {run.Windows.Count} scored {scored} of {request.Count} events through seq {request.ThroughSeq}; memory: {result.Memory}");
         if (run.Done == run.Windows.Count) EndRebuild(run, null);
@@ -242,7 +249,13 @@ public sealed class Consolidator
         var id = pawn.thingIDNumber;
         var facts = Facts(pawn);
         LogTool.Debug($"Consolidation: {facts.Name} ({id}) lull {reason} at tick {tick}");
-        _ = Task.Run(() => Submit(current, id, facts, tick));
+        Prepared(id, () => _ = Task.Run(() => Submit(current, id, facts, tick)));
+    }
+
+    private void Prepared(int pawn, Action run)
+    {
+        if (Prepare is { } prepare) prepare(pawn, run);
+        else run();
     }
 
     private void Submit(LedgerSession current, int pawn, PawnFacts facts, long tick)
@@ -271,7 +284,7 @@ public sealed class Consolidator
         JobNames names;
         try
         {
-            names = JobNames.Read(current, pawn, request);
+            names = JobNames.Read(current, pawn, request, tick, rebuild: false);
         }
         catch (Exception ex)
         {
@@ -280,6 +293,7 @@ public sealed class Consolidator
             return;
         }
         var job = new Job.Consolidation(current.File.Path, current.Chain, pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, tick, facts, Names: names.Current);
+        var language = UpdateLanguage.ActiveLanguage;
         var accepted = client.AddJob<JobResult.Consolidation>(job, result => GameThread.Perform(() =>
         {
             if (!ReferenceEquals(session(), current))
@@ -287,28 +301,32 @@ public sealed class Consolidator
                 LogTool.Debug($"Consolidation for pawn {pawn} answered after its game was left; dropped");
                 return;
             }
-            var scored = ConsolidationLedger.Apply(current, request, result, tick, names.Set(pawn));
+            var scored = ConsolidationLedger.Apply(current, request, result, tick, names.Set(pawn), language);
             detector.Completed(pawn, tick);
             LogTool.Debug($"Consolidation: {facts.Name} ({pawn}) scored {scored} of {request.Count} events through seq {request.ThroughSeq}; memory: {result.Memory}");
             if (Profiles.SagaRules.Candidate(request, result) is { } remarkable) Remarkable?.Invoke(pawn, remarkable);
-        }));
+        }), language);
         if (!accepted) _ = GameThread.Perform(() => detector.Failed(pawn));
         else LogTool.Debug($"Consolidation: {facts.Name} ({pawn}) submitted, {request.Count} events in ({request.SinceSeq}, {request.ThroughSeq}]");
     }
 }
 
-// The names of one consolidation, read on the worker that submits it: the people the window's events name, the
-// placeholders the pawn's rows and score reasons hold, and the current names of those placeholders, which the job
-// carries for the server's reads. Set builds, on the game thread, the names the reply is stored against.
+// The names of one consolidation, read on the worker that submits it: the people the window's events and the anchors'
+// top memories name (with the placeholders of their conversation lines), the placeholders the pawn's rows and score
+// reasons hold, and the current names of all those keys, which the job carries for the server's reads. Set builds, on
+// the game thread, the names the reply is stored against.
 internal sealed record JobNames(IReadOnlyList<Profiles.NamedText> People, IReadOnlyList<Profiles.NamedText> Placeholders, IReadOnlyDictionary<string, string> Current)
 {
-    public static JobNames Read(LedgerSession session, int pawn, ConsolidationRequest request)
+    public static JobNames Read(LedgerSession session, int pawn, ConsolidationRequest request, long nowTick, bool rebuild)
     {
         var placeholders = Profiles.StoredNameInputs.PawnPlaceholders(session, pawn);
-        return new JobNames(
-            Profiles.StoredNameInputs.WindowPeople(session, pawn, request.SinceSeq, request.ThroughSeq),
-            placeholders,
-            Profiles.GameNames.Directory.Subset(placeholders.Select(p => p.Key)));
+        List<Profiles.NamedText> people =
+        [
+            .. Profiles.StoredNameInputs.WindowPeople(session, pawn, request.SinceSeq, request.ThroughSeq)
+                .Concat(Profiles.StoredNameInputs.AnchorPeople(session, pawn, nowTick, rebuild ? request.SinceSeq : null))
+                .Distinct(),
+        ];
+        return new JobNames(people, placeholders, Profiles.GameNames.Directory.Subset(placeholders.Concat(people).Select(p => p.Key)));
     }
 
     public Profiles.NameSet Set(int pawn) => Profiles.GameNames.ForJob(pawn, People, Placeholders);

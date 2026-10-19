@@ -216,4 +216,126 @@
     <RWAI_ProfileEditNotes>Нотатки про {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Наразі неможливо зберегти профіль; записи колонії закриті.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Розмір ШІ визначає, яку саме мовну модель запускає сервер. Mini потребує приблизно 2 ГБ відеопам'яті, Small — 4 ГБ, Medium — 8 ГБ, а Large — 20 ГБ; більші моделі генерують якісніший текст, але завантажуються довше. Пропонуються лише ті розміри, які може вмістити ваша відеокарта. Варіант «Custom» запускає будь-який файл моделі .gguf, який ви розмістите в папці models у директорії середовища виконання.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} темперамент</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} мовлення</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} погляд на майбутнє</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Бажання: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Страхи: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Звичка: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Походження: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Сага:</RWAI_CardSaga>
+    <RWAI_CardMemory>Спогад: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, на ім'я {1}, — {2}-річний чоловік, який приєднався до поселення {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, на ім'я {1}, це {2}-річна жінка, яка приєдналася до поселення {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, на ім'я {1}, — це особа віком {2} років, що приєдналася до поселення {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, на прізвисько {1} — {2}-річний чоловік з фракції {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, на прізвисько {1} — {2}-річна жінка з фракції {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, на ім'я {1} — це людина віком {2} р. з фракції «{3}».</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, на ім'я {1}, — {2}-річний чоловік.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, на ім'я {1}, — {2}-річна жінка.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, на ім'я {1}, — це особа віком {2} років.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>До того як приєднатися до {0}, у дитинстві він був {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>До того як приєднатися до {0}, у дитинстві вона була {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>До приєднання до {0}, у дитинстві вони були {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>У дитинстві він був {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>У дитинстві вона була {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>У дитинстві це був {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>У дорослому віці він був {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>У дорослому віці вона була {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>У дорослому віці вони мали передісторію «{0}»: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Його {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Її {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Їхня {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Його {0}, {1}, відомий лише за ім'ям.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Про її {0}, {1}, відомо лише ім'я.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Їхній {0}, {1}, відомий лише за ім'ям.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>родич</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Він має рису «{0}»: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Вона має рису «{0}»: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Вони мають рису {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Він має рису «{0}».</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Вона має рису «{0}».</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Вони мають рису «{0}».</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Його навички: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Її навички: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Навички: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0}: {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (невелике захоплення)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (значна пристрасть)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (вимкнено)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (невелике захоплення) (неактивно)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (сильне захоплення) (недоступно)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Він нездатний до такої роботи: {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Вона не здатна до такої роботи: {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Вони нездатні до такої роботи: {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Він сповідує {0} з упевненістю {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Вона сповідує {0} із впевненістю {1}.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Вони дотримуються релігії/ідеології «{0}» із впевненістю у {1}.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (фракція гравця)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>ворожа до колонії</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>союзне поселенню</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>нейтральне до колонії</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>фракція гравця</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>тварина</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>є {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>це {0}, мертва</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>— це {0}, свійська тварина</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>— це {0}, колоніальна тварина, яка загинула</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>був викрадений фракцією «{0}» і досі живий</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>був викрадений угрупованням «{0}» і загинув</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>— {GENDER ? його поселенець : її поселенка}, {GENDER ? живий : жива}</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>є супутнім поселенцем, мертвий</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>є поселенцем, живий</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>є поселенцем, dead</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>живе в іншому місці</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>живе в іншому місці, є членом фракції {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>живий, місцезнаходження невідоме</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>живий(а), член фракції {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>загинув(ла), був(ла) членом фракції {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>живий</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>мертвий(а)</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>менше години</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>менше ніж годину тому</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>година</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} годин</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>один день</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} дн.</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>рік</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} років</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} та {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} тому</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>де: {0}; як: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>де: {0}; як: {1}; лист: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>домівці колонії</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>поселенні</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>квестова локація</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>табір</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>зупинка в дорозі, де зустріли караван колонії</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>орбітальна карта</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>карта локації</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>локація</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>караван у дорозі</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>поза будь-якою картою</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, що належить до фракції {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>один із засновників колонії</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>один із засновників колонії, сценарій {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>інцидент</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, здійснений фракцією {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>квест {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>квест {0} від фракції {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>зустрілися</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, як {1} фракції {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, як {1} поза фракцією</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, як незнайомець із фракції {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, як незнайомець без фракції</RWAI_EncounterAsStranger>
 </LanguageData>

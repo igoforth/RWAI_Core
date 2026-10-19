@@ -216,4 +216,126 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProfileEditNotes>Notițe despre {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilul nu poate fi salvat acum; înregistrările coloniei nu sunt deschise.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Dimensiunea IA alege ce model de limbaj rulează serverul. Mini necesită aproximativ 2 GB de memorie video, Small aproximativ 4 GB, Medium aproximativ 8 GB, iar Large aproximativ 20 GB; modelele mai mari scriu text mai bun și durează mai mult să fie descărcate. Sunt oferite doar dimensiunile pe care le poate suporta placa ta grafică. Opțiunea Custom rulează orice fișier de model .gguf pe care îl pui în folderul models din directorul runtime.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>temperament {0}</RWAI_CardTemperament>
+    <RWAI_CardSpeech>discurs {0}</RWAI_CardSpeech>
+    <RWAI_CardOutlook>perspectivă {0}</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Își dorește: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Teme: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Tabiet: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Origine: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Memorie: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, numit {1}, este un bărbat în vârstă de {2} de ani care s-a alăturat coloniei {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, numită {1}, este o femeie de {2} de ani care s-a alăturat coloniei {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, numit(ă) {1}, este o persoană în vârstă de {2} de ani care s-a alăturat coloniei {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, numit {1}, este un bărbat în vârstă de {2} de ani din {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, numită {1}, este o femeie în vârstă de {2} ani din {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, numit {1}, este o persoană de {2} ani din {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, numit {1}, este un bărbat în vârstă de {2} de ani.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, numită {1}, este o femeie în vârstă de {2} de ani.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, numit(ă) {1}, este o persoană în vârstă de {2} ani.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Înainte de a se alătura {0}, în copilărie a fost {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Înainte de a se alătura coloniei {0}, în copilărie a fost {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Înainte de a se alătura {0}, în copilărie a fost {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>În copilărie a fost {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>În copilărie a fost {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>În copilărie, a fost {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Ca adult, a fost {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Ca adultă, a fost {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Ca adult, a fost {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>{0} lui, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>{0} ei, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>{0} lor, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>{0} său, {1}, este cunoscut doar după nume.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>{0} ei, {1}, este cunoscut doar după nume.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>{0} lor, {1}, este cunoscut(ă) doar după nume.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>rudă</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Are trăsătura {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Ea are trăsătura {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Are trăsătura {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Are trăsătura {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Are trăsătura {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Are trăsătura {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Abilitățile lui: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Abilitățile ei: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Abilitățile sale: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (pasiune minoră)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (pasiune majoră)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (dezactivat)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (pasiune minoră) (dezactivată)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (pasiune majoră) (dezactivată)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Nu este capabil de muncă de tip {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Nu este capabilă de munci care implică {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Sunt incapabili de muncă de tip {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Urmează {0} cu o certitudine de {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Ea urmează {0} cu o certitudine de {1}.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Această persoană urmează {0} cu o certitudine de {1}.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (facțiunea jucătorului)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>ostilă față de colonie</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>aliată cu colonia</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutră față de colonie</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>facțiunea jucătorului</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>un animal</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>este {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>este {0}, mort</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>este {0}, un animal al coloniei</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>este {0}, un animal al coloniei, mort</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>a fost răpit(ă) de {0} și este în viață</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>a fost răpit de {0} și a murit</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>este un colocatar, în viață</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>este un colonist ca și el, mort</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>este un colonist, în viață</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>este un colonist, mort</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>trăiește în altă parte</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>trăiește în altă parte, fiind membru din {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>este în viață, cu localizarea necunoscută</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>este în viață, un membru al {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>este mort, a fost membru al {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>este în viață</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>este mort.</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>mai puțin de o oră</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>cu mai puțin de o oră în urmă</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>o oră</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} de ore</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>o zi</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} zile</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>un an</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} de ani</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} și {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>acum {0}</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>locație: {0}; modul întâlnirii: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>unde: {0}; cum: {1}; scrisoare: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>casa coloniei</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>o așezare</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>un loc de misiune</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>o tabără</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>un popas pe drum, unde caravana coloniei a fost întâlnită</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>o hartă orbitală</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>o hartă dintr-o zonă restrânsă</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>o hartă</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>o caravană pe drum</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>departe de orice hartă</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, din {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>unul dintre fondatorii coloniei</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>unul dintre fondatorii coloniei, scenariul {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>un incident</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, de către {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>misiunea {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>misiunea {0}, de la {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>s-au cunoscut</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, ca {1} din {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, ca {1} fără o fracțiune</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, ca un străin din {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, ca un străin fără o facțiune</RWAI_EncounterAsStranger>
 </LanguageData>

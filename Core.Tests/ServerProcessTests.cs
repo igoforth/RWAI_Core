@@ -72,7 +72,8 @@ public class ServerProcessTests
         var endpoint = new RpcEndpoint.Tcp("127.0.0.1", 50053);
         var (_, hosted) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, new ProviderChoice(ModelProvider.ChatGpt, "gpt-6.1-sol"));
         Assert.Contains("--provider chatgpt --provider-model gpt-6.1-sol", hosted, StringComparison.Ordinal);
-        Assert.Contains("--modelsize SMALL", hosted, StringComparison.Ordinal);
+        // a hosted provider loads no model file, so the tier stays off its command line
+        Assert.DoesNotContain("--modelsize", hosted, StringComparison.Ordinal);
         Assert.DoesNotContain("--model ", hosted, StringComparison.Ordinal);
 
         var (_, noModel) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, new ProviderChoice(ModelProvider.ChatGpt, null));

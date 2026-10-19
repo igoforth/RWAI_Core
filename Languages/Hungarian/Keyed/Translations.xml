@@ -216,4 +216,126 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProfileEditNotes>Megjegyzések erről: {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>A profil jelenleg nem menthető; a kolónia nyilvántartása nem érhető el.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy a szerver melyik nyelvi modellt futtatja. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak a videokártyád által elbírt méretek érhetők el. A Custom opció bármilyen .gguf modellfájlt futtat, amelyet a futtatókörnyezet models mappájába helyezel.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} vérmérsékletű</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} beszédmód</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} jövőkép</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Vágya: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Félelmek: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Szokás: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Eredet: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Emlék: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, avagy {1}, egy {2} éves férfi, aki csatlakozott a(z) {3} kolóniához {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, avagy {1}, egy {2} éves nő, aki csatlakozott a(z) {3} kolóniához {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, becenevén {1}, egy {2} éves személy, aki csatlakozott a(z) {3} kolóniához {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, más néven {1}, egy {2} éves férfi, aki a következő frakcióhoz tartozik: {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, avagy {1}, egy {2} éves nő, aki a(z) {3} tagja.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, más néven {1}, egy {2} éves személy, akinek a frakciója: {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, avagy {1}, egy {2} éves férfi.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, aki a {1} nevet viseli, egy {2} éves nő.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, megszólításán {1}, egy {2} éves személy.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Mielőtt csatlakozott volna ide: {0}, gyermekként {1} volt: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Mielőtt csatlakozott ide: {0}, gyermekként ő egy {1} volt: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Mielőtt csatlakoztak volna ide: {0}, gyermekként a következők voltak: {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Gyermekként ő egy {0} volt: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Gyermekként ő volt a(z) {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Gyermekként {0} volt: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Felnőttként {0} volt: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Felnőttként ő egy {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Felnőttként a következő foglalkozást űzte: {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Az édesanyja, {1} ({0}), {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Az {0}a, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>A(z) {0}ja, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>A(z) {0}ja, {1}, csak névről ismert.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Az ő {0}ja, {1}, csak név szerint ismert.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>A(z) {0}jükeről/jukról, {1} nevű rokonról csak a neve ismert.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>rokon</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Rendelkezik a(z) {0} jellemvonással: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Rendelkezik a(z) {0} tulajdonsággal: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Rendelkezik a(z) {0} tulajdonsággal: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Rendelkezik a(z) {0} jellemvonással.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>A(z) {0} jellemvonással rendelkezik.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Rendelkezik a(z) {0} tulajdonsággal.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Képességei: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Képzettségei: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Készségei: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (kisebb érdeklődés)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (hatalmas szenvedély)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (letiltva)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (kis érdeklődés) (letiltva)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (lángoló szenvedély) (letiltva)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Képtelen a következő típusú munkákra: {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Képtelen a következő típusú munkák elvégzésére: {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Nem képesek a következő típusú munkákra: {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>A(z) {0} hitelveit követi, a meggyőződése {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>A(z) {0} hitelveit követi, a meggyőződése {1}.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>A(z) {0} meggyőződést követi {1} biztos tudattal.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (a játékos frakciója)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>ellenséges a kolóniával szemben</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>szövetséges a kolóniával</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>semleges a kolóniával szemben</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>a játékos frakciója</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>egy állat</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>egy {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>egy {0}, meghalt</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>{0}, egy kolóniaállat</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>egy kolóniaállat ({0}), aki halott</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>a(z) {0} elrabolta, és még él</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>a(z) {0} elrabolta, és meghalt</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>egy telepestársa, és még él</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>egy telepestársa, halott</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>gyarmatosító, él</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>gyarmatosító, halott</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>másutt él</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>másutt él, tagja a(z) {0} frakciónak</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>életben van, tartózkodási helye ismeretlen</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>életben van, a(z) {0} tagja</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>halott, a(z) {0} ({1}) tagja volt</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>életben van</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>halott</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>kevesebb mint egy óra</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>kevesebb mint egy órája</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>egy óra</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} óra</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>egy nap</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} nap</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>egy év</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} év</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} és {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} ezelőtt</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>helyszín: {0}; körülmény: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>helyszín: {0}; hogyan: {1}; levél: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>a kolónia otthona</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>egy településen</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>egy helyszínen</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>egy tábor</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>egy pihenőhely az úton, ahol a kolónia karavánjával találkoztak</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>egy keringési pálya térképen</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>egy zsebtérkép</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>egy térkép</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>egy karaván az úton</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>a térképtől távol</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, {1} része</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>a kolónia egyik alapítója</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>a kolónia egyik alapítója, forgatókönyv: {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>egy incidens</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, a következőtől: {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>a(z) {0} nevű küldetés</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>a(z) {0} küldetés, a(z) {1} részéről</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>találkoztak</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, mint a(z) {2} {1}-je</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, mint frakció nélküli {1}</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, mint a(z) {1} egy ismeretlen tagja</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, frakció nélküli idegenként</RWAI_EncounterAsStranger>
 </LanguageData>

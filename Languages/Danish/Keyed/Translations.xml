@@ -216,4 +216,126 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_ProfileEditNotes>Noter om {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilen kan ikke gemmes lige nu; koloniens arkiver er ikke åbne.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-størrelsen vælger, hvilken sprogmodel serveren kører. Mini kræver ca. 2 GB videohukommelse, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tager længere tid at downloade. Kun de størrelser, dit grafikkort kan trække, er tilgængelige. Custom kører enhver .gguf-modelfil, du placerer i models-mappen i runtime-biblioteket.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} tale</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} syn på fremtiden</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Ønsker: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Frygter: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Vane: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Oprindelse: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Hukommelse: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, kaldet {1}, er en {2}-årig mand, der sluttede sig til {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, kaldet {1}, er en {2} år gammel kvinde, der sluttede sig til {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, kaldet {1}, er en {2}-årig person, som sluttede sig til {3} for {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, kaldet {1}, er en {2} år gammel mand fra {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, kaldet {1}, er en {2}-årig kvinde fra {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, kaldet {1}, er en {2} år gammel person fra {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, kaldet {1}, er en {2} år gammel mand.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, kaldet {1}, er en {2} år gammel kvinde.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, kaldet {1}, er en person på {2} år.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Før han sluttede sig til {0}, var han som barn {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Før hun sluttede sig til {0}, var hun som barn {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Før de tilsluttede sig {0}, var de som barn {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Som barn var han {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Som barn var hun {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Som barn var vedkommende {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Som voksen var han {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Som voksen var hun {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Som voksen var vedkommende {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Hans {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Hendes {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Vedkommendes {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Hans {0}, {1}, er kun kendt af navn.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Hendes {0}, {1}, kendes kun af navn.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Deres {0}, {1}, er kun kendt af navn.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>slægtning</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Han har trækket {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Hun har trækket {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>De har trækket {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Han har trækket {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Hun har trækket {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>De har karaktertrækket {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Hans færdigheder: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Hendes færdigheder: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Vedkommendes færdigheder: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (lille passion)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (stor passion)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (deaktiveret)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (mindre passion) (deaktiveret)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (stor passion) (deaktiveret)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Han er ude af stand til at udføre {0} arbejde.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Hun er uduelig til {0} arbejde.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>De er ude af stand til {0} arbejde.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Han følger {0} med {1} sikkerhed.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Hun følger {0} med {1} sikkerhed.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>De følger {0} med {1} sikkerhed.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (spillerens fraktion)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>fjendtlig over for kolonien</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>allieret med kolonien</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutral over for kolonien</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>spillerens fraktion</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>et dyr</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>er {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>er {0}, død</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>er {0}, et kolonidyr</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>er {0}, et kolonidyr, død</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>blev bortført af {0} og er i live</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>blev bortført af {0} og er død</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>er en medkolonist, i live</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>er en medkolonist, død</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>er en kolonisator, i live</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>er en kolonisator, død</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>bor et andet sted</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>bor et andet sted og er medlem af {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>er i live, opholdssted ukendt</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>lever og er medlem af {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>er død, var medlem af {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>lever</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>er død</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>mindre end en time</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>for mindre end en time siden</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>en time</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} timer</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>en dag</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} dage</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>et år</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} år</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} og {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>for {0} siden</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>hvor: {0}; hvordan: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>hvor: {0}; hvordan: {1}; brev: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>koloniens hjem</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>en bosættelse</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>et quest-sted</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>en lejr</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>et stop på vejen, hvor koloniens karavane blev mødt</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>et kredsløbskort</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>et lille kort</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>et kort</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>en karavane på vejen</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>væk fra kortet</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, tilhørende {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>en af koloniens grundlæggere</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>en af koloniens grundlæggere, scenarie {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>en hændelse</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, af {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>questen {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>questen {0}, fra {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>mødte hinanden</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, som {1} for {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, som {1} uden en fraktion</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, som en fremmed af {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, som en fremmed uden en fraktion</RWAI_EncounterAsStranger>
 </LanguageData>

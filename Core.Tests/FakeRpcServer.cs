@@ -74,7 +74,7 @@ internal sealed class FakeRpcServer : IAsyncDisposable
     // Answers hello/ping/shutdown the way the real server does; art_description echoes with a fixed title.
     public static Task<string> Standard(Received request, bool ready = true) => Task.FromResult(request.Method switch
     {
-        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", model_size = "mini", provider = "local", provider_status = ProviderStatus(ready), accounts = Accounts }),
+        "hello" => Json(new { protocol_version = 1, server_version = "9.9.9", ready, model = "models/m.gguf", provider = "local", provider_status = ProviderStatus(ready), accounts = Accounts }),
         "ping" => Json(new { ready, provider_status = ProviderStatus(ready) }),
         "shutdown" => "{}",
         "provider_status" => Json(ProviderStatus(ready)),
@@ -93,7 +93,6 @@ internal sealed class FakeRpcServer : IAsyncDisposable
         "art_description" => Json(new
         {
             thing_hash = request.Params!.Value.GetProperty("thing_hash").GetInt32(),
-            xml_def = request.Params.Value.GetProperty("xml_def").GetString(),
             title = "Named",
             description = "Story in language " + request.Params.Value.GetProperty("language").GetInt32(),
         }),
@@ -193,4 +192,11 @@ internal sealed class FakeRpcServer : IAsyncDisposable
         await Task.WhenAll(clients.Select(t => t.ContinueWith(_ => { }, TaskScheduler.Default)));
         _lifetime.Dispose();
     }
+}
+
+// An artwork's facts as AIItems sends them: labels in the game's language and the record of its event.
+internal static class TestArt
+{
+    public static ArtPiece Piece { get; } = new("grand sculpture", "wooden", "masterwork",
+        new ArtTale("Ana getting hypothermia", "15th of Septober, 5500", null, [new ArtPerson("Ana Reed", "female", "colonist", "New Arrivals")]));
 }

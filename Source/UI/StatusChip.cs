@@ -39,15 +39,17 @@ public static class StatusChipLayout
 public static class StatusChip
 {
     // Indexed by ServerStatus.
-    private static readonly Texture2D[] icons =
-    [
-        ContentFinder<Texture2D>.Get("ButtonOnline", true),
-        ContentFinder<Texture2D>.Get("ButtonBusy", true),
-        ContentFinder<Texture2D>.Get("ButtonError", true),
-        ContentFinder<Texture2D>.Get("ButtonOffline", true),
-    ];
+    private static readonly string[] iconPaths = ["ButtonOnline", "ButtonBusy", "ButtonError", "ButtonOffline"];
+    private static readonly Texture2D?[] icons = new Texture2D?[iconPaths.Length];
 
-    public static Texture2D? Icon(ServerStatus status) => icons[(int)status];
+    // A language change reloads every mod's content and destroys the textures loaded before it, so a cached icon the
+    // engine has destroyed (Unity's == null) is looked up again.
+    public static Texture2D? Icon(ServerStatus status)
+    {
+        var index = (int)status;
+        if (icons[index] == null) icons[index] = ContentFinder<Texture2D>.Get(iconPaths[index], reportFailure: false);
+        return icons[index];
+    }
 
     private static ServerStatusSnapshot Current =>
         AICoreMod.Runtime?.Snapshot ?? ServerStatusSnapshot.From(RuntimeState.Disabled, 0, status => ("RWAI_" + status).Translate());

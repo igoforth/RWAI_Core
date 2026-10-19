@@ -216,4 +216,126 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProfileEditNotes>Muistiinpanot kohteesta {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profiilia ei voi tallentaa juuri nyt; siirtokunnan tiedot eivät ole avoinna.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} temperamentti</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} puhetapa</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} suhtautuminen tulevaisuuteen</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Haluat: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Pelot: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Tapa: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Tausta: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saaga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Muisto: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, kutsumanimeltään {1}, on {2}-vuotias mies, joka liittyi siirtokuntaan {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias nainen, joka liittyi siirtokuntaan {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias henkilö, joka liittyi siirtokuntaan {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias mies ryhmittymästä {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias nainen ryhmittymästä {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, kutsumanimeltään {1}, on {2}-vuotias henkilö ryhmittymästä {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias mies.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, kutsumanimeltään {1}, on {2}-vuotias nainen.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias henkilö.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Ennen liittymistään siirtokuntaan {0} hän oli lapsena {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Ennen kuin hän liittyi siirtokuntaan {0}, hän oli lapsena {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Ennen kuin he liittyivät siirtokuntaan {0}, he olivat lapsena {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Lapsena hän oli {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Lapsena hän oli {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Lapsena he olivat {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Aikuisena hän oli {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Aikuisena hän oli {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Aikuisena hän oli {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Hänen {0}nsu, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Hänen {0}nsu, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Hänen {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Hänen {0}njsä {1} tunnetaan vain nimeltä.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Hänen {0}nsa {1} tunnetaan vain nimeltä.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Hänen {0}, {1}, tunnetaan vain nimeltä.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>sukulainen</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Hänellä on luonteenpiirre {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Hänellä on luonteenpiirre {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Heillä on luonteenpiirre {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Hänellä on luonteenpiirre {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Hänellä on luonteenpiirre {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Hänellä on luonteenpiirre {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Hänen taitonsa: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Hänen taitonsa: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Hänen taitonsa: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (pieni palon tunne)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (suuri palo)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (pois käytöstä)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (pieni kiinnostus) (pois käytöstä)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (suuri palonhohto) (poistettu käytöstä)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Hän ei kykene tekemään työtä, joka on luonteeltaan {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Hän ei kykene tekemään {0} työtä.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>He eivät kykene seuraavanlaiseen työhön: {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Hän noudattaa uskontoa/aatetta {0} varmuudella {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Hän noudattaa uskontoa/aatetta {0} {1} varmuudella.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Hän noudattaa uskontoa/ideologiaa {0} {1}:n varmuudella.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0} %</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (pelaajan ryhmittymä)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>vihamielinen siirtokuntaa kohtaan</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>liittolaisena siirtokunnalle</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutraali siirtokuntaa kohtaan</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>pelaajan ryhmittymä</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>eläin</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>on {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>on {0}, kuollut</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>on {0}, siirtokunnan eläin</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>on kuollut {0}, joka oli siirtokunnan eläin</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>joutui ryhmittymän {0} kaappaamaksi ja on elossa</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>joutui ryhmittymän {0} kaappaamaksi ja on kuollut</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>on toinen siirtokuntalainen, elossa</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>on toinen siirtokuntalainen, kuollut</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>on siirtokuntalainen, elossa</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>on siirtolainen, kuollut</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>asuu muualla</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>asuu muualla ja on ryhmittymän {0} jäsen</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>on elossa, olinpaikka tuntematon</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>on elossa ja kuuluu ryhmittymään {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>on kuollut, oli ryhmän {0} ({1}) jäsen</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>on elossa</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>on kuollut</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>alle tunti</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>alle tunti sitten</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>tunti</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} tuntia</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>päivä</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} päivää</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>vuosi</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} vuotta</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} ja {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} sitten</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>missä: {0}; miten: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>missä: {0}; miten: {1}; kirje: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>siirtokunnan koti</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>asutuskeskuksessa</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>tehtäväpaikka</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>leiriytyneenä</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>pysähdyspaikka tiellä, jossa siirtokunnan karavaani kohdattiin</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>kiertoradan kartta</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>taskukartta</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>kartalla</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>karavaanissa tiellä</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>kaukana mistään kartasta</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, paikkakunnalta {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>yksi siirtokunnan perustajista</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>yksi siirtokunnan perustajista, skenaario {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>vaaratilanne</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, tekijänä {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>tehtävä {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>tehtävä {0}, jonka antoi {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>tapasivat</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, toimiessaan nimikkeellä {1} ryhmittymässä {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, kun hän oli {1} ilman ryhmittymää</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, tuntemattomana ryhmittymästä {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, muukalaisena ilman ryhmittymää</RWAI_EncounterAsStranger>
 </LanguageData>

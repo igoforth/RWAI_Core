@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using AICore.Ledger;
+using AICore.Perception;
 
 namespace AICore.Profiles;
 
@@ -90,6 +91,24 @@ public static class NameTokens
             _ = output.Append(text, at, token.Start - at);
             var current = resolve(token.Key);
             _ = output.Append(string.IsNullOrEmpty(current) ? token.Name : current);
+            at = token.Start + token.Length;
+        }
+        return output.Append(text, at, text.Length - at).ToString();
+    }
+
+    // The text with only the placeholders whose key replace knows filled in with what it gives; the rest kept.
+    public static string RenderOnly(string text, Func<string, string?> replace)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(replace);
+        if (!Contains(text)) return text;
+        var output = new StringBuilder(text.Length);
+        var at = 0;
+        foreach (var token in Scan(text))
+        {
+            var found = replace(token.Key);
+            if (string.IsNullOrEmpty(found)) continue;
+            _ = output.Append(text, at, token.Start - at).Append(found);
             at = token.Start + token.Length;
         }
         return output.Append(text, at, text.Length - at).ToString();
@@ -241,28 +260,71 @@ public sealed class NameSet
 
 // Current names by placeholder key, as the game reported them when the directory was taken; immutable, so any
 // thread may read it.
-public sealed class NameDirectory(IReadOnlyDictionary<string, string> names)
+// Labels are the pawns the game holds that have no name of their own (an animal nobody named), each key with the pawn's
+// label in the game's language now. They are no names: Resolve, Known and a job's NameSet leave them out, so nothing is
+// tokenized as one, but a placeholder made of one before (a "guinea pig" taken for a name) renders as the label.
+public sealed class NameDirectory(IReadOnlyDictionary<string, string> names, IReadOnlyDictionary<string, string>? labels = null)
 {
+    private readonly IReadOnlyDictionary<string, string> labels = labels ?? new Dictionary<string, string>(StringComparer.Ordinal);
+
     public static NameDirectory Empty { get; } = new(new Dictionary<string, string>(StringComparer.Ordinal));
 
     public string? Resolve(string key) => names.TryGetValue(key, out var name) ? name : null;
 
-    public string Render(string text) => NameTokens.Render(text, Resolve);
+    public bool IsLabel(string key) => labels.ContainsKey(key);
 
-    // The current names of the keys asked for that the directory knows, for a job's names param.
+    public string Render(string text) => NameTokens.Render(text, key => Resolve(key) ?? (labels.TryGetValue(key, out var label) ? label : null));
+
+    // Only the placeholders of labels rendered, every name's placeholder kept: a stored text as a job that must not
+    // take a label for a name is sent it.
+    public string RenderLabels(string text) => NameTokens.RenderOnly(text, key => labels.TryGetValue(key, out var label) ? label : null);
+
+    // The directory with more labels, for one job that knows labels the game no longer holds (Gone).
+    public NameDirectory WithLabels(IReadOnlyDictionary<string, string> more)
+    {
+        ArgumentNullException.ThrowIfNull(more);
+        var merged = new Dictionary<string, string>(labels, StringComparer.Ordinal);
+        foreach (var (key, label) in more) _ = merged.TryAdd(key, label);
+        return new NameDirectory(names, merged);
+    }
+
+    // The pawns whose placeholders the directory knows neither as a name nor as a label: pawns the game discarded.
+    public IReadOnlySet<int> Unresolved(IEnumerable<NamedText> placeholders)
+    {
+        ArgumentNullException.ThrowIfNull(placeholders);
+        return placeholders.Where(p => Resolve(p.Key) is null && !IsLabel(p.Key)).Select(p => NameKeys.PawnOf(p.Key)).OfType<int>().ToHashSet();
+    }
+
+    // The placeholders of discarded pawns that history recorded as unnamed, each key with the label it stored: no
+    // name, so a job treats them as labels (WithLabels), a word of the text's language. A discarded named pawn keeps
+    // its placeholder and stored name.
+    public IReadOnlyDictionary<string, string> Gone(IEnumerable<NamedText> placeholders, IReadOnlySet<int> unnamed)
+    {
+        ArgumentNullException.ThrowIfNull(placeholders);
+        ArgumentNullException.ThrowIfNull(unnamed);
+        var gone = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (var placeholder in placeholders)
+        {
+            if (Resolve(placeholder.Key) is null && !IsLabel(placeholder.Key) && NameKeys.PawnOf(placeholder.Key) is { } id && unnamed.Contains(id))
+                _ = gone.TryAdd(placeholder.Key, placeholder.Name);
+        }
+        return gone;
+    }
+
+    // The current names (and labels) of the keys asked for that the directory knows, for a job's names param.
     public IReadOnlyDictionary<string, string> Subset(IEnumerable<string> keys)
     {
         ArgumentNullException.ThrowIfNull(keys);
         var subset = new SortedDictionary<string, string>(StringComparer.Ordinal);
         foreach (var key in keys)
         {
-            if (names.TryGetValue(key, out var name)) subset[key] = name;
+            if (names.TryGetValue(key, out var name) || labels.TryGetValue(key, out name)) subset[key] = name;
         }
         return subset;
     }
 
     // A placeholder's key with its current name and with the name it stored, so a reply that copies either is
-    // replaced again.
+    // replaced again; a label's placeholder gives none.
     public IEnumerable<NamedText> Known(IEnumerable<NamedText> placeholders)
     {
         ArgumentNullException.ThrowIfNull(placeholders);
@@ -272,6 +334,7 @@ public sealed class NameDirectory(IReadOnlyDictionary<string, string> names)
         {
             foreach (var placeholder in placeholders)
             {
+                if (IsLabel(placeholder.Key)) continue;
                 if (Resolve(placeholder.Key) is { } current) yield return placeholder with { Name = current };
                 yield return placeholder;
             }
@@ -384,14 +447,39 @@ public static class PayloadPeople
         EventPayload.Tale t => t.Pawns ?? [],
         EventPayload.Interaction i => Present(i.Initiator, i.Recipient),
         EventPayload.Thought t => Present(t.Pawn, t.Other),
+        EventPayload.Conversation c => Present([c.Initiator, .. c.Speakers ?? [], c.About]).Distinct(),
         _ => [],
     };
 
-    // Every pawn the events name, as NamedText under the pawn's short key.
+    public static IEnumerable<PawnRef> Of(StoredEvent stored)
+    {
+        ArgumentNullException.ThrowIfNull(stored);
+        return Of(Decode(stored));
+    }
+
+    // The placeholders of the model text a payload holds: a conversation's lines (every other field keeps the names as
+    // they stood).
+    public static IEnumerable<NamedText> Placeholders(EventPayload? payload) =>
+        payload is EventPayload.Conversation c ? (c.Lines ?? []).SelectMany(line => NameTokens.Placeholders(line.Text)) : [];
+
+    // Every named pawn the events name, as NamedText under the pawn's short key, then the placeholders their model
+    // text holds under the names they stored. A pawn recorded as unnamed (an animal under its kind's label) is no
+    // name: its label is a word of the text's language.
     public static IEnumerable<NamedText> Names(IEnumerable<StoredEvent> events)
     {
         ArgumentNullException.ThrowIfNull(events);
-        return events.SelectMany(stored => Of(Decode(stored))).Select(person => new NamedText(NameKeys.Pawn(person.Id), person.Name));
+        return events.SelectMany(stored => NamesOf(Decode(stored)));
+    }
+
+    private static IEnumerable<NamedText> NamesOf(EventPayload? payload)
+    {
+        var people = Of(payload).ToList();
+        var unnamed = people.Where(person => person.Unnamed == true).Select(person => person.Id).ToHashSet();
+        foreach (var person in people.Where(person => person.Unnamed != true)) yield return new NamedText(NameKeys.Pawn(person.Id), person.Name);
+        foreach (var placeholder in Placeholders(payload))
+        {
+            if (NameKeys.PawnOf(placeholder.Key) is not { } id || !unnamed.Contains(id)) yield return placeholder;
+        }
     }
 
     private static EventPayload? Decode(StoredEvent stored)
@@ -410,12 +498,13 @@ public static class PayloadPeople
 }
 
 // Marks a timeline whose stored texts have been given placeholders (kind "name_placeholders"): the migration runs once
-// per timeline, and a descendant timeline sees its ancestor's mark through the chain.
+// per timeline and version, and a descendant timeline sees its ancestor's mark through the chain. Version 2 adds the
+// people a conversation names, so the rows version 1 left a speaker's name plain in run again.
 public sealed record NameMigrationMark(int Version, long Tick)
 {
     public const string Kind = "name_placeholders";
     public const string Key = "timeline";
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2;
 
     public string ToJson() => JsonSerializer.Serialize(this, ProfileJsonContext.Default.NameMigrationMark);
 
@@ -488,6 +577,26 @@ public static class StoredNameInputs
         ArgumentNullException.ThrowIfNull(session);
         var seqs = session.Query.PawnEventSeqs(pawn, sinceSeq).Where(s => s <= throughSeq).ToList();
         return seqs.Count == 0 ? [] : [.. PayloadPeople.Names(session.Query.EventsBySeq(seqs)).Distinct()];
+    }
+
+    // The people the events of the pawn's top memories name, as a consolidation's anchors show them: the server's
+    // ANCHOR_MEMORIES ranked at the job's tick, and for a rebuild window only events through its SinceSeq.
+    public static IReadOnlyList<NamedText> AnchorPeople(LedgerSession session, int pawn, long nowTick, long? throughSeq = null)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        var memories = session.Query.TopMemories(pawn, ConsolidationLimits.AnchorMemories, nowTick, DecayPolicy.Default, throughSeq);
+        return [.. PayloadPeople.Names(memories.Select(m => m.Event)).Distinct()];
+    }
+
+    // Which of the pawns history records as unnamed: a reference to one that carries Unnamed, in its own events or in
+    // the subject's (a thought names its other pawn without listing it among the event's pawns).
+    public static IReadOnlySet<int> Unnamed(LedgerSession session, int subject, IReadOnlySet<int> pawns)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        ArgumentNullException.ThrowIfNull(pawns);
+        if (pawns.Count == 0) return new HashSet<int>();
+        var events = pawns.SelectMany(p => session.Query.EventsForPawn(p, 0)).Concat(session.Query.EventsBySeq(session.Query.PawnEventSeqs(subject, 0)));
+        return events.SelectMany(PayloadPeople.Of).Where(person => person.Unnamed == true && pawns.Contains(person.Id)).Select(person => person.Id).ToHashSet();
     }
 
     // The people the event and the pawn's events around it name (before and after it, as the saga job reads them).

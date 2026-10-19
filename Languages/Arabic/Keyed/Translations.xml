@@ -216,4 +216,126 @@
     <RWAI_ProfileEditNotes>ملاحظات حول {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>لا يمكن حفظ الملف الشخصي الآن؛ سجلات المستعمرة ليست مفتوحة.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>يحدد حجم الذكاء الاصطناعي نموذج اللغة الذي يشغله الخادم. يحتاج النموذج المصغر (Mini) إلى حوالي 2 جيجابايت من ذاكرة الفيديو، والصغير (Small) إلى حوالي 4 جيجابايت، والمتوسط (Medium) إلى حوالي 8 جيجابايت، والكبير (Large) إلى حوالي 20 جيجابايت؛ وتكتب النماذج الأكبر نصوصاً أفضل ولكنها تستغرق وقتاً أطول في التنزيل. يتم عرض الأحجام التي يمكن لبطاقة الرسوميات الخاصة بك تحملها فقط. الخيار المخصص (Custom) يشغل أي ملف نموذج بنسق ‎.gguf تضعه في مجلد النماذج (models) ضمن دليل التشغيل.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>طبع {0}</RWAI_CardTemperament>
+    <RWAI_CardSpeech>أسلوب حديث {0}</RWAI_CardSpeech>
+    <RWAI_CardOutlook>نظرة {0}</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>الرغبات: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>المخاوف: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>العادة: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>المنشأ: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>السيرة:</RWAI_CardSaga>
+    <RWAI_CardMemory>الذاكرة: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>،</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}، والمُسمى {1}، هو رجل يبلغ من العمر {2} عامًا، وانضم إلى {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}، وتُدعى {1}، هي امرأة تبلغ من العمر {2} عاماً انضمت إلى {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}، والمسمى {1}، شخص يبلغ من العمر {2} عاماً، وانضم إلى {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>‏{0}، المدعو {1}، رجل يبلغ من العمر {2} عامًا من {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}، وتُدعى {1}، هي امرأة تبلغ من العمر {2} عامًا وتنتمي إلى {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}، والمسمى {1}، شخص يبلغ من العمر {2} عاماً وينتمي إلى {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}، يُدعى {1}، رجل يبلغ من العمر {2} عامًا.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}، وتُدعى {1}، امرأة تبلغ من العمر {2} عامًا.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}، والمسمى {1}، شخص يبلغ من العمر {2} عاماً.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>قبل انضمامه إلى {0}، كان في طفولته {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>قبل أن تنضم إلى {0}، كانت في طفولتها {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>قبل انضمامهم إلى {0}، كانوا في طفولتهم {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>في طفولته كان {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>في طفولتها كانت {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>عندما كان طفلاً، كان {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>في مرحلة البلوغ، كان {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>عندما بلغت سن الرشد كانت {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>في مرحلة البلوغ، كانوا {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>{0}ه، {1}، {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>{0}ها، {1}، {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>قرابتهم من الدرجة الأولى {0}، {1}، {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>لا يُعرف عن {0} الخاص به، {1}، سوى اسمه.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>لا يُعرف عن {0} الخاص بها، {1}، سوى اسمه.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>لا يُعرف عن {0} الخاص بهم، {1}، سوى اسمه.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>قريب</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>لديه سمة {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>لديها سمة {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>لديهم سمة {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>لديه سمة {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>لديها سمة {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>لديهم سمة {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>مهاراته: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>مهاراتها: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>مهاراتهم: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (شغف بسيط)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (شغف كبير)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (معطل)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (شغف بسيط) (معطل)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (شغف كبير) (معطل)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>إنه غير قادر على القيام بأعمال {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>إنها غير قادرة على القيام بالأعمال {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>أنهم غير قادرين على القيام بأعمال {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>إنه يعتنق {0} بيقين نسبته {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>تعتنق {0} بيقين نسبته {1}.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>هم يتبعون {0} بيقين نسبي يبلغ {1}.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}، {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (فصيل اللاعب)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>معادٍ للمستعمرة</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>حليفة للمستعمرة</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>محايدة تجاه المستعمرة</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>فصيل اللاعب</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>حيوان</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>هو {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>هو {0}، ميت</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>هو {0}، حيوان مستعمرة</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>هو {0}، حيوان مستعمرة، متوفى</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>تم اختطافه بواسطة {0} وهو على قيد الحياة</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>تم اختطافه بواسطة {0} وتوفي</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>مستوطن آخر، على قيد الحياة</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>مستوطن آخر، متوفى</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>مستوطن، على قيد الحياة</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>هو مستوطن، متوفى</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>يعيش في مكان آخر</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>يعيش في مكان آخر، وهو عضو في {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>على قيد الحياة، ومكانه غير معروف</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>على قيد الحياة، وعضو في {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>مات، وكان عضوًا في {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>على قيد الحياة</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>قد توفي/توفيت</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>أقل من ساعة</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>منذ أقل من ساعة</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>ساعة واحدة</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} ساعات</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>يوم واحد</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} أيّام</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>عام</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} سنوات</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} و{1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>منذ {0}</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>المكان: {0}؛ كيف: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>المكان: {0}؛ كيف: {1}؛ الرسالة: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>موطن المستعمرة</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>مستوطنة</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>موقع</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>مخيم</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>محطة على الطريق، حيث التقت قافلة المستعمرة</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>خريطة مدارية</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>خريطة جيب</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>خريطة</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>قافلة على الطريق</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>بعيدًا عن أي خريطة</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}، {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}، التابعة لـ {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>أحد مؤسسي المستعمرة</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>أحد مؤسسي المستعمرة، السيناريو {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>حادثة</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}، بواسطة {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>المهمة {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>المهمة {0}، الخاصة بـ {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>التقيا</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}، كـ {1} التابع لـ {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}، كـ {1} بدون فصيل</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}، كغريب من {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}، كغريب بلا فصيل</RWAI_EncounterAsStranger>
 </LanguageData>

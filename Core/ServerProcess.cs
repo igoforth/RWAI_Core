@@ -282,11 +282,13 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
         const string logLevel = "INFO";
 #endif
         provider ??= ProviderChoice.LocalModel;
-        // a hosted provider loads no model file; the tier still picks the prompt style
-        var model = !provider.Hosted && RuntimeCatalog.ModelFileFor(modelSize) is { } file ? $" --model {file}" : "";
+        // the tier chooses the local model file (CUSTOM: the largest under models/); a hosted provider loads none
+        var model = provider.Hosted ? ""
+            : RuntimeCatalog.ModelFileFor(modelSize) is { } file ? $" --modelsize {modelSize} --model {file}"
+            : $" --modelsize {modelSize}";
         var hosted = provider.Hosted ? $" --provider {ModelProviders.WireName(provider.Provider)}" : "";
         if (provider.Hosted && !string.IsNullOrEmpty(provider.Model)) hosted += $" --provider-model {provider.Model}";
-        var server = $"bin/python AIServer.pyz --loglevel {logLevel} --modelsize {modelSize}{model}{hosted} --rpc {endpoint} --parent-pid {Environment.ProcessId}";
+        var server = $"bin/python AIServer.pyz --loglevel {logLevel}{model}{hosted} --rpc {endpoint} --parent-pid {Environment.ProcessId}";
         if (OperatingSystem.IsWindows()) return ("powershell.exe", server);
         if (OperatingSystem.IsLinux() && File.Exists("/usr/bin/setsid")) return ("/usr/bin/setsid", "-w sh " + server);
         return ("sh", server);

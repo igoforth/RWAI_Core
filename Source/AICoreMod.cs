@@ -128,6 +128,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
         }
         var profiles = new ProfileService(() => ledger.Session, ProfilesAllowed, Client);
         consolidator.Remarkable = (pawn, eventSeq) => profiles.SagaFor(pawn, eventSeq);
+        consolidator.Prepare = (pawn, run) => profiles.Translations.Then(pawn, _ => run());
+        profiles.Translations.OtherWork = consolidator.Detector.InFlight;
         Profiles = profiles;
 #if DEVLOG
         DevFeedRegistration.Install(forgetNotices: () => settings.AcceptedProviderNotice = 0);

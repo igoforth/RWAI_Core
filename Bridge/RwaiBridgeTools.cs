@@ -279,6 +279,27 @@ public sealed class RwaiBridgeTools
         }).ConfigureAwait(false);
     }
 
+    [Tool("rwai/select_thing",
+        Description = "Selects one spawned thing on any map by its ThingID (with or without the Thing_ prefix the bridge's own tools print), so its inspect tabs, an artwork's Art tab among them, open through rimworld/open_inspect_tab.",
+        ResultDescription = "The selected thing: ThingID, def, label, map and position.",
+        Tags = ["rwai"])]
+    public static async Task<object> SelectThing(IRimBridgeContext ctx, [ToolParameter(Description = "ThingID, such as SculptureSmall73804", Required = true)] string thing)
+    {
+        ArgumentNullException.ThrowIfNull(thing);
+        var id = thing.Trim();
+        if (id.StartsWith("Thing_", StringComparison.Ordinal)) id = id["Thing_".Length..];
+        return await OnGameThread(ctx, () =>
+        {
+            if (Current.ProgramState != ProgramState.Playing) return Reply.Error(NoGame);
+            var found = Find.Maps.SelectMany(map => map.listerThings.AllThings).FirstOrDefault(t => string.Equals(t.ThingID, id, StringComparison.Ordinal));
+            if (found is null) return Reply.Error($"no spawned thing has the id '{id}'");
+            if (found.Map != Find.CurrentMap) Current.Game.CurrentMap = found.Map;
+            Find.Selector.ClearSelection();
+            Find.Selector.Select(found, playSound: false);
+            return Reply.Ok(("thing", found.ThingID), ("def", found.def.defName), ("label", found.LabelCap.ToString()), ("map", found.Map.Index), ("x", found.Position.x), ("z", found.Position.z));
+        }).ConfigureAwait(false);
+    }
+
     [Tool("rwai/list_pawns",
         Description = "The pawns alive on the maps, in caravans and in transit, with ids; colonists only by default.",
         Tags = ["rwai"])]

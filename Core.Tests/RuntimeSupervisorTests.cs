@@ -142,6 +142,27 @@ public class RuntimeSupervisorTests
     }
 
     [Fact]
+    public async Task Refreshing_an_online_snapshot_words_it_again()
+    {
+        var words = "Online";
+        var install = new FakeInstall { Complete = true };
+        var server = new FakeServer();
+        var recorder = new Recorder();
+        var runtime = new RuntimeSupervisor(install, server, status => status == ServerStatus.Online ? words : status.ToString()) { Published = recorder.Record };
+        var online = recorder.Next(RuntimeState.Online);
+        runtime.Enable(ModelSize.SMALL, checkForUpdates: false);
+        await server.Started.Task.WaitAsync(Timeout);
+        server.Ready(true);
+        await online;
+
+        words = "在线";
+        runtime.RefreshSnapshot();
+
+        Assert.Equal(RuntimeState.Online, runtime.State);
+        Assert.Equal("在线", runtime.Snapshot.Text);
+    }
+
+    [Fact]
     public async Task Enable_without_a_complete_install_installs_then_starts_then_goes_online()
     {
         var (runtime, install, server, recorder) = Build(installed: false);

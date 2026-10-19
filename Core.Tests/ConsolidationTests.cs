@@ -197,7 +197,7 @@ public class ConsolidationLedgerTests : LedgerTest
             new ScoredEvent(a, 4, "forever", "unknown class"),
         ], "  Ana still grieves for Bo.  ");
 
-        var scored = ConsolidationLedger.Apply(session, request, result, 30);
+        var scored = ConsolidationLedger.Apply(session, request, result, 30, language: SupportedLanguage.German);
         await session.FlushAsync();
 
         Assert.Equal(2, scored);
@@ -205,7 +205,7 @@ public class ConsolidationLedgerTests : LedgerTest
         Assert.Equal([(b, 9, MemoryDecay.Lasting, "lost a friend"), (a, 3, MemoryDecay.Fleeting, "a passing scare")],
             rows.Select(r => (r.EventSeq, r.Score, r.Decay, r.Reason)));
         var memory = PawnMemoryState.FromJson(session.LatestState(PawnMemoryState.Kind, "7")!.PayloadJson);
-        Assert.Equal(new PawnMemoryState("Ana still grieves for Bo.", b, 30, 2), memory);
+        Assert.Equal(new PawnMemoryState("Ana still grieves for Bo.", b, 30, 2, SupportedLanguage.German), memory);
         var after = ConsolidationLedger.Plan(session, Pawn);
         Assert.Equal((b, b, 0), (after.SinceSeq, after.ThroughSeq, after.Count));
         Assert.Equal([(Pawn, 30L)], ConsolidationLedger.ConsolidatedTicks(session));

@@ -3,7 +3,7 @@ using Verse;
 
 namespace AICore.Profiles;
 
-// Runs NameMigration once per timeline, for a session's first ProfileService.Reseed: rows stored before names became
+// Runs NameMigration once per timeline and version, for a session's first ProfileService.Reseed: rows stored before names became
 // placeholders (origins, personas, sagas, memories) get the same exact-name replacement a reply gets, against the
 // names the game has now. Per pawn those are its own names, the colony's (with the player faction's name from before
 // the player named it), its relatives' and the people its visible events name, as the events recorded them and as
@@ -20,7 +20,8 @@ public static class NameMigrationRunner
         ArgumentNullException.ThrowIfNull(written);
         try
         {
-            if (session.LatestState(NameMigrationMark.Kind, NameMigrationMark.Key) is not null) return;
+            if (session.LatestState(NameMigrationMark.Kind, NameMigrationMark.Key) is { } mark
+                && NameMigrationMark.FromJson(mark.PayloadJson)?.Version >= NameMigrationMark.CurrentVersion) return;
             var rows = NameMigration.Kinds.SelectMany(session.Query.LatestStates).ToList();
             var tick = Current.ProgramState == ProgramState.Playing ? (long)Find.TickManager.TicksGame : 0;
             var known = new Dictionary<int, List<NamedText>>();

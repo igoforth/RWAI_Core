@@ -265,10 +265,11 @@ public sealed class LedgerQuery : IDisposable
     // The weight is computed here rather than in SQL because SQLite's pow/exp exist only in builds compiled with
     // SQLITE_ENABLE_MATH_FUNCTIONS, which the server's system SQLite need not be, and both sides must rank alike.
     // The fetch is one walk of the pawn's (pawn, event_seq, seq) index range, so it is bounded by how many events
-    // the pawn has been scored on, not by the size of the ledger; a score of 0 never ranks.
-    public IReadOnlyList<PawnMemory> TopMemories(int pawn, int limit, long nowTick, DecayPolicy? policy = null)
+    // the pawn has been scored on, not by the size of the ledger; a score of 0 never ranks. throughSeq keeps only
+    // events at or before that seq (a rebuild window's anchors, as the server's top_memories ranks them).
+    public IReadOnlyList<PawnMemory> TopMemories(int pawn, int limit, long nowTick, DecayPolicy? policy = null, long? throughSeq = null)
     {
-        using var span = DevLog.Ledger.Method($"{pawn} limit {limit} tick {nowTick}");
+        using var span = DevLog.Ledger.Method($"{pawn} limit {limit} tick {nowTick} through {throughSeq}");
         policy ??= DecayPolicy.Default;
         if (limit <= 0) return [];
         lock (gate)
@@ -286,7 +287,7 @@ public sealed class LedgerQuery : IDisposable
                     var salience = ReadSalience(reader, 0);
                     if (salience.EventSeq == lastEvent) continue;
                     lastEvent = salience.EventSeq;
-                    if (salience.Score == 0) continue;
+                    if (salience.Score == 0 || salience.EventSeq > throughSeq) continue;
                     var stored = ReadEvent(reader, 7);
                     candidates.Add(new PawnMemory(stored, salience, PawnMemory.Decay(salience.Score, salience.Decay, stored.Tick, nowTick, policy)));
                 }

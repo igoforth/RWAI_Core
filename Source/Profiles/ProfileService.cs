@@ -22,8 +22,10 @@ namespace AICore.Profiles;
 // which every write here updates, so the Bio tab and the Profile tab can ask each frame. Names in what the model and
 // the player write are stored as placeholders (NameTokens), against the names the job or the edit had (GameNames):
 // Origin, Persona and Saga hand out the text rendered with the current names, and every job is sent rendered text.
-// The first session of a timeline also runs NameMigrationRunner over the rows stored before placeholders. Game
-// thread only.
+// The first session of a timeline also runs NameMigrationRunner over the rows stored before placeholders. Every row
+// records the language it was written in (the job's, or the active one for the player's edit), and before a job
+// embeds a pawn's parts Translations carries any part in another language into the current one (RecordTranslator).
+// Game thread only.
 public sealed class ProfileService
 {
     // A job that has not answered by then is given up, so one lost answer cannot stall the backlog.
@@ -76,7 +78,11 @@ public sealed class ProfileService
         this.online = online;
         this.client = client;
         Encounters = new EncounterRecorder(session);
+        Translations = new RecordTranslator(this, session, online, client);
     }
+
+    // Carries the pawns' stored parts into the game's language before a job reads them.
+    public RecordTranslator Translations { get; }
 
     // Where and how the player first met each pawn, which the origin job closes with.
     public EncounterRecorder Encounters { get; }
@@ -166,16 +172,40 @@ public sealed class ProfileService
 
     // The pawn's card for a job that voices it (PawnCard.Render without the situation, which the caller renders apart):
     // the persona, origin, saga and condensed memory as they read now. Null when the pawn has none of them yet, so the
-    // caller writes a thin card from the game's own facts. Game thread, like every reader here.
+    // caller writes a thin card from the game's own facts. A conversation cannot wait for a translation, so a part in
+    // another language than the current one is left out and the pawn is queued for its translation, which the next
+    // card reads. Game thread, like every reader here.
     public string? Card(int pawn, string name)
     {
         ArgumentNullException.ThrowIfNull(name);
-        var persona = Persona(pawn);
-        var origin = Origin(pawn);
-        var saga = Saga(pawn);
-        var memory = Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(pawn)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson)?.Text : null;
+        var stored = StoredRecords(pawn);
+        var records = stored.ForPrompt(RecordTranslator.Language);
+        if (!stored.InLanguage(RecordTranslator.Language)) Translations.Soon(pawn);
+        var persona = GameNames.Render(records.Persona);
+        var origin = GameNames.Render(records.Origin);
+        var saga = GameNames.Render(records.Saga);
+        var memory = records.Memory?.Text;
         if (persona is null && origin is null && (saga is null || saga.Entries.Count == 0) && string.IsNullOrWhiteSpace(memory)) return null;
-        return PawnCard.Render(name, persona, origin, saga, memory, names: GameNames.Directory.Resolve);
+        return PawnCard.Render(name, persona, origin, saga, memory, names: GameNames.Directory.Resolve, labels: CardLabels.Current);
+    }
+
+    // The pawn's parts as stored (placeholders and all), with its memory row: what a translation reads and checks.
+    public PawnRecords StoredRecords(int pawn) => new(StoredOrigin(pawn), StoredPersona(pawn), StoredSaga(pawn),
+        Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(pawn)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson) : null);
+
+    // A translation's new versions, each stored through the cache; an origin left without parts (or with parts from an
+    // earlier text) is queued for its split unless the pawn's chain is writing it now.
+    public void StoreTranslated(int pawn, TranslatedRecords translated)
+    {
+        ArgumentNullException.ThrowIfNull(translated);
+        if (translated.Origin is { } origin)
+        {
+            _ = Store(PawnOrigin.Kind, pawn, origin.ToJson());
+            if (origin.NeedsSplit && !flights.ContainsKey(pawn)) _ = SplitAgain(pawn);
+        }
+        if (translated.Persona is { } persona) _ = Store(Profiles.Persona.Kind, pawn, persona.ToJson());
+        if (translated.Saga is { } saga) _ = Store(PawnSaga.Kind, pawn, saga.ToJson());
+        if (translated.Memory is { } memory) _ = Session?.SetState(PawnMemoryState.Kind, PawnMemoryState.Key(pawn), memory.ToJson());
     }
 
     private PawnOrigin? StoredOrigin(int pawn) => Payload(PawnOrigin.Kind, pawn) is { } json ? PawnOrigin.FromJson(json) : null;
@@ -205,7 +235,8 @@ public sealed class ProfileService
     public bool WriteOrigin(int pawn, string text)
     {
         var stored = EditNames(pawn).Tokenize(ProfileText.Clip(text, ProfileLimits.MaxOrigin));
-        var edited = StoredOrigin(pawn) is { } previous ? previous.Edited(stored, Now) : new PawnOrigin(stored, Source: ProfileSource.Player, Tick: Now);
+        var language = UpdateLanguage.ActiveLanguage;
+        var edited = StoredOrigin(pawn) is { } previous ? previous.Edited(stored, Now, language) : new PawnOrigin(stored, Source: ProfileSource.Player, Tick: Now, Language: language);
         var written = Store(PawnOrigin.Kind, pawn, edited.ToJson());
         if (!written) return false;
         retries.Succeeded(pawn);
@@ -227,7 +258,7 @@ public sealed class ProfileService
     public bool WritePersona(int pawn, Persona persona)
     {
         ArgumentNullException.ThrowIfNull(persona);
-        var clipped = (persona with { Source = ProfileSource.Player, Tick = Now }).Clipped();
+        var clipped = (persona with { Source = ProfileSource.Player, Tick = Now, Language = UpdateLanguage.ActiveLanguage }).Clipped();
         var written = Store(Profiles.Persona.Kind, pawn, StoredNames.Map(clipped, EditNames(pawn).Tokenize).ToJson());
         if (written && !flights.ContainsKey(pawn)) Backlog.Completed(pawn);
         return written;
@@ -294,8 +325,8 @@ public sealed class ProfileService
         }
     }
 
-    // A pawn has a job in flight: its profile chain, its split or its saga entry.
-    private bool Busy(int pawn) => flights.ContainsKey(pawn) || sagas.Contains(pawn);
+    // A pawn has a job in flight: its profile chain, its split, its saga entry or the translation of its parts.
+    public bool Busy(int pawn) => flights.ContainsKey(pawn) || sagas.Contains(pawn) || Translations.InFlight(pawn);
 
     // A retry whose delay passed: a split goes back on the split queue, a profile back in the backlog.
     private void Release(ProfileRetry retry)
@@ -350,11 +381,23 @@ public sealed class ProfileService
         if (subject is null) return false;
         _ = sagas.Add(pawn);
         var facts = Facts(subject);
-        var entries = saga?.Entries ?? [];
-        var now = (long)Find.TickManager.TicksGame;
-        var sent = new SagaInput(entries, GameNames.Render(origin.Text), GameNames.Render(persona)!, [.. entries.Select(e => StoredNames.Map(e, GameNames.Render))],
-            [.. StoredNames.Placeholders(StoredNames.Texts(origin), StoredNames.Texts(persona), StoredNames.Texts(saga))]);
-        _ = Task.Run(() => SubmitSaga(current, pawn, eventSeq, now, facts, sent));
+        // the origin, persona and entries are read once the pawn's parts are in the current language
+        Translations.Then(pawn, translated =>
+        {
+            if (!ReferenceEquals(Session, current) || Verse.Current.ProgramState != ProgramState.Playing
+                || StoredOrigin(pawn) is not { } storedOrigin || StoredPersona(pawn) is not { } storedPersona)
+            {
+                _ = sagas.Remove(pawn);
+                return;
+            }
+            var storedSaga = StoredSaga(pawn);
+            var entries = storedSaga?.Entries ?? [];
+            var now = (long)Find.TickManager.TicksGame;
+            var sent = new SagaInput(entries, GameNames.Render(storedOrigin.Text), GameNames.Render(storedPersona)!, [.. entries.Select(e => StoredNames.Map(e, GameNames.Render))],
+                [.. StoredNames.Placeholders(StoredNames.Texts(storedOrigin), StoredNames.Texts(storedPersona), StoredNames.Texts(storedSaga))]);
+            var language = UpdateLanguage.ActiveLanguage;
+            _ = Task.Run(() => SubmitSaga(current, pawn, eventSeq, now, facts, sent, language));
+        });
         return true;
     }
 
@@ -412,24 +455,21 @@ public sealed class ProfileService
         if (!force && stored is { Text.Length: > 0 } origin)
         {
             flights[id] = run;
-            var submitted = origin.NeedsSplit ? SubmitSplit(run, origin.Text) : SubmitPersona(run, origin.Text);
-            if (!submitted)
-            {
-                _ = flights.Remove(id);
-                return false;
-            }
             LogTool.Debug($"Profiles: {run.Facts.Name} ({id}) has an origin; {(origin.NeedsSplit ? "splitting it for the Bio tab" : "writing the persona")}");
+            Proceed(run, stored => stored.NeedsSplit ? SubmitSplit(run, stored.Text) : SubmitPersona(run, stored.Text));
             return true;
         }
         if (PawnReflection.Reflect(pawn) is not { } clean) return false;
         run.Names = run.Names.With(GameNames.People(clean));
-        var draft = PawnDraft.RenderOrigin(PawnDigest.From(clean));
+        var draft = PawnDraft.RenderOrigin(PawnDigest.From(clean), DraftLabels.Draft);
         var encounter = EncounterFor(pawn, run.Facts);
         if (encounter is not null) run.Names = run.Names.With(GameNames.Directory.Known(StoredNames.Placeholders(StoredNames.Texts(encounter))));
+        var language = UpdateLanguage.ActiveLanguage;
         var jobId = client.Submit<JobResult.Origin>(
             new Job.Origin(id, run.Facts, draft, encounter is null ? null : EncounterRecorder.Render(encounter)),
-            result => GameThread.Perform(() => OriginWritten(run, result)),
-            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
+            result => GameThread.Perform(() => OriginWritten(run, result, language)),
+            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")),
+            language);
         if (jobId is null) return false;
         flights[id] = run;
         run.JobId = jobId;
@@ -465,26 +505,33 @@ public sealed class ProfileService
                 Names = GameNames.ForJob(id, [], StoredNames.Placeholders(StoredNames.Texts(origin))),
             };
             flights[id] = run;
-            if (SubmitSplit(run, origin.Text))
-            {
-                LogTool.Debug($"Profiles: splitting {run.Facts.Name}'s ({id}) origin again for the Bio tab");
-                return true;
-            }
-            _ = flights.Remove(id);
-            splits.Insert(i, id);
-            return false;
+            LogTool.Debug($"Profiles: splitting {run.Facts.Name}'s ({id}) origin again for the Bio tab");
+            Proceed(run, stored => SubmitSplit(run, stored.Text));
+            return true;
         }
         return false;
     }
 
-    // Each Submit leaves the flight to its caller when the client refuses the job (its backlog is full). Origin is the
-    // stored paragraph; the job is sent it rendered.
+    // The flight's next step, once the pawn's parts are in the current language (Translations; a failed translation
+    // lets the step go anyway): submit is handed the stored origin as it then stands. A pawn whose origin is gone, or
+    // a job the client refuses (its backlog is full), fails the step.
+    private void Proceed(Flight run, Func<PawnOrigin, bool> submit) => Translations.Then(run.Pawn, _ =>
+    {
+        if (!IsLive(run)) return;
+        if (StoredOrigin(run.Pawn) is not { Text.Length: > 0 } stored) Unanswered(run, "the origin is gone");
+        else if (!submit(stored)) Unanswered(run, "the job queue is full");
+    });
+
+    // Each Submit leaves the flight to its caller when the client refuses the job. Origin is the stored paragraph; the
+    // job is sent it rendered, and its answer is stored in the job's language.
     private bool SubmitSplit(Flight run, string origin)
     {
+        var language = UpdateLanguage.ActiveLanguage;
         var jobId = client.Submit<JobResult.OriginSplit>(
             new Job.OriginSplit(run.Pawn, run.Facts, GameNames.Render(origin)),
-            result => GameThread.Perform(() => SplitWritten(run, origin, result)),
-            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
+            result => GameThread.Perform(() => SplitWritten(run, origin, result, language)),
+            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")),
+            language);
         if (jobId is null) return false;
         run.JobId = jobId;
         return true;
@@ -492,10 +539,12 @@ public sealed class ProfileService
 
     private bool SubmitPersona(Flight run, string origin)
     {
+        var language = UpdateLanguage.ActiveLanguage;
         var jobId = client.Submit<JobResult.Persona>(
             new Job.Persona(run.Pawn, run.Facts, GameNames.Render(origin)),
-            result => GameThread.Perform(() => PersonaWritten(run, result)),
-            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")));
+            result => GameThread.Perform(() => PersonaWritten(run, result, language)),
+            (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")),
+            language);
         if (jobId is null) return false;
         run.JobId = jobId;
         return true;
@@ -505,10 +554,10 @@ public sealed class ProfileService
 
     private bool IsLive(Flight run) => IsCurrent(run) && ReferenceEquals(Session, run.Session);
 
-    private void OriginWritten(Flight run, JobResult.Origin result)
+    private void OriginWritten(Flight run, JobResult.Origin result, SupportedLanguage language)
     {
         if (!IsLive(run)) return;
-        var origin = new PawnOrigin(result.Text, Source: ProfileSource.Model, Tick: Now).Clipped();
+        var origin = new PawnOrigin(result.Text, Source: ProfileSource.Model, Tick: Now, Language: language).Clipped();
         if (origin.Text.Length == 0)
         {
             Unanswered(run, "the origin came back empty");
@@ -517,12 +566,12 @@ public sealed class ProfileService
         origin = StoredNames.Map(origin, run.Names.Tokenize);
         _ = Store(PawnOrigin.Kind, run.Pawn, origin.ToJson());
         LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) origin written, {origin.Text.Length} characters");
-        if (!SubmitSplit(run, origin.Text)) Unanswered(run, "the job queue is full");
+        Proceed(run, stored => SubmitSplit(run, stored.Text));
     }
 
-    // The parts join the stored origin they were split from; when the origin changed meanwhile, the answer is dropped
-    // (the change queued its own split) and the run goes on with the stored text.
-    private void SplitWritten(Flight run, string split, JobResult.OriginSplit result)
+    // The parts join the stored origin they were split from, in the split job's language; when the origin changed
+    // meanwhile, the answer is dropped, the stored text queued for its own split, and the run goes on with it.
+    private void SplitWritten(Flight run, string split, JobResult.OriginSplit result, SupportedLanguage language)
     {
         if (!IsLive(run)) return;
         if (StoredOrigin(run.Pawn) is not { Text.Length: > 0 } stored)
@@ -532,7 +581,7 @@ public sealed class ProfileService
         }
         if (string.Equals(stored.Text, split, StringComparison.Ordinal))
         {
-            var parts = stored with { Childhood = Part(run, result.Childhood), Adulthood = run.Facts.Adult ? Part(run, result.Adulthood) : null, PartsStale = false };
+            var parts = stored with { Childhood = Part(run, result.Childhood), Adulthood = run.Facts.Adult ? Part(run, result.Adulthood) : null, PartsStale = false, PartsLanguage = language };
             if (!parts.HasParts)
             {
                 Unanswered(run, "the split came back empty");
@@ -541,18 +590,19 @@ public sealed class ProfileService
             _ = Store(PawnOrigin.Kind, run.Pawn, parts.ToJson());
             LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) origin split for the Bio tab");
         }
+        else if (stored.NeedsSplit) _ = SplitAgain(run.Pawn);
         if (run.SplitOnly || (!run.Force && StoredPersona(run.Pawn) is not null))
         {
             End(run, completed: true);
             return;
         }
-        if (!SubmitPersona(run, stored.Text)) Unanswered(run, "the job queue is full");
+        Proceed(run, current => SubmitPersona(run, current.Text));
     }
 
-    private void PersonaWritten(Flight run, JobResult.Persona result)
+    private void PersonaWritten(Flight run, JobResult.Persona result, SupportedLanguage language)
     {
         if (!IsLive(run)) return;
-        var persona = (result.Value with { Source = ProfileSource.Model, Tick = Now }).Clipped();
+        var persona = (result.Value with { Source = ProfileSource.Model, Tick = Now, Language = language }).Clipped();
         _ = Store(Profiles.Persona.Kind, run.Pawn, StoredNames.Map(persona, run.Names.Tokenize).ToJson());
         LogTool.Debug($"Profiles: {run.Facts.Name}'s ({run.Pawn}) persona written: {persona.Temperament}, {persona.Speech}, {persona.Outlook}");
         End(run, completed: true);
@@ -590,9 +640,10 @@ public sealed class ProfileService
 
     // Worker: the server reads the event from the file, so the writer is flushed first; the event's tick dates the
     // entry, which keeps the saga in the order things happened.
-    // The entries are sent rendered, with the score reason the server reads given its current names; the reply is
-    // stored against the pawn's names, the people around the event and the placeholders of what was sent.
-    private void SubmitSaga(LedgerSession current, int pawn, long eventSeq, long now, ProfileFacts facts, SagaInput input)
+    // The entries are sent rendered, with the score reason and the conversation lines the server reads given their
+    // current names; the reply is stored against the pawn's names, the people around the event and the placeholders
+    // of what was sent.
+    private void SubmitSaga(LedgerSession current, int pawn, long eventSeq, long now, ProfileFacts facts, SagaInput input, SupportedLanguage language)
     {
         long tick;
         IReadOnlyList<NamedText> people;
@@ -612,16 +663,17 @@ public sealed class ProfileService
             _ = GameThread.Perform(() => sagas.Remove(pawn));
             return;
         }
-        var names = GameNames.Directory.Subset(placeholders.Select(p => p.Key));
+        var names = GameNames.Directory.Subset(placeholders.Concat(people).Select(p => p.Key));
         var job = new Job.Saga(current.File.Path, current.Chain, pawn, eventSeq, now, facts, input.Origin, input.Persona, input.Rendered, SagaLimits.MaxEntries, names);
         var jobId = client.Submit<JobResult.Saga>(
             job,
-            result => GameThread.Perform(() => SagaWritten(current, pawn, input.Stored, new SagaEntry(tick, result.Text, eventSeq), result.Retire, GameNames.ForJob(pawn, people, placeholders))),
+            result => GameThread.Perform(() => SagaWritten(current, pawn, input.Stored, new SagaEntry(tick, result.Text, eventSeq, language), result.Retire, GameNames.ForJob(pawn, people, placeholders))),
             (outcome, reason) => _ = GameThread.Perform(() =>
             {
                 _ = sagas.Remove(pawn);
                 LogTool.Warning($"Profiles: the saga entry for {facts.Name} ({pawn}) was not written, {outcome}: {reason}");
-            }));
+            }),
+            language);
         if (jobId is null) _ = GameThread.Perform(() => sagas.Remove(pawn));
         else LogTool.Debug($"Profiles: writing a saga entry for {facts.Name} ({pawn}) from event {eventSeq}, {input.Stored.Count} entries so far");
     }

@@ -27,6 +27,8 @@ public static class BioBackstory
         if (pawn.story is not { } story || !Showing(pawn)) return null;
         var adulthood = ReferenceEquals(story.Adulthood, backstory);
         if (!adulthood && !ReferenceEquals(story.Childhood, backstory)) return null;
+        // the part shows as stored; one in another language than the game's is queued for its translation
+        AICoreMod.Profiles?.Translations.Notice(pawn.thingIDNumber);
         return AICoreMod.Profiles?.Origin(pawn.thingIDNumber)?.For(adulthood);
     }
 

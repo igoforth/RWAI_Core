@@ -129,13 +129,14 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         lock (_gate) _installed = null;
     }
 
-    // Publishes a resting state again, for a settings change (the provider) that alters its words: the snapshot's
-    // text is made once, so readers need a fresh one. A run in progress is restarted by such a change instead.
+    // Publishes the current state again, for a change that alters its words (the provider, the game's language): the
+    // snapshot's text is made once, so readers need a fresh one. An install keeps its snapshot, whose percentage only
+    // the download knows, and words its next one anew.
     public void RefreshSnapshot()
     {
         lock (_gate)
         {
-            if (_snapshot.State is RuntimeState.Disabled or RuntimeState.Faulted) Publish(_snapshot.State);
+            if (_snapshot.State is not RuntimeState.Installing) Publish(_snapshot.State);
         }
     }
 

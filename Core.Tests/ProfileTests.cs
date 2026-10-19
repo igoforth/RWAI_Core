@@ -273,7 +273,7 @@ public class ProfileFixtureTests(ITestOutputHelper output)
         Assert.Contains("Injuries from a short bow, 2 hours before death: cut on right foot, right arm\n", views.DigestText, StringComparison.Ordinal);
         Assert.Contains("Injuries from Sjoerd 'Bowman' Lukas, less than an hour before death: bruise on torso, right leg; crack on pelvis\n", views.DigestText, StringComparison.Ordinal);
         Assert.Contains("Gear: dog leather T-shirt (good, 105/130), flak pants (normal, 108/200)", views.DigestText, StringComparison.Ordinal);
-        Assert.StartsWith("Roznovo Lavivon, called Lavivon, is a 46-year-old woman of Filth Army (waster pirates, hostile to the colony). She died 31 hours ago. As a child she was a urbworld urchin: ", views.DraftText, StringComparison.Ordinal);
+        Assert.StartsWith("Roznovo Lavivon, called Lavivon, is a 46-year-old woman of Filth Army (waster pirates, hostile to the colony). She died 31 hours ago. As a child she was an urbworld urchin: ", views.DraftText, StringComparison.Ordinal);
         Assert.Contains("\n\nNow she is dead. She has ambrosia addiction (withdrawal), gained 2 hours before death.", views.DraftText, StringComparison.Ordinal);
         var bowman = views.Digest.People.Single();
         Assert.Equal("lives elsewhere, a member of Filth Army (waster pirates, hostile to the colony); she injured her", bowman.Summary);
@@ -505,14 +505,14 @@ public class ProfileRowTests
         var split = new PawnOrigin("Ana was born in a cave.", "Ana grew up in a cave.", "She hunted.", ProfileSource.Model, 5);
         Assert.False(split.NeedsSplit);
 
-        var edited = split.Edited("Ana was born on a boat.", 9);
-        Assert.Equal(new PawnOrigin("Ana was born on a boat.", "Ana grew up in a cave.", "She hunted.", ProfileSource.Player, 9, PartsStale: true), edited);
+        var edited = split.Edited("Ana was born on a boat.", 9, SupportedLanguage.German);
+        Assert.Equal(new PawnOrigin("Ana was born on a boat.", "Ana grew up in a cave.", "She hunted.", ProfileSource.Player, 9, PartsStale: true, Language: SupportedLanguage.German), edited);
         Assert.True(edited.NeedsSplit);
         Assert.Equal("Ana grew up in a cave.", edited.For(adulthood: false));
         Assert.Contains("\"parts_stale\":true", edited.ToJson(), StringComparison.Ordinal);
         Assert.Equal(edited, PawnOrigin.FromJson(edited.ToJson()));
 
-        var unsplit = new PawnOrigin("Ana was born in a cave.").Edited("Ana was born on a boat.", 9);
+        var unsplit = new PawnOrigin("Ana was born in a cave.").Edited("Ana was born on a boat.", 9, SupportedLanguage.English);
         Assert.False(unsplit.PartsStale);
         Assert.True(unsplit.NeedsSplit);
     }

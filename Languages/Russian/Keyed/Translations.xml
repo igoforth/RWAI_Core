@@ -216,4 +216,126 @@
     <RWAI_ProfileEditNotes>Заметки о {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Нельзя сохранить профиль прямо сейчас; записи колонии закрыты.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Размер ИИ определяет, какую языковую модель использует сервер. Для Mini требуется около 2 ГБ видеопамяти, для Small — около 4 ГБ, для Medium — около 8 ГБ и для Large — около 20 ГБ; более крупные модели пишут текст качественнее, но их скачивание занимает больше времени. Доступны только те размеры, которые вмещает ваша видеокарта. Параметр Custom запускает любой файл модели в формате .gguf, помещенный в папку models в директории среды выполнения.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} темперамент</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} речь</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} взгляд на будущее</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Желания: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Страхи: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Привычка: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Происхождение: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Сага:</RWAI_CardSaga>
+    <RWAI_CardMemory>Воспоминания: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, по прозвищу {1}, — {2}-летний мужчина, присоединившийся к поселению «{3}» {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, по имени {1}, — {2}-летняя женщина, присоединившаяся к поселению «{3}» {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, имя: {1}, — человек в возрасте {2} лет, присоединившийся(-аяся) к поселению «{3}» {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, по прозвищу {1}, — {2}-летний мужчина из фракции «{3}».</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, по прозвищу {1} — {2}-летняя женщина из фракции {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, по прозвищу {1}, — {2}-летний персонаж фракции «{3}».</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, которого зовут {1}, — {2}-летний мужчина.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, которую зовут {1}, — женщина в возрасте {2} лет.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, по имени {1}, — человек в возрасте {2} лет.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>До того как присоединиться к {0}, в детстве он был {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>До того как присоединиться к колонии {0}, в детстве она была {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>До того как присоединиться к поселению {0}, в детстве они были {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>В детстве он был {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>В детстве она была {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>В детстве они были {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>В зрелом возрасте он был {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>В зрелом возрасте она была {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>В взрослом возрасте их предысторией была «{0}»: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Его {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Её {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Его/её {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Его {0}, {1}, известен только по имени.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Её {0}, {1}, известен только по имени.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Известно только имя родственника ({0}): {1}.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>родственник</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Обладает чертой «{0}»: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Ей присуща черта «{0}»: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Персонаж имеет черту характера «{0}»: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Его черта характера — «{0}».</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Ей присуща черта «{0}».</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>У них есть черта «{0}».</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Его навыки: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Её навыки: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Навыки: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0}: {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (небольшой интерес)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (сильное увлечение)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (отключено)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (малый интерес) (отключено)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (сильное увлечение) (недоступно)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Он не способен выполнять следующие виды работ: {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Она не способна выполнять {0} работу.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Персонаж не способен выполнять следующие виды работ: {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Он придерживается {0} с уверенностью {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Она придерживается {0} с уверенностью {1}.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Они исповедуют {0} с уверенностью {1}.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (фракция игрока)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>враждебна к колонии</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>в союзе с поселением</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>нейтрально к поселению</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>фракция игрока</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>животное</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>— это {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>— {0}, погиб</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>— {0}, животное поселения</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>умерла (это животное поселения, {0})</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>был похищен фракцией «{0}» и жив</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>был(а) похищен(а) фракцией {0} и мертв(а)</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>тоже поселенец и жив</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>тоже поселенец, мёртв</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>— живой поселенец</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>является поселенцем (мертв)</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>живёт в другом месте</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>живет в другом месте, входит в фракцию {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>жив(а), местонахождение неизвестно</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>жив(а), входит в состав {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>погиб(ла), состоял(а) в {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>жив(а)</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>мертв(а)</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>меньше часа</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>меньше часа назад</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>час</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} ч.</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>один день</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} дн.</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>год</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} лет</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} и {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>{0} назад</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>где: {0}; как: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>где: {0}; как: {1}; письмо: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>дом поселения</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>поселение</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>месте проведения задания</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>лагерь</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>остановка в пути, где встретили караван колонии</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>орбитальная карта</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>карте-локации</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>какой-то локации</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>караван в пути</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>вдали от какой-либо карты</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, фракция: {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>один из основателей колонии</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>один из основателей колонии, сценарий «{0}»</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>случай</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, организованный фракцией «{1}»</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>квест {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>квест «{0}» фракции {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>познакомились</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, как {1} фракции «{2}»</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, как {1} без фракции</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, как незнакомец из фракции «{1}»</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, как незнакомец вне фракции</RWAI_EncounterAsStranger>
 </LanguageData>

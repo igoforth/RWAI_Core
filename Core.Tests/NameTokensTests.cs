@@ -26,6 +26,12 @@ public class NameTokensTests
     private static string Full(int id, string name) => NameTokens.Token(NameKeys.PawnFull(id), name);
 
     [Fact]
+    public void A_latin_name_between_han_characters_is_a_whole_word()
+    {
+        Assert.Equal($"她还与{Pawn(Whale, "Whale")}开了句玩笑。", Tokenize("她还与Whale开了句玩笑。"));
+    }
+
+    [Fact]
     public void A_placeholder_carries_the_key_and_the_name_it_replaced()
     {
         Assert.Equal("⟦pawn:419|Black⟧ hunted.", Tokenize("Black hunted."));
@@ -227,6 +233,83 @@ public class NameTokensTests
         Assert.Equal([new PawnRef(Whale, "Whale"), new PawnRef(Black, "Black")], PayloadPeople.Of(death));
         Assert.Empty(PayloadPeople.Of(new EventPayload.Note("x")));
     }
+
+    [Fact]
+    public void An_unnamed_pawn_is_no_name()
+    {
+        const int GuineaPig = 31;
+        var thought = new EventPayload.Thought(new PawnRef(Black, "Black"), "BondedAnimalDied", "bonded animal died", -10, new PawnRef(GuineaPig, "guinea pig", Unnamed: true));
+        var stored = new StoredEvent(1, "T", 0, EventKind.Thought, 5, 1, thought.ToJson());
+        Assert.Equal([new NamedText(NameKeys.Pawn(Black), "Black")], PayloadPeople.Names([stored]));
+        // the flag travels in the payload and is left out for a named pawn
+        Assert.Contains("\"unnamed\":true", thought.ToJson(), StringComparison.Ordinal);
+        Assert.DoesNotContain("unnamed", new EventPayload.Note("x").ToJson(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_label_renders_in_the_current_language_and_is_never_a_name()
+    {
+        const int GuineaPig = 31;
+        var directory = new NameDirectory(
+            new Dictionary<string, string>(StringComparer.Ordinal) { [NameKeys.Pawn(Black)] = "Ash" },
+            new Dictionary<string, string>(StringComparer.Ordinal) { [NameKeys.Pawn(GuineaPig)] = "豚鼠" });
+        var text = $"{Pawn(Black, "Black")} misses the {Pawn(GuineaPig, "guinea pig")}.";
+        Assert.Equal("Ash misses the 豚鼠.", directory.Render(text));
+        Assert.Equal($"{Pawn(Black, "Black")} misses the 豚鼠.", directory.RenderLabels(text));
+        Assert.True(directory.IsLabel(NameKeys.Pawn(GuineaPig)));
+        Assert.Null(directory.Resolve(NameKeys.Pawn(GuineaPig)));
+        // a job's names hold Black under both names and nothing of the guinea pig
+        Assert.Equal([new NamedText(NameKeys.Pawn(Black), "Ash"), new NamedText(NameKeys.Pawn(Black), "Black")], directory.Known(NameTokens.Placeholders(text)));
+        Assert.Equal("豚鼠", directory.Subset([NameKeys.Pawn(GuineaPig)])[NameKeys.Pawn(GuineaPig)]);
+    }
+
+    [Fact]
+    public void A_conversation_names_its_speakers_its_subject_and_the_placeholders_of_its_lines()
+    {
+        const int GuineaPig = 31;
+        const int Drifter = 50;
+        var black = new PawnRef(Black, "Black");
+        var whale = new PawnRef(Whale, "Whale");
+        var chat = new EventPayload.Conversation("interaction", "Chitchat", 7, 100, black, [black, whale], new PawnRef(GuineaPig, "guinea pig", Unnamed: true), "the kitchen",
+            [
+                new ConversationLine(0, $"{Pawn(Whale, "Whale")}, have you seen {Pawn(Drifter, "Okamoto")}?"),
+                new ConversationLine(1, $"Only the {Pawn(GuineaPig, "guinea pig")}."),
+            ],
+            null, null, "none");
+        Assert.Equal([black, whale, new PawnRef(GuineaPig, "guinea pig", Unnamed: true)], PayloadPeople.Of(chat));
+        Assert.Equal(3, PayloadPeople.Placeholders(chat).Count());
+        // the speakers under the names they recorded, then the lines' placeholders under their stored names, the
+        // unnamed subject in neither
+        var stored = new StoredEvent(1, "T", 0, EventKind.Conversation, 3, 1, chat.ToJson());
+        Assert.Equal(
+            [new NamedText(NameKeys.Pawn(Black), "Black"), new NamedText(NameKeys.Pawn(Whale), "Whale"), new NamedText(NameKeys.Pawn(Whale), "Whale"), new NamedText(NameKeys.Pawn(Drifter), "Okamoto")],
+            PayloadPeople.Names([stored]));
+        // a conversation about nobody with no lines names its speakers alone
+        var quiet = chat with { About = null, Lines = [] };
+        Assert.Equal([black, whale], PayloadPeople.Of(quiet));
+        Assert.Empty(PayloadPeople.Placeholders(quiet));
+    }
+
+    [Fact]
+    public void A_discarded_unnamed_pawn_goes_as_a_word_and_a_discarded_named_one_as_a_name()
+    {
+        const int GuineaPig = 36639;
+        const int Drifter = 50;
+        var directory = new NameDirectory(new Dictionary<string, string>(StringComparer.Ordinal) { [NameKeys.Pawn(Black)] = "Ash" });
+        var text = $"{Pawn(Black, "Black")} misses the {Pawn(GuineaPig, "guinea pig")} and {Pawn(Drifter, "Okamoto")}.";
+        var placeholders = NameTokens.Placeholders(text);
+        Assert.Equal([Drifter, GuineaPig], directory.Unresolved(placeholders).Order());
+        var gone = directory.Gone(placeholders, new HashSet<int> { GuineaPig });
+        Assert.Equal(new Dictionary<string, string>(StringComparer.Ordinal) { [NameKeys.Pawn(GuineaPig)] = "guinea pig" }, gone);
+        var run = directory.WithLabels(gone);
+        Assert.Equal($"{Pawn(Black, "Black")} misses the guinea pig and {Pawn(Drifter, "Okamoto")}.", run.RenderLabels(text));
+        // the run's names keep the drifter under his stored name and nothing of the guinea pig
+        Assert.Equal(
+            [new NamedText(NameKeys.Pawn(Black), "Ash"), new NamedText(NameKeys.Pawn(Black), "Black"), new NamedText(NameKeys.Pawn(Drifter), "Okamoto")],
+            run.Known(placeholders));
+        // no history of the pawn being unnamed leaves every placeholder as it is
+        Assert.Empty(directory.Gone(placeholders, new HashSet<int>()));
+    }
 }
 
 public class StoredNamesLedgerTests : LedgerTest
@@ -256,5 +339,61 @@ public class StoredNamesLedgerTests : LedgerTest
         Assert.Equal([NameKeys.Pawn(Pawn), NameKeys.Pawn(Other)], StoredNameInputs.PawnPlaceholders(session, Pawn).Select(p => p.Key).Distinct(StringComparer.Ordinal));
         // the event keeps the names it recorded
         Assert.DoesNotContain(NameTokens.Open, session.Query.EventsBySeq([a]).Single().PayloadJson);
+    }
+
+    [Fact]
+    public async Task A_window_names_the_speakers_of_its_conversations()
+    {
+        await using var session = OpenSession(OpenFile());
+        var ana = new PawnRef(Pawn, "Ana");
+        var bo = new PawnRef(Other, "Bo");
+        var chat = session.Append(new EventEnvelope(10, 3,
+            new EventPayload.Conversation("interaction", "Chitchat", null, 10, bo, [bo, ana], null, "the kitchen", [new ConversationLine(0, $"{NameTokens.Token(NameKeys.Settlement(4), "Riverhold")} is cold.")], null, null, "none"),
+            [new EventPawn(Other, PawnRole.Doer), new EventPawn(Pawn, PawnRole.Subject)]));
+        await session.FlushAsync();
+        Assert.Equal(
+            [new NamedText(NameKeys.Pawn(Other), "Bo"), new NamedText(NameKeys.Pawn(Pawn), "Ana"), new NamedText(NameKeys.Settlement(4), "Riverhold")],
+            StoredNameInputs.WindowPeople(session, Pawn, 0, chat));
+    }
+
+    [Fact]
+    public async Task The_anchors_name_the_people_of_the_top_memories_a_rebuild_window_has_reached()
+    {
+        const int Third = 9;
+        await using var session = OpenSession(OpenFile());
+        var early = session.Append(new EventEnvelope(10, 5,
+            new EventPayload.Death(new PawnRef(Other, "Bo"), "colonist", null, new PawnRef(Pawn, "Ana")),
+            [new EventPawn(Pawn, PawnRole.Doer), new EventPawn(Other, PawnRole.Victim)]));
+        var late = session.Append(new EventEnvelope(20, 5,
+            new EventPayload.Downed(new PawnRef(Third, "Cy"), "colonist", "a bite", new PawnRef(Pawn, "Ana")),
+            [new EventPawn(Pawn, PawnRole.Doer), new EventPawn(Third, PawnRole.Victim)]));
+        _ = session.SetSalience(Pawn, early, 9, MemoryDecay.Permanent, "Ana killed Bo");
+        _ = session.SetSalience(Pawn, late, 6, MemoryDecay.Lasting, "Ana downed Cy");
+        await session.FlushAsync();
+
+        Assert.Equal(
+            [NameKeys.Pawn(Other), NameKeys.Pawn(Pawn), NameKeys.Pawn(Third)],
+            StoredNameInputs.AnchorPeople(session, Pawn, 30).Select(p => p.Key).Distinct(StringComparer.Ordinal));
+        // a rebuild window anchors only on what it has reached, and its first window on nothing
+        Assert.Equal([NameKeys.Pawn(Other), NameKeys.Pawn(Pawn)], StoredNameInputs.AnchorPeople(session, Pawn, 30, early).Select(p => p.Key));
+        Assert.Empty(StoredNameInputs.AnchorPeople(session, Pawn, 30, 0));
+    }
+
+    [Fact]
+    public async Task History_tells_a_discarded_unnamed_pawn_from_a_named_one()
+    {
+        const int GuineaPig = 36639;
+        const int Drifter = 50;
+        await using var session = OpenSession(OpenFile());
+        // the guinea pig is only the thought's other pawn, never among the event's pawns
+        _ = session.Append(new EventEnvelope(10, 5,
+            new EventPayload.Thought(new PawnRef(Pawn, "Ana"), "BondedAnimalDied", "bonded animal died", -10, new PawnRef(GuineaPig, "guinea pig", Unnamed: true)),
+            [new EventPawn(Pawn, PawnRole.Subject)]));
+        _ = session.Append(new EventEnvelope(20, 5,
+            new EventPayload.Death(new PawnRef(Drifter, "Okamoto"), "drifter", null, null),
+            [new EventPawn(Drifter, PawnRole.Subject)]));
+        await session.FlushAsync();
+        Assert.Equal([GuineaPig], StoredNameInputs.Unnamed(session, Pawn, new HashSet<int> { GuineaPig, Drifter }));
+        Assert.Empty(StoredNameInputs.Unnamed(session, Pawn, new HashSet<int>()));
     }
 }

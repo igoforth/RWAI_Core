@@ -12,6 +12,9 @@ public sealed record ConsolidationRequest(int Pawn, long SinceSeq, long ThroughS
 public static class ConsolidationLimits
 {
     public const int MaxEvents = 40;
+
+    // How many top memories the anchors show (consolidation.py's ANCHOR_MEMORIES).
+    public const int AnchorMemories = 8;
     public const int MaxReasonLength = 160;
     public const int MaxMemoryLength = 1200;
 }
@@ -64,8 +67,9 @@ public static class ConsolidationLedger
 
     // Returns how many events were scored. Names are the names the job had (the pawn, the colony, its settlements, the
     // pawn's relatives, the people of the window's events and the placeholders of the rows the anchors were read
-    // from): the reasons and the memory text are stored with them replaced by placeholders (NameTokens).
-    public static int Apply(LedgerSession session, ConsolidationRequest request, JobResult.Consolidation result, long tick, Profiles.NameSet? names = null)
+    // from): the reasons and the memory text are stored with them replaced by placeholders (NameTokens). Language is
+    // the job's, which the memory row records; a reply without a memory keeps the previous text and its language.
+    public static int Apply(LedgerSession session, ConsolidationRequest request, JobResult.Consolidation result, long tick, Profiles.NameSet? names = null, SupportedLanguage? language = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(request);
@@ -82,7 +86,7 @@ public static class ConsolidationLedger
         }
         var written = Clip(result.Memory, ConsolidationLimits.MaxMemoryLength);
         var text = (written is null || names is null ? written : names.Tokenize(written)) ?? request.Previous?.Text ?? "";
-        var state = new PawnMemoryState(text, request.ThroughSeq, tick, scored.Count);
+        var state = new PawnMemoryState(text, request.ThroughSeq, tick, scored.Count, written is null ? request.Previous?.Language : language);
         _ = session.SetState(PawnMemoryState.Kind, PawnMemoryState.Key(request.Pawn), state.ToJson());
         return scored.Count;
     }

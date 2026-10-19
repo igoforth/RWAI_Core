@@ -12,7 +12,8 @@ namespace AICore.Profiles;
 // bridge on its own thread, a job's names param on a worker); a rename shows within one refresh. A pawn the game
 // discarded is not in it, and its placeholders render with the name they stored. The rest builds the names one job
 // had, on the game thread: the pawn first, then the colony, its settlements, the pawn's relatives, the people its
-// input named and the placeholders its stored input held.
+// input named and the placeholders its stored input held. A pawn without a name of its own (Named) is never a name:
+// the directory keeps it as a label, and no job tokenizes it.
 public static partial class GameNames
 {
     private static volatile NameDirectory directory = NameDirectory.Empty;
@@ -27,12 +28,21 @@ public static partial class GameNames
             return;
         }
         var names = new Dictionary<string, string>(StringComparer.Ordinal);
+        var labels = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var name in Colony()) names[name.Key] = name.Name;
         foreach (var pawn in PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead)
         {
-            foreach (var name in Of(pawn)) names[name.Key] = name.Name;
+            if (Named(pawn))
+            {
+                foreach (var name in Of(pawn)) names[name.Key] = name.Name;
+            }
+            else if (pawn.LabelShort is { Length: > 0 } label)
+            {
+                labels[NameKeys.Pawn(pawn.thingIDNumber)] = label;
+                labels[NameKeys.PawnFull(pawn.thingIDNumber)] = label;
+            }
         }
-        directory = new NameDirectory(names);
+        directory = new NameDirectory(names, labels);
     }
 
     public static string Render(string text) => directory.Render(text);
@@ -43,11 +53,21 @@ public static partial class GameNames
 
     public static PawnSaga? Render(PawnSaga? saga) => saga is null ? null : StoredNames.Map(saga, directory.Render);
 
-    // A pawn's own names: the short one and the full one. A pawn without a name (an animal) has none.
+    // A pawn's own names: the short one and the full one. A pawn without a name of its own (Named) has none.
     public static IEnumerable<NamedText> Of(Pawn pawn)
     {
         ArgumentNullException.ThrowIfNull(pawn);
-        return pawn.Name is { } name ? NameKeys.ForPawn(pawn.thingIDNumber, name.ToStringShort, name.ToStringFull) : [];
+        return Named(pawn) ? NameKeys.ForPawn(pawn.thingIDNumber, pawn.Name.ToStringShort, pawn.Name.ToStringFull) : [];
+    }
+
+    // Whether the pawn has a name of its own: an animal nobody named has none, and neither has a pawn whose name is
+    // only its kind's label. Such a label is a word of the game's language, which a job may carry into another one.
+    public static bool Named(Pawn pawn)
+    {
+        ArgumentNullException.ThrowIfNull(pawn);
+        return pawn.Name is { } name && !string.IsNullOrWhiteSpace(name.ToStringShort)
+            && !string.Equals(name.ToStringShort, pawn.KindLabel, StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(name.ToStringShort, pawn.def?.label, StringComparison.OrdinalIgnoreCase);
     }
 
     // The player's faction and each of its settlements. With unnamed, also the faction's name before the player named
@@ -89,6 +109,7 @@ public static partial class GameNames
         }
         foreach (var person in people)
         {
+            if (Unnamed(person.Key)) continue;
             names.Add(person);
             if (NameKeys.PawnOf(person.Key) is { } id) names.AddRange(NamesNow(id));
         }
@@ -105,6 +126,10 @@ public static partial class GameNames
                 ? NameKeys.ForPawn(id, person.ShortName, person.Name)
                 : []);
     }
+
+    // A pawn key the game knows as unnamed now: one the directory holds as a label, or a pawn it holds without a name.
+    private static bool Unnamed(string key) =>
+        directory.IsLabel(key) || (NameKeys.PawnOf(key) is { } id && PawnLookup.Find(id) is { } pawn && !Named(pawn));
 
     private static IEnumerable<NamedText> NamesNow(int pawn)
     {

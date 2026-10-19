@@ -36,7 +36,7 @@ internal static class Capture
     public static long Tick => Find.TickManager.TicksGame;
 
     public static PawnRef Ref(Pawn pawn) =>
-        new(pawn.thingIDNumber, pawn.LabelShort, pawn.gender == Gender.None ? null : pawn.gender.GetLabel());
+        new(pawn.thingIDNumber, pawn.LabelShort, pawn.gender == Gender.None ? null : pawn.gender.GetLabel(), Profiles.GameNames.Named(pawn) ? null : true);
 
     public static PawnRef? RefOrNull(Pawn? pawn) => pawn is null ? null : Ref(pawn);
 

@@ -216,4 +216,126 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProfileEditNotes>Poznámky k {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil zatiaľ nie je možné uložiť; záznamy kolónie nie sú dostupné.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>Veľkosť AI určuje, ktorý jazykový model server spúšťa. Verzia Mini vyžaduje približne 2 GB grafickej pamäte, Small približne 4 GB, Medium približne 8 GB a Large približne 20 GB; väčšie modely píšu lepší text a ich sťahovanie trvá dlhšie. Ponúkajú sa len veľkosti, ktoré sa zmestia do vašej grafickej karty. Možnosť Vlastné spustí akýkoľvek súbor modelu .gguf, ktorý umiestnite do priečinka models v spúšťacom adresári.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} prejav</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} vyhliadky do budúcnosti</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Túži po: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Strach z: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Zvyk: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Pôvod: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Sága:</RWAI_CardSaga>
+    <RWAI_CardMemory>Spomienka: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, volaný {1}, je {2}-ročný muž, ktorý sa pripojil k osade {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, nazývaná {1}, je {2}-ročná žena, ktorá sa pripojila k osade {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, nazývaný/á {1}, je {2}-ročná osoba, ktorá sa pripojila k osade {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, volaný {1}, je {2}-ročný muž z frakcie {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, nazývaná {1}, je {2}-ročná žena z frakcie {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, nazývaná/ý {1}, je {2}-ročná osoba z frakcie {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, zvaný {1}, je {2}-ročný muž.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, nazývaná {1}, je {2}-ročná žena.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, nazývaný/á {1}, je {2}-ročná osoba.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Predtým, než sa pripojil k osade {0}, bol ako dieťa {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Kým sa pridala k {0}, ako dieťa bola {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Predtým, než sa pripojili k {0}, boli ako dieťa {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Ako dieťa bol {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Ako dieťa bola {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Ako dieťa to bol/a {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>V dospelosti bol {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>V dospelosti bola {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>V dospelosti bol/a {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Jeho {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Jej {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Ich {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Jeho {0}, {1}, je známy iba podľa mena.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Jej {0}, {1}, je známy iba podľa mena.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Ich {0}, {1}, je známy len podľa mena.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>príbuzný</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Má vlastnosť {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Má vlastnosť {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Má vlastnosť {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Má vlastnosť {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Má vlastnosť {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Majú vlastnosť {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Jeho zručnosti: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Jej zručnosti: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Ich zručnosti: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (malá vášeň)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (veľká vášeň)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (vypnuté)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (malá vášeň) (vypnuté)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (veľká vášeň) (vypnuté)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Nie je schopný vykonávať práce typu: {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Nie je schopná vykonávať prácu typu: {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Nie sú schopní vykonávať {0} prácu.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Vyznáva náboženstvo/presvedčenie {0} s istotou {1}.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Riadia sa učeními {0} s istotou {1}.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Vyznávajú {0} s istotou {1}.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0} %</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (frakcia hráča)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>nepriateľská voči kolónii</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>spojenecký voči kolónii</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutrálny voči kolónii</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>frakcia hráča</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>zazver</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>je {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>je {0}, mŕtvy</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>je {0}, kolóniové zviera</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>je mrtvé (zvierací obyvateľ kolónie: {0})</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>bol unesený frakciou {0} a žije</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>bol únoscom z frakcie {0} a je po smrti</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>je spoluobčanom, žije</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>je spoluobytovateľ, po smrti</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>je osadníkom a žije</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>je kolonista, po smrti</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>žije inde</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>žije inde, je členom frakcie {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>žije, miesto pobytu neznáme</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>žije a je členom frakcie {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>je po smrti, bol členom frakcie {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>žije</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>je po smrti</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>menej ako hodinu</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>pred menej ako hodinou</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>hodinu</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} hodín</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>deň</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} dní</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>rok</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} rokov</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} a {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>pred {0}</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>kde: {0}; ako: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>kde: {0}; ako: {1}; list: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>domov kolónie</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>osada</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>miesto úlohy</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>tábor</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>zastávka na ceste, kde stretol karavánu kolónie</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>orbitálna mapa</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>vrecková mapa</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>mapa</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>karavána na ceste</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>mimo akejkoľvek mapy</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, patriace pod {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>jeden zakladateľov kolónie</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>jeden zakladateľov kolónie, scenár {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>nejaká udalosť</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, organizovaný frakciou {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>nariadenie {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>úlohe {0} od frakcie {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>sa stretli</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, ako {1} frakcie {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0} ako {1} bez frakcie</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, ako cudzinec z frakcie {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, ako cudzinec bez frakcie</RWAI_EncounterAsStranger>
 </LanguageData>

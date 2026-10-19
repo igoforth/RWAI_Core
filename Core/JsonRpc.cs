@@ -327,7 +327,7 @@ public sealed record HelloParams(int ProtocolVersion, string ClientVersion);
 // Accounts is every hosted provider's record on disk by wire name, read by the server without the network,
 // whatever provider it runs. MaxConcurrentJobs is how many jobs the server's provider answers at once (1 for the
 // local model and a server the player runs, 2 for ChatGPT and Claude Code); a server that predates it sends none.
-public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? ModelSize, string? Provider, ProviderStatusWire? ProviderStatus, IReadOnlyDictionary<string, ProviderAccountWire>? Accounts = null, int MaxConcurrentJobs = 1);
+public sealed record HelloResult(int ProtocolVersion, string ServerVersion, bool Ready, string Model, string? Provider, ProviderStatusWire? ProviderStatus, IReadOnlyDictionary<string, ProviderAccountWire>? Accounts = null, int MaxConcurrentJobs = 1);
 
 public sealed record PingResult(bool Ready, ProviderStatusWire? ProviderStatus);
 
@@ -407,9 +407,9 @@ public sealed record ProviderCheckResult(ProviderStatusWire ProviderStatus, IRea
 
 public sealed record EmptyResult;
 
-public sealed record ArtDescriptionParams(int ThingHash, string XmlDef, string Title, string Description, SupportedLanguage Language);
+public sealed record ArtDescriptionParams(int ThingHash, string Title, string Description, ArtPiece Piece, SupportedLanguage Language);
 
-public sealed record ArtDescriptionWireResult(int ThingHash, string XmlDef, string Title, string Description);
+public sealed record ArtDescriptionWireResult(int ThingHash, string Title, string Description);
 
 // Chain is the JSON array [[timeline_id, up_to_seq], ...] that TimelineChain.Json holds, passed through as is. Names
 // maps each placeholder key the rows the server reads may hold to its current name (NameTokens); a key it lacks is
@@ -472,6 +472,16 @@ public sealed record WriteSagaParams(
 
 public sealed record WriteSagaResult(string Text, int? Retire);
 
+// translate_texts: Kind is the text's wire kind (TranslationKinds.WireName), Source the language it was written in
+// when the row recorded one (omitted otherwise).
+public sealed record TranslateTextWire(string Key, string Text, string Kind, SupportedLanguage? Source = null);
+
+public sealed record TranslateTextsParams(string Name, IReadOnlyList<TranslateTextWire> Texts, SupportedLanguage Language, IReadOnlyDictionary<string, string>? Names = null);
+
+public sealed record TranslatedTextWire(string Key, string Text);
+
+public sealed record TranslateTextsResult(IReadOnlyList<TranslatedTextWire> Texts);
+
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
 [JsonSerializable(typeof(CancelParams))]
 [JsonSerializable(typeof(HelloParams))]
@@ -490,6 +500,8 @@ public sealed record WriteSagaResult(string Text, int? Retire);
 [JsonSerializable(typeof(PersonaWire))]
 [JsonSerializable(typeof(WriteSagaParams))]
 [JsonSerializable(typeof(WriteSagaResult))]
+[JsonSerializable(typeof(TranslateTextsParams))]
+[JsonSerializable(typeof(TranslateTextsResult))]
 [JsonSerializable(typeof(ConverseParams))]
 [JsonSerializable(typeof(ConverseWireResult))]
 [JsonSerializable(typeof(ProviderStatusWire))]

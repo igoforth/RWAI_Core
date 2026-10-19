@@ -216,4 +216,126 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_ProfileEditNotes>Notas sobre {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>O perfil não pode ser salvo no momento; os registros da colônia não estão abertos.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>O tamanho da IA escolhe qual modelo de linguagem o servidor executa. O Mini precisa de cerca de 2 GB de memória de vídeo, o Pequeno cerca de 4 GB, o Médio cerca de 8 GB e o Grande cerca de 20 GB; modelos maiores escrevem textos melhores e demoram mais para baixar. Apenas os tamanhos que sua placa de vídeo suporta são oferecidos. O Personalizado executa qualquer arquivo de modelo .gguf que você colocar na pasta models do diretório do runtime.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>temperamento {0}</RWAI_CardTemperament>
+    <RWAI_CardSpeech>fala {0}</RWAI_CardSpeech>
+    <RWAI_CardOutlook>perspectiva {0}</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Desejo: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Medos: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Hábito: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Origem: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Memória: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, chamado {1}, é um homem de {2} anos que se juntou a {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, chamada {1}, é uma mulher de {2} anos que se juntou a {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, chamada(o) {1}, é uma pessoa de {2} anos que se juntou a {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, chamado {1}, é um homem de {2} anos de idade pertencente a {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, chamada {1}, é uma mulher de {2} anos de idade pertencente a {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, chamade {1}, é uma pessoa de {2} anos de idade pertencente a {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, chamado {1}, é um homem de {2} anos de idade.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, chamada {1}, é uma mulher de {2} anos.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, chamada de {1}, é uma pessoa de {2} anos de idade.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Antes de se juntar a {0}, quando criança ele era {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Antes de se juntar a {0}, quando criança ela era {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Antes de se juntar a {0}, quando criança, pessoa era {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Quando criança, ele era {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Quando criança, ela era {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Quando criança, foi {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Como adulto, ele foi {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Na vida adulta, ela foi {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Na fase adulta, foi {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>A sua {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>A {0} dela, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>O parentesco de {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Seu {0}, {1}, é conhecido apenas por seu nome.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>O {0} dela, {1}, é conhecido apenas por nome.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Seu parente {0}, {1}, é conhecido apenas pelo nome.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>parente</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Ele tem o traço {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Ela tem o traço {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>Elas têm o traço {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Ele tem o traço {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Ela tem o traço {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>Possui o traço {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>As habilidades dele: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>As habilidades dela: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Suas habilidades: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (paixão menor)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (paixão ardente)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (desativado)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (paixão menor) (desativado)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (grande paixão) (desativado)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Ele é incapaz de realizar trabalho {0}.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Ela é incapaz de realizar trabalho {0}.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>Sua pessoa é incapaz de realizar trabalho {0}.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Ele segue a fé {0} com {1} de certeza.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Ela segue o {0} com {1} de certeza.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>Seguem o {0} com {1} de certeza.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0}%</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (a facção do jogador)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>hostil à colônia</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>aliada à colônia</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutra em relação à colônia</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>a facção do jogador</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>um animal</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>é {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>é {0}, falecido</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>é {0}, um animal da colônia</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>é {0}, um animal da colônia, que está morto</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>foi sequestrado(a) por {0} e está vivo(a)</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>foi sequestrado(a) por {0} e está morto(a)</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>é um colega colonizador, vivo</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>é um(a) colega colonista, falecido(a)</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>é um colono, vivo</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>é um colono, morto</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>mora em outro lugar</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>mora em outro lugar, um membro de {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>está vivo(a), paradeiro desconhecido</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>está vivo(a), um(a) integrante de {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>está morto(a), era membro da(o) {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>está vivo(a)</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>está morto(a)</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>menos de uma hora</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>há menos de uma hora</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>uma hora</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} horas</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>um dia</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} dias</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>um ano</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} anos</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} e {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>há {0}</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>onde: {0}; como: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>onde: {0}; como: {1}; carta: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>a casa da colônia</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>um assentamento</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>um local de missão</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>um acampamento</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>uma parada na estrada, onde a caravana da colônia foi encontrada</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>um mapa orbital</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>um mapa de bolso</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>um mapa</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>uma caravana na estrada</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>longe de qualquer mapa</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, de {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>um dos fundadores da colônia</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>um dos fundadores da colônia, cenário {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>um incidente</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, por {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>a missão {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>a missão {0}, de {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>se conheceram</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, como {1} de {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, como {1} sem uma fração</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, como um estranho de {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, como um estranho sem uma facção</RWAI_EncounterAsStranger>
 </LanguageData>

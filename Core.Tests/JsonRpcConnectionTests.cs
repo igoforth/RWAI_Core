@@ -57,12 +57,17 @@ public class JsonRpcConnectionTests
         await using var connection = await ConnectAsync(server);
 
         _ = await connection.InvokeAsync("art_description",
-            new ArtDescriptionParams(7, "<x/>", "T", "D", SupportedLanguage.ChineseSimplified),
+            new ArtDescriptionParams(7, "T", "D", TestArt.Piece with { Material = null }, SupportedLanguage.ChineseSimplified),
             RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
 
         var p = server.Requests.Single().Params!.Value;
         Assert.Equal(7, p.GetProperty("thing_hash").GetInt32());
-        Assert.Equal("<x/>", p.GetProperty("xml_def").GetString());
+        Assert.Equal("grand sculpture", p.GetProperty("piece").GetProperty("kind").GetString());
+        // a fact the piece lacks is left out, and nested records are snake_case too
+        Assert.False(p.GetProperty("piece").TryGetProperty("material", out _));
+        var person = p.GetProperty("piece").GetProperty("tale").GetProperty("people")[0];
+        Assert.Equal("Ana Reed", person.GetProperty("name").GetString());
+        Assert.Equal("15th of Septober, 5500", p.GetProperty("piece").GetProperty("tale").GetProperty("when").GetString());
         Assert.Equal(1, p.GetProperty("language").GetInt32());
         Assert.False(p.TryGetProperty("ThingHash", out _));
     }
@@ -90,13 +95,13 @@ public class JsonRpcConnectionTests
                 firstStarted.SetResult();
                 await releaseFirst.Task;
             }
-            return FakeRpcServer.Json(new { thing_hash = r.Params.Value.GetProperty("thing_hash").GetInt32(), xml_def = "", title = "t", description = "d" });
+            return FakeRpcServer.Json(new { thing_hash = r.Params.Value.GetProperty("thing_hash").GetInt32(), title = "t", description = "d" });
         });
         await using var connection = await ConnectAsync(server);
 
-        var first = connection.InvokeAsync("art_description", new ArtDescriptionParams(1, "", "", "", SupportedLanguage.English), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
+        var first = connection.InvokeAsync("art_description", new ArtDescriptionParams(1, "", "", TestArt.Piece, SupportedLanguage.English), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
         await firstStarted.Task;
-        var second = await connection.InvokeAsync("art_description", new ArtDescriptionParams(2, "", "", "", SupportedLanguage.English), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
+        var second = await connection.InvokeAsync("art_description", new ArtDescriptionParams(2, "", "", TestArt.Piece, SupportedLanguage.English), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
         Assert.Equal(2, second.ThingHash);
         Assert.False(first.IsCompleted);
 

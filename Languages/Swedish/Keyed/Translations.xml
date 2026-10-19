@@ -216,4 +216,126 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_ProfileEditNotes>Anteckningar om {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilen kan inte sparas just nu; kolonins register är inte öppna.</RWAI_ProfileUnavailable>
     <RWAI_ModelSizeInfo>AI-storleken väljer vilken språkmodell servern kör. Mini kräver cirka 2 GB grafikminne, Small cirka 4 GB, Medium cirka 8 GB och Large cirka 20 GB; större modeller skriver bättre text och tar längre tid att ladda ner. Endast de storlekar som ditt grafikkort klarar av erbjuds. Custom kör valfri .gguf-modellfil som du placerar i mappen models i körkatalogens mapp.</RWAI_ModelSizeInfo>
+    <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
+    <RWAI_CardSpeech>{0} tal</RWAI_CardSpeech>
+    <RWAI_CardOutlook>{0} framtidstro</RWAI_CardOutlook>
+    <RWAI_CardPersona>{0}: {1}.</RWAI_CardPersona>
+    <RWAI_CardWants>Önskar: {0}.</RWAI_CardWants>
+    <RWAI_CardFears>Fruktar: {0}.</RWAI_CardFears>
+    <RWAI_CardHabit>Vana: {0}.</RWAI_CardHabit>
+    <RWAI_CardOrigin>Härkomst: {0}</RWAI_CardOrigin>
+    <RWAI_CardSaga>Saga:</RWAI_CardSaga>
+    <RWAI_CardMemory>Minne: {0}</RWAI_CardMemory>
+    <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardFullStop>.</RWAI_CardFullStop>
+    <RWAI_DraftIdentityColonistMale>{0}, kallad {1}, är en {2} år gammal man som anslöt sig till {3} {4}.</RWAI_DraftIdentityColonistMale>
+    <RWAI_DraftIdentityColonistFemale>{0}, kallas {1}, är en {2} år gammal kvinna som gick med i {3} {4}.</RWAI_DraftIdentityColonistFemale>
+    <RWAI_DraftIdentityColonistOther>{0}, kallas {1}, är en {2}-årig person som gick med i {3} {4}.</RWAI_DraftIdentityColonistOther>
+    <RWAI_DraftIdentityMemberMale>{0}, kallad {1}, är en {2} år gammal man från {3}.</RWAI_DraftIdentityMemberMale>
+    <RWAI_DraftIdentityMemberFemale>{0}, kallad {1}, är en {2} år gammal kvinna från {3}.</RWAI_DraftIdentityMemberFemale>
+    <RWAI_DraftIdentityMemberOther>{0}, kallad {1}, är en {2} år gammal person från {3}.</RWAI_DraftIdentityMemberOther>
+    <RWAI_DraftIdentityMale>{0}, kallad {1}, är en {2} år gammal man.</RWAI_DraftIdentityMale>
+    <RWAI_DraftIdentityFemale>{0}, kallad {1}, är en {2} år gammal kvinna.</RWAI_DraftIdentityFemale>
+    <RWAI_DraftIdentityOther>{0}, kallad {1}, är en {2} år gammal person.</RWAI_DraftIdentityOther>
+    <RWAI_DraftChildhoodJoinedMale>Innan han gick med i {0} var han som barn {1}: {2}</RWAI_DraftChildhoodJoinedMale>
+    <RWAI_DraftChildhoodJoinedFemale>Innan hon gick med i {0} var hon som barn {1}: {2}</RWAI_DraftChildhoodJoinedFemale>
+    <RWAI_DraftChildhoodJoinedOther>Innan de gick med i {0} var de som barn {1}: {2}</RWAI_DraftChildhoodJoinedOther>
+    <RWAI_DraftChildhoodMale>Som barn var han {0}: {1}</RWAI_DraftChildhoodMale>
+    <RWAI_DraftChildhoodFemale>Som barn var hon {0}: {1}</RWAI_DraftChildhoodFemale>
+    <RWAI_DraftChildhoodOther>Som barn var hen {0}: {1}</RWAI_DraftChildhoodOther>
+    <RWAI_DraftAdulthoodMale>Som vuxen var han {0}: {1}</RWAI_DraftAdulthoodMale>
+    <RWAI_DraftAdulthoodFemale>Som vuxen var hon {0}: {1}</RWAI_DraftAdulthoodFemale>
+    <RWAI_DraftAdulthoodOther>Som vuxen var de {0}: {1}</RWAI_DraftAdulthoodOther>
+    <RWAI_DraftFamilyMale>Hans {0}, {1}, {2}.</RWAI_DraftFamilyMale>
+    <RWAI_DraftFamilyFemale>Hennes {0}, {1}, {2}.</RWAI_DraftFamilyFemale>
+    <RWAI_DraftFamilyOther>Deras {0}, {1}, {2}.</RWAI_DraftFamilyOther>
+    <RWAI_DraftFamilyByNameMale>Hans {0}, {1}, är endast känd till namnet.</RWAI_DraftFamilyByNameMale>
+    <RWAI_DraftFamilyByNameFemale>Hennes {0}, {1}, är endast känd till namnet.</RWAI_DraftFamilyByNameFemale>
+    <RWAI_DraftFamilyByNameOther>Dess {0}, {1}, är endast känd till namnet.</RWAI_DraftFamilyByNameOther>
+    <RWAI_DraftRelative>släkting</RWAI_DraftRelative>
+    <RWAI_DraftTraitMale>Han har karaktärsdraget {0}: {1}</RWAI_DraftTraitMale>
+    <RWAI_DraftTraitFemale>Hon har egenskapen {0}: {1}</RWAI_DraftTraitFemale>
+    <RWAI_DraftTraitOther>De har karaktärsdraget {0}: {1}</RWAI_DraftTraitOther>
+    <RWAI_DraftTraitBareMale>Han har karaktärsdraget {0}.</RWAI_DraftTraitBareMale>
+    <RWAI_DraftTraitBareFemale>Hon har karaktärsdraget {0}.</RWAI_DraftTraitBareFemale>
+    <RWAI_DraftTraitBareOther>De har karaktärsdraget {0}.</RWAI_DraftTraitBareOther>
+    <RWAI_DraftSkillsMale>Hans färdigheter: {0}.</RWAI_DraftSkillsMale>
+    <RWAI_DraftSkillsFemale>Hennes färdigheter: {0}.</RWAI_DraftSkillsFemale>
+    <RWAI_DraftSkillsOther>Dess färdigheter: {0}.</RWAI_DraftSkillsOther>
+    <RWAI_DraftSkill>{0} {1}</RWAI_DraftSkill>
+    <RWAI_DraftSkillMinor>{0} {1} (litet intresse)</RWAI_DraftSkillMinor>
+    <RWAI_DraftSkillMajor>{0} {1} (stort intresse)</RWAI_DraftSkillMajor>
+    <RWAI_DraftSkillDisabled>{0} {1} (inaktiverad)</RWAI_DraftSkillDisabled>
+    <RWAI_DraftSkillMinorDisabled>{0} {1} (litet intresse) (inaktiverad)</RWAI_DraftSkillMinorDisabled>
+    <RWAI_DraftSkillMajorDisabled>{0} {1} (stark passion) (inaktiverad)</RWAI_DraftSkillMajorDisabled>
+    <RWAI_DraftIncapableMale>Han är incapable till {0} arbete.</RWAI_DraftIncapableMale>
+    <RWAI_DraftIncapableFemale>Hon är oförmögen att utföra {0} arbete.</RWAI_DraftIncapableFemale>
+    <RWAI_DraftIncapableOther>De är oförmögna att utföra {0} arbete.</RWAI_DraftIncapableOther>
+    <RWAI_DraftBeliefMale>Han följer {0} med {1} visshet.</RWAI_DraftBeliefMale>
+    <RWAI_DraftBeliefFemale>Hon följer {0} med {1} säkerhet.</RWAI_DraftBeliefFemale>
+    <RWAI_DraftBeliefOther>De följer {0} med {1} säkerhet.</RWAI_DraftBeliefOther>
+    <RWAI_DraftBeliefMemes>{0} ({1})</RWAI_DraftBeliefMemes>
+    <RWAI_DraftPercent>{0} %</RWAI_DraftPercent>
+    <RWAI_DraftFaction>{0} ({1}, {2})</RWAI_DraftFaction>
+    <RWAI_DraftFactionPlayer>{0} (spelarens fraktion)</RWAI_DraftFactionPlayer>
+    <RWAI_DraftStanceHostile>fientlig inställd till kolonin</RWAI_DraftStanceHostile>
+    <RWAI_DraftStanceAllied>allierad med kolonin</RWAI_DraftStanceAllied>
+    <RWAI_DraftStanceNeutral>neutral gentemot kolonin</RWAI_DraftStanceNeutral>
+    <RWAI_DraftStancePlayer>spelarens fraktion</RWAI_DraftStancePlayer>
+    <RWAI_DraftAnAnimal>ett djur</RWAI_DraftAnAnimal>
+    <RWAI_DraftPredicateAnimal>är {0}</RWAI_DraftPredicateAnimal>
+    <RWAI_DraftPredicateAnimalDead>är {0}, död</RWAI_DraftPredicateAnimalDead>
+    <RWAI_DraftPredicateColonyAnimal>är {0}, ett kolonidjur</RWAI_DraftPredicateColonyAnimal>
+    <RWAI_DraftPredicateColonyAnimalDead>är {0}, ett kolonidjur, död</RWAI_DraftPredicateColonyAnimalDead>
+    <RWAI_DraftPredicateKidnappedAlive>kidnappades av {0} och lever</RWAI_DraftPredicateKidnappedAlive>
+    <RWAI_DraftPredicateKidnappedDead>kidnappades av {0} och är död</RWAI_DraftPredicateKidnappedDead>
+    <RWAI_DraftPredicateFellowColonistAlive>är en kolonnivän, i livet</RWAI_DraftPredicateFellowColonistAlive>
+    <RWAI_DraftPredicateFellowColonistDead>är en medkolonisatör, död</RWAI_DraftPredicateFellowColonistDead>
+    <RWAI_DraftPredicateColonistAlive>är en kolonisatör, i livet</RWAI_DraftPredicateColonistAlive>
+    <RWAI_DraftPredicateColonistDead>är en kolonisatör, död</RWAI_DraftPredicateColonistDead>
+    <RWAI_DraftPredicateLivesElsewhere>bor någon annanstans</RWAI_DraftPredicateLivesElsewhere>
+    <RWAI_DraftPredicateLivesElsewhereMember>bor någon annanstans, medlem i {0}</RWAI_DraftPredicateLivesElsewhereMember>
+    <RWAI_DraftPredicateWhereaboutsUnknown>lever, på okänd ort</RWAI_DraftPredicateWhereaboutsUnknown>
+    <RWAI_DraftPredicateAliveMember>lever, en medlem i {0}</RWAI_DraftPredicateAliveMember>
+    <RWAI_DraftPredicateDeadMember>är död, var medlem i {0} ({1})</RWAI_DraftPredicateDeadMember>
+    <RWAI_DraftPredicateAlive>lever</RWAI_DraftPredicateAlive>
+    <RWAI_DraftPredicateDead>är död</RWAI_DraftPredicateDead>
+    <RWAI_DraftTimeLessThanHour>mindre än en timme</RWAI_DraftTimeLessThanHour>
+    <RWAI_DraftTimeLessThanHourAgo>för mindre än en timme sedan</RWAI_DraftTimeLessThanHourAgo>
+    <RWAI_DraftTimeHour>en timme</RWAI_DraftTimeHour>
+    <RWAI_DraftTimeHours>{0} timmar</RWAI_DraftTimeHours>
+    <RWAI_DraftTimeDay>en dag</RWAI_DraftTimeDay>
+    <RWAI_DraftTimeDays>{0} dagar</RWAI_DraftTimeDays>
+    <RWAI_DraftTimeYear>ett år</RWAI_DraftTimeYear>
+    <RWAI_DraftTimeYears>{0} år</RWAI_DraftTimeYears>
+    <RWAI_DraftTimeYearsAndDays>{0} och {1}</RWAI_DraftTimeYearsAndDays>
+    <RWAI_DraftTimeAgo>För {0} sedan</RWAI_DraftTimeAgo>
+    <RWAI_EncounterLine>plats: {0}; hur: {1}</RWAI_EncounterLine>
+    <RWAI_EncounterLineWithLetter>var: {0}; hur: {1}; brev: {2}</RWAI_EncounterLineWithLetter>
+    <RWAI_EncounterLetterTitled>{0}: {1}</RWAI_EncounterLetterTitled>
+    <RWAI_EncounterHome>kolonins hem</RWAI_EncounterHome>
+    <RWAI_EncounterSettlement>en bosättning</RWAI_EncounterSettlement>
+    <RWAI_EncounterSite>en plats</RWAI_EncounterSite>
+    <RWAI_EncounterCamp>ett läger</RWAI_EncounterCamp>
+    <RWAI_EncounterTemporaryMap>ett stopp på vägen, där kolonins karavan påträffades</RWAI_EncounterTemporaryMap>
+    <RWAI_EncounterSpace>en omloppsbanekarta</RWAI_EncounterSpace>
+    <RWAI_EncounterPocketMap>en fickkarta</RWAI_EncounterPocketMap>
+    <RWAI_EncounterMap>en karta</RWAI_EncounterMap>
+    <RWAI_EncounterCaravan>en karavan på vägen</RWAI_EncounterCaravan>
+    <RWAI_EncounterWorld>bortom alla kartor</RWAI_EncounterWorld>
+    <RWAI_EncounterPlaceLabel>{0}, {1}</RWAI_EncounterPlaceLabel>
+    <RWAI_EncounterPlaceFaction>{0}, tillhörande {1}</RWAI_EncounterPlaceFaction>
+    <RWAI_EncounterPlaceBiome>{0} ({1})</RWAI_EncounterPlaceBiome>
+    <RWAI_EncounterFounder>en av kolonins grundare</RWAI_EncounterFounder>
+    <RWAI_EncounterFounderScenario>en av kolonins grundare, scenario {0}</RWAI_EncounterFounderScenario>
+    <RWAI_EncounterAnIncident>en incident</RWAI_EncounterAnIncident>
+    <RWAI_EncounterIncidentBy>{0}, av {1}</RWAI_EncounterIncidentBy>
+    <RWAI_EncounterIncidentDetails>{0} ({1})</RWAI_EncounterIncidentDetails>
+    <RWAI_EncounterQuest>uppdraget {0}</RWAI_EncounterQuest>
+    <RWAI_EncounterQuestOf>uppdraget {0}, från {1}</RWAI_EncounterQuestOf>
+    <RWAI_EncounterMet>träffades</RWAI_EncounterMet>
+    <RWAI_EncounterAsKindOf>{0}, som {1} tillhörande {2}</RWAI_EncounterAsKindOf>
+    <RWAI_EncounterAsKind>{0}, som {1} utan någon fraktion</RWAI_EncounterAsKind>
+    <RWAI_EncounterAsStrangerOf>{0}, som en främling från {1}</RWAI_EncounterAsStrangerOf>
+    <RWAI_EncounterAsStranger>{0}, som en främling utan någon fraktion</RWAI_EncounterAsStranger>
 </LanguageData>

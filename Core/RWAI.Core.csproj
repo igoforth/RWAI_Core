@@ -77,6 +77,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="ArtPiece.cs" />
         <Compile Include="Conversations\ConversationBudget.cs" />
         <Compile Include="Conversations\ConversationJob.cs" />
         <Compile Include="Conversations\ConversationRules.cs" />
@@ -129,6 +130,7 @@
         <Compile Include="ProcessInterruptHelper.cs" />
         <Compile Include="Profiles\CleanPawn.cs" />
         <Compile Include="Profiles\ColonySeed.cs" />
+        <Compile Include="Profiles\DraftPhrases.cs" />
         <Compile Include="Profiles\Encounter.cs" />
         <Compile Include="Profiles\GameTime.cs" />
         <Compile Include="Profiles\MemoryVoice.cs" />
@@ -143,6 +145,7 @@
         <Compile Include="Profiles\ProfileResolver.cs" />
         <Compile Include="Profiles\ReflectedNode.cs" />
         <Compile Include="Profiles\Saga.cs" />
+        <Compile Include="Profiles\Translation.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstall.cs" />
         <Compile Include="RuntimeInstaller.cs" />

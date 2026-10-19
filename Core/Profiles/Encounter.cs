@@ -1,4 +1,3 @@
-using System.Text;
 using System.Text.Json;
 
 namespace AICore.Profiles;
@@ -86,72 +85,70 @@ public sealed record PawnEncounter(EncounterWhere Where, EncounterHow How, strin
         PawnKind = Short(PawnKind),
     };
 
-    // The compact line the origin job takes: "where: ...; how: ...; letter: ...". Render it after its placeholders are
-    // filled in (StoredNames.Map).
-    public string Render()
+    // The compact line the origin job takes: "where: ...; how: ...; letter: ...", in the words of phrases (English
+    // when null). Render it after its placeholders are filled in (StoredNames.Map).
+    public string Render(EncounterPhrases? phrases = null)
     {
-        var text = new StringBuilder();
-        text.Append("where: ").Append(RenderWhere(Where));
-        text.Append("; how: ").Append(RenderHow());
-        if (How.Letter is { Length: > 0 } letter)
-        {
-            text.Append("; letter: ");
-            if (How.LetterLabel is { Length: > 0 } label) text.Append(label).Append(": ");
-            text.Append(letter);
-        }
-        return text.ToString();
+        var p = phrases ?? EncounterPhrases.English;
+        var where = RenderWhere(Where, p);
+        var how = RenderHow(p);
+        if (How.Letter is not { Length: > 0 } letter) return TextFrame.Format(p.Line, where, how);
+        var told = How.LetterLabel is { Length: > 0 } label ? TextFrame.Format(p.LetterTitled, label, letter) : letter;
+        return TextFrame.Format(p.LineWithLetter, where, how, told);
     }
 
-    private static string RenderWhere(EncounterWhere where)
+    private static string RenderWhere(EncounterWhere where, EncounterPhrases p)
     {
-        var text = new StringBuilder(where.Place switch
+        var text = where.Place switch
         {
-            EncounterPlace.Home => "the colony's home",
-            EncounterPlace.Settlement => "a settlement",
-            EncounterPlace.Site => "a site",
-            EncounterPlace.Camp => "a camp",
-            EncounterPlace.TemporaryMap => "a stop on the road, where the colony's caravan was met",
-            EncounterPlace.Space => "an orbital map",
-            EncounterPlace.PocketMap => "a pocket map",
-            EncounterPlace.Map => "a map",
-            EncounterPlace.Caravan => "a caravan on the road",
-            _ => "away from any map",
-        });
-        if (where.Label is { Length: > 0 } label) text.Append(", ").Append(label);
-        if (where.Faction is { Length: > 0 } faction && where.Place != EncounterPlace.Home) text.Append(", of ").Append(faction);
-        if (where.Biome is { Length: > 0 } biome) text.Append(" (").Append(biome).Append(')');
-        return text.ToString();
+            EncounterPlace.Home => p.Home,
+            EncounterPlace.Settlement => p.Settlement,
+            EncounterPlace.Site => p.Site,
+            EncounterPlace.Camp => p.Camp,
+            EncounterPlace.TemporaryMap => p.TemporaryMap,
+            EncounterPlace.Space => p.Space,
+            EncounterPlace.PocketMap => p.PocketMap,
+            EncounterPlace.Map => p.Map,
+            EncounterPlace.Caravan => p.Caravan,
+            _ => p.World,
+        };
+        if (where.Label is { Length: > 0 } label) text = TextFrame.Format(p.PlaceLabel, text, label);
+        if (where.Faction is { Length: > 0 } faction && where.Place != EncounterPlace.Home) text = TextFrame.Format(p.PlaceFaction, text, faction);
+        if (where.Biome is { Length: > 0 } biome) text = TextFrame.Format(p.PlaceBiome, text, biome);
+        return text;
     }
 
-    private string RenderHow()
+    private string RenderHow(EncounterPhrases p)
     {
-        var text = new StringBuilder();
+        string text;
         switch (How.Cause)
         {
             case EncounterCause.Start:
-                text.Append("one of the colony's founders");
-                if (How.Label is { Length: > 0 } scenario) text.Append(", scenario ").Append(scenario);
-                return text.ToString();
+                return How.Label is { Length: > 0 } scenario ? TextFrame.Format(p.FounderScenario, scenario) : p.Founder;
             case EncounterCause.Incident:
-                text.Append(How.Label ?? How.Def ?? "an incident");
-                if (How.Faction is { Length: > 0 } faction) text.Append(", by ").Append(faction);
+                text = How.Label ?? How.Def ?? p.AnIncident;
+                if (How.Faction is { Length: > 0 } faction) text = TextFrame.Format(p.IncidentBy, text, faction);
                 var raid = new[] { How.Strategy, How.Arrival }.Where(part => !string.IsNullOrEmpty(part)).ToList();
-                if (raid.Count > 0) text.Append(" (").AppendJoin(", ", raid).Append(')');
+                if (raid.Count > 0) text = TextFrame.Format(p.IncidentDetails, text, string.Join(p.ListSeparator, raid));
                 break;
             case EncounterCause.Quest:
-                text.Append("the quest ").Append(How.Label ?? How.Def ?? "");
-                if (How.Faction is { Length: > 0 } asker) text.Append(", of ").Append(asker);
+                var quest = How.Label ?? How.Def ?? "";
+                text = How.Faction is { Length: > 0 } asker ? TextFrame.Format(p.QuestOf, quest, asker) : TextFrame.Format(p.Quest, quest);
                 break;
             default:
-                text.Append("met");
+                text = p.Met;
                 break;
         }
-        text.Append(", as ").Append(PawnKind is { Length: > 0 } kind ? Article(kind) : "a stranger");
-        text.Append(PawnFaction is { Length: > 0 } own ? " of " + own : " without a faction");
-        return text.ToString();
+        var kind = PawnKind is { Length: > 0 } k ? p.Article(k) : null;
+        var own = PawnFaction is { Length: > 0 } f ? f : null;
+        return (kind, own) switch
+        {
+            ({ } named, { } of) => TextFrame.Format(p.AsKindOf, text, named, of),
+            ({ } named, null) => TextFrame.Format(p.AsKind, text, named),
+            (null, { } of) => TextFrame.Format(p.AsStrangerOf, text, of),
+            _ => TextFrame.Format(p.AsStranger, text),
+        };
     }
-
-    private static string Article(string noun) => "aeiouAEIOU".Contains(noun[0], StringComparison.Ordinal) ? "an " + noun : "a " + noun;
 
     private static string? Short(string? text) => Optional(text, EncounterLimits.MaxLabel);
 
@@ -270,4 +267,50 @@ public sealed class EncounterFrames
         depth = 0;
         lingering = null;
     }
+}
+
+// The encounter line's words in the game's language (PawnEncounter.Render): AICore fills one from its RWAI_Encounter*
+// keys and the defaults are the English ones. Line frames the place ({0}) and the how ({1}), LineWithLetter adds the
+// letter ({2}), which LetterTitled gives as its title ({0}) and text ({1}). A place word is extended by PlaceLabel
+// (the place's name, {1}), PlaceFaction (its faction, {1}) and PlaceBiome (its biome, {1}), each with the place so far
+// as {0}. The how is one of Founder, FounderScenario ({0} the scenario), an incident's label (AnIncident when it has
+// none) extended by IncidentBy ({1} its faction) and IncidentDetails ({1} a raid's strategy and arrival), Quest or
+// QuestOf ({0} the quest, {1} who asked) or Met, then one of the As frames adds who the pawn was ({0} the how so far,
+// {1} the pawn's kind with Article, {2} or {1} its faction). Article is as on DraftPhrases: the English rule, which
+// AICore turns off for a language whose frames carry their own articles.
+public sealed record EncounterPhrases
+{
+    public static EncounterPhrases English { get; } = new();
+
+    public Func<string, string> Article { get; init; } = DraftPhrases.EnglishArticle;
+
+    public string ListSeparator { get; init; } = ", ";
+    public string Line { get; init; } = "where: {0}; how: {1}";
+    public string LineWithLetter { get; init; } = "where: {0}; how: {1}; letter: {2}";
+    public string LetterTitled { get; init; } = "{0}: {1}";
+    public string Home { get; init; } = "the colony's home";
+    public string Settlement { get; init; } = "a settlement";
+    public string Site { get; init; } = "a site";
+    public string Camp { get; init; } = "a camp";
+    public string TemporaryMap { get; init; } = "a stop on the road, where the colony's caravan was met";
+    public string Space { get; init; } = "an orbital map";
+    public string PocketMap { get; init; } = "a pocket map";
+    public string Map { get; init; } = "a map";
+    public string Caravan { get; init; } = "a caravan on the road";
+    public string World { get; init; } = "away from any map";
+    public string PlaceLabel { get; init; } = "{0}, {1}";
+    public string PlaceFaction { get; init; } = "{0}, of {1}";
+    public string PlaceBiome { get; init; } = "{0} ({1})";
+    public string Founder { get; init; } = "one of the colony's founders";
+    public string FounderScenario { get; init; } = "one of the colony's founders, scenario {0}";
+    public string AnIncident { get; init; } = "an incident";
+    public string IncidentBy { get; init; } = "{0}, by {1}";
+    public string IncidentDetails { get; init; } = "{0} ({1})";
+    public string Quest { get; init; } = "the quest {0}";
+    public string QuestOf { get; init; } = "the quest {0}, of {1}";
+    public string Met { get; init; } = "met";
+    public string AsKindOf { get; init; } = "{0}, as {1} of {2}";
+    public string AsKind { get; init; } = "{0}, as {1} without a faction";
+    public string AsStrangerOf { get; init; } = "{0}, as a stranger of {1}";
+    public string AsStranger { get; init; } = "{0}, as a stranger without a faction";
 }

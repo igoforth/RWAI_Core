@@ -37,7 +37,7 @@ public class JobClientTests
         public int Disconnects { get; private set; }
         public bool IsConnected { get; private set; }
         public Func<JobRequest, JobResponse> Reply { get; set; } =
-            r => new JobResponse(r.JobId, TimeSpan.Zero, r.Language, new JobResult.ArtDescription(((Job.ArtDescription)r.Job).ThingHash, ((Job.ArtDescription)r.Job).XmlDef, "Named", "Story"));
+            r => new JobResponse(r.JobId, TimeSpan.Zero, r.Language, new JobResult.ArtDescription(((Job.ArtDescription)r.Job).ThingHash, "Named", "Story"));
 
         public Task ConnectAsync(CancellationToken token) { Connects++; IsConnected = true; return Task.CompletedTask; }
         public Task DisconnectAsync() { Disconnects++; IsConnected = false; return Task.CompletedTask; }
@@ -45,7 +45,7 @@ public class JobClientTests
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 
-    private static Job ArtJob(int hash = 7) => new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain");
+    private static Job ArtJob(int hash = 7) => new Job.ArtDescription(hash, TestArt.Piece, "Untitled", "Plain");
 
     [Fact]
     public async Task Jobs_queue_until_a_transport_is_connected()
@@ -101,7 +101,7 @@ public class JobClientTests
                 SendStarted.TrySetResult();
                 await Task.Delay(Timeout.InfiniteTimeSpan, token);
             }
-            return new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(1, "<xml/>", "Named", "Story"));
+            return new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(1, "Named", "Story"));
         }
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
@@ -319,7 +319,7 @@ public class JobClientConcurrencyTests
             try
             {
                 if (!await release.Task.WaitAsync(token)) throw new IOException("connection lost");
-                return new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(art.ThingHash, "", "t", "d"));
+                return new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(art.ThingHash, "t", "d"));
             }
             finally
             {
@@ -328,7 +328,7 @@ public class JobClientConcurrencyTests
         }
     }
 
-    private static Job ArtJob(int hash) => new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain");
+    private static Job ArtJob(int hash) => new Job.ArtDescription(hash, TestArt.Piece, "Untitled", "Plain");
 
     [Fact]
     public async Task No_more_jobs_fly_than_the_server_answers_at_once()
@@ -426,12 +426,12 @@ public class JobClientDeliveryTests
             Sends++;
             var art = (Job.ArtDescription)request.Job;
             if (art.ThingHash == 1) throw new IOException("lost");
-            return Task.FromResult(new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(art.ThingHash, "", "t", "d")));
+            return Task.FromResult(new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.ArtDescription(art.ThingHash, "t", "d")));
         }
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
     }
 
-    private static Job ArtJob(int hash) => new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain");
+    private static Job ArtJob(int hash) => new Job.ArtDescription(hash, TestArt.Piece, "Untitled", "Plain");
 
     [Fact]
     public async Task A_failed_send_on_a_live_connection_drops_that_job_and_continues()

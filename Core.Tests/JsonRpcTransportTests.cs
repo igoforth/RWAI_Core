@@ -9,7 +9,7 @@ public class JsonRpcTransportTests
         RequestTimeout: TimeSpan.FromSeconds(5));
 
     private static JobRequest ArtJob(int hash = 7) =>
-        new(3, DateTime.UtcNow, SupportedLanguage.German, new Job.ArtDescription(hash, "<xml/>", "Untitled", "Plain"));
+        new(3, DateTime.UtcNow, SupportedLanguage.German, new Job.ArtDescription(hash, TestArt.Piece, "Untitled", "Plain"));
 
     [Fact]
     public async Task Connect_shakes_hands_and_reports_the_server()
@@ -31,7 +31,7 @@ public class JsonRpcTransportTests
     public async Task The_job_concurrency_comes_from_hello_and_is_one_without_it()
     {
         await using var server = FakeRpcServer.Start(r => r.Method == "hello"
-            ? Task.FromResult(FakeRpcServer.Json(new { protocol_version = 1, server_version = "9.9.9", ready = true, model = "", model_size = (string?)null, provider = "claude_cli", max_concurrent_jobs = 2 }))
+            ? Task.FromResult(FakeRpcServer.Json(new { protocol_version = 1, server_version = "9.9.9", ready = true, model = "", provider = "claude_cli", max_concurrent_jobs = 2 }))
             : FakeRpcServer.Standard(r));
         await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
         Assert.Equal(1, transport.MaxConcurrentJobs);
@@ -67,7 +67,7 @@ public class JsonRpcTransportTests
     [Fact]
     public async Task Connect_fails_on_protocol_mismatch_and_leaves_nothing_open()
     {
-        await using var server = FakeRpcServer.Start(_ => Task.FromResult(FakeRpcServer.Json(new { protocol_version = 2, server_version = "x", ready = true, model = "", model_size = (string?)null })));
+        await using var server = FakeRpcServer.Start(_ => Task.FromResult(FakeRpcServer.Json(new { protocol_version = 2, server_version = "x", ready = true, model = "" })));
         await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
 
         var ex = await Assert.ThrowsAsync<JsonRpcException>(() => transport.ConnectAsync(CancellationToken.None));
@@ -93,6 +93,8 @@ public class JsonRpcTransportTests
         Assert.Equal("Story in language 10", art.Description);
         var wire = Assert.Single(server.Requests, r => r.Method == "art_description").Params!.Value;
         Assert.Equal("Untitled", wire.GetProperty("title").GetString());
+        Assert.Equal("Ana getting hypothermia", wire.GetProperty("piece").GetProperty("tale").GetProperty("what").GetString());
+        Assert.False(wire.TryGetProperty("xml_def", out _));
     }
 
     private static Task<string> ProfileServer(FakeRpcServer.Received request) => request.Method switch
@@ -101,6 +103,7 @@ public class JsonRpcTransportTests
         "split_origin" => Task.FromResult(FakeRpcServer.Json(new { childhood = "Ana was raised by wolves.", adulthood = (string?)null })),
         "write_persona" => Task.FromResult(FakeRpcServer.Json(new { temperament = "calm", speech = "terse", outlook = "wary", wants = "a home", fears = "fire", habit = "whittles" })),
         "write_saga" => Task.FromResult(FakeRpcServer.Json(new { text = "She held the gate.", retire = 2 })),
+        "translate_texts" => Task.FromResult(FakeRpcServer.Json(new { texts = new[] { new { key = "origin", text = "Ana在芦苇丛中长大。" }, new { key = "speech", text = "简洁" } } })),
         _ => FakeRpcServer.Standard(request),
     };
 
@@ -163,6 +166,39 @@ public class JsonRpcTransportTests
         Assert.Equal("Came in winter.", wire.GetProperty("entries")[0].GetProperty("text").GetString());
         Assert.False(wire.GetProperty("entries")[0].TryGetProperty("event_seq", out _));
         Assert.Equal(6, wire.GetProperty("max_entries").GetInt32());
+    }
+
+    [Fact]
+    public async Task A_translation_travels_in_the_wire_contract()
+    {
+        await using var server = FakeRpcServer.Start(ProfileServer);
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+
+        var job = new Job.Translation(7, "Ana",
+        [
+            new Profiles.TranslationText("origin", "⟦pawn:7|Ana⟧ grew up among the reeds.", Profiles.TranslationKind.Origin, SupportedLanguage.English),
+            new Profiles.TranslationText("speech", "terse", Profiles.TranslationKind.PersonaWord, null),
+        ], new Dictionary<string, string>(StringComparer.Ordinal) { ["pawn:7"] = "Anabel" });
+        var response = await transport.SendAsync(new JobRequest(9, DateTime.UtcNow, SupportedLanguage.ChineseSimplified, job), CancellationToken.None);
+
+        var translated = Assert.IsType<JobResult.Translation>(response.Result);
+        Assert.Equal(7, translated.Pawn);
+        Assert.Equal("Ana在芦苇丛中长大。", translated.Texts["origin"]);
+        Assert.Equal("简洁", translated.Texts["speech"]);
+        var wire = Assert.Single(server.Requests, r => r.Method == "translate_texts").Params!.Value;
+        Assert.Equal("Ana", wire.GetProperty("name").GetString());
+        Assert.Equal((int)SupportedLanguage.ChineseSimplified, wire.GetProperty("language").GetInt32());
+        Assert.Equal("Anabel", wire.GetProperty("names").GetProperty("pawn:7").GetString());
+        var first = wire.GetProperty("texts")[0];
+        Assert.Equal("origin", first.GetProperty("key").GetString());
+        Assert.Equal("origin", first.GetProperty("kind").GetString());
+        Assert.Equal("⟦pawn:7|Ana⟧ grew up among the reeds.", first.GetProperty("text").GetString());
+        Assert.Equal((int)SupportedLanguage.English, first.GetProperty("source").GetInt32());
+        var second = wire.GetProperty("texts")[1];
+        Assert.Equal("persona_word", second.GetProperty("kind").GetString());
+        Assert.False(second.TryGetProperty("source", out _));
+        Assert.False(wire.TryGetProperty("pawn", out _));
     }
 
     [Fact]

@@ -508,10 +508,8 @@ public class SituationTextTests
         MentalState: null,
         new MoodFacts(0.3f, 0.35f, 0.2f, 0.05f),
         ["grieving Dorn", "slept in the cold", "ate without a table"],
-        Hungry: true,
-        Tired: false,
-        InPain: true,
-        ["Ada's arm is still bandaged from the raid"],
+        ["hungry", "in pain"],
+        ["Bandaged cut (left arm)"],
         [new StanceFacts("Bo", 34, "lover", 1.2f, "kind words", 1)]);
 
     [Fact]
@@ -527,7 +525,7 @@ public class SituationTextTests
     public void A_speakers_situation_reads_activity_mood_needs_health_and_stances()
     {
         Assert.Equal(
-            "Ada is eating simple meal. Ada is on edge: grieving Dorn, slept in the cold. Hungry, in pain. Ada's arm is still bandaged from the raid.\n" +
+            "Ada is eating simple meal. Ada is on edge: grieving Dorn, slept in the cold. Hungry, in pain. Ada has bandaged cut (left arm).\n" +
             "Ada about Bo: friend (opinion 34), lover; gets on easily; fond memory: kind words.",
             SituationText.Speaker(Ada));
     }
@@ -535,7 +533,7 @@ public class SituationTextTests
     [Fact]
     public void A_mental_state_or_the_draft_stands_in_for_the_activity()
     {
-        var broken = Ada with { MentalState = "sad wander", Mood = null, Thoughts = [], Hungry = false, InPain = false, Health = [], Stances = [] };
+        var broken = Ada with { MentalState = "sad wander", Mood = null, Thoughts = [], Needs = [], Health = [], Stances = [] };
         Assert.Equal("Ada is in a sad wander.", SituationText.Speaker(broken));
         Assert.Equal("Ada is drafted.", SituationText.Speaker(broken with { MentalState = null, Drafted = true }));
     }
@@ -573,13 +571,102 @@ public class SituationTextTests
     [Fact]
     public void Each_part_is_held_to_its_budget()
     {
-        var crowded = Ada with { Health = [.. Enumerable.Repeat("A long line about an old injury that still aches in the cold", 30)] };
+        var crowded = Ada with { Stances = [.. Enumerable.Repeat(new StanceFacts("Bo", 34, "lover", 1.2f, "a long memory of an old quarrel that still aches in the cold", 1), 30)] };
         Assert.True(SituationText.Speaker(crowded).Length <= SituationText.SpeakerChars);
 
         var events = SituationText.Events(Enumerable.Repeat("Yesterday Ada and Bo fought off the raid together", 10));
         Assert.Equal(SituationText.MaxSharedEvents, events.Split('\n').Length);
         Assert.StartsWith("- Yesterday Ada and Bo fought off the raid together.", events, StringComparison.Ordinal);
         Assert.Equal("", SituationText.Events([]));
+    }
+}
+
+// The situation block in another language: the frames and words come from the phrase table the mod fills from its
+// keyed strings, and a frame whose placeholders do not match the English one is not trusted.
+public class SituationPhrasesTests
+{
+    private static readonly SituationPhrases Chinese = new()
+    {
+        LowerLabels = false,
+        Evening = "傍晚",
+        WhenSeasonWeather = "{1}的{0}，{2}。",
+        RoomOf = "{1}的{0}。",
+        Doing = "{0}正在{1}。",
+        MoodThoughts = "{0}{1}：{2}。",
+        MoodOnEdge = "心神不宁",
+        Conditions = "{0}有{1}。",
+        Stance = "{0}对{1}：{2}（好感{3}）",
+        OpinionFriend = "朋友",
+        GetsOn = "相处融洽",
+        FondMemory = "美好回忆：{0}",
+        ListSeparator = "，",
+        ClauseSeparator = "；",
+        FullStop = "。",
+    };
+
+    [Fact]
+    public void English_is_the_default_table()
+    {
+        var scene = new SceneFacts(19, "rain", "spring", "dining room", Outdoors: false, "Blue Ocean");
+        Assert.Equal(SituationText.Scene(scene), SituationText.Scene(scene, SituationPhrases.English));
+        Assert.Equal("Evening in spring, rain. The dining room of Blue Ocean.", SituationText.Scene(scene));
+    }
+
+    [Fact]
+    public void A_substituted_table_writes_the_whole_block_in_its_language()
+    {
+        Assert.Equal("春季的傍晚，雨。蓝海的餐厅。", SituationText.Scene(new SceneFacts(19, "雨", "春季", "餐厅", Outdoors: false, "蓝海"), Chinese));
+        var ada = new SpeakerFacts("艾达", "吃简单的饭。", Drafted: false, MentalState: null, new MoodFacts(0.3f, 0.35f, 0.2f, 0.05f),
+            ["悲伤", "睡在寒冷中"], ["饥饿", "中等疼痛"], ["割伤（左臂）"], [new StanceFacts("博", 34, "恋人", 1.2f, "亲切的话", 1)]);
+        Assert.Equal(
+            "艾达正在吃简单的饭。艾达心神不宁：悲伤，睡在寒冷中。饥饿，中等疼痛。艾达有割伤（左臂）。\n" +
+            "艾达对博：朋友（好感34），恋人；相处融洽；美好回忆：亲切的话。",
+            SituationText.Speaker(ada, Chinese));
+    }
+
+    [Theory]
+    [InlineData("{0}正在{1}。", "{0}正在{1}。")]
+    [InlineData("{1}，{0}在做。", "{1}，{0}在做。")]
+    [InlineData("{0}正在。", "{0} is {1}.")]
+    [InlineData("{0}正在{1}{2}。", "{0} is {1}.")]
+    [InlineData("{0正在{1}。", "{0} is {1}.")]
+    [InlineData("", "{0} is {1}.")]
+    [InlineData(null, "{0} is {1}.")]
+    public void A_translated_frame_is_kept_only_with_the_english_placeholders(string? translated, string expected) =>
+        Assert.Equal(expected, TextFrame.Checked("{0} is {1}.", translated));
+
+    [Theory]
+    [InlineData(",", ", ")]
+    [InlineData("，", "，")]
+    [InlineData("、", "、")]
+    [InlineData(" ; ", "; ")]
+    [InlineData(null, ", ")]
+    public void A_translated_mark_becomes_a_separator_with_a_space_only_after_a_half_width_mark(string? translated, string expected) =>
+        Assert.Equal(expected, TextFrame.Separator(",", translated));
+
+    [Fact]
+    public void The_card_takes_its_labels_from_the_table()
+    {
+        var labels = new PawnCardLabels
+        {
+            Temperament = "性情{0}", Speech = "说话{0}", Outlook = "看待未来{0}", Persona = "{0}：{1}。", Wants = "渴望：{0}。",
+            Fears = "害怕：{0}。", Habit = "习惯：{0}。", Origin = "出身：{0}", Saga = "传奇：", Memory = "记忆：{0}", ListSeparator = "，", FullStop = "。",
+        };
+        var card = PawnCard.Render("切达", new Persona("温和", "朴实", "乐观", "自己的厨房", "溺水", "做饭时哼歌"),
+            new PawnOrigin("切达从小拾荒。", null, null), new PawnSaga([new SagaEntry(1, "他守住了大门。")]), "切达记得那次袭击。", labels: labels);
+        Assert.Equal("切达：性情温和，说话朴实，看待未来乐观。渴望：自己的厨房。害怕：溺水。习惯：做饭时哼歌。\n出身：切达从小拾荒。\n传奇：\n- 他守住了大门。\n记忆：切达记得那次袭击。\n", card);
+    }
+
+    [Fact]
+    public void Unspaced_text_is_measured_by_its_tokens_and_held_to_the_same_budget()
+    {
+        Assert.Equal(10, SituationText.Measure("Ada is ok."));
+        Assert.Equal(5, SituationText.Measure("艾达好"[..2]));
+        var crowded = new SpeakerFacts("艾达", null, Drafted: false, MentalState: null, Mood: null, [], [], [],
+            [.. Enumerable.Repeat(new StanceFacts("博", 34, "恋人", 1.2f, "一段关于一场旧争吵的漫长回忆，在寒冷中仍然隐隐作痛", 1), 30)]);
+        var text = SituationText.Speaker(crowded, Chinese);
+        Assert.True(SituationText.Measure(text) <= SituationText.SpeakerChars);
+        Assert.True(text.Length < SituationText.SpeakerChars / 2);
     }
 }
 
