@@ -160,6 +160,8 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             {
                 Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
                 Job.BookDescription book => await SendAsync(connection, book, request.Language, token).ConfigureAwait(false),
+                Job.Epitaph epitaph => await SendAsync(connection, epitaph, request.Language, token).ConfigureAwait(false),
+                Job.RelicLegend legend => await SendAsync(connection, legend, request.Language, token).ConfigureAwait(false),
                 Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
                 Job.Origin origin => await SendAsync(connection, origin, request.Language, token).ConfigureAwait(false),
                 Job.OriginSplit split => await SendAsync(connection, split, request.Language, token).ConfigureAwait(false),
@@ -197,6 +199,31 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             RpcJsonContext.Default.BookDescriptionWireResult,
             token).ConfigureAwait(false);
         return new JobResult.BookDescription(wire.ThingHash, wire.Title, wire.Description);
+    }
+
+    private static async Task<JobResult.Epitaph> SendAsync(JsonRpcConnection connection, Job.Epitaph job, SupportedLanguage language, CancellationToken token)
+    {
+        using var chain = job.LedgerPath is not null && job.Chain is { } timeline ? JsonDocument.Parse(timeline.Json) : null;
+        var facts = job.Facts;
+        var wire = await connection.InvokeAsync(
+            "write_epitaph",
+            new EpitaphParams(job.Pawn, facts.Name, facts.Gender, facts.Age, facts.Card, facts.Died, facts.RestingPlace,
+                chain is null ? null : job.LedgerPath, chain?.RootElement.Clone(), language, job.Names),
+            RpcJsonContext.Default.EpitaphParams,
+            RpcJsonContext.Default.EpitaphWireResult,
+            token).ConfigureAwait(false);
+        return new JobResult.Epitaph(wire.Pawn, wire.Text ?? "");
+    }
+
+    private static async Task<JobResult.RelicLegend> SendAsync(JsonRpcConnection connection, Job.RelicLegend job, SupportedLanguage language, CancellationToken token)
+    {
+        var wire = await connection.InvokeAsync(
+            "write_relic_legend",
+            new RelicLegendParams(job.Precept, job.Relic, job.Ideo, language),
+            RpcJsonContext.Default.RelicLegendParams,
+            RpcJsonContext.Default.RelicLegendWireResult,
+            token).ConfigureAwait(false);
+        return new JobResult.RelicLegend(wire.Precept, wire.Text ?? "");
     }
 
     private static async Task<JobResult.Consolidation> SendAsync(JsonRpcConnection connection, Job.Consolidation job, SupportedLanguage language, CancellationToken token)

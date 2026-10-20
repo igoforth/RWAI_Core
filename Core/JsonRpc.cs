@@ -415,6 +415,26 @@ public sealed record BookDescriptionParams(int ThingHash, string Title, string D
 
 public sealed record BookDescriptionWireResult(int ThingHash, string Title, string Description);
 
+// write_epitaph: LedgerPath and Chain travel together or not at all (no ledger: no death line).
+public sealed record EpitaphParams(
+    int Pawn,
+    string Name,
+    string? Gender,
+    int? Age,
+    string? Card,
+    string? Died,
+    string RestingPlace,
+    string? LedgerPath,
+    JsonElement? Chain,
+    SupportedLanguage Language,
+    IReadOnlyDictionary<string, string>? Names = null);
+
+public sealed record EpitaphWireResult(int Pawn, string Text);
+
+public sealed record RelicLegendParams(int Precept, RelicFacts Relic, IdeoFacts Ideo, SupportedLanguage Language);
+
+public sealed record RelicLegendWireResult(int Precept, string Text);
+
 // Chain is the JSON array [[timeline_id, up_to_seq], ...] that TimelineChain.Json holds, passed through as is. Names
 // maps each placeholder key the rows the server reads may hold to its current name (NameTokens); a key it lacks is
 // rendered with the name the placeholder stored.
@@ -497,6 +517,10 @@ public sealed record TranslateTextsResult(IReadOnlyList<TranslatedTextWire> Text
 [JsonSerializable(typeof(ArtDescriptionWireResult))]
 [JsonSerializable(typeof(BookDescriptionParams))]
 [JsonSerializable(typeof(BookDescriptionWireResult))]
+[JsonSerializable(typeof(EpitaphParams))]
+[JsonSerializable(typeof(EpitaphWireResult))]
+[JsonSerializable(typeof(RelicLegendParams))]
+[JsonSerializable(typeof(RelicLegendWireResult))]
 [JsonSerializable(typeof(ConsolidateParams))]
 [JsonSerializable(typeof(ConsolidateWireResult))]
 [JsonSerializable(typeof(WriteOriginParams))]

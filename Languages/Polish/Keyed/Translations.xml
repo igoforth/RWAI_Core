@@ -106,12 +106,14 @@
 Co opuszcza Twój komputer:
 - Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna; w przypadku sarkofagu także imię osoby, która w nim spoczywa, i data jej śmierci, wraz z jej historią, jeśli kolonia ją zna.
 - Teksty książek: rodzaj książki, jej jakość, własny tytuł i opis z gry oraz to, czego uczy lub co powoduje jej lektura.
+- Epitafia: gdy ktoś, kogo kolonia znała, zostaje złożony w grobie, jego imię, płeć, wiek, data śmierci i historia oraz to, jak zginął według zapisów kolonii.
+- Legendy relikwii: nazwa, rodzaj i materiał relikwii oraz nazwa, kultura, memy, bóstwa i opis jej ideologii.
 - Wspomnienia kolonisów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); a także ich wcześniejsze wspomnienia.
 - Opowieści o ludziach: imię osoby, wiek, płeć, cechy, umiejętności, przekonania oraz życiorysy z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z towarzyszącymi mu okolicznościami oraz dotychczas spisaną historią.
 
 Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, rejestr wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów ani cokolwiek z innych modów.
 
-Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dana osoba zwróci uwagę kolonii, a dzieła sztuki i książki są opisywane po ich otwarciu, więc RimWorldAI wysyła zapytania samoczynnie podczas gry; przycisk Kontynuuj na to zezwala.
+Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dana osoba zwróci uwagę kolonii, dzieła sztuki i książki są opisywane po ich otwarciu, epitafia są pisane, gdy ktoś zostaje pochowany, a legendy relikwii, gdy oglądasz relikwię, więc RimWorldAI wysyła zapytania samoczynnie podczas gry; przycisk Kontynuuj na to zezwala.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Zastosowanie mają takie warunki, jakie obowiązują na serwerze, na który wskazuje mod. Jeśli jest to program na tym komputerze, nic nie wychodzi poza ten program; jeśli jest to Twój serwer w innej lokalizacji, żądania przesyłane są tam przez Twoją sieć.</RWAI_ProviderTermsCustom>
@@ -136,12 +138,14 @@ Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dan
 Co opuszcza Twój komputer:
 - Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna; w przypadku sarkofagu także imię osoby, która w nim spoczywa, i data jej śmierci, wraz z jej historią, jeśli kolonia ją zna.
 - Teksty książek: rodzaj książki, jej jakość, własny tytuł i opis z gry oraz to, czego uczy lub co powoduje jej lektura.
+- Epitafia: gdy ktoś, kogo kolonia znała, zostaje złożony w grobie, jego imię, płeć, wiek, data śmierci i historia oraz to, jak zginął według zapisów kolonii.
+- Legendy relikwii: nazwa, rodzaj i materiał relikwii oraz nazwa, kultura, memy, bóstwa i opis jej ideologii.
 - Wspomnienia kolonistów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); oraz ich wcześniejsze wspomnienia.
 - Historie postaci: imię postaci, wiek, płeć, cechy, umiejętności, przekonania oraz tło fabularne z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z otaczającymi je okolicznościami i dotychczas napisaną historią.
 
 Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, zapis wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów, tożsamość Twojego konta oraz cokolwiek z innych modów.
 
-Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy postaci zwracają na siebie uwagę kolonii, a dzieła sztuki i książki są opisywane, gdy je otwierasz, więc RimWorldAI wysyła zapytania samoczynnie podczas gry, bez wyświetlania monitu za każdym razem; kliknięcie „Kontynuuj” wyraża na to zgodę.
+Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy postaci zwracają na siebie uwagę kolonii, dzieła sztuki i książki są opisywane, gdy je otwierasz, epitafia są pisane, gdy ktoś zostaje pochowany, a legendy relikwii, gdy oglądasz relikwię, więc RimWorldAI wysyła zapytania samoczynnie podczas gry, bez wyświetlania monitu za każdym razem; kliknięcie „Kontynuuj” wyraża na to zgodę.
 
 {1}
 

@@ -65,6 +65,15 @@ public abstract record Job
     // holds what reading it does. The answer is a new title and cover text.
     public sealed record BookDescription(int ThingHash, BookFacts Book, string Title, string Description) : Job;
 
+    // Write the one line carved on the grave of the one who lies in it (Facts). The server reads how they died from the
+    // ledger (the pawn's latest Death event along Chain) when LedgerPath is given; Names maps the placeholder keys of
+    // what it reads to their current names. Pawn is the dead pawn's thingIDNumber, echoed back.
+    public sealed record Epitaph(int Pawn, EpitaphFacts Facts, string? LedgerPath = null, Ledger.TimelineChain? Chain = null, IReadOnlyDictionary<string, string>? Names = null) : Job;
+
+    // Tell the legend of a relic as the faithful of its ideoligion tell it. Precept is the relic precept's ID, echoed
+    // back.
+    public sealed record RelicLegend(int Precept, RelicFacts Relic, IdeoFacts Ideo) : Job;
+
     // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
     // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:
     // the window is the pawn's events with SinceSeq < seq <= ThroughSeq, at most MaxEvents of them, most severe first
@@ -144,6 +153,11 @@ public abstract record JobResult
     public sealed record ArtDescription(int ThingHash, string Title, string Description) : JobResult;
 
     public sealed record BookDescription(int ThingHash, string Title, string Description) : JobResult;
+
+    // The epitaph's one line, names written out.
+    public sealed record Epitaph(int Pawn, string Text) : JobResult;
+
+    public sealed record RelicLegend(int Precept, string Text) : JobResult;
 
     // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
     public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;

@@ -70,6 +70,13 @@ public class AICoreSettingsTests
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.BooksVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.BuriedVersion));
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.EpitaphsVersion));
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.RelicsVersion));
         Assert.False(ProviderNotice.Needed(settings));
+
+        // epitaphs and relic legends only from version 5
+        settings.AcceptedProviderNotice = ProviderNotice.BooksVersion;
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.EpitaphsVersion));
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.RelicsVersion));
     }
 }

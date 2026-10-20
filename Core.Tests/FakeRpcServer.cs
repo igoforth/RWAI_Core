@@ -96,6 +96,16 @@ internal sealed class FakeRpcServer : IAsyncDisposable
             title = "Named",
             description = "Story in language " + request.Params.Value.GetProperty("language").GetInt32(),
         }),
+        "write_epitaph" => Json(new
+        {
+            pawn = request.Params!.Value.GetProperty("pawn").GetInt32(),
+            text = "Here rests " + request.Params.Value.GetProperty("name").GetString(),
+        }),
+        "write_relic_legend" => Json(new
+        {
+            precept = request.Params!.Value.GetProperty("precept").GetInt32(),
+            text = "Legend in language " + request.Params.Value.GetProperty("language").GetInt32(),
+        }),
         "describe_book" => Json(new
         {
             thing_hash = request.Params!.Value.GetProperty("thing_hash").GetInt32(),

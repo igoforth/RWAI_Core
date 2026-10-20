@@ -174,5 +174,12 @@ public class JobMonitorTests
         Assert.Equal("Bound", JobSummary.Result(new JobResult.BookDescription(3, "Bound", "Blurb.")));
         var plate = new Job.ArtDescription(4, TestArt.Piece with { Deceased = new ArtDeceased("Ana Reed", null, null) }, "Plate", "Plain");
         Assert.Equal("Plate (Ana Reed)", JobSummary.Subject(plate));
+        var epitaph = new Job.Epitaph(7, new EpitaphFacts("Ana Reed", null, null, null, null, "grave"));
+        Assert.Equal("Epitaph", JobSummary.Kind(epitaph));
+        Assert.Equal("Ana Reed (7)", JobSummary.Subject(epitaph));
+        var relic = new Job.RelicLegend(12, new RelicFacts("Thorn", "dagger", null), new IdeoFacts("Ashvale", null, [], [], null));
+        Assert.Equal("Relic legend", JobSummary.Kind(relic));
+        Assert.Equal("Thorn, Ashvale", JobSummary.Subject(relic));
+        Assert.Equal("Here rests Ana.", JobSummary.Result(new JobResult.Epitaph(7, "Here rests Ana.")));
     }
 }

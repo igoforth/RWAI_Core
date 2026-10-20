@@ -79,6 +79,7 @@
     <ItemGroup>
         <Compile Include="ArtPiece.cs" />
         <Compile Include="BookFacts.cs" />
+        <Compile Include="LegendFacts.cs" />
         <Compile Include="Conversations\ConversationBudget.cs" />
         <Compile Include="Conversations\ConversationJob.cs" />
         <Compile Include="Conversations\ConversationRules.cs" />

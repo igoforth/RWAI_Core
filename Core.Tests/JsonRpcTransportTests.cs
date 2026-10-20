@@ -166,6 +166,56 @@ public class JsonRpcTransportTests
         Assert.False(facts.TryGetProperty("joy", out _));
     }
 
+    [Fact]
+    public async Task An_epitaph_job_sends_the_dead_and_where_to_read_the_death()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+        var facts = new EpitaphFacts("Ana Reed", "female", 34, "Ana Reed. Wants: a quiet workshop.", "5th of Aprimay, 5501", "sarcophagus");
+
+        var response = await transport.SendAsync(
+            new JobRequest(7, DateTime.UtcNow, SupportedLanguage.English, new Job.Epitaph(7, facts, "/tmp/w.db", Ledger.TimelineChain.Only("t1"))),
+            CancellationToken.None);
+        _ = await transport.SendAsync(new JobRequest(8, DateTime.UtcNow, SupportedLanguage.English, new Job.Epitaph(8, facts with { Card = null, Age = null })), CancellationToken.None);
+
+        var epitaph = Assert.IsType<JobResult.Epitaph>(response.Result);
+        Assert.Equal(7, epitaph.Pawn);
+        Assert.Equal("Here rests Ana Reed", epitaph.Text);
+        var sent = server.Requests.Where(r => r.Method == "write_epitaph").Select(r => r.Params!.Value).ToList();
+        Assert.Equal("sarcophagus", sent[0].GetProperty("resting_place").GetString());
+        Assert.Equal(34, sent[0].GetProperty("age").GetInt32());
+        Assert.Equal("/tmp/w.db", sent[0].GetProperty("ledger_path").GetString());
+        Assert.Equal("t1", sent[0].GetProperty("chain")[0][0].GetString());
+        // no ledger: neither path nor chain, and a missing fact is left out
+        Assert.False(sent[1].TryGetProperty("ledger_path", out _));
+        Assert.False(sent[1].TryGetProperty("chain", out _));
+        Assert.False(sent[1].TryGetProperty("card", out _));
+    }
+
+    [Fact]
+    public async Task A_relic_legend_job_sends_the_relic_and_its_faith()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+        var ideo = new IdeoFacts("Ashvale", "Corunan", ["Flame keepers", "Ritualist"], [new DeityFacts("Oru", "god of hearths", "male")], "We keep the flame.");
+
+        var response = await transport.SendAsync(
+            new JobRequest(9, DateTime.UtcNow, SupportedLanguage.Korean, new Job.RelicLegend(12, new RelicFacts("Thorn of Ashvale", "dagger", null), ideo)),
+            CancellationToken.None);
+
+        var legend = Assert.IsType<JobResult.RelicLegend>(response.Result);
+        Assert.Equal(12, legend.Precept);
+        Assert.Equal("Legend in language 14", legend.Text);
+        var wire = Assert.Single(server.Requests, r => r.Method == "write_relic_legend").Params!.Value;
+        Assert.Equal("dagger", wire.GetProperty("relic").GetProperty("kind").GetString());
+        Assert.False(wire.GetProperty("relic").TryGetProperty("material", out _));
+        Assert.Equal("Ritualist", wire.GetProperty("ideo").GetProperty("memes")[1].GetString());
+        Assert.Equal("god of hearths", wire.GetProperty("ideo").GetProperty("deities")[0].GetProperty("type").GetString());
+        Assert.Equal("We keep the flame.", wire.GetProperty("ideo").GetProperty("description").GetString());
+    }
+
     private static Task<string> ProfileServer(FakeRpcServer.Received request) => request.Method switch
     {
         "write_origin" => Task.FromResult(FakeRpcServer.Json(new { text = "Ana was raised by wolves." })),

@@ -106,12 +106,14 @@
 Mitä tietokoneeltasi lähtee:
 - Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen; sarkofagista myös siinä lepäävän nimi ja kuolinpäivä sekä tämän tarina, kun siirtokunta tuntee sen.
 - Kirjojen tekstit: kirjan tyyppi, sen laatu, pelin oma nimi ja kuvaus sille sekä se, mitä sen lukeminen opettaa tai saa aikaan.
+- Hautakirjoitukset: kun joku, jonka siirtokunta tunsi, lasketaan hautaan, hänen nimensä, sukupuolensa, ikänsä, kuolinpäivänsä ja tarinansa sekä se, miten hän kuoli siirtokunnan kirjausten mukaan.
+- Pyhäinjäännösten legendat: pyhäinjäännöksen nimi, tyyppi ja materiaali sekä sen ideologian nimi, kulttuuri, meemit, jumaluudet ja kuvaus.
 - Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermoromahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset, mukaan lukien muiden mukana olleiden siirtolaisten nimet); sekä heidän aiemmat muistonsa.
 - Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot tarinaa varten siitä, mistä he tulevat ja miten he toimivat; ja suuronnettomuuden tai -teon kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tilanteineen sekä tähän asti kirjoitettu tarina.
 
 Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden ID:t ja mikään muista moduuleista peräisin oleva.
 
-Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa siirtokunnan huomion kohteeksi ja taidetta ja kirjoja kuvaillaan niitä avattaessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelaamisen aikana; Jatka-painike sallii tämän.
+Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa siirtokunnan huomion kohteeksi taidetta ja kirjoja kuvaillaan niitä avattaessa, hautakirjoituksia kirjoitetaan, kun joku haudataan, ja pyhäinjäännösten legendoja, kun katsot pyhäinjäännöstä, joten RimWorldAI lähettää pyyntöjä itsekseen pelaamisen aikana; Jatka-painike sallii tämän.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Sovellettavat ehdot ovat sen palvelimen ehtoja, johon osoitat modin. Jos kyseessä on tällä tietokoneella oleva ohjelma, mitään ei mene kyseistä ohjelmaa pidemmälle; jos se on jossain muualla sijaitseva koneesi, pyynnöt kulkevat sinne verkkoosi kautta.</RWAI_ProviderTermsCustom>
@@ -136,12 +138,14 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
 Mitä tietokoneeltasi lähtee:
 - Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen; sarkofagista myös siinä lepäävän nimi ja kuolinpäivä sekä tämän tarina, kun siirtokunta tuntee sen.
 - Kirjojen tekstit: kirjan tyyppi, sen laatu, pelin oma nimi ja kuvaus sille sekä se, mitä sen lukeminen opettaa tai saa aikaan.
+- Hautakirjoitukset: kun joku, jonka siirtokunta tunsi, lasketaan hautaan, hänen nimensä, sukupuolensa, ikänsä, kuolinpäivänsä ja tarinansa sekä se, miten hän kuoli siirtokunnan kirjausten mukaan.
+- Pyhäinjäännösten legendat: pyhäinjäännöksen nimi, tyyppi ja materiaali sekä sen ideologian nimi, kulttuuri, meemit, jumaluudet ja kuvaus.
 - Siirtolaisen muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden niihin liittyvien siirtolaisten nimet); ja heidän aiemmat muistonsa.
 - Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot (tarinaan siitä, mistä he ovat kotoisin ja miten he käyttäytyvät); sekä suuren teon tai menetyksen kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tapahtumineen sekä siihen asti kirjoitettu tarina.
 
 Mitä ei koskaan lähde tietokoneeltasi: pelitallennuksesi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden tunnisteet (ID:t), tilisi tunnistetiedot eikä mitään muista modeista.
 
-Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa huomion kohteeksi ja taidetta ja kirjoja kuvaillaan, kun avaat ne, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta; Jatka-painike sallii tämän.
+Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa huomion kohteeksi taidetta ja kirjoja kuvaillaan, kun avaat ne, hautakirjoituksia kirjoitetaan, kun joku haudataan, ja pyhäinjäännösten legendoja, kun katsot pyhäinjäännöstä, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta; Jatka-painike sallii tämän.
 
 {1}
 

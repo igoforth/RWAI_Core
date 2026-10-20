@@ -106,12 +106,14 @@
 Ce părăsește computerul tău:
 - Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, titlul și descrierea din joc ale acestuia, evenimentul pe care îl înfățișează imaginea sa, cu data, locul și oamenii implicați, și numele artistului care l-a creat, cu povestea sa când colonia o cunoaște; la un sarcofag, și numele celui care se odihnește în el și data morții sale, cu povestea sa când colonia o cunoaște.
 - Textele cărților: tipul cărții, calitatea ei, titlul și descrierea proprii ale jocului și ceea ce te învață sau îți face citirea ei.
+- Epitafuri: când cineva pe care colonia l-a cunoscut este așezat într-un mormânt, numele, genul, vârsta, data morții și povestea sa, precum și felul în care a murit, așa cum l-a consemnat colonia.
+- Legendele relicvelor: numele, tipul și materialul relicvei, precum și numele, cultura, memele, zeitățile și descrierea ideoligiei sale.
 - Amintirile coloniștilor: numele colonistului, vârsta, genul, trăsăturile și starea de spirit; evenimentele prin care au trecut (scrisori și mesaje, decese, răniri, căderi psihice, raiduri și alte incidente, povestiri, conversații și gânduri puternice, împreună cu numele celorlalți coloniști implicați); și amintirile lor anterioare.
 - Poveștile oamenilor: numele unei persoane, vârsta, genul, trăsăturile, abilitățile, credința și istoria personală din joc, pentru povestea despre originea și comportamentul lor; iar pentru o faptă mare sau o pierdere, acel eveniment împreună cu cele din jur și povestea scrisă până în prezent.
 
 Ce nu părăsește NICIODATĂ computerul tău: fișierele de salvare, istoricul evenimentelor păstrat pe acest computer, ID-urile obiectelor și orice provine din alte moduri.
 
-Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, iar arta și cărțile sunt descrise când le deschizi, așa că RimWorldAI trimite cereri de la sine în timp ce te joci; „Continuă” permite acest lucru.
+Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, arta și cărțile sunt descrise când le deschizi, epitafurile sunt scrise când cineva este înmormântat, iar legendele relicvelor când te uiți la o relicvă, așa că RimWorldAI trimite cereri de la sine în timp ce te joci; „Continuă” permite acest lucru.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Oricare ar fi termenii aplicabili, aceștia sunt cei ai serverului către care direcționezi modului. Dacă este un program de pe acest computer, nimic nu trece mai departe de acel program; dacă este o mașină a ta din altă parte, solicitările călătoresc acolo prin rețeaua ta.</RWAI_ProviderTermsCustom>
@@ -136,12 +138,14 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
 Ce părăsește computerul tău:
 - Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, titlul și descrierea din joc ale acestuia, evenimentul pe care îl înfățișează imaginea sa, cu data, locul și oamenii implicați, și numele artistului care l-a creat, cu povestea sa când colonia o cunoaște; la un sarcofag, și numele celui care se odihnește în el și data morții sale, cu povestea sa când colonia o cunoaște.
 - Textele cărților: tipul cărții, calitatea ei, titlul și descrierea proprii ale jocului și ceea ce te învață sau îți face citirea ei.
+- Epitafuri: când cineva pe care colonia l-a cunoscut este așezat într-un mormânt, numele, genul, vârsta, data morții și povestea sa, precum și felul în care a murit, așa cum l-a consemnat colonia.
+- Legendele relicvelor: numele, tipul și materialul relicvei, precum și numele, cultura, memele, zeitățile și descrierea ideoligiei sale.
 - Amintirile coloniștilor: numele colonistului, vârsta, genul, trăsăturile și starea de spirit; evenimentele prin care a trecut (scrisori și mesaje, decese, răniri, căderi psihice, raiduri și alte incidente, povești, conversații și gânduri puternice, împreună cu numele celorlalți coloniști implicați); și amintirile lor anterioare.
 - Poveștile oamenilor: numele unei persoane, vârsta, genul, trăsăturile, abilitățile, credința și istoricul (backstory-ul) din joc, pentru povestea originii lor și a modului în care se comportă; iar pentru o faptă mare sau o pierdere, acel eveniment împreună cu cele din jur și povestea scrisă până în acel moment.
 
 Ce nu părăsește niciodată computerul tău: fișierele de salvare, evidența evenimentelor păstrată pe acest computer, ID-urile obiectelor, identitatea contului tău și orice provine din alte mod-uri.
 
-Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, iar arta și cărțile sunt descrise când le deschizi, astfel încât RimWorldAI trimite solicitări de la sine în timp ce te joci, fără un mesaj de confirmare de fiecare dată; Opțiunea „Continuă” permite acest lucru.
+Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, arta și cărțile sunt descrise când le deschizi, epitafurile sunt scrise când cineva este înmormântat, iar legendele relicvelor când te uiți la o relicvă, astfel încât RimWorldAI trimite solicitări de la sine în timp ce te joci, fără un mesaj de confirmare de fiecare dată; Opțiunea „Continuă” permite acest lucru.
 
 {1}
 

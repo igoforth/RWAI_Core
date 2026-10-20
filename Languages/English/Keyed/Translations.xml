@@ -113,12 +113,14 @@
 What leaves your computer:
 - Art descriptions: the kind of item, its material and quality, the game's own title and description for it, the event its image shows with its date, place and the people in it, and the name of the artist who made it, with their story when the colony has one; on a sarcophagus, also the name of the one who lies in it and the date of their death, with their story when the colony has one.
 - Book texts: the kind of book, its quality, the game's own title and description for it, and what reading it teaches or does.
+- Epitaphs: when someone the colony knew is laid in a grave, their name, gender, age, date of death and story, and how they died as the colony recorded it.
+- Relic legends: the relic's name, kind and material, and its ideoligion's name, culture, memes, deities and description.
 - Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
 - Stories of people: a person's name, age, gender, traits, skills, belief and the game's backstories, for the story of where they come from and how they act; and for a great deed or loss, that event with the ones around it and the story written so far.
 
 What never leaves your computer: your save files, the record of events kept on this computer, item ids, and anything from other mods.
 
-Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art and books are described when you open them, so RimWorldAI sends requests on its own while you play; Continue allows that.
+Memories are sorted while colonists sleep, stories are written as people come to the colony's attention, art and books are described when you open them, epitaphs are written when someone is buried and relic legends when you look at a relic, so RimWorldAI sends requests on its own while you play; Continue allows that.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Whatever terms apply are those of the server you point the mod at. If it is a program on this computer, nothing goes further than that program; if it is a machine of yours elsewhere, the requests travel there over your network.</RWAI_ProviderTermsCustom>
@@ -143,12 +145,14 @@ Memories are sorted while colonists sleep, stories are written as people come to
 What leaves your computer:
 - Art descriptions: the kind of item, its material and quality, the game's own title and description for it, the event its image shows with its date, place and the people in it, and the name of the artist who made it, with their story when the colony has one; on a sarcophagus, also the name of the one who lies in it and the date of their death, with their story when the colony has one.
 - Book texts: the kind of book, its quality, the game's own title and description for it, and what reading it teaches or does.
+- Epitaphs: when someone the colony knew is laid in a grave, their name, gender, age, date of death and story, and how they died as the colony recorded it.
+- Relic legends: the relic's name, kind and material, and its ideoligion's name, culture, memes, deities and description.
 - Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
 - Stories of people: a person's name, age, gender, traits, skills, belief and the game's backstories, for the story of where they come from and how they act; and for a great deed or loss, that event with the ones around it and the story written so far.
 
 What never leaves your computer: your save files, the record of events kept on this computer, item ids, your account identity, and anything from other mods.
 
-Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art and books are described when you open them, so RimWorldAI sends requests on its own while you play, without a prompt each time; Continue allows that.
+Memories are sorted while colonists sleep, stories are written as people come to the colony's attention, art and books are described when you open them, epitaphs are written when someone is buried and relic legends when you look at a relic, so RimWorldAI sends requests on its own while you play, without a prompt each time; Continue allows that.
 
 {1}
 

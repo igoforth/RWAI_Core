@@ -55,6 +55,17 @@ public class PythonInteropTests
             Assert.Equal("Stub Title", book.Title);
             Assert.Contains("in language 6,", book.Description, StringComparison.Ordinal);
 
+            // an epitaph without a ledger and a relic legend through their own methods
+            var epitaph = Assert.IsType<JobResult.Epitaph>((await transport.SendAsync(new JobRequest(5, DateTime.UtcNow, SupportedLanguage.English,
+                new Job.Epitaph(126, new EpitaphFacts("Ana Reed", "female", 34, null, "5th of Aprimay, 5501", "sarcophagus"))), CancellationToken.None)).Result);
+            Assert.Equal(126, epitaph.Pawn);
+            Assert.Contains("in language 6,", epitaph.Text, StringComparison.Ordinal);
+            var ideo = new IdeoFacts("Ashvale", null, ["Ritualist"], [new DeityFacts("Oru", "god of hearths", null)], "We keep the flame.");
+            var legend = Assert.IsType<JobResult.RelicLegend>((await transport.SendAsync(new JobRequest(6, DateTime.UtcNow, SupportedLanguage.English,
+                new Job.RelicLegend(12, new RelicFacts("Thorn of Ashvale", "dagger", null), ideo)), CancellationToken.None)).Result);
+            Assert.Equal(12, legend.Precept);
+            Assert.Contains("in language 6,", legend.Text, StringComparison.Ordinal);
+
             // the stub gives each text back as the prompt showed it: names as markers, which the server writes back as the
             // current names, and words lowercased
             var translation = new Job.Translation(7, "Anabel",

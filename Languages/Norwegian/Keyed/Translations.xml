@@ -106,12 +106,14 @@
 Hva som forlater datamaskinen din:
 - Kunstbeskrivelser: type gjenstand, materiale og kvalitet, spillets egen tittel og beskrivelse av den, hendelsen bildet viser med dato, sted og personene i den, og navnet på kunstneren som laget den, med vedkommendes historie når kolonien kjenner den; på en sarkofag også navnet på den som ligger i den og datoen for vedkommendes død, med vedkommendes historie når kolonien kjenner den.
 - Boktekster: type bok, kvaliteten, spillets egen tittel og beskrivelse av den, og hva lesingen av den lærer bort eller gjør.
+- Gravskrifter: når noen kolonien kjente blir lagt i en grav, deres navn, kjønn, alder, dødsdato og historie, og hvordan de døde slik kolonien registrerte det.
+- Relikvielegender: relikviens navn, type og materiale, og ideoligionens navn, kultur, memer, guddommer og beskrivelse.
 - Kolonistenes minner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har gjenopplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raider og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
 - Personhistorier: en persons navn, alder, kjønn, trekk, ferdigheter, livssyn og spillets bakgrunnshistorier, for historien om hvor de kommer fra og hvordan de oppfører seg; og for en stor dåd eller et tap, den hendelsen sammen med det som skjedde rundt den, samt historien som er skrevet så langt.
 
 Hva som aldri forlater datamaskinen din: lagringsfilene dine, loggen over hendelser som oppbevares på denne datamaskinen, gjenstands-ID-er og alt fra andre modder.
 
-Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk blir relevante for kolonien, og kunst og bøker beskrives når du åpner dem, så RimWorldAI sender forespørsler på egen hånd mens du spiller; Fortsett tillater dette.
+Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk blir relevante for kolonien, kunst og bøker beskrives når du åpner dem, gravskrifter skrives når noen blir gravlagt, og relikvielegender når du ser på en relikvie, så RimWorldAI sender forespørsler på egen hånd mens du spiller; Fortsett tillater dette.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Vilkårene som gjelder, er de som tilhører serveren du peker modden mot. Hvis det er et program på denne datamaskinen, går ingenting lenger enn det programmet; hvis det er en av dine egne maskiner et annet sted, reiser forespørslene dit over nettverket ditt.</RWAI_ProviderTermsCustom>
@@ -136,12 +138,14 @@ Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk b
 Hva som forlater datamaskinen din:
 - Kunstbeskrivelser: type gjenstand, materiale og kvalitet, spillets egen tittel og beskrivelse av den, hendelsen bildet viser med dato, sted og personene i den, og navnet på kunstneren som laget den, med vedkommendes historie når kolonien kjenner den; på en sarkofag også navnet på den som ligger i den og datoen for vedkommendes død, med vedkommendes historie når kolonien kjenner den.
 - Boktekster: type bok, kvaliteten, spillets egen tittel og beskrivelse av den, og hva lesingen av den lærer bort eller gjør.
+- Gravskrifter: når noen kolonien kjente blir lagt i en grav, deres navn, kjønn, alder, dødsdato og historie, og hvordan de døde slik kolonien registrerte det.
+- Relikvielegender: relikviens navn, type og materiale, og ideoligionens navn, kultur, memer, guddommer og beskrivelse.
 - Kolonistminner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har gjenopplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raide og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
 - Personhistorier: en persons navn, alder, kjønn, trekk, ferdigheter, tro og spillets bakgrunnshistorier, for historien om hvor de kommer fra og hvordan de oppfører seg; og for en stor dåd eller et tap, den hendelsen sammen med det som skjedde rundt den og historien som er skrevet så langt.
 
 Hva som aldri forlater datamaskinen din: lagringsfilene dine, historikken over hendelser som oppbevares på denne datamaskinen, gjenstands-ID-er, kontoidentiteten din og alt fra andre modder.
 
-Minner sorteres mens kolonistene sover, historier skrives når personer blir relevante for kolonien, og kunst og bøker beskrives når du åpner dem, så RimWorldAI sender forespørsler på egen hånd mens du spiller, uten en bekreftelse hver gang; Fortsett tillater dette.
+Minner sorteres mens kolonistene sover, historier skrives når personer blir relevante for kolonien, kunst og bøker beskrives når du åpner dem, gravskrifter skrives når noen blir gravlagt, og relikvielegender når du ser på en relikvie, så RimWorldAI sender forespørsler på egen hånd mens du spiller, uten en bekreftelse hver gang; Fortsett tillater dette.
 
 {1}
 

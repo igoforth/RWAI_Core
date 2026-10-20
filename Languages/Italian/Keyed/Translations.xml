@@ -106,12 +106,14 @@
 Cosa lascia il tuo computer:
 - Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, il titolo e la descrizione forniti dal gioco stesso, l'evento raffigurato dalla sua immagine con data, luogo e persone coinvolte, e il nome dell'artista che l'ha realizzata, con la sua storia quando la colonia la conosce; su un sarcofago, anche il nome di chi vi riposa e la data della sua morte, con la sua storia quando la colonia la conosce.
 - Testi dei libri: il tipo di libro, la sua qualità, il titolo e la descrizione propri del gioco e ciò che la sua lettura insegna o provoca.
+- Epitaffi: quando qualcuno che la colonia conosceva viene deposto in una tomba, il suo nome, sesso, età, data di morte e la sua storia, e come è morto secondo quanto registrato dalla colonia.
+- Leggende delle reliquie: il nome, il tipo e il materiale della reliquia, e il nome, la cultura, i meme, le divinità e la descrizione della sua ideoligione.
 - Ricordi dei coloni: nome, età, genere, tratti e umore del colono; gli eventi che ha vissuto (lettere e messaggi, morti, ferite, crolli mentali, incursioni e altri incidenti, storie, conversazioni e pensieri forti, con i nomi degli altri coloni coinvolti); e i suoi ricordi precedenti.
 - Storie delle persone: nome, età, genere, tratti, abilità, credo e i background di gioco di una persona, per la storia da cui proviene e come si comporta; e per un'impresa o una perdita importante, quell'evento con ciò che lo circonda e la storia scritta finora.
 
 Cosa non lascia mai il tuo computer: i tuoi file di salvataggio, il registro degli eventi conservato su questo computer, gli ID degli oggetti e qualsiasi cosa proveniente da altre mod.
 
-I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte man mano che le persone si impongono all'attenzione della colonia e l'arte e i libri vengono descritti quando li apri, quindi RimWorldAI invia richieste autonomamente mentre giochi; Continua permette questo.
+I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte man mano che le persone si impongono all'attenzione della colonia, l'arte e i libri vengono descritti quando li apri, gli epitaffi vengono scritti quando qualcuno viene sepolto e le leggende delle reliquie quando guardi una reliquia, quindi RimWorldAI invia richieste autonomamente mentre giochi; Continua permette questo.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>I termini applicabili sono quelli del server a cui punti la mod. Se si tratta di un programma su questo computer, nulla va oltre tale programma; se si tratta di una tua macchina situata altrove, le richieste viaggiano fino a lì attraverso la tua rete.</RWAI_ProviderTermsCustom>
@@ -136,12 +138,14 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
 Cosa esce dal tuo computer:
 - Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, il titolo e la descrizione forniti dal gioco stesso, l'evento raffigurato dalla sua immagine con data, luogo e persone coinvolte, e il nome dell'artista che l'ha realizzata, con la sua storia quando la colonia la conosce; su un sarcofago, anche il nome di chi vi riposa e la data della sua morte, con la sua storia quando la colonia la conosce.
 - Testi dei libri: il tipo di libro, la sua qualità, il titolo e la descrizione propri del gioco e ciò che la sua lettura insegna o provoca.
+- Epitaffi: quando qualcuno che la colonia conosceva viene deposto in una tomba, il suo nome, sesso, età, data di morte e la sua storia, e come è morto secondo quanto registrato dalla colonia.
+- Leggende delle reliquie: il nome, il tipo e il materiale della reliquia, e il nome, la cultura, i meme, le divinità e la descrizione della sua ideoligione.
 - Ricordi dei coloni: nome, età, sesso, tratti e umore del colono; gli eventi che ha vissuto (lettere e messaggi, morti, ferite, crolli mentali, incursioni e altri incidenti, racconti, conversazioni e pensieri forti, con i nomi degli altri coloni coinvolti); e i suoi ricordi precedenti.
 - Storie delle persone: nome, età, sesso, tratti, abilità, credenze e il passato fornito dal gioco per la storia da cui provengono e come si comportano; e per una grande impresa o perdita, quell'evento insieme a quelli circostanti e alla storia scritta finora.
 
 Cosa non esce mai dal tuo computer: i tuoi file di salvataggio, il registro degli eventi conservato su questo computer, gli ID degli oggetti, l'identità del tuo account e qualsiasi cosa proveniente da altre mod.
 
-I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte quando le persone catturano l'attenzione della colonia e l'arte e i libri vengono descritti quando li apri, quindi RimWorldAI invia richieste autonomamente mentre giochi, senza un avviso ogni volta; 'Continua' consente questo comportamento.
+I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte quando le persone catturano l'attenzione della colonia, l'arte e i libri vengono descritti quando li apri, gli epitaffi vengono scritti quando qualcuno viene sepolto e le leggende delle reliquie quando guardi una reliquia, quindi RimWorldAI invia richieste autonomamente mentre giochi, senza un avviso ogni volta; 'Continua' consente questo comportamento.
 
 {1}
 

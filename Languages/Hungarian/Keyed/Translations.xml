@@ -106,12 +106,14 @@
 Ami elhagyja a számítógépedet:
 - Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri; szarkofágnál a benne nyugvó neve és halálának dátuma is, a történetével együtt, ha a kolónia ismeri.
 - Könyvek szövegei: a könyv fajtája, minősége, a játék saját címe és leírása hozzá, valamint az, amit az olvasása tanít vagy kivált.
+- Sírfeliratok: amikor valakit, akit a kolónia ismert, sírba helyeznek, a neve, neme, kora, halálának dátuma és története, valamint az, hogyan halt meg a kolónia feljegyzései szerint.
+- Ereklyék legendái: az ereklye neve, fajtája és anyaga, valamint ideológiájának neve, kultúrája, mémjei, istenségei és leírása.
 - Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, jellemvonásai, jártasságai, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); hősies tettekről vagy veszteségekről szóló események a környező körülményekkel és az eddig megírt történettel együtt.
 
 Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID-k) és bármilyen más modból származó adat.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások és könyvek leírása pedig a megnyitásukkor készül el, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
+Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások és könyvek leírása a megnyitásukkor készül el, a sírfeliratok akkor íródnak, amikor valakit eltemetnek, az ereklyék legendái pedig akkor, amikor megnézel egy ereklyét, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Bármilyen feltételek is érvényesek, azok annak a szervernek a feltételei, amelyre a modot irányítod. Ha ez egy program ezen a számítógépen, semmi sem jut túl azon a meglévő programon; ha a saját géped máshol, a kérések a hálózatodon keresztül utaznak oda.</RWAI_ProviderTermsCustom>
@@ -136,12 +138,14 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a története
 Ami elhagyja a számítógépedet:
 - Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri; szarkofágnál a benne nyugvó neve és halálának dátuma is, a történetével együtt, ha a kolónia ismeri.
 - Könyvek szövegei: a könyv fajtája, minősége, a játék saját címe és leírása hozzá, valamint az, amit az olvasása tanít vagy kivált.
+- Sírfeliratok: amikor valakit, akit a kolónia ismert, sírba helyeznek, a neve, neme, kora, halálának dátuma és története, valamint az, hogyan halt meg a kolónia feljegyzései szerint.
+- Ereklyék legendái: az ereklye neve, fajtája és anyaga, valamint ideológiájának neve, kultúrája, mémjei, istenségei és leírása.
 - Telepesek emlékei: a telepes neve, kora, neme, tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, tulajdonságai, képességei, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); illetve egy nagy tett vagy veszteség esetén maga az esemény a környező körülményekkel és az eddig megírt történettel együtt.
 
 Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgy-azonosítók, a fiókod azonosítója és bármi más modokból.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások és könyvek leírása pedig a megnyitásukkor készül. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
+Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások és könyvek leírása a megnyitásukkor készül, a sírfeliratok akkor íródnak, amikor valakit eltemetnek, az ereklyék legendái pedig akkor, amikor megnézel egy ereklyét. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
 
 {1}
 
