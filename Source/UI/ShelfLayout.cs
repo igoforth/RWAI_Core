@@ -70,6 +70,20 @@ public sealed record ShelfLayout(Rect View, int Columns, IReadOnlyList<Rect> Car
         return new CardParts(banner, name, status, dot);
     }
 
+    // The part of a banner texture that fills the banner rect at its own aspect: the full height and the left
+    // part of a wider image, or the full width and the middle band of a taller one. In Unity's texture
+    // coordinates, which run from 0 to 1 with y upwards, for GUI.DrawTextureWithTexCoords.
+    public static Rect BannerCrop(Rect banner, float textureWidth, float textureHeight)
+    {
+        if (banner.width <= 0f || banner.height <= 0f || textureWidth <= 0f || textureHeight <= 0f)
+            return new Rect(0f, 0f, 1f, 1f);
+        var rectAspect = banner.width / banner.height;
+        var textureAspect = textureWidth / textureHeight;
+        if (textureAspect >= rectAspect) return new Rect(0f, 0f, rectAspect / textureAspect, 1f);
+        var height = textureAspect / rectAspect;
+        return new Rect(0f, (1f - height) / 2f, 1f, height);
+    }
+
     public static PageLayout Page(Rect content)
     {
         Rect back = new(content.x, content.y, BackButtonWidth, BackRowHeight);

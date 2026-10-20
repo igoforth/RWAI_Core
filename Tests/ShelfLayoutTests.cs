@@ -165,4 +165,32 @@ public class ShelfLayoutTests
         var (plainBar, plainContent) = ShelfLayout.Split(Host);
         Assert.Equal((plainBar, plainContent), (bar0, content0));
     }
+
+    [Fact]
+    public void A_wide_banner_keeps_its_left_edge_and_full_height()
+    {
+        var crop = ShelfLayout.BannerCrop(new Rect(0f, 0f, 300f, 90f), 1024f, 200f);
+
+        Assert.Equal(0f, crop.x);
+        Assert.Equal(0f, crop.y);
+        Assert.Equal(1f, crop.height);
+        Assert.Equal(300f / 90f / (1024f / 200f), crop.width, 5);
+    }
+
+    [Fact]
+    public void A_tall_banner_keeps_its_full_width_and_middle_band()
+    {
+        var crop = ShelfLayout.BannerCrop(new Rect(0f, 0f, 300f, 90f), 1024f, 1024f);
+
+        Assert.Equal(0f, crop.x);
+        Assert.Equal(1f, crop.width);
+        Assert.Equal(0.3f, crop.height, 5);
+        Assert.Equal(0.35f, crop.y, 5);
+    }
+
+    [Fact]
+    public void A_banner_at_the_card_aspect_is_drawn_whole()
+    {
+        Assert.Equal(new Rect(0f, 0f, 1f, 1f), ShelfLayout.BannerCrop(new Rect(0f, 0f, 300f, 90f), 600f, 180f));
+    }
 }

@@ -76,7 +76,8 @@ public sealed class CardShelf
         if (card.Page != null) Widgets.DrawOptionBackground(rect, selected: false);
         else Widgets.DrawOptionUnselected(rect);
 
-        if (Banner(index) is { } banner) GUI.DrawTexture(parts.Banner, banner, ScaleMode.ScaleAndCrop);
+        if (Banner(index) is { } banner)
+            GUI.DrawTextureWithTexCoords(parts.Banner, banner, ShelfLayout.BannerCrop(parts.Banner, banner.width, banner.height));
         else Widgets.DrawBoxSolid(parts.Banner, BannerFallback);
 
         var anchor = Text.Anchor;

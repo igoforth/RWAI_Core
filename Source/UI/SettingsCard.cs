@@ -68,7 +68,8 @@ public static class SettingsCards
 }
 
 // A mod's About/PreviewBanner.jpg, downsampled once to a width the shelf never exceeds, or About/Preview.png
-// when the mod ships no banner. Either is drawn with ScaleAndCrop, so any aspect ratio works.
+// when the mod ships no banner. Either is cropped to the card from its left edge (ShelfLayout.BannerCrop), so
+// any aspect ratio works.
 public static class SettingsCardBanner
 {
     public const int TextureWidth = 1024;
