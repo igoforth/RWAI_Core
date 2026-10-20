@@ -179,10 +179,10 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     {
         if (provider != ModelProvider.Local && ProviderNotice.Needed(settings))
         {
-            ProviderNotice.Show(provider, settings, () => commands.ChangeProvider(provider, settings.ProviderModel));
+            ProviderNotice.Show(provider, settings, () => commands.ChangeProvider(provider));
             return;
         }
-        commands.ChangeProvider(provider, settings.ProviderModel);
+        commands.ChangeProvider(provider);
     }
 
     // The ChatGPT provider's settings: the model picker, and the usage and limit lines while the ChatGPT server is
@@ -240,7 +240,8 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         if (claude.Live is not { } live) return;
         var models = claude.Models;
         string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
-        var shown = settings.ProviderModel.Length > 0 ? Name(settings.ProviderModel)
+        var picked = settings.ModelFor(ModelProvider.ClaudeCode);
+        var shown = picked.Length > 0 ? Name(picked)
             : live.Model.Length > 0 ? "RWAI_ProviderModelDefault".Translate(Name(live.Model)).ToString()
             : "RWAI_ProviderModelCliDefault".Translate().ToString();
         DrawModelPicker(listing, ModelProvider.ClaudeCode, "RWAI_ProviderModelClaude".Translate(), "RWAI_ProviderModelClaudeInfo".Translate(), shown, models, claude.RefreshModels);
@@ -347,7 +348,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             var technical = status.LimitDetail;
             Buttons(listing, [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ErrorNotice.Show("RWAI_CheckFailedTitle".Translate(), "RWAI_CheckFailedReason".Translate(), technical))]);
         }
-        if (setup.Checked is { Ready: true } && (settings.Provider != ModelProvider.CustomServer || !string.Equals(settings.ProviderModel, setup.Model, StringComparison.Ordinal)))
+        if (setup.Checked is { Ready: true } && (settings.Provider != ModelProvider.CustomServer || !string.Equals(settings.ModelFor(ModelProvider.CustomServer), setup.Model, StringComparison.Ordinal)))
             commands.ChangeProvider(ModelProvider.CustomServer, setup.Model);
     }
 
@@ -365,11 +366,13 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         keyMask = new string('*', key.Length);
     }
 
-    // What the picker shows: the picked model's name, or the default with the job that goes elsewhere named, in plain words.
+    // What the picker shows: the picked model's name, or the default with the job that goes elsewhere named, in plain
+    // words. A pick the account's list does not hold is one the server set aside for its default.
     private string DefaultModelLabel(ProviderStatusWire status, IReadOnlyList<ProviderModelWire>? models)
     {
         string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
-        if (settings.ProviderModel.Length > 0) return Name(settings.ProviderModel);
+        var picked = settings.ModelFor(ModelProvider.ChatGpt);
+        if (picked.Length > 0 && (models is null || models.Any(m => string.Equals(m.Slug, picked, StringComparison.Ordinal)))) return Name(picked);
         if (status.Model.Length == 0) return "RWAI_ProviderModelsLoading".Translate();
         string? Elsewhere(string job) => status.PreferredModels is { } preferred && preferred.TryGetValue(job, out var model) && !string.Equals(model, status.Model, StringComparison.Ordinal) ? model : null;
         var memories = Elsewhere("consolidate");

@@ -51,7 +51,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
 
     private static void Begin(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime, ChatGptAccount account)
     {
-        commands.ChangeProvider(ModelProvider.ChatGpt, settings.ProviderModel);
+        commands.ChangeProvider(ModelProvider.ChatGpt);
         if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
         account.RequestSignIn();
     }
@@ -64,7 +64,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
         ArgumentNullException.ThrowIfNull(commands);
         ArgumentNullException.ThrowIfNull(runtime);
         ArgumentNullException.ThrowIfNull(account);
-        commands.ChangeProvider(ModelProvider.ChatGpt, settings.ProviderModel);
+        commands.ChangeProvider(ModelProvider.ChatGpt);
         if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
         account.RequestSignOut();
     }
@@ -189,7 +189,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
 
     private static void UseClaude(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime)
     {
-        if (settings.Provider != ModelProvider.ClaudeCode) commands.ChangeProvider(ModelProvider.ClaudeCode, "");
+        if (settings.Provider != ModelProvider.ClaudeCode) commands.ChangeProvider(ModelProvider.ClaudeCode);
         if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
     }
 
@@ -236,7 +236,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     {
         void Begin()
         {
-            commands.ChangeProvider(ModelProvider.CustomServer, settings.ProviderModel);
+            commands.ChangeProvider(ModelProvider.CustomServer);
             if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
         }
         if (ProviderNotice.Needed(settings))

@@ -11,7 +11,7 @@ public class AICoreSettings : ModSettings
     private bool includeSnapshotInSaves = true;
     private bool recordEvents = true;
     private ModelProvider provider;
-    private string providerModel = "";
+    private Dictionary<ModelProvider, string> providerModels = [];
     private int acceptedProviderNotice;
     private bool includePrereleases;
     private bool showBackstories = true;
@@ -72,11 +72,16 @@ public class AICoreSettings : ModSettings
         set => provider = value;
     }
 
-    // The hosted provider's model slug; empty leaves the choice to the server.
-    public string ProviderModel
+    // The model slug the player picked for a hosted provider; empty leaves the choice to the server. Each provider
+    // keeps its own pick, so a switch never sends one provider's model to another.
+    public string ModelFor(ModelProvider provider) => providerModels.TryGetValue(provider, out var model) ? model : "";
+
+    public void SetModel(ModelProvider provider, string model)
     {
-        get => providerModel;
-        set => providerModel = value;
+        ArgumentNullException.ThrowIfNull(model);
+        var slug = model.Trim();
+        if (provider == ModelProvider.Local || slug.Length == 0) _ = providerModels.Remove(provider);
+        else providerModels[provider] = slug;
     }
 
     // The version of the provider notice the player accepted; a newer notice shows again before a hosted provider is used.
@@ -86,16 +91,15 @@ public class AICoreSettings : ModSettings
         set => acceptedProviderNotice = value;
     }
 
-    public ProviderChoice ProviderChoice => new(provider, string.IsNullOrWhiteSpace(providerModel) ? null : providerModel.Trim());
+    public ProviderChoice ProviderChoice => new(provider, ModelFor(provider) is { Length: > 0 } model ? model : null);
 
-    // The welcome dialog's answer; the provider is saved as ChangeProvider saves it (a new one drops the chosen model).
+    // The welcome dialog's answer; the provider runs on its own pick, as after ChangeProvider.
     public void ApplyFirstRun(FirstRunResult result)
     {
         ArgumentNullException.ThrowIfNull(result);
         enabled = result.Enabled;
         autoUpdateCheck = result.AutoUpdate;
         activeModelSize = result.ModelSize;
-        if (provider != result.Provider) providerModel = "";
         provider = result.Provider;
         Write();
     }
@@ -110,11 +114,11 @@ public class AICoreSettings : ModSettings
         Scribe_Values.Look(ref includeSnapshotInSaves, "includeSnapshotInSaves", true);
         Scribe_Values.Look(ref recordEvents, "recordEvents", true);
         Scribe_Values.Look(ref provider, "provider", ModelProvider.Local);
-        Scribe_Values.Look(ref providerModel, "providerModel", "");
+        Scribe_Collections.Look(ref providerModels, "providerModels", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref acceptedProviderNotice, "acceptedProviderNotice", 0);
         Scribe_Values.Look(ref includePrereleases, "includePrereleases", false);
         Scribe_Values.Look(ref showBackstories, "showBackstories", true);
-        providerModel ??= "";
+        providerModels ??= [];
     }
 
     public static readonly IReadOnlyList<ModelSize> ModelSizeOrder =

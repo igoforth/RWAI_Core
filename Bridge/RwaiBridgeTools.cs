@@ -45,7 +45,7 @@ public sealed class RwaiBridgeTools
         [ToolParameter(Description = "start | stop | restart | update | change_tier | change_provider", Required = true)] string action,
         [ToolParameter(Description = "The tier for change_tier")] string? tier = null,
         [ToolParameter(Description = "The provider for change_provider, by enum or wire name")] string? provider = null,
-        [ToolParameter(Description = "The model slug for change_provider; empty keeps the provider's default")] string? model = null)
+        [ToolParameter(Description = "The model slug for change_provider; empty for the provider's default, absent keeps the provider's own pick")] string? model = null)
     {
         ArgumentNullException.ThrowIfNull(action);
         if (AICoreMod.Settings is not { } settings || AICoreMod.Runtime is not { } runtime || AICoreMod.Layout is not { } layout)
@@ -74,7 +74,7 @@ public sealed class RwaiBridgeTools
                     return null;
                 case "CHANGE_PROVIDER":
                     if (ParseProvider(provider) is not { } chosen) return $"unknown provider '{provider}'";
-                    commands.ChangeProvider(chosen, model ?? "");
+                    commands.ChangeProvider(chosen, model);
                     return null;
                 default:
                     return $"unknown action '{action}'";
@@ -422,7 +422,7 @@ public sealed class RwaiBridgeTools
             runtime is not null && settings is not null && runtime.IsInstalled(settings.ActiveModelSize),
             settings?.Provider.ToString() ?? "",
             settings is null ? "" : ModelProviders.WireName(settings.Provider),
-            settings?.ProviderModel ?? "",
+            settings?.ModelFor(settings.Provider) ?? "",
             settings?.ActiveModelSize.ToString() ?? "",
             serverVersion,
             AICoreMod.Instance?.Content.ModMetaData.ModVersion ?? "",

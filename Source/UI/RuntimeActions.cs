@@ -103,12 +103,14 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
     }
 
     // A new provider or model takes effect the same way; the server is launched for it, so a running one restarts,
-    // and one at rest publishes its state again so its text follows the provider (Paused or Offline).
-    public void ChangeProvider(ModelProvider provider, string model)
+    // and one at rest publishes its state again so its text follows the provider (Paused or Offline). A model given
+    // becomes the provider's pick (empty: the provider's default); without one the provider runs on its own pick.
+    public void ChangeProvider(ModelProvider provider, string? model = null)
     {
-        var changed = settings.Provider != provider || !string.Equals(settings.ProviderModel, model, StringComparison.Ordinal);
+        var before = settings.ProviderChoice;
         settings.Provider = provider;
-        settings.ProviderModel = model;
+        if (model is not null) settings.SetModel(provider, model);
+        var changed = settings.ProviderChoice != before;
         settings.Write();
         runtime.ForgetInstalled();
         if (!changed) return;
