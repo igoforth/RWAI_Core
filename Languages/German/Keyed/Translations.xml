@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das heruntergeladene Modell. Die Anfragen werden an die von Ihnen eingegebene Adresse gesendet; wer auch immer diesen Server betreibt, kann sie sehen. Mod speichert die Adresse und den Schlüssel nur auf diesem Computer.
 
 Was Ihren Computer verlässt:
-- Kunstbeschreibungen: Die Art des Gegenstands, sein Material und seine Qualität sowie der spielinterne Titel und die Beschreibung dafür.
+- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität, der spieleigene Titel und die Beschreibung dafür, das Ereignis, das sein Bild zeigt, mit Datum, Ort und den beteiligten Personen, sowie der Name des Künstlers, der es geschaffen hat, mit dessen Geschichte, wenn die Kolonie sie kennt.
 - Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die erlebten Ereignisse (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und tiefe Gedanken, einschließlich der Namen anderer beteiligter Kolonisten); sowie ihre früheren Erinnerungen.
 - Geschichten von Personen: Name, Alter, Geschlecht, Eigenschaften, Fähigkeiten, Glaube und die Hintergrundgeschichten des Spiels einer Person, für die Geschichte darüber, woher sie kommen und wie sie sich verhalten; und bei einer großen Tat oder einem Verlust dieses Ereignis zusammen mit den umliegenden Umständen und der bisher geschriebenen Geschichte.
 
@@ -133,7 +133,7 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_ProviderNoticeBody>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das Modell auf Ihrem Computer. Die Anfragen werden auf den Tarif angerechnet, für den Sie bereits bezahlen; die Mod berechnet hierfür nichts und sieht niemals Ihr Kontopasswort.
 
 Was Ihren Computer verlässt:
-- Kunstbeschreibungen: Die Art des Gegenstands, sein Material und seine Qualität sowie der spieleigene Titel und die Beschreibung dafür.
+- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität, der spieleigene Titel und die Beschreibung dafür, das Ereignis, das sein Bild zeigt, mit Datum, Ort und den beteiligten Personen, sowie der Name des Künstlers, der es geschaffen hat, mit dessen Geschichte, wenn die Kolonie sie kennt.
 - Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die Ereignisse, die er erlebt hat (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und starke Gedanken, zusammen mit den Namen anderer beteiligter Kolonisten); und seine früheren Erinnerungen.
 - Geschichten von Personen: Name, Alter, Geschlecht, Eigenschaften, Fähigkeiten, Glaube und die Hintergrundgeschichten des Spiels einer Person für die Geschichte darüber, woher sie kommt und wie sie sich verhält; und bei einer großen Tat oder einem Verlust dieses Ereignis zusammen mit den umliegenden Ereignissen und der bisher geschriebenen Geschichte.
 

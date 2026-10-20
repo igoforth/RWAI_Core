@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte allalaaditud mudelile. Päringud saadetakse sisestatud aadressile; see, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
 
 Mis sinu arvutist lahkub:
-- Kunstiteoste kirjeldused: eseme tüüp, materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
+- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta, sündmus, mida selle pilt kujutab, koos kuupäeva, koha ja osalistega, ning selle loonud kunstniku nimi koos tema looga, kui koloonia seda teab.
 - Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; läbielatud sündmused (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
 - Inimeste lood: isiku nimi, vanus, sugu, iseloomujooned, oskused, veendumused ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
@@ -133,7 +133,7 @@ Mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, k
     <RWAI_ProviderNoticeBody>RimWorldAI võib saata oma päringud aadressile {0}, selle asemel et kasutada sinu arvutis olevat mudelit. Päringud lähestavad arvesse tegevuskavast, mille eest sa juba maksad; modifikatsioon ei võta selle eest tasu ega näe kunagi sinu konto parooli.
 
 Sinu arvutist väljub:
-- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet ning mängu enda pealkiri ja kirjeldus selle kohta.
+- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta, sündmus, mida selle pilt kujutab, koos kuupäeva, koha ja osalistega, ning selle loonud kunstniku nimi koos tema looga, kui koloonia seda teab.
 - Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste seotud kolonistide nimedega); ja nende varasemad mälestused.
 - Inimeste lood: inimese nimi, vanus, sugu, iseloomujooned, oskused, usk ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas nad käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 

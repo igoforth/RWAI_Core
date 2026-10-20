@@ -8,7 +8,12 @@ namespace AICore;
 // Continue allows. Shown once per notice version; a newer version shows again.
 public sealed class ProviderNotice : Notice
 {
-    public const int Version = 2;
+    public const int Version = 3;
+
+    // The first versions that name a kind of data: the stories of people (origin, persona, saga), then the artist of an
+    // artwork with their story. A job that sends one waits on its version, not on a later one that added something else.
+    public const int StoriesVersion = 2;
+    public const int ArtistsVersion = 3;
 
     private readonly AICoreSettings settings;
     private readonly Action onContinue;
@@ -35,10 +40,13 @@ public sealed class ProviderNotice : Notice
     protected override NoticeButton? CancelButton => Buttons[^1];
 
     // Whether the player still has to read this version before the provider is used.
-    public static bool Needed(AICoreSettings settings)
+    public static bool Needed(AICoreSettings settings) => !Read(settings, Version);
+
+    // Whether the player has read a version at least as new as this one.
+    public static bool Read(AICoreSettings settings, int version)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        return settings.AcceptedProviderNotice < Version;
+        return settings.AcceptedProviderNotice >= version;
     }
 
     public static void Show(ModelProvider provider, AICoreSettings settings, Action onContinue) =>

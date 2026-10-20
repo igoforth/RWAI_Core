@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI môže posielať svoje požiadavky na {0} namiesto modelu, ktorý sťahuje. Požiadavky idú na adresu, ktorú zadáte; ktokoľvek prevádzkuje daný server, ich uvidí. Mód ukladá adresu a kľúč iba v tomto počítači.
 
 Čo opúšťa váš počítač:
-- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita a vlastný názov a popis z hry.
+- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, samotný názov a popis z hry, udalosť, ktorú jeho obraz zachytáva, s dátumom, miestom a ľuďmi v nej, a meno umelca, ktorý ho vytvoril, s jeho príbehom, ak ho kolónia pozná.
 - Spomienky kolonisov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich skoršie spomienky.
 - Príbehy ľudí: meno osoby, vek, pohlavie, črty, zručnosti, presvedčenie a príbehy z pozadia v hre pre príbeh o tom, odkiaľ pochádzajú a ako sa správajú; a pri veľkom skutku alebo strate aj daná udalosť s okolitými okolnosťami a doteraz napísaným príbehom.
 
@@ -133,7 +133,7 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProviderNoticeBody>RimWorldAI môže posielať svoje požiadavky na {0} namiesto modelu vo vašom počítači. Požiadavky sa započítavajú do predplatného, ktoré si už platíte; mód si za to nič neúčtuje a nikdy neuvidí heslo k vášmu účtu.
 
 Čo opúšťa váš počítač:
-- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, ako aj samotný názov a popis z hry.
+- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, samotný názov a popis z hry, udalosť, ktorú jeho obraz zachytáva, s dátumom, miestom a ľuďmi v nej, a meno umelca, ktorý ho vytvoril, s jeho príbehom, ak ho kolónia pozná.
 - Spomienky kolonistov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich predchádzajúce spomienky.
 - Príbehy ľudí: meno osoby, vek, pohlavie, črty, zručnosti, presvedčenie a príbehy z pozadia v hre (o tom, odkiaľ pochádzajú a ako sa správajú); a v prípade veľkého skutku alebo straty aj daná udalosť s okolitým kontextom a doteraz napísaným príbehom.
 

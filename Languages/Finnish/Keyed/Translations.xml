@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} sen mallin sijaan, jonka se lataa. Pyynnöt menevät syöttämääsi osoitteeseen; palvelimen ylläpitäjä näkee ne. Moduuli tallentaa osoitteen ja avaimen vain tälle tietokoneelle.
 
 Mitä tietokoneeltasi lähtee:
-- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen.
 - Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermoromahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset, mukaan lukien muiden mukana olleiden siirtolaisten nimet); sekä heidän aiemmat muistonsa.
 - Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot tarinaa varten siitä, mistä he tulevat ja miten he toimivat; ja suuronnettomuuden tai -teon kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tilanteineen sekä tähän asti kirjoitettu tarina.
 
@@ -133,7 +133,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProviderNoticeBody>RimWorldAI voi lähettää pyyntönsä palveluun {0} tietokoneellasi olevan mallin sijaan. Pyynnöt kuluttavat jo maksamaasi tilausta. Modi ei veloita tästä mitään eikä koskaan näe tilisi salasanaa.
 
 Mitä tietokoneeltasi lähtee:
-- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu sekä pelin oma otsikko ja kuvaus sille.
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen.
 - Siirtolaisen muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden niihin liittyvien siirtolaisten nimet); ja heidän aiemmat muistonsa.
 - Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot (tarinaan siitä, mistä he ovat kotoisin ja miten he käyttäytyvät); sekä suuren teon tai menetyksen kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tapahtumineen sekä siihen asti kirjoitettu tarina.
 

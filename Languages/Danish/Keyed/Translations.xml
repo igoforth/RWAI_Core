@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende sine anmodninger til {0} i stedet for den model, den downloader. Anmodninger sendes til den adresse, du indtaster; hvem der end kører den server, ser dem. Moddet gemmer kun adressen og nøglen på denne computer.
 
 Hvad der forlader din computer:
-- Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
+- Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet, spillets egen titel og beskrivelse af den, begivenheden dens billede viser med dato, sted og de personer, der indgår, og navnet på kunstneren, der lavede den, med vedkommendes historie, når kolonien kender den.
 - Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
 - Personhistorier: en persons navn, alder, køn, træk, færdigheder, tro og spillets baggrundshistorier, til historien om hvor de kommer fra og hvordan de opfører sig; og ved en stor dåd eller et tab, den begivenhed sammen med de omkringliggende samt den historie, der er skrevet indtil videre.
 
@@ -133,7 +133,7 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som fo
     <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine anmodninger til {0} i stedet for modellen på din computer. Anmodninger tæller med i det abonnement, du allerede betaler for; moddet tager intet for dette og ser aldrig din kontoadgangskode.
 
 Hvad der forlader din computer:
-- Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet samt spillets egen titel og beskrivelse af den.
+- Kunstbeskrivelser: typen af genstand, dens materiale og kvalitet, spillets egen titel og beskrivelse af den, begivenheden dens billede viser med dato, sted og de personer, der indgår, og navnet på kunstneren, der lavede den, med vedkommendes historie, når kolonien kender den.
 - Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
 - Historier om personer: en persons navn, alder, køn, træk, færdigheder, tro og spillets baggrundshistorier til historien om, hvor de kommer fra, og hvordan de opfører sig; og ved en stor dåd eller et tab, den begivenhed sammen med de omkringliggende og den historie, der er skrevet indtil videre.
 

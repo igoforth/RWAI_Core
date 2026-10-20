@@ -97,6 +97,27 @@ public class JsonRpcTransportTests
         Assert.False(wire.TryGetProperty("xml_def", out _));
     }
 
+    [Fact]
+    public async Task The_artist_and_a_kept_title_travel_on_the_wire()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+        var piece = TestArt.Piece with { Author = new ArtAuthor("Ana Reed", "Ana Reed. Wants: a quiet workshop.") };
+
+        _ = await transport.SendAsync(new JobRequest(4, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(9, piece, "Ember of Gallows", "Plain", KeepTitle: true)), CancellationToken.None);
+        _ = await transport.SendAsync(ArtJob(10), CancellationToken.None);
+
+        var sent = server.Requests.Where(r => r.Method == "art_description").Select(r => r.Params!.Value).ToList();
+        var author = sent[0].GetProperty("piece").GetProperty("author");
+        Assert.Equal("Ana Reed", author.GetProperty("name").GetString());
+        Assert.Equal("Ana Reed. Wants: a quiet workshop.", author.GetProperty("card").GetString());
+        Assert.True(sent[0].GetProperty("keep_title").GetBoolean());
+        // no maker leaves the author out, and the title is the model's to give
+        Assert.False(sent[1].GetProperty("piece").TryGetProperty("author", out _));
+        Assert.False(sent[1].GetProperty("keep_title").GetBoolean());
+    }
+
     private static Task<string> ProfileServer(FakeRpcServer.Received request) => request.Method switch
     {
         "write_origin" => Task.FromResult(FakeRpcServer.Json(new { text = "Ana was raised by wolves." })),

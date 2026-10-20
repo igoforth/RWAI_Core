@@ -180,7 +180,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     {
         var wire = await connection.InvokeAsync(
             "art_description",
-            new ArtDescriptionParams(job.ThingHash, job.Title, job.Description, job.Piece, language),
+            new ArtDescriptionParams(job.ThingHash, job.Title, job.Description, job.Piece, language, job.KeepTitle),
             RpcJsonContext.Default.ArtDescriptionParams,
             RpcJsonContext.Default.ArtDescriptionWireResult,
             token).ConfigureAwait(false);

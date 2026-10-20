@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI, isteklerini indirdiği model yerine {0} adresine gönderebilir. İstekler girdiğiniz adrese gider; bu sunucuyu kim çalıştırıyorsa onları görür. Mod, adresi ve anahtarı yalnızca bu bilgisayarda saklar.
 
 Bilgisayarınızdan ayrılanlar:
-- Sanat tasvirleri: Eşyanın türü, malzemesi ve kalitesi ile oyunun kendi başlığı ve açıklaması.
+- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi, oyunun kendisi tarafından verilen başlık ve betimleme, resminin gösterdiği olay ile tarihi, yeri ve içindeki kişiler, ve onu yapan sanatçının adı ile koloni biliyorsa hikâyesi.
 - Koloni sakini hafızaları: Koloni sakininin adı, yaşı, cinsiyeti, kişilik özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler, katılan diğer koloni sakinlerinin adlarıyla birlikte) ve daha önceki hafızaları.
 - Kişilerin hikayeleri: Nereden geldiklerinin ve nasıl davrandıklarının hikayesi için bir kişinin adı, yaşı, cinsiyeti, kişilik özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; büyük bir başarı veya kayıp durumunda ise, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış olan hikaye.
 
@@ -133,7 +133,7 @@ Hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin di
     <RWAI_ProviderNoticeBody>RimWorldAI, isteklerini bilgisayarınızdaki model yerine {0} hizmetine gönderebilir. İstekler hâlihazırda ödediğiniz plandan düşer; mod bunun için hiçbir ücret talep etmez ve hesap şifrenizi asla görmez.
 
 Bilgisayarınızdan dışarı çıkanlar:
-- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi ile oyunun kendisi tarafından verilen başlık ve betimleme.
+- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi, oyunun kendisi tarafından verilen başlık ve betimleme, resminin gösterdiği olay ile tarihi, yeri ve içindeki kişiler, ve onu yapan sanatçının adı ile koloni biliyorsa hikâyesi.
 - Koloni sakini anıları: koloni sakininin adı, yaşı, cinsiyeti, özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, sinir krizleri, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları); ve önceki anıları.
 - Kişilerin hikayeleri: nereden geldikleri ve nasıl davrandıklarına dair hikaye için kişinin adı, yaşı, cinsiyeti, özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; ve büyük bir başarı veya kayıp durumunda, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış hikaye.
 

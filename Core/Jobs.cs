@@ -57,7 +57,9 @@ public static class UpdateLanguage
 public abstract record Job
 {
     // Title and Description are the game's own for the artwork's image, without rich-text tags; Piece holds its facts.
-    public sealed record ArtDescription(int ThingHash, ArtPiece Piece, string Title, string Description) : Job;
+    // KeepTitle marks a title the game keeps showing (a unique weapon's name, a styled thing's): the answer keeps it
+    // and its description calls the piece by it.
+    public sealed record ArtDescription(int ThingHash, ArtPiece Piece, string Title, string Description, bool KeepTitle = false) : Job;
 
     // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
     // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:

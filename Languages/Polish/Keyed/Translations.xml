@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI może wysyłać swoje zapytania do {0} zamiast do pobranego modelu. Zapytania trafiają pod wprowadzony adres; osoba prowadząca ten serwer będzie je widzieć. Mod przechowuje ten adres oraz klucz wyłącznie na tym komputerze.
 
 Co opuszcza Twój komputer:
-- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, a także zawarte w grze tytuł i opis.
+- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna.
 - Wspomnienia kolonisów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); a także ich wcześniejsze wspomnienia.
 - Opowieści o ludziach: imię osoby, wiek, płeć, cechy, umiejętności, przekonania oraz życiorysy z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z towarzyszącymi mu okolicznościami oraz dotychczas spisaną historią.
 
@@ -133,7 +133,7 @@ Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dan
     <RWAI_ProviderNoticeBody>RimWorldAI może wysyłać swoje zapytania do {0} zamiast do modelu na Twoim komputerze. Zapytania są wliczane do planu, za który już płacisz; mod nie pobiera za to żadnych opłat i nigdy nie widzi hasła do Twojego konta.
 
 Co opuszcza Twój komputer:
-- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, a także własny tytuł i opis z gry.
+- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna.
 - Wspomnienia kolonistów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); oraz ich wcześniejsze wspomnienia.
 - Historie postaci: imię postaci, wiek, płeć, cechy, umiejętności, przekonania oraz tło fabularne z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z otaczającymi je okolicznościami i dotychczas napisaną historią.
 

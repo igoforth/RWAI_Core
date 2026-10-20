@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} namísto modelu, který sama stahuje. Požadavky odcházejí na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá tuto adresu a klíč pouze v tomto počítači.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a vlastní název a popis z hry.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, vlastní název a popis ze hry, událost, kterou jeho obraz zachycuje, s datem, místem a lidmi v ní, a jméno umělce, který ho vytvořil, s jeho příběhem, pokud ho kolonie zná.
 - Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, mentální zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
 - Příběhy lidí: jméno osoby, věk, pohlaví, rysy, dovednosti, přesvědčení a herní minulost pro příběh o tom, odkud pocházejí a jak se chovají; a v případě velkého činu nebo ztráty také tato událost s okolnostmi a dosud napsaným příběhem.
 
@@ -133,7 +133,7 @@ Vzpomínky se třídí, zatímco kolonisté spí, příběhy se píší, jakmile
     <RWAI_ProviderNoticeBody>RimWorldAI může posílat své požadavky na {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, a vlastní název a popis ze hry.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, vlastní název a popis ze hry, událost, kterou jeho obraz zachycuje, s datem, místem a lidmi v ní, a jméno umělce, který ho vytvořil, s jeho příběhem, pokud ho kolonie zná.
 - Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, spolu se jmény ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
 - Příběhy lidí: jméno osoby, věk, pohlaví, rysy, dovednosti, přesvědčení a herní minulost pro příběh o tom, odkud pocházejí a jak se chovají; a v případě velkého skutku nebo ztráty i tato událost s okolnostmi a dosud napsaným příběhem.
 

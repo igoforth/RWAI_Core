@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI puede enviar sus solicitudes a {0} en lugar del modelo que descarga. Las solicitudes van a la dirección que ingreses; quien administre ese servidor las verá. El mod guarda la dirección y la clave únicamente en esta computadora.
 
 Lo que sale de tu computadora:
-- Descripciones de arte: el tipo de objeto, su material y calidad, y el título y la descripción del propio juego.
+- Descripciones de arte: el tipo de objeto, su material y calidad, el propio título y descripción del juego para este, el suceso que muestra su imagen con su fecha, lugar y las personas que aparecen, y el nombre del artista que lo hizo, con su historia cuando la colonia la conoce.
 - Recuerdos de colonos: el nombre del colono, edad, género, rasgos y estado de ánimo; los eventos que vivieron (cartas y mensajes, muertes, heridas, colapsos mentales, incursiones y otros incidentes, relatos, conversaciones y pensamientos intensos, con los nombres de otros colonos involucrados); y sus recuerdos anteriores.
 - Historias de personas: el nombre de la persona, edad, género, rasgos, habilidades, creencia y los trasfondos del juego, para la historia de dónde provienen y cómo actúan; y para una gran hazaña o pérdida, ese evento junto con los que lo rodean y la historia escrita hasta el momento.
 
@@ -133,7 +133,7 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_ProviderNoticeBody>RimWorldAI puede enviar sus solicitudes a {0} en lugar del modelo en tu computadora. Las solicitudes cuentan para el plan que ya pagas; el mod no cobra nada por esto y nunca ve la contraseña de tu cuenta.
 
 Lo que sale de tu computadora:
-- Descripciones de arte: el tipo de objeto, su material y calidad, y el propio título y descripción del juego para este.
+- Descripciones de arte: el tipo de objeto, su material y calidad, el propio título y descripción del juego para este, el suceso que muestra su imagen con su fecha, lugar y las personas que aparecen, y el nombre del artista que lo hizo, con su historia cuando la colonia la conoce.
 - Recuerdos de los colonos: el nombre, edad, género, rasgos y estado de ánimo del colono; los eventos que vivieron (cartas y mensajes, muertes, heridas, colapsos mentales, incursiones y otros incidentes, relatos, conversaciones y pensamientos intensos, junto con los nombres de otros colonos involucrados); y sus recuerdos anteriores.
 - Historias de personas: el nombre, edad, género, rasgos, habilidades, creencia y los trasfondos del juego de una persona, para la historia de dónde viene y cómo actúa; y para una gran hazaña o pérdida, ese evento con los que lo rodean y la historia escrita hasta ahora.
 

@@ -14,6 +14,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
     private readonly RuntimeCommands commands;
     private SettingsPage? settingsPage;
     private SettingsCard? runtimeCard;
+    private static bool noticeShown;
 
     public static AICoreMod? Instance { get; private set; }
     public static AICoreSettings? Settings { get; private set; }
@@ -111,21 +112,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Events = events;
         Consolidator = consolidator;
         // Profiles are written one pawn at a time under the same rule, except that on a hosted provider the player must
-        // have read the notice version that names them, since an earlier one did not: the first time profiles wait on
-        // it in a session, the notice shows by itself.
-        var noticeShown = false;
-        bool ProfilesAllowed()
-        {
-            if (runtime.Snapshot.Status != ServerStatus.Online) return false;
-            if (settings.Provider == ModelProvider.Local || !ProviderNotice.Needed(settings)) return true;
-            if (!noticeShown)
-            {
-                noticeShown = true;
-                LogTool.Message($"Profiles wait until the {ProviderNotice.ProviderName(settings.Provider)} notice is read");
-                _ = GameThread.Perform(() => ProviderNotice.Show(settings.Provider, settings, static () => { }));
-            }
-            return false;
-        }
+        // have read the notice version that names them (NoticeRead).
+        bool ProfilesAllowed() => runtime.Snapshot.Status == ServerStatus.Online && NoticeRead(ProviderNotice.StoriesVersion);
         var profiles = new ProfileService(() => ledger.Session, ProfilesAllowed, Client);
         consolidator.Remarkable = (pawn, eventSeq) => profiles.SagaFor(pawn, eventSeq);
         consolidator.Prepare = (pawn, run) => profiles.Translations.Then(pawn, _ => run());
@@ -151,6 +139,22 @@ public class AICoreMod : Mod, ISettingsCardProvider
             ledger.Close(TimeSpan.FromSeconds(3));
             return true;
         };
+    }
+
+    // Whether jobs that send what a notice version names may go out: always on this computer, else once the player has
+    // read that version or a newer one, since an earlier one did not name it. The first time a job waits on the notice
+    // in a session, the notice shows by itself.
+    public static bool NoticeRead(int version)
+    {
+        if (Settings is not { } settings) return false;
+        if (settings.Provider == ModelProvider.Local || ProviderNotice.Read(settings, version)) return true;
+        if (!noticeShown)
+        {
+            noticeShown = true;
+            LogTool.Message($"Requests wait until the {ProviderNotice.ProviderName(settings.Provider)} notice is read");
+            _ = GameThread.Perform(() => ProviderNotice.Show(settings.Provider, settings, static () => { }));
+        }
+        return false;
     }
 
     // Core's own card on the shelf, found by the same scan as every other provider's.

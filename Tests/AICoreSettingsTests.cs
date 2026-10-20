@@ -48,4 +48,21 @@ public class AICoreSettingsTests
 
         Assert.Equal(ProviderChoice.LocalModel, settings.ProviderChoice);
     }
+
+    [Fact]
+    public void A_notice_read_at_one_version_covers_the_data_it_named()
+    {
+        var settings = new AICoreSettings { Provider = ModelProvider.ChatGpt, AcceptedProviderNotice = ProviderNotice.StoriesVersion };
+
+        // the stories of people were named at version 2; the artist only from version 3
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.StoriesVersion));
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
+        Assert.True(ProviderNotice.Needed(settings));
+
+        settings.AcceptedProviderNotice = ProviderNotice.Version;
+
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.StoriesVersion));
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
+        Assert.False(ProviderNotice.Needed(settings));
+    }
 }

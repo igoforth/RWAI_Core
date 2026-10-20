@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI peut envoyer ses requêtes à {0} au lieu du modèle qu'il télécharge. Les requêtes sont envoyées à l'adresse que vous saisissez ; quiconque gère ce serveur peut les voir. Le mod stocke l'adresse et la clé uniquement sur cet ordinateur.
 
 Ce qui quitte votre ordinateur :
-- Descriptions d'œuvres d'art : le type d'objet, son matériau et sa qualité, ainsi que le titre et la description fournis par le jeu.
+- Descriptions des œuvres d'art : le type d'objet, son matériau et sa qualité, le titre et la description fournis par le jeu, l'événement que montre son image avec sa date, son lieu et les personnes concernées, et le nom de l'artiste qui l'a créée, avec son histoire quand la colonie la connaît.
 - Souvenirs des colon(e)s : le nom, l'âge, le genre, les traits et l'humeur du/de la colon(e) ; les événements qu meublent sa vie (lettres et messages, décès, blessures, crises mentales, raids et autres incidents, contes, conversations et pensées marquantes, avec les noms des autres colon(e)s impliqué(e)s) ; ainsi que ses souvenirs antérieurs.
 - Histoires des personnes : le nom, l'âge, le genre, les traits, les compétences, la conviction et le passé d'une personne selon le jeu, pour l'histoire de ses origines et de son comportement ; et pour un haut fait ou une perte majeure, cet événement avec son contexte et l'histoire rédigée jusqu'ici.
 
@@ -133,7 +133,7 @@ Les souvenirs sont triés pendant que les colon(e)s dorment, les histoires sont 
     <RWAI_ProviderNoticeBody>RimWorldAI peut envoyer ses requêtes à {0} au lieu d'utiliser le modèle situé sur votre ordinateur. Les requêtes sont déduites du forfait que vous payez déjà ; le mod ne facture rien pour cela et n'a jamais accès au mot de passe de votre compte.
 
 Ce qui quitte votre ordinateur :
-- Descriptions des œuvres d'art : le type d'objet, son matériau et sa qualité, ainsi que le titre et la description fournis par le jeu.
+- Descriptions des œuvres d'art : le type d'objet, son matériau et sa qualité, le titre et la description fournis par le jeu, l'événement que montre son image avec sa date, son lieu et les personnes concernées, et le nom de l'artiste qui l'a créée, avec son histoire quand la colonie la connaît.
 - Souvenirs des colonisés : le nom, l'âge, le genre, les traits et l'humeur du colon ; les événements qu'il a vécus (lettres et messages, décès, blessures, crises mentales, raids et autres incidents, récits, conversations et pensées marquantes, avec les noms des autres colons impliqués) ; ainsi que leurs souvenirs antérieurs.
 - Histoires des personnages : le nom d'une personne, son âge, son genre, ses traits, ses compétences, son idéoligion et les背景s (backstories) du jeu, pour générer l'histoire de ses origines et de son comportement ; et pour un grand haut fait ou une perte majeure, cet événement avec son contexte et l'histoire rédigée jusqu'ici.
 

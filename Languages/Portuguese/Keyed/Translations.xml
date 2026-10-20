@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>O RimWorldAI pode enviar os seus pedidos para {0} em vez do modelo que transfere. Os pedidos vão para o endereço introduzido; quem gerir esse servidor tem acesso aos mesmos. O mod guarda o endereço e a chave apenas neste computador.
 
 O que sai do seu computador:
-- Descrições de arte: o tipo de item, o seu material e qualidade, e o título e descrição originais do jogo para o mesmo.
+- Descrições de arte: o tipo de item, o seu material e qualidade, o título e descrição do próprio jogo para ele, o acontecimento que a sua imagem mostra com a data, o local e as pessoas envolvidas, e o nome do artista que o fez, com a sua história quando a colónia a conhece.
 - Memórias de colonos: o nome, idade, género, traços e humor do colono; os eventos pelos quais passou (cartas e mensagens, mortes, ferimentos, colapsos mentais, incursões e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e as suas memórias anteriores.
 - Histórias de pessoas: o nome, idade, género, traços, competências, crenças e antecedentes do jogo de uma pessoa, para a história de onde vem e como se comporta; e no caso de um grande feito ou perda, esse evento juntamente com os acontecimentos em redor e a história escrita até ao momento.
 
@@ -133,7 +133,7 @@ As memórias são organizadas enquanto os colonos dormem, as histórias são esc
     <RWAI_ProviderNoticeBody>O RimWorldAI pode enviar os seus pedidos para o {0} em vez do modelo no seu computador. Os pedidos são contabilizados no plano que já paga; o mod não cobra nada por isto e nunca vê a palavra-passe da sua conta.
 
 O que sai do seu computador:
-- Descrições de arte: o tipo de item, o seu material e qualidade, e o título e descrição do próprio jogo para ele.
+- Descrições de arte: o tipo de item, o seu material e qualidade, o título e descrição do próprio jogo para ele, o acontecimento que a sua imagem mostra com a data, o local e as pessoas envolvidas, e o nome do artista que o fez, com a sua história quando a colónia a conhece.
 - Memórias dos colonos: o nome, idade, género, traços e humor do colono; os eventos que viveu (cartas e mensagens, mortes, ferimentos, colapsos mentais, assaltos e outros incidentes, contos, conversas e pensamentos marcantes, com os nomes dos outros colonos envolvidos); e as suas memórias anteriores.
 - Histórias de pessoas: o nome, idade, género, traços, aptidões, crença e as biografias do jogo de uma pessoa, para a história de onde vem e como age; e para um grande feito ou perda, esse evento com os que o rodeiam e a história escrita até ao momento.
 

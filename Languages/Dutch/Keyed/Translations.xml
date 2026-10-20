@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken worden verzonden naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
 
 Wat je computer verlaat:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de eigen titel en beschrijving van de game ervoor.
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, de titel en beschrijving die het spel er zelf aan geeft, de gebeurtenis die de afbeelding toont met datum, plaats en de mensen erin, en de naam van de kunstenaar die het maakte, met diens verhaal als de kolonie dat kent.
 - Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en het humeur van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
 - Verhalen van mensen: iemands naam, leeftijd, geslacht, eigenschappen, vaardigheden, overtuiging en de achtergrondverhalen van het spel, voor het verhaal over waar ze vandaan komen en hoe ze zich gedragen; en bij een grote daad of een groot verlies, die gebeurtenis met de omstandigheden eromheen en het verhaal dat tot nu toe is geschreven.
 
@@ -133,7 +133,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProviderNoticeBody>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model op je computer. Verzoeken tellen mee voor het abonnement waar je al voor betaalt; de mod brengt hiervoor niets in rekening en ziet nooit je accountwachtwoord.
 
 Wat je computer verlaat:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, en de titel en beschrijving die het spel er zelf aan geeft.
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, de titel en beschrijving die het spel er zelf aan geeft, de gebeurtenis die de afbeelding toont met datum, plaats en de mensen erin, en de naam van de kunstenaar die het maakte, met diens verhaal als de kolonie dat kent.
 - Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en de stemming van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
 - Verhalen van mensen: iemands naam, leeftijd, geslacht, eigenschappen, vaardigheden, overtuiging en de achtergrondverhalen uit het spel, voor het verhaal over waar ze vandaan komen en hoe ze zich gedragen; en bij een grote daad of een groot verlies, die gebeurtenis met de omringende gebeurtenissen en het tot dan toe geschreven verhaal.
 

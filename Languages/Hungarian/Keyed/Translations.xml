@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>A RimWorldAI a(z) {0} részére is elküldheti a kéréseit a letöltött modell helyett. A kérések az általad megadott címre érkeznek; bárki, aki azt a szervert üzemelteti, láthatja azokat. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása róla.
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri.
 - Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, jellemvonásai, jártasságai, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); hősies tettekről vagy veszteségekről szóló események a környező körülményekkel és az eddig megírt történettel együtt.
 
@@ -133,7 +133,7 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a története
     <RWAI_ProviderNoticeBody>A RimWorldAI a számítógépeden lévő modell helyett a(z) {0} szolgáltatónak is elküldheti a kéréseit. A kérések a már kifizetett előfizetésed terhére futnak; a mod semmit nem számol fel ezért, és soha nem látja a fiókod jelszavát.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, valamint a játék saját címe és leírása a tárgyról.
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri.
 - Telepesek emlékei: a telepes neve, kora, neme, tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, tulajdonságai, képességei, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); illetve egy nagy tett vagy veszteség esetén maga az esemény a környező körülményekkel és az eddig megírt történettel együtt.
 

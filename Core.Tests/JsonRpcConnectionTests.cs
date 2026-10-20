@@ -57,7 +57,7 @@ public class JsonRpcConnectionTests
         await using var connection = await ConnectAsync(server);
 
         _ = await connection.InvokeAsync("art_description",
-            new ArtDescriptionParams(7, "T", "D", TestArt.Piece with { Material = null }, SupportedLanguage.ChineseSimplified),
+            new ArtDescriptionParams(7, "T", "D", TestArt.Piece with { Material = null }, SupportedLanguage.ChineseSimplified, KeepTitle: false),
             RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
 
         var p = server.Requests.Single().Params!.Value;
@@ -99,9 +99,9 @@ public class JsonRpcConnectionTests
         });
         await using var connection = await ConnectAsync(server);
 
-        var first = connection.InvokeAsync("art_description", new ArtDescriptionParams(1, "", "", TestArt.Piece, SupportedLanguage.English), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
+        var first = connection.InvokeAsync("art_description", new ArtDescriptionParams(1, "", "", TestArt.Piece, SupportedLanguage.English, KeepTitle: false), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
         await firstStarted.Task;
-        var second = await connection.InvokeAsync("art_description", new ArtDescriptionParams(2, "", "", TestArt.Piece, SupportedLanguage.English), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
+        var second = await connection.InvokeAsync("art_description", new ArtDescriptionParams(2, "", "", TestArt.Piece, SupportedLanguage.English, KeepTitle: false), RpcJsonContext.Default.ArtDescriptionParams, RpcJsonContext.Default.ArtDescriptionWireResult, CancellationToken.None);
         Assert.Equal(2, second.ThingHash);
         Assert.False(first.IsCompleted);
 

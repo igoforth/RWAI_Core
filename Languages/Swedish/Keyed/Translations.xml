@@ -104,7 +104,7 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan skicka sina förfrågningar till {0} i stället för till modellen som laddas ned. Förfrågningar skickas till adressen du anger; den som driver den servern ser dem. Modden sparar endast adressen och nyckeln på den här datorn.
 
 Vad som lämnar din dator:
-- Konstbeskrivningar: typen av föremål, dess material och kvalitet, samt spelets egen titel och beskrivning för det.
+- Konstbeskrivningar: typen av föremål, dess material och kvalitet, spelets egna titel och beskrivning av det, händelsen som dess bild visar med datum, plats och personerna i den, och namnet på konstnären som gjorde det, med hens berättelse när kolonin känner till den.
 - Kolonisters minnen: kolonistens namn, ålder, kön, drag och humör; händelserna de var med om (brev och meddelanden, dödsfall, skador, sammanbrott, räder och andra incidenter, berättelser, konversationer och starka tankar, med namnen på de andra involverade kolonisterna); samt deras tidigare minnen.
 - Personers berättelser: en mecenats eller en persons namn, ålder, kön, drag, färdigheter, tro och spelets bakgrundshistorier, för berättelsen om varifrån de kommer och hur de agerar; och vid en stor bedrift eller förlust, den händelsen med de omkringliggande händelserna och berättelsen som skrivits hittills.
 
@@ -133,7 +133,7 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer uppmä
     <RWAI_ProviderNoticeBody>RimWorldAI kan skicka sina förfrågningar till {0} i stället för till modellen på din dator. Förfrågningarna räknas av från den abonnemangsplan du redan betalar för; modden tar inget betalt för detta och ser aldrig ditt kontolösenord.
 
 Vad som lämnar din dator:
-- Konstbeskrivningar: typen av föremål, dess material och kvalitet, samt spelets egna titel och beskrivning av det.
+- Konstbeskrivningar: typen av föremål, dess material och kvalitet, spelets egna titel och beskrivning av det, händelsen som dess bild visar med datum, plats och personerna i den, och namnet på konstnären som gjorde det, med hens berättelse när kolonin känner till den.
 - Kolonisters minnen: kolonistens namn, ålder, kön, drag och humör; händelserna de har genomlevt (brev och meddelanden, dödsfall, skador, sammanbrott, räder och andra incidenter, berättelser, konversationer och starka tankar, med namnen på de andra involverade kolonisterna); samt deras tidigare minnen.
 - Personberättelser: en persons namn, ålder, kön, drag, färdigheter, tro och spelets bakgrundshistorier, för berättelsen om var de kommer ifrån och hur de agerar; och vid en stor bragd eller förlust, den händelsen med de omkringliggande händelserna och berättelsen som skrivits hittills.
 

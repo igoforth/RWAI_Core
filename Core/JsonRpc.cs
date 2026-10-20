@@ -407,7 +407,7 @@ public sealed record ProviderCheckResult(ProviderStatusWire ProviderStatus, IRea
 
 public sealed record EmptyResult;
 
-public sealed record ArtDescriptionParams(int ThingHash, string Title, string Description, ArtPiece Piece, SupportedLanguage Language);
+public sealed record ArtDescriptionParams(int ThingHash, string Title, string Description, ArtPiece Piece, SupportedLanguage Language, bool KeepTitle);
 
 public sealed record ArtDescriptionWireResult(int ThingHash, string Title, string Description);
 
