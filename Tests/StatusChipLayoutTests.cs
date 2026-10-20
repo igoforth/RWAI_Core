@@ -57,4 +57,15 @@ public class StatusChipLayoutTests
         Assert.Equal(700f, rect.y);
         Assert.Equal(size, rect.size);
     }
+
+    [Fact]
+    public void Fallback_chip_sits_left_of_the_controls_column_at_its_foot()
+    {
+        var size = StatusChipLayout.Size(false);
+        var rect = StatusChipLayout.FallbackRect(new Vector2(1920f, 1080f), size);
+
+        Assert.Equal(1920f - StatusChipLayout.ColumnWidth - StatusChipLayout.PlayScreenMargin, rect.xMax);
+        Assert.Equal(1080f - StatusChipLayout.BottomBar, rect.yMax);
+        Assert.Equal(size, rect.size);
+    }
 }

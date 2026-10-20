@@ -143,6 +143,7 @@ public static class DraftLabels
             Quest = Frame("RWAI_EncounterQuest", e.Quest),
             QuestOf = Frame("RWAI_EncounterQuestOf", e.QuestOf),
             Met = Frame("RWAI_EncounterMet", e.Met),
+            Made = Frame("RWAI_EncounterMade", e.Made),
             AsKindOf = Frame("RWAI_EncounterAsKindOf", e.AsKindOf),
             AsKind = Frame("RWAI_EncounterAsKind", e.AsKind),
             AsStrangerOf = Frame("RWAI_EncounterAsStrangerOf", e.AsStrangerOf),

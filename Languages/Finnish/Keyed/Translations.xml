@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI voi lähettää pyyntönsä osoitteeseen {0} sen mallin sijaan, jonka se lataa. Pyynnöt menevät syöttämääsi osoitteeseen; palvelimen ylläpitäjä näkee ne. Moduuli tallentaa osoitteen ja avaimen vain tälle tietokoneelle.
 
 Mitä tietokoneeltasi lähtee:
-- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen.
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen; sarkofagista myös siinä lepäävän nimi ja kuolinpäivä sekä tämän tarina, kun siirtokunta tuntee sen.
+- Kirjojen tekstit: kirjan tyyppi, sen laatu, pelin oma nimi ja kuvaus sille sekä se, mitä sen lukeminen opettaa tai saa aikaan.
 - Siirtolaisten muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermoromahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset, mukaan lukien muiden mukana olleiden siirtolaisten nimet); sekä heidän aiemmat muistonsa.
 - Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot tarinaa varten siitä, mistä he tulevat ja miten he toimivat; ja suuronnettomuuden tai -teon kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tilanteineen sekä tähän asti kirjoitettu tarina.
 
 Mitä tietokoneeltasi ei koskaan lähde: tallennustiedostosi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden ID:t ja mikään muista moduuleista peräisin oleva.
 
-Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa siirtokunnan huomion kohteeksi ja taidetta kuvaillaan sitä avattaessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelaamisen aikana; Jatka-painike sallii tämän.
+Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa siirtokunnan huomion kohteeksi ja taidetta ja kirjoja kuvaillaan niitä avattaessa, joten RimWorldAI lähettää pyyntöjä itsekseen pelaamisen aikana; Jatka-painike sallii tämän.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Sovellettavat ehdot ovat sen palvelimen ehtoja, johon osoitat modin. Jos kyseessä on tällä tietokoneella oleva ohjelma, mitään ei mene kyseistä ohjelmaa pidemmälle; jos se on jossain muualla sijaitseva koneesi, pyynnöt kulkevat sinne verkkoosi kautta.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProviderNoticeBody>RimWorldAI voi lähettää pyyntönsä palveluun {0} tietokoneellasi olevan mallin sijaan. Pyynnöt kuluttavat jo maksamaasi tilausta. Modi ei veloita tästä mitään eikä koskaan näe tilisi salasanaa.
 
 Mitä tietokoneeltasi lähtee:
-- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen.
+- Taiteen kuvaukset: esineen tyyppi, sen materiaali ja laatu, pelin oma otsikko ja kuvaus sille, tapahtuma, jota sen kuva esittää, päivämäärineen, paikkoineen ja henkilöineen, sekä sen tehneen taiteilijan nimi ja tämän tarina, kun siirtokunta tuntee sen; sarkofagista myös siinä lepäävän nimi ja kuolinpäivä sekä tämän tarina, kun siirtokunta tuntee sen.
+- Kirjojen tekstit: kirjan tyyppi, sen laatu, pelin oma nimi ja kuvaus sille sekä se, mitä sen lukeminen opettaa tai saa aikaan.
 - Siirtolaisen muistot: siirtolaisen nimi, ikä, sukupuoli, luonteenpiirteet ja mieliala; heidän kokemansa tapahtumat (kirjeet ja viestit, kuolemat, loukkaantumiset, hermorohahdukset, hyökkäykset ja muut vaaratilanteet, tarinat, keskustelut ja voimakkaat ajatukset sekä muiden niihin liittyvien siirtolaisten nimet); ja heidän aiemmat muistonsa.
 - Henkilöiden tarinat: henkilön nimi, ikä, sukupuoli, luonteenpiirteet, taidot, vakaumus ja pelin taustatiedot (tarinaan siitä, mistä he ovat kotoisin ja miten he käyttäytyvät); sekä suuren teon tai menetyksen kohdalla kyseinen tapahtuma sitä edeltävine ja seuraavine tapahtumineen sekä siihen asti kirjoitettu tarina.
 
 Mitä ei koskaan lähde tietokoneeltasi: pelitallennuksesi, tälle tietokoneelle tallennettu tapahtumahistoria, esineiden tunnisteet (ID:t), tilisi tunnistetiedot eikä mitään muista modeista.
 
-Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa huomion kohteeksi ja taidetta kuvailtaessa avaat sen, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta; Jatka-painike sallii tämän.
+Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkilöiden noustessa huomion kohteeksi ja taidetta ja kirjoja kuvaillaan, kun avaat ne, joten RimWorldAI lähettää pyyntöjä itsekseen pelatessasi ilman erillistä vahvistusta joka kerta; Jatka-painike sallii tämän.
 
 {1}
 
@@ -338,4 +340,15 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_EncounterAsKind>{0}, kun hän oli {1} ilman ryhmittymää</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, tuntemattomana ryhmittymästä {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, muukalaisena ilman ryhmittymää</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Joitakin osia ei voitu käynnistää, todennäköisesti koska toinen modi muuttaa samaa pelin koodia: {0}. Pelin loki nimeää jokaisen.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>osa RimWorldAI Corea</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>tervetuloikkuna ja päävalikon merkki</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>palvelimen merkki pelinäkymässä</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>tallennusten nimet siirtokunnan historiassa</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>taustatyö (muistot, profiilit ja käännökset)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>siirtolaisten muistot tapahtumista</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>miten siirtolaiset tavattiin ensimmäisen kerran</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>RimWorldAI-taustatarinat Bio-välilehdellä</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>Profiili-välilehti</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>luotu siirtokunnassa, ei tavattu</RWAI_EncounterMade>
 </LanguageData>

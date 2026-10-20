@@ -8,12 +8,15 @@ namespace AICore;
 // Continue allows. Shown once per notice version; a newer version shows again.
 public sealed class ProviderNotice : Notice
 {
-    public const int Version = 3;
+    public const int Version = 4;
 
     // The first versions that name a kind of data: the stories of people (origin, persona, saga), then the artist of an
-    // artwork with their story. A job that sends one waits on its version, not on a later one that added something else.
+    // artwork with their story, then a book's texts and what reading it does, and the one who lies in a sarcophagus with
+    // their story. A job that sends one waits on its version, not on a later one that added something else.
     public const int StoriesVersion = 2;
     public const int ArtistsVersion = 3;
+    public const int BooksVersion = 4;
+    public const int BuriedVersion = 4;
 
     private readonly AICoreSettings settings;
     private readonly Action onContinue;

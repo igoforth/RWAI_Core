@@ -122,7 +122,7 @@ public static class DevActionsRegistration
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
-                if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} is not a humanlike flesh pawn");
+                if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} gets no profile (not humanlike, or its race opts out)");
                 profiles.Offer(pawn, ProfileTrigger.Seen);
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
@@ -134,7 +134,7 @@ public static class DevActionsRegistration
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
-                if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} is not a humanlike flesh pawn");
+                if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} gets no profile (not humanlike, or its race opts out)");
                 if (!profiles.ProfileNow(pawn)) throw new InvalidOperationException("no game, ledger session or online server, the pawn has a job in flight, or it cannot be reflected now");
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles

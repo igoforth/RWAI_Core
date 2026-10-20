@@ -59,10 +59,17 @@ public class AICoreSettingsTests
         Assert.False(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
         Assert.True(ProviderNotice.Needed(settings));
 
+        // books and the one in a sarcophagus only from version 4
+        settings.AcceptedProviderNotice = ProviderNotice.ArtistsVersion;
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.BooksVersion));
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.BuriedVersion));
+
         settings.AcceptedProviderNotice = ProviderNotice.Version;
 
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.StoriesVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.BooksVersion));
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.BuriedVersion));
         Assert.False(ProviderNotice.Needed(settings));
     }
 }

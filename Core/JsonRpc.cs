@@ -411,6 +411,10 @@ public sealed record ArtDescriptionParams(int ThingHash, string Title, string De
 
 public sealed record ArtDescriptionWireResult(int ThingHash, string Title, string Description);
 
+public sealed record BookDescriptionParams(int ThingHash, string Title, string Description, BookFacts Book, SupportedLanguage Language);
+
+public sealed record BookDescriptionWireResult(int ThingHash, string Title, string Description);
+
 // Chain is the JSON array [[timeline_id, up_to_seq], ...] that TimelineChain.Json holds, passed through as is. Names
 // maps each placeholder key the rows the server reads may hold to its current name (NameTokens); a key it lacks is
 // rendered with the name the placeholder stored.
@@ -444,8 +448,9 @@ public sealed record SagaEntryWire(long Tick, string Text);
 
 // The profile jobs' params open with the pawn's facts (the consolidate shape without the mood, plus adult and
 // born_in_colony).
-// Encounter is omitted when the pawn has no encounter row (a pawn born in the colony).
-public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language, string? Encounter = null);
+// Encounter is omitted when the pawn has no encounter row (a pawn born in the colony); MadeInColony is true for a pawn
+// the colony made rather than met.
+public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language, string? Encounter = null, bool MadeInColony = false);
 
 public sealed record SplitOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language);
 
@@ -490,6 +495,8 @@ public sealed record TranslateTextsResult(IReadOnlyList<TranslatedTextWire> Text
 [JsonSerializable(typeof(EmptyResult))]
 [JsonSerializable(typeof(ArtDescriptionParams))]
 [JsonSerializable(typeof(ArtDescriptionWireResult))]
+[JsonSerializable(typeof(BookDescriptionParams))]
+[JsonSerializable(typeof(BookDescriptionWireResult))]
 [JsonSerializable(typeof(ConsolidateParams))]
 [JsonSerializable(typeof(ConsolidateWireResult))]
 [JsonSerializable(typeof(WriteOriginParams))]

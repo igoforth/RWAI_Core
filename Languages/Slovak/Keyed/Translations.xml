@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI môže posielať svoje požiadavky na {0} namiesto modelu, ktorý sťahuje. Požiadavky idú na adresu, ktorú zadáte; ktokoľvek prevádzkuje daný server, ich uvidí. Mód ukladá adresu a kľúč iba v tomto počítači.
 
 Čo opúšťa váš počítač:
-- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, samotný názov a popis z hry, udalosť, ktorú jeho obraz zachytáva, s dátumom, miestom a ľuďmi v nej, a meno umelca, ktorý ho vytvoril, s jeho príbehom, ak ho kolónia pozná.
+- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, samotný názov a popis z hry, udalosť, ktorú jeho obraz zachytáva, s dátumom, miestom a ľuďmi v nej, a meno umelca, ktorý ho vytvoril, s jeho príbehom, ak ho kolónia pozná; pri sarkofágu aj meno toho, kto v ňom leží, a dátum jeho smrti, s jeho príbehom, ak ho kolónia pozná.
+- Texty kníh: druh knihy, jej kvalita, samotný názov a popis z hry a to, čo čítanie knihy naučí alebo spôsobí.
 - Spomienky kolonisov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich skoršie spomienky.
 - Príbehy ľudí: meno osoby, vek, pohlavie, črty, zručnosti, presvedčenie a príbehy z pozadia v hre pre príbeh o tom, odkiaľ pochádzajú a ako sa správajú; a pri veľkom skutku alebo strate aj daná udalosť s okolitými okolnosťami a doteraz napísaným príbehom.
 
 Čo nikdy neopustí váš počítač: vaše uloženia hry, záznam udalostí uchovávaný v tomto počítači, ID predmetov a cokolvek z iných módov.
 
-Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, a umenie sa popisuje, keď ho otvoríte, takže RimWorldAI posiela požiadavky samostatne počas hrania; Pokračovať to umožní.
+Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, a umenie a knihy sa popisujú, keď ich otvoríte, takže RimWorldAI posiela požiadavky samostatne počas hrania; Pokračovať to umožní.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Platia akékoľvek podmienky servera, na ktorý tento mód nasmerujete. Ak ide o program v tomto počítači, nič nejde ďalej než do daného programu; ak ide o váš stroj niekde inde, požiadavky putujú tam cez vašu sieť.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProviderNoticeBody>RimWorldAI môže posielať svoje požiadavky na {0} namiesto modelu vo vašom počítači. Požiadavky sa započítavajú do predplatného, ktoré si už platíte; mód si za to nič neúčtuje a nikdy neuvidí heslo k vášmu účtu.
 
 Čo opúšťa váš počítač:
-- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, samotný názov a popis z hry, udalosť, ktorú jeho obraz zachytáva, s dátumom, miestom a ľuďmi v nej, a meno umelca, ktorý ho vytvoril, s jeho príbehom, ak ho kolónia pozná.
+- Popisy umeleckých diel: druh predmetu, jeho materiál a kvalita, samotný názov a popis z hry, udalosť, ktorú jeho obraz zachytáva, s dátumom, miestom a ľuďmi v nej, a meno umelca, ktorý ho vytvoril, s jeho príbehom, ak ho kolónia pozná; pri sarkofágu aj meno toho, kto v ňom leží, a dátum jeho smrti, s jeho príbehom, ak ho kolónia pozná.
+- Texty kníh: druh knihy, jej kvalita, samotný názov a popis z hry a to, čo čítanie knihy naučí alebo spôsobí.
 - Spomienky kolonistov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich predchádzajúce spomienky.
 - Príbehy ľudí: meno osoby, vek, pohlavie, črty, zručnosti, presvedčenie a príbehy z pozadia v hre (o tom, odkiaľ pochádzajú a ako sa správajú); a v prípade veľkého skutku alebo straty aj daná udalosť s okolitým kontextom a doteraz napísaným príbehom.
 
 Čo nikdy neopúšťa váš počítač: vaše uloženia hry, záznam udalostí uložený v tomto počítači, ID predmetov, identita vášho účtu a čokoľvek z iných módov.
 
-Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, a umenie sa popisuje, keď ho otvoríte. RimWorldAI teda posiela požiadavky automaticky počas hrania bez toho, aby sa zakaždým pýtal; tlačidlo Pokračovať to umožní.
+Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, a umenie a knihy sa popisujú, keď ich otvoríte. RimWorldAI teda posiela požiadavky automaticky počas hrania bez toho, aby sa zakaždým pýtal; tlačidlo Pokračovať to umožní.
 
 {1}
 
@@ -338,4 +340,15 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_EncounterAsKind>{0} ako {1} bez frakcie</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, ako cudzinec z frakcie {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, ako cudzinec bez frakcie</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Niektoré časti sa nepodarilo spustiť, najskôr preto, že iný mod mení rovnaký kód hry: {0}. Herný log uvádza každú z nich.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>časť RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>uvítacie okno a odznak v hlavnej ponuke</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>odznak servera na hernej obrazovke</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>názvy uložených hier v histórii kolónie</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>práca na pozadí (spomienky, profily a preklady)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>spomienky kolonistov na to, čo sa deje</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>ako sa s kolonistami prvýkrát stretli</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>minulosti od RimWorldAI v karte Životopis</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>karta Profil</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>vytvorený v kolónii, nie stretnutý</RWAI_EncounterMade>
 </LanguageData>

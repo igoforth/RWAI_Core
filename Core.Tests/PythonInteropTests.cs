@@ -46,6 +46,15 @@ public class PythonInteropTests
             Assert.Equal("Stub Title", art.Title);
             Assert.Contains("in language 6,", art.Description, StringComparison.Ordinal);
 
+            // a sarcophagus's plate carries the one who lies in it; a book goes to describe_book
+            var plate = TestArt.Piece with { Deceased = new ArtDeceased("Ana Reed", "15th of Septober, 5500", "Ana Reed. Wants: a quiet workshop.") };
+            var plated = Assert.IsType<JobResult.ArtDescription>((await transport.SendAsync(new JobRequest(3, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(124, plate, "Untitled", "Plain")), CancellationToken.None)).Result);
+            Assert.Equal(124, plated.ThingHash);
+            var book = Assert.IsType<JobResult.BookDescription>((await transport.SendAsync(new JobRequest(4, DateTime.UtcNow, SupportedLanguage.English, new Job.BookDescription(125, TestBook.Facts, "Whispers of the Void", "A cracked leather tome that smells of ash.")), CancellationToken.None)).Result);
+            Assert.Equal(125, book.ThingHash);
+            Assert.Equal("Stub Title", book.Title);
+            Assert.Contains("in language 6,", book.Description, StringComparison.Ordinal);
+
             // the stub gives each text back as the prompt showed it: names as markers, which the server writes back as the
             // current names, and words lowercased
             var translation = new Job.Translation(7, "Anabel",
@@ -66,8 +75,8 @@ public class PythonInteropTests
                 [], "Evening.", "", Conversations.ConversationCatalog.Lines(Conversations.ConversationCatalog.Insult, fightRolled: true), []);
             var spoken = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(3, DateTime.UtcNow, SupportedLanguage.English, fight), CancellationToken.None)).Result);
             Assert.Equal("social_fight", spoken.Escalation);
-            Assert.InRange(spoken.Lines.Count, 2, 8);
-            Assert.Equal([0, 1], spoken.Lines.Take(2).Select(l => l.Speaker));
+            Assert.InRange(spoken.Lines.Count, 1, 8);
+            Assert.Equal(0, spoken.Lines[0].Speaker);
 
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);

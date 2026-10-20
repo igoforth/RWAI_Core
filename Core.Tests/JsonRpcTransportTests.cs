@@ -118,6 +118,54 @@ public class JsonRpcTransportTests
         Assert.False(sent[1].GetProperty("keep_title").GetBoolean());
     }
 
+    [Fact]
+    public async Task The_one_who_lies_in_a_sarcophagus_travels_with_the_art_job()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+        var piece = TestArt.Piece with { Deceased = new ArtDeceased("Ana Reed", "15th of Septober, 5500", null) };
+
+        _ = await transport.SendAsync(new JobRequest(5, DateTime.UtcNow, SupportedLanguage.English, new Job.ArtDescription(11, piece, "Plate", "Plain")), CancellationToken.None);
+        _ = await transport.SendAsync(ArtJob(12), CancellationToken.None);
+
+        var sent = server.Requests.Where(r => r.Method == "art_description").Select(r => r.Params!.Value).ToList();
+        var deceased = sent[0].GetProperty("piece").GetProperty("deceased");
+        Assert.Equal("Ana Reed", deceased.GetProperty("name").GetString());
+        Assert.Equal("15th of Septober, 5500", deceased.GetProperty("died").GetString());
+        // a dead person without a story sends no card, and any other piece no deceased
+        Assert.False(deceased.TryGetProperty("card", out _));
+        Assert.False(sent[1].GetProperty("piece").TryGetProperty("deceased", out _));
+    }
+
+    [Fact]
+    public async Task A_book_job_maps_onto_describe_book_and_back()
+    {
+        await using var server = FakeRpcServer.Start(r => FakeRpcServer.Standard(r));
+        await using var transport = new JsonRpcTransport(server.Endpoint, "1", Fast);
+        await transport.ConnectAsync(CancellationToken.None);
+
+        var response = await transport.SendAsync(
+            new JobRequest(6, DateTime.UtcNow, SupportedLanguage.French, new Job.BookDescription(13, TestBook.Facts, "Whispers of the Void", "A cracked leather tome.")),
+            CancellationToken.None);
+
+        var book = Assert.IsType<JobResult.BookDescription>(response.Result);
+        Assert.Equal(13, book.ThingHash);
+        Assert.Equal("Bound", book.Title);
+        Assert.Equal("Blurb in language 9", book.Description);
+        var wire = Assert.Single(server.Requests, r => r.Method == "describe_book").Params!.Value;
+        Assert.Equal("Whispers of the Void", wire.GetProperty("title").GetString());
+        Assert.Equal("A cracked leather tome.", wire.GetProperty("description").GetString());
+        var facts = wire.GetProperty("book");
+        Assert.Equal("tome", facts.GetProperty("kind").GetString());
+        Assert.Equal("excellent", facts.GetProperty("quality").GetString());
+        Assert.Equal(0, facts.GetProperty("skills").GetArrayLength());
+        Assert.Equal("Void provocation", facts.GetProperty("anomaly")[0].GetString());
+        Assert.Equal("2.5%", facts.GetProperty("mental_break").GetString());
+        Assert.True(facts.GetProperty("quest").GetBoolean());
+        Assert.False(facts.TryGetProperty("joy", out _));
+    }
+
     private static Task<string> ProfileServer(FakeRpcServer.Received request) => request.Method switch
     {
         "write_origin" => Task.FromResult(FakeRpcServer.Json(new { text = "Ana was raised by wolves." })),

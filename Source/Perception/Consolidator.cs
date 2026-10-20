@@ -1,4 +1,5 @@
 using AICore.Ledger;
+using AICore.Profiles;
 using RimWorld;
 using Verse;
 
@@ -147,6 +148,8 @@ public sealed class Consolidator
         var tick = (long)Find.TickManager.TicksGame;
         foreach (var pawn in PawnsFinder.AllMaps_FreeColonistsSpawned)
         {
+            // memories are part of the profile: a race that gets none (RWAIProfileExtension) is not consolidated
+            if (!ProfileService.Eligible(pawn)) continue;
             var asleep = pawn.health.capacities.CanBeAwake && pawn.CurJob is not null && pawn.jobs.curDriver is { asleep: true };
             if (detector.Observe(pawn.thingIDNumber, tick, asleep, isOnline) is { } reason)
                 Start(current, pawn, reason, tick);

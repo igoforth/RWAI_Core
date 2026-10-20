@@ -114,6 +114,20 @@ public class EncounterTests
     }
 
     [Fact]
+    public void A_scope_open_or_closed_within_the_window_keeps_a_fresh_colonist_from_reading_as_made()
+    {
+        var frames = new EncounterFrames();
+        Assert.False(frames.Busy(1_000, EncounterLimits.MadeQuietTicks));
+        frames.Push("wanderer joins");
+        Assert.True(frames.Busy(1_000, EncounterLimits.MadeQuietTicks));
+        _ = frames.Pop();
+        frames.Linger(new EncounterHow(EncounterCause.Incident, "WandererJoin"), 1_000);
+        Assert.Null(frames.Lingering(1_000 + EncounterLimits.LingerTicks + 1));
+        Assert.True(frames.Busy(1_000 + EncounterLimits.LingerTicks + 1, EncounterLimits.MadeQuietTicks));
+        Assert.False(frames.Busy(1_000 + EncounterLimits.MadeQuietTicks + 1, EncounterLimits.MadeQuietTicks));
+    }
+
+    [Fact]
     public void The_innermost_scope_takes_the_sighting_and_the_letter()
     {
         var frames = new EncounterFrames();

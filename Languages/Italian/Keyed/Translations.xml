@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI può inviare le sue richieste a {0} invece che al modello scaricato. Le richieste vanno all'indirizzo inserito; chiunque gestisca quel server può vederle. La mod memorizza l'indirizzo e la chiave solo su questo computer.
 
 Cosa lascia il tuo computer:
-- Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, il titolo e la descrizione forniti dal gioco stesso, l'evento raffigurato dalla sua immagine con data, luogo e persone coinvolte, e il nome dell'artista che l'ha realizzata, con la sua storia quando la colonia la conosce.
+- Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, il titolo e la descrizione forniti dal gioco stesso, l'evento raffigurato dalla sua immagine con data, luogo e persone coinvolte, e il nome dell'artista che l'ha realizzata, con la sua storia quando la colonia la conosce; su un sarcofago, anche il nome di chi vi riposa e la data della sua morte, con la sua storia quando la colonia la conosce.
+- Testi dei libri: il tipo di libro, la sua qualità, il titolo e la descrizione propri del gioco e ciò che la sua lettura insegna o provoca.
 - Ricordi dei coloni: nome, età, genere, tratti e umore del colono; gli eventi che ha vissuto (lettere e messaggi, morti, ferite, crolli mentali, incursioni e altri incidenti, storie, conversazioni e pensieri forti, con i nomi degli altri coloni coinvolti); e i suoi ricordi precedenti.
 - Storie delle persone: nome, età, genere, tratti, abilità, credo e i background di gioco di una persona, per la storia da cui proviene e come si comporta; e per un'impresa o una perdita importante, quell'evento con ciò che lo circonda e la storia scritta finora.
 
 Cosa non lascia mai il tuo computer: i tuoi file di salvataggio, il registro degli eventi conservato su questo computer, gli ID degli oggetti e qualsiasi cosa proveniente da altre mod.
 
-I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte man mano che le persone si impongono all'attenzione della colonia e l'arte viene descritta quando la apri, quindi RimWorldAI invia richieste autonomamente mentre giochi; Continua permette questo.
+I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte man mano che le persone si impongono all'attenzione della colonia e l'arte e i libri vengono descritti quando li apri, quindi RimWorldAI invia richieste autonomamente mentre giochi; Continua permette questo.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>I termini applicabili sono quelli del server a cui punti la mod. Se si tratta di un programma su questo computer, nulla va oltre tale programma; se si tratta di una tua macchina situata altrove, le richieste viaggiano fino a lì attraverso la tua rete.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
     <RWAI_ProviderNoticeBody>RimWorldAI può inviare le sue richieste a {0} invece che al modello sul tuo computer. Le richieste vengono conteggiate nel piano che già paghi; la mod non addebita nulla per questo e non vede mai la password del tuo account.
 
 Cosa esce dal tuo computer:
-- Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, il titolo e la descrizione forniti dal gioco stesso, l'evento raffigurato dalla sua immagine con data, luogo e persone coinvolte, e il nome dell'artista che l'ha realizzata, con la sua storia quando la colonia la conosce.
+- Descrizioni delle opere d'arte: il tipo di oggetto, il suo materiale e la sua qualità, il titolo e la descrizione forniti dal gioco stesso, l'evento raffigurato dalla sua immagine con data, luogo e persone coinvolte, e il nome dell'artista che l'ha realizzata, con la sua storia quando la colonia la conosce; su un sarcofago, anche il nome di chi vi riposa e la data della sua morte, con la sua storia quando la colonia la conosce.
+- Testi dei libri: il tipo di libro, la sua qualità, il titolo e la descrizione propri del gioco e ciò che la sua lettura insegna o provoca.
 - Ricordi dei coloni: nome, età, sesso, tratti e umore del colono; gli eventi che ha vissuto (lettere e messaggi, morti, ferite, crolli mentali, incursioni e altri incidenti, racconti, conversazioni e pensieri forti, con i nomi degli altri coloni coinvolti); e i suoi ricordi precedenti.
 - Storie delle persone: nome, età, sesso, tratti, abilità, credenze e il passato fornito dal gioco per la storia da cui provengono e come si comportano; e per una grande impresa o perdita, quell'evento insieme a quelli circostanti e alla storia scritta finora.
 
 Cosa non esce mai dal tuo computer: i tuoi file di salvataggio, il registro degli eventi conservato su questo computer, gli ID degli oggetti, l'identità del tuo account e qualsiasi cosa proveniente da altre mod.
 
-I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte quando le persone catturano l'attenzione della colonia e l'arte viene descritta quando la apri, quindi RimWorldAI invia richieste autonomamente mentre giochi, senza un avviso ogni volta; 'Continua' consente questo comportamento.
+I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte quando le persone catturano l'attenzione della colonia e l'arte e i libri vengono descritti quando li apri, quindi RimWorldAI invia richieste autonomamente mentre giochi, senza un avviso ogni volta; 'Continua' consente questo comportamento.
 
 {1}
 
@@ -338,4 +340,15 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
     <RWAI_EncounterAsKind>{0}, come {1} senza fazione</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, come sconosciuto appartenente a {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, come estraneo senza una fazione</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Alcune parti non sono riuscite ad avviarsi, probabilmente perché un'altra mod modifica lo stesso codice di gioco: {0}. Il registro del gioco le elenca una per una.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>una parte di RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>la finestra di benvenuto e il badge del menu principale</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>il badge del server nella schermata di gioco</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>i nomi dei salvataggi nella storia della colonia</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>il lavoro in background (ricordi, profili e traduzioni)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>i ricordi dei coloni su ciò che accade</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>come sono stati incontrati per la prima volta i coloni</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>i trascorsi di RimWorldAI nella scheda Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>la scheda Profilo</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>creato nella colonia, non incontrato</RWAI_EncounterMade>
 </LanguageData>

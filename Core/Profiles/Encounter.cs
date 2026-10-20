@@ -20,13 +20,15 @@ public enum EncounterPlace
 }
 
 // What brought the meeting about: an incident or a quest whose scope was open when the game showed the pawn, the
-// colony's founding (a starting colonist), or nothing the mod could see (the pawn's faction and kind stand in).
+// colony's founding (a starting colonist), the colony making the pawn (Created: built, printed or grown there, never
+// met; ColonyBeginnings), or nothing the mod could see (the pawn's faction and kind stand in).
 public enum EncounterCause
 {
     Unknown,
     Incident,
     Quest,
     Start,
+    Created,
 }
 
 public static class EncounterLimits
@@ -40,6 +42,11 @@ public static class EncounterLimits
     // show their pawns after TryExecute returns do it while the game stands still: a caravan meeting's dialog (trade or
     // attack, paused), a caravan ambush's map (a queued long event).
     public const int LingerTicks = 60;
+
+    // A fresh colonist that appears outside every scope counts as made by the colony (ColonyBeginnings) only when no
+    // incident or quest scope closed within this many ticks (an in-game hour): a joiner the game spawns without
+    // showing it (a wanderer) is swept a few seconds after its incident, past LingerTicks, and must not read as made.
+    public const int MadeQuietTicks = 2_500;
 }
 
 public sealed record EncounterWhere(EncounterPlace Place, string? Label = null, string? Faction = null, string? Biome = null, int? Tile = null);
@@ -130,6 +137,9 @@ public sealed record PawnEncounter(EncounterWhere Where, EncounterHow How, strin
                 if (How.Faction is { Length: > 0 } faction) text = TextFrame.Format(p.IncidentBy, text, faction);
                 var raid = new[] { How.Strategy, How.Arrival }.Where(part => !string.IsNullOrEmpty(part)).ToList();
                 if (raid.Count > 0) text = TextFrame.Format(p.IncidentDetails, text, string.Join(p.ListSeparator, raid));
+                break;
+            case EncounterCause.Created:
+                text = p.Made;
                 break;
             case EncounterCause.Quest:
                 var quest = How.Label ?? How.Def ?? "";
@@ -261,6 +271,9 @@ public sealed class EncounterFrames
     public EncounterHow? Lingering(long tick) =>
         lingering is not null && depth == 0 && tick >= lingeringTick && tick - lingeringTick <= EncounterLimits.LingerTicks ? lingering : null;
 
+    // Whether a frame is open, or one closed within the window before tick.
+    public bool Busy(long tick, long window) => depth > 0 || (lingering is not null && tick >= lingeringTick && tick - lingeringTick <= window);
+
     public void Clear()
     {
         for (var i = 0; i < depth; i++) frames[i].Seen.Clear();
@@ -275,7 +288,7 @@ public sealed class EncounterFrames
 // (the place's name, {1}), PlaceFaction (its faction, {1}) and PlaceBiome (its biome, {1}), each with the place so far
 // as {0}. The how is one of Founder, FounderScenario ({0} the scenario), an incident's label (AnIncident when it has
 // none) extended by IncidentBy ({1} its faction) and IncidentDetails ({1} a raid's strategy and arrival), Quest or
-// QuestOf ({0} the quest, {1} who asked) or Met, then one of the As frames adds who the pawn was ({0} the how so far,
+// QuestOf ({0} the quest, {1} who asked), Made (the colony made the pawn) or Met, then one of the As frames adds who the pawn was ({0} the how so far,
 // {1} the pawn's kind with Article, {2} or {1} its faction). Article is as on DraftPhrases: the English rule, which
 // AICore turns off for a language whose frames carry their own articles.
 public sealed record EncounterPhrases
@@ -309,6 +322,7 @@ public sealed record EncounterPhrases
     public string Quest { get; init; } = "the quest {0}";
     public string QuestOf { get; init; } = "the quest {0}, of {1}";
     public string Met { get; init; } = "met";
+    public string Made { get; init; } = "made in the colony, not met";
     public string AsKindOf { get; init; } = "{0}, as {1} of {2}";
     public string AsKind { get; init; } = "{0}, as {1} without a faction";
     public string AsStrangerOf { get; init; } = "{0}, as a stranger of {1}";

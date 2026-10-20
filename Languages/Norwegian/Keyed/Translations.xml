@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan sende forespørslene sine til {0} i stedet for modellen den laster ned. Forespørsler sendes til adressen du oppgir; den som driver den serveren ser dem. Modden lagrer kun adressen og nøkkelen på denne datamaskinen.
 
 Hva som forlater datamaskinen din:
-- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, spillets egen tittel og beskrivelse av den, hendelsen bildet viser med dato, sted og personene i den, og navnet på kunstneren som laget den, med vedkommendes historie når kolonien kjenner den.
+- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, spillets egen tittel og beskrivelse av den, hendelsen bildet viser med dato, sted og personene i den, og navnet på kunstneren som laget den, med vedkommendes historie når kolonien kjenner den; på en sarkofag også navnet på den som ligger i den og datoen for vedkommendes død, med vedkommendes historie når kolonien kjenner den.
+- Boktekster: type bok, kvaliteten, spillets egen tittel og beskrivelse av den, og hva lesingen av den lærer bort eller gjør.
 - Kolonistenes minner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har gjenopplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raider og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
 - Personhistorier: en persons navn, alder, kjønn, trekk, ferdigheter, livssyn og spillets bakgrunnshistorier, for historien om hvor de kommer fra og hvordan de oppfører seg; og for en stor dåd eller et tap, den hendelsen sammen med det som skjedde rundt den, samt historien som er skrevet så langt.
 
 Hva som aldri forlater datamaskinen din: lagringsfilene dine, loggen over hendelser som oppbevares på denne datamaskinen, gjenstands-ID-er og alt fra andre modder.
 
-Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk blir relevante for kolonien, og kunst beskrives når du åpner den, så RimWorldAI sender forespørsler på egen hånd mens du spiller; Fortsett tillater dette.
+Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk blir relevante for kolonien, og kunst og bøker beskrives når du åpner dem, så RimWorldAI sender forespørsler på egen hånd mens du spiller; Fortsett tillater dette.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Vilkårene som gjelder, er de som tilhører serveren du peker modden mot. Hvis det er et program på denne datamaskinen, går ingenting lenger enn det programmet; hvis det er en av dine egne maskiner et annet sted, reiser forespørslene dit over nettverket ditt.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Minner sorteres mens kolonistene sover, historier skrives etter hvert som folk b
     <RWAI_ProviderNoticeBody>RimWorldAI kan sende sine forespørsler til {0} i stedet for modellen på datamaskinen din. Forespørsler teller mot abonnementet du allerede betaler for; modden tar ingenting betalt for dette og ser aldri kontopassordet ditt.
 
 Hva som forlater datamaskinen din:
-- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, spillets egen tittel og beskrivelse av den, hendelsen bildet viser med dato, sted og personene i den, og navnet på kunstneren som laget den, med vedkommendes historie når kolonien kjenner den.
+- Kunstbeskrivelser: type gjenstand, materiale og kvalitet, spillets egen tittel og beskrivelse av den, hendelsen bildet viser med dato, sted og personene i den, og navnet på kunstneren som laget den, med vedkommendes historie når kolonien kjenner den; på en sarkofag også navnet på den som ligger i den og datoen for vedkommendes død, med vedkommendes historie når kolonien kjenner den.
+- Boktekster: type bok, kvaliteten, spillets egen tittel og beskrivelse av den, og hva lesingen av den lærer bort eller gjør.
 - Kolonistminner: kolonistens navn, alder, kjønn, trekk og humør; hendelsene de har gjenopplevd (brev og meldinger, dødsfall, skader, sammenbrudd, raide og andre hendelser, fortellinger, samtaler og sterke tanker, med navnene på de andre involverte kolonistene); og deres tidligere minner.
 - Personhistorier: en persons navn, alder, kjønn, trekk, ferdigheter, tro og spillets bakgrunnshistorier, for historien om hvor de kommer fra og hvordan de oppfører seg; og for en stor dåd eller et tap, den hendelsen sammen med det som skjedde rundt den og historien som er skrevet så langt.
 
 Hva som aldri forlater datamaskinen din: lagringsfilene dine, historikken over hendelser som oppbevares på denne datamaskinen, gjenstands-ID-er, kontoidentiteten din og alt fra andre modder.
 
-Minner sorteres mens kolonistene sover, historier skrives når personer blir relevante for kolonien, og kunst beskrives når du åpner den, så RimWorldAI sender forespørsler på egen hånd mens du spiller, uten en bekreftelse hver gang; Fortsett tillater dette.
+Minner sorteres mens kolonistene sover, historier skrives når personer blir relevante for kolonien, og kunst og bøker beskrives når du åpner dem, så RimWorldAI sender forespørsler på egen hånd mens du spiller, uten en bekreftelse hver gang; Fortsett tillater dette.
 
 {1}
 
@@ -338,4 +340,15 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_EncounterAsKind>{0}, som {1} uten en fraksjon</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, som en fremmed fra {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, som en fremmed uten noen fraksjon</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Noen deler kunne ikke starte, mest sannsynlig fordi en annen mod endrer den samme spillkoden: {0}. Spillets logg nevner hver av dem.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>en del av RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>velkomstvinduet og merket i hovedmenyen</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>servermerket på spillskjermen</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>lagringsnavn i koloniens historie</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>bakgrunnsarbeid (minner, profiler og oversettelser)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>kolonistenes minner om det som skjer</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>hvordan kolonistene først ble møtt</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>RimWorldAI-bakgrunnshistorier i Bio-fanen</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>fanen Profil</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>skapt i kolonien, ikke møtt</RWAI_EncounterMade>
 </LanguageData>

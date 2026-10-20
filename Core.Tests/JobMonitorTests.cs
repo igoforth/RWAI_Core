@@ -164,4 +164,15 @@ public class JobMonitorTests
         Assert.Equal("calm, terse, wary; wants a home; fears fire; whittles", JobSummary.Result(new JobResult.Persona(7, persona)));
         Assert.Equal("Held the gate. (retire 2)", JobSummary.Result(new JobResult.Saga(7, 12, "Held the gate.", 2)));
     }
+
+    [Fact]
+    public void Book_and_plate_jobs_name_what_they_describe()
+    {
+        var book = new Job.BookDescription(3, TestBook.Facts, "Whispers of the Void", "A cracked tome.");
+        Assert.Equal("Book description", JobSummary.Kind(book));
+        Assert.Equal("Whispers of the Void (tome)", JobSummary.Subject(book));
+        Assert.Equal("Bound", JobSummary.Result(new JobResult.BookDescription(3, "Bound", "Blurb.")));
+        var plate = new Job.ArtDescription(4, TestArt.Piece with { Deceased = new ArtDeceased("Ana Reed", null, null) }, "Plate", "Plain");
+        Assert.Equal("Plate (Ana Reed)", JobSummary.Subject(plate));
+    }
 }

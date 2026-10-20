@@ -32,6 +32,15 @@ public static class StatusChipLayout
     // Right edge of the play screen, at the top the controls column hands us.
     public static Rect PlayScreenRect(float screenWidth, float top, Vector2 size) =>
         new(screenWidth - size.x - PlayScreenMargin, top, size.x, size.y);
+
+    // The play screen's controls column is ColumnWidth wide plus the weather row's overhang, from the right edge, and
+    // starts BottomBar above the bottom; the chip's fallback place, for when it cannot go into the column, is left of
+    // the column at its foot.
+    public const float ColumnWidth = 230f;
+    public const float BottomBar = 35f;
+
+    public static Rect FallbackRect(Vector2 screen, Vector2 size) =>
+        new(screen.x - ColumnWidth - size.x - PlayScreenMargin, screen.y - BottomBar - size.y, size.x, size.y);
 }
 
 // The small "AI Server Online" badge drawn on the main menu and in the play-screen controls column.
@@ -68,6 +77,14 @@ public static class StatusChip
         var size = StatusChipLayout.Size(status.ShowsProgress);
         y -= size.y;
         Draw(StatusChipLayout.PlayScreenRect(UI.screenWidth, y, size), status, backgroundAlpha: 0.4f);
+    }
+
+    // Beside the controls column, for a game whose column the transpiler could not reach.
+    public static void DrawFallback()
+    {
+        var status = Current;
+        var size = StatusChipLayout.Size(status.ShowsProgress);
+        Draw(StatusChipLayout.FallbackRect(new Vector2(UI.screenWidth, UI.screenHeight), size), status, backgroundAlpha: 0.4f);
     }
 
     private static void Draw(Rect rect, ServerStatusSnapshot status, float backgroundAlpha)

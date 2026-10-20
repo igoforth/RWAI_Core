@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI może wysyłać swoje zapytania do {0} zamiast do pobranego modelu. Zapytania trafiają pod wprowadzony adres; osoba prowadząca ten serwer będzie je widzieć. Mod przechowuje ten adres oraz klucz wyłącznie na tym komputerze.
 
 Co opuszcza Twój komputer:
-- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna.
+- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna; w przypadku sarkofagu także imię osoby, która w nim spoczywa, i data jej śmierci, wraz z jej historią, jeśli kolonia ją zna.
+- Teksty książek: rodzaj książki, jej jakość, własny tytuł i opis z gry oraz to, czego uczy lub co powoduje jej lektura.
 - Wspomnienia kolonisów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); a także ich wcześniejsze wspomnienia.
 - Opowieści o ludziach: imię osoby, wiek, płeć, cechy, umiejętności, przekonania oraz życiorysy z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z towarzyszącymi mu okolicznościami oraz dotychczas spisaną historią.
 
 Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, rejestr wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów ani cokolwiek z innych modów.
 
-Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dana osoba zwróci uwagę kolonii, a dzieła sztuki są opisywane po ich otwarciu, więc RimWorldAI wysyła zapytania samoczynnie podczas gry; przycisk Kontynuuj na to zezwala.
+Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dana osoba zwróci uwagę kolonii, a dzieła sztuki i książki są opisywane po ich otwarciu, więc RimWorldAI wysyła zapytania samoczynnie podczas gry; przycisk Kontynuuj na to zezwala.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Zastosowanie mają takie warunki, jakie obowiązują na serwerze, na który wskazuje mod. Jeśli jest to program na tym komputerze, nic nie wychodzi poza ten program; jeśli jest to Twój serwer w innej lokalizacji, żądania przesyłane są tam przez Twoją sieć.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dan
     <RWAI_ProviderNoticeBody>RimWorldAI może wysyłać swoje zapytania do {0} zamiast do modelu na Twoim komputerze. Zapytania są wliczane do planu, za który już płacisz; mod nie pobiera za to żadnych opłat i nigdy nie widzi hasła do Twojego konta.
 
 Co opuszcza Twój komputer:
-- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna.
+- Opisy dzieł sztuki: rodzaj przedmiotu, jego materiał i jakość, własny tytuł i opis z gry, wydarzenie ukazane na jego obrazie wraz z datą, miejscem i osobami, oraz imię artysty, który je wykonał, wraz z jego historią, jeśli kolonia ją zna; w przypadku sarkofagu także imię osoby, która w nim spoczywa, i data jej śmierci, wraz z jej historią, jeśli kolonia ją zna.
+- Teksty książek: rodzaj książki, jej jakość, własny tytuł i opis z gry oraz to, czego uczy lub co powoduje jej lektura.
 - Wspomnienia kolonistów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); oraz ich wcześniejsze wspomnienia.
 - Historie postaci: imię postaci, wiek, płeć, cechy, umiejętności, przekonania oraz tło fabularne z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z otaczającymi je okolicznościami i dotychczas napisaną historią.
 
 Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, zapis wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów, tożsamość Twojego konta oraz cokolwiek z innych modów.
 
-Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy postaci zwracają na siebie uwagę kolonii, a dzieła sztuki są opisywane, gdy je otwierasz, więc RimWorldAI wysyła zapytania samoczynnie podczas gry, bez wyświetlania monitu za każdym razem; kliknięcie „Kontynuuj” wyraża na to zgodę.
+Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy postaci zwracają na siebie uwagę kolonii, a dzieła sztuki i książki są opisywane, gdy je otwierasz, więc RimWorldAI wysyła zapytania samoczynnie podczas gry, bez wyświetlania monitu za każdym razem; kliknięcie „Kontynuuj” wyraża na to zgodę.
 
 {1}
 
@@ -338,4 +340,15 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_EncounterAsKind>{0}, jako {1} bez frakcji</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, jako obcy z frakcji {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, jako obcy bez przynależności do frakcji</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Niektóre części nie mogły się uruchomić, najpewniej dlatego, że inny mod zmienia ten sam kod gry: {0}. Dziennik gry wymienia każdą z nich.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>część RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>okno powitalne i plakietka w menu głównym</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>plakietka serwera na ekranie gry</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>nazwy zapisów w historii kolonii</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>praca w tle (wspomnienia, profile i tłumaczenia)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>wspomnienia kolonistów o tym, co się dzieje</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>jak po raz pierwszy spotkano kolonistów</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>historie RimWorldAI w zakładce Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>zakładka Profil</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>stworzony w kolonii, a nie spotkany</RWAI_EncounterMade>
 </LanguageData>

@@ -91,9 +91,12 @@
         <Compile Include="GameLog.cs" />
         <Compile Include="GameThread.cs" />
         <Compile Include="LanczosResize.cs" />
+        <Compile Include="ModExtensions.cs" />
+        <Compile Include="ModPatches.cs" />
         <Compile Include="Patches.cs" />
         <Compile Include="Perception\Capture.cs" />
         <Compile Include="Perception\Consolidator.cs" />
+        <Compile Include="Perception\InteractionFactsReader.cs" />
         <Compile Include="Perception\PerceptionPatches.cs" />
         <Compile Include="Perception\Witnesses.cs" />
         <Compile Include="Profiles\BioTab.cs" />

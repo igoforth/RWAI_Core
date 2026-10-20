@@ -33,6 +33,9 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static ProfileService? Profiles { get; private set; }
     public static JobClient Client => JobClient.Instance;
 
+    // What patching left out, for the Runtime card's attention line; empty until the constructor has patched.
+    public static PatchReport Patches { get; private set; } = new();
+
     // Graphics memory in MB, read once at startup; decides which model tiers the UI offers.
     public static int VramMb { get; private set; }
 
@@ -123,8 +126,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
         DevFeedRegistration.Install(forgetNotices: () => settings.AcceptedProviderNotice = 0);
 #endif
 
-        Harmony harmony = new("net.trojan.rimworld.mod.AICore");
-        harmony.PatchAll();
+        // one class at a time: a patch another mod's change breaks costs its feature, never the start below
+        Patches = ModPatches.Apply(new Harmony("net.trojan.rimworld.mod.AICore"), typeof(AICoreMod).Assembly, LogTool.Core, "RWAI_FeatureCore");
 
         LongEventHandler.ExecuteWhenFinished(() =>
         {

@@ -111,13 +111,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI can send its requests to {0} instead of the model it downloads. Requests go to the address you enter; whoever runs that server sees them. The mod stores the address and the key only on this computer.
 
 What leaves your computer:
-- Art descriptions: the kind of item, its material and quality, the game's own title and description for it, the event its image shows with its date, place and the people in it, and the name of the artist who made it, with their story when the colony has one.
+- Art descriptions: the kind of item, its material and quality, the game's own title and description for it, the event its image shows with its date, place and the people in it, and the name of the artist who made it, with their story when the colony has one; on a sarcophagus, also the name of the one who lies in it and the date of their death, with their story when the colony has one.
+- Book texts: the kind of book, its quality, the game's own title and description for it, and what reading it teaches or does.
 - Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
 - Stories of people: a person's name, age, gender, traits, skills, belief and the game's backstories, for the story of where they come from and how they act; and for a great deed or loss, that event with the ones around it and the story written so far.
 
 What never leaves your computer: your save files, the record of events kept on this computer, item ids, and anything from other mods.
 
-Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art is described when you open it, so RimWorldAI sends requests on its own while you play; Continue allows that.
+Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art and books are described when you open them, so RimWorldAI sends requests on its own while you play; Continue allows that.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Whatever terms apply are those of the server you point the mod at. If it is a program on this computer, nothing goes further than that program; if it is a machine of yours elsewhere, the requests travel there over your network.</RWAI_ProviderTermsCustom>
@@ -140,13 +141,14 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProviderNoticeBody>RimWorldAI can send its requests to {0} instead of the model on your computer. Requests count against the plan you already pay for; the mod charges nothing for this and never sees your account password.
 
 What leaves your computer:
-- Art descriptions: the kind of item, its material and quality, the game's own title and description for it, the event its image shows with its date, place and the people in it, and the name of the artist who made it, with their story when the colony has one.
+- Art descriptions: the kind of item, its material and quality, the game's own title and description for it, the event its image shows with its date, place and the people in it, and the name of the artist who made it, with their story when the colony has one; on a sarcophagus, also the name of the one who lies in it and the date of their death, with their story when the colony has one.
+- Book texts: the kind of book, its quality, the game's own title and description for it, and what reading it teaches or does.
 - Colonist memories: the colonist's name, age, gender, traits and mood; the events they lived through (letters and messages, deaths, injuries, mental breaks, raids and other incidents, tales, conversations and strong thoughts, with the names of the other colonists involved); and their earlier memories.
 - Stories of people: a person's name, age, gender, traits, skills, belief and the game's backstories, for the story of where they come from and how they act; and for a great deed or loss, that event with the ones around it and the story written so far.
 
 What never leaves your computer: your save files, the record of events kept on this computer, item ids, your account identity, and anything from other mods.
 
-Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art is described when you open it, so RimWorldAI sends requests on its own while you play, without a prompt each time; Continue allows that.
+Memories are sorted while colonists sleep, stories are written as people come to the colony's attention and art and books are described when you open them, so RimWorldAI sends requests on its own while you play, without a prompt each time; Continue allows that.
 
 {1}
 
@@ -472,5 +474,26 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_EncounterAsStrangerOf>{0}, as a stranger of {1}</RWAI_EncounterAsStrangerOf>
     <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. {0} is how the meeting came about. -->
     <RWAI_EncounterAsStranger>{0}, as a stranger without a faction</RWAI_EncounterAsStranger>
-
+    <!-- On a settings card's tooltip when some of the mod's changes to the game could not be applied at startup. {0} is a list of the parts that are off, each one of the RWAI_Feature texts. -->
+    <RWAI_PatchesFailed>Some parts could not start, most likely because another mod changes the same game code: {0}. The game's log names each one.</RWAI_PatchesFailed>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: a part the mod does not name more precisely. -->
+    <RWAI_FeatureCore>a part of RimWorldAI Core</RWAI_FeatureCore>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the first-run dialog and the small server status badge on the main menu. -->
+    <RWAI_FeatureWelcome>the welcome dialog and the main menu badge</RWAI_FeatureWelcome>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the small server status badge in the bottom right corner while playing. When it cannot go into its usual place it is drawn beside it instead. -->
+    <RWAI_FeatureStatusChip>the server badge on the play screen</RWAI_FeatureStatusChip>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: recording which save file each saved point of the colony's history belongs to. -->
+    <RWAI_FeatureSaveNames>save names in the colony's history</RWAI_FeatureSaveNames>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the work the mod does on its own while the game runs. -->
+    <RWAI_FeatureBackground>background work (memories, profiles and translations)</RWAI_FeatureBackground>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: recording the events colonists see and live through, which their memories are written from. -->
+    <RWAI_FeatureMemories>colonists' memories of what happens</RWAI_FeatureMemories>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: recording where and how the player first met each person, which their life story ends with. -->
+    <RWAI_FeatureProfiles>how colonists were first met</RWAI_FeatureProfiles>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the mod's own backstory texts in the game's Bio tab. Keep RimWorldAI as it is. -->
+    <RWAI_FeatureBioTab>RimWorldAI backstories in the Bio tab</RWAI_FeatureBioTab>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the mod's own Profile tab on colonists. Use the same word as RWAI_ProfileTab. -->
+    <RWAI_FeatureProfileTab>the Profile tab</RWAI_FeatureProfileTab>
+    <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. How the person came about when the colony made them (built, printed or grown there, as an android is) rather than met them. -->
+    <RWAI_EncounterMade>made in the colony, not met</RWAI_EncounterMade>
 </LanguageData>

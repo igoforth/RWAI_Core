@@ -57,7 +57,7 @@ public sealed class ITab_Profile : ITab
 
     private Pawn? Shown => SelPawn ?? (SelThing as Corpse)?.InnerPawn;
 
-    public override bool IsVisible => Shown is { RaceProps.Humanlike: true } && AICoreMod.Profiles is not null;
+    public override bool IsVisible => Shown is { } pawn && ProfileService.Eligible(pawn) && AICoreMod.Profiles is not null;
 
     public override void FillTab()
     {
@@ -312,6 +312,7 @@ public sealed class ProfileEditor(string title, IReadOnlyList<EditorField> field
 // Adds the Profile tab to every humanlike race and its corpse in code, after the defs have resolved their tabs, so
 // races that replace the inherited tab list are covered too. It runs after every load of the game's data, the first at
 // startup and again after a language change, which loads every def anew (a static constructor would run only once).
+[PatchFeature("RWAI_FeatureProfileTab")]
 [HarmonyPatch(typeof(StaticConstructorOnStartupUtility), nameof(StaticConstructorOnStartupUtility.CallAll))]
 public static class ProfileTabs
 {
@@ -323,7 +324,7 @@ public static class ProfileTabs
         var added = 0;
         foreach (var def in defs)
         {
-            if (def.race?.Humanlike != true) continue;
+            if (def.race is null || !ProfileService.RaceEligible(def)) continue;
             if (Add(def)) added++;
             if (def.race.corpseDef is { } corpse && Add(corpse)) added++;
         }

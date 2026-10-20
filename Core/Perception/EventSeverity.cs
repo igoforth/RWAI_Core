@@ -25,6 +25,12 @@ public enum LetterUrgency
     AnyLetter,
 }
 
+// What an interaction def does, as the game adapter (InteractionFactsReader) reads it from the def: the strongest
+// opinion and mood offsets of its initiator's and recipient's thoughts (any stage), the chance it starts a social fight,
+// whether the chat loop picks it on its own (its worker weighs random selection), and the severity the def declares
+// for itself through its mod extension (RWAIEventExtension), null when it declares none.
+public sealed record InteractionFacts(float Opinion, float Mood, float SocialFightChance, bool ChatLoop, int? Declared = null);
+
 public enum BreakIntensity
 {
     None,
@@ -106,7 +112,8 @@ public static class EventSeverity
         ["OrbitalVisitor"] = 2,
     };
 
-    // The interactions worth remembering; everything else (chitchat, animal chat, training) is not recorded.
+    // The interactions worth remembering, by name; a def the list does not name takes InteractionDefault, which leaves
+    // chitchat, animal chat, training, lessons and speeches unrecorded.
     private static readonly Dictionary<string, int> interactions = new(StringComparer.Ordinal)
     {
         ["MarriageProposal"] = 8,
@@ -196,11 +203,15 @@ public static class EventSeverity
 
     // The allow-list's value, raised by what the game appended to the log entry as its outcome (the
     // Sentence_* rule packs of RulePackDefOf, named here without the prefix): a social fight that broke out, an accepted
-    // romance or proposal, a recruit or conversion that worked.
-    public static int Interaction(string interactionDef, IReadOnlyCollection<string>? outcomes = null)
+    // romance or proposal, a recruit or conversion that worked. A def the list does not name (a mod's interaction) takes
+    // InteractionDefault over the facts the game adapter read from it, and a severity the def declares for itself
+    // (RWAIEventExtension, facts.Declared) wins over both; 0 from any of them means the interaction is not recorded.
+    public static int Interaction(string interactionDef, IReadOnlyCollection<string>? outcomes = null, InteractionFacts? facts = null)
     {
         ArgumentNullException.ThrowIfNull(interactionDef);
-        var severity = interactions.GetValueOrDefault(interactionDef, 0);
+        var severity = facts?.Declared is { } declared ? Math.Clamp(declared, 0, Max)
+            : interactions.TryGetValue(interactionDef, out var listed) ? listed
+            : facts is null ? 0 : InteractionDefault(facts);
         if (severity == 0 || outcomes is null) return severity;
         foreach (var outcome in outcomes)
         {
@@ -217,6 +228,40 @@ public static class EventSeverity
         return severity;
     }
 
+    // An interaction's default stops here: 8 and up are the listed life events (a proposal), which a def earns by name
+    // or by declaring it.
+    public const int InteractionDefaultMax = 7;
+
+    // The severity of an interaction the list does not name, from what the def does to the pair: the strongest opinion
+    // or mood effect its thoughts carry (opinion 4 -> 2, 8 -> 3, 15 -> 4, 30 -> 6; mood 2 -> 2, 4 -> 3, 8 -> 4,
+    // 15 -> 6), one less for an interaction the chat loop picks on its own (it comes up often), and at least 4 and one
+    // more when it can start a social fight. A def whose thoughts barely move anyone and that starts no fight (a
+    // lesson, a speech, an animal's nuzzle) scores 0 and is not recorded. Over vanilla's own defs this gives DeepTalk
+    // and KindWords 3, Slight 4, Insult 4, Chitchat and BuildRapport 0, within one of the list.
+    public static int InteractionDefault(InteractionFacts facts)
+    {
+        ArgumentNullException.ThrowIfNull(facts);
+        var opinion = Math.Abs(facts.Opinion) switch
+        {
+            >= 30 => 6,
+            >= 15 => 4,
+            >= 8 => 3,
+            >= 4 => 2,
+            _ => 0,
+        };
+        var mood = Math.Abs(facts.Mood) switch
+        {
+            >= 15 => 6,
+            >= 8 => 4,
+            >= 4 => 3,
+            >= 2 => 2,
+            _ => 0,
+        };
+        var severity = Math.Max(opinion, mood);
+        if (facts.ChatLoop && severity > 0) severity--;
+        if (facts.SocialFightChance > 0) severity = Math.Max(severity + 1, 4);
+        return Math.Clamp(severity, 0, InteractionDefaultMax);
+    }
     // A wild animal's death is recorded only when the colony did it (a hunt); other wild deaths are scenery.
     public static int Death(PawnStanding pawn, bool byColony) => pawn switch
     {

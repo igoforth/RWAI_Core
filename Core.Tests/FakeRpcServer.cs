@@ -96,6 +96,12 @@ internal sealed class FakeRpcServer : IAsyncDisposable
             title = "Named",
             description = "Story in language " + request.Params.Value.GetProperty("language").GetInt32(),
         }),
+        "describe_book" => Json(new
+        {
+            thing_hash = request.Params!.Value.GetProperty("thing_hash").GetInt32(),
+            title = "Bound",
+            description = "Blurb in language " + request.Params.Value.GetProperty("language").GetInt32(),
+        }),
         _ => throw new RpcFailure(-32601, "unknown method " + request.Method),
     });
 
@@ -199,4 +205,10 @@ internal static class TestArt
 {
     public static ArtPiece Piece { get; } = new("grand sculpture", "wooden", "masterwork",
         new ArtTale("Ana getting hypothermia", "15th of Septober, 5500", null, [new ArtPerson("Ana Reed", "female", "colonist", "New Arrivals")]));
+}
+
+// A book's facts as AIItems sends them: a tome that advances a dark study, with a chance of a break and a lead.
+internal static class TestBook
+{
+    public static BookFacts Facts { get; } = new("tome", "excellent", [], [], ["Void provocation"], null, "2.5%", Quest: true);
 }

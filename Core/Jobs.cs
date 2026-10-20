@@ -61,6 +61,10 @@ public abstract record Job
     // and its description calls the piece by it.
     public sealed record ArtDescription(int ThingHash, ArtPiece Piece, string Title, string Description, bool KeepTitle = false) : Job;
 
+    // Title and Description are the game's own for the book (its title and cover text), without rich-text tags; Book
+    // holds what reading it does. The answer is a new title and cover text.
+    public sealed record BookDescription(int ThingHash, BookFacts Book, string Title, string Description) : Job;
+
     // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
     // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:
     // the window is the pawn's events with SinceSeq < seq <= ThroughSeq, at most MaxEvents of them, most severe first
@@ -84,8 +88,10 @@ public abstract record Job
 
     // Weave the pawn's life before the colony into one paragraph from Draft, the pre-colony part of its draft
     // (PawnDraft.RenderOrigin), closing with where and how the player first met the pawn when Encounter (its
-    // encounter row rendered, PawnEncounter.Render) is given. Pawn is the mod's own correlation and does not travel.
-    public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft, string? Encounter = null) : Job;
+    // encounter row rendered, PawnEncounter.Render) is given. MadeInColony says the colony made the pawn (built,
+    // printed or grown there; ColonyBeginning.Made), so the origin tells its making instead of a first meeting. Pawn is
+    // the mod's own correlation and does not travel.
+    public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft, string? Encounter = null, bool MadeInColony = false) : Job;
 
     // Retell the stored origin paragraph (Text) as the Bio tab's childhood and adulthood texts; runs after Origin and
     // again whenever the origin changes.
@@ -136,6 +142,8 @@ public abstract record Job
 public abstract record JobResult
 {
     public sealed record ArtDescription(int ThingHash, string Title, string Description) : JobResult;
+
+    public sealed record BookDescription(int ThingHash, string Title, string Description) : JobResult;
 
     // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
     public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;

@@ -159,6 +159,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             JobResult result = request.Job switch
             {
                 Job.ArtDescription art => await SendAsync(connection, art, request.Language, token).ConfigureAwait(false),
+                Job.BookDescription book => await SendAsync(connection, book, request.Language, token).ConfigureAwait(false),
                 Job.Consolidation consolidation => await SendAsync(connection, consolidation, request.Language, token).ConfigureAwait(false),
                 Job.Origin origin => await SendAsync(connection, origin, request.Language, token).ConfigureAwait(false),
                 Job.OriginSplit split => await SendAsync(connection, split, request.Language, token).ConfigureAwait(false),
@@ -187,6 +188,17 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         return new JobResult.ArtDescription(wire.ThingHash, wire.Title, wire.Description);
     }
 
+    private static async Task<JobResult.BookDescription> SendAsync(JsonRpcConnection connection, Job.BookDescription job, SupportedLanguage language, CancellationToken token)
+    {
+        var wire = await connection.InvokeAsync(
+            "describe_book",
+            new BookDescriptionParams(job.ThingHash, job.Title, job.Description, job.Book, language),
+            RpcJsonContext.Default.BookDescriptionParams,
+            RpcJsonContext.Default.BookDescriptionWireResult,
+            token).ConfigureAwait(false);
+        return new JobResult.BookDescription(wire.ThingHash, wire.Title, wire.Description);
+    }
+
     private static async Task<JobResult.Consolidation> SendAsync(JsonRpcConnection connection, Job.Consolidation job, SupportedLanguage language, CancellationToken token)
     {
         using var chain = JsonDocument.Parse(job.Chain.Json);
@@ -205,7 +217,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         var facts = job.Facts;
         var wire = await connection.InvokeAsync(
             "write_origin",
-            new WriteOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Draft, language, job.Encounter),
+            new WriteOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Draft, language, job.Encounter, job.MadeInColony),
             RpcJsonContext.Default.WriteOriginParams,
             RpcJsonContext.Default.WriteOriginResult,
             token).ConfigureAwait(false);

@@ -34,8 +34,10 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             () => StatusLine(settings, runtime, install),
             new RuntimeCardPage(settings, runtime, install, commands),
             SettingsCards.RuntimeOrder,
-            null, // the server's state is the status bar's job; the card carries only what it configures
-            content.ModMetaData.Description);
+            // the server's state is the status bar's job; the card's dot and tooltip say only which parts could not be
+            // patched in (ModPatches), since that is fixed by the mod list rather than by a button
+            () => AICoreMod.Patches.Failed,
+            ModPatches.Tooltip(content.ModMetaData.Description, AICoreMod.Patches));
     }
 
     public static string StatusLine(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeInstall install)

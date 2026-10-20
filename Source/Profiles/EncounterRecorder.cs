@@ -10,9 +10,9 @@ namespace AICore.Profiles;
 // patches in ProfilePatches; the sighting is the Notify_PawnsSeenByPlayer postfix, held by the innermost scope until it
 // closes so the incident's letter (sent after the sighting) completes it; Letter takes each archived letter. Ensure
 // writes the row of a pawn the game never showed through that hook (a colonist or prisoner already present, a pawn the
-// backlog takes): a founder gets the colony seed, anyone else the fallback of its own faction and kind where it is now.
-// A pawn born in the colony gets none. Rows are stored with name placeholders against the pawns the scope saw and the
-// colony's names. Game thread only.
+// backlog takes): a founder gets the colony seed, a pawn the colony made (ColonyBeginnings) the Created cause, anyone
+// else the fallback of its own faction and kind where it is now. A pawn born in the colony gets none. Rows are stored
+// with name placeholders against the pawns the scope saw and the colony's names. Game thread only.
 public sealed class EncounterRecorder(Func<LedgerSession?> session)
 {
     private sealed record IncidentScope(IncidentDef Def, IncidentParms Parms);
@@ -100,6 +100,11 @@ public sealed class EncounterRecorder(Func<LedgerSession?> session)
                 if (known.Contains(id) || ProfileService.BornInColony(pawn)) continue;
                 var sighting = Sighting(pawn, tick, fallbackMap);
                 var names = GameNames.Of(pawn).ToList();
+                if (ProfileService.Beginning(pawn) == ColonyBeginning.Made)
+                {
+                    Write(id, sighting.With(new EncounterHow(EncounterCause.Created)), names);
+                    continue;
+                }
                 if (frames.Hold(sighting))
                 {
                     pendingNames[id] = names;
@@ -157,8 +162,13 @@ public sealed class EncounterRecorder(Func<LedgerSession?> session)
             Write(pawn.thingIDNumber, PawnEncounter.Founder(seed, Where(pawn, null), pawn.Faction?.Name, pawn.KindLabel, tick), GameNames.Of(pawn));
             return;
         }
-        // a pawn the game never marked seen (some joiners) still takes the incident that just ended, when one lingers
-        Write(pawn.thingIDNumber, Sighting(pawn, tick, null).With(frames.Lingering(tick) ?? EncounterHow.Unknown), GameNames.Of(pawn));
+        // a pawn the game never marked seen (some joiners) still takes the incident that just ended, when one lingers;
+        // a fresh colonist that nothing brought, standing on a home map, was made there (a creation station's android,
+        // a printed or vat-grown body), as is one whose grown body has lived its whole life as the colony's
+        var lingering = frames.Lingering(tick);
+        var made = ProfileService.Beginning(pawn, framed: frames.Busy(tick, EncounterLimits.MadeQuietTicks), founder: false) == ColonyBeginning.Made;
+        var how = made ? new EncounterHow(EncounterCause.Created) : lingering ?? EncounterHow.Unknown;
+        Write(pawn.thingIDNumber, Sighting(pawn, tick, null).With(how), GameNames.Of(pawn));
     }
 
     // A free colonist who has been one for the whole game, give or take a day.

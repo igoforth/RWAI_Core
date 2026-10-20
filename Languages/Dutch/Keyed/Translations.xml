@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model dat het downloadt. Verzoeken worden verzonden naar het adres dat je invoert; wie die server beheert, kan ze zien. De mod slaat het adres en de sleutel alleen op deze computer op.
 
 Wat je computer verlaat:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, de titel en beschrijving die het spel er zelf aan geeft, de gebeurtenis die de afbeelding toont met datum, plaats en de mensen erin, en de naam van de kunstenaar die het maakte, met diens verhaal als de kolonie dat kent.
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, de titel en beschrijving die het spel er zelf aan geeft, de gebeurtenis die de afbeelding toont met datum, plaats en de mensen erin, en de naam van de kunstenaar die het maakte, met diens verhaal als de kolonie dat kent; bij een sarcofaag ook de naam van wie erin ligt en de datum van diens overlijden, met diens verhaal als de kolonie dat kent.
+- Boekteksten: het soort boek, de kwaliteit ervan, de eigen titel en beschrijving van het spel ervoor, en wat het lezen ervan leert of teweegbrengt.
 - Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en het humeur van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
 - Verhalen van mensen: iemands naam, leeftijd, geslacht, eigenschappen, vaardigheden, overtuiging en de achtergrondverhalen van het spel, voor het verhaal over waar ze vandaan komen en hoe ze zich gedragen; en bij een grote daad of een groot verlies, die gebeurtenis met de omstandigheden eromheen en het verhaal dat tot nu toe is geschreven.
 
 Wat je computer nooit verlaat: je opslagbestanden, het verslag van gebeurtenissen dat op deze computer wordt bijgehouden, voorwerp-ID's en alles uit andere mods.
 
-Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden geschreven wanneer mensen onder de aandacht van de kolonie komen en kunst wordt beschreven wanneer je deze opent, dus RimWorldAI stuurt zelfstandig verzoeken tijdens het spelen; met Ga door sta je dit toe.
+Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden geschreven wanneer mensen onder de aandacht van de kolonie komen en kunst en boeken worden beschreven wanneer je ze opent, dus RimWorldAI stuurt zelfstandig verzoeken tijdens het spelen; met Ga door sta je dit toe.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Welke voorwaarden ook van toepassing zijn, het zijn die van de server waar je de mod naar verwijst. Als het een programma op deze computer is, gaat er niets verder dan dat programma; als het een eigen machine elders is, reizen de verzoeken via jouw netwerk daar naartoe.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProviderNoticeBody>RimWorldAI kan zijn verzoeken naar {0} sturen in plaats van naar het model op je computer. Verzoeken tellen mee voor het abonnement waar je al voor betaalt; de mod brengt hiervoor niets in rekening en ziet nooit je accountwachtwoord.
 
 Wat je computer verlaat:
-- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, de titel en beschrijving die het spel er zelf aan geeft, de gebeurtenis die de afbeelding toont met datum, plaats en de mensen erin, en de naam van de kunstenaar die het maakte, met diens verhaal als de kolonie dat kent.
+- Kunstbeschrijvingen: het type voorwerp, het materiaal en de kwaliteit, de titel en beschrijving die het spel er zelf aan geeft, de gebeurtenis die de afbeelding toont met datum, plaats en de mensen erin, en de naam van de kunstenaar die het maakte, met diens verhaal als de kolonie dat kent; bij een sarcofaag ook de naam van wie erin ligt en de datum van diens overlijden, met diens verhaal als de kolonie dat kent.
+- Boekteksten: het soort boek, de kwaliteit ervan, de eigen titel en beschrijving van het spel ervoor, en wat het lezen ervan leert of teweegbrengt.
 - Herinneringen van kolonisten: de naam, leeftijd, het geslacht, de eigenschappen en de stemming van de kolonist; de gebeurtenissen die ze hebben meegemaakt (brieven en berichten, sterfgevallen, verwondingen, inzinkingen, overvallen en andere incidenten, verhalen, gesprekken en sterke gedachten, met de namen van de andere betrokken kolonisten); en hun eerdere herinneringen.
 - Verhalen van mensen: iemands naam, leeftijd, geslacht, eigenschappen, vaardigheden, overtuiging en de achtergrondverhalen uit het spel, voor het verhaal over waar ze vandaan komen en hoe ze zich gedragen; en bij een grote daad of een groot verlies, die gebeurtenis met de omringende gebeurtenissen en het tot dan toe geschreven verhaal.
 
 Wat je computer nooit verlaat: je opslagbestanden, het archief van gebeurtenissen dat op deze computer wordt bewaard, item-ID's, je accountidentiteit en alles uit andere mods.
 
-Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden geschreven wanneer mensen onder de aandacht van de kolonie komen en kunst wordt beschreven wanneer je deze opent. RimWorldAI stuurt dus zelfstandig verzoeken terwijl je speelt, zonder dat er telkens om toestemming wordt gevraagd; met 'Doorgaan' sta je dit toe.
+Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden geschreven wanneer mensen onder de aandacht van de kolonie komen en kunst en boeken worden beschreven wanneer je ze opent. RimWorldAI stuurt dus zelfstandig verzoeken terwijl je speelt, zonder dat er telkens om toestemming wordt gevraagd; met 'Doorgaan' sta je dit toe.
 
 {1}
 
@@ -338,4 +340,15 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_EncounterAsKind>{0}, als {1} zonder fractie</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, als een vreemde van {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, als een vreemdeling zonder fractie</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Sommige onderdelen konden niet starten, waarschijnlijk omdat een andere mod dezelfde spelcode wijzigt: {0}. Het logboek van het spel noemt ze allemaal.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>een onderdeel van RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>het welkomstvenster en het label in het hoofdmenu</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>het serverlabel op het speelscherm</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>opslagnamen in de geschiedenis van de kolonie</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>werk op de achtergrond (herinneringen, profielen en vertalingen)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>de herinneringen van kolonisten aan wat er gebeurt</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>hoe kolonisten voor het eerst werden ontmoet</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>RimWorldAI-achtergronden in het tabblad Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>het tabblad Profiel</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>gemaakt in de kolonie, niet ontmoet</RWAI_EncounterMade>
 </LanguageData>

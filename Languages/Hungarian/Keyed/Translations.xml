@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>A RimWorldAI a(z) {0} részére is elküldheti a kéréseit a letöltött modell helyett. A kérések az általad megadott címre érkeznek; bárki, aki azt a szervert üzemelteti, láthatja azokat. A mod csak ezen a számítógépen tárolja a címet és a kulcsot.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri.
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri; szarkofágnál a benne nyugvó neve és halálának dátuma is, a történetével együtt, ha a kolónia ismeri.
+- Könyvek szövegei: a könyv fajtája, minősége, a játék saját címe és leírása hozzá, valamint az, amit az olvasása tanít vagy kivált.
 - Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, jellemvonásai, jártasságai, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); hősies tettekről vagy veszteségekről szóló események a környező körülményekkel és az eddig megírt történettel együtt.
 
 Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID-k) és bármilyen más modból származó adat.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások leírása pedig a megnyitásukkor készül el, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
+Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások és könyvek leírása pedig a megnyitásukkor készül el, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Bármilyen feltételek is érvényesek, azok annak a szervernek a feltételei, amelyre a modot irányítod. Ha ez egy program ezen a számítógépen, semmi sem jut túl azon a meglévő programon; ha a saját géped máshol, a kérések a hálózatodon keresztül utaznak oda.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Az emlékek rendszerezése a telepesek alvása közben történik, a története
     <RWAI_ProviderNoticeBody>A RimWorldAI a számítógépeden lévő modell helyett a(z) {0} szolgáltatónak is elküldheti a kéréseit. A kérések a már kifizetett előfizetésed terhére futnak; a mod semmit nem számol fel ezért, és soha nem látja a fiókod jelszavát.
 
 Ami elhagyja a számítógépedet:
-- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri.
+- Műalkotások leírásai: a tárgy típusa, anyaga és minősége, a játék saját címe és leírása a tárgyról, a képén ábrázolt esemény dátumával, helyszínével és szereplőivel, valamint az alkotó művész neve, a történetével együtt, ha a kolónia ismeri; szarkofágnál a benne nyugvó neve és halálának dátuma is, a történetével együtt, ha a kolónia ismeri.
+- Könyvek szövegei: a könyv fajtája, minősége, a játék saját címe és leírása hozzá, valamint az, amit az olvasása tanít vagy kivált.
 - Telepesek emlékei: a telepes neve, kora, neme, tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, tulajdonságai, képességei, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); illetve egy nagy tett vagy veszteség esetén maga az esemény a környező körülményekkel és az eddig megírt történettel együtt.
 
 Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgy-azonosítók, a fiókod azonosítója és bármi más modokból.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások leírása pedig a megnyitásukkor készül. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
+Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások és könyvek leírása pedig a megnyitásukkor készül. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
 
 {1}
 
@@ -338,4 +340,15 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_EncounterAsKind>{0}, mint frakció nélküli {1}</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, mint a(z) {1} egy ismeretlen tagja</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, frakció nélküli idegenként</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Néhány rész nem tudott elindulni, valószínűleg mert egy másik mod ugyanazt a játékkódot módosítja: {0}. A játék naplója mindegyiket megnevezi.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>a RimWorldAI Core egy része</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>az üdvözlőablak és a főmenü jelvénye</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>a szerver jelvénye a játékképernyőn</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>a mentések nevei a kolónia történetében</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>a háttérmunka (emlékek, profilok és fordítások)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>a telepesek emlékei a történtekről</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>hogyan találkoztak először a telepesekkel</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>RimWorldAI háttértörténetek az Életrajz fülön</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>a Profil fül</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>a kolóniában készült, nem találkoztak vele</RWAI_EncounterMade>
 </LanguageData>

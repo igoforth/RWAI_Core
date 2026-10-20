@@ -146,6 +146,7 @@ public static class JobSummary
     {
         null => "",
         Job.ArtDescription => "Art description",
+        Job.BookDescription => "Book description",
         Job.Consolidation => "Consolidation",
         Job.Origin => "Origin",
         Job.OriginSplit => "Bio tab",
@@ -159,7 +160,8 @@ public static class JobSummary
     public static string Subject(Job job) => job switch
     {
         null => "",
-        Job.ArtDescription art => Clip(art.Title),
+        Job.ArtDescription art => Clip(art.Piece.Deceased is { } deceased ? $"{art.Title} ({deceased.Name})" : art.Title),
+        Job.BookDescription book => Clip($"{book.Title} ({book.Book.Kind})"),
         Job.Consolidation consolidation => $"{Clip(consolidation.Facts.Name)} ({consolidation.Pawn})",
         Job.Origin origin => $"{Clip(origin.Facts.Name)} ({origin.Pawn})",
         Job.OriginSplit split => $"{Clip(split.Facts.Name)} ({split.Pawn})",
@@ -174,6 +176,7 @@ public static class JobSummary
     {
         null => "",
         JobResult.ArtDescription art => art.Title ?? "",
+        JobResult.BookDescription book => book.Title ?? "",
         JobResult.Consolidation consolidation => $"{consolidation.Events.Count} scored; {consolidation.Memory}",
         JobResult.Origin origin => origin.Text,
         JobResult.OriginSplit split => split.Adulthood is { } adulthood ? $"{split.Childhood} / {adulthood}" : split.Childhood,

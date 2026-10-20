@@ -90,7 +90,7 @@ public class EventSeverityTests
     public void Incidents_rank_by_category(string? category, int expected) => Assert.Equal(expected, EventSeverity.Incident(category));
 
     [Fact]
-    public void Interactions_outside_the_allow_list_are_not_recorded()
+    public void Interactions_outside_the_allow_list_without_facts_are_not_recorded()
     {
         Assert.Equal(0, EventSeverity.Interaction("Chitchat"));
         Assert.Equal(0, EventSeverity.Interaction("AnimalChat"));
@@ -107,6 +107,59 @@ public class EventSeverityTests
         Assert.Equal(6, EventSeverity.Interaction("RomanceAttempt", ["RomanceAttemptRejected"]));
         Assert.Equal(6, EventSeverity.Interaction("RecruitAttempt", ["RecruitAttemptAccepted"]));
         Assert.Equal(8, EventSeverity.Interaction("MarriageProposal", ["MarriageProposalRejected"]));
+    }
+
+    // Vanilla's own defs as InteractionFactsReader reads them (Interactions_Social.xml and the thoughts they make).
+    [Theory]
+    [InlineData(15f, 0f, 0f, true, 3)] // DeepTalk
+    [InlineData(15f, 5f, 0f, true, 3)] // KindWords, with KindWordsMood
+    [InlineData(5f, 0f, 0.005f, true, 4)] // Slight
+    [InlineData(15f, 5f, 0.04f, true, 4)] // Insult, with InsultedMood
+    [InlineData(0.66f, 0f, 0f, true, 0)] // Chitchat
+    [InlineData(2f, 0f, 0f, false, 0)] // BuildRapport
+    [InlineData(0f, 0f, 0f, false, 0)] // a lesson, a speech, a nuzzle
+    public void The_default_rule_lands_vanillas_defs_near_the_list(float opinion, float mood, float fight, bool chatLoop, int expected) =>
+        Assert.Equal(expected, EventSeverity.InteractionDefault(new InteractionFacts(opinion, mood, fight, chatLoop)));
+
+    [Theory]
+    [InlineData(4f, 0f, 2)]
+    [InlineData(8f, 0f, 3)]
+    [InlineData(30f, 0f, 6)]
+    [InlineData(-30f, 0f, 6)]
+    [InlineData(0f, 2f, 2)]
+    [InlineData(0f, -4f, 3)]
+    [InlineData(0f, 8f, 4)]
+    [InlineData(3f, 15f, 6)]
+    [InlineData(100f, 100f, 6)]
+    public void A_mods_interaction_scores_by_its_strongest_effect(float opinion, float mood, int expected) =>
+        Assert.Equal(expected, EventSeverity.InteractionDefault(new InteractionFacts(opinion, mood, 0f, ChatLoop: false)));
+
+    [Fact]
+    public void A_fight_chance_makes_an_interaction_worth_recording()
+    {
+        Assert.Equal(4, EventSeverity.InteractionDefault(new InteractionFacts(0f, 0f, 0.01f, ChatLoop: true)));
+        Assert.Equal(5, EventSeverity.InteractionDefault(new InteractionFacts(15f, 0f, 0.01f, ChatLoop: false)));
+        Assert.Equal(EventSeverity.InteractionDefaultMax, EventSeverity.InteractionDefault(new InteractionFacts(30f, 0f, 0.5f, ChatLoop: false)));
+    }
+
+    [Fact]
+    public void An_unlisted_interaction_takes_the_default_and_its_outcome()
+    {
+        var facts = new InteractionFacts(15f, 0f, 0.02f, ChatLoop: false);
+        Assert.Equal(5, EventSeverity.Interaction("Mod_Taunt", facts: facts));
+        Assert.Equal(6, EventSeverity.Interaction("Mod_Taunt", ["SocialFightStarted"], facts));
+        Assert.Equal(0, EventSeverity.Interaction("Mod_Wave", facts: new InteractionFacts(1f, 0f, 0f, ChatLoop: true)));
+    }
+
+    [Fact]
+    public void The_list_wins_over_the_default_and_a_declared_severity_wins_over_both()
+    {
+        var weak = new InteractionFacts(0f, 0f, 0f, ChatLoop: true);
+        Assert.Equal(8, EventSeverity.Interaction("MarriageProposal", facts: weak));
+        Assert.Equal(2, EventSeverity.Interaction("MarriageProposal", facts: weak with { Declared = 2 }));
+        Assert.Equal(0, EventSeverity.Interaction("Insult", facts: weak with { Declared = 0 }));
+        Assert.Equal(9, EventSeverity.Interaction("Mod_Oath", facts: weak with { Declared = 9 }));
+        Assert.Equal(EventSeverity.Max, EventSeverity.Interaction("Mod_Oath", facts: weak with { Declared = 40 }));
     }
 
     [Theory]

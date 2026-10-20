@@ -116,8 +116,16 @@ public sealed class ProfileService
         }
     }
 
-    // Only humanlike flesh pawns outside the colony are profiled from the arrival hooks; colonists come in through Joined.
-    public static bool Eligible(Pawn pawn) => pawn is { RaceProps: { Humanlike: true, IsFlesh: true } };
+    // Whether the pawn is a person to RimWorldAI (ProfileEligibility): every humanlike, flesh or not, unless its race
+    // says otherwise through RWAIProfileExtension. The one test the Profile tab, the backlog, sagas, encounter rows and
+    // consolidation all ask.
+    public static bool Eligible(Pawn pawn) => pawn?.def is { } race && RaceEligible(race);
+
+    public static bool RaceEligible(ThingDef race)
+    {
+        ArgumentNullException.ThrowIfNull(race);
+        return ProfileEligibility.For(race.race?.Humanlike == true, race.GetModExtension<RWAIProfileExtension>()?.profiles);
+    }
 
     // A new session starts everything over: the backlog from the ledger's persona rows (a pawn with a persona is
     // profiled), the split queue from the origin rows that need a split, the read cache, the retries, and whatever was
@@ -361,11 +369,13 @@ public sealed class ProfileService
         if (Verse.Current.ProgramState != ProgramState.Playing || !online()) return false;
         Reseed();
         if (Session is not { } current || sagas.Contains(pawn)) return false;
+        var subject = PawnLookup.Find(pawn);
+        // a pawn that gets no profile never gets its origin and persona, so its entry would wait for good
+        if (subject is not null && !Eligible(subject)) return false;
         var saga = StoredSaga(pawn);
         if (saga?.Holds(eventSeq) == true) return false;
         var origin = StoredOrigin(pawn);
         var persona = StoredPersona(pawn);
-        var subject = PawnLookup.Find(pawn);
         if (flights.ContainsKey(pawn))
         {
             waitingSagas[pawn] = eventSeq;
@@ -416,13 +426,26 @@ public sealed class ProfileService
 
     // A colony child keeps the game's colony-child childhood until it grows up, and a pawn born to the colony has been
     // a colonist for its whole life (within a day); a vat-grown child, whose body aged faster, counts by the first.
-    public static bool BornInColony(Pawn pawn)
+    public static bool BornInColony(Pawn pawn) => Beginning(pawn) == ColonyBeginning.Born;
+
+    // How the pawn came to the colony when it was not met (ColonyBeginnings). Without scope facts (framed, founder)
+    // only the pawn's own life decides: born, or made with a body grown beyond its years (an android a creation station
+    // starts at age 0 with an adult's life stage). EncounterRecorder passes what it knows of the moment, which also
+    // makes a fresh colonist that no incident or quest brought onto a home map a made one.
+    public static ColonyBeginning Beginning(Pawn pawn, bool framed = true, bool founder = false)
     {
         ArgumentNullException.ThrowIfNull(pawn);
-        if (pawn.story?.Childhood?.IsPlayerColonyChildBackstory == true) return true;
-        if (pawn.records is null || pawn.ageTracker is null) return false;
-        var colonist = (long)pawn.records.GetAsInt(RecordDefOf.TimeAsColonistOrColonyAnimal);
-        return colonist > 0 && colonist >= pawn.ageTracker.AgeBiologicalTicks - GenDate.TicksPerDay;
+        var colonist = pawn.records is { } records ? (long)records.GetAsInt(RecordDefOf.TimeAsColonistOrColonyAnimal) : 0;
+        var age = pawn.ageTracker;
+        return ColonyBeginnings.Of(new BeginningFacts(
+            ColonyChildBackstory: pawn.story?.Childhood?.IsPlayerColonyChildBackstory == true,
+            WholeLifeColonist: age is not null && colonist > 0 && colonist >= age.AgeBiologicalTicks - GenDate.TicksPerDay,
+            Grown: age is not null && pawn.DevelopmentalStage.Adult() && !age.Adult,
+            FreeColonist: pawn.IsFreeColonist,
+            Founder: founder,
+            Framed: framed,
+            OnHomeMap: pawn.MapHeld is { IsPlayerHome: true },
+            JustJoined: colonist <= GenDate.TicksPerDay));
     }
 
     private static long Now => Verse.Current.ProgramState == ProgramState.Playing ? Find.TickManager.TicksGame : 0;
@@ -464,16 +487,17 @@ public sealed class ProfileService
         var draft = PawnDraft.RenderOrigin(PawnDigest.From(clean), DraftLabels.Draft);
         var encounter = EncounterFor(pawn, run.Facts);
         if (encounter is not null) run.Names = run.Names.With(GameNames.Directory.Known(StoredNames.Placeholders(StoredNames.Texts(encounter))));
+        var made = !run.Facts.BornInColony && (encounter?.How.Cause == EncounterCause.Created || Beginning(pawn) == ColonyBeginning.Made);
         var language = UpdateLanguage.ActiveLanguage;
         var jobId = client.Submit<JobResult.Origin>(
-            new Job.Origin(id, run.Facts, draft, encounter is null ? null : EncounterRecorder.Render(encounter)),
+            new Job.Origin(id, run.Facts, draft, encounter is null ? null : EncounterRecorder.Render(encounter), made),
             result => GameThread.Perform(() => OriginWritten(run, result, language)),
             (outcome, reason) => _ = GameThread.Perform(() => Unanswered(run, $"{outcome}: {reason}")),
             language);
         if (jobId is null) return false;
         flights[id] = run;
         run.JobId = jobId;
-        LogTool.Debug($"Profiles: writing {run.Facts.Name}'s ({id}) origin from a {draft.Length}-character draft");
+        LogTool.Debug($"Profiles: writing {run.Facts.Name}'s ({id}) origin from a {draft.Length}-character draft{(made ? ", made in the colony" : "")}");
         return true;
     }
 

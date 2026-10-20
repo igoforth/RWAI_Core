@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI, isteklerini indirdiği model yerine {0} adresine gönderebilir. İstekler girdiğiniz adrese gider; bu sunucuyu kim çalıştırıyorsa onları görür. Mod, adresi ve anahtarı yalnızca bu bilgisayarda saklar.
 
 Bilgisayarınızdan ayrılanlar:
-- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi, oyunun kendisi tarafından verilen başlık ve betimleme, resminin gösterdiği olay ile tarihi, yeri ve içindeki kişiler, ve onu yapan sanatçının adı ile koloni biliyorsa hikâyesi.
+- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi, oyunun kendisi tarafından verilen başlık ve betimleme, resminin gösterdiği olay ile tarihi, yeri ve içindeki kişiler, ve onu yapan sanatçının adı ile koloni biliyorsa hikâyesi; bir lahitte ayrıca içinde yatan kişinin adı ve ölüm tarihi, koloni biliyorsa hikâyesiyle birlikte.
+- Kitap metinleri: kitabın türü, kalitesi, oyunun ona verdiği başlık ve betimleme, ve okumanın ne öğrettiği ya da ne yaptığı.
 - Koloni sakini hafızaları: Koloni sakininin adı, yaşı, cinsiyeti, kişilik özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler, katılan diğer koloni sakinlerinin adlarıyla birlikte) ve daha önceki hafızaları.
 - Kişilerin hikayeleri: Nereden geldiklerinin ve nasıl davrandıklarının hikayesi için bir kişinin adı, yaşı, cinsiyeti, kişilik özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; büyük bir başarı veya kayıp durumunda ise, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış olan hikaye.
 
 Bilgisayarınızdan asla ayrılmayanlar: Kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID) ve diğer modlara ait hiçbir şey.
 
-Hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin dikkatini çektikçe yazılır ve sanat eserleri siz onları açtığınızda tasvir edilir, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
+Hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin dikkatini çektikçe yazılır ve sanat eserleri ile kitaplar siz onları açtığınızda tasvir edilir, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Geçerli olan şartlar, modu yönlendirdiğiniz sunucununkilerdir. Eğer bu bilgisayardaki bir programsa, hiçbir şey o programdan öteye gitmez; başka bir yerdeki size ait bir makineyse, istekler ağınız üzerinden oraya ulaşır.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin di
     <RWAI_ProviderNoticeBody>RimWorldAI, isteklerini bilgisayarınızdaki model yerine {0} hizmetine gönderebilir. İstekler hâlihazırda ödediğiniz plandan düşer; mod bunun için hiçbir ücret talep etmez ve hesap şifrenizi asla görmez.
 
 Bilgisayarınızdan dışarı çıkanlar:
-- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi, oyunun kendisi tarafından verilen başlık ve betimleme, resminin gösterdiği olay ile tarihi, yeri ve içindeki kişiler, ve onu yapan sanatçının adı ile koloni biliyorsa hikâyesi.
+- Sanat betimlemeleri: eşyanın türü, malzemesi ve kalitesi, oyunun kendisi tarafından verilen başlık ve betimleme, resminin gösterdiği olay ile tarihi, yeri ve içindeki kişiler, ve onu yapan sanatçının adı ile koloni biliyorsa hikâyesi; bir lahitte ayrıca içinde yatan kişinin adı ve ölüm tarihi, koloni biliyorsa hikâyesiyle birlikte.
+- Kitap metinleri: kitabın türü, kalitesi, oyunun ona verdiği başlık ve betimleme, ve okumanın ne öğrettiği ya da ne yaptığı.
 - Koloni sakini anıları: koloni sakininin adı, yaşı, cinsiyeti, özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, sinir krizleri, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları); ve önceki anıları.
 - Kişilerin hikayeleri: nereden geldikleri ve nasıl davrandıklarına dair hikaye için kişinin adı, yaşı, cinsiyeti, özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; ve büyük bir başarı veya kayıp durumunda, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış hikaye.
 
 Bilgisayarınızdan asla çıkmayanlar: kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID), hesap kimliğiniz ve diğer modlara ait hiçbir şey.
 
-Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikkatini çektiğinde yazılır ve sanat eserleri siz onları açtığınızda betimlenir; bu nedenle RimWorldAI, siz oynarken her seferinde bir komut beklemeden kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
+Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikkatini çektiğinde yazılır ve sanat eserleri ile kitaplar siz onları açtığınızda betimlenir; bu nedenle RimWorldAI, siz oynarken her seferinde bir komut beklemeden kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
 
 {1}
 
@@ -338,4 +340,15 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_EncounterAsKind>{0}, bir gruba ait olmayan {1} olarak</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, {1} grubundan bir yabancı olarak</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, bir gruba ait olmayan bir yabancı olarak</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Bazı bölümler başlatılamadı; büyük olasılıkla başka bir mod aynı oyun kodunu değiştiriyor: {0}. Oyunun günlüğü her birini adıyla belirtir.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>RimWorldAI Core'un bir bölümü</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>karşılama penceresi ve ana menü rozeti</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>oyun ekranındaki sunucu rozeti</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>koloni geçmişindeki kayıt adları</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>arka plan işleri (anılar, profiller ve çeviriler)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>kolonistlerin olup bitenlere dair anıları</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>kolonistlerle ilk nasıl karşılaşıldığı</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>Biyografi sekmesindeki RimWorldAI geçmiş hikâyeleri</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>Profil sekmesi</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>karşılaşılmadı, kolonide yapıldı</RWAI_EncounterMade>
 </LanguageData>

@@ -10,6 +10,7 @@ namespace AICore;
 
 // The status chip in the bottom-right corner of the main menu.
 //
+[PatchFeature("RWAI_FeatureWelcome")]
 [HarmonyPatch(typeof(MainMenuDrawer), nameof(MainMenuDrawer.MainMenuOnGUI))]
 public static class MainMenuDrawer_MainMenuOnGUI_Patch
 {
@@ -21,138 +22,72 @@ public static class MainMenuDrawer_MainMenuOnGUI_Patch
     }
 }
 
-// Transpile our fancy gui into the bottom right
-//
+// The chip in the play screen's controls column, below the play settings row. GlobalControlsOnGUI keeps the column's
+// running top edge in a local (num2) that it lowers by 4 after the winter shadow and hands to DoPlaySettings by
+// reference; the transpiler finds that `num2 -= 4f` and the DoPlaySettings call loading the same local's address, and
+// inserts the chip (and the same 4-pixel gap) right after the decrement. When another mod has changed the method so the
+// pattern is not there, the method is left as it is and the postfix draws the chip at a fixed place beside the column
+// instead (StatusChipLayout.FallbackRect), so the chip is never lost.
+[PatchFeature("RWAI_FeatureStatusChip")]
 [HarmonyPatch(typeof(GlobalControls), nameof(GlobalControls.GlobalControlsOnGUI))]
 public static class GlobalControls_GlobalControlsOnGUI_Patch
 {
-    private static readonly MethodInfo m_GenUI_DrawTextWinterShadow = AccessTools.Method(
-        typeof(GenUI),
-        nameof(GenUI.DrawTextWinterShadow)
-    );
-    private static readonly MethodInfo m_GlobalControlsUtility_DoPlaySettings = AccessTools.Method(
-        typeof(GlobalControlsUtility),
-        nameof(GlobalControlsUtility.DoPlaySettings)
-    );
-    private static readonly MethodInfo m_PlayGUIServerStatusPatch = AccessTools.Method(
-        typeof(GlobalControls_GlobalControlsOnGUI_Patch),
-        nameof(PlayGUIServerStatusPatch)
-    );
+    private static readonly MethodInfo drawShadow = AccessTools.Method(typeof(GenUI), nameof(GenUI.DrawTextWinterShadow));
+    private static readonly MethodInfo doPlaySettings = AccessTools.Method(typeof(GlobalControlsUtility), nameof(GlobalControlsUtility.DoPlaySettings));
+    private static readonly MethodInfo drawChip = AccessTools.Method(typeof(GlobalControls_GlobalControlsOnGUI_Patch), nameof(DrawChip));
+
+    // Whether the transpiler placed the chip in the column; false sends the postfix to draw it.
+    public static bool InColumn { get; private set; }
 
     public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         List<CodeInstruction> codes = [.. instructions];
-
-        // first find `GenUI.DrawTextWinterShadow`
-        // then insert after `stloc.1`
-        if (
-            m_GenUI_DrawTextWinterShadow is null
-            || m_PlayGUIServerStatusPatch is null
-            || m_GlobalControlsUtility_DoPlaySettings is null
-        )
-        {
-            goto transpiler_error;
-        }
-
-        int i = codes.FindIndex(instruction => instruction.Calls(m_GenUI_DrawTextWinterShadow));
-        if (i == -1)
-        {
-            goto transpiler_error;
-        }
-
-        int j = codes.FindIndex(i, instruction => instruction.opcode == OpCodes.Stloc_1);
-        if (j == -1)
-        {
-            goto transpiler_error;
-        }
-
-        if (j - i != 4)
-        {
-            goto transpiler_error;
-        }
-
-        int k = codes.FindIndex(instruction =>
-            instruction.Calls(m_GlobalControlsUtility_DoPlaySettings)
-        );
-        if (k == -1)
-        {
-            goto transpiler_error;
-        }
-
-        // assert num2 -= 4;
-        IEnumerable<CodeInstruction>? gadget_ScreenHeightDecrement =
-            (
-                new[]
-                {
-                    OpCodes.Ldloc,
-                    OpCodes.Ldloc_0,
-                    OpCodes.Ldloc_1,
-                    OpCodes.Ldloc_2,
-                    OpCodes.Ldloc_3,
-                }.Contains(codes[i + 1].opcode)
-                && codes[i + 2].opcode == OpCodes.Ldc_R4
-                && codes[i + 3].opcode == OpCodes.Sub
-                && new[]
-                {
-                    OpCodes.Stloc,
-                    OpCodes.Stloc_0,
-                    OpCodes.Stloc_1,
-                    OpCodes.Stloc_2,
-                    OpCodes.Stloc_3,
-                }.Contains(codes[i + 4].opcode)
-            )
-                ?
-                [
-                    codes[i + 1].Clone(),
-                    codes[i + 2].Clone(),
-                    codes[i + 3].Clone(),
-                    codes[i + 4].Clone(),
-                ]
-                : null;
-        if (gadget_ScreenHeightDecrement is null)
-        {
-            goto transpiler_error;
-        }
-
-        // assert num2 is last arg of DoPlaySettings
-        IEnumerable<CodeInstruction>? gadget_ScreenHeightReference =
-            (codes[k - 1].opcode == OpCodes.Ldloca_S) ? [codes[k - 1].Clone()] : null;
-        if (gadget_ScreenHeightReference is null)
-        {
-            goto transpiler_error;
-        }
-
-        // ldloca.s  V_1	// load address of local 1 (as arg)
-        // call      void AICore.GlobalControls_GlobalControlsOnGUI_Patch::PlayGUIServerStatusPatch(float32&)
-        // ldloc.1		    // load local 1
-        // ldc.r4    4	    // load immediate 4
-        // sub		        // subtract
-        // stloc.1		    // store local 1
-        IEnumerable<CodeInstruction> newInstructions = gadget_ScreenHeightReference
-            .Concat([new CodeInstruction(OpCodes.Call, m_PlayGUIServerStatusPatch)])
-            .Concat(gadget_ScreenHeightDecrement);
-
-        // Insert new instructions after the found index `j`
-        codes.InsertRange(j + 1, newInstructions);
-
-        DevLog.UI.Trace($"GlobalControlsOnGUI around the chip call:\n{string.Join('\n', codes.GetRange(i, 15))}");
-
-    transpiler_return:
-        return codes.AsEnumerable();
-
-    transpiler_error:
-        LogTool.Error(
-            $"Cannot find {m_GenUI_DrawTextWinterShadow} in GlobalControls.GlobalControlsOnGUI!"
-        );
-        goto transpiler_return;
+        InColumn = false;
+        if (drawShadow is null || doPlaySettings is null || drawChip is null) return Fallback(codes, "a method it calls is missing");
+        var matcher = new CodeMatcher(codes).MatchEndForward(
+            new CodeMatch(i => i.Calls(drawShadow)),
+            new CodeMatch(i => i.IsLdloc()),
+            new CodeMatch(i => i.opcode == OpCodes.Ldc_R4),
+            new CodeMatch(OpCodes.Sub),
+            new CodeMatch(i => i.IsStloc()));
+        if (matcher.IsInvalid) return Fallback(codes, "the gap after the winter shadow is not there");
+        var store = matcher.Pos;
+        var local = matcher.Instruction.LocalIndex();
+        var decrement = codes.GetRange(store - 3, 4).Select(c => c.Clone()).ToList();
+        var call = codes.FindIndex(store, c => c.Calls(doPlaySettings));
+        if (call < 1 || (codes[call - 1].opcode != OpCodes.Ldloca_S && codes[call - 1].opcode != OpCodes.Ldloca))
+            return Fallback(codes, "DoPlaySettings does not take the column's top edge");
+        if (codes[call - 1].LocalIndex() != local || decrement[0].LocalIndex() != local)
+            return Fallback(codes, "DoPlaySettings takes another local than the gap lowers");
+        // ldloca num2; call DrawChip(ref num2); then num2 -= 4f again, cloned from the game's own decrement
+        List<CodeInstruction> inserted = [new(codes[call - 1].opcode, codes[call - 1].operand), new(OpCodes.Call, drawChip), .. decrement];
+        codes.InsertRange(store + 1, inserted);
+        InColumn = true;
+        var from = Math.Max(0, store - 4);
+        DevLog.UI.Trace($"GlobalControlsOnGUI around the chip call:\n{string.Join('\n', codes.GetRange(from, Math.Min(15, codes.Count - from)))}");
+        return codes;
     }
 
-    private static void PlayGUIServerStatusPatch(ref float num2) => StatusChip.DrawPlayScreen(ref num2);
+    // Drawn only while the transpiler could not place the chip, and only on the events the column itself draws on.
+    public static void Postfix()
+    {
+        if (InColumn || Event.current.type == EventType.Layout) return;
+        StatusChip.DrawFallback();
+    }
+
+    private static List<CodeInstruction> Fallback(List<CodeInstruction> codes, string reason)
+    {
+        LogTool.Warning($"The server badge could not be placed in the play screen's controls column ({reason}; another mod may change GlobalControls.GlobalControlsOnGUI); it is drawn beside the column instead");
+        return codes;
+    }
+
+    private static void DrawChip(ref float num2) => StatusChip.DrawPlayScreen(ref num2);
 }
 
 // Every save goes through SaveGame (manual, autosave, permadeath). The file name is held for the duration so the
 // ledger's save point, taken in GameComponent_RWAI.ExposeData while the file is written, can record it.
 //
+[PatchFeature("RWAI_FeatureSaveNames")]
 [HarmonyPatch(typeof(GameDataSaveLoader), nameof(GameDataSaveLoader.SaveGame))]
 public static class GameDataSaveLoader_SaveGame_Patch
 {
@@ -169,6 +104,7 @@ public static class GameDataSaveLoader_SaveGame_Patch
 
 // anything that requires the map to be defined that we update on periodically
 //
+[PatchFeature("RWAI_FeatureBackground")]
 [HarmonyPatch(typeof(UIRoot), nameof(UIRoot.UIRootUpdate))]
 public static class UIRoot_UIRootUpdate_Patch
 {

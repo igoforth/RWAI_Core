@@ -65,6 +65,7 @@ public static class BioToggleLayout
 // The backstory row's tooltip is the only caller of FullDescriptionFor in the game (CharacterCardUtility draws the
 // Childhood and Adulthood rows with the title and puts this text in the tooltip), so swapping its opening here
 // changes nothing else; the title stays the game's, so what the backstory implies for skills and work stays readable.
+[PatchFeature("RWAI_FeatureBioTab")]
 [HarmonyPatch(typeof(BackstoryDef), nameof(BackstoryDef.FullDescriptionFor))]
 public static class BackstoryDef_FullDescriptionFor_Patch
 {
@@ -87,6 +88,7 @@ public static class BackstoryDef_FullDescriptionFor_Patch
 // The per-pawn switch beside the backstory rows: a small RimWorldAI icon, lit while the origin shows and dim while the
 // game's own text does; a click stores the choice as the pawn's profile_view row. Drawn only for a pawn whose origin
 // has been split for the Bio tab, while the global setting is on, in a running game.
+[PatchFeature("RWAI_FeatureBioTab")]
 [HarmonyPatch(typeof(CharacterCardUtility), "DoLeftSection")]
 public static class CharacterCardUtility_DoLeftSection_Patch
 {

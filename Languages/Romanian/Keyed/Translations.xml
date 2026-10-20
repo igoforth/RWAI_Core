@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI își poate trimite cererile către {0} în loc de modelul pe care îl descarcă. Cererile merg la adresa pe care o introduci; oricine rulează acel server le poate vedea. Modul salvează adresa și cheia doar pe acest computer.
 
 Ce părăsește computerul tău:
-- Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, titlul și descrierea din joc ale acestuia, evenimentul pe care îl înfățișează imaginea sa, cu data, locul și oamenii implicați, și numele artistului care l-a creat, cu povestea sa când colonia o cunoaște.
+- Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, titlul și descrierea din joc ale acestuia, evenimentul pe care îl înfățișează imaginea sa, cu data, locul și oamenii implicați, și numele artistului care l-a creat, cu povestea sa când colonia o cunoaște; la un sarcofag, și numele celui care se odihnește în el și data morții sale, cu povestea sa când colonia o cunoaște.
+- Textele cărților: tipul cărții, calitatea ei, titlul și descrierea proprii ale jocului și ceea ce te învață sau îți face citirea ei.
 - Amintirile coloniștilor: numele colonistului, vârsta, genul, trăsăturile și starea de spirit; evenimentele prin care au trecut (scrisori și mesaje, decese, răniri, căderi psihice, raiduri și alte incidente, povestiri, conversații și gânduri puternice, împreună cu numele celorlalți coloniști implicați); și amintirile lor anterioare.
 - Poveștile oamenilor: numele unei persoane, vârsta, genul, trăsăturile, abilitățile, credința și istoria personală din joc, pentru povestea despre originea și comportamentul lor; iar pentru o faptă mare sau o pierdere, acel eveniment împreună cu cele din jur și povestea scrisă până în prezent.
 
 Ce nu părăsește NICIODATĂ computerul tău: fișierele de salvare, istoricul evenimentelor păstrat pe acest computer, ID-urile obiectelor și orice provine din alte moduri.
 
-Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, iar arta este descrisă când o deschizi, așa că RimWorldAI trimite cereri de la sine în timp ce te joci; „Continuă” permite acest lucru.
+Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, iar arta și cărțile sunt descrise când le deschizi, așa că RimWorldAI trimite cereri de la sine în timp ce te joci; „Continuă” permite acest lucru.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Oricare ar fi termenii aplicabili, aceștia sunt cei ai serverului către care direcționezi modului. Dacă este un program de pe acest computer, nimic nu trece mai departe de acel program; dacă este o mașină a ta din altă parte, solicitările călătoresc acolo prin rețeaua ta.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProviderNoticeBody>RimWorldAI își poate trimite solicitările către {0} în loc de modelul de pe computerul tău. Solicitările se contorizează în planul pe care îl plătești deja; mod-ul nu taxează nimic pentru asta și nu îți vede niciodată parola contului.
 
 Ce părăsește computerul tău:
-- Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, titlul și descrierea din joc ale acestuia, evenimentul pe care îl înfățișează imaginea sa, cu data, locul și oamenii implicați, și numele artistului care l-a creat, cu povestea sa când colonia o cunoaște.
+- Descrierile operelor de artă: tipul obiectului, materialul și calitatea sa, titlul și descrierea din joc ale acestuia, evenimentul pe care îl înfățișează imaginea sa, cu data, locul și oamenii implicați, și numele artistului care l-a creat, cu povestea sa când colonia o cunoaște; la un sarcofag, și numele celui care se odihnește în el și data morții sale, cu povestea sa când colonia o cunoaște.
+- Textele cărților: tipul cărții, calitatea ei, titlul și descrierea proprii ale jocului și ceea ce te învață sau îți face citirea ei.
 - Amintirile coloniștilor: numele colonistului, vârsta, genul, trăsăturile și starea de spirit; evenimentele prin care a trecut (scrisori și mesaje, decese, răniri, căderi psihice, raiduri și alte incidente, povești, conversații și gânduri puternice, împreună cu numele celorlalți coloniști implicați); și amintirile lor anterioare.
 - Poveștile oamenilor: numele unei persoane, vârsta, genul, trăsăturile, abilitățile, credința și istoricul (backstory-ul) din joc, pentru povestea originii lor și a modului în care se comportă; iar pentru o faptă mare sau o pierdere, acel eveniment împreună cu cele din jur și povestea scrisă până în acel moment.
 
 Ce nu părăsește niciodată computerul tău: fișierele de salvare, evidența evenimentelor păstrată pe acest computer, ID-urile obiectelor, identitatea contului tău și orice provine din alte mod-uri.
 
-Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, iar arta este descrisă când o deschizi, astfel încât RimWorldAI trimite solicitări de la sine în timp ce te joci, fără un mesaj de confirmare de fiecare dată; Opțiunea „Continuă” permite acest lucru.
+Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe măsură ce oamenii intră în atenția coloniei, iar arta și cărțile sunt descrise când le deschizi, astfel încât RimWorldAI trimite solicitări de la sine în timp ce te joci, fără un mesaj de confirmare de fiecare dată; Opțiunea „Continuă” permite acest lucru.
 
 {1}
 
@@ -338,4 +340,15 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_EncounterAsKind>{0}, ca {1} fără o fracțiune</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, ca un străin din {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, ca un străin fără o facțiune</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Unele părți nu au putut porni, cel mai probabil pentru că un alt mod modifică același cod al jocului: {0}. Jurnalul jocului le numește pe fiecare.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>o parte din RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>fereastra de bun venit și insigna din meniul principal</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>insigna serverului pe ecranul de joc</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>numele salvărilor în istoria coloniei</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>munca din fundal (amintiri, profiluri și traduceri)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>amintirile coloniștilor despre ce se întâmplă</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>cum au fost întâlniți prima dată coloniștii</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>trecutul scris de RimWorldAI în fila Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>fila Profil</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>creat în colonie, nu întâlnit</RWAI_EncounterMade>
 </LanguageData>

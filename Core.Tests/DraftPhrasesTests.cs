@@ -186,10 +186,11 @@ public class DraftPhrasesTests(ITestOutputHelper output)
         var marked = Marked(EncounterPhrases.English);
         var founder = new PawnEncounter(new EncounterWhere(EncounterPlace.Home, "Oakhaven", null, "temperate forest"), new EncounterHow(EncounterCause.Start, Label: "Crashlanded", Letter: "The ship broke apart."), "New Tribe", "colonist", 1);
         var quest = new PawnEncounter(new EncounterWhere(EncounterPlace.Settlement, "Kaltrop", "the Union"), new EncounterHow(EncounterCause.Quest, Label: "The prisoner", Faction: "the Union"), "the Union", null, 1);
-        foreach (var line in new[] { founder.Render(marked), quest.Render(marked) })
+        var made = new PawnEncounter(new EncounterWhere(EncounterPlace.Home, "Oakhaven"), new EncounterHow(EncounterCause.Created), "New Tribe", "android", 1);
+        foreach (var line in new[] { founder.Render(marked), quest.Render(marked), made.Render(marked) })
         {
             output.WriteLine(line);
-            foreach (var word in new[] { "where:", "how:", "letter:", "founders", "scenario", "the quest", "colony's home", "a settlement", " as ", "stranger" })
+            foreach (var word in new[] { "where:", "how:", "letter:", "founders", "scenario", "the quest", "colony's home", "a settlement", " as ", "stranger", "made in the colony" })
                 Assert.DoesNotContain(word, line, StringComparison.Ordinal);
         }
     }

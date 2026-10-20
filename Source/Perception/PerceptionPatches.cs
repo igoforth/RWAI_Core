@@ -14,6 +14,7 @@ namespace AICore.Perception;
 
 // Every letter (LetterStack.ReceiveLetter) and every historical message (Messages.Message) is archived through this
 // one method, along with dialogs some incidents and quests archive; Add returns false for one already archived.
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(Archive), nameof(Archive.Add))]
 public static class Archive_Add_Patch
 {
@@ -55,6 +56,7 @@ public static class Archive_Add_Patch
 }
 
 // Alert_Critical.AlertActiveUpdate sends "Critical alert: ..." as a ThreatBig message the frame an alert turns on.
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(Alert_Critical), nameof(Alert_Critical.AlertActiveUpdate))]
 public static class Alert_Critical_AlertActiveUpdate_Patch
 {
@@ -69,6 +71,7 @@ public readonly record struct KillState(bool Entered, PawnStanding? Standing, Ma
 // The postfix runs after the pawn is despawned and its corpse placed, so who the pawn was to the colony and whether
 // the game itself treats the death as news (PawnUtility.ShouldSendNotificationAbout, false for world pawns, pawns being
 // generated and subhumans) are read in the prefix, as Kill reads them before its side effects.
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
 public static class Pawn_Kill_Patch
 {
@@ -119,6 +122,7 @@ public static class Pawn_Kill_Patch
 
 // MakeDowned is private and the one place every downing goes through (Pawn.Notify_Downed is virtual and only
 // forwards to comps).
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.MakeDowned))]
 public static class Pawn_HealthTracker_MakeDowned_Patch
 {
@@ -145,6 +149,7 @@ public static class Pawn_HealthTracker_MakeDowned_Patch
     public static void Finalizer(bool __state) => Capture.Exit(CaptureScope.Event, __state);
 }
 
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(MentalStateHandler), nameof(MentalStateHandler.TryStartMentalState))]
 public static class MentalStateHandler_TryStartMentalState_Patch
 {
@@ -185,6 +190,7 @@ public static class MentalStateHandler_TryStartMentalState_Patch
 
 // StartSocialFight sends its message and records the SocialFight tale around the two TryStartMentalState calls; the
 // scope folds both into the fight's MentalState event.
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.StartSocialFight))]
 public static class Pawn_InteractionsTracker_StartSocialFight_Patch
 {
@@ -193,6 +199,7 @@ public static class Pawn_InteractionsTracker_StartSocialFight_Patch
     public static void Finalizer(bool __state) => Capture.Exit(CaptureScope.Event, __state);
 }
 
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute))]
 public static class IncidentWorker_TryExecute_Patch
 {
@@ -216,6 +223,7 @@ public static class IncidentWorker_TryExecute_Patch
     public static void Finalizer(bool __state) => Capture.Exit(CaptureScope.Event, __state);
 }
 
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(TaleRecorder), nameof(TaleRecorder.RecordTale))]
 public static class TaleRecorder_RecordTale_Patch
 {
@@ -245,7 +253,9 @@ public static class TaleRecorder_RecordTale_Patch
 // The social log. Pawn_InteractionsTracker.TryInteractWith, the counsel, convert and reassure abilities add a
 // PlayLogEntry_Interaction; rituals and speeches add a PlayLogEntry_InteractionWithMany (a subclass with a recipient
 // list) or a PlayLogEntry_InteractionSinglePawn. The entry's extra rule packs carry the outcome (a social fight broke
-// out, a romance was accepted). Only the allow-list in EventSeverity is recorded.
+// out, a romance was accepted). What EventSeverity.Interaction scores above 0 is recorded: the vanilla list by name, a
+// mod's def by what its thoughts and fight chance do (InteractionFactsReader) or the severity it declares.
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(PlayLog), nameof(PlayLog.Add))]
 public static class PlayLog_Add_Patch
 {
@@ -263,7 +273,7 @@ public static class InteractionCapture
 {
     public static bool Held { get; set; }
 
-    // Writes the entry's Interaction event as the log hook would: only defs EventSeverity records, only with a colony
+    // Writes the entry's Interaction event as the log hook would: only defs EventSeverity scores above 0, only with a colony
     // pawn on either side, with the initiator as Doer, the recipients as Subjects and the listeners around the
     // initiator. Returns the event's seq, or 0 when nothing was written.
     public static long Record(LogEntry entry)
@@ -274,7 +284,9 @@ public static class InteractionCapture
             PlayLogEntry_InteractionSinglePawn single => (single.intDef, single.initiator, single.extraSentencePacks),
             _ => (null, null, null),
         };
-        if (def is null || initiator is null || EventSeverity.Interaction(def.defName) == 0) return 0;
+        if (def is null || initiator is null) return 0;
+        var facts = InteractionFactsReader.Of(def);
+        if (EventSeverity.Interaction(def.defName, facts: facts) == 0) return 0;
         long seq = 0;
         Capture.Run("PlayLog.Add", () =>
         {
@@ -292,7 +304,7 @@ public static class InteractionCapture
             var single = recipients.Count == 1 && entry is not PlayLogEntry_InteractionWithMany ? Capture.Ref(recipients[0]) : null;
             var payload = new EventPayload.Interaction(def.defName, def.label ?? def.defName, Capture.Ref(initiator), single, outcomes);
             var subject = $"{def.defName}:{initiator.ThingID}:{(single is null ? "many" : recipients[0].ThingID)}";
-            seq = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Interaction(def.defName, outcomes), payload, pawns), subject);
+            seq = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Interaction(def.defName, outcomes, facts), payload, pawns), subject);
         });
         return seq;
     }
@@ -301,6 +313,7 @@ public static class InteractionCapture
 // The Thought_Memory overload is the one every memory goes through (the ThoughtDef overload builds the thought and
 // calls it). It sets the thought's pawn only once the pawn can have it, which is how the postfix tells a memory
 // gained (or merged into an existing one) from one refused.
+[PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(MemoryThoughtHandler), nameof(MemoryThoughtHandler.TryGainMemory), [typeof(Thought_Memory), typeof(Pawn)])]
 public static class MemoryThoughtHandler_TryGainMemory_Patch
 {

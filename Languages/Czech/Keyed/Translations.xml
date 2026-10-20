@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI může posílat své požadavky na adresu {0} namísto modelu, který sama stahuje. Požadavky odcházejí na zadanou adresu; uvidí je ten, kdo daný server provozuje. Mód ukládá tuto adresu a klíč pouze v tomto počítači.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, vlastní název a popis ze hry, událost, kterou jeho obraz zachycuje, s datem, místem a lidmi v ní, a jméno umělce, který ho vytvořil, s jeho příběhem, pokud ho kolonie zná.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, vlastní název a popis ze hry, událost, kterou jeho obraz zachycuje, s datem, místem a lidmi v ní, a jméno umělce, který ho vytvořil, s jeho příběhem, pokud ho kolonie zná; u sarkofágu také jméno toho, kdo v něm leží, a datum jeho smrti, s jeho příběhem, pokud ho kolonie zná.
+- Texty knih: druh knihy, její kvalita, vlastní název a popis ze hry a to, co čtení knihy naučí nebo způsobí.
 - Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, mentální zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, včetně jmen ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
 - Příběhy lidí: jméno osoby, věk, pohlaví, rysy, dovednosti, přesvědčení a herní minulost pro příběh o tom, odkud pocházejí a jak se chovají; a v případě velkého činu nebo ztráty také tato událost s okolnostmi a dosud napsaným příběhem.
 
 Co nikdy neopustí váš počítač: vaše uložené pozice, záznam událostí uchovávaný v tomto počítači, ID předmětů a cokoliv z jiných módů.
 
-Vzpomínky se třídí, zatímco kolonisté spí, příběhy se píší, jakmile lidé padnou do oka kolonii, a umění se popisuje, když ho otevřete, takže RimWorldAI posílá požadavky sama během hraní; možnost Pokračovat to povolí.
+Vzpomínky se třídí, zatímco kolonisté spí, příběhy se píší, jakmile lidé padnou do oka kolonii, a umění a knihy se popisují, když je otevřete, takže RimWorldAI posílá požadavky sama během hraní; možnost Pokračovat to povolí.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Jakékoli platné podmínky jsou podmínkami serveru, na který mod nasměrujete. Pokud jde o program v tomto počítači, nic nejde dále než do tohoto programu; pokud jde o váš stroj někde jinde, požadavky tam putují přes vaši síť.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Vzpomínky se třídí, zatímco kolonisté spí, příběhy se píší, jakmile
     <RWAI_ProviderNoticeBody>RimWorldAI může posílat své požadavky na {0} místo modelu ve vašem počítači. Požadavky se započítávají do předplatného, které již platíte; mód si za to nic neúčtuje a nikdy neuvidí heslo k vašemu účtu.
 
 Co opouští váš počítač:
-- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, vlastní název a popis ze hry, událost, kterou jeho obraz zachycuje, s datem, místem a lidmi v ní, a jméno umělce, který ho vytvořil, s jeho příběhem, pokud ho kolonie zná.
+- Popisy uměleckých děl: druh předmětu, jeho materiál a kvalita, vlastní název a popis ze hry, událost, kterou jeho obraz zachycuje, s datem, místem a lidmi v ní, a jméno umělce, který ho vytvořil, s jeho příběhem, pokud ho kolonie zná; u sarkofágu také jméno toho, kdo v něm leží, a datum jeho smrti, s jeho příběhem, pokud ho kolonie zná.
+- Texty knih: druh knihy, její kvalita, vlastní název a popis ze hry a to, co čtení knihy naučí nebo způsobí.
 - Vzpomínky kolonisů: jméno kolonisty, věk, pohlaví, rysy a nálada; události, které prožili (dopisy a zprávy, úmrtí, zranění, psychická zhroucení, nájezdy a jiné incidenty, příběhy, rozhovory a silné myšlenky, spolu se jmény ostatních zapojených kolonistů); a jejich dřívější vzpomínky.
 - Příběhy lidí: jméno osoby, věk, pohlaví, rysy, dovednosti, přesvědčení a herní minulost pro příběh o tom, odkud pocházejí a jak se chovají; a v případě velkého skutku nebo ztráty i tato událost s okolnostmi a dosud napsaným příběhem.
 
 Co nikdy neopustí váš počítač: vaše uložené pozice, záznam událostí uložený v tomto počítači, ID předmětů, identita vašeho účtu a cokoli z jiných módů.
 
-Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se lidé dostanou do povědomí kolonie, a umění se popisuje, když ho otevřete. RimWorldAI tedy posílá požadavky sám během hraní, aniž by se pokaždé ptal; tlačítko Pokračovat to umožní.
+Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se lidé dostanou do povědomí kolonie, a umění a knihy se popisují, když je otevřete. RimWorldAI tedy posílá požadavky sám během hraní, aniž by se pokaždé ptal; tlačítko Pokračovat to umožní.
 
 {1}
 
@@ -338,4 +340,15 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_EncounterAsKind>{0}, jako {1} bez frakce</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, jako cizinec z frakce {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, jako cizinec bez frakce</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Některé části se nepodařilo spustit, nejspíš proto, že jiný mod mění stejný kód hry: {0}. Herní log uvádí každou z nich.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>část RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>uvítací okno a odznak v hlavní nabídce</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>odznak serveru na herní obrazovce</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>názvy uložených her v historii kolonie</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>práce na pozadí (vzpomínky, profily a překlady)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>vzpomínky kolonistů na to, co se děje</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>jak se s kolonisty poprvé setkali</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>minulosti od RimWorldAI v kartě Životopis</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>karta Profil</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>vytvořen v kolonii, ne potkán</RWAI_EncounterMade>
 </LanguageData>

@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI võib saata oma päringud aadressile {0}, mitte allalaaditud mudelile. Päringud saadetakse sisestatud aadressile; see, kes seda serverit käitab, näeb neid. Modifikatsioon salvestab aadressi ja võtme ainult sellesse arvutisse.
 
 Mis sinu arvutist lahkub:
-- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta, sündmus, mida selle pilt kujutab, koos kuupäeva, koha ja osalistega, ning selle loonud kunstniku nimi koos tema looga, kui koloonia seda teab.
+- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta, sündmus, mida selle pilt kujutab, koos kuupäeva, koha ja osalistega, ning selle loonud kunstniku nimi koos tema looga, kui koloonia seda teab; sarkofaagi puhul ka selles puhkaja nimi ja surmakuupäev koos tema looga, kui koloonia seda teab.
+- Raamatute tekstid: raamatu liik, selle kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta ning see, mida selle lugemine õpetab või teeb.
 - Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; läbielatud sündmused (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
 - Inimeste lood: isiku nimi, vanus, sugu, iseloomujooned, oskused, veendumused ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
 Mis ei lahku kunagi sinu arvutist: sinu salvestusfailid, selles arvutis peetav sündmuste register, esemete ID-d ja mis tahes muu materjal teistest modifikatsioonidest.
 
-Mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, ja kunsti kirjeldatakse selle avamisel, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
+Mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, ja kunsti ning raamatuid kirjeldatakse nende avamisel, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Kehtivad need tingimused, mis rakenduvad serverile, kuhu sa modi suunad. Kui see on selles arvutis olev programm, ei liigu miski sellest programmist kaugemale; kui see on sinu masin kuskil mujal, liiguvad päringud sinna läbi sinu võrgu.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, k
     <RWAI_ProviderNoticeBody>RimWorldAI võib saata oma päringud aadressile {0}, selle asemel et kasutada sinu arvutis olevat mudelit. Päringud lähestavad arvesse tegevuskavast, mille eest sa juba maksad; modifikatsioon ei võta selle eest tasu ega näe kunagi sinu konto parooli.
 
 Sinu arvutist väljub:
-- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta, sündmus, mida selle pilt kujutab, koos kuupäeva, koha ja osalistega, ning selle loonud kunstniku nimi koos tema looga, kui koloonia seda teab.
+- Kunstiteoste kirjeldused: eseme tüüp, selle materjal ja kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta, sündmus, mida selle pilt kujutab, koos kuupäeva, koha ja osalistega, ning selle loonud kunstniku nimi koos tema looga, kui koloonia seda teab; sarkofaagi puhul ka selles puhkaja nimi ja surmakuupäev koos tema looga, kui koloonia seda teab.
+- Raamatute tekstid: raamatu liik, selle kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta ning see, mida selle lugemine õpetab või teeb.
 - Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste seotud kolonistide nimedega); ja nende varasemad mälestused.
 - Inimeste lood: inimese nimi, vanus, sugu, iseloomujooned, oskused, usk ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas nad käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
 Sinu arvutist ei välju kunagi: sinu salvestusfailid, selles arvutis peetav sündmuste register, esemete ID-d, sinu konto identiteet ega midagi muudest modifikatsioonidest.
 
-Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, ja kunsti kirjeldatakse siis, kui sa selle avad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; Jätka lubab seda.
+Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, ja kunsti ning raamatuid kirjeldatakse siis, kui sa need avad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; Jätka lubab seda.
 
 {1}
 
@@ -338,4 +340,15 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_EncounterAsKind>{0}, kui ilma fraktsioonita {1}</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, võõrana fraktsioonist {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, võõrana ilma fraktsioonita</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Mõned osad ei saanud käivituda, tõenäoliselt seetõttu, et mõni teine mod muudab sama mängukoodi: {0}. Mängu logi nimetab igaüht neist.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>osa RimWorldAI Core'ist</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>tervitusaken ja põhimenüü märk</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>serveri märk mänguekraanil</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>salvestuste nimed koloonia ajaloos</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>taustatöö (mälestused, profiilid ja tõlked)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>kolonistide mälestused toimuvast</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>kuidas kolonistidega esimest korda kohtuti</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>RimWorldAI taustalood vahekaardil Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>vahekaart Profiil</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>loodud koloonias, mitte kohatud</RWAI_EncounterMade>
 </LanguageData>

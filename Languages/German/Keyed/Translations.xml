@@ -104,13 +104,14 @@
     <RWAI_ProviderNoticeBodyCustom>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das heruntergeladene Modell. Die Anfragen werden an die von Ihnen eingegebene Adresse gesendet; wer auch immer diesen Server betreibt, kann sie sehen. Mod speichert die Adresse und den Schlüssel nur auf diesem Computer.
 
 Was Ihren Computer verlässt:
-- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität, der spieleigene Titel und die Beschreibung dafür, das Ereignis, das sein Bild zeigt, mit Datum, Ort und den beteiligten Personen, sowie der Name des Künstlers, der es geschaffen hat, mit dessen Geschichte, wenn die Kolonie sie kennt.
+- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität, der spieleigene Titel und die Beschreibung dafür, das Ereignis, das sein Bild zeigt, mit Datum, Ort und den beteiligten Personen, sowie der Name des Künstlers, der es geschaffen hat, mit dessen Geschichte, wenn die Kolonie sie kennt; bei einem Sarkophag außerdem der Name der Person, die darin ruht, und ihr Todesdatum, mit ihrer Geschichte, wenn die Kolonie sie kennt.
+- Buchtexte: die Art des Buches, seine Qualität, der spieleigene Titel und die Beschreibung dafür sowie das, was das Lesen lehrt oder bewirkt.
 - Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die erlebten Ereignisse (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und tiefe Gedanken, einschließlich der Namen anderer beteiligter Kolonisten); sowie ihre früheren Erinnerungen.
 - Geschichten von Personen: Name, Alter, Geschlecht, Eigenschaften, Fähigkeiten, Glaube und die Hintergrundgeschichten des Spiels einer Person, für die Geschichte darüber, woher sie kommen und wie sie sich verhalten; und bei einer großen Tat oder einem Verlust dieses Ereignis zusammen mit den umliegenden Umständen und der bisher geschriebenen Geschichte.
 
 Was Ihren Computer niemals verlässt: Ihre Speicherstände, die auf diesem Computer geführte Chronik der Ereignisse, Gegenstands-IDs und jegliche Inhalte anderer Mods.
 
-Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werden geschrieben, wenn Personen in den Fokus der Kolonie rücken, und Kunst wird beschrieben, wenn Sie sie öffnen. RimWorldAI sendet daher während des Spielens eigenständig Anfragen; „Fortfahren“ erlaubt dies.
+Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werden geschrieben, wenn Personen in den Fokus der Kolonie rücken, und Kunst und Bücher werden beschrieben, wenn Sie sie öffnen. RimWorldAI sendet daher während des Spielens eigenständig Anfragen; „Fortfahren“ erlaubt dies.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Es gelten jeweils die Bedingungen des Servers, auf den du den Mod richtest. Handelt es sich um ein Programm auf diesem Computer, gelangt nichts weiter als bis zu diesem Programm; handelt es sich um ein eigenes Gerät an einem anderen Ort, werden die Anfragen über dein Netzwerk dorthin übertragen.</RWAI_ProviderTermsCustom>
@@ -133,13 +134,14 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_ProviderNoticeBody>RimWorldAI kann seine Anfragen an {0} senden, anstatt an das Modell auf Ihrem Computer. Die Anfragen werden auf den Tarif angerechnet, für den Sie bereits bezahlen; die Mod berechnet hierfür nichts und sieht niemals Ihr Kontopasswort.
 
 Was Ihren Computer verlässt:
-- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität, der spieleigene Titel und die Beschreibung dafür, das Ereignis, das sein Bild zeigt, mit Datum, Ort und den beteiligten Personen, sowie der Name des Künstlers, der es geschaffen hat, mit dessen Geschichte, wenn die Kolonie sie kennt.
+- Kunstbeschreibungen: die Art des Gegenstands, sein Material und seine Qualität, der spieleigene Titel und die Beschreibung dafür, das Ereignis, das sein Bild zeigt, mit Datum, Ort und den beteiligten Personen, sowie der Name des Künstlers, der es geschaffen hat, mit dessen Geschichte, wenn die Kolonie sie kennt; bei einem Sarkophag außerdem der Name der Person, die darin ruht, und ihr Todesdatum, mit ihrer Geschichte, wenn die Kolonie sie kennt.
+- Buchtexte: die Art des Buches, seine Qualität, der spieleigene Titel und die Beschreibung dafür sowie das, was das Lesen lehrt oder bewirkt.
 - Erinnerungen der Kolonisten: Name, Alter, Geschlecht, Eigenschaften und Stimmung des Kolonisten; die Ereignisse, die er erlebt hat (Briefe und Nachrichten, Todesfälle, Verletzungen, Zusammenbrüche, Überfälle und andere Vorfälle, Geschichten, Gespräche und starke Gedanken, zusammen mit den Namen anderer beteiligter Kolonisten); und seine früheren Erinnerungen.
 - Geschichten von Personen: Name, Alter, Geschlecht, Eigenschaften, Fähigkeiten, Glaube und die Hintergrundgeschichten des Spiels einer Person für die Geschichte darüber, woher sie kommt und wie sie sich verhält; und bei einer großen Tat oder einem Verlust dieses Ereignis zusammen mit den umliegenden Ereignissen und der bisher geschriebenen Geschichte.
 
 Was Ihren Computer niemals verlässt: Ihre Speicherdateien, die auf diesem Computer geführte Ereignisaufzeichnung, Gegenstands-IDs, Ihre Konto-Identität und jegliche Inhalte anderer Mods.
 
-Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werden geschrieben, wenn Personen in den Fokus der Kolonie rücken, und Kunst wird beschrieben, wenn Sie sie öffnen. Daher sendet RimWorldAI während des Spielens eigenständig Anfragen, ohne jedes Mal nachzufragen; „Fortfahren“ erlaubt dies.
+Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werden geschrieben, wenn Personen in den Fokus der Kolonie rücken, und Kunst und Bücher werden beschrieben, wenn Sie sie öffnen. Daher sendet RimWorldAI während des Spielens eigenständig Anfragen, ohne jedes Mal nachzufragen; „Fortfahren“ erlaubt dies.
 
 {1}
 
@@ -338,4 +340,15 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_EncounterAsKind>{0}, als {1} ohne Fraktion</RWAI_EncounterAsKind>
     <RWAI_EncounterAsStrangerOf>{0}, als Fremder von {1}</RWAI_EncounterAsStrangerOf>
     <RWAI_EncounterAsStranger>{0}, als Fremder ohne Fraktion</RWAI_EncounterAsStranger>
+    <RWAI_PatchesFailed>Einige Teile konnten nicht starten, vermutlich weil eine andere Mod denselben Spielcode ändert: {0}. Das Spielprotokoll nennt jeden davon.</RWAI_PatchesFailed>
+    <RWAI_FeatureCore>ein Teil von RimWorldAI Core</RWAI_FeatureCore>
+    <RWAI_FeatureWelcome>der Willkommensdialog und das Abzeichen im Hauptmenü</RWAI_FeatureWelcome>
+    <RWAI_FeatureStatusChip>das Server-Abzeichen auf dem Spielbildschirm</RWAI_FeatureStatusChip>
+    <RWAI_FeatureSaveNames>Spielstandnamen in der Geschichte der Kolonie</RWAI_FeatureSaveNames>
+    <RWAI_FeatureBackground>die Arbeit im Hintergrund (Erinnerungen, Profile und Übersetzungen)</RWAI_FeatureBackground>
+    <RWAI_FeatureMemories>die Erinnerungen der Kolonisten an das Geschehen</RWAI_FeatureMemories>
+    <RWAI_FeatureProfiles>wie die Kolonisten zum ersten Mal getroffen wurden</RWAI_FeatureProfiles>
+    <RWAI_FeatureBioTab>RimWorldAI-Hintergrundgeschichten im Bio-Tab</RWAI_FeatureBioTab>
+    <RWAI_FeatureProfileTab>der Profil-Tab</RWAI_FeatureProfileTab>
+    <RWAI_EncounterMade>in der Kolonie erschaffen, nicht getroffen</RWAI_EncounterMade>
 </LanguageData>

@@ -18,13 +18,28 @@ public static class PawnReflection
         ArgumentNullException.ThrowIfNull(pawn);
         if (!CanReflect) return null;
         var watch = Stopwatch.StartNew();
-        var xml = Scribe.saver.DebugOutputFor(pawn);
-        if (string.IsNullOrEmpty(xml)) return null;
-        var tree = ReflectedNode.Parse(xml);
-        var clean = ProfileClean.Run(tree, new GameProfileResolver(pawn));
-        LogTool.Debug($"Profile reflection: {pawn.LabelShort} ({pawn.thingIDNumber}) {xml.Length} chars of XML cleaned in {watch.Elapsed.TotalMilliseconds:F1} ms");
-        return clean;
+        try
+        {
+            var xml = Scribe.saver.DebugOutputFor(pawn);
+            if (string.IsNullOrEmpty(xml)) return null;
+            var tree = ReflectedNode.Parse(xml);
+            var clean = ProfileClean.Run(tree, new GameProfileResolver(pawn));
+            LogTool.Debug($"Profile reflection: {pawn.LabelShort} ({pawn.thingIDNumber}) {xml.Length} chars of XML cleaned in {watch.Elapsed.TotalMilliseconds:F1} ms");
+            return clean;
+        }
+#pragma warning disable CA1031 // a race or comp from another mod may not serialize or resolve; the pawn waits for its retry
+        catch (Exception ex)
+#pragma warning restore CA1031
+        {
+            if (failed.Add(pawn.thingIDNumber))
+                LogTool.Warning($"Profile reflection of {pawn.LabelShort} ({pawn.thingIDNumber}, race {pawn.def?.defName}) failed, so its profile is not written now: {ex}");
+            return null;
+        }
     }
+
+    // The pawns whose reflection failed, logged once each: a mod's pawn that cannot be serialized fails the same way on
+    // every retry.
+    private static readonly HashSet<int> failed = [];
 
     // Every view at once, for inspection and measurement; the same game-thread rule applies.
     public static ProfileViews? Views(Pawn pawn, Persona? persona = null)
