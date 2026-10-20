@@ -1,0 +1,390 @@
+{
+ "measure": [
+  {
+   "text": "Ada is ok.",
+   "measure": 10
+  },
+  {
+   "text": "嗯。",
+   "measure": 4
+  },
+  {
+   "text": "你好",
+   "measure": 5
+  },
+  {
+   "text": "안녕",
+   "measure": 5
+  },
+  {
+   "text": "ありがとう",
+   "measure": 13
+  },
+  {
+   "text": "ｶﾀｶﾅ",
+   "measure": 10
+  },
+  {
+   "text": "ไทย",
+   "measure": 8
+  },
+  {
+   "text": "😀",
+   "measure": 2
+  },
+  {
+   "text": "Ада.",
+   "measure": 4
+  },
+  {
+   "text": "Ｈｉ",
+   "measure": 2
+  },
+  {
+   "text": "",
+   "measure": 0
+  },
+  {
+   "text": "مرحبا؟",
+   "measure": 6
+  },
+  {
+   "text": "෿฀",
+   "measure": 4
+  },
+  {
+   "text": "ￜ￝",
+   "measure": 4
+  },
+  {
+   "text": "⿟⿠",
+   "measure": 4
+  },
+  {
+   "text": "Babia: 你躺着别动，我打了头猪。",
+   "measure": 34
+  }
+ ],
+ "fit": [
+  {
+   "case": "within the budget",
+   "min": 2,
+   "max": 8,
+   "budget": 300,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Hello there."
+    },
+    {
+     "speaker": 1,
+     "text": "Hi."
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "Hello there."
+    },
+    {
+     "speaker": 1,
+     "text": "Hi."
+    }
+   ]
+  },
+  {
+   "case": "past max: the heaviest middle lines go",
+   "min": 2,
+   "max": 4,
+   "budget": 300,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "One."
+    },
+    {
+     "speaker": 1,
+     "text": "Two is longer."
+    },
+    {
+     "speaker": 0,
+     "text": "Three."
+    },
+    {
+     "speaker": 1,
+     "text": "Four, longer still."
+    },
+    {
+     "speaker": 0,
+     "text": "Five."
+    },
+    {
+     "speaker": 1,
+     "text": "Six, the last."
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "One."
+    },
+    {
+     "speaker": 0,
+     "text": "Three."
+    },
+    {
+     "speaker": 0,
+     "text": "Five."
+    },
+    {
+     "speaker": 1,
+     "text": "Six, the last."
+    }
+   ]
+  },
+  {
+   "case": "a slight overrun: one sentence cut covers it",
+   "min": 2,
+   "max": 8,
+   "budget": 291,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. Short tail."
+    },
+    {
+     "speaker": 1,
+     "text": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb."
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa."
+    },
+    {
+     "speaker": 1,
+     "text": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb."
+    }
+   ]
+  },
+  {
+   "case": "deep talk overrun on eight lines",
+   "min": 2,
+   "max": 8,
+   "budget": 420,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "You are bleeding through the bandage again, brother, and you say nothing of it."
+    },
+    {
+     "speaker": 1,
+     "text": "Is it? My hands shake and the leg burns, but I have known worse winters than this one."
+    },
+    {
+     "speaker": 0,
+     "text": "I saw a body by the oaks this morning. Nobody had buried it."
+    },
+    {
+     "speaker": 0,
+     "text": "Hunger again, brother? Tell me the truth."
+    },
+    {
+     "speaker": 1,
+     "text": "Not yet. Just the smell of it, like the old winters when we had nothing left to eat."
+    },
+    {
+     "speaker": 1,
+     "text": "I still dream we eat the dead, and I wake afraid that I will break again."
+    },
+    {
+     "speaker": 0,
+     "text": "You did not break. You kept us alive, and I would sit by you at any table."
+    },
+    {
+     "speaker": 1,
+     "text": "Then sit by me now. Eat beside me, and let the oaks keep their dead."
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "You are bleeding through the bandage again, brother, and you say nothing of it."
+    },
+    {
+     "speaker": 0,
+     "text": "I saw a body by the oaks this morning. Nobody had buried it."
+    },
+    {
+     "speaker": 0,
+     "text": "Hunger again, brother? Tell me the truth."
+    },
+    {
+     "speaker": 1,
+     "text": "Not yet."
+    },
+    {
+     "speaker": 1,
+     "text": "I still dream we eat the dead, and I wake afraid that I will break again."
+    },
+    {
+     "speaker": 0,
+     "text": "You did not break. You kept us alive, and I would sit by you at any table."
+    },
+    {
+     "speaker": 1,
+     "text": "Then sit by me now. Eat beside me, and let the oaks keep their dead."
+    }
+   ]
+  },
+  {
+   "case": "a fight's overrun keeps the blow",
+   "min": 2,
+   "max": 8,
+   "budget": 400,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "Then stop rambling and do something useful for once, you lazy fool of a farmer!"
+    },
+    {
+     "speaker": 1,
+     "text": "Don't talk to me like I'm nothing! I fed this colony through the whole winter."
+    },
+    {
+     "speaker": 0,
+     "text": "You fed yourself first and the rest of us last, everyone saw it."
+    },
+    {
+     "speaker": 1,
+     "text": "Take that back, right now, or I swear you will regret every word of it."
+    },
+    {
+     "speaker": 0,
+     "text": "Make me. Go on, make me, you coward."
+    },
+    {
+     "speaker": 1,
+     "text": "Get out of my field before I put you on the ground myself!"
+    },
+    {
+     "speaker": 0,
+     "text": "You and what strength? Your hands shake just holding a hoe."
+    },
+    {
+     "speaker": 1,
+     "text": "You struck me! Then have it back!"
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "Then stop rambling and do something useful for once, you lazy fool of a farmer!"
+    },
+    {
+     "speaker": 0,
+     "text": "You fed yourself first and the rest of us last, everyone saw it."
+    },
+    {
+     "speaker": 1,
+     "text": "Take that back, right now, or I swear you will regret every word of it."
+    },
+    {
+     "speaker": 0,
+     "text": "Make me. Go on, make me, you coward."
+    },
+    {
+     "speaker": 1,
+     "text": "Get out of my field before I put you on the ground myself!"
+    },
+    {
+     "speaker": 0,
+     "text": "You and what strength? Your hands shake just holding a hoe."
+    },
+    {
+     "speaker": 1,
+     "text": "You struck me! Then have it back!"
+    }
+   ]
+  },
+  {
+   "case": "two lines over: the first loses its last sentence",
+   "min": 2,
+   "max": 8,
+   "budget": 200,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "First sentence here. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx."
+    },
+    {
+     "speaker": 1,
+     "text": "The blow lands! yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy."
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "First sentence here."
+    },
+    {
+     "speaker": 1,
+     "text": "The blow lands! yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy."
+    }
+   ]
+  },
+  {
+   "case": "two single sentences over: the first is clipped at a word",
+   "min": 2,
+   "max": 8,
+   "budget": 200,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end."
+    },
+    {
+     "speaker": 1,
+     "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz."
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "word word word word word word word word word word word word word word word word word word word…"
+    },
+    {
+     "speaker": 1,
+     "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz."
+    }
+   ]
+  },
+  {
+   "case": "chinese by weight",
+   "min": 2,
+   "max": 8,
+   "budget": 60,
+   "lines": [
+    {
+     "speaker": 0,
+     "text": "你躺着别动，我打了头猪，肉够吃好几天。你疼得厉害吧？脸都白了，别硬撑。"
+    },
+    {
+     "speaker": 1,
+     "text": "嗯。"
+    }
+   ],
+   "fitted": [
+    {
+     "speaker": 0,
+     "text": "你躺着别动，我打了头猪，肉够吃好几天。"
+    },
+    {
+     "speaker": 1,
+     "text": "嗯。"
+    }
+   ]
+  }
+ ]
+}

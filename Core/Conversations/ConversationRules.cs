@@ -116,13 +116,15 @@ public sealed record ThoughtRange(ConversationThought Thought, int Min, int Max)
 // The choices one side has: who it is about (From's view of To, indexes into the speakers) and the thoughts offered.
 public sealed record SideOptions(int From, int To, IReadOnlyList<ThoughtRange> Thoughts);
 
-// What one kind of trigger is: its tier and severity, the per-pair throttle, the escalations it may offer, and the
-// thoughts each side may take (5.2): the recipient's view of the initiator and the initiator's view of the recipient.
+// What one kind of trigger is: its tier and severity, the per-pair throttle, how long its exchange runs (characters in
+// all, LineBounds.Budget), the escalations it may end in, and the thoughts each side may take (5.2): the recipient's
+// view of the initiator and the initiator's view of the recipient.
 public sealed record TriggerSpec(
     string Def,
     ConversationTier Tier,
     int Severity,
     long PairThrottleTicks,
+    int Budget,
     IReadOnlyList<ConversationEscalation> Escalations,
     IReadOnlyList<ThoughtRange> RecipientSide,
     IReadOnlyList<ThoughtRange> InitiatorSide)
@@ -141,34 +143,39 @@ public sealed record TriggerSpec(
 }
 
 // The chat loop's interactions voiced in phase 1 (CONVERSATION.md 3.2 and 5.2). Ranges never exceed vanilla's
-// magnitude for the kind; a cold shoulder is offered for chitchat only between pawns at opinion -20 or below.
+// magnitude for the kind. A social fight is vanilla's own roll, made before the conversation is written; a cold
+// shoulder is offered only between pawns at opinion -20 or below. Each kind's budget is what its exchange ran to in
+// the char-budget lab (CONVERSATION.md 18), rounded up to the next 60, with one step more for deep talk's room to
+// wander; a rolled fight climbs to its blow in FightBudget.
 public static class ConversationCatalog
 {
-    public const int ColdShoulderChitchatOpinion = -20;
+    public const int ColdShoulderOpinion = -20;
+    public const int FightBudget = 540;
 
     private static readonly ThoughtRange None = ThoughtRange.Fixed(ConversationThought.None);
     private static readonly ThoughtRange Chitchat = ThoughtRange.Fixed(ConversationThought.Chitchat);
 
     private static readonly IReadOnlyList<ConversationEscalation> Calm = [ConversationEscalation.None];
+    private static readonly IReadOnlyList<ConversationEscalation> Cool = [ConversationEscalation.None, ConversationEscalation.ColdShoulder];
     private static readonly IReadOnlyList<ConversationEscalation> Heated = [ConversationEscalation.None, ConversationEscalation.ColdShoulder, ConversationEscalation.SocialFight];
 
-    public static TriggerSpec ChitchatSpec { get; } = new("Chitchat", ConversationTier.C, 1, 6_000, Calm,
+    public static TriggerSpec ChitchatSpec { get; } = new("Chitchat", ConversationTier.C, 1, 6_000, 300, Cool,
         [Chitchat, new(ConversationThought.Slighted, -3, -1), None],
         [Chitchat, None]);
 
-    public static TriggerSpec DeepTalk { get; } = new("DeepTalk", ConversationTier.B, 3, 6_000, Calm,
+    public static TriggerSpec DeepTalk { get; } = new("DeepTalk", ConversationTier.B, 3, 6_000, 420, Calm,
         [new(ConversationThought.DeepTalk, 3, 15), Chitchat, None],
         [new(ConversationThought.DeepTalk, 3, 15), Chitchat, None]);
 
-    public static TriggerSpec Slight { get; } = new("Slight", ConversationTier.B, 4, 2_500, Heated,
+    public static TriggerSpec Slight { get; } = new("Slight", ConversationTier.B, 4, 2_500, 300, Heated,
         [new(ConversationThought.Slighted, -5, -1), None],
         [None, new(ConversationThought.Slighted, -3, -1)]);
 
-    public static TriggerSpec Insult { get; } = new("Insult", ConversationTier.B, 5, 2_500, Heated,
+    public static TriggerSpec Insult { get; } = new("Insult", ConversationTier.B, 5, 2_500, 360, Heated,
         [new(ConversationThought.Insulted, -15, -5), new(ConversationThought.Slighted, -5, -1)],
         [None, new(ConversationThought.Slighted, -5, -1)]);
 
-    public static TriggerSpec KindWords { get; } = new("KindWords", ConversationTier.B, 3, 6_000, Calm,
+    public static TriggerSpec KindWords { get; } = new("KindWords", ConversationTier.B, 3, 6_000, 360, Calm,
         [new(ConversationThought.KindWords, 5, 15), Chitchat],
         [None, Chitchat]);
 
@@ -176,15 +183,24 @@ public static class ConversationCatalog
 
     public static TriggerSpec? For(string? def) => PhaseOne.FirstOrDefault(s => string.Equals(s.Def, def, StringComparison.Ordinal));
 
-    // The escalations offered for one trigger: Chitchat gains the cold shoulder between pawns who dislike each other,
-    // and a social fight is offered only while its prior clears the floor and the drift guard (DecisionOdds).
-    public static IReadOnlyList<ConversationEscalation> Offered(TriggerSpec spec, int lowerOpinion, bool fightOffered)
+    // The escalations offered for one trigger. A rolled fight is the ending, so it is the only word; otherwise the
+    // fight is never offered, and the cold shoulder only where the kind has it and the lower of the two opinions is
+    // ColdShoulderOpinion or below.
+    public static IReadOnlyList<ConversationEscalation> Offered(TriggerSpec spec, int lowerOpinion, bool fightRolled)
     {
         ArgumentNullException.ThrowIfNull(spec);
-        var offered = spec.Escalations.Where(e => e != ConversationEscalation.SocialFight || fightOffered).ToList();
-        if (spec.IsChitchat && lowerOpinion <= ColdShoulderChitchatOpinion && !offered.Contains(ConversationEscalation.ColdShoulder))
-            offered.Add(ConversationEscalation.ColdShoulder);
-        return offered;
+        if (fightRolled) return [ConversationEscalation.SocialFight];
+        return [.. spec.Escalations.Where(e => e == ConversationEscalation.None || (e == ConversationEscalation.ColdShoulder && lowerOpinion <= ColdShoulderOpinion))];
+    }
+
+    // The ending the prompt states and the lines climb to: a rolled fight, or none.
+    public static ConversationEscalation? Ending(bool fightRolled) => fightRolled ? ConversationEscalation.SocialFight : null;
+
+    // A dyad of the kind, or the longer climb of a rolled fight.
+    public static LineBounds Lines(TriggerSpec spec, bool fightRolled)
+    {
+        ArgumentNullException.ThrowIfNull(spec);
+        return LineBounds.Dyad(fightRolled ? FightBudget : spec.Budget);
     }
 }
 
@@ -224,6 +240,10 @@ public static class ConversationEffects
         return offered.Contains(chosen) ? chosen : ConversationEscalation.None;
     }
 
+    // A rolled fight is the outcome whatever the reply says; otherwise the reply's choice among the offered words.
+    public static ConversationEscalation Escalation(IReadOnlyList<ConversationEscalation> offered, string? reply, bool fightRolled) =>
+        fightRolled ? ConversationEscalation.SocialFight : Escalation(offered, reply);
+
     // At apply time a fight whose preconditions broke (apart, drafted, downed, in a mental state, not possible both
     // ways) becomes a cold shoulder; a cold shoulder or fight with a speaker gone is dropped.
     public static ConversationEscalation AtApply(ConversationEscalation chosen, bool bothAlive, bool fightPossibleNow) => chosen switch
@@ -232,6 +252,10 @@ public static class ConversationEffects
         ConversationEscalation.SocialFight when !fightPossibleNow => ConversationEscalation.ColdShoulder,
         _ => chosen,
     };
+
+    // Vanilla's parts run without a reply: the fight its own roll started, while it can still start; nothing of the
+    // mod's own (no cold shoulder) comes of it.
+    public static bool FightOnFallback(bool? fightRoll, bool bothAlive, bool fightPossibleNow) => fightRoll == true && bothAlive && fightPossibleNow;
 }
 
 // The severity the conversation event is written at: the trigger's, plus 1 for a fight or a decision answered yes,

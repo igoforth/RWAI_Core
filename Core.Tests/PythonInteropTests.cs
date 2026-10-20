@@ -57,6 +57,18 @@ public class PythonInteropTests
             Assert.Equal("Anabel grew up among the reeds.", translated.Texts["origin"]);
             Assert.Equal("knapp", translated.Texts["speech"]);
 
+            // a rolled fight: the ending and its word alone, the fight's budget; the stub fills the reply's schema
+            var fight = new Job.Conversation("c1",
+                new Conversations.ConversationTrigger("interaction", "Insult", "insult", Conversations.ConversationTier.B, 5, "Ada insults Bo.", null, null,
+                    Conversations.ConversationCatalog.Insult.DyadSides(), Conversations.ConversationCatalog.Offered(Conversations.ConversationCatalog.Insult, -30, fightRolled: true),
+                    Conversations.ConversationCatalog.Ending(fightRolled: true)),
+                [new Conversations.ConversationSpeaker(412, "Ada", "female", 34, "Ada, blunt.", "Ada is eating."), new Conversations.ConversationSpeaker(977, "Bo", "male", 29, "Bo, proud.", "Bo is tired.")],
+                [], "Evening.", "", Conversations.ConversationCatalog.Lines(Conversations.ConversationCatalog.Insult, fightRolled: true), []);
+            var spoken = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(3, DateTime.UtcNow, SupportedLanguage.English, fight), CancellationToken.None)).Result);
+            Assert.Equal("social_fight", spoken.Escalation);
+            Assert.InRange(spoken.Lines.Count, 2, 8);
+            Assert.Equal([0, 1], spoken.Lines.Take(2).Select(l => l.Speaker));
+
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
 

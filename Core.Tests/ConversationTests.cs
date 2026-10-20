@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using AICore.Conversations;
 using AICore.Ledger;
 using AICore.Profiles;
@@ -372,10 +373,10 @@ public class ConversationEffectsTests
     [Fact]
     public void An_escalation_not_offered_is_none_and_a_fight_that_cannot_start_cools_to_a_cold_shoulder()
     {
-        var calm = ConversationCatalog.Offered(ConversationCatalog.DeepTalk, 0, fightOffered: true);
+        var calm = ConversationCatalog.Offered(ConversationCatalog.DeepTalk, -60, fightRolled: false);
         Assert.Equal(ConversationEscalation.None, ConversationEffects.Escalation(calm, "social_fight"));
 
-        var heated = ConversationCatalog.Offered(ConversationCatalog.Insult, -40, fightOffered: false);
+        var heated = ConversationCatalog.Offered(ConversationCatalog.Insult, -40, fightRolled: false);
         Assert.DoesNotContain(ConversationEscalation.SocialFight, heated);
         Assert.Equal(ConversationEscalation.ColdShoulder, ConversationEffects.Escalation(heated, "cold_shoulder"));
 
@@ -383,11 +384,49 @@ public class ConversationEffectsTests
         Assert.Equal(ConversationEscalation.None, ConversationEffects.AtApply(ConversationEscalation.ColdShoulder, bothAlive: false, fightPossibleNow: true));
     }
 
-    [Fact]
-    public void Chitchat_between_pawns_who_dislike_each_other_may_end_in_a_cold_shoulder()
+    [Theory]
+    [InlineData("Chitchat")]
+    [InlineData("Slight")]
+    [InlineData("Insult")]
+    public void A_cold_shoulder_is_offered_only_at_minus_twenty_or_below(string def)
     {
-        Assert.Equal([ConversationEscalation.None], ConversationCatalog.Offered(ConversationCatalog.ChitchatSpec, -19, true));
-        Assert.Contains(ConversationEscalation.ColdShoulder, ConversationCatalog.Offered(ConversationCatalog.ChitchatSpec, -20, true));
+        var spec = ConversationCatalog.For(def)!;
+        Assert.Equal([ConversationEscalation.None], ConversationCatalog.Offered(spec, ConversationCatalog.ColdShoulderOpinion + 1, fightRolled: false));
+        Assert.Equal([ConversationEscalation.None, ConversationEscalation.ColdShoulder], ConversationCatalog.Offered(spec, ConversationCatalog.ColdShoulderOpinion, fightRolled: false));
+        Assert.Equal([ConversationEscalation.None], ConversationCatalog.Offered(ConversationCatalog.KindWords, -80, fightRolled: false));
+    }
+
+    [Fact]
+    public void A_rolled_fight_is_the_only_ending_and_gets_the_fight_budget()
+    {
+        Assert.Equal([ConversationEscalation.SocialFight], ConversationCatalog.Offered(ConversationCatalog.Insult, -80, fightRolled: true));
+        Assert.Equal([ConversationEscalation.SocialFight], ConversationCatalog.Offered(ConversationCatalog.Slight, 40, fightRolled: true));
+        Assert.Equal(ConversationEscalation.SocialFight, ConversationCatalog.Ending(fightRolled: true));
+        Assert.Null(ConversationCatalog.Ending(fightRolled: false));
+        Assert.Equal(new LineBounds(1, 8, 540), ConversationCatalog.Lines(ConversationCatalog.Slight, fightRolled: true));
+        Assert.Equal(new LineBounds(1, 8, 300), ConversationCatalog.Lines(ConversationCatalog.Slight, fightRolled: false));
+    }
+
+    [Fact]
+    public void A_rolled_fight_stands_whatever_the_reply_says()
+    {
+        IReadOnlyList<ConversationEscalation> rolled = [ConversationEscalation.SocialFight];
+        Assert.Equal(ConversationEscalation.SocialFight, ConversationEffects.Escalation(rolled, "none", fightRolled: true));
+        Assert.Equal(ConversationEscalation.SocialFight, ConversationEffects.Escalation(rolled, null, fightRolled: true));
+        var passed = ConversationCatalog.Offered(ConversationCatalog.Insult, -40, fightRolled: false);
+        Assert.Equal(ConversationEscalation.None, ConversationEffects.Escalation(passed, "social_fight", fightRolled: false));
+        Assert.Equal(ConversationEscalation.ColdShoulder, ConversationEffects.Escalation(passed, "cold_shoulder", fightRolled: false));
+    }
+
+    [Theory]
+    [InlineData(true, true, true, true)]
+    [InlineData(true, true, false, false)]
+    [InlineData(true, false, true, false)]
+    [InlineData(false, true, true, false)]
+    [InlineData(null, true, true, false)]
+    public void The_fallback_starts_the_fight_vanilla_rolled_while_it_can_still_start(bool? roll, bool bothAlive, bool possible, bool starts)
+    {
+        Assert.Equal(starts, ConversationEffects.FightOnFallback(roll, bothAlive, possible));
     }
 
     [Fact]
@@ -409,25 +448,38 @@ public class ConversationEffectsTests
     }
 
     [Fact]
-    public void Lines_are_held_to_the_speakers_and_the_bounds()
+    public void Each_kind_runs_to_its_own_length()
+    {
+        Assert.Equal(
+            [("Chitchat", 300), ("DeepTalk", 420), ("Slight", 300), ("Insult", 360), ("KindWords", 360)],
+            ConversationCatalog.PhaseOne.Select(s => (s.Def, ConversationCatalog.Lines(s, fightRolled: false).Budget)));
+    }
+
+    [Fact]
+    public void Lines_are_held_to_the_speakers_and_the_bounds_and_keep_the_last()
     {
         IReadOnlyList<ConversationLine> reply =
         [
             new(0, "  Hello   there. "),
             new(2, "Nobody is speaker two."),
             new(1, ""),
-            new(1, new string('a', 200)),
+            new(1, new string('a', 200) + "."),
             new(0, "Three."),
             new(1, "Four."),
-            new(0, "Five is over the max."),
+            new(0, "Five."),
+            new(1, "Six."),
+            new(0, "Seven."),
+            new(1, "Eight."),
+            new(0, "Nine, the close."),
         ];
 
-        var lines = ConversationLines.Clean(reply, 2, LineBounds.Dyad);
+        var lines = ConversationLines.Clean(reply, 2, new LineBounds(2, 8, 100));
 
-        Assert.Equal(4, lines.Count);
         Assert.Equal("Hello there.", lines[0].Text);
-        Assert.True(lines[1].Text.Length <= LineBounds.LineChars);
-        Assert.Equal("Four.", lines[^1].Text);
+        Assert.Equal("Nine, the close.", lines[^1].Text);
+        Assert.InRange(lines.Count, 2, 8);
+        Assert.True(lines.Sum(l => SituationText.Measure(l.Text)) <= 100);
+        Assert.DoesNotContain(lines, l => l.Text.StartsWith('a'));
     }
 
     [Fact]
@@ -451,8 +503,6 @@ public class DecisionOddsTests
         Assert.Equal([DecisionOdds.Yes, DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Romance, 0.05f));
         Assert.Equal([DecisionOdds.Yes, DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Proposal, 0.95f));
         Assert.Equal([DecisionOdds.Yes], DecisionOdds.Allowed(DecisionKind.Proposal, 0.96f));
-        Assert.False(DecisionOdds.YesOffered(DecisionKind.SocialFight, 0.009f));
-        Assert.True(DecisionOdds.YesOffered(DecisionKind.SocialFight, 0.01f));
     }
 
     [Fact]
@@ -676,12 +726,12 @@ public class ConverseWireTests
     private static Job.Conversation Sample() => new(
         "c1",
         new ConversationTrigger("interaction", "Insult", "insult", ConversationTier.B, 5, "Ada insulted Bo.", null, null,
-            ConversationCatalog.Insult.DyadSides(), ConversationCatalog.Offered(ConversationCatalog.Insult, -30, fightOffered: true), new ConversationFight(0.04f, 0.01f)),
+            ConversationCatalog.Insult.DyadSides(), ConversationCatalog.Offered(ConversationCatalog.Insult, -30, fightRolled: false)),
         [new ConversationSpeaker(412, "Ada", "female", 34, "Ada: card", "Ada is eating."), new ConversationSpeaker(977, "Bo", "male", 29, "Bo: card", "Bo is cooking.")],
         [new ConversationListener(1203, "Cy", "eating at the next table")],
         "Evening.",
         "",
-        LineBounds.Dyad,
+        ConversationCatalog.Lines(ConversationCatalog.Insult, fightRolled: false),
         [new NamedText("pawn:412", "Ada"), new NamedText(NameKeys.Colony, "The Kinship")]);
 
     [Fact]
@@ -696,16 +746,36 @@ public class ConverseWireTests
         Assert.Equal("B", trigger.GetProperty("tier").GetString());
         Assert.Equal(JsonValueKind.Null, trigger.GetProperty("decision").ValueKind);
         Assert.Equal(JsonValueKind.Null, trigger.GetProperty("about").ValueKind);
-        Assert.Equal(0.01f, trigger.GetProperty("fight").GetProperty("floor").GetSingle());
+        Assert.Equal(JsonValueKind.Null, trigger.GetProperty("ending").ValueKind);
+        Assert.False(trigger.TryGetProperty("fight", out _));
         var recipient = trigger.GetProperty("sides")[1];
         Assert.Equal((1, 0), (recipient.GetProperty("from").GetInt32(), recipient.GetProperty("to").GetInt32()));
         Assert.Equal("insulted", recipient.GetProperty("thoughts")[0].GetProperty("tag").GetString());
         Assert.Equal(-15, recipient.GetProperty("thoughts")[0].GetProperty("min").GetInt32());
-        Assert.Equal(["none", "cold_shoulder", "social_fight"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal(["none", "cold_shoulder"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
         Assert.Equal("Ada: card", root.GetProperty("speakers")[0].GetProperty("card").GetString());
-        Assert.Equal(140, root.GetProperty("lines").GetProperty("max_chars").GetInt32());
+        var lines = root.GetProperty("lines");
+        Assert.Equal((1, 8, 360), (lines.GetProperty("min").GetInt32(), lines.GetProperty("max").GetInt32(), lines.GetProperty("budget").GetInt32()));
+        Assert.False(lines.TryGetProperty("max_chars", out _));
         Assert.Equal("Ada", root.GetProperty("names").GetProperty("pawn:412").GetString());
         Assert.Equal("The Kinship", root.GetProperty("names").GetProperty("colony").GetString());
+    }
+
+    [Fact]
+    public void A_rolled_fight_travels_as_the_ending_with_its_word_alone_and_its_budget()
+    {
+        var job = Sample() with
+        {
+            Trigger = Sample().Trigger with { Escalations = ConversationCatalog.Offered(ConversationCatalog.Insult, -30, fightRolled: true), Ending = ConversationCatalog.Ending(fightRolled: true) },
+            Lines = ConversationCatalog.Lines(ConversationCatalog.Insult, fightRolled: true),
+        };
+        var json = JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
+        using var doc = JsonDocument.Parse(json);
+        var trigger = doc.RootElement.GetProperty("trigger");
+
+        Assert.Equal("social_fight", trigger.GetProperty("ending").GetString());
+        Assert.Equal(["social_fight"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal(540, doc.RootElement.GetProperty("lines").GetProperty("budget").GetInt32());
     }
 
     [Fact]
@@ -736,4 +806,45 @@ public class ConverseWireTests
         Assert.Equal(payload.Lines, back.Lines);
         Assert.Equal(payload.Sides, back.Sides);
     }
+}
+
+// The server counts a line and trims a reply the same way (AIServer/tests/test_measure.py reads the same cases from
+// its copy, AIServer/tests/fixtures/conversation_lengths.json, and checks that the two copies are one file).
+public class MeasureParityTests
+{
+    private static readonly Lazy<JsonNode> Cases = new(() => JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ConversationLengths.json")))!);
+
+    public static TheoryData<int> MeasureCases => Indices("measure");
+
+    public static TheoryData<int> FitCases => Indices("fit");
+
+    private static TheoryData<int> Indices(string section)
+    {
+        var data = new TheoryData<int>();
+        for (var i = 0; i < Cases.Value[section]!.AsArray().Count; i++) data.Add(i);
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(MeasureCases))]
+    public void A_text_measures_as_the_server_measures_it(int index)
+    {
+        var item = Cases.Value["measure"]![index]!;
+        Assert.Equal(item["measure"]!.GetValue<int>(), SituationText.Measure(item["text"]!.GetValue<string>()));
+    }
+
+    [Theory]
+    [MemberData(nameof(FitCases))]
+    public void A_reply_is_fitted_as_the_server_fits_it(int index)
+    {
+        var item = Cases.Value["fit"]![index]!;
+        var bounds = new LineBounds(item["min"]!.GetValue<int>(), item["max"]!.GetValue<int>(), item["budget"]!.GetValue<int>());
+
+        var fitted = ConversationLines.Fit(Lines(item["lines"]!), bounds);
+
+        Assert.Equal(Lines(item["fitted"]!), fitted);
+    }
+
+    private static List<ConversationLine> Lines(JsonNode node) =>
+        [.. node.AsArray().Select(l => new ConversationLine(l!["speaker"]!.GetValue<int>(), l["text"]!.GetValue<string>()))];
 }

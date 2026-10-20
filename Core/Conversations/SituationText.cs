@@ -249,7 +249,9 @@ public static class SituationText
         return (int)Math.Ceiling(text.Sum(Weight));
     }
 
-    private static double Weight(char c) => NameTokens.IsUnspaced(c) && !char.IsSurrogate(c) ? UnspacedWeight : 1.0;
+    // One UTF-16 unit's weight: UnspacedWeight for an unspaced script, 1 for anything else and for each half of a
+    // surrogate pair. The server's measure.weight is the same count (AIServer/src/AIServer/measure.py).
+    internal static double Weight(char c) => NameTokens.IsUnspaced(c) && !char.IsSurrogate(c) ? UnspacedWeight : 1.0;
 
     private static string Format(string frame, params object[] args) => TextFrame.Format(frame, args);
 

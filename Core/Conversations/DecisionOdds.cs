@@ -10,7 +10,6 @@ public enum DecisionKind
     Romance,
     Proposal,
     Breakup,
-    SocialFight,
     ConversionFight,
 }
 
@@ -36,7 +35,6 @@ public static class DecisionOdds
         DecisionKind.Romance => 0.05f,
         DecisionKind.Proposal => 0.10f,
         DecisionKind.Breakup => 0.25f,
-        DecisionKind.SocialFight => 0.01f,
         DecisionKind.ConversionFight => 0.02f,
         _ => 1f,
     };
@@ -46,7 +44,6 @@ public static class DecisionOdds
         DecisionKind.Romance => "romance",
         DecisionKind.Proposal => "proposal",
         DecisionKind.Breakup => "breakup",
-        DecisionKind.SocialFight => "social_fight",
         DecisionKind.ConversionFight => "conversion_fight",
         _ => kind.ToString(),
     };
@@ -75,10 +72,6 @@ public static class DecisionOdds
         if (yes && no) return [Yes, No];
         return yes ? [Yes] : [No];
     }
-
-    // Whether a yes may be offered at all: what the escalation list asks before it offers a fight.
-    public static bool YesOffered(DecisionKind kind, float prior, DriftTally? tally = null) =>
-        Allowed(kind, prior, tally).Contains(Yes, StringComparer.Ordinal);
 }
 
 // The kind's last decisions, oldest first: each the prior offered and whether the answer was yes. Kept in a state row

@@ -21,14 +21,10 @@ public sealed record ConversationAbout(int Pawn, string Name, string Card);
 // prior and the answers offered (DecisionOdds.Allowed: already cut by the floor, ceiling and drift guard).
 public sealed record ConversationAsk(DecisionKind Kind, string Question, int Decider, float Prior, IReadOnlyList<string> Allowed);
 
-// The vanilla fight chance behind an offered social_fight and its floor; the server drops the word when the prior is
-// under the floor, as the mod already did.
-public sealed record ConversationFight(float Prior, float Floor);
-
 // What started the conversation: Kind names the trigger family ("interaction" for the chat loop), Def the vanilla
 // InteractionDef, Label its label, Seed vanilla's rendered sentence (or the code's own description). Sides are the
-// thought choices per side (5.2), empty for a consequential trigger; Escalations the words offered, and Fight the prior
-// and floor whenever social_fight is among them.
+// thought choices per side (5.2), empty for a consequential trigger; Escalations the words offered, and Ending the
+// outcome the game already rolled (a social fight), which the prompt states and Escalations then holds alone.
 public sealed record ConversationTrigger(
     string Kind,
     string? Def,
@@ -40,25 +36,27 @@ public sealed record ConversationTrigger(
     ConversationAsk? Decision,
     IReadOnlyList<SideOptions> Sides,
     IReadOnlyList<ConversationEscalation> Escalations,
-    ConversationFight? Fight = null);
+    ConversationEscalation? Ending = null);
 
-// How many lines the reply holds, whether they alternate between the two speakers of a dyad (initiator first), and
-// the longest a line may be.
-public sealed record LineBounds(int Min, int Max, bool Alternate, int MaxChars)
+// How long the reply runs (CONVERSATION.md 18): Budget characters in all as SituationText.Measure counts them, in Min
+// to Max lines, the initiator's first and any speaker's after. The prompt states only the budget; the line counts are
+// guard rails the grammar, the schema and Fit hold.
+public sealed record LineBounds(int Min, int Max, int Budget)
 {
-    public const int LineChars = 140;
+    public const int DyadMinLines = 1;
+    public const int MostLines = 8;
 
-    public static LineBounds Dyad { get; } = new(2, 4, Alternate: true, LineChars);
-
-    public static LineBounds Monologue { get; } = new(1, 2, Alternate: false, LineChars);
-
-    public static LineBounds Group { get; } = new(3, 6, Alternate: false, LineChars);
+    public static LineBounds Dyad(int budget) => new(DyadMinLines, MostLines, budget);
 }
 
-// A reply's lines checked against the request: speakers that index no speaker are dropped, text is trimmed and held
-// to the line length, empty lines go, and at most Max lines are kept.
+// A reply's lines checked against the request: speakers that index no speaker are dropped, text is trimmed, empty
+// lines go, and Fit holds the rest to the bounds.
 public static class ConversationLines
 {
+    // A sentence ends after one of these that no other follows, where a space comes next or the mark is full width.
+    private const string LineEnds = ".!?…。！？؟";
+    private const string FullWidthEnds = "。！？";
+
     public static IReadOnlyList<ConversationLine> Clean(IEnumerable<ConversationLine>? lines, int speakers, LineBounds bounds)
     {
         ArgumentNullException.ThrowIfNull(bounds);
@@ -68,11 +66,111 @@ public static class ConversationLines
             if (line is null || line.Speaker < 0 || line.Speaker >= speakers) continue;
             var text = string.Join(' ', (line.Text ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
             if (text.Length == 0) continue;
-            if (text.Length > bounds.MaxChars) text = ProfileText.Clip(text, bounds.MaxChars);
             kept.Add(line with { Text = text });
-            if (kept.Count == bounds.Max) break;
+        }
+        return Fit(kept, bounds);
+    }
+
+    // The lines held to Max and to the budget, keeping the first line and the last, the close of the exchange (in a
+    // fight, the blow); the server's conversation.fit is the same rule, step for step. Past Max, the heaviest line
+    // between the first and the last goes, until Max are left. Over the budget, one line before the last is cut back
+    // to whole sentences when one cut covers the excess (the cut that removes least); else, while more than Min lines
+    // are left, the heaviest line between the first and the last goes; else the heaviest line before the last loses
+    // its final sentence, then the last line does; and when no sentence is left to cut, the heaviest line before the
+    // last is clipped at a word, the last only once the others are down to an ellipsis.
+    public static IReadOnlyList<ConversationLine> Fit(IReadOnlyList<ConversationLine> lines, LineBounds bounds)
+    {
+        ArgumentNullException.ThrowIfNull(lines);
+        ArgumentNullException.ThrowIfNull(bounds);
+        var kept = lines.ToList();
+        while (kept.Count > bounds.Max) kept.RemoveAt(Heaviest(kept, Enumerable.Range(1, kept.Count - 2)));
+        int total;
+        while ((total = kept.Sum(l => SituationText.Measure(l.Text))) > bounds.Budget)
+        {
+            var excess = total - bounds.Budget;
+            var before = kept.Count > 1 ? Enumerable.Range(0, kept.Count - 1).ToList() : [0];
+            (int Removed, int Index, string Cut)? best = null;
+            foreach (var i in before)
+            {
+                var whole = SituationText.Measure(kept[i].Text);
+                foreach (var cut in Shortened(kept[i].Text))
+                {
+                    var removed = whole - SituationText.Measure(cut);
+                    if (removed >= excess && (best is null || removed < best.Value.Removed)) best = (removed, i, cut);
+                }
+            }
+            if (best is { } found)
+            {
+                kept[found.Index] = kept[found.Index] with { Text = found.Cut };
+                continue;
+            }
+            if (kept.Count > bounds.Min && kept.Count >= 3)
+            {
+                kept.RemoveAt(Heaviest(kept, Enumerable.Range(1, kept.Count - 2)));
+                continue;
+            }
+            var cuttable = before.Where(i => Shortened(kept[i].Text).Count > 0).ToList();
+            if (cuttable.Count == 0 && Shortened(kept[^1].Text).Count > 0) cuttable = [kept.Count - 1];
+            if (cuttable.Count > 0)
+            {
+                var i = Heaviest(kept, cuttable);
+                kept[i] = kept[i] with { Text = Shortened(kept[i].Text)[^1] };
+                continue;
+            }
+            var clippable = before.Where(i => SituationText.Measure(kept[i].Text) > 1).ToList();
+            if (clippable.Count == 0) clippable = [kept.Count - 1];
+            var at = Heaviest(kept, clippable);
+            kept[at] = kept[at] with { Text = Clip(kept[at].Text, Math.Max(1, SituationText.Measure(kept[at].Text) - excess)) };
         }
         return kept;
+    }
+
+    // The index of the longest line among the indices, the first of equals.
+    private static int Heaviest(List<ConversationLine> lines, IEnumerable<int> indices)
+    {
+        var best = -1;
+        foreach (var i in indices)
+        {
+            if (best < 0 || SituationText.Measure(lines[i].Text) > SituationText.Measure(lines[best].Text)) best = i;
+        }
+        return best;
+    }
+
+    // The text cut back to each of its whole-sentence beginnings, shortest first.
+    private static List<string> Shortened(string text)
+    {
+        var cuts = new List<string>();
+        for (var end = 1; end < text.Length; end++)
+        {
+            var mark = text[end - 1];
+            var after = text[end];
+            if (!LineEnds.Contains(mark, StringComparison.Ordinal) || LineEnds.Contains(after, StringComparison.Ordinal)) continue;
+            if (!char.IsWhiteSpace(after) && !FullWidthEnds.Contains(mark, StringComparison.Ordinal)) continue;
+            var cut = text[..end].TrimEnd();
+            if (cut.Length > 0) cuts.Add(cut);
+        }
+        return cuts;
+    }
+
+    // The text held to room by measure: cut at a word (when one falls in the second half) and closed with an ellipsis.
+    private static string Clip(string text, int room)
+    {
+        if (SituationText.Measure(text) <= room) return text;
+        var size = 0.0;
+        var length = 0;
+        while (length < text.Length)
+        {
+            // a surrogate pair is one character, as the server counts it, and weighs its two halves
+            var step = char.IsHighSurrogate(text[length]) && length + 1 < text.Length ? 2 : 1;
+            var next = size + SituationText.Weight(text[length]) + (step == 2 ? SituationText.Weight(text[length + 1]) : 0);
+            if (next > room - 1) break;
+            size = next;
+            length += step;
+        }
+        var cut = text[..length];
+        var space = cut.LastIndexOf(' ');
+        if (space > length / 2) cut = cut[..space];
+        return cut.TrimEnd(' ', ',', ';', ':', '、', '，') + "…";
     }
 
     // Lines with their names replaced by placeholders (NameTokens) for the store.

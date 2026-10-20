@@ -143,7 +143,7 @@ public sealed record ConversationLine(int Speaker, string Text);
 // (ConversationThoughts) and the opinion it carries, already inside the trigger's bounds.
 public sealed record ConversationSide(int From, int To, string Thought, int Opinion);
 
-// A consequential outcome as the conversation decided it: the kind (romance, proposal, breakup, social_fight, ...),
+// A consequential outcome as the conversation decided it: the kind (romance, proposal, breakup, ...),
 // the answer (yes, no, or void when the outcome could not apply), the vanilla prior the prompt carried, and whether
 // the answer was the only one offered (the floor or ceiling left one).
 public sealed record ConversationDecision(string Kind, string Answer, float Prior, bool Forced);
