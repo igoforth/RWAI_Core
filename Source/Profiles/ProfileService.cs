@@ -197,6 +197,27 @@ public sealed class ProfileService
         return PawnCard.Render(name, persona, origin, saga, memory, names: GameNames.Directory.Resolve, labels: CardLabels.Current);
     }
 
+    // The voice card a conversation shows (PawnCard.Voice): the persona's three words and the origin's first sentence,
+    // as they read now, in the current language only (a part in another one is left out and the pawn queued for its
+    // translation, as Card does). Null when the pawn has neither yet.
+    public string? VoiceCard(int pawn, string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        var records = PromptRecords(pawn);
+        return PawnCard.Voice(name, records.Persona, records.Origin, GameNames.Directory.Resolve, CardLabels.Current);
+    }
+
+    // The pawn's parts a prompt may show: those in the current language, every placeholder filled in with the current
+    // name (the memory row's text and its language as stored). A part in another language is left out and the pawn is
+    // queued for its translation. Game thread.
+    public PawnRecords PromptRecords(int pawn)
+    {
+        var stored = StoredRecords(pawn);
+        var records = stored.ForPrompt(RecordTranslator.Language);
+        if (!stored.InLanguage(RecordTranslator.Language)) Translations.Soon(pawn);
+        return new PawnRecords(GameNames.Render(records.Origin), GameNames.Render(records.Persona), GameNames.Render(records.Saga), records.Memory);
+    }
+
     // The pawn's parts as stored (placeholders and all), with its memory row: what a translation reads and checks.
     public PawnRecords StoredRecords(int pawn) => new(StoredOrigin(pawn), StoredPersona(pawn), StoredSaga(pawn),
         Session?.LatestState(PawnMemoryState.Kind, PawnMemoryState.Key(pawn)) is { } row ? PawnMemoryState.FromJson(row.PayloadJson) : null);

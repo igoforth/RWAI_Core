@@ -10,8 +10,10 @@ namespace AICore;
 // across provider switches and while the server is stopped. Setting up is one request that the Claude Code server
 // carries out once it is up: install the official release when no copy runs (provider_install, polled), then sign
 // in through Claude Code's own login, which the server runs hidden and whose page the mod opens in the browser
-// (provider_login, polled like ChatGPT's). Signing out is the managed copy's own claude auth logout. Everything
-// runs on the thread pool against the server; the strip and the card read the fields each frame under the lock.
+// (provider_login, polled like ChatGPT's). Signing out is the managed copy's own claude auth logout; uninstalling
+// removes the managed copy and its sign-in (provider_uninstall), which any provider's server does, since the copy is
+// files on disk. Everything runs on the thread pool against the server; the strip and the card read the fields each
+// frame under the lock.
 public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<string>? openUrl = null)
 {
     public const string WireName = "claude_cli";
@@ -43,6 +45,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         Setup,
         Update,
         SignOut,
+        Uninstall,
     }
 
     public enum State
@@ -55,15 +58,24 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         Limited,
     }
 
-    // What the account is doing: waiting for the Claude Code server to come up, installing, waiting for the
-    // browser, or stopped on a failure that Error describes.
+    // What the account is doing: waiting for the server to come up, installing, waiting for the browser,
+    // uninstalling, or stopped on a failure that Error describes.
     public enum Phase
     {
         Idle,
         Starting,
         Installing,
         SigningIn,
+        Uninstalling,
         Failed,
+    }
+
+    // What a failure stopped, which words the row and the Details notice.
+    public enum Operation
+    {
+        SignIn,
+        Install,
+        Uninstall,
     }
 
     // What setting up still has to do from a state.
@@ -118,13 +130,13 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     // The running install's download, while Installing.
     public int InstallPercent { get; private set; }
 
-    // Whether the last failure stopped the install (else the sign-in or the sign-out).
-    public bool InstallFailed { get; private set; }
+    // What the last failure stopped (the sign-in also stands for the sign-out).
+    public Operation FailedOperation { get; private set; }
 
-    // A setup, update or sign-out asked for before the Claude Code server was up: Pump begins it once it is.
+    // A request asked for before its server was up: Pump begins it once it is.
     public bool Pending => pending != Request.None;
 
-    public bool Busy => Activity is Phase.Starting or Phase.Installing or Phase.SigningIn;
+    public bool Busy => Activity is Phase.Starting or Phase.Installing or Phase.SigningIn or Phase.Uninstalling;
 
     // The one state the row draws, from what is known.
     public State Current
@@ -165,6 +177,9 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     // Sign the managed copy out through its own claude auth logout.
     public void RequestSignOut() => Ask(Request.SignOut);
 
+    // Remove the managed copy and its sign-in; begins once any server is up, whatever provider it runs.
+    public void RequestUninstall() => Ask(Request.Uninstall);
+
     private void Ask(Request request)
     {
         lock (gate)
@@ -177,8 +192,9 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         }
     }
 
-    // Called each frame by whoever draws the account: a pending request begins when the Claude Code server is up,
-    // and is dropped when the runtime has come to rest without one (after a short grace for the start to be queued).
+    // Called each frame by whoever draws the account: a pending request begins when its server is up (the Claude
+    // Code server, or any for an uninstall), and is dropped when the runtime has come to rest without one (after a
+    // short grace for the start to be queued).
     public void Pump(RuntimeState state)
     {
         Request begin;
@@ -186,12 +202,13 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         lock (gate)
         {
             if (pending == Request.None) return;
-            if (Live is null)
+            var up = pending == Request.Uninstall ? server() is { IsConnected: true } : Live is not null;
+            if (!up)
             {
                 if (state is RuntimeState.Disabled or RuntimeState.Faulted && DateTime.UtcNow - pendingSince > PendingGrace)
                 {
+                    Fail(pending == Request.Uninstall ? Operation.Uninstall : Operation.SignIn, "RWAI_ProviderServerNotRunning".Translate());
                     pending = Request.None;
-                    Fail(installStep: false, "RWAI_ProviderServerNotRunning".Translate());
                 }
                 return;
             }
@@ -243,8 +260,10 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         ArgumentNullException.ThrowIfNull(account);
         if (account.Activity == Phase.Failed)
         {
-            if (account.InstallFailed)
+            if (account.FailedOperation == Operation.Install)
                 ErrorNotice.Show("RWAI_ClaudeInstallFailedTitle".Translate(), "RWAI_ClaudeInstallFailedReason".Translate(), account.Error);
+            else if (account.FailedOperation == Operation.Uninstall)
+                ErrorNotice.Show("RWAI_ClaudeUninstallFailedTitle".Translate(), "RWAI_ClaudeUninstallFailedReason".Translate(), account.Error);
             else
                 ErrorNotice.Show("RWAI_SignInFailedTitle".Translate(), "RWAI_ClaudeSignInFailedReason".Translate(), account.Error);
         }
@@ -263,6 +282,11 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         if (request == Request.SignOut)
         {
             await SignOutAsync(mine).ConfigureAwait(false);
+            return;
+        }
+        if (request == Request.Uninstall)
+        {
+            await UninstallAsync(mine).ConfigureAwait(false);
             return;
         }
         if (request == Request.Update || NextStep(Current) == SetupStep.Install)
@@ -299,7 +323,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
                 if (mine != attempt) return false;
                 if (status is null)
                 {
-                    Fail(installStep: true, Error);
+                    Fail(Operation.Install, Error);
                     return false;
                 }
                 InstallPercent = status.Percent;
@@ -313,7 +337,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
                 }
                 if (string.Equals(status.State, "failed", StringComparison.Ordinal))
                 {
-                    Fail(installStep: true, status.Error);
+                    Fail(Operation.Install, status.Error);
                     return false;
                 }
             }
@@ -337,7 +361,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             if (mine != attempt) return;
             if (started is null)
             {
-                Fail(installStep: false, Error);
+                Fail(Operation.SignIn, Error);
                 return;
             }
             loginId = started.LoginId;
@@ -357,7 +381,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
                 if (mine != attempt) return;
                 if (polled is null)
                 {
-                    Fail(installStep: false, Error);
+                    Fail(Operation.SignIn, Error);
                     return;
                 }
                 switch (polled.State)
@@ -372,7 +396,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
                         Activity = Phase.Idle;
                         return;
                     default:
-                        Fail(installStep: false, polled.Error);
+                        Fail(Operation.SignIn, polled.Error);
                         return;
                 }
             }
@@ -402,13 +426,37 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             if (mine != attempt) return;
             if (done is null)
             {
-                Fail(installStep: false, Error);
+                Fail(Operation.SignIn, Error);
                 return;
             }
             SignedIn = false;
             AccountName = "";
             Method = "none";
             Limit = "ok";
+            Activity = Phase.Idle;
+        }
+    }
+
+    // The server stops whatever of the copy runs, signs it out and removes its files; the record it answers with
+    // says what is left (none, or the player's own install), which the row then shows.
+    private async Task UninstallAsync(int mine)
+    {
+        lock (gate)
+        {
+            if (mine != attempt) return;
+            Activity = Phase.Uninstalling;
+            Models = null;
+        }
+        var done = await Attempt(s => s.ProviderUninstallAsync(Token())).ConfigureAwait(false);
+        if (done is not null) Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { [WireName] = done.Account });
+        lock (gate)
+        {
+            if (mine != attempt) return;
+            if (done is null)
+            {
+                Fail(Operation.Uninstall, Error);
+                return;
+            }
             Activity = Phase.Idle;
         }
     }
@@ -420,10 +468,10 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     }
 
     // Called under the lock.
-    private void Fail(bool installStep, string error)
+    private void Fail(Operation operation, string error)
     {
         Activity = Phase.Failed;
-        InstallFailed = installStep;
+        FailedOperation = operation;
         Error = error;
         loginId = null;
     }

@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Sellesse arvutisse installitud, kuid mäng ei saa seda siit kasutada</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Sisse logitud sinu Claude paketiga, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Sisse logitud API-võtmega</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Kasuta</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Eemalda</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code'i eemaldamine...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Eemaldamine ebaõnnestus</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code pole installed</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code ei ole kättesaadav</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code'i installimine</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, paigaldatud RimWorldAI poolt</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, sinu enda installatsioon</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Uuenda Claude Code'i</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Kas eemaldada Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>See eemaldab RimWorldAI paigaldatud Claude Code'i koopia koos selle sisselogimisega. Teie Claude'i konto jääb samaks, nagu ka iga Claude Code, mille olete ise paigaldanud. Kui Claude Code praegu vastab, on vastused peatatud, kuni valite käitusaja kaardil teise allika või paigaldate selle uuesti.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code'i ei eemaldatud</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI ei suutnud eemaldada kõiki enda paigaldatud Claude Code'i koopia faile. Sulgege kõik programmid, mis võivad seda kasutada, ja proovige uuesti; allolevad üksikasjad ütlevad, mis läks valesti.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code teatab, et sinu paketikasutuse limiit on täis. Päringuid saab uuesti teha pärast akna taastumist.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code mudel:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Milline Claude'i mudel vastab, seda määravad Claude Code'i poolt aktsepteeritavad pseudonüümid; milliseid neist sinu pakett lubab, sõltub Anthropicit. Kuni sa pole mudelit valinud, vastab Claude Code'i enda vaikimisi mudel.</RWAI_ProviderModelClaudeInfo>

@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Instalado neste computador, mas o jogo não o pode usar a partir daqui</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Sessão iniciada com o seu plano do Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Sessão iniciada com uma chave de API</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Usar</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Desinstalar</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>A desinstalar o Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>A desinstalação falhou</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code não instalado</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code não alcançável</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>A instalar o Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, instalado por RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, a tua própria instalação</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Atualizar o Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Desinstalar o Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Isto remove a cópia do Claude Code que o RimWorldAI instalou, juntamente com a respetiva sessão. A sua conta Claude fica como está, tal como qualquer Claude Code que tenha instalado por conta própria. Se o Claude Code estiver a responder agora, as respostas ficam em pausa até escolher outra fonte no cartão do Runtime ou instalá-lo de novo.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>O Claude Code não foi desinstalado</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>O RimWorldAI não conseguiu remover todos os ficheiros da cópia do Claude Code que instalou. Feche qualquer programa que possa estar a usá-la e tente novamente; os detalhes abaixo dizem o que correu mal.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>O Claude Code indica que o limite de utilização do seu plano foi atingido. Os pedidos serão retomados quando a janela for reposta.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Modelo Claude Code:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Qual modelo do Claude responde, pelos aliases que o Claude Code aceita; qual deles o teu plano permite depende da Anthropic. Até escolheres um, responde o modelo predefinido do próprio Claude Code.</RWAI_ProviderModelClaudeInfo>

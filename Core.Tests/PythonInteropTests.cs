@@ -83,11 +83,15 @@ public class PythonInteropTests
                     Conversations.ConversationCatalog.Insult.DyadSides(), Conversations.ConversationCatalog.Offered(Conversations.ConversationCatalog.Insult, -30, fightRolled: true),
                     Conversations.ConversationCatalog.Ending(fightRolled: true)),
                 [new Conversations.ConversationSpeaker(412, "Ada", "female", 34, "Ada, blunt.", "Ada is eating."), new Conversations.ConversationSpeaker(977, "Bo", "male", 29, "Bo, proud.", "Bo is tired.")],
-                [], "Evening.", "", Conversations.ConversationCatalog.Lines(Conversations.ConversationCatalog.Insult, fightRolled: true), []);
+                [], "Evening.", "", Conversations.ConversationCatalog.Lines(Conversations.ConversationCatalog.Insult, fightRolled: true), [],
+                ["the stew (3 hours ago)"], [new Conversations.TopicOffer(1, "a want", "a quiet workshop"), new Conversations.TopicOffer(0, "shared, 2 days ago", "the raid")]);
             var spoken = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(3, DateTime.UtcNow, SupportedLanguage.English, fight), CancellationToken.None)).Result);
             Assert.Equal("social_fight", spoken.Escalation);
             Assert.InRange(spoken.Lines.Count, 1, 8);
             Assert.Equal(0, spoken.Lines[0].Speaker);
+            // the talked line and the topics pass the server's checks; the stub names no topic and fills the gist
+            Assert.Empty(spoken.Used!);
+            Assert.Equal("stub", spoken.Gist);
 
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
@@ -151,6 +155,16 @@ public class PythonConcurrencyInteropTests
             }
             await both.Task.WaitAsync(TimeSpan.FromSeconds(30));
             Assert.Contains(descriptions, d => d.Contains("Peak 2.", StringComparison.Ordinal));
+
+            // the copy RimWorldAI installed is uninstalled: the record and the live status both say none is left
+            Assert.True((await transport.ProviderAccountAsync("claude_cli", CancellationToken.None)).Managed);
+            var removed = await transport.ProviderUninstallAsync(CancellationToken.None);
+            Assert.True(removed.SignedOut);
+            Assert.Equal(("claude_cli", false, false, false), (removed.Account.Name, removed.Account.Installed, removed.Account.Managed, removed.Account.SignedIn));
+            var after = await transport.ProviderStatusAsync(CancellationToken.None);
+            Assert.Equal((false, false, "unavailable"), (after.Ready, after.NeedsLogin, after.Limit));
+            var again = await Assert.ThrowsAsync<JsonRpcException>(() => transport.ProviderUninstallAsync(CancellationToken.None));
+            Assert.Contains("RimWorldAI", again.Message, StringComparison.Ordinal);
 
             Assert.True(await transport.ShutdownServerAsync(TimeSpan.FromSeconds(5)));
             Assert.True(await Task.Run(() => server.WaitForExit(10_000)), "server did not exit on shutdown: " + await stderr);

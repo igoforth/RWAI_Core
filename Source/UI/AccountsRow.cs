@@ -115,9 +115,10 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     }
 
     // Claude Code on this machine, as the server's probe last reported it (every hello) and the Claude Code server's
-    // status while it runs, with the install or sign-in this row started. Install for you and Sign in select Claude
-    // Code, start its server when it is not running and ask the account to set up: the official release is installed
-    // when no copy runs, then Claude Code's own sign-in opens in the browser.
+    // status while it runs, with the install, sign-in or uninstall this row started. Install for you and Sign in
+    // select Claude Code, start its server when it is not running and ask the account to set up: the official release
+    // is installed when no copy runs, then Claude Code's own sign-in opens in the browser. Uninstall is offered for
+    // the copy RimWorldAI installed only; which provider answers is the Runtime card's "Answers come from".
     private void DrawClaude(Rect row)
     {
         var selected = settings.Provider == ModelProvider.ClaudeCode;
@@ -126,11 +127,9 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
         ButtonSpec Cancel() => new("RWAI_Cancel".Translate(), claude.Cancel);
         ButtonSpec ManageUsage() => new("RWAI_ProviderManageUsage".Translate(), () => Application.OpenURL(ClaudeCodeAccount.UsagePage));
         ButtonSpec Details() => new("RWAI_ShowDetails".Translate(), () => ClaudeCodeAccount.ShowError(claude));
-        ButtonSpec Use() => new("RWAI_AccountUse".Translate(), () =>
-        {
-            if (ProviderNotice.Needed(settings)) ProviderNotice.Show(ModelProvider.ClaudeCode, settings, () => UseClaude(settings, commands, runtime));
-            else UseClaude(settings, commands, runtime);
-        });
+        ButtonSpec Uninstall() => new("RWAI_AccountUninstall".Translate(), () => ConfirmUninstall(commands, runtime, claude));
+        // the managed copy's own states end with Uninstall, the player's own installation's never do
+        IReadOnlyList<ButtonSpec> WithUninstall(params ButtonSpec[] first) => claude.Managed ? [.. first, Uninstall()] : first;
         string text;
         IReadOnlyList<ButtonSpec> buttons;
         switch (claude.Activity)
@@ -147,18 +146,26 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
                 text = "RWAI_ProviderWaitingForBrowser".Translate();
                 buttons = [Cancel()];
                 break;
+            case ClaudeCodeAccount.Phase.Uninstalling:
+                text = "RWAI_AccountUninstallingClaude".Translate();
+                buttons = [];
+                break;
             case ClaudeCodeAccount.Phase.Failed:
-                text = claude.InstallFailed ? "RWAI_AccountInstallFailed".Translate() : "RWAI_AccountSignInFailed".Translate();
-                buttons = [Details(), claude.InstallFailed ? InstallForYou() : SignIn()];
+                (text, buttons) = claude.FailedOperation switch
+                {
+                    ClaudeCodeAccount.Operation.Install => ("RWAI_AccountInstallFailed".Translate().ToString(), (IReadOnlyList<ButtonSpec>)[Details(), InstallForYou()]),
+                    ClaudeCodeAccount.Operation.Uninstall => ("RWAI_AccountUninstallFailed".Translate().ToString(), [Details(), Uninstall()]),
+                    _ => ("RWAI_AccountSignInFailed".Translate().ToString(), [Details(), SignIn()]),
+                };
                 break;
             default:
                 (text, buttons) = claude.Current switch
                 {
                     ClaudeCodeAccount.State.NotInstalled => ("RWAI_AccountNotInstalled".Translate().ToString(), (IReadOnlyList<ButtonSpec>)[InstallForYou()]),
                     ClaudeCodeAccount.State.OutsideSandbox => ("RWAI_AccountOutsideSandbox".Translate().ToString(), [Details(), InstallForYou()]),
-                    ClaudeCodeAccount.State.NotSignedIn => ((claude.SignedInOffPlan ? "RWAI_AccountClaudeOffPlan" : "RWAI_AccountInstalledNotSignedIn").Translate().ToString(), [SignIn()]),
-                    ClaudeCodeAccount.State.Limited => ("RWAI_ProviderLimited".Translate().ToString(), [Details(), ManageUsage()]),
-                    _ => ("RWAI_AccountClaudePlan".Translate(claude.AccountName).ToString(), selected ? [ManageUsage()] : [Use(), ManageUsage()]),
+                    ClaudeCodeAccount.State.NotSignedIn => ((claude.SignedInOffPlan ? "RWAI_AccountClaudeOffPlan" : "RWAI_AccountInstalledNotSignedIn").Translate().ToString(), WithUninstall(SignIn())),
+                    ClaudeCodeAccount.State.Limited => ("RWAI_ProviderLimited".Translate().ToString(), WithUninstall(Details(), ManageUsage())),
+                    _ => ("RWAI_AccountClaudePlan".Translate(claude.AccountName).ToString(), WithUninstall(ManageUsage())),
                 };
                 break;
         }
@@ -186,6 +193,20 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
         }
         Begin();
     }
+
+    // Uninstall behind a destructive confirmation. Any provider's server removes the copy, so the provider stays as
+    // it is; a stopped runtime is started for it, the way the ChatGPT sign-out starts its server.
+    private static void ConfirmUninstall(RuntimeCommands commands, RuntimeSupervisor runtime, ClaudeCodeAccount claude) =>
+        Confirmation.Show(
+            "RWAI_ClaudeUninstallTitle".Translate(),
+            "RWAI_ClaudeUninstallBody".Translate(),
+            "RWAI_AccountUninstall".Translate(),
+            () =>
+            {
+                if (runtime.State is RuntimeState.Disabled or RuntimeState.Faulted) commands.Run(RuntimeAction.Start);
+                claude.RequestUninstall();
+            },
+            destructive: true);
 
     private static void UseClaude(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime)
     {

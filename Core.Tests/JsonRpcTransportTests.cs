@@ -453,6 +453,8 @@ public class JsonRpcTransportTests
         Assert.Equal("failed", (await transport.ProviderLoginStatusAsync("other", CancellationToken.None)).State);
         _ = await transport.ProviderLoginCancelAsync("login-1", CancellationToken.None);
         Assert.True((await transport.ProviderLogoutAsync(CancellationToken.None)).Revoked);
+        var removed = await transport.ProviderUninstallAsync(CancellationToken.None);
+        Assert.Equal((true, false, false, "no claude"), (removed.SignedOut, removed.Account.Installed, removed.Account.Managed, removed.Account.Detail));
         var models = await transport.ProviderModelsAsync(CancellationToken.None);
         Assert.Equal(["gpt-a", "gpt-b"], models.Models.Select(m => m.Slug));
         Assert.Equal("local", (await transport.ProviderStatusAsync(CancellationToken.None)).Name);

@@ -741,6 +741,48 @@ public class ConverseWireTests
     }
 
     [Fact]
+    public void The_past_talks_and_the_topics_travel_and_used_and_gist_read_back()
+    {
+        var job = Sample() with
+        {
+            Talked = ["the clay for the oven (3 hours ago)"],
+            Topics = [new TopicOffer(0, "a want", "a full kitchen"), new TopicOffer(1, "shared, 2 days ago", "the raid")],
+        };
+        var json = JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
+        using var doc = JsonDocument.Parse(json);
+
+        Assert.Equal("the clay for the oven (3 hours ago)", doc.RootElement.GetProperty("talked")[0].GetString());
+        var topic = doc.RootElement.GetProperty("topics")[1];
+        Assert.Equal((1, "shared, 2 days ago", "the raid"), (topic.GetProperty("speaker").GetInt32(), topic.GetProperty("label").GetString(), topic.GetProperty("text").GetString()));
+
+        const string reply = """{"lines":[{"speaker":0,"text":"A kitchen."}],"sides":[],"escalation":"none","note":null,"used":[1,1,7,-1],"gist":" a full kitchen "}""";
+        var result = ConverseWire.Result(job, JsonSerializer.Deserialize(reply, RpcJsonContext.Default.ConverseWireResult)!);
+        Assert.Equal([1], result.Used!);
+        Assert.Equal("a full kitchen", result.Gist);
+
+        var plain = JsonSerializer.Serialize(ConverseWire.Params(Sample(), SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
+        using var empty = JsonDocument.Parse(plain);
+        Assert.Equal(0, empty.RootElement.GetProperty("topics").GetArrayLength());
+        var old = ConverseWire.Result(Sample(), JsonSerializer.Deserialize("""{"lines":[],"sides":[],"escalation":"none"}""", RpcJsonContext.Default.ConverseWireResult)!);
+        Assert.Empty(old.Used!);
+        Assert.Null(old.Gist);
+    }
+
+    [Fact]
+    public void The_conversation_event_keeps_its_gist_and_topics()
+    {
+        var payload = new EventPayload.Conversation("interaction", "DeepTalk", 77, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
+            null, "", [new ConversationLine(0, "Sit.")], null, "none", "⟦pawn:2|Bo⟧'s stew", [new TopicRef(0, "want", "want", Told: true)]);
+
+        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(payload.ToJson()));
+
+        Assert.Equal("⟦pawn:2|Bo⟧'s stew", back.Gist);
+        Assert.Equal(new TopicRef(0, "want", "want", true), Assert.Single(back.Topics!));
+        Assert.Contains("\"gist\":", payload.ToJson(), StringComparison.Ordinal);
+        Assert.Equal([new NamedText("pawn:2", "Bo")], PayloadPeople.Placeholders(back).Distinct());
+    }
+
+    [Fact]
     public void The_conversation_event_round_trips_through_the_ledger_json()
     {
         var payload = new EventPayload.Conversation("interaction", "DeepTalk", 77, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
@@ -765,6 +807,8 @@ public class ConverseWireTests
         Assert.Equal("Sit.", Assert.Single(back.Lines).Text);
         Assert.Equal(new ConversationSide(1, 0, "deep_talk", 8), Assert.Single(back.Sides!));
         Assert.Equal("none", back.Escalation);
+        Assert.Null(back.Gist);
+        Assert.Null(back.Topics);
     }
 }
 

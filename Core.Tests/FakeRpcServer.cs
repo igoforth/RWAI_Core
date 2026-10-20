@@ -82,6 +82,7 @@ internal sealed class FakeRpcServer : IAsyncDisposable
         "provider_login_status" => Json(new { state = request.Params!.Value.GetProperty("login_id").GetString() == "login-1" ? "done" : "failed", error = "", error_code = "", provider_status = ProviderStatus(ready), leg = 2, url = "https://auth.example/authorize?leg=2" }),
         "provider_login_cancel" => "{}",
         "provider_logout" => Json(new { revoked = true }),
+        "provider_uninstall" => Json(new { signed_out = true, account = new { name = "claude_cli", signed_in = false, account = "", model = "", expires_at = "", installed = false, version = "", method = "", sandboxed = false, detail = "no claude", managed = false } }),
         "provider_models" => Json(new { models = new[] { new { slug = "gpt-a", display_name = "A" }, new { slug = "gpt-b", display_name = "B" } } }),
         "provider_config" => Json(new { url = "http://127.0.0.1:50062", model = "qwen-local", has_key = true, shape = "json_schema", grammar = true }),
         "provider_check" => Json(new

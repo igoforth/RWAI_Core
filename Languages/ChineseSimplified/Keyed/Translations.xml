@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>已安装在此电脑上，但游戏无法从此处使用它</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>已使用您的 Claude 方案登录，{0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>已使用 API 密钥登录</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>使用</RWAI_AccountUse>
+    <RWAI_AccountUninstall>卸载</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>正在卸载 Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>卸载失败</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>未安装 Claude Code</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>无法连接到 Claude Code</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>正在安装 Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}，已由 RimWorldAI 安装</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}，您自己的安装</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>更新 Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>要卸载 Claude Code 吗？</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>这会移除 RimWorldAI 安装的 Claude Code 副本及其登录信息。你的 Claude 账户保持不变，你自己安装的任何 Claude Code 也保持不变。如果 Claude Code 正在作答，回答会暂停，直到你在 Runtime 卡片上选择其他来源或重新安装它。</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code 未被卸载</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI 无法移除它所安装的 Claude Code 副本的全部文件。请关闭可能正在使用它的程序，然后重试；下方的详细信息说明了出错原因。</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code 提示您的套餐已达使用上限。请求将在重置窗口开启后恢复。</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code 模型：</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>具体由哪个 Claude 模型进行回答，取决于 Claude Code 所支持的别名；而你的订阅方案允许使用其中的哪些模型，则由 Anthropic 决定。在你做出选择之前，将默认使用 Claude Code 自带的模型进行回答。</RWAI_ProviderModelClaudeInfo>

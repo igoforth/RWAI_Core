@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Bu bilgisayarda yüklü, ancak oyun buradan kullanamıyor</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claude planınız olan {0} ile oturum açıldı</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Bir API anahtarı ile giriş yapıldı</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Kullan</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Kaldır</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code kaldırılıyor...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Kaldırma başarısız oldu</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code yüklü değil</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code'a ulaşılamıyor</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code Yükleniyor</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, RimWorldAI tarafından yüklendi</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, kendi kurulumunuz</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Claude Code'u Güncelle</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Claude Code kaldırılsın mı?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Bu, RimWorldAI'nin yüklediği Claude Code kopyasını oturum açma bilgisiyle birlikte kaldırır. Claude hesabınız olduğu gibi kalır, kendiniz yüklediğiniz her Claude Code da öyle. Claude Code şu anda yanıt veriyorsa, Runtime kartında başka bir kaynak seçene ya da onu yeniden yükleyene kadar yanıtlar duraklar.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code kaldırılmadı</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI, yüklediği Claude Code kopyasının tüm dosyalarını kaldıramadı. Onu kullanıyor olabilecek tüm programları kapatıp yeniden deneyin; aşağıdaki ayrıntılar neyin ters gittiğini söyler.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code, planınızın kullanım sınırına ulaşıldığını bildiriyor. İstekler, süre sıfırlandığında yeniden başlayacak.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code modeli:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Claude Code'un kabul ettiği takma adlara göre yanıtı hangi Claude modelinin vereceği belirlenir; planınızın bunlardan hangilerine izin verdiği Anthropic'e bağlıdır. Siz bir tane seçene kadar Claude Code'un kendi varsayılan modeli yanıt verir.</RWAI_ProviderModelClaudeInfo>

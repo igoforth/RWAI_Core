@@ -278,7 +278,7 @@ public static class SituationText
     private static string Capital(string text) => text.Length == 0 ? text : char.ToUpperInvariant(text[0]) + text[1..];
 
     // Held to max (by Measure) at a line or sentence end where one falls in the second half, else at a word.
-    private static string Fit(string text, int max)
+    internal static string Fit(string text, int max)
     {
         if (Measure(text) <= max) return text;
         var length = 0;

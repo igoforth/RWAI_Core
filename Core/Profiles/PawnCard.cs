@@ -17,6 +17,8 @@ public static class PawnCard
     public const int BudgetTokens = 1150;
     public const int SituationTokens = 250;
     public const int MaxMemoryLength = 600;
+    // the origin's first sentence on a voice card
+    public const int VoiceLineChars = 240;
 
     public static string Render(string name, Persona? persona, PawnOrigin? origin, PawnSaga? saga, string? memory, string? situation = null, Func<string, string?>? names = null, PawnCardLabels? labels = null)
     {
@@ -63,6 +65,28 @@ public static class PawnCard
         }
         if (memory is not null && Part(memory, MaxMemoryLength) is { Length: > 0 } mind) text.Append(TextFrame.Format(l.Memory, mind)).Append('\n');
         if (!string.IsNullOrWhiteSpace(situation)) text.Append(situation.Trim()).Append('\n');
+        return text.ToString();
+    }
+
+    // The voice card a conversation shows (CONVERSATION.md 16.2): how the pawn speaks and who it is, without what it
+    // might talk about, which the conversation draws apart (TopicPool). The persona's three words as Render opens the
+    // card with them, then the origin's first sentence as a fixed identity line; null when the pawn has neither.
+    public static string? Voice(string name, Persona? persona, PawnOrigin? origin, Func<string, string?>? names = null, PawnCardLabels? labels = null)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        var l = labels ?? PawnCardLabels.English;
+        var resolve = names ?? (static _ => null);
+        var words = new List<string>();
+        if (persona is not null)
+        {
+            if (ProfileText.Clip(persona.Temperament, ProfileLimits.MaxPersonaWord) is { Length: > 0 } temperament) words.Add(TextFrame.Format(l.Temperament, temperament));
+            if (ProfileText.Clip(persona.Speech, ProfileLimits.MaxPersonaWord) is { Length: > 0 } speech) words.Add(TextFrame.Format(l.Speech, speech));
+            if (ProfileText.Clip(persona.Outlook, ProfileLimits.MaxPersonaWord) is { Length: > 0 } outlook) words.Add(TextFrame.Format(l.Outlook, outlook));
+        }
+        var first = origin is not null && Conversations.TopicText.Sentences(NameTokens.Render(origin.Text, resolve)) is [var opening, ..] ? opening : null;
+        if (words.Count == 0 && first is null) return null;
+        var text = new StringBuilder(words.Count > 0 ? TextFrame.Format(l.Persona, name, string.Join(l.ListSeparator, words)) : name + l.FullStop).Append('\n');
+        if (first is not null) text.Append(ProfileText.Fit(first, VoiceLineChars)).Append('\n');
         return text.ToString();
     }
 

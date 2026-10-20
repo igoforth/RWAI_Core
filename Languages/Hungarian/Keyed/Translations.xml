@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Telepítve van ezen a számítógépen, de a játék innen nem tudja használni</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Bejelentkezve a(z) {0} Claude-csomagoddal</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Bejelentkezve egy API-kulccsal</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Használat</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Eltávolítás</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code eltávolítása...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Az eltávolítás nem sikerült</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>A Claude Code nincs telepítve</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code nem érhető el</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code telepítése</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, a RimWorldAI által telepítve</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, a saját telepítésed</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Claude Code frissítése</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Eltávolítja a Claude Code-ot?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Ez eltávolítja a Claude Code RimWorldAI által telepített példányát a bejelentkezésével együtt. A Claude-fiókja változatlan marad, ahogy minden Claude Code is, amelyet saját maga telepített. Ha a Claude Code éppen válaszol, a válaszok szünetelnek, amíg a Runtime kártyán másik forrást nem választ, vagy újra nem telepíti.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>A Claude Code nem lett eltávolítva</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>A RimWorldAI nem tudta eltávolítani az általa telepített Claude Code-példány összes fájlját. Zárjon be minden programot, amely használhatja, majd próbálja újra; a lenti részletek megmondják, mi romlott el.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>A Claude Code jelentése szerint elérted a csomagod felhasználási korlátját. A kérések a korlátozási időszak lejárta után folytatódnak.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code modell:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Az, hogy melyik Claude modell válaszol, a Claude Code által elfogadott álnevektől függ; az pedig, hogy ezek közül melyiket engedélyezi a csomagod, az Anthropic döntése. Amíg nem választasz egyet, a Claude Code saját alapértelmezett modellje válaszol.</RWAI_ProviderModelClaudeInfo>

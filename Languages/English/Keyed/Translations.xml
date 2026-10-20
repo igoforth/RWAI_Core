@@ -56,7 +56,12 @@
     <RWAI_AccountOutsideSandbox>Installed on this computer, but the game cannot use it from here</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Signed in with your Claude plan, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Signed in with an API key</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Use</RWAI_AccountUse>
+    <!-- Button on the Claude Code line of the accounts strip, and the confirm button of the uninstall question: removes the copy of Claude Code that RimWorldAI installed. -->
+    <RWAI_AccountUninstall>Uninstall</RWAI_AccountUninstall>
+    <!-- Claude Code line of the accounts strip while that copy is being removed. -->
+    <RWAI_AccountUninstallingClaude>Uninstalling Claude Code...</RWAI_AccountUninstallingClaude>
+    <!-- Claude Code line of the accounts strip when the removal did not finish; a Show details button follows. -->
+    <RWAI_AccountUninstallFailed>Uninstall failed</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code not installed</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code not reachable</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Installing Claude Code</RWAI_ClaudeInstallingShort>
@@ -68,6 +73,14 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, installed by RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, your own installation</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Update Claude Code</RWAI_ClaudeUpdate>
+    <!-- Title of the confirmation shown before uninstalling the copy of Claude Code that RimWorldAI installed. -->
+    <RWAI_ClaudeUninstallTitle>Uninstall Claude Code?</RWAI_ClaudeUninstallTitle>
+    <!-- Body of that confirmation. Answers are what the language model writes for the mod; the Runtime card is a card on the mod's settings page. -->
+    <RWAI_ClaudeUninstallBody>This removes the copy of Claude Code that RimWorldAI installed, and its sign-in. Your Claude account stays as it is, and so does any Claude Code you installed yourself. If Claude Code is answering now, answers pause until you pick another source on the Runtime card or install it again.</RWAI_ClaudeUninstallBody>
+    <!-- Title of the details notice when the uninstall did not finish. -->
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code was not uninstalled</RWAI_ClaudeUninstallFailedTitle>
+    <!-- Body of that notice, above the technical details. -->
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI could not remove every file of the copy of Claude Code it installed. Close any program that may be using it, then try again; the details below say what went wrong.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code reports that your plan's usage limit is reached. Requests resume when the window resets.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code model:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Which Claude model answers, by the aliases Claude Code accepts; which of them your plan allows is up to Anthropic. Until you pick one, Claude Code's own default model answers.</RWAI_ProviderModelClaudeInfo>

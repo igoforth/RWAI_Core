@@ -166,7 +166,7 @@ public class ClaudeCodeAccountTests
         Assert.DoesNotContain(server.Calls, call => call.StartsWith("install", StringComparison.Ordinal));
         Assert.Single(opened);
         Assert.Equal(ClaudeCodeAccount.Phase.Failed, account.Activity);
-        Assert.False(account.InstallFailed);
+        Assert.Equal(ClaudeCodeAccount.Operation.SignIn, account.FailedOperation);
         Assert.Contains("access denied", account.Error, StringComparison.Ordinal);
     }
 
@@ -181,7 +181,7 @@ public class ClaudeCodeAccountTests
         Settle(account);
 
         Assert.Equal(ClaudeCodeAccount.Phase.Failed, account.Activity);
-        Assert.True(account.InstallFailed);
+        Assert.Equal(ClaudeCodeAccount.Operation.Install, account.FailedOperation);
         Assert.Contains("did not verify", account.Error, StringComparison.Ordinal);
         Assert.DoesNotContain("login", server.Calls);
         Assert.Empty(opened);
@@ -225,6 +225,48 @@ public class ClaudeCodeAccountTests
         Assert.False(account.SignedIn);
         Assert.Equal(ClaudeCodeAccount.State.NotSignedIn, account.Current);
     }
+
+    private static ProviderAccountWire Managed() =>
+        new("claude_cli", true, "player@example.com", "", "", true, "2.1.292", "claude.ai", false, "the copy RimWorldAI installed, Claude Code 2.1.292", Managed: true);
+
+    [Fact]
+    public void Uninstalling_runs_on_whatever_server_is_up_and_leaves_the_row_not_installed()
+    {
+        var (account, server, _) = Setup(Managed());
+        // ChatGPT answers: the uninstall goes to that server, the provider stays as it is
+        server.Provider = new ProviderStatusWire("chatgpt", true, "someone@example.com", "", 0, 0, 0, "ok", "", "", false);
+        Assert.True(account.Managed);
+
+        account.RequestUninstall();
+        Assert.Equal(ClaudeCodeAccount.Phase.Starting, account.Activity);
+        account.Pump(RuntimeState.Online);
+        Settle(account);
+
+        Assert.Equal(["uninstall"], server.Calls);
+        Assert.Contains(ClaudeCodeAccount.Phase.Uninstalling, server.SeenWhileUninstalling);
+        Assert.Equal(ClaudeCodeAccount.Phase.Idle, account.Activity);
+        Assert.Equal(ClaudeCodeAccount.State.NotInstalled, account.Current);
+        Assert.False(account.Managed);
+        Assert.False(account.SignedIn);
+        Assert.Equal(ClaudeCodeAccount.SetupStep.Install, ClaudeCodeAccount.NextStep(account.Current));
+        Assert.Null(account.Models);
+    }
+
+    [Fact]
+    public void An_uninstall_that_did_not_finish_keeps_the_copy_known_and_says_why()
+    {
+        var (account, server, _) = Setup(Managed());
+        server.UninstallFailure = new JsonRpcException(-32603, "could not remove claude.exe: in use");
+
+        account.RequestUninstall();
+        account.Pump(RuntimeState.Online);
+        Assert.True(SpinWait.SpinUntil(() => account.Activity == ClaudeCodeAccount.Phase.Failed, 5000), $"still {account.Activity}");
+
+        Assert.Equal(ClaudeCodeAccount.Operation.Uninstall, account.FailedOperation);
+        Assert.Contains("in use", account.Error, StringComparison.Ordinal);
+        Assert.Equal(ClaudeCodeAccount.State.SignedIn, account.Current);
+        Assert.True(account.Managed);
+    }
 }
 
 // The Claude Code server as the account sees it, answering from queues and recording each call.
@@ -244,6 +286,10 @@ internal sealed class FakeClaudeServer : IProviderServer
     public Queue<ProviderAccountWire> Records { get; } = new();
 
     public bool KeepPending { get; set; }
+
+    public Exception? UninstallFailure { get; set; }
+
+    public List<ClaudeCodeAccount.Phase> SeenWhileUninstalling { get; } = [];
 
     public List<(ClaudeCodeAccount.Phase Phase, int Percent)> SeenWhilePolling { get; } = [];
 
@@ -282,6 +328,15 @@ internal sealed class FakeClaudeServer : IProviderServer
 
     public Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token) =>
         Task.FromResult(Record($"install:{update}", new ProviderInstallStatusResult("resolving", 0, 0, 0, "", "")));
+
+    public Task<ProviderUninstallResult> ProviderUninstallAsync(CancellationToken token)
+    {
+        if (Account is { } account) SeenWhileUninstalling.Add(account.Activity);
+        _ = Record("uninstall", 0);
+        return UninstallFailure is { } failure
+            ? Task.FromException<ProviderUninstallResult>(failure)
+            : Task.FromResult(new ProviderUninstallResult(true, new ProviderAccountWire("claude_cli", false, "", "", "", false, "", "", false, "no claude")));
+    }
 
     public Task<ProviderInstallStatusResult> ProviderInstallStatusAsync(CancellationToken token)
     {

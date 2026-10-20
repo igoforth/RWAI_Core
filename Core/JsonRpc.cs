@@ -392,6 +392,11 @@ public sealed record ProviderInstallParams(bool Update);
 // Error says why a failed install stopped.
 public sealed record ProviderInstallStatusResult(string State, int Percent, long BytesDone, long TotalBytes, string Version, string Error);
 
+// The uninstall of the Claude Code the server installed: SignedOut says whether the copy's own logout confirmed
+// before its files were removed, Account is the Claude Code record as it reads afterwards (the player's own
+// install, or none).
+public sealed record ProviderUninstallResult(bool SignedOut, ProviderAccountWire Account);
+
 public sealed record ProviderModelWire(string Slug, string DisplayName);
 
 public sealed record ProviderModelsResult(IReadOnlyList<ProviderModelWire> Models);
@@ -544,6 +549,7 @@ public sealed record TranslateTextsResult(IReadOnlyList<TranslatedTextWire> Text
 [JsonSerializable(typeof(ProviderLogoutResult))]
 [JsonSerializable(typeof(ProviderInstallParams))]
 [JsonSerializable(typeof(ProviderInstallStatusResult))]
+[JsonSerializable(typeof(ProviderUninstallResult))]
 [JsonSerializable(typeof(ProviderModelsResult))]
 [JsonSerializable(typeof(ProviderConfigResult))]
 [JsonSerializable(typeof(ProviderCheckParams))]

@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Asennettu tälle tietokoneelle, mutta peli ei voi käyttää sitä täältä</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Kirjautunut sisään Claude-tilauksellasi, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Kirjautunut sisään API-avaimella</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Käytä</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Poista asennus</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Poistetaan Claude Coden asennusta...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Asennuksen poisto epäonnistui</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Codea ei ole asennettu</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code ei ole tavoitettavissa</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Asennetaan Claude Codea</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, asennettu RimWorldAI:n toimesta</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, oma asennuksesi</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Päivitä Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Poistetaanko Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Tämä poistaa RimWorldAI:n asentaman Claude Code -kopion ja sen kirjautumisen. Claude-tilisi pysyy ennallaan, samoin kuin jokainen itse asentamasi Claude Code. Jos Claude Code vastaa nyt, vastaukset ovat tauolla, kunnes valitset Runtime-kortilta toisen lähteen tai asennat sen uudelleen.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Codea ei poistettu</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI ei voinut poistaa kaikkia asentamansa Claude Code -kopion tiedostoja. Sulje kaikki ohjelmat, jotka saattavat käyttää sitä, ja yritä uudelleen; alla olevat tiedot kertovat, mikä meni vikaan.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code ilmoittaa, että tilauksesi käyttöraja on saavutettu. Pyyntöjen suorittamista jatketaan, kun nollausajanjakso päättyy.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code -malli:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Mikä Claude-malli vastaa niistä aliaksista, jotka Claude Code hyväksyy; Anthropic päättää, minkä niistä tilauksesi sallii. Siihen asti, kunnes valitset yhden, Claude Coden oma oletusmalli vastaa.</RWAI_ProviderModelClaudeInfo>

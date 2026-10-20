@@ -372,6 +372,10 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     public Task<ProviderInstallStatusResult> ProviderInstallStatusAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_install_status", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderInstallStatusResult, token);
 
+    // Uninstall the copy of Claude Code the server installed, and its sign-in; any provider's server does it.
+    public Task<ProviderUninstallResult> ProviderUninstallAsync(CancellationToken token) =>
+        Live().InvokeAsync("provider_uninstall", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderUninstallResult, token);
+
     // A server the player runs: read the saved address and model, and save new ones while checking the endpoint.
     public Task<ProviderConfigResult> ProviderConfigAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_config", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderConfigResult, token);
@@ -458,4 +462,6 @@ public interface IProviderServer
     Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token);
 
     Task<ProviderInstallStatusResult> ProviderInstallStatusAsync(CancellationToken token);
+
+    Task<ProviderUninstallResult> ProviderUninstallAsync(CancellationToken token);
 }

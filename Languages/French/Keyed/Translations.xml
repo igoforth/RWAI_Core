@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Installé sur cet ordinateur, mais le jeu ne peut pas l'utiliser à partir d'ici</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Connecté avec votre forfait Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Connecté avec une clé API</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Utiliser</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Désinstaller</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Désinstallation de Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Échec de la désinstallation</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code n'est pas installé</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Code Claude non joignable</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Installation de Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, installé par RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, votre propre installation</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Mettre à jour Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Désinstaller Claude Code ?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Cela supprime la copie de Claude Code installée par RimWorldAI, ainsi que sa connexion. Votre compte Claude reste tel quel, de même que tout Claude Code que vous avez installé vous-même. Si Claude Code répond en ce moment, les réponses sont en pause jusqu'à ce que vous choisissiez une autre source sur la carte Runtime ou que vous le réinstalliez.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code n'a pas été désinstallé</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI n'a pas pu supprimer tous les fichiers de la copie de Claude Code qu'il a installée. Fermez tout programme qui pourrait l'utiliser, puis réessayez ; les détails ci-dessous indiquent ce qui s'est passé.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code indique que la limite d'utilisation de votre forfait est atteinte. Les requêtes reprendront lorsque la période sera réinitialisée.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Modèle Claude Code :</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Indique quel modèle Claude répond, selon les alias acceptés par Claude Code ; les modèles autorisés par votre forfait dépendent d'Anthropic. Tant que vous n'en choisissez pas un, c'est le modèle par défaut de Claude Code qui répond.</RWAI_ProviderModelClaudeInfo>

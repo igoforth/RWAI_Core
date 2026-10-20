@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Instalat pe acest computer, dar jocul nu îl poate folosi de aici</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Conectat cu planul tău Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Conectat cu o cheie API</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Folosește</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Dezinstalează</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Se dezinstalează Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Dezinstalarea a eșuat</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code nu este instalat</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code nu poate fi accesat</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Se instalează Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, instalat de RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, propria ta instalare</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Actualizează Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Dezinstalați Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Aceasta elimină copia Claude Code instalată de RimWorldAI, împreună cu autentificarea ei. Contul dvs. Claude rămâne așa cum este, la fel ca orice Claude Code pe care l-ați instalat singur. Dacă Claude Code răspunde acum, răspunsurile se opresc până alegeți o altă sursă pe cardul Runtime sau îl instalați din nou.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code nu a fost dezinstalat</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI nu a putut elimina toate fișierele copiei Claude Code pe care a instalat-o. Închideți orice program care ar putea-o folosi, apoi încercați din nou; detaliile de mai jos spun ce nu a mers.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code raportează că limita de utilizare a planului tău a fost atinsă. Cererile vor fi reluate când fereastra de timp se resetează.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Model Claude Code:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Care model Claude răspunde, după aliasurile pe care Claude Code le acceptă; care dintre ele este permis de planul tău depinde de Anthropic. Până când alegi unul, răspunde modelul implicit al lui Claude Code.</RWAI_ProviderModelClaudeInfo>

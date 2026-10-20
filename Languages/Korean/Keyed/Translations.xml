@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>이 컴퓨터에 설치되어 있지만, 게임이 이 위치에서 사용할 수 없습니다.</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claude 플랜({0})으로 로그인되었습니다.</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>API 키로 로그인함</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>사용</RWAI_AccountUse>
+    <RWAI_AccountUninstall>제거</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code 제거 중...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>제거 실패</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code가 설치되어 있지 않습니다</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code에 연결할 수 없습니다</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code 설치 중</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, RimWorldAI에 의해 설치됨</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, 사용자 지정 설치</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Claude Code 업데이트</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Claude Code를 제거할까요?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>RimWorldAI가 설치한 Claude Code 사본과 그 로그인을 제거합니다. Claude 계정은 그대로 유지되며, 직접 설치한 Claude Code도 그대로 유지됩니다. Claude Code가 지금 답변하고 있다면, Runtime 카드에서 다른 소스를 선택하거나 다시 설치할 때까지 답변이 일시 중지됩니다.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code가 제거되지 않았습니다</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI가 설치한 Claude Code 사본의 파일을 모두 제거하지 못했습니다. 이를 사용 중일 수 있는 프로그램을 닫은 뒤 다시 시도하세요. 아래 세부 정보에 무엇이 잘못되었는지 나와 있습니다.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code에서 플랜의 사용량 한도에 도달했다고 알립니다. 창이 재설정되면 요청이 재개됩니다.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code 모델:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Claude Code가 허용하는 별칭에 따라 어떤 Claude 모델이 응답할지 결정됩니다. 사용자 요금제에서 어떤 모델을 사용할 수 있는지는 Anthropic의 결정에 따릅니다. 모델을 선택하기 전까지는 Claude Code의 기본 모델이 응답합니다.</RWAI_ProviderModelClaudeInfo>

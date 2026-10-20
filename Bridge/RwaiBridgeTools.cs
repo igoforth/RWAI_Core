@@ -109,7 +109,7 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/list_conversations",
-        Description = "Conversations the ledger holds for the current game, newest first: who spoke, the trigger, the lines with the current names, the sides' thoughts and the escalation. A pawn id limits them to its own.",
+        Description = "Conversations the ledger holds for the current game, newest first: who spoke, the trigger, the lines with the current names, the sides' thoughts, the escalation, the gist and the topics the lines touched. A pawn id limits them to its own.",
         ResultDescription = "conversations (seq, tick, triggerTick, trigger, def, logId, place, speakers, lines, sides, escalation, pawns with roles) and page.",
         Tags = ["rwai"])]
     public static object ListConversations(
@@ -461,6 +461,8 @@ public sealed class RwaiBridgeTools
             lines = c.Lines.Select(l => $"{Speaker(l.Speaker)}: {GameNames.Render(l.Text)}").ToList(),
             sides = c.Sides?.Select(s => new { from = Speaker(s.From), to = Speaker(s.To), thought = s.Thought, opinion = s.Opinion }).ToList(),
             escalation = c.Escalation,
+            gist = c.Gist is null ? null : GameNames.Render(c.Gist),
+            topics = c.Topics?.Select(t => new { speaker = Speaker(t.Speaker), kind = t.Kind, key = t.Key, told = t.Told }).ToList(),
             pawns = e.Pawns.Select(p => new { id = p.Pawn, role = p.Role.ToString() }).ToList(),
         };
     }

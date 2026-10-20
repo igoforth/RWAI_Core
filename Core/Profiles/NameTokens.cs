@@ -457,10 +457,12 @@ public static class PayloadPeople
         return Of(Decode(stored));
     }
 
-    // The placeholders of the model text a payload holds: a conversation's lines (every other field keeps the names as
-    // they stood).
+    // The placeholders of the model text a payload holds: a conversation's lines and gist (every other field keeps the
+    // names as they stood).
     public static IEnumerable<NamedText> Placeholders(EventPayload? payload) =>
-        payload is EventPayload.Conversation c ? (c.Lines ?? []).SelectMany(line => NameTokens.Placeholders(line.Text)) : [];
+        payload is EventPayload.Conversation c
+            ? (c.Lines ?? []).SelectMany(line => NameTokens.Placeholders(line.Text)).Concat(c.Gist is null ? [] : NameTokens.Placeholders(c.Gist))
+            : [];
 
     // Every named pawn the events name, as NamedText under the pawn's short key, then the placeholders their model
     // text holds under the names they stored. A pawn recorded as unnamed (an animal under its kind's label) is no

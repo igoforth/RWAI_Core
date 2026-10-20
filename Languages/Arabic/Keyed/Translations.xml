@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>مثبّتة على هذا الكمبيوتر، لكن لا يمكن للعبة استخدامها من هنا</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>تم تسجيل الدخول باستخدام خطة Claude الخاصة بك، {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>تم تسجيل الدخول باستخدام مفتاح API</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>استخدام</RWAI_AccountUse>
+    <RWAI_AccountUninstall>إلغاء التثبيت</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>جارٍ إلغاء تثبيت Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>فشل إلغاء التثبيت</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code غير مثبت</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>يتعذر الوصول إلى Claude Code</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>جاري تثبيت Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>كود كلود {0}، مثبت بواسطة RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>كلود كود {0}، تثبيتك الخاص</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>تحديث Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>هل تريد إلغاء تثبيت Claude Code؟</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>يزيل هذا نسخة Claude Code التي ثبّتها RimWorldAI مع تسجيل الدخول الخاص بها. يبقى حسابك في Claude كما هو، وكذلك أي Claude Code ثبّته بنفسك. إذا كان Claude Code يجيب الآن، تتوقف الإجابات مؤقتًا حتى تختار مصدرًا آخر على بطاقة وقت التشغيل (Runtime) أو تثبّته من جديد.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>لم يتم إلغاء تثبيت Claude Code</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>تعذّر على RimWorldAI إزالة جميع ملفات نسخة Claude Code التي ثبّتها. أغلق أي برنامج قد يستخدمها ثم حاول مرة أخرى؛ توضح التفاصيل أدناه ما الذي حدث.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>يفيد Claude Code بأنه تم الوصول إلى حد الاستخدام لخطتك. تستأنف الطلبات عند إعادة ضبط النافذة.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>نموذج Claude Code:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>أي نموذج Claude يجيب، يتحدد وفقًا للألقاب المستعارة التي يقبلها Claude Code؛ وأي منها يسمح به اشتراكك أمر يعود لشركة Anthropic. إلى أن تختار نموذجًا، يجيب النموذج الافتراضي الخاص بـ Claude Code.</RWAI_ProviderModelClaudeInfo>

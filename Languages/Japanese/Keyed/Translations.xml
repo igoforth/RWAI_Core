@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>このコンピューターにインストールされていますが、ゲームはここから使用できません</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Claudeプラン（{0}）でサインインしました</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>APIキーでサインインしました</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>使用</RWAI_AccountUse>
+    <RWAI_AccountUninstall>アンインストール</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code をアンインストールしています...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>アンインストールに失敗しました</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Codeがインストールされていません</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code に到達できません</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code をインストール中</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}（RimWorldAI によってインストール済み）</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}、あなた自身のインストール</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Claude Codeを更新</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Claude Code をアンインストールしますか？</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>RimWorldAI がインストールした Claude Code のコピーを、そのサインインと一緒に削除します。Claude のアカウントはそのまま残り、ご自身でインストールした Claude Code もそのまま残ります。Claude Code が今回答している場合は、ランタイムカードで別の回答元を選ぶか再インストールするまで、回答は一時停止します。</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code はアンインストールされませんでした</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI は、インストールした Claude Code のコピーのファイルをすべて削除できませんでした。それを使っている可能性のあるプログラムを閉じてから、もう一度お試しください。下の詳細に原因が書かれています。</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code は、プランの使用上限に達したことを報告しています。リセット時間になるとリクエストが再開されます。</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Codeモデル:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Claude Codeが受け付けるエイリアスに基づいて、どのClaudeモデルが回答するかを指定します。お使いのプランでどれが許可されているかはAnthropic次第です。いずれかを選択するまでは、Claude Code独自のデフォルトモデルが回答します。</RWAI_ProviderModelClaudeInfo>

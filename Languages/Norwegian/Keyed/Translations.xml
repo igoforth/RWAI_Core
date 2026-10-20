@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Installert på denne datamaskinen, men spillet kan ikke bruke det herfra</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Logget inn med din Claude-abonnementstype, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Logget inn med en API-nøkkel</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Bruk</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Avinstaller</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Avinstallerer Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Avinstalleringen mislyktes</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code er ikke installert</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code er ikke tilgjengelig</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Installerer Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, installert av RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, din egen installasjon</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Oppdater Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Avinstallere Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Dette fjerner kopien av Claude Code som RimWorldAI installerte, sammen med innloggingen. Claude-kontoen din forblir som den er, og det samme gjør enhver Claude Code du har installert selv. Hvis Claude Code svarer nå, tar svarene pause til du velger en annen kilde på Runtime-kortet eller installerer den på nytt.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code ble ikke avinstallert</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI klarte ikke å fjerne alle filene i kopien av Claude Code det installerte. Lukk alle programmer som kan bruke den, og prøv igjen; detaljene nedenfor forteller hva som gikk galt.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code rapporterer at bruksgrensen for planen din er nådd. Forespørsler gjenopptas når tidsvinduet tilbakestilles.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code-modell:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Hvilken Claude-modell som svarer, ut fra aliasene Claude Code godtar; hvilke av dem abonnementet ditt tillater er opp til Anthropic. Inntil du velger én, er det Claude Codes egen standardmodell som svarer.</RWAI_ProviderModelClaudeInfo>

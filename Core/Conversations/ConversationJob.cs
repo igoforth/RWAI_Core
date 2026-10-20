@@ -17,6 +17,11 @@ public sealed record ConversationListener(int Pawn, string Name, string Note);
 // A pawn talked about who has no voice (the deceased at a funeral): its card only.
 public sealed record ConversationAbout(int Pawn, string Name, string Card);
 
+// Something one speaker (an index into the speakers) might bring up, as the prompt shows it: how it is offered
+// ("shared, 2 days ago", "a want") and the thing itself, both in the game's language (TopicPool). The server numbers
+// the topics t1 on, grouped by speaker, and the reply's used names them back as indices into this list.
+public sealed record TopicOffer(int Speaker, string Label, string Text);
+
 // What started the conversation: Kind names the trigger family ("interaction" for the chat loop), Def the vanilla
 // InteractionDef, Label its label, Seed vanilla's rendered sentence (or the code's own description). Sides are the
 // thought choices per side (5.2), empty for a consequential trigger; Escalations the words offered, and Ending the

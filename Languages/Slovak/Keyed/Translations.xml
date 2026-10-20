@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Nainštalované na tomto počítači, ale hra to odtiaľto nemôže použiť</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Prihlásený pomocou vášho plánu Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Prihlásený pomocou kľúča API</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Použiť</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Odinštalovať</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Odinštalúva sa Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Odinštalovanie zlyhalo</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code nie je nainštalovaný</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code nie je dostupný</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Inštaluje sa Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, nainštalované pomocou RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, vaša vlastná inštalácia</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Aktualizovať Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Odinštalovať Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Týmto sa odstráni kópia Claude Code, ktorú nainštaloval RimWorldAI, aj s jej prihlásením. Váš účet Claude zostane, ako je, rovnako ako akýkoľvek Claude Code, ktorý ste si nainštalovali sami. Ak Claude Code práve odpovedá, odpovede sa pozastavia, kým na karte Runtime nevyberiete iný zdroj alebo ho znova nenainštalujete.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code nebol odinštalovaný</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI nemohol odstrániť všetky súbory kópie Claude Code, ktorú nainštaloval. Zatvorte všetky programy, ktoré ju môžu používať, a skúste to znova; podrobnosti nižšie uvádzajú, čo sa pokazilo.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code hlási, že bol dosiahnutý limit využitia vášho programu. Žiadosti budú pokračovať po reštartovaní časového okna.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Model Claude Code:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Ktorý model Claude odpovedá, podľa aliasov, ktoré Claude Code akceptuje; to, ktorý z nich váš plán povoľuje, závisí od spoločnosti Anthropic. Kým si nevyberiete, odpovedá vlastný predvolený model Claude Code.</RWAI_ProviderModelClaudeInfo>

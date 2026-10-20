@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Geïnstalleerd op deze computer, maar de game kan het vanaf hier niet gebruiken</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Ingelogd met je Claude-abonnement, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Aangemeld met een API-sleutel</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Gebruiken</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Verwijderen</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code wordt verwijderd...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Verwijderen mislukt</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code is niet geïnstalleerd</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code niet bereikbaar</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code installeren</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, geïnstalleerd door RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, je eigen installatie</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Claude Code bijwerken</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Claude Code verwijderen?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Hiermee wordt de kopie van Claude Code verwijderd die RimWorldAI heeft geïnstalleerd, samen met de aanmelding ervan. Je Claude-account blijft zoals het is, net als elke Claude Code die je zelf hebt geïnstalleerd. Als Claude Code nu antwoordt, pauzeren de antwoorden tot je op de Runtime-kaart een andere bron kiest of het opnieuw installeert.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code is niet verwijderd</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI kon niet alle bestanden verwijderen van de kopie van Claude Code die het heeft geïnstalleerd. Sluit elk programma dat haar mogelijk gebruikt en probeer het opnieuw; de details hieronder vertellen wat er misging.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code meldt dat de verbruikslimiet van je abonnement is bereikt. Verzoeken worden hervat wanneer het venster wordt gereset.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code-model:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Welk Claude-model antwoordt, op basis van de aliassen die Claude Code accepteert; welke daarvan door jouw abonnement worden toegestaan, hangt af van Anthropic. Totdat je er een kiest, antwoordt het eigen standaardmodel van Claude Code.</RWAI_ProviderModelClaudeInfo>

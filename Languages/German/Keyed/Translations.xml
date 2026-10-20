@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Auf diesem Computer installiert, aber das Spiel kann es von hier aus nicht verwenden</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Angemeldet mit deinem Claude-Abonnement, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Mit einem API-Schlüssel angemeldet</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Benutzen</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Deinstallieren</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Claude Code wird deinstalliert...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Deinstallation fehlgeschlagen</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code ist nicht installiert</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code nicht erreichbar</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Claude Code wird installiert</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, installiert von RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, deine eigene Installation</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Claude Code aktualisieren</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Claude Code deinstallieren?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Dadurch wird die Kopie von Claude Code entfernt, die RimWorldAI installiert hat, samt ihrer Anmeldung. Ihr Claude-Konto bleibt, wie es ist, ebenso jedes Claude Code, das Sie selbst installiert haben. Wenn Claude Code gerade antwortet, pausieren die Antworten, bis Sie auf der Runtime-Karte eine andere Quelle wählen oder es erneut installieren.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code wurde nicht deinstalliert</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI konnte nicht alle Dateien der von ihm installierten Kopie von Claude Code entfernen. Schließen Sie jedes Programm, das sie verwenden könnte, und versuchen Sie es erneut; die Details unten sagen, was schiefging.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code meldet, dass das Nutzungslimit Ihres Tarifs erreicht ist. Anfragen werden fortgesetzt, sobald das Zeitfenster zurückgesetzt wird.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code Modell:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Welches Claude-Modell antwortet, bestimmt sich nach den Aliasen, die Claude Code akzeptiert; welche davon Ihr Tarif zulässt, liegt bei Anthropic. Bis Sie eines auswählen, antwortet das eigene Standardmodell von Claude Code.</RWAI_ProviderModelClaudeInfo>

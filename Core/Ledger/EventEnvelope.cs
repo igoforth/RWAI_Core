@@ -111,8 +111,9 @@ public abstract record EventPayload
     // Def the vanilla InteractionDef and LogId its PlayLogEntry when there is one. Speakers lists the voiced pawns,
     // initiator first, and each line's Speaker indexes it; About is a pawn talked about who has no voice. Lines hold
     // name placeholders (NameTokens); every other field keeps the names as they stood. Sides is the opinion each
-    // speaker took of another, Escalation none, cold_shoulder or social_fight. A row written with a decision field
-    // reads as before: the field is ignored.
+    // speaker took of another, Escalation none, cold_shoulder or social_fight. Gist is what they spoke of in a short
+    // phrase (name placeholders too) and Topics the drawn items the lines touched (CONVERSATION.md 16.7); both are null
+    // in rows written before them. A row written with a decision field reads as before: the field is ignored.
     public sealed record Conversation(
         string Trigger,
         string? Def,
@@ -124,7 +125,9 @@ public abstract record EventPayload
         string Place,
         IReadOnlyList<ConversationLine> Lines,
         IReadOnlyList<ConversationSide>? Sides,
-        string Escalation) : EventPayload;
+        string Escalation,
+        string? Gist = null,
+        IReadOnlyList<TopicRef>? Topics = null) : EventPayload;
 
     public string ToJson() => JsonSerializer.Serialize(this, LedgerJsonContext.Default.EventPayload);
 
@@ -141,6 +144,10 @@ public sealed record ConversationLine(int Speaker, string Text);
 // How one speaker (From, an index into the speakers) came away about another (To): a thought tag from the fixed set
 // (ConversationThoughts) and the opinion it carries, already inside the trigger's bounds.
 public sealed record ConversationSide(int From, int To, string Thought, int Opinion);
+
+// A topic a conversation's lines touched: the speaker who raised it (an index into the speakers), its kind and key
+// (TopicItem), and whether it was news to the others (Told) rather than a shared recollection.
+public sealed record TopicRef(int Speaker, string Kind, string Key, bool Told);
 
 // A pawn as a payload names it: the thingIDNumber that event_pawns and salience key on, the short name, and the
 // gender's label in the game's language (null for a pawn without one), so a prompt can refer to the pawn rightly.

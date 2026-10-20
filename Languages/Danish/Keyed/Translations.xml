@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Installeret på denne computer, men spillet kan ikke bruge det herfra</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Logget ind med din Claude-abonnementstype, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Logget ind med en API-nøgle</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Brug</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Afinstaller</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Afinstallerer Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Afinstallation mislykkedes</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code er ikke installeret</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code kan ikke nås</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Installerer Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, installeret af RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, din egen installation</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Opdater Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Afinstaller Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Dette fjerner den kopi af Claude Code, som RimWorldAI installerede, sammen med dens login. Din Claude-konto forbliver som den er, og det gør enhver Claude Code, du selv har installeret, også. Hvis Claude Code svarer nu, holder svarene pause, indtil du vælger en anden kilde på Runtime-kortet eller installerer den igen.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code blev ikke afinstalleret</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI kunne ikke fjerne alle filer i den kopi af Claude Code, det installerede. Luk ethvert program, der måske bruger den, og prøv igen; detaljerne nedenfor fortæller, hvad der gik galt.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code rapporterer, at dit abonnements forbrugsgrænse er nået. Anmodninger genoptages, når vinduet nulstilles.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Claude Code-model:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Hvilken Claude-model der svarer, ud fra de kaldenavne som Claude Code accepterer; hvilke af dem din abonnementstype tillader, er op til Anthropic. Indtil du vælger én, svarer Claude Codes egen standardmodel.</RWAI_ProviderModelClaudeInfo>

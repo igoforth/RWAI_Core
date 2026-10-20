@@ -10,12 +10,15 @@ namespace AICore;
 // params:
 //   language, trigger {kind, def, label, tier, severity, seed, about, sides, escalations, ending},
 //   speakers [{pawn, name, gender, age, card, situation}] (2 to 6), listeners [{pawn, name, note}], scene, shared,
-//   lines {min, max, budget} (budget: characters in all as SituationText.Measure counts them), names {key: name} (the object the other jobs take)
+//   lines {min, max, budget} (budget: characters in all as SituationText.Measure counts them), names {key: name} (the object the other jobs take),
+//   talked [text] (up to 5, newest first: what the pair already talked about, each with how long ago),
+//   topics [{speaker, label, text}] (up to 12: what each speaker might bring up; the server numbers them t1 on by speaker)
 // trigger.sides is one entry per side, in the order the reply fills them: {from, to, thoughts: [{tag, min, max}]},
 // chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the escalation word the
 // game already rolled) travel as null when absent.
 // escalations holds "none" unless an ending is set, and then exactly the ending.
-// result: {lines: [{speaker, text}], sides: [{from, to, thought, opinion}] in the params' order, escalation, note}
+// result: {lines: [{speaker, text}], sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
+//   used: [index into topics] (on the local provider also what the lines say of them), gist (null when the reply had none)}
 // A bad param is -32602, a reply that does not parse -32603, a provider failure -32603 with data {code, status}.
 public sealed record ConverseParams(
     SupportedLanguage Language,
@@ -25,7 +28,9 @@ public sealed record ConverseParams(
     string Scene,
     string Shared,
     ConverseLinesWire Lines,
-    IReadOnlyDictionary<string, string> Names);
+    IReadOnlyDictionary<string, string> Names,
+    IReadOnlyList<string> Talked,
+    IReadOnlyList<ConverseTopicWire> Topics);
 
 public sealed record ConverseTriggerWire(
     string Kind,
@@ -51,11 +56,15 @@ public sealed record ConverseListenerWire(int Pawn, string Name, string Note);
 
 public sealed record ConverseLinesWire(int Min, int Max, int Budget);
 
+public sealed record ConverseTopicWire(int Speaker, string Label, string Text);
+
 public sealed record ConverseWireResult(
     IReadOnlyList<ConversationLine>? Lines,
     IReadOnlyList<ConversationSide>? Sides,
     string? Escalation,
-    string? Note);
+    string? Note,
+    IReadOnlyList<int>? Used = null,
+    string? Gist = null);
 
 public static class ConverseWire
 {
@@ -83,7 +92,9 @@ public static class ConverseWire
             job.Scene,
             job.Shared,
             new ConverseLinesWire(job.Lines.Min, job.Lines.Max, job.Lines.Budget),
-            Names(job.Names));
+            Names(job.Names),
+            job.Talked ?? [],
+            [.. (job.Topics ?? []).Select(t => new ConverseTopicWire(t.Speaker, t.Label, t.Text))]);
     }
 
     // The first name a key has wins, as NameSet keeps the job's own pawn first.
@@ -101,6 +112,9 @@ public static class ConverseWire
     {
         ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(wire);
-        return new JobResult.Conversation(job.Key, wire.Lines ?? [], wire.Sides ?? [], wire.Escalation ?? "none", wire.Note);
+        var offered = job.Topics?.Count ?? 0;
+        IReadOnlyList<int> used = [.. (wire.Used ?? []).Where(i => i >= 0 && i < offered).Distinct()];
+        return new JobResult.Conversation(job.Key, wire.Lines ?? [], wire.Sides ?? [], wire.Escalation ?? "none", wire.Note, used,
+            string.IsNullOrWhiteSpace(wire.Gist) ? null : wire.Gist.Trim());
     }
 }

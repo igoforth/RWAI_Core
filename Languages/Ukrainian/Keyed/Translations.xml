@@ -52,7 +52,9 @@
     <RWAI_AccountOutsideSandbox>Установлено на цьому комп'ютері, але гра не може використати це звідси</RWAI_AccountOutsideSandbox>
     <RWAI_AccountClaudePlan>Вхід виконано за допомогою вашого плану Claude, {0}</RWAI_AccountClaudePlan>
     <RWAI_AccountClaudeOffPlan>Вхід виконано за допомогою ключа API</RWAI_AccountClaudeOffPlan>
-    <RWAI_AccountUse>Використати</RWAI_AccountUse>
+    <RWAI_AccountUninstall>Видалити</RWAI_AccountUninstall>
+    <RWAI_AccountUninstallingClaude>Видалення Claude Code...</RWAI_AccountUninstallingClaude>
+    <RWAI_AccountUninstallFailed>Помилка видалення</RWAI_AccountUninstallFailed>
     <RWAI_ClaudeNotInstalled>Claude Code не встановлено</RWAI_ClaudeNotInstalled>
     <RWAI_ClaudeNotReachable>Claude Code недоступний</RWAI_ClaudeNotReachable>
     <RWAI_ClaudeInstallingShort>Установлення Claude Code</RWAI_ClaudeInstallingShort>
@@ -64,6 +66,10 @@
     <RWAI_ClaudeManagedCopy>Claude Code {0}, встановлений RimWorldAI</RWAI_ClaudeManagedCopy>
     <RWAI_ClaudeOwnCopy>Claude Code {0}, ваша власна інсталяція</RWAI_ClaudeOwnCopy>
     <RWAI_ClaudeUpdate>Оновити Claude Code</RWAI_ClaudeUpdate>
+    <RWAI_ClaudeUninstallTitle>Видалити Claude Code?</RWAI_ClaudeUninstallTitle>
+    <RWAI_ClaudeUninstallBody>Буде видалено копію Claude Code, встановлену RimWorldAI, разом з її входом в обліковий запис. Ваш обліковий запис Claude залишиться без змін, як і будь-який Claude Code, встановлений вами самостійно. Якщо Claude Code зараз відповідає, відповіді призупиняться, доки ви не виберете інше джерело на карті Runtime або не встановите його знову.</RWAI_ClaudeUninstallBody>
+    <RWAI_ClaudeUninstallFailedTitle>Claude Code не видалено</RWAI_ClaudeUninstallFailedTitle>
+    <RWAI_ClaudeUninstallFailedReason>RimWorldAI не зміг видалити всі файли встановленої ним копії Claude Code. Закрийте всі програми, які можуть її використовувати, і спробуйте ще раз; подробиці нижче пояснюють, що пішло не так.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code повідомляє, що ліміт використання вашого тарифного плану вичерпано. Запити відновляться після скидання часового вікна.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderModelClaude>Модель Claude Code:</RWAI_ProviderModelClaude>
     <RWAI_ProviderModelClaudeInfo>Яка саме модель Claude відповідає, визначається псевдонімами, які приймає Claude Code; а те, які з них дозволені вашим тарифним планом, залежить від Anthropic. Доки ви не оберете модель, відповідатиме власна модель Claude Code за замовчуванням.</RWAI_ProviderModelClaudeInfo>

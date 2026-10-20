@@ -135,8 +135,10 @@ public abstract record Job
 
     // One exchange between pawns (CONVERSATION.md 4): the trigger with the effects it offers, the voiced speakers'
     // cards and situations, who else hears it, the scene and the shared recent events, and how many lines to write.
-    // Names are the names the request holds (speakers, listeners, the colony), which the mod tokenizes the reply's
-    // lines against on store; the server does not need them. Key is the mod's own correlation and does not travel.
+    // Talked is what the pair already talked about, newest first, each a gist (or the talk's kind) with how long ago;
+    // Topics what each speaker might bring up (CONVERSATION.md 16). Names are the names the request holds (speakers,
+    // listeners, the colony), which the mod tokenizes the reply's lines and gist against on store; the server does not
+    // need them. Key is the mod's own correlation and does not travel.
     public sealed record Conversation(
         string Key,
         AICore.Conversations.ConversationTrigger Trigger,
@@ -145,7 +147,9 @@ public abstract record Job
         string Scene,
         string Shared,
         AICore.Conversations.LineBounds Lines,
-        IReadOnlyList<Profiles.NamedText> Names) : Job;
+        IReadOnlyList<Profiles.NamedText> Names,
+        IReadOnlyList<string>? Talked = null,
+        IReadOnlyList<AICore.Conversations.TopicOffer>? Topics = null) : Job;
 }
 
 public abstract record JobResult
@@ -179,14 +183,17 @@ public abstract record JobResult
     public sealed record Translation(int Pawn, IReadOnlyDictionary<string, string> Texts) : JobResult;
 
     // The exchange as written: the lines (speaker indexes into the request's speakers), the sides' thoughts and
-    // opinions, the escalation chosen and an optional note. The mod checks every part against what the request
-    // offered (ConversationEffects) before anything applies.
+    // opinions, the escalation chosen and an optional note, then the topics the lines touched (indices into the
+    // request's Topics) and the gist, what they spoke of in a short phrase. The mod checks every part against what the
+    // request offered (ConversationEffects) before anything applies.
     public sealed record Conversation(
         string Key,
         IReadOnlyList<Ledger.ConversationLine> Lines,
         IReadOnlyList<Ledger.ConversationSide> Sides,
         string Escalation,
-        string? Note) : JobResult;
+        string? Note,
+        IReadOnlyList<int>? Used = null,
+        string? Gist = null) : JobResult;
 }
 
 // Who the pawn is, as plain facts the prompt states; numbers are inputs to the model, not verdicts.
