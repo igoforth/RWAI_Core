@@ -85,7 +85,6 @@
         <Compile Include="Conversations\ConversationRules.cs" />
         <Compile Include="Conversations\ConversationScheduler.cs" />
         <Compile Include="Conversations\ConverseWire.cs" />
-        <Compile Include="Conversations\DecisionOdds.cs" />
         <Compile Include="Conversations\SituationText.cs" />
         <Compile Include="DataMigrations.cs" />
         <Compile Include="PatchReport.cs" />

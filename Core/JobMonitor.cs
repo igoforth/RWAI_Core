@@ -188,7 +188,7 @@ public static class JobSummary
         JobResult.OriginSplit split => split.Adulthood is { } adulthood ? $"{split.Childhood} / {adulthood}" : split.Childhood,
         JobResult.Persona persona => $"{persona.Value.Temperament}, {persona.Value.Speech}, {persona.Value.Outlook}; wants {persona.Value.Wants}; fears {persona.Value.Fears}; {persona.Value.Habit}",
         JobResult.Saga saga => saga.Retire is { } retire ? $"{saga.Text} (retire {retire})" : saga.Text,
-        JobResult.Conversation conversation => $"{(conversation.Decision is { } decision ? decision + "; " : "")}{string.Join(" / ", conversation.Lines.Select(l => l.Text))}; {conversation.Escalation}",
+        JobResult.Conversation conversation => $"{string.Join(" / ", conversation.Lines.Select(l => l.Text))}; {conversation.Escalation}",
         JobResult.Translation translation => string.Join(" / ", translation.Texts.Select(t => $"{t.Key}: {t.Value}")),
         _ => result.GetType().Name,
     };

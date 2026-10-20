@@ -178,12 +178,11 @@ public abstract record JobResult
     // replaced by placeholders again).
     public sealed record Translation(int Pawn, IReadOnlyDictionary<string, string> Texts) : JobResult;
 
-    // The exchange as written: the decision's answer when one was asked, the lines (speaker indexes into the
-    // request's speakers), the sides' thoughts and opinions, the escalation chosen and an optional note. The mod
-    // checks every part against what the request offered (ConversationEffects) before anything applies.
+    // The exchange as written: the lines (speaker indexes into the request's speakers), the sides' thoughts and
+    // opinions, the escalation chosen and an optional note. The mod checks every part against what the request
+    // offered (ConversationEffects) before anything applies.
     public sealed record Conversation(
         string Key,
-        string? Decision,
         IReadOnlyList<Ledger.ConversationLine> Lines,
         IReadOnlyList<Ledger.ConversationSide> Sides,
         string Escalation,

@@ -17,10 +17,6 @@ public sealed record ConversationListener(int Pawn, string Name, string Note);
 // A pawn talked about who has no voice (the deceased at a funeral): its card only.
 public sealed record ConversationAbout(int Pawn, string Name, string Card);
 
-// A consequential outcome the reply decides: the question in plain words, the speaker who decides it, the vanilla
-// prior and the answers offered (DecisionOdds.Allowed: already cut by the floor, ceiling and drift guard).
-public sealed record ConversationAsk(DecisionKind Kind, string Question, int Decider, float Prior, IReadOnlyList<string> Allowed);
-
 // What started the conversation: Kind names the trigger family ("interaction" for the chat loop), Def the vanilla
 // InteractionDef, Label its label, Seed vanilla's rendered sentence (or the code's own description). Sides are the
 // thought choices per side (5.2), empty for a consequential trigger; Escalations the words offered, and Ending the
@@ -33,7 +29,6 @@ public sealed record ConversationTrigger(
     int Severity,
     string Seed,
     ConversationAbout? About,
-    ConversationAsk? Decision,
     IReadOnlyList<SideOptions> Sides,
     IReadOnlyList<ConversationEscalation> Escalations,
     ConversationEscalation? Ending = null);

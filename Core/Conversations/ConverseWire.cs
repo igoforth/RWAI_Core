@@ -8,14 +8,14 @@ namespace AICore;
 // back in one place (ConverseWire), so a change to the server's shape touches this file and nothing else.
 //
 // params:
-//   language, trigger {kind, def, label, tier, severity, seed, about, decision, sides, escalations, ending},
+//   language, trigger {kind, def, label, tier, severity, seed, about, sides, escalations, ending},
 //   speakers [{pawn, name, gender, age, card, situation}] (2 to 6), listeners [{pawn, name, note}], scene, shared,
 //   lines {min, max, budget} (budget: characters in all as SituationText.Measure counts them), names {key: name} (the object the other jobs take)
 // trigger.sides is one entry per side, in the order the reply fills them: {from, to, thoughts: [{tag, min, max}]},
-// chitchat and none as min = max = 0. trigger.about ({pawn, name, card}), trigger.decision ({question, decider,
-// prior, allowed}) and trigger.ending (the escalation word the game already rolled) travel as null when absent.
+// chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the escalation word the
+// game already rolled) travel as null when absent.
 // escalations holds "none" unless an ending is set, and then exactly the ending.
-// result: {decision, lines: [{speaker, text}], sides: [{from, to, thought, opinion}] in the params' order, escalation, note}
+// result: {lines: [{speaker, text}], sides: [{from, to, thought, opinion}] in the params' order, escalation, note}
 // A bad param is -32602, a reply that does not parse -32603, a provider failure -32603 with data {code, status}.
 public sealed record ConverseParams(
     SupportedLanguage Language,
@@ -35,14 +35,11 @@ public sealed record ConverseTriggerWire(
     int Severity,
     string Seed,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] ConverseAboutWire? About,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] ConverseDecisionWire? Decision,
     IReadOnlyList<ConverseSideWire> Sides,
     IReadOnlyList<string> Escalations,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Ending);
 
 public sealed record ConverseAboutWire(int Pawn, string Name, string Card);
-
-public sealed record ConverseDecisionWire(string Question, int Decider, float Prior, IReadOnlyList<string> Allowed);
 
 public sealed record ConverseSideWire(int From, int To, IReadOnlyList<ConverseThoughtWire> Thoughts);
 
@@ -55,7 +52,6 @@ public sealed record ConverseListenerWire(int Pawn, string Name, string Note);
 public sealed record ConverseLinesWire(int Min, int Max, int Budget);
 
 public sealed record ConverseWireResult(
-    string? Decision,
     IReadOnlyList<ConversationLine>? Lines,
     IReadOnlyList<ConversationSide>? Sides,
     string? Escalation,
@@ -79,7 +75,6 @@ public static class ConverseWire
                 trigger.Severity,
                 trigger.Seed,
                 trigger.About is { } about ? new ConverseAboutWire(about.Pawn, about.Name, about.Card) : null,
-                trigger.Decision is { } ask ? new ConverseDecisionWire(ask.Question, ask.Decider, ask.Prior, ask.Allowed) : null,
                 [.. trigger.Sides.Select(Side)],
                 [.. trigger.Escalations.Select(ConversationWords.Of)],
                 trigger.Ending is { } ending ? ConversationWords.Of(ending) : null),
@@ -106,6 +101,6 @@ public static class ConverseWire
     {
         ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(wire);
-        return new JobResult.Conversation(job.Key, wire.Decision, wire.Lines ?? [], wire.Sides ?? [], wire.Escalation ?? "none", wire.Note);
+        return new JobResult.Conversation(job.Key, wire.Lines ?? [], wire.Sides ?? [], wire.Escalation ?? "none", wire.Note);
     }
 }

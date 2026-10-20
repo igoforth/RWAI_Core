@@ -4,7 +4,7 @@
 		<ModName>RimWorldAI Core</ModName>
 		<ModFileName>AICore</ModFileName>
 		<Repository>https://github.com/igoforth/RWAI_Core</Repository>
-		<ModVersion>0.0.7.0</ModVersion>
+		<ModVersion>0.0.8.0</ModVersion>
 	</PropertyGroup>
 
 </Project>

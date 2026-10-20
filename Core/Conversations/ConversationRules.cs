@@ -258,17 +258,17 @@ public static class ConversationEffects
     public static bool FightOnFallback(bool? fightRoll, bool bothAlive, bool fightPossibleNow) => fightRoll == true && bothAlive && fightPossibleNow;
 }
 
-// The severity the conversation event is written at: the trigger's, plus 1 for a fight or a decision answered yes,
-// plus 1 when any side's opinion is 10 or more in magnitude, capped at 9 (10 stays the game's own catastrophes').
+// The severity the conversation event is written at: the trigger's, plus 1 for a fight, plus 1 when any side's
+// opinion is 10 or more in magnitude, capped at 9 (10 stays the game's own catastrophes').
 public static class ConversationSeverity
 {
     public const int Cap = 9;
     public const int StrongOpinion = 10;
 
-    public static int Of(int triggerSeverity, ConversationEscalation escalation, string? decisionAnswer, IEnumerable<ConversationSide>? sides)
+    public static int Of(int triggerSeverity, ConversationEscalation escalation, IEnumerable<ConversationSide>? sides)
     {
         var severity = triggerSeverity;
-        if (escalation == ConversationEscalation.SocialFight || string.Equals(decisionAnswer, DecisionOdds.Yes, StringComparison.Ordinal)) severity++;
+        if (escalation == ConversationEscalation.SocialFight) severity++;
         if (sides?.Any(s => Math.Abs(s.Opinion) >= StrongOpinion) == true) severity++;
         return Math.Clamp(severity, 0, Cap);
     }

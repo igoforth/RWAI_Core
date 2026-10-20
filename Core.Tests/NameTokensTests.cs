@@ -275,7 +275,7 @@ public class NameTokensTests
                 new ConversationLine(0, $"{Pawn(Whale, "Whale")}, have you seen {Pawn(Drifter, "Okamoto")}?"),
                 new ConversationLine(1, $"Only the {Pawn(GuineaPig, "guinea pig")}."),
             ],
-            null, null, "none");
+            null, "none");
         Assert.Equal([black, whale, new PawnRef(GuineaPig, "guinea pig", Unnamed: true)], PayloadPeople.Of(chat));
         Assert.Equal(3, PayloadPeople.Placeholders(chat).Count());
         // the speakers under the names they recorded, then the lines' placeholders under their stored names, the
@@ -348,7 +348,7 @@ public class StoredNamesLedgerTests : LedgerTest
         var ana = new PawnRef(Pawn, "Ana");
         var bo = new PawnRef(Other, "Bo");
         var chat = session.Append(new EventEnvelope(10, 3,
-            new EventPayload.Conversation("interaction", "Chitchat", null, 10, bo, [bo, ana], null, "the kitchen", [new ConversationLine(0, $"{NameTokens.Token(NameKeys.Settlement(4), "Riverhold")} is cold.")], null, null, "none"),
+            new EventPayload.Conversation("interaction", "Chitchat", null, 10, bo, [bo, ana], null, "the kitchen", [new ConversationLine(0, $"{NameTokens.Token(NameKeys.Settlement(4), "Riverhold")} is cold.")], null, "none"),
             [new EventPawn(Other, PawnRole.Doer), new EventPawn(Pawn, PawnRole.Subject)]));
         await session.FlushAsync();
         Assert.Equal(

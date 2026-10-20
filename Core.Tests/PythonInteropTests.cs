@@ -79,7 +79,7 @@ public class PythonInteropTests
 
             // a rolled fight: the ending and its word alone, the fight's budget; the stub fills the reply's schema
             var fight = new Job.Conversation("c1",
-                new Conversations.ConversationTrigger("interaction", "Insult", "insult", Conversations.ConversationTier.B, 5, "Ada insults Bo.", null, null,
+                new Conversations.ConversationTrigger("interaction", "Insult", "insult", Conversations.ConversationTier.B, 5, "Ada insults Bo.", null,
                     Conversations.ConversationCatalog.Insult.DyadSides(), Conversations.ConversationCatalog.Offered(Conversations.ConversationCatalog.Insult, -30, fightRolled: true),
                     Conversations.ConversationCatalog.Ending(fightRolled: true)),
                 [new Conversations.ConversationSpeaker(412, "Ada", "female", 34, "Ada, blunt.", "Ada is eating."), new Conversations.ConversationSpeaker(977, "Bo", "male", 29, "Bo, proud.", "Bo is tired.")],

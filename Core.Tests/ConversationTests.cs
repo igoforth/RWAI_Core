@@ -441,10 +441,10 @@ public class ConversationEffectsTests
     [Fact]
     public void The_event_severity_rises_for_a_fight_and_a_strong_opinion_and_stops_at_nine()
     {
-        Assert.Equal(3, ConversationSeverity.Of(3, ConversationEscalation.None, null, [new(0, 1, "deep_talk", 9)]));
-        Assert.Equal(4, ConversationSeverity.Of(3, ConversationEscalation.None, null, [new(0, 1, "deep_talk", 10)]));
-        Assert.Equal(7, ConversationSeverity.Of(5, ConversationEscalation.SocialFight, null, [new(1, 0, "insulted", -15)]));
-        Assert.Equal(9, ConversationSeverity.Of(8, ConversationEscalation.None, DecisionOdds.Yes, [new(1, 0, "deep_talk", 15)]));
+        Assert.Equal(3, ConversationSeverity.Of(3, ConversationEscalation.None, [new(0, 1, "deep_talk", 9)]));
+        Assert.Equal(4, ConversationSeverity.Of(3, ConversationEscalation.None, [new(0, 1, "deep_talk", 10)]));
+        Assert.Equal(7, ConversationSeverity.Of(5, ConversationEscalation.SocialFight, [new(1, 0, "insulted", -15)]));
+        Assert.Equal(9, ConversationSeverity.Of(8, ConversationEscalation.SocialFight, [new(1, 0, "deep_talk", 15)]));
     }
 
     [Fact]
@@ -491,58 +491,6 @@ public class ConversationEffectsTests
 
         Assert.Equal("⟦pawn:977|Bo⟧, you saw what ⟦pawn:412|Ada⟧ did?", stored[0].Text);
         Assert.Equal("Bo, you saw what Ada did?", NameTokens.RenderStored(stored[0].Text));
-    }
-}
-
-public class DecisionOddsTests
-{
-    [Fact]
-    public void A_yes_needs_the_floor_and_a_no_needs_the_ceiling()
-    {
-        Assert.Equal([DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Romance, 0.04f));
-        Assert.Equal([DecisionOdds.Yes, DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Romance, 0.05f));
-        Assert.Equal([DecisionOdds.Yes, DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Proposal, 0.95f));
-        Assert.Equal([DecisionOdds.Yes], DecisionOdds.Allowed(DecisionKind.Proposal, 0.96f));
-    }
-
-    [Fact]
-    public void The_breakup_prior_rises_from_a_half_at_neutral_to_one_at_hatred()
-    {
-        Assert.Equal(0.5f, DecisionOdds.BreakupPrior(30));
-        Assert.Equal(0.5f, DecisionOdds.BreakupPrior(0));
-        Assert.Equal(0.75f, DecisionOdds.BreakupPrior(-50));
-        Assert.Equal(1f, DecisionOdds.BreakupPrior(-100));
-    }
-
-    [Fact]
-    public void The_drift_guard_trips_at_two_deviations_over_the_priors()
-    {
-        // twenty decisions at 0.1: E = 2, so the guard trips at Y >= 2 + 2*sqrt(2) + 1 = 5.83, i.e. 6 yeses
-        var tally = DriftTally.Empty;
-        for (var i = 0; i < 20; i++) tally = tally.Add(0.1f, yes: i >= 15);
-        Assert.False(DecisionOdds.GuardActive(tally));
-        Assert.Equal([DecisionOdds.Yes, DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Romance, 0.1f, tally));
-
-        tally = tally.Add(0.1f, yes: true);
-        Assert.Equal(20, tally.Entries.Count);
-        Assert.True(DecisionOdds.GuardActive(tally));
-        Assert.Equal([DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Romance, 0.1f, tally));
-        // a likely yes is still offered while the guard is up
-        Assert.Equal([DecisionOdds.Yes, DecisionOdds.No], DecisionOdds.Allowed(DecisionKind.Romance, 0.6f, tally));
-    }
-
-    [Fact]
-    public void The_tally_keeps_the_newest_twenty_and_round_trips_through_its_state_row()
-    {
-        var tally = DriftTally.Empty;
-        for (var i = 0; i < 25; i++) tally = tally.Add(i / 100f, yes: i % 2 == 0);
-
-        var back = DriftTally.FromJson(tally.ToJson());
-
-        Assert.Equal(DecisionOdds.Window, back.Entries.Count);
-        Assert.Equal(0.05f, back.Entries[0].Prior);
-        Assert.Equal(tally.YesCount, back.YesCount);
-        Assert.Same(DriftTally.Empty, DriftTally.FromJson("not json"));
     }
 }
 
@@ -725,7 +673,7 @@ public class ConverseWireTests
 {
     private static Job.Conversation Sample() => new(
         "c1",
-        new ConversationTrigger("interaction", "Insult", "insult", ConversationTier.B, 5, "Ada insulted Bo.", null, null,
+        new ConversationTrigger("interaction", "Insult", "insult", ConversationTier.B, 5, "Ada insulted Bo.", null,
             ConversationCatalog.Insult.DyadSides(), ConversationCatalog.Offered(ConversationCatalog.Insult, -30, fightRolled: false)),
         [new ConversationSpeaker(412, "Ada", "female", 34, "Ada: card", "Ada is eating."), new ConversationSpeaker(977, "Bo", "male", 29, "Bo: card", "Bo is cooking.")],
         [new ConversationListener(1203, "Cy", "eating at the next table")],
@@ -744,7 +692,7 @@ public class ConverseWireTests
         Assert.Equal((int)SupportedLanguage.English, root.GetProperty("language").GetInt32());
         var trigger = root.GetProperty("trigger");
         Assert.Equal("B", trigger.GetProperty("tier").GetString());
-        Assert.Equal(JsonValueKind.Null, trigger.GetProperty("decision").ValueKind);
+        Assert.False(trigger.TryGetProperty("decision", out _));
         Assert.Equal(JsonValueKind.Null, trigger.GetProperty("about").ValueKind);
         Assert.Equal(JsonValueKind.Null, trigger.GetProperty("ending").ValueKind);
         Assert.False(trigger.TryGetProperty("fight", out _));
@@ -781,7 +729,7 @@ public class ConverseWireTests
     [Fact]
     public void The_reply_reads_back_into_the_result_case()
     {
-        const string reply = """{"decision":null,"lines":[{"speaker":0,"text":"You burned the stew."},{"speaker":1,"text":"Cook it yourself."}],"sides":[{"from":1,"to":0,"thought":"insulted","opinion":-9}],"escalation":"cold_shoulder","note":null}""";
+        const string reply = """{"lines":[{"speaker":0,"text":"You burned the stew."},{"speaker":1,"text":"Cook it yourself."}],"sides":[{"from":1,"to":0,"thought":"insulted","opinion":-9}],"escalation":"cold_shoulder","note":null}""";
         var wire = JsonSerializer.Deserialize(reply, RpcJsonContext.Default.ConverseWireResult)!;
 
         var result = ConverseWire.Result(Sample(), wire);
@@ -796,7 +744,7 @@ public class ConverseWireTests
     public void The_conversation_event_round_trips_through_the_ledger_json()
     {
         var payload = new EventPayload.Conversation("interaction", "DeepTalk", 77, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
-            null, "the dining room", [new ConversationLine(0, "⟦pawn:2|Bo⟧, sit.")], null, [new ConversationSide(1, 0, "deep_talk", 8)], "none");
+            null, "the dining room", [new ConversationLine(0, "⟦pawn:2|Bo⟧, sit.")], [new ConversationSide(1, 0, "deep_talk", 8)], "none");
 
         var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(payload.ToJson()));
 
@@ -805,6 +753,18 @@ public class ConverseWireTests
         Assert.Contains("\"log_id\":77", payload.ToJson(), StringComparison.Ordinal);
         Assert.Equal(payload.Lines, back.Lines);
         Assert.Equal(payload.Sides, back.Sides);
+    }
+
+    [Fact]
+    public void A_stored_conversation_with_a_decision_field_still_reads()
+    {
+        const string stored = """{"kind":"conversation","trigger":"interaction","def":"DeepTalk","log_id":77,"trigger_tick":1000,"initiator":{"id":1,"name":"Ada"},"speakers":[{"id":1,"name":"Ada"},{"id":2,"name":"Bo"}],"place":"the dining room","lines":[{"speaker":0,"text":"Sit."}],"decision":{"kind":"romance","answer":"no","prior":0.04,"forced":true},"sides":[{"from":1,"to":0,"thought":"deep_talk","opinion":8}],"escalation":"none"}""";
+
+        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(stored));
+
+        Assert.Equal("Sit.", Assert.Single(back.Lines).Text);
+        Assert.Equal(new ConversationSide(1, 0, "deep_talk", 8), Assert.Single(back.Sides!));
+        Assert.Equal("none", back.Escalation);
     }
 }
 
