@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code non è stato disinstallato</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI non è riuscito a rimuovere tutti i file della copia di Claude Code che ha installato. Chiudi qualsiasi programma che potrebbe usarla e riprova; i dettagli qui sotto dicono cosa è andato storto.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code segnala che il limite di utilizzo del tuo piano è stato raggiunto. Le richieste riprenderanno al azzeramento della finestra temporale.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Modello Claude Code:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Quale modello Claude risponde, in base agli alias accettati da Claude Code; quali di essi siano consentiti dal tuo piano dipende da Anthropic. Fino a quando non ne scegli uno, risponderà il modello predefinito di Claude Code.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Predefinito di Claude Code</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Utilizzando Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Codice Claude, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Server AI online</RWAI_Online>
@@ -167,14 +164,10 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
     <RWAI_ProviderSignedIn>Accesso effettuato come {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>non connesso</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>Modello ChatGPT:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Quale modello di ChatGPT risponde. L'elenco proviene dal tuo account ChatGPT; il primo viene utilizzato finché non ne scegli un altro.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Predefinito ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Predefinito ({0}; {1} per i ricordi)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Predefinito ({0}; {1} per le conversazioni)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Predefinito ({0}; {1} per ricordi e conversazioni)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Predefinito ({0}; {1} per i ricordi, {2} per le conversazioni)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Caricamento dei modelli in corso...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Modello:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Scelto per ogni attività</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI sceglie il modello per ciascun compito: uno rapido per conversazioni, ricordi e traduzioni, uno bilanciato per arte, libri, leggende, epitaffi e storie di vita, e quello più potente per l'origine di ciascun colonizzatore. Il tuo piano determina i modelli a tua disposizione; quando uno non è incluso, risponderà quello di livello inferiore.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Conversazioni e ricordi: {0} · Scrittura: {1} · Origini: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Utilizzo del piano ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} richieste, {1} token in questa sessione</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Gestisci utilizzo</RWAI_ProviderManageUsage>

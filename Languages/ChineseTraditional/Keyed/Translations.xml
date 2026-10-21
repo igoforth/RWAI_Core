@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code 未被解除安裝</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI 無法移除它所安裝的 Claude Code 副本的全部檔案。請關閉可能正在使用它的程式，然後再試一次；下方的詳細資訊說明了出錯的原因。</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code 報告指出您的方案使用量已達上限。要求會在時間視窗重置後恢復。</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code 模型：</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>由哪種 Claude 模型回答，取決於 Claude Code 接受的別名；而你的方案允許使用其中的哪些模型，則由 Anthropic 決定。在你選擇之前，將由 Claude Code 自訂的預設模型進行回答。</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Code 的預設值</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>使用 Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code，{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI伺服器在線</RWAI_Online>
@@ -167,14 +164,10 @@
     <RWAI_ProviderSignedIn>已登入為 {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>未登入</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT，{0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT 模型：</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>由哪一個 ChatGPT 模型回答。此列表來自您的 ChatGPT 帳號；在您選擇其他模型之前，將預設使用第一個。</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>預設 ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>預設 ({0}；記憶為 {1})</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>預設 ({0}；對話為 {1})</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>預設 ({0}；回憶與對話為 {1})</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>預設（{0}；記憶為 {1}，對話為 {2}）</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>正在載入您的模型...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>模型：</RWAI_TaskModel>
+    <RWAI_TaskModelValue>針對每項任務自動選擇</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI 會為每項任務選擇模型：對話、記憶與翻譯使用快速模型；藝術、書籍、傳奇、墓碑銘文與生平故事使用均衡模型；而每位殖民者的背景故事則使用最強大的模型。您的方案決定了您擁有的模型種類；當未包含某個模型時，將由低一級的模型來回應。</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>對話與記憶：{0} · 寫作：{1} · 起源：{2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>使用 ChatGPT 方案</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>此會話共有 {0} 個請求，{1} 個 Token</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>管理用量</RWAI_ProviderManageUsage>

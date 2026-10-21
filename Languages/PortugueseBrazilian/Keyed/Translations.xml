@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>O Claude Code não foi desinstalado</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>O RimWorldAI não conseguiu remover todos os arquivos da cópia do Claude Code que instalou. Feche qualquer programa que possa estar usando-a e tente de novo; os detalhes abaixo dizem o que deu errado.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>O Claude Code informa que o limite de uso do seu plano foi atingido. As solicitações serão retomadas quando a janela for redefinida.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Modelo do Claude Code:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Qual modelo do Claude responde, pelos apelidos que o Claude Code aceita; qual deles o seu plano permite depende da Anthropic. Até que você escolha um, o modelo padrão do próprio Claude Code responderá.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Padrão do Claude Code</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Usando o Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Servidor de IA Online</RWAI_Online>
@@ -167,14 +164,10 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_ProviderSignedIn>Conectado como {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>não conectado</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>Modelo do ChatGPT:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Qual modelo do ChatGPT responde. A lista vem da sua conta do ChatGPT; o primeiro é usado até que você escolha outro.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Padrão ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Padrão ({0}; {1} para memórias)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Padrão ({0}; {1} para conversas)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Padrão ({0}; {1} para memórias e conversas)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Padrão ({0}; {1} para memórias, {2} para conversas)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Carregando seus modelos...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Modelo:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Escolhido para cada tarefa</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>O RimWorldAI escolhe o modelo para cada tarefa: um rápido para conversas, memórias e traduções, um equilibrado para arte, livros, lendas, epitáfios e histórias de vida, e o mais forte para a origem de cada colono. O seu plano decide quais modelos você tem disponíveis; quando um não está incluído, o modelo inferior seguinte responde.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Conversas e memórias: {0} · Escrita: {1} · Origens: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Usando o plano do ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} solicitações, {1} tokens nesta sessão</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Gerenciar uso</RWAI_ProviderManageUsage>

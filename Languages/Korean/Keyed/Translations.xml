@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code가 제거되지 않았습니다</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI가 설치한 Claude Code 사본의 파일을 모두 제거하지 못했습니다. 이를 사용 중일 수 있는 프로그램을 닫은 뒤 다시 시도하세요. 아래 세부 정보에 무엇이 잘못되었는지 나와 있습니다.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code에서 플랜의 사용량 한도에 도달했다고 알립니다. 창이 재설정되면 요청이 재개됩니다.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code 모델:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Claude Code가 허용하는 별칭에 따라 어떤 Claude 모델이 응답할지 결정됩니다. 사용자 요금제에서 어떤 모델을 사용할 수 있는지는 Anthropic의 결정에 따릅니다. 모델을 선택하기 전까지는 Claude Code의 기본 모델이 응답합니다.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Code 기본값</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Code 사용</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI 서버 온라인</RWAI_Online>
@@ -166,14 +163,10 @@
     <RWAI_ProviderSignedIn>{0}(으)로 로그인됨</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>로그인되지 않음</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT 모델:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>답변에 사용할 ChatGPT 모델입니다. 이 목록은 귀하의 ChatGPT 계정에서 가져온 것이며, 다른 모델을 선택할 때까지 첫 번째 모델이 사용됩니다.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>기본값 ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>기본값({0}, 기억은 {1})</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>기본값({0}, 대화 시 {1})</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>기본값 ({0}; 기억 및 대화의 경우 {1})</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>기본값({0}; 기억은 {1}, 대화는 {2})</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>모델을 불러오는 중...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>모델:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>작업별로 선택됨</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI는 각 작업에 맞는 모델을 선택합니다. 대화, 기억, 번역에는 빠른 모델을, 예술, 책, 전설, 비문, 일생 이야기에는 균형 잡힌 모델을, 각 정착민의 기원 이야기에는 가장 강력한 모델을 사용합니다. 사용 중인 요금제에 따라 이용 가능한 모델이 결정되며, 특정 모델이 포함되어 있지 않은 경우 그 다음 단계의 모델이 대신 응답합니다.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>대화 및 기억: {0} · 글쓰기: {1} · 기원: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>ChatGPT 플랜 사용 중</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>이번 세션에서 {0}개 요청, {1}개 토큰 사용</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>사용량 관리</RWAI_ProviderManageUsage>

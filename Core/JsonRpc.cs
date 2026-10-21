@@ -346,8 +346,12 @@ public sealed record ProviderStatusWire(
     string LimitDetail,
     string LastError,
     bool NeedsLogin,
-    // the job preferences in force on a hosted provider (request name -> model), empty when the player picked a model
-    IReadOnlyDictionary<string, string>? PreferredModels = null);
+    // the model each tier of jobs runs on, on ChatGPT and Claude Code (the server picks per task); empty otherwise
+    IReadOnlyList<TierModelWire>? TierModels = null);
+
+// Tier is fast (conversations, memories, translations), balanced (art, books, legends, epitaphs, sagas, personas)
+// or strong (origins); Model is what the provider is sent and Name what the player reads.
+public sealed record TierModelWire(string Tier, string Model, string Name);
 
 // A hosted provider's record on disk: SignedIn says the record lets the provider answer (a ChatGPT account with
 // the plan permission, a server with an address), Account is its label (the email or the address), Model the
@@ -398,8 +402,6 @@ public sealed record ProviderInstallStatusResult(string State, int Percent, long
 public sealed record ProviderUninstallResult(bool SignedOut, ProviderAccountWire Account);
 
 public sealed record ProviderModelWire(string Slug, string DisplayName);
-
-public sealed record ProviderModelsResult(IReadOnlyList<ProviderModelWire> Models);
 
 // A server the player runs: the saved address and model, and whether a key is saved (never the key itself);
 // Shape and Grammar say what the endpoint was found to accept, null until probed.
@@ -550,7 +552,6 @@ public sealed record TranslateTextsResult(IReadOnlyList<TranslatedTextWire> Text
 [JsonSerializable(typeof(ProviderInstallParams))]
 [JsonSerializable(typeof(ProviderInstallStatusResult))]
 [JsonSerializable(typeof(ProviderUninstallResult))]
-[JsonSerializable(typeof(ProviderModelsResult))]
 [JsonSerializable(typeof(ProviderConfigResult))]
 [JsonSerializable(typeof(ProviderCheckParams))]
 [JsonSerializable(typeof(ProviderCheckResult))]

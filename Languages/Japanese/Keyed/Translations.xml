@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code はアンインストールされませんでした</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI は、インストールした Claude Code のコピーのファイルをすべて削除できませんでした。それを使っている可能性のあるプログラムを閉じてから、もう一度お試しください。下の詳細に原因が書かれています。</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code は、プランの使用上限に達したことを報告しています。リセット時間になるとリクエストが再開されます。</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Codeモデル:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Claude Codeが受け付けるエイリアスに基づいて、どのClaudeモデルが回答するかを指定します。お使いのプランでどれが許可されているかはAnthropic次第です。いずれかを選択するまでは、Claude Code独自のデフォルトモデルが回答します。</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Codeのデフォルト</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Code を使用</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code、{0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AIサーバーオンライン</RWAI_Online>
@@ -167,14 +164,10 @@
     <RWAI_ProviderSignedIn>{0} としてサインイン中</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>サインインしていません</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT、{0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPTモデル:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>回答に使用するChatGPTモデル。リストはご自身のChatGPTアカウントから取得されます。別のモデルを選択するまでは最初のモデルが使用されます。</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>デフォルト ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>デフォルト（{0}。思い出は{1}）</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>デフォルト ({0}; 会話は {1})</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>デフォルト ({0}; メモリと会話は {1})</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>デフォルト（{0}。記憶は{1}、会話は{2}）</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>モデルを読み込んでいます...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>モデル:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>タスクごとに選択</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAIはタスクごとにモデルを選択します。会話、記憶、翻訳には高速なモデル、アート、本、伝説、墓碑銘、人生の物語にはバランスの取れたモデル、入植者の生い立ちには最も強力なモデルが使用されます。プランによって利用可能なモデルが決まり、含まれていないモデルがある場合は、次に優先度の低いモデルが対応します。</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>会話と記憶: {0} · 執筆: {1} · 起源: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>ChatGPTプランを使用中</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>このセッション: {0} 件のリクエスト、{1} 個のトークン</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>使用状況の管理</RWAI_ProviderManageUsage>

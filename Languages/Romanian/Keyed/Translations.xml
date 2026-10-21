@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code nu a fost dezinstalat</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI nu a putut elimina toate fișierele copiei Claude Code pe care a instalat-o. Închideți orice program care ar putea-o folosi, apoi încercați din nou; detaliile de mai jos spun ce nu a mers.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code raportează că limita de utilizare a planului tău a fost atinsă. Cererile vor fi reluate când fereastra de timp se resetează.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Model Claude Code:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Care model Claude răspunde, după aliasurile pe care Claude Code le acceptă; care dintre ele este permis de planul tău depinde de Anthropic. Până când alegi unul, răspunde modelul implicit al lui Claude Code.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Opțiunea implicită a lui Claude Code</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Folosind Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Cod Claude, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Server AI Online</RWAI_Online>
@@ -167,14 +164,10 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProviderSignedIn>Conectat ca {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>neconectat</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Care model ChatGPT răspunde. Lista provine din contul tău ChatGPT; primul este folosit până când alegi altul.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Implicit ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Implicit ({0}; {1} pentru amintiri)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Implicit ({0}; {1} pentru conversații)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Implicit ({0}; {1} pentru amintiri și conversații)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Implicit ({0}; {1} pentru amintiri, {2} pentru conversații)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Se încarcă modelele...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Model:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Ales pentru fiecare sarcină</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI alege modelul pentru fiecare sarcină: unul rapid pentru conversații, amintiri și traduceri, unul echilibrat pentru artă, cărți, legende, epitafuri și povești de viață, și cel mai puternic pentru originea fiecărui colonist. Planul tău determină ce modele ai la dispoziție; când unul nu este inclus, următorul model inferior va răspunde.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Conversații și memorii: {0} · Scriere: {1} · Origini: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Utilizează planul ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} solicitări, {1} jetoane în această sesiune</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Gestionează utilizarea</RWAI_ProviderManageUsage>

@@ -82,9 +82,6 @@
     <!-- Body of that notice, above the technical details. -->
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI could not remove every file of the copy of Claude Code it installed. Close any program that may be using it, then try again; the details below say what went wrong.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code reports that your plan's usage limit is reached. Requests resume when the window resets.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code model:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Which Claude model answers, by the aliases Claude Code accepts; which of them your plan allows is up to Anthropic. Until you pick one, Claude Code's own default model answers.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Code's default</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Using Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Server Online</RWAI_Online>
@@ -181,14 +178,14 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProviderSignedIn>Signed in as {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>not signed in</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT model:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Which ChatGPT model answers. The list comes from your ChatGPT account. Until you pick one, the first is used, and colonists' memories go to the faster model ChatGPT offers for that; a model you pick is used for everything.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Default ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Default ({0}; {1} for memories)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Default ({0}; {1} for conversations)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Default ({0}; {1} for memories and conversations)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Default ({0}; {1} for memories, {2} for conversations)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Loading your models...</RWAI_ProviderModelsLoading>
+    <!-- Settings row label on the ChatGPT and Claude Code settings: which AI model answers. -->
+    <RWAI_TaskModel>Model:</RWAI_TaskModel>
+    <!-- The value shown on that row: the mod picks the model itself for each kind of request. -->
+    <RWAI_TaskModelValue>Chosen for each task</RWAI_TaskModelValue>
+    <!-- The info popup for that row. -->
+    <RWAI_TaskModelInfo>RimWorldAI picks the model for each task: a quick one for conversations, memories and translations, a balanced one for art, books, legends, epitaphs and life stories, and the strongest one for each colonist's origin. Your plan decides which models you have; when one is not included, the next one down answers.</RWAI_TaskModelInfo>
+    <!-- A grey line under that row naming the models in use. {0} is the quick model's name, {1} the balanced one's, {2} the strongest one's (names such as "GPT-6 Luna" or "Haiku", left as they are). -->
+    <RWAI_TaskModels>Conversations and memories: {0} · Writing: {1} · Origins: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Using ChatGPT plan</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} requests, {1} tokens this session</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Manage usage</RWAI_ProviderManageUsage>

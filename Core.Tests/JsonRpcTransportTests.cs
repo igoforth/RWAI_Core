@@ -416,7 +416,7 @@ public class JsonRpcTransportTests
         Assert.NotNull(provider);
         Assert.Equal(("local", "local", "models/m.gguf", 3, 120L, 45L, "ok", false), (provider.Name, provider.Account, provider.Model, provider.Requests, provider.TokensIn, provider.TokensOut, provider.Limit, provider.NeedsLogin));
         Assert.Equal("local", transport.Server!.ProviderStatus!.Name);
-        Assert.Equal("gpt-6-luna", provider.PreferredModels!["consolidate"]);
+        Assert.Equal(new TierModelWire("fast", "gpt-6-luna", "GPT-6 Luna"), Assert.Single(provider.TierModels!));
         await Task.Delay(400);
         lock (seen) Assert.True(seen.Count >= 2, "the heartbeat republishes the status");
     }
@@ -455,8 +455,6 @@ public class JsonRpcTransportTests
         Assert.True((await transport.ProviderLogoutAsync(CancellationToken.None)).Revoked);
         var removed = await transport.ProviderUninstallAsync(CancellationToken.None);
         Assert.Equal((true, false, false, "no claude"), (removed.SignedOut, removed.Account.Installed, removed.Account.Managed, removed.Account.Detail));
-        var models = await transport.ProviderModelsAsync(CancellationToken.None);
-        Assert.Equal(["gpt-a", "gpt-b"], models.Models.Select(m => m.Slug));
         Assert.Equal("local", (await transport.ProviderStatusAsync(CancellationToken.None)).Name);
         Assert.Contains(server.Requests, r => r.Method == "provider_login_status" && r.Params!.Value.GetProperty("login_id").GetString() == "login-1");
     }

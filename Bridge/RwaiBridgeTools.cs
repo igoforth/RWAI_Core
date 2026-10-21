@@ -37,15 +37,14 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/runtime",
-        Description = "Drive the runtime: start, stop (pause on a hosted provider), restart, update, change_tier (mini, small, medium, large, custom) or change_provider (local, chatgpt, claude_cli, custom; with an optional model slug).",
+        Description = "Drive the runtime: start, stop (pause on a hosted provider), restart, update, change_tier (mini, small, medium, large, custom) or change_provider (local, chatgpt, claude_cli, custom; the server picks the model for each task).",
         ResultDescription = "The runtime report after the command.",
         Tags = ["rwai"])]
     public static async Task<object> Runtime(
         IRimBridgeContext ctx,
         [ToolParameter(Description = "start | stop | restart | update | change_tier | change_provider", Required = true)] string action,
         [ToolParameter(Description = "The tier for change_tier")] string? tier = null,
-        [ToolParameter(Description = "The provider for change_provider, by enum or wire name")] string? provider = null,
-        [ToolParameter(Description = "The model slug for change_provider; empty for the provider's default, absent keeps the provider's own pick")] string? model = null)
+        [ToolParameter(Description = "The provider for change_provider, by enum or wire name")] string? provider = null)
     {
         ArgumentNullException.ThrowIfNull(action);
         if (AICoreMod.Settings is not { } settings || AICoreMod.Runtime is not { } runtime || AICoreMod.Layout is not { } layout)
@@ -74,7 +73,7 @@ public sealed class RwaiBridgeTools
                     return null;
                 case "CHANGE_PROVIDER":
                     if (ParseProvider(provider) is not { } chosen) return $"unknown provider '{provider}'";
-                    commands.ChangeProvider(chosen, model);
+                    commands.ChangeProvider(chosen);
                     return null;
                 default:
                     return $"unknown action '{action}'";
@@ -422,7 +421,7 @@ public sealed class RwaiBridgeTools
             runtime is not null && settings is not null && runtime.IsInstalled(settings.ActiveModelSize),
             settings?.Provider.ToString() ?? "",
             settings is null ? "" : ModelProviders.WireName(settings.Provider),
-            settings?.ModelFor(settings.Provider) ?? "",
+            AICoreMod.Server?.Transport?.Provider?.TierModels?.ToDictionary(entry => entry.Tier, entry => entry.Model, StringComparer.Ordinal) ?? new Dictionary<string, string>(StringComparer.Ordinal),
             settings?.ActiveModelSize.ToString() ?? "",
             serverVersion,
             AICoreMod.Instance?.Content.ModMetaData.ModVersion ?? "",

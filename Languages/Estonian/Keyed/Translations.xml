@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code'i ei eemaldatud</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI ei suutnud eemaldada kõiki enda paigaldatud Claude Code'i koopia faile. Sulgege kõik programmid, mis võivad seda kasutada, ja proovige uuesti; allolevad üksikasjad ütlevad, mis läks valesti.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code teatab, et sinu paketikasutuse limiit on täis. Päringuid saab uuesti teha pärast akna taastumist.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code mudel:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Milline Claude'i mudel vastab, seda määravad Claude Code'i poolt aktsepteeritavad pseudonüümid; milliseid neist sinu pakett lubab, sõltub Anthropicit. Kuni sa pole mudelit valinud, vastab Claude Code'i enda vaikimisi mudel.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Code'i vaikeväärtus</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Code'i kasutamine</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
@@ -167,14 +164,10 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProviderSignedIn>Sisse logitud kasutajana {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>sisse logimata</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT mudel:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Milline ChatGPT mudel vastab. Nimekiri pärineb sinu ChatGPT kontolt; esimest kasutatakse seni, kuni valid mõne teise.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Vaikimisi ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Vaikimisi ({0}; {1} mälestuste jaoks)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Vaikimisi ({0}; vestluste jaoks {1})</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Vaikimisi ({0}; {1} mälestuste ja vestluste jaoks)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Vaikimisi ({0}; {1} mälestuste jaoks, {2} vestluste jaoks)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Mudelite laadimine...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Mudel:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Valitud iga ülesande jaoks</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI valib mudeli iga ülesande jaoks: kiire vestluste, mälestuste ja tõlgete jaoks, tasakaalustatud kunstiteoste, raamatute, legendide, epitaafide ja elulugude jaoks ning tugevim iga asuniku päritolu jaoks. Sinu pakett määrab, millised mudelid sul olemas on; kui ühte pole kaasatud, vastab järgmine nõrgem mudel.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Vestlused ja mälestused: {0} · Kirjutamine: {1} · Päritolud: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>ChatGPT paketi kasutamine</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} päringut, selle sessiooni jooksul {1} märki</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Halda kasutust</RWAI_ProviderManageUsage>

@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code nebyl odinstalován</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI nemohl odstranit všechny soubory kopie Claude Code, kterou nainstaloval. Zavřete všechny programy, které ji mohou používat, a zkuste to znovu; podrobnosti níže uvádějí, co se pokazilo.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code hlásí, že jste dosáhli limitu využití vašeho tarifu. Žádosti budou opět dostupné, jakmile se okno obnoví.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Model Claude Code:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Který model Claude odpovídá, podle aliasů, které Claude Code přijímá; to, který z nich váš plán umožňuje, závisí na společnosti Anthropic. Dokud si jeden nevyberete, odpovídá vlastní výchozí model Claude Code.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Výchozí nastavení Claude Code</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Použití Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>Server AI online</RWAI_Online>
@@ -167,14 +164,10 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProviderSignedIn>Přihlášen jako {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>nepřihlášen</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>Model ChatGPT:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Který model ChatGPT odpovídá. Seznam pochází z vašeho účtu ChatGPT; první se používá, dokud nevyberete jiný.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Výchozí ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Výchozí ({0}; {1} pro vzpomínky)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Výchozí ({0}; {1} pro rozhovory)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Výchozí ({0}; {1} pro vzpomínky a rozhovory)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Výchozí ({0}; {1} pro vzpomínky, {2} pro konverzace)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Načítání vašich modelů...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Model:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Vybráno pro každý úkol</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI vybírá model pro každý úkol: rychlý pro konverzace, vzpomínky a překlady, vyvážený pro umění, knihy, legendy, epitafy a životní příběhy a nejvýkonnější pro původ každého kolonisty. Váš plán určuje, které modely máte k dispozici; pokud některý není zahrnut, odpoví nejbližší nižší model.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Konverzace a vzpomínky: {0} · Psaní: {1} · Původ: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Použití plánu ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} požadavků, {1} žetonů za tuto relaci</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Spravovat použití</RWAI_ProviderManageUsage>

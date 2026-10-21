@@ -493,7 +493,7 @@ public class ProfileRowTests
         var unsplit = new PawnOrigin("Ana was born in a cave.");
         Assert.False(unsplit.HasParts);
         Assert.Null(unsplit.For(adulthood: false));
-        var clipped = new PawnOrigin(new string('o', 700), new string('a', 400), "  ").Clipped();
+        var clipped = new PawnOrigin(new string('o', ProfileLimits.MaxOrigin + 100), new string('a', ProfileLimits.MaxOriginPart + 50), "  ").Clipped();
         Assert.Equal(ProfileLimits.MaxOrigin, clipped.Text.Length);
         Assert.Equal(ProfileLimits.MaxOriginPart, clipped.Childhood!.Length);
         Assert.Null(clipped.Adulthood);

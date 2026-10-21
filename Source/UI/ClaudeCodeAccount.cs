@@ -162,9 +162,6 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     // The Claude Code server's live status, or null while the server up is not that one.
     public ProviderStatusWire? Live => server() is { IsConnected: true, Provider: { Name: WireName } status } ? status : null;
 
-    // The aliases the server offers for the picker, fetched from the Claude Code server when it is up.
-    public IReadOnlyList<ProviderModelWire>? Models { get; private set; }
-
     // What went wrong with the last request to the server, for the Details notice.
     public string Error { get; private set; } = "";
 
@@ -236,22 +233,6 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         }
         if (id is not null)
             _ = Task.Run(async () => await Attempt(s => s.ProviderLoginCancelAsync(id, Token())).ConfigureAwait(false), CancellationToken.None);
-    }
-
-    public void RefreshModels()
-    {
-        _ = Task.Run(async () =>
-        {
-            var models = await Attempt(s => s.ProviderModelsAsync(Token())).ConfigureAwait(false);
-            if (models is null) return;
-            lock (gate) Models = models.Models;
-        }, CancellationToken.None);
-    }
-
-    // The settings page is being left; the list is fetched again next time. A running setup keeps going.
-    public void Forget()
-    {
-        lock (gate) Models = null;
     }
 
     // The notice behind Show details: the limit's words when a limit stops requests, the failed step's otherwise.
@@ -407,7 +388,6 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             {
                 if (mine == attempt) Activity = Phase.Idle;
             }
-            RefreshModels();
             return;
         }
     }
@@ -418,7 +398,6 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         {
             if (mine != attempt) return;
             Activity = Phase.SigningIn;
-            Models = null;
         }
         var done = await Attempt(s => s.ProviderLogoutAsync(Token())).ConfigureAwait(false);
         lock (gate)
@@ -445,7 +424,6 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         {
             if (mine != attempt) return;
             Activity = Phase.Uninstalling;
-            Models = null;
         }
         var done = await Attempt(s => s.ProviderUninstallAsync(Token())).ConfigureAwait(false);
         if (done is not null) Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { [WireName] = done.Account });

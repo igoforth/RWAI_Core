@@ -8,7 +8,7 @@ namespace AICore;
 // Launches one AIServer python process, wires its JSON-RPC transport into the job client, and takes
 // the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint (a fresh pipe), the
 // provider and the server version the hello carries are asked for at each launch (funcs over the settings).
-public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion, Func<ProviderChoice>? chooseProvider = null) : IServerProcess
+public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion, Func<ModelProvider>? chooseProvider = null) : IServerProcess
 {
     private static readonly TimeSpan ShutdownGrace = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan OrphanTimeout = TimeSpan.FromSeconds(5);
@@ -28,7 +28,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     {
         ArgumentNullException.ThrowIfNull(onReady);
         var endpoint = chooseEndpoint();
-        var provider = chooseProvider?.Invoke() ?? ProviderChoice.LocalModel;
+        var provider = chooseProvider?.Invoke() ?? ModelProvider.Local;
         var (shellBin, shellArgs) = BuildLaunchCommand(size, endpoint.Listen, provider);
         LogTool.Debug($"Server launch: {shellBin} {shellArgs}");
 
@@ -273,7 +273,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     // shell that understands the format (sh on Unix, powershell on Windows). On Linux the shell is started
     // with setsid so the server and the llamafile it spawns form one process group that a single signal
     // reaches; setsid execs in place, so the Process we hold is the group leader.
-    internal static (string FileName, string Arguments) BuildLaunchCommand(ModelSize modelSize, RpcEndpoint endpoint, ProviderChoice? provider = null)
+    internal static (string FileName, string Arguments) BuildLaunchCommand(ModelSize modelSize, RpcEndpoint endpoint, ModelProvider provider = ModelProvider.Local)
     {
         ArgumentNullException.ThrowIfNull(endpoint);
 #if DEBUG
@@ -281,13 +281,11 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
 #else
         const string logLevel = "INFO";
 #endif
-        provider ??= ProviderChoice.LocalModel;
         // the tier chooses the local model file (CUSTOM: the largest under models/); a hosted provider loads none
-        var model = provider.Hosted ? ""
+        var model = ModelProviders.Hosted(provider) ? ""
             : RuntimeCatalog.ModelFileFor(modelSize) is { } file ? $" --modelsize {modelSize} --model {file}"
             : $" --modelsize {modelSize}";
-        var hosted = provider.Hosted ? $" --provider {ModelProviders.WireName(provider.Provider)}" : "";
-        if (provider.Hosted && !string.IsNullOrEmpty(provider.Model)) hosted += $" --provider-model {provider.Model}";
+        var hosted = ModelProviders.Hosted(provider) ? $" --provider {ModelProviders.WireName(provider)}" : "";
         var server = $"bin/python AIServer.pyz --loglevel {logLevel}{model}{hosted} --rpc {endpoint} --parent-pid {Environment.ProcessId}";
         if (OperatingSystem.IsWindows()) return ("powershell.exe", server);
         if (OperatingSystem.IsLinux() && File.Exists("/usr/bin/setsid")) return ("/usr/bin/setsid", "-w sh " + server);

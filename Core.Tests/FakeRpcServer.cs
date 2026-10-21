@@ -61,7 +61,7 @@ internal sealed class FakeRpcServer : IAsyncDisposable
     public static object ProviderStatus(bool ready) => new
     {
         name = "local", ready, account = "local", model = "models/m.gguf", requests = 3, tokens_in = 120L, tokens_out = 45L,
-        limit = "ok", limit_detail = "", last_error = "", needs_login = false, preferred_models = new Dictionary<string, string>(StringComparer.Ordinal) { ["consolidate"] = "gpt-6-luna" },
+        limit = "ok", limit_detail = "", last_error = "", needs_login = false, tier_models = new[] { new { tier = "fast", model = "gpt-6-luna", name = "GPT-6 Luna" } },
     };
 
     // The hosted providers' records on disk the way hello reports them: a signed-in ChatGPT account and no server set up.
@@ -83,7 +83,6 @@ internal sealed class FakeRpcServer : IAsyncDisposable
         "provider_login_cancel" => "{}",
         "provider_logout" => Json(new { revoked = true }),
         "provider_uninstall" => Json(new { signed_out = true, account = new { name = "claude_cli", signed_in = false, account = "", model = "", expires_at = "", installed = false, version = "", method = "", sandboxed = false, detail = "no claude", managed = false } }),
-        "provider_models" => Json(new { models = new[] { new { slug = "gpt-a", display_name = "A" }, new { slug = "gpt-b", display_name = "B" } } }),
         "provider_config" => Json(new { url = "http://127.0.0.1:50062", model = "qwen-local", has_key = true, shape = "json_schema", grammar = true }),
         "provider_check" => Json(new
         {

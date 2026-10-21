@@ -106,8 +106,6 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
             ErrorNotice.Show("RWAI_SignInFailedTitle".Translate(), "RWAI_SignInFailedReason".Translate(), account.Error);
     }
 
-    public IReadOnlyList<ProviderModelWire>? Models { get; private set; }
-
     // The ChatGPT server's live status (usage, limit, model), or null while the server up is not that one.
     public ProviderStatusWire? Live => transport() is { IsConnected: true, Provider: { Name: WireName } status } ? status : null;
 
@@ -180,7 +178,6 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
     // Sign out on the ChatGPT server that is up; the account is forgotten here as soon as the server confirms.
     public void SignOut()
     {
-        lock (gate) Models = null;
         _ = Task.Run(async () =>
         {
             if (await Attempt(t => t.ProviderLogoutAsync(Token())).ConfigureAwait(false) is null) return;
@@ -191,22 +188,6 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
                 Limit = "ok";
             }
         }, CancellationToken.None);
-    }
-
-    public void RefreshModels()
-    {
-        _ = Task.Run(async () =>
-        {
-            var models = await Attempt(t => t.ProviderModelsAsync(Token())).ConfigureAwait(false);
-            if (models is null) return;
-            lock (gate) Models = models.Models;
-        }, CancellationToken.None);
-    }
-
-    // The settings page is being left; a sign-in that is still waiting keeps polling, nothing else to drop.
-    public void Forget()
-    {
-        lock (gate) Models = null;
     }
 
     private async Task SignInAsync(int mine)
@@ -254,8 +235,6 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
                     case "pending":
                         continue;
                     case "done":
-                        Finish(Phase.Idle, "");
-                        break;
                     case "cancelled":
                         Finish(Phase.Idle, "");
                         return;
@@ -265,8 +244,6 @@ public sealed class ChatGptAccount(Func<JsonRpcTransport?> transport)
                         return;
                 }
             }
-            RefreshModels();
-            return;
         }
     }
 

@@ -67,19 +67,16 @@ public class ServerProcessTests
     }
 
     [Fact]
-    public void BuildLaunchCommand_names_a_hosted_provider_and_its_model_instead_of_a_model_file()
+    public void BuildLaunchCommand_names_a_hosted_provider_instead_of_a_model_file()
     {
         var endpoint = new RpcEndpoint.Tcp("127.0.0.1", 50053);
-        var (_, hosted) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, new ProviderChoice(ModelProvider.ChatGpt, "gpt-6.1-sol"));
-        Assert.Contains("--provider chatgpt --provider-model gpt-6.1-sol", hosted, StringComparison.Ordinal);
-        // a hosted provider loads no model file, so the tier stays off its command line
+        var (_, hosted) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, ModelProvider.ChatGpt);
+        // the server picks the model for each task; a hosted provider loads no model file, so the tier stays off too
+        Assert.Contains("--provider chatgpt --rpc", hosted, StringComparison.Ordinal);
         Assert.DoesNotContain("--modelsize", hosted, StringComparison.Ordinal);
-        Assert.DoesNotContain("--model ", hosted, StringComparison.Ordinal);
+        Assert.DoesNotContain("--model", hosted, StringComparison.Ordinal);
 
-        var (_, noModel) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, new ProviderChoice(ModelProvider.ChatGpt, null));
-        Assert.Contains("--provider chatgpt --rpc", noModel, StringComparison.Ordinal);
-
-        var (_, local) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, ProviderChoice.LocalModel);
+        var (_, local) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint, ModelProvider.Local);
         var (_, unnamed) = ServerProcess.BuildLaunchCommand(ModelSize.SMALL, endpoint);
         Assert.Equal(unnamed, local);
         Assert.DoesNotContain("--provider", local, StringComparison.Ordinal);
@@ -94,15 +91,14 @@ public class ServerProcessTests
         Assert.Equal("claude_cli", ModelProviders.WireName(ModelProvider.ClaudeCode));
         Assert.Equal("custom", ModelProviders.WireName(ModelProvider.CustomServer));
         Assert.Equal([ModelProvider.Local, ModelProvider.ChatGpt, ModelProvider.ClaudeCode, ModelProvider.CustomServer], ModelProviders.Offered);
-        var (_, custom) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.CustomServer, "qwen-local"));
-        Assert.Contains("--provider custom --provider-model qwen-local", custom, StringComparison.Ordinal);
-        // Claude Code is a program on the player's machine: no model file, the alias travels as the provider model
-        var (_, claude) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.ClaudeCode, "sonnet"));
-        Assert.Contains("--provider claude_cli --provider-model sonnet", claude, StringComparison.Ordinal);
-        Assert.DoesNotContain("--model ", claude, StringComparison.Ordinal);
-        var (_, claudeDefault) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), new ProviderChoice(ModelProvider.ClaudeCode, null));
-        Assert.Contains("--provider claude_cli --rpc", claudeDefault, StringComparison.Ordinal);
-        Assert.True(new ProviderChoice(ModelProvider.ChatGpt, null).Hosted);
-        Assert.False(ProviderChoice.LocalModel.Hosted);
+        // a server the player runs keeps its model in its own record on the server's side
+        var (_, custom) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), ModelProvider.CustomServer);
+        Assert.Contains("--provider custom --rpc", custom, StringComparison.Ordinal);
+        // Claude Code is a program on the player's machine: no model file
+        var (_, claude) = ServerProcess.BuildLaunchCommand(ModelSize.MINI, new RpcEndpoint.Tcp("127.0.0.1", 1), ModelProvider.ClaudeCode);
+        Assert.Contains("--provider claude_cli --rpc", claude, StringComparison.Ordinal);
+        Assert.DoesNotContain("--model", claude, StringComparison.Ordinal);
+        Assert.True(ModelProviders.Hosted(ModelProvider.ChatGpt));
+        Assert.False(ModelProviders.Hosted(ModelProvider.Local));
     }
 }

@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>A Claude Code nem lett eltávolítva</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>A RimWorldAI nem tudta eltávolítani az általa telepített Claude Code-példány összes fájlját. Zárjon be minden programot, amely használhatja, majd próbálja újra; a lenti részletek megmondják, mi romlott el.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>A Claude Code jelentése szerint elérted a csomagod felhasználási korlátját. A kérések a korlátozási időszak lejárta után folytatódnak.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code modell:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Az, hogy melyik Claude modell válaszol, a Claude Code által elfogadott álnevektől függ; az pedig, hogy ezek közül melyiket engedélyezi a csomagod, az Anthropic döntése. Amíg nem választasz egyet, a Claude Code saját alapértelmezett modellje válaszol.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Code alapértelmezettje</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Code használatával</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI szerver online</RWAI_Online>
@@ -167,14 +164,10 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProviderSignedIn>Bejelentkezve mint: {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>nincs bejelentkezve</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT modell:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Melyik ChatGPT modell válaszoljon. A lista a ChatGPT fiókodból származik; az első kerül felhasználásra, amíg nem választasz egy másikat.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Alapértelmezett ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Alapértelmezett ({0}; {1} az emlékekhez)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Alapértelmezett ({0}; {1} a beszélgetésekhez)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Alapértelmezett ({0}; {1} az emlékekhez és beszélgetésekhez)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Alapértelmezett ({0}; {1} az emlékekhez, {2} a beszélgetésekhez)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Modellek betöltése...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Modell:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Minden feladathoz külön kiválasztva</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>A RimWorldAI választja ki a modellt minden feladathoz: egy gyorsat a beszélgetésekhez, emlékekhez és fordításokhoz, egy kiegyensúlyozottat a műalkotásokhoz, könyvekhez, legendákhoz, sírfeliratokhoz és élettörténetekhez, valamint a legerősebbet az egyes telepesek eredetéhez. A csomagod határozza meg, hogy melyik modellekhez van hozzáférésed; ha az egyik nem része a csomagnak, a sorban utána következő válaszol.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Beszélgetések és emlékek: {0} · Írás: {1} · Eredetek: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>ChatGPT csomag használatával</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} kérés, {1} zseton ebben a munkamenetben</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Használat kezelése</RWAI_ProviderManageUsage>

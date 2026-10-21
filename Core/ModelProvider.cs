@@ -11,17 +11,12 @@ public enum ModelProvider
     CustomServer,
 }
 
-// What the server is launched for: the provider and, for a hosted one, the model slug the player picked
-// (null leaves the choice to the server).
-public sealed record ProviderChoice(ModelProvider Provider, string? Model)
-{
-    public static ProviderChoice LocalModel { get; } = new(ModelProvider.Local, null);
-
-    public bool Hosted => Provider != ModelProvider.Local;
-}
-
 public static class ModelProviders
 {
+    // A hosted provider answers from a plan or a server of the player's: no model file, and on ChatGPT and Claude
+    // Code the server picks the model for each task.
+    public static bool Hosted(ModelProvider provider) => provider != ModelProvider.Local;
+
     // The names the server's --provider option accepts.
     public static string WireName(ModelProvider provider) => provider switch
     {

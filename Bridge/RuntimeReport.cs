@@ -10,7 +10,8 @@ public sealed record RuntimeReport(
     bool Installed,
     string Provider,
     string ProviderWireName,
-    string ProviderModel,
+    // the model each tier of jobs runs on (fast, balanced, strong), as the running server reports it
+    IReadOnlyDictionary<string, string> TierModels,
     string Tier,
     string ServerVersion,
     string ModVersion,
@@ -26,7 +27,7 @@ public sealed record RuntimeReport(
         ["installed"] = Installed,
         ["provider"] = Provider,
         ["providerWireName"] = ProviderWireName,
-        ["providerModel"] = ProviderModel.Length == 0 ? null : ProviderModel,
+        ["tierModels"] = TierModels,
         ["tier"] = Tier,
         ["serverVersion"] = ServerVersion,
         ["modVersion"] = ModVersion,

@@ -142,8 +142,7 @@ public class ClaudeCodeAccountTests
         account.Pump(RuntimeState.Starting);
         Settle(account);
 
-        Assert.Equal(["install:False", "install_status", "install_status", "account", "login", "login_status:login-1", "login_status:login-1", "account"], server.Calls.Take(8));
-        Assert.True(SpinWait.SpinUntil(() => server.Calls.Contains("models", StringComparer.Ordinal), 5000), "the alias list is fetched once signed in");
+        Assert.Equal(["install:False", "install_status", "install_status", "account", "login", "login_status:login-1", "login_status:login-1", "account"], server.Calls);
         Assert.Contains((ClaudeCodeAccount.Phase.Installing, 42), server.SeenWhilePolling);
         Assert.Equal([FakeClaudeServer.Page], opened);
         Assert.Equal(ClaudeCodeAccount.Phase.Idle, account.Activity);
@@ -249,7 +248,6 @@ public class ClaudeCodeAccountTests
         Assert.False(account.Managed);
         Assert.False(account.SignedIn);
         Assert.Equal(ClaudeCodeAccount.SetupStep.Install, ClaudeCodeAccount.NextStep(account.Current));
-        Assert.Null(account.Models);
     }
 
     [Fact]
@@ -322,9 +320,6 @@ internal sealed class FakeClaudeServer : IProviderServer
     public Task<EmptyResult> ProviderLoginCancelAsync(string loginId, CancellationToken token) => Task.FromResult(Record($"login_cancel:{loginId}", new EmptyResult()));
 
     public Task<ProviderLogoutResult> ProviderLogoutAsync(CancellationToken token) => Task.FromResult(Record("logout", new ProviderLogoutResult(true)));
-
-    public Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token) =>
-        Task.FromResult(Record("models", new ProviderModelsResult([new ProviderModelWire("fable", "Fable")])));
 
     public Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token) =>
         Task.FromResult(Record($"install:{update}", new ProviderInstallStatusResult("resolving", 0, 0, 0, "", "")));

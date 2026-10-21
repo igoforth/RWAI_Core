@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code kaldırılmadı</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI, yüklediği Claude Code kopyasının tüm dosyalarını kaldıramadı. Onu kullanıyor olabilecek tüm programları kapatıp yeniden deneyin; aşağıdaki ayrıntılar neyin ters gittiğini söyler.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code, planınızın kullanım sınırına ulaşıldığını bildiriyor. İstekler, süre sıfırlandığında yeniden başlayacak.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code modeli:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Claude Code'un kabul ettiği takma adlara göre yanıtı hangi Claude modelinin vereceği belirlenir; planınızın bunlardan hangilerine izin verdiği Anthropic'e bağlıdır. Siz bir tane seçene kadar Claude Code'un kendi varsayılan modeli yanıt verir.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Code varsayılanı</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Code Kullanarak</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online>
@@ -167,14 +164,10 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProviderSignedIn>{0} olarak giriş yapıldı</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>oturum açılmadı</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT modeli:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Cevapları hangi ChatGPT modelinin vereceği. Bu liste ChatGPT hesabınızdan alınır; siz başka bir tane seçene kadar ilki kullanılır.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Varsayılan ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Varsayılan ({0}; anılar için {1})</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Varsayılan ({0}; konuşmalar için {1})</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Varsayılan ({0}; anılar ve konuşmalar için {1})</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Varsayılan ({0}; anılar için {1}, konuşmalar için {2})</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Modelleriniz yükleniyor...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Model:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Her bir görev için seçilen</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI her görev için bir model seçer: Konuşmalar, anılar ve çeviriler için hızlı bir model; sanat, kitaplar, efsaneler, mezar yazıları ve hayat hikayeleri için dengeli bir model ve her bir koloninin kökeni için en güçlü model. Planınız hangi modellere sahip olacağınızı belirler; bir model dahil edilmediğinde bir sonraki model yanıt verir.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Sohbetler ve anılar: {0} · Yazım: {1} · Kökenler: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>ChatGPT planı kullanılıyor</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>Bu oturumda {0} istek, {1} simge</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Kullanımı yönet</RWAI_ProviderManageUsage>

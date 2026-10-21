@@ -18,8 +18,8 @@ public static class ProfileLimits
     // the server's word rule (profiles.py MAX_WORD_CHARS), room for a long word in German or Finnish
     public const int MaxPersonaWord = 24;
     public const int MaxPersonaPhrase = 60;
-    public const int MaxOrigin = 600;
-    public const int MaxOriginPart = 350;
+    public const int MaxOrigin = 750;
+    public const int MaxOriginPart = 420;
     public const int MaxSagaEntry = 240;
     public const int MaxNotes = 4000;
 }

@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code не видалено</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI не зміг видалити всі файли встановленої ним копії Claude Code. Закрийте всі програми, які можуть її використовувати, і спробуйте ще раз; подробиці нижче пояснюють, що пішло не так.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code повідомляє, що ліміт використання вашого тарифного плану вичерпано. Запити відновляться після скидання часового вікна.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Модель Claude Code:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Яка саме модель Claude відповідає, визначається псевдонімами, які приймає Claude Code; а те, які з них дозволені вашим тарифним планом, залежить від Anthropic. Доки ви не оберете модель, відповідатиме власна модель Claude Code за замовчуванням.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>За замовчуванням Claude Code</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Використання Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Код Клода, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI сервер онлайн</RWAI_Online>
@@ -167,14 +164,10 @@
     <RWAI_ProviderSignedIn>Вхід виконано як {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>не увійшли в систему</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>Модель ChatGPT:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Яка модель ChatGPT відповідає. Список береться з вашого облікового запису ChatGPT; перша використовується, доки ви не виберете іншу.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>За замовчуванням ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>За замовчуванням ({0}; {1} для спогадів)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>За замовчуванням ({0}; {1} для розмов)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>За замовчуванням ({0}; {1} для спогадів і розмов)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Типово ({0}; {1} для спогадів, {2} для розмов)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Завантаження ваших моделей...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Модель:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Обрано для кожного завдання</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI обирає модель для кожного завдання: швидку — для розмов, спогадів та перекладів, збалансовану — для мистецтва, книг, легенд, епітафій та історій життя, і найпотужнішу — для походження кожного поселенця. Ваш тарифний план визначає, які моделі вам доступні; якщо якась із них не включена, відповість наступна за рівнем.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Розмови та спогади: {0} · Написання: {1} · Походження: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Використовує план ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} запитів, {1} токенів за цей сеанс</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Керування використанням</RWAI_ProviderManageUsage>

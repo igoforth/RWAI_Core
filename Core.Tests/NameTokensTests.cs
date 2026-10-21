@@ -185,8 +185,8 @@ public class NameTokensTests
     [Fact]
     public void A_rendered_part_far_over_its_cap_is_cut_at_its_last_sentence()
     {
-        var text = new string('a', 300) + ". " + new string('b', 400) + ".";
-        Assert.Equal(new string('a', 300) + ".", ProfileText.Fit(text, ProfileLimits.MaxOrigin));
+        var text = new string('a', ProfileLimits.MaxOrigin / 2 + 25) + ". " + new string('b', ProfileLimits.MaxOrigin) + ".";
+        Assert.Equal(new string('a', ProfileLimits.MaxOrigin / 2 + 25) + ".", ProfileText.Fit(text, ProfileLimits.MaxOrigin));
         Assert.Equal("short.", ProfileText.Fit("short.", ProfileLimits.MaxOrigin));
     }
 

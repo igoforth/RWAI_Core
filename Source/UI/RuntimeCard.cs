@@ -159,8 +159,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     public override void Closed()
     {
         files = null;
-        account.Forget();
-        claude.Forget();
         setup.Forget();
         keyMask = "";
     }
@@ -187,7 +185,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         commands.ChangeProvider(provider);
     }
 
-    // The ChatGPT provider's settings: the model picker, and the usage and limit lines while the ChatGPT server is
+    // The ChatGPT provider's settings: the models it uses, and the usage and limit lines while the ChatGPT server is
     // up. Signing in and out, the limit's action and the usage page are the accounts strip's; while the account is
     // not signed in the block only says so.
     private void DrawChatGpt(Listing_Standard listing)
@@ -203,14 +201,13 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             return;
         }
         if (account.Live is not { } live) return;
-        DrawModelPicker(listing, ModelProvider.ChatGpt, "RWAI_ProviderModel".Translate(), "RWAI_ProviderModelInfo".Translate(),
-            DefaultModelLabel(live, account.Models), account.Models, account.RefreshModels);
+        TaskModelLines(listing, live);
         UsageLines(listing, "RWAI_ProviderUsingPlan".Translate(), live);
     }
 
     // Claude Code's settings: which copy answers, and for the copy installed here its update and sign-out (Claude
-    // Code's own claude auth logout; the player's own install is signed out in Claude Code itself), then the model
-    // alias picker and the usage line while the Claude Code server is up. Installing and signing in are the accounts
+    // Code's own claude auth logout; the player's own install is signed out in Claude Code itself), then the models
+    // it uses and the usage line while the Claude Code server is up. Installing and signing in are the accounts
     // strip's; while the program is not ready the block only says so.
     private void DrawClaude(Listing_Standard listing)
     {
@@ -240,14 +237,32 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             return;
         }
         if (claude.Live is not { } live) return;
-        var models = claude.Models;
-        string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
-        var picked = settings.ModelFor(ModelProvider.ClaudeCode);
-        var shown = picked.Length > 0 ? Name(picked)
-            : live.Model.Length > 0 ? "RWAI_ProviderModelDefault".Translate(Name(live.Model)).ToString()
-            : "RWAI_ProviderModelCliDefault".Translate().ToString();
-        DrawModelPicker(listing, ModelProvider.ClaudeCode, "RWAI_ProviderModelClaude".Translate(), "RWAI_ProviderModelClaudeInfo".Translate(), shown, models, claude.RefreshModels);
+        TaskModelLines(listing, live);
         UsageLines(listing, "RWAI_ProviderUsingClaude".Translate(), live);
+    }
+
+    // The model row of a plan provider: the server picks the model for each task, and the grey line under it names
+    // the three it uses, once the server has reported them.
+    private static void TaskModelLines(Listing_Standard listing, ProviderStatusWire live)
+    {
+        var label = "RWAI_TaskModel".Translate();
+        var value = FieldRow(listing, label, "RWAI_TaskModelInfo".Translate());
+        var anchor = Text.Anchor;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(value, "RWAI_TaskModelValue".Translate());
+        Text.Anchor = anchor;
+        if (TaskModelNames(live) is not { } names) return;
+        GUI.color = ColoredText.SubtleGrayColor;
+        _ = listing.Label("RWAI_TaskModels".Translate(names.Fast, names.Balanced, names.Strong));
+        GUI.color = Color.white;
+    }
+
+    // The names of the fast, balanced and strong tiers' models, or null until the server has named all three.
+    internal static (string Fast, string Balanced, string Strong)? TaskModelNames(ProviderStatusWire status)
+    {
+        ArgumentNullException.ThrowIfNull(status);
+        string? Of(string tier) => status.TierModels?.FirstOrDefault(entry => string.Equals(entry.Tier, tier, StringComparison.Ordinal))?.Name;
+        return Of("fast") is { } fast && Of("balanced") is { } balanced && Of("strong") is { } strong ? (fast, balanced, strong) : null;
     }
 
     private static void UsageLines(Listing_Standard listing, string plan, ProviderStatusWire live)
@@ -261,21 +276,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             _ = listing.Label("RWAI_ProviderLimitDetail".Translate(live.LimitDetail));
             GUI.color = Color.white;
         }
-    }
-
-    // The picker row for a hosted provider's model: the list is fetched on the first click when it is not known yet.
-    private void DrawModelPicker(Listing_Standard listing, ModelProvider provider, string label, string info, string shown, IReadOnlyList<ProviderModelWire>? models, Action refresh)
-    {
-        if (!PickerRow(listing, label, shown, info)) return;
-        if (models is null || models.Count == 0)
-        {
-            refresh();
-            return;
-        }
-        var options = models
-            .Select(model => new FloatMenuOption(model.DisplayName, () => commands.ChangeProvider(provider, model.Slug)))
-            .ToList();
-        Find.WindowStack.Add(new FloatMenu(options));
     }
 
     // A server the player runs: the address, the key, the model, and Check, which saves the three through the
@@ -350,8 +350,9 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             var technical = status.LimitDetail;
             Buttons(listing, [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ErrorNotice.Show("RWAI_CheckFailedTitle".Translate(), "RWAI_CheckFailedReason".Translate(), technical))]);
         }
-        if (setup.Checked is { Ready: true } && (settings.Provider != ModelProvider.CustomServer || !string.Equals(settings.ModelFor(ModelProvider.CustomServer), setup.Model, StringComparison.Ordinal)))
-            commands.ChangeProvider(ModelProvider.CustomServer, setup.Model);
+        // a server that answered is the one used; its address, key and model live in the server's own record
+        if (setup.Checked is { Ready: true } && settings.Provider != ModelProvider.CustomServer)
+            commands.ChangeProvider(ModelProvider.CustomServer);
     }
 
     // The key field shows one mark per character; what the player adds or removes applies to the key itself.
@@ -368,27 +369,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         keyMask = new string('*', key.Length);
     }
 
-    // What the picker shows: the picked model's name, or the default with the job that goes elsewhere named, in plain
-    // words. A pick the account's list does not hold is one the server set aside for its default.
-    private string DefaultModelLabel(ProviderStatusWire status, IReadOnlyList<ProviderModelWire>? models)
-    {
-        string Name(string slug) => models?.FirstOrDefault(m => string.Equals(m.Slug, slug, StringComparison.Ordinal))?.DisplayName ?? slug;
-        var picked = settings.ModelFor(ModelProvider.ChatGpt);
-        if (picked.Length > 0 && (models is null || models.Any(m => string.Equals(m.Slug, picked, StringComparison.Ordinal)))) return Name(picked);
-        if (status.Model.Length == 0) return "RWAI_ProviderModelsLoading".Translate();
-        string? Elsewhere(string job) => status.PreferredModels is { } preferred && preferred.TryGetValue(job, out var model) && !string.Equals(model, status.Model, StringComparison.Ordinal) ? model : null;
-        var memories = Elsewhere("consolidate");
-        var conversations = Elsewhere("converse");
-        if (memories is not null && conversations is not null)
-        {
-            return string.Equals(memories, conversations, StringComparison.Ordinal)
-                ? "RWAI_ProviderModelDefaultMemoriesConversations".Translate(Name(status.Model), Name(memories))
-                : "RWAI_ProviderModelDefaultSplit".Translate(Name(status.Model), Name(memories), Name(conversations));
-        }
-        if (memories is not null) return "RWAI_ProviderModelDefaultMemories".Translate(Name(status.Model), Name(memories));
-        if (conversations is not null) return "RWAI_ProviderModelDefaultConversations".Translate(Name(status.Model), Name(conversations));
-        return "RWAI_ProviderModelDefault".Translate(Name(status.Model));
-    }
 
     // A row of buttons sized to their labels, packed to the left of the listing by drawing the row mirrored:
     // the layout packs from the right, so the row rect is as wide as the buttons need.

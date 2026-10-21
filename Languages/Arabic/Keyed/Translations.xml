@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>لم يتم إلغاء تثبيت Claude Code</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>تعذّر على RimWorldAI إزالة جميع ملفات نسخة Claude Code التي ثبّتها. أغلق أي برنامج قد يستخدمها ثم حاول مرة أخرى؛ توضح التفاصيل أدناه ما الذي حدث.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>يفيد Claude Code بأنه تم الوصول إلى حد الاستخدام لخطتك. تستأنف الطلبات عند إعادة ضبط النافذة.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>نموذج Claude Code:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>أي نموذج Claude يجيب، يتحدد وفقًا للألقاب المستعارة التي يقبلها Claude Code؛ وأي منها يسمح به اشتراكك أمر يعود لشركة Anthropic. إلى أن تختار نموذجًا، يجيب النموذج الافتراضي الخاص بـ Claude Code.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>الافتراضي لـ Claude Code</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>باستخدام Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>كود كلود، {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>الخادم الذكي على الإنترنت</RWAI_Online>
@@ -167,14 +164,10 @@
     <RWAI_ProviderSignedIn>تم تسجيل الدخول باسم {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>لم يتم تسجيل الدخول</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT، {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>نموذج ChatGPT:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>أي نموذج لـ ChatGPT يجيب. تظهر القائمة من حساب ChatGPT الخاص بك؛ ويُستخدم النموذج الأول حتى تختار نموذجًا آخر.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>الافتراضي ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>الافتراضي ({0}؛ {1} للذكريات)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>الافتراضي ({0}؛ {1} للمحادثات)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>الافتراضي ({0}؛ {1} للذكريات والمحادثات)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>الافتراضي ({0}؛ {1} للذكريات، {2} للمحادثات)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>جاري تحميل نماذجك...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>النموذج:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>مُحدد لكل مهمة</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>يختار RimWorldAI النموذج المناسب لكل مهمة: نموذجًا سريعًا للمحادثات والذكريات والترجمات، ونموذجًا متوازنًا للفنون والكتب والأساطير والشواهد وسير الحياة، وأقوى نموذج لأصل كل مستوطن. تُحدد خطتك النماذج المتاحة لك؛ وعندما لا يكون أحدها مشمولاً، يتولى النموذج التالي الأدنى الإجابة.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>المحادثات والذكريات: {0} · الكتابة: {1} · الأصول: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>باستخدام خطة ChatGPT</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} من الطلبات، {1} من الرموز في هذه الجلسة</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>إدارة الاستخدام</RWAI_ProviderManageUsage>

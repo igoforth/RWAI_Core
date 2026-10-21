@@ -182,6 +182,9 @@ public class PythonConcurrencyInteropTests
             }
             await both.Task.WaitAsync(TimeSpan.FromSeconds(30));
             Assert.Contains(descriptions, d => d.Contains("Peak 2.", StringComparison.Ordinal));
+            // the server picks the model per task and reports the table the card shows
+            var tiers = (await transport.ProviderStatusAsync(CancellationToken.None)).TierModels!;
+            Assert.Equal(["fast:haiku", "balanced:sonnet", "strong:opus"], tiers.Select(t => $"{t.Tier}:{t.Model}"));
 
             // the copy RimWorldAI installed is uninstalled: the record and the live status both say none is left
             Assert.True((await transport.ProviderAccountAsync("claude_cli", CancellationToken.None)).Managed);

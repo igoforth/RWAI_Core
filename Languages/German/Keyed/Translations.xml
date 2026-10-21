@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code wurde nicht deinstalliert</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI konnte nicht alle Dateien der von ihm installierten Kopie von Claude Code entfernen. Schließen Sie jedes Programm, das sie verwenden könnte, und versuchen Sie es erneut; die Details unten sagen, was schiefging.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code meldet, dass das Nutzungslimit Ihres Tarifs erreicht ist. Anfragen werden fortgesetzt, sobald das Zeitfenster zurückgesetzt wird.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code Modell:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Welches Claude-Modell antwortet, bestimmt sich nach den Aliasen, die Claude Code akzeptiert; welche davon Ihr Tarif zulässt, liegt bei Anthropic. Bis Sie eines auswählen, antwortet das eigene Standardmodell von Claude Code.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Codes Standard</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Code verwenden</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>KI-Server Online</RWAI_Online>
@@ -167,14 +164,10 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_ProviderSignedIn>Angemeldet als {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>Nicht angemeldet</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT-Modell:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Welches ChatGPT-Modell antwortet. Die Liste stammt aus Ihrem ChatGPT-Konto; das erste wird verwendet, bis Sie ein anderes auswählen.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} für Erinnerungen)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Standard ({0}; {1} für Gespräche)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Standard ({0}; {1} für Erinnerungen und Unterhaltungen)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Standard ({0}; {1} für Erinnerungen, {2} für Gespräche)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Deine Modelle werden geladen...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Modell:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Für jede Aufgabe gewählt</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI wählt das Modell für jede Aufgabe aus: ein schnelles für Gespräche, Erinnerungen und Übersetzungen, ein ausgewogenes für Kunst, Bücher, Legenden, Epitaphe und Lebensgeschichten und das stärkste für die Herkunft jedes Kolonisten. Dein Tarife entscheidet, welche Modelle dir zur Verfügung stehen; wenn eines nicht enthalten ist, antwortet das nächstschwächere.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Unterhaltungen und Erinnerungen: {0} · Schreiben: {1} · Ursprünge: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Nutzt ChatGPT-Abo</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} Anfragen, {1} Token in dieser Sitzung</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Nutzung verwalten</RWAI_ProviderManageUsage>

@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Codea ei poistettu</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI ei voinut poistaa kaikkia asentamansa Claude Code -kopion tiedostoja. Sulje kaikki ohjelmat, jotka saattavat käyttää sitä, ja yritä uudelleen; alla olevat tiedot kertovat, mikä meni vikaan.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code ilmoittaa, että tilauksesi käyttöraja on saavutettu. Pyyntöjen suorittamista jatketaan, kun nollausajanjakso päättyy.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code -malli:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Mikä Claude-malli vastaa niistä aliaksista, jotka Claude Code hyväksyy; Anthropic päättää, minkä niistä tilauksesi sallii. Siihen asti, kunnes valitset yhden, Claude Coden oma oletusmalli vastaa.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Coden oletus</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Claude Coden käyttäminen</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI-palvelin verkossa</RWAI_Online>
@@ -167,14 +164,10 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProviderSignedIn>Kirjautuneena käyttäjänä {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>ei kirjautuneena</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT-malli:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Mikä ChatGPT-malli vastaa. Lista tulee ChatGPT-tililtäsi; ensimmäistä käytetään, kunnes valitset toisen.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Oletus ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Oletus ({0}; {1} muistoille)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Oletus ({0}; {1} keskusteluille)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Oletus ({0}; {1} muistoille ja keskusteluille)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Oletus ({0}; {1} muistoille, {2} keskusteluille)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Ladataan malleja...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Malli:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Valitaan jokaiselle tehtävälle</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI valitsee mallin kullekin tehtävälle: nopean keskusteluihin, muistoihin ja käännöksiin, tasapainotetun taiteeseen, kirjoihin, legendoihin, hautakirjoituksiin ja elämäntarinoihin, sekä vahvimman kunkin siirtolaisen taustatarinaan. Tilaustasosi määrittää saatavilla olevat mallit; jos jotakin mallia ei ole mukana, seuraavaksi vahvin malli vastaa.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Keskustelut ja muistot: {0} · Kirjoitus: {1} · Taustat: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Käyttää ChatGPT-tilausta</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} pyyntöä, {1} rahaketta tässä istunnossa</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Hallitse käyttöä</RWAI_ProviderManageUsage>

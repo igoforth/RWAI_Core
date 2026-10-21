@@ -361,9 +361,6 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     public Task<ProviderLogoutResult> ProviderLogoutAsync(CancellationToken token) =>
         Live().InvokeAsync("provider_logout", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderLogoutResult, token);
 
-    public Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token) =>
-        Live().InvokeAsync("provider_models", (EmptyResult?)null, RpcJsonContext.Default.EmptyResult, RpcJsonContext.Default.ProviderModelsResult, token);
-
     // A provider that is a program on the player's machine (Claude Code): install it for them, or update it, and
     // poll the install.
     public Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token) =>
@@ -456,8 +453,6 @@ public interface IProviderServer
     Task<EmptyResult> ProviderLoginCancelAsync(string loginId, CancellationToken token);
 
     Task<ProviderLogoutResult> ProviderLogoutAsync(CancellationToken token);
-
-    Task<ProviderModelsResult> ProviderModelsAsync(CancellationToken token);
 
     Task<ProviderInstallStatusResult> ProviderInstallAsync(bool update, CancellationToken token);
 

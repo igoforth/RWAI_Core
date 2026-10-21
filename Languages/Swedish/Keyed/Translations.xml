@@ -71,9 +71,6 @@
     <RWAI_ClaudeUninstallFailedTitle>Claude Code avinstallerades inte</RWAI_ClaudeUninstallFailedTitle>
     <RWAI_ClaudeUninstallFailedReason>RimWorldAI kunde inte ta bort alla filer i kopian av Claude Code som det installerade. Stäng alla program som kan använda den och försök igen; detaljerna nedan berättar vad som gick fel.</RWAI_ClaudeUninstallFailedReason>
     <RWAI_ClaudeLimitReason>Claude Code rapporterar att din plans användningsgräns har uppnåtts. Begäranden återupptas när fönstret återställs.</RWAI_ClaudeLimitReason>
-    <RWAI_ProviderModelClaude>Claude Code-modell:</RWAI_ProviderModelClaude>
-    <RWAI_ProviderModelClaudeInfo>Vilken Claude-modell som svarar beror på de alias som Claude Code accepterar; vilka av dem din plan tillåter är upp till Anthropic. Tills du väljer en svarar Claude Codes egen standardmodell.</RWAI_ProviderModelClaudeInfo>
-    <RWAI_ProviderModelCliDefault>Claude Codes standard</RWAI_ProviderModelCliDefault>
     <RWAI_ProviderUsingClaude>Använder Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
     <RWAI_Online>AI-server online</RWAI_Online>
@@ -167,14 +164,10 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_ProviderSignedIn>Inloggad som {0}</RWAI_ProviderSignedIn>
     <RWAI_ProviderNotSignedIn>inte inloggad</RWAI_ProviderNotSignedIn>
     <RWAI_RuntimeStatusChatGpt>ChatGPT, {0}</RWAI_RuntimeStatusChatGpt>
-    <RWAI_ProviderModel>ChatGPT-modell:</RWAI_ProviderModel>
-    <RWAI_ProviderModelInfo>Vilken ChatGPT-modell som svarar. Listan hämtas från ditt ChatGPT-konto; den första används tills du väljer en annan.</RWAI_ProviderModelInfo>
-    <RWAI_ProviderModelDefault>Standard ({0})</RWAI_ProviderModelDefault>
-    <RWAI_ProviderModelDefaultMemories>Standard ({0}; {1} för minnen)</RWAI_ProviderModelDefaultMemories>
-    <RWAI_ProviderModelDefaultConversations>Standard ({0}; {1} för konversationer)</RWAI_ProviderModelDefaultConversations>
-    <RWAI_ProviderModelDefaultMemoriesConversations>Standard ({0}; {1} för minnen och konversationer)</RWAI_ProviderModelDefaultMemoriesConversations>
-    <RWAI_ProviderModelDefaultSplit>Standard ({0}; {1} för minnen, {2} för konversationer)</RWAI_ProviderModelDefaultSplit>
-    <RWAI_ProviderModelsLoading>Laddar dina modeller...</RWAI_ProviderModelsLoading>
+    <RWAI_TaskModel>Modell:</RWAI_TaskModel>
+    <RWAI_TaskModelValue>Vald för varje uppgift</RWAI_TaskModelValue>
+    <RWAI_TaskModelInfo>RimWorldAI väljer modell för varje uppgift: en snabb för konversationer, minnen och översättningar, en balanserad för konst, böcker, legender, gravskrifter och livshistorier, och den starkaste för varje kolonisats ursprung. Din plan avgör vilka modeller du har; när en inte ingår svarar nästa modell i ordningen.</RWAI_TaskModelInfo>
+    <RWAI_TaskModels>Konversationer och minnen: {0} · Skrivande: {1} · Ursprung: {2}</RWAI_TaskModels>
     <RWAI_ProviderUsingPlan>Använder ChatGPT-prenumeration</RWAI_ProviderUsingPlan>
     <RWAI_ProviderUsage>{0} förfrågningar, {1} token under denna session</RWAI_ProviderUsage>
     <RWAI_ProviderManageUsage>Hantera användning</RWAI_ProviderManageUsage>

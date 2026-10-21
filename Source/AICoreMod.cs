@@ -63,7 +63,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
             layout, Client,
             ServerProcess.ChooseEndpoint,
             () => install.ServerVersion,
-            () => settings.ProviderChoice);
+            () => settings.Provider);
         Server = server;
         var runtime = new RuntimeSupervisor(install, server, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
         var chatGpt = new ChatGptAccount(() => server.Transport);

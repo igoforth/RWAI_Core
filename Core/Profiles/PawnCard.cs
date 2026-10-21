@@ -7,14 +7,14 @@ namespace AICore.Profiles;
 // The pawn card: what every job that voices a pawn puts into that pawn's system prompt, in a fixed order. The
 // persona line (how the pawn acts and speaks), the origin paragraph, the saga oldest first and the memory (what it
 // talks about), then the situation, which the caller renders at use time and is not stored. Every part is held to
-// its cap here as well, so a card stays near BudgetTokens whatever the rows hold: the table's 1,100 tokens for the
+// its cap here as well, so a card stays near BudgetTokens whatever the rows hold: the table's 1,150 tokens for the
 // parts at about 3.5 characters per token, plus the card's own labels. The parts arrive as stored, names as
 // placeholders (NameTokens): names resolves a key to its current name, and a placeholder it does not know reads as the
 // name it stored, so a card never carries a placeholder.
 public static class PawnCard
 {
     public const double CharsPerToken = 3.5;
-    public const int BudgetTokens = 1150;
+    public const int BudgetTokens = 1200;
     public const int SituationTokens = 250;
     public const int MaxMemoryLength = 600;
     // the origin's first sentence on a voice card
