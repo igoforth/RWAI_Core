@@ -358,8 +358,6 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_FeatureBioTab>minulosti od RimWorldAI v kartě Životopis</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>životní příběhy při výběru počátečních kolonistů</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Píše se příběh postavy {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>Příběh postavy {0} je napsán</RWAI_StartingReady>
-    <RWAI_StartingFailed>Příběh postavy {0} se nezdařil. Kliknutím to zkuste znovu</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Vypravěč nemohl napsat příběh postavy {0}. Kliknutím to zkuste znovu, nebo založte kolonii a příběh se sepíše tam.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Zatímco si vybíráte, vypravěč zapisuje, odkud každý počáteční kolonista pochází, a napíše to znovu, když se změní jejich dětství nebo dospělost. Najetím myší na příběh na pozadí si přečtete jeho část. Příběhy se zachovají, jakmile kolonie začne. Zapsáno: {0} z {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>karta Profil</RWAI_FeatureProfileTab>

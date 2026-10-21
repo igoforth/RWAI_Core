@@ -358,8 +358,6 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_FeatureBioTab>minulosti od RimWorldAI v karte Životopis</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>životné príbehy pri výbere začínajúcich kolonistov</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Píše sa príbeh postavy {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>Príbeh postavy {0} je napísaný</RWAI_StartingReady>
-    <RWAI_StartingFailed>Príbeh postavy {0} zlyhal. Kliknutím to skúsite znova</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Vyprávač nemohol napísať príbeh postavy {0}. Kliknutím to skúste znova, alebo začnite kolóniu a príbeh sa napíše tam.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Vyprávač počas vášho výberu zapisuje, odkiaľ pochádza každý začínajúci kolonista, a napíše to znova, keď sa zmení ich detstvo alebo dospelosť. Prechodom kurzora nad príbeh si môžete prečítať jeho časť. Príbehy sa zachovajú aj po založení kolónie. Napísané: {0} z {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>karta Profil</RWAI_FeatureProfileTab>

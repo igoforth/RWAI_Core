@@ -358,8 +358,6 @@
     <RWAI_FeatureBioTab>القصص الخلفية من RimWorldAI في تبويب السيرة</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>قصص الحياة أثناء اختيار المستوطنين الأوائل</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>كتابة قصة {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>تمت كتابة قصة {0}</RWAI_StartingReady>
-    <RWAI_StartingFailed>فشلت قصة {0}. انقر لإعادة المحاولة</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>لم يستطع الراوي كتابة قصة {0}. انقر للمحاولة مجدداً، أو ابدأ المستعمرة وستتم كتابتها هناك.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>يكتب الراوي من أين أتى كل مستوطن أولي بينما تختار، ويكتبه مجددًا عندما تتغير طفولته أو بلوغه. مرر المؤشر فوق القصة الخلفية لقراءة جزئها. يتم الاحتفاظ بالقصص عند بدء المستعمرة. المكتوب: {0} من {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>تبويب الملف الشخصي</RWAI_FeatureProfileTab>

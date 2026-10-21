@@ -358,8 +358,6 @@
     <RWAI_FeatureBioTab>簡歷分頁中的 RimWorldAI 背景故事</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>選擇初始殖民者時顯示生平故事</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>正在撰寫 {0} 的故事...</RWAI_StartingWriting>
-    <RWAI_StartingReady>{0}的故事已撰寫</RWAI_StartingReady>
-    <RWAI_StartingFailed>生成{0}的故事失敗。點擊重試</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>故事講述者無法撰寫 {0} 的故事。按一下以重試，或是直接開始建立殖民地，故事便會在該處撰寫。</RWAI_StartingFailedTip>
     <RWAI_StartingTip>說書人會在您選擇時記錄每位初始殖民者的背景來源，並在他們的童年或成年背景變更時重新記錄。將游標懸停在背景故事上即可閱讀該部分。當殖民地建立時，這些故事將會被保留下來。已記錄：{0} / {1}。</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>個人檔案分頁</RWAI_FeatureProfileTab>

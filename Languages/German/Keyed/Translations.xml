@@ -358,8 +358,6 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_FeatureBioTab>RimWorldAI-Hintergrundgeschichten im Bio-Tab</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>Lebensgeschichten bei der Auswahl der Startkolonisten</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Schreibe {0}s Geschichte...</RWAI_StartingWriting>
-    <RWAI_StartingReady>{0}s Geschichte ist geschrieben</RWAI_StartingReady>
-    <RWAI_StartingFailed>Geschichte von {0} fehlgeschlagen. Zum Wiederholen klicken</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Der Geschichtenerzähler konnte {0}s Geschichte nicht schreiben. Klicke, um es erneut zu versuchen, oder starte die Kolonie, damit sie dort geschrieben wird.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Der Erzähler schreibt auf, woher jeder Startkolonisat stammt, während du auswählst, und schreibt es erneut auf, wenn sich seine Kindheit oder sein Erwachsenenalter ändert. Fahre über eine Hintergrundgeschichte, um ihren Teil zu lesen. Die Geschichten bleiben erhalten, wenn die Kolonie startet. Geschrieben: {0} von {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>der Profil-Tab</RWAI_FeatureProfileTab>

@@ -358,8 +358,6 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_FeatureBioTab>RimWorldAI-bakgrunnshistorier i Bio-fanen</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>livshistorier mens du velger startkolonister</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Skriver historien til {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>Historien til {0} er skrevet</RWAI_StartingReady>
-    <RWAI_StartingFailed>Historien til {0} mislyktes. Klikk for å prøve igjen</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Fortelleren klarte ikke å skrive historien til {0}. Klikk for å prøve igjen, eller start kolonien, så vil den bli skrevet der.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Fortelleren skriver hvor hver startkolonist kommer fra mens du velger, og skriver det på nytt når barndommen eller voksenlivet deres endres. Hold musepekeren over en bakgrunnshistorie for å lese delen dens. Historiene bevares når kolonien starter. Skrevet: {0} av {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>fanen Profil</RWAI_FeatureProfileTab>

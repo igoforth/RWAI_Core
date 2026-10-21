@@ -358,8 +358,6 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_FeatureBioTab>as histórias de fundo do RimWorldAI na aba Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>histórias de vida ao escolher colonos iniciais</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Escrevendo a história de {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>A história de {0} foi escrita</RWAI_StartingReady>
-    <RWAI_StartingFailed>A história de {0} falhou. Clique para tentar novamente</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>O contador de histórias não pôde escrever a história de {0}. Clique para tentar novamente ou inicie a colônia e ela será escrita lá.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>O contador de histórias escreve de onde cada colonizador inicial vem enquanto você escolhe, e escreve novamente quando sua infância ou vida adulta muda. Passe o mouse sobre um passado para ler sua parte. As histórias são mantidas quando a colônia começa. Escritas: {0} de {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>a aba Perfil</RWAI_FeatureProfileTab>

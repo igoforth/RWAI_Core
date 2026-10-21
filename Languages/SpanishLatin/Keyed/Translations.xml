@@ -358,8 +358,6 @@ Los recuerdos se clasifican mientras los colonos duermen, las historias se escri
     <RWAI_FeatureBioTab>los trasfondos de RimWorldAI en la pestaña Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>historias de vida al elegir a los colonos iniciales</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Escribiendo la historia de {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>La historia de {0} está escrita</RWAI_StartingReady>
-    <RWAI_StartingFailed>La historia de {0} falló. Haz clic para reintentar</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>El cuentacuentos no pudo escribir la historia de {0}. Haz clic para volver a intentarlo, o empieza la colonia y se escribirá allí.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>El cuentacuentos escribe de dónde proviene cada colono inicial mientras eliges, y lo vuelve a escribir cuando cambia su infancia o adultez. Pasa el cursor sobre un trasfondo para leer su parte. Las historias se conservan cuando la colonia comienza. Escritas: {0} de {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>la pestaña Perfil</RWAI_FeatureProfileTab>

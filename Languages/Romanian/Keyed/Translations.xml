@@ -358,8 +358,6 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_FeatureBioTab>trecutul scris de RimWorldAI în fila Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>poveștile de viață în timpul alegerii coloniștilor de început</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Se scrie povestea lui {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>Povestea lui {0} este scrisă</RWAI_StartingReady>
-    <RWAI_StartingFailed>Povestea lui {0} a eșuat. Apasă pentru a reîncerca</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Povestitorul nu a putut scrie povestea lui {0}. Apasă pentru a încerca din nou, sau începe colonia și va fi scrisă acolo.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Povestitorul scrie de unde provine fiecare colonist de start în timp ce alegi și o rescrie când li se schimbă copilăria sau maturitatea. Treci cu cursorul peste o poveste din trecut pentru a-i citi partea. Poveștile sunt păstrate când începe colonia. Scrise: {0} din {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>fila Profil</RWAI_FeatureProfileTab>

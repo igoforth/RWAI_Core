@@ -358,8 +358,6 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_FeatureBioTab>RimWorldAI-baggrundshistorier i Bio-fanen</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>livshistorier mens der vælges startkolonister</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Skriver {0}s historie...</RWAI_StartingWriting>
-    <RWAI_StartingReady>{0}s historie er skrevet</RWAI_StartingReady>
-    <RWAI_StartingFailed>{0}s historie mislykkedes. Klik for at prøve igen</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Historiefortælleren kunne ikke skrive {0}s historie. Klik for at prøve igen, eller start kolonien, så vil den blive skrevet der.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Fortælleren skriver, hvor hver startkolonist kommer fra, mens du vælger, og skriver det igen, når deres barndom eller voksenliv ændres. Hold musen over en baggrundshistorie for at læse dens del. Historierne gemmes, når kolonien starter. Skrevet: {0} af {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>fanen Profil</RWAI_FeatureProfileTab>

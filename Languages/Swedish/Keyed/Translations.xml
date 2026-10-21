@@ -358,8 +358,6 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_FeatureBioTab>RimWorldAI-bakgrunder i fliken Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>livshistorier när du väljer startkolonister</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Skriver {0}s historia...</RWAI_StartingWriting>
-    <RWAI_StartingReady>{0}s historia är skriven</RWAI_StartingReady>
-    <RWAI_StartingFailed>{0}s historia misslyckades. Klicka för att försöka igen</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Berättaren kunde inte skriva {0}s historia. Klicka för att försöka igen, eller starta kolonin så skrivs den där.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Berättaren skriver var varje startkolonist kommer ifrån medan du väljer, och skriver om det när deras barndom eller vuxenliv ändras. Håll muspekaren över en bakgrundshistoria för att läsa dess del. Historierna sparas när kolonin startar. Skrivna: {0} av {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>fliken Profil</RWAI_FeatureProfileTab>

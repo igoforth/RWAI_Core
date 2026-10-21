@@ -358,8 +358,6 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_FeatureBioTab>Biyografi sekmesindeki RimWorldAI geçmiş hikâyeleri</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>başlangıç kolonistleri seçilirken hayat hikayeleri</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>{0} kişisinin hikâyesi yazılıyor...</RWAI_StartingWriting>
-    <RWAI_StartingReady>{0} adlı kişinin hikayesi yazıldı</RWAI_StartingReady>
-    <RWAI_StartingFailed>{0} adlı kişinin hikayesi oluşturulamadı. Tekrar denemek için tıklayın</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Anlatıcı, {0} kişisinin hikâyesini yazamadı. Tekrar denemek için tıklayın veya koloniyi başlatın, hikâye orada yazılacaktır.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Siz seçim yaparken anlatıcı her bir başlangıç kolonisinin nereden geldiğini yazar ve çocuklukları ya da yetişkinlikleri değiştiğinde bunu tekrar yazar. Bölümünü okumak için bir geçmiş hikayesinin üzerine gelin. Hikayeler koloni başladığında saklanır. Yazılan: {0} / {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>Profil sekmesi</RWAI_FeatureProfileTab>

@@ -12,7 +12,7 @@ namespace AICore.Profiles;
 // split_origin are the jobs ProfileService sends. Answers are held in memory, their names already placeholders
 // against the names the job had, and checked against the job and the facts they were written for, so a pawn whose
 // backstories changed meanwhile never takes the old answer (its job is cancelled when the change is seen). The Bio
-// rows' tooltips read the held parts (BioBackstory), the page shows each story's progress (StartingStoryChip). When the
+// rows' tooltips read the held parts (BioBackstory), a mark beside them shows each story's progress (StartingStoryMark). When the
 // game starts, Persist hands the founders' origins to ProfileService as the model's rows, so the chain there goes on
 // at the split (when only the text came back) or the persona; the rest is forgotten. Nothing reaches a save. Game
 // thread only.

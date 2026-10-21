@@ -358,8 +358,6 @@
     <RWAI_FeatureBioTab>предыстории RimWorldAI во вкладке «Био»</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>биографии при выборе начальных поселенцев</RWAI_FeatureStartingStories>
     <RWAI_StartingWriting>Сочинение истории {0}...</RWAI_StartingWriting>
-    <RWAI_StartingReady>История персонажа {0} написана</RWAI_StartingReady>
-    <RWAI_StartingFailed>История {0} не удалась. Нажмите для повтора</RWAI_StartingFailed>
     <RWAI_StartingFailedTip>Рассказчик не смог написать историю поселенца по имени {0}. Нажмите, чтобы попробовать снова, или начните игру, и она будет написана уже в поселении.</RWAI_StartingFailedTip>
     <RWAI_StartingTip>Рассказчик описывает происхождение каждого начального поселенца во время вашего выбора и переписывает его при изменении детства или взрослой жизни. Наведите курсор на предысторию, чтобы прочитать её часть. Истории сохраняются при основании колонии. Написано: {0} из {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>вкладка «Профиль»</RWAI_FeatureProfileTab>
