@@ -19,14 +19,18 @@ public static class BioBackstory
             && !profiles.ShowsVanilla(pawn.thingIDNumber);
     }
 
-    // The origin's part for the slot this backstory fills in the pawn, or null to keep the game's text.
+    // The origin's part for the slot this backstory fills in the pawn, or null to keep the game's text. On the
+    // new-game screen the part is the one written there for the pawn's backstories as they stand (StartingStories).
     public static string? PartFor(BackstoryDef backstory, Pawn pawn)
     {
         ArgumentNullException.ThrowIfNull(backstory);
         ArgumentNullException.ThrowIfNull(pawn);
-        if (pawn.story is not { } story || !Showing(pawn)) return null;
+        if (pawn.story is not { } story) return null;
         var adulthood = ReferenceEquals(story.Adulthood, backstory);
         if (!adulthood && !ReferenceEquals(story.Childhood, backstory)) return null;
+        if (StartingStories.Configuring)
+            return AICoreMod.Settings?.ShowBackstories != false && AICoreMod.Starting?.Origin(pawn) is { } starting ? starting.For(adulthood) : null;
+        if (!Showing(pawn)) return null;
         // the part shows as stored; one in another language than the game's is queued for its translation
         AICoreMod.Profiles?.Translations.Notice(pawn.thingIDNumber);
         return AICoreMod.Profiles?.Origin(pawn.thingIDNumber)?.For(adulthood);
@@ -87,14 +91,21 @@ public static class BackstoryDef_FullDescriptionFor_Patch
 
 // The per-pawn switch beside the backstory rows: a small RimWorldAI icon, lit while the origin shows and dim while the
 // game's own text does; a click stores the choice as the pawn's profile_view row. Drawn only for a pawn whose origin
-// has been split for the Bio tab, while the global setting is on, in a running game.
+// has been split for the Bio tab, while the global setting is on, in a running game. On the new-game screen the same
+// place shows how the pawn's story there is coming along (StartingStoryMark).
 [PatchFeature("RWAI_FeatureBioTab")]
 [HarmonyPatch(typeof(CharacterCardUtility), "DoLeftSection")]
 public static class CharacterCardUtility_DoLeftSection_Patch
 {
     public static void Postfix(Rect leftRect, Pawn pawn)
     {
-        if (Current.ProgramState != ProgramState.Playing || pawn?.story is not { } story) return;
+        if (pawn?.story is not { } story) return;
+        if (StartingStories.Configuring)
+        {
+            StartingStoryMark.Draw(leftRect, pawn, story);
+            return;
+        }
+        if (Current.ProgramState != ProgramState.Playing) return;
         if (AICoreMod.Settings?.ShowBackstories == false || AICoreMod.Profiles is not { } profiles) return;
         try
         {

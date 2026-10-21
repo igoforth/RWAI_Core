@@ -282,6 +282,16 @@ public sealed class ProfileService
         return true;
     }
 
+    // A founder's origin written on the new-game screen (StartingStories), its names already placeholders, stored as
+    // the model's row unless the pawn has an origin or a job already; the pawn's chain then starts at its split when
+    // the parts never came, else at its persona. False when nothing was stored.
+    public bool AdoptOrigin(int pawn, PawnOrigin origin)
+    {
+        ArgumentNullException.ThrowIfNull(origin);
+        if (origin.Text.Length == 0 || Busy(pawn) || StoredOrigin(pawn) is not null) return false;
+        return Store(PawnOrigin.Kind, pawn, (origin with { Source = ProfileSource.Model }).ToJson());
+    }
+
     public bool SplitPending(int pawn) => splits.Contains(pawn) || flights.TryGetValue(pawn, out var running) && running.SplitOnly;
 
     public bool WritePersona(int pawn, Persona persona)
@@ -302,11 +312,15 @@ public sealed class ProfileService
         return Store(ProfileRow.Kind, pawn, new ProfileRow(text.Trim().Length <= ProfileLimits.MaxNotes ? text.Trim() : text.Trim()[..ProfileLimits.MaxNotes], ProfileSource.Player, Now).ToJson());
     }
 
-    // A new game: the scenario's own text is kept as the colony's seed for the chronicle's first entry and as the
-    // starting colonists' encounter, and they wait for profiles first.
-    public void GameStarted()
+    // A new game: the origins written on the new-game screen are stored first (starting), the scenario's own text is
+    // kept as the colony's seed for the chronicle's first entry and as the starting colonists' encounter, and they
+    // wait for profiles first.
+    public void GameStarted(StartingStories? starting = null)
     {
         Reseed();
+        if (starting is not null && Session is not null)
+            LogTool.Debug($"Profiles: {starting.Persist(this, PawnsFinder.AllMaps_FreeColonists)} origins kept from the new-game screen");
+        else starting?.Forget();
         if (Session is { } current)
         {
             var seed = ColonySeedCapture.Capture(Find.TickManager.TicksGame);

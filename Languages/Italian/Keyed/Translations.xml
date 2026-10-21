@@ -352,6 +352,12 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
     <RWAI_FeatureMemories>i ricordi dei coloni su ciò che accade</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>come sono stati incontrati per la prima volta i coloni</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>i trascorsi di RimWorldAI nella scheda Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>storie di vita durante la scelta dei coloni iniziali</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>Scrittura della storia di {0} in corso...</RWAI_StartingWriting>
+    <RWAI_StartingReady>La storia di {0} è stata scritta</RWAI_StartingReady>
+    <RWAI_StartingFailed>Storia di {0} non riuscita. Clicca per riprovare</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>Il narratore non è riuscito a scrivere la storia di {0}. Clicca per riprovare, oppure avvia la colonia e verrà scritta lì.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>Il narratore scrive da dove proviene ciascun colono iniziale mentre effettui la tua scelta, e lo riscrive quando la sua infanzia o età adulta cambia. Passa il cursore su una storia pregressa per leggerne la parte corrispondente. Le storie vengono conservate quando la colonia inizia. Scritte: {0} di {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>la scheda Profilo</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>creato nella colonia, non incontrato</RWAI_EncounterMade>
 </LanguageData>

@@ -352,6 +352,12 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_FeatureMemories>los recuerdos de los colonos sobre lo que sucede</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>cómo se conoció por primera vez a los colonos</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>los trasfondos de RimWorldAI en la pestaña Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>historias de la vida al elegir a los colonos iniciales</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>Escribiendo la historia de {0}...</RWAI_StartingWriting>
+    <RWAI_StartingReady>La historia de {0} está escrita</RWAI_StartingReady>
+    <RWAI_StartingFailed>La historia de {0} ha fallado. Haz clic para reintentar</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>El cuacuentos no ha podido escribir la historia de {0}. Haz clic para intentarlo de nuevo, o empieza la colonia y se escribirá allí.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>El cuentacuentos escribe de dónde procede cada colono inicial mientras los eliges, y lo vuelve a escribir cuando cambia su infancia o su edad adulta. Pasa el cursor sobre un trasfondo para leer su parte. Las historias se conservan cuando la colonia comienza. Escritas: {0} de {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>la pestaña Perfil</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>creado en la colonia, no conocido</RWAI_EncounterMade>
 </LanguageData>

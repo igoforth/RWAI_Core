@@ -351,6 +351,12 @@
     <RWAI_FeatureMemories>일어난 일에 대한 정착민의 기억</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>정착민을 처음 만난 경위</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>바이오 탭의 RimWorldAI 배경 이야기</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>시작 정착민 선택 화면의 생애 이야기</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>{0}의 이야기 작성 중...</RWAI_StartingWriting>
+    <RWAI_StartingReady>{0}의 이야기가 작성됨</RWAI_StartingReady>
+    <RWAI_StartingFailed>{0}의 이야기 생성 실패. 클릭하여 다시 시도</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>이야기꾼이 {0}의 이야기를 작성하지 못했습니다. 다시 시도하려면 클릭하거나, 정착지를 시작하면 거기서 작성됩니다.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>이야기꾼은 정착민을 선택하는 동안 각 정착민의 출신 성분을 기록하며, 유년기나 성인기가 변경될 때 다시 기록합니다. 배경 이야기에 마우스를 올려 해당 내용을 읽어보세요. 이 이야기들은 정착지가 시작될 때 보존됩니다. 작성됨: {1}개 중 {0}개.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>프로필 탭</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>만난 것이 아니라 콜로니에서 만들어짐</RWAI_EncounterMade>
 </LanguageData>

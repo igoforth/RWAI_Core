@@ -31,6 +31,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static EventFeed? Events { get; private set; }
     public static Consolidator? Consolidator { get; private set; }
     public static ProfileService? Profiles { get; private set; }
+    // The starting pawns' origins, written on the new-game screen before the game exists.
+    public static StartingStories? Starting { get; private set; }
     public static JobClient Client => JobClient.Instance;
 
     // What patching left out, for the Runtime card's attention line; empty until the constructor has patched.
@@ -122,6 +124,9 @@ public class AICoreMod : Mod, ISettingsCardProvider
         consolidator.Prepare = (pawn, run) => profiles.Translations.Then(pawn, _ => run());
         profiles.Translations.OtherWork = consolidator.Detector.InFlight;
         Profiles = profiles;
+        Starting = new StartingStories(
+            () => runtime.Snapshot.Status == ServerStatus.Online && (settings.Provider == ModelProvider.Local || ProviderNotice.Read(settings, ProviderNotice.StoriesVersion)),
+            ProfilesAllowed, Client);
 #if DEVLOG
         DevFeedRegistration.Install(forgetNotices: () => settings.AcceptedProviderNotice = 0);
 #endif

@@ -352,6 +352,12 @@
     <RWAI_FeatureMemories>起きた出来事についての入植者の記憶</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>入植者と最初に出会った経緯</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>経歴タブの RimWorldAI の経歴</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>初期入植者選択画面での生い立ちの物語</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>{0}の物語を執筆中...</RWAI_StartingWriting>
+    <RWAI_StartingReady>{0}の生い立ちが作成されました</RWAI_StartingReady>
+    <RWAI_StartingFailed>{0}の生い立ちの作成に失敗しました。クリックして再試行</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>ストーリーテラーは{0}の物語を執筆できませんでした。クリックして再試行するか、入植地を開始するとそこで執筆されます。</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>あなたが選択している間、ストーリテラーは各初期入植者の生い立ちを執筆します。また、彼らの幼少期や成人期が変更されたときにも再執筆します。生い立ちにホバーすると、その一部を読むことができます。ストーリーはコロニーの入植開始時にも維持されます。執筆済み: {1}人中{0}人。</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>プロフィールタブ</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>出会ったのではなくコロニーで作られた</RWAI_EncounterMade>
 </LanguageData>

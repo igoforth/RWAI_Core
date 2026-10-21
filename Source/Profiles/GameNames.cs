@@ -7,9 +7,10 @@ using Verse;
 namespace AICore.Profiles;
 
 // The game's side of name placeholders (NameTokens). Refresh, from the scheduled task table and on the game thread,
-// takes the current names of the player's faction, its settlements and every pawn the game holds, alive or dead, into
-// an immutable NameDirectory that any thread renders stored text with (the Bio and Profile tabs each frame, the
-// bridge on its own thread, a job's names param on a worker); a rename shows within one refresh. A pawn the game
+// takes the current names of the player's faction, its settlements and every pawn the game holds, alive or dead (on the
+// new-game screen too, where the starting pawns are the game's temporary pawns), into an immutable NameDirectory that
+// any thread renders stored text with (the Bio and Profile tabs each frame, the bridge on its own thread, a job's
+// names param on a worker); a rename shows within one refresh. A pawn the game
 // discarded is not in it, and its placeholders render with the name they stored. The rest builds the names one job
 // had, on the game thread: the pawn first, then the colony, its settlements, the pawn's relatives, the people its
 // input named and the placeholders its stored input held. A pawn without a name of its own (Named) is never a name:
@@ -22,7 +23,7 @@ public static partial class GameNames
 
     public static void Refresh()
     {
-        if (Current.ProgramState != ProgramState.Playing || Find.World is null)
+        if ((Current.ProgramState != ProgramState.Playing && !StartingStories.Configuring) || Find.World is null)
         {
             directory = NameDirectory.Empty;
             return;

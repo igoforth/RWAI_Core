@@ -68,7 +68,8 @@ public static class Quest_Notify_SignalReceived_Encounter_Patch
 }
 
 // Runs after every game component's FinalizeInit, so the ledger session is open. A game started from the scenario
-// entry (never a load) seeds the colony profile and queues its starting colonists.
+// entry (never a load) keeps the origins written on the new-game screen, seeds the colony profile and queues its
+// starting colonists.
 //
 [PatchFeature("RWAI_FeatureProfiles")]
 [HarmonyPatch(typeof(Game), nameof(Game.FinalizeInit))]
@@ -79,8 +80,12 @@ public static class Game_FinalizeInit_Patch
         if (AICoreMod.Profiles is not { } profiles) return;
         try
         {
-            if (Find.GameInitData?.startedFromEntry == true) profiles.GameStarted();
-            else profiles.Reseed();
+            if (Find.GameInitData?.startedFromEntry == true) profiles.GameStarted(AICoreMod.Starting);
+            else
+            {
+                AICoreMod.Starting?.Forget();
+                profiles.Reseed();
+            }
         }
         catch (Exception ex)
         {

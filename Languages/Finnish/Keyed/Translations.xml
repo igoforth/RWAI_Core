@@ -352,6 +352,12 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_FeatureMemories>siirtolaisten muistot tapahtumista</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>miten siirtolaiset tavattiin ensimmäisen kerran</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI-taustatarinat Bio-välilehdellä</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>elämäntarinat aloittavia siirtolaisia valittaessa</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>Kirjoitetaan hahmon {0} tarinaa...</RWAI_StartingWriting>
+    <RWAI_StartingReady>Hahmon {0} tarina on kirjoitettu</RWAI_StartingReady>
+    <RWAI_StartingFailed>Hahmon {0} tarina epäonnistui. Yritä uudelleen napsauttamalla</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>Tarinankertoja ei voinut kirjoittaa hahmon {0} tarinaa. Napsauta yrittääksesi uudelleen tai aloita siirtokunta, niin se kirjoitetaan siellä.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>Tarinankertoja kirjoittaa jokaisen aloittavan siirtolaisen taustan, kun teet valintojasi, ja kirjoittaa sen uudelleen, kun heidän lapsuutensa tai aikuisuutensa muuttuu. Vie kursori taustatarinan päälle lukeaksesi sen. Tarinat säilytetään, kun siirtokunta perustetaan. Kirjoitettu: {0} / {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>Profiili-välilehti</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>luotu siirtokunnassa, ei tavattu</RWAI_EncounterMade>
 </LanguageData>

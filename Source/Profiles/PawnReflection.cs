@@ -10,7 +10,8 @@ namespace AICore.Profiles;
 // holds no game object; the digest and the draft are pure over it and can be built on any thread.
 public static class PawnReflection
 {
-    public static bool CanReflect => Current.ProgramState == ProgramState.Playing && UnityData.IsInMainThread && Scribe.mode == LoadSaveMode.Inactive;
+    // In a game, or on the new-game screen, whose starting pawns serialize the same way (StartingStories).
+    public static bool CanReflect => (Current.ProgramState == ProgramState.Playing || StartingStories.Configuring) && UnityData.IsInMainThread && Scribe.mode == LoadSaveMode.Inactive;
 
     // Null when the game is not in a state to serialize or the serializer produced nothing.
     public static CleanPawn? Reflect(Pawn pawn)

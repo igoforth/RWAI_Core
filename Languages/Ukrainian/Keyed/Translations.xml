@@ -352,6 +352,12 @@
     <RWAI_FeatureMemories>спогади колоністів про те, що відбувається</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>як уперше зустріли колоністів</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>передісторії RimWorldAI у вкладці «Біо»</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>життєписи під час вибору початкових поселенців</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>Пишемо історію {0}...</RWAI_StartingWriting>
+    <RWAI_StartingReady>Історію {0} написано</RWAI_StartingReady>
+    <RWAI_StartingFailed>Історія {0} не вдалася. Натисніть, щоб повторити</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>Оповідач не зміг написати історію {0}. Натисніть, щоб спробувати ще раз, або розпочніть гру за поселення, і її буде написано там.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>Оповідач описує походження кожного початкового поселенця, поки ви робите вибір, і переписує його, коли змінюється дитинство чи доросле життя. Наведіть курсор на передісторію, щоб прочитати її частину. Історії зберігаються, коли колонія засновується. Написано: {0} з {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>вкладка «Профіль»</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>створений у колонії, а не зустрінутий</RWAI_EncounterMade>
 </LanguageData>

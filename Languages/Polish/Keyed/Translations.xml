@@ -352,6 +352,12 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_FeatureMemories>wspomnienia kolonistów o tym, co się dzieje</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>jak po raz pierwszy spotkano kolonistów</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>historie RimWorldAI w zakładce Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>historie życia podczas wyboru kolonistów początkowych</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>Pisanie historii postaci {0}...</RWAI_StartingWriting>
+    <RWAI_StartingReady>Historia postaci {0} została napisana</RWAI_StartingReady>
+    <RWAI_StartingFailed>Historia postaci {0} nie powiodła się. Kliknij, aby spróbować ponownie</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>Opowiadacz nie mógł napisać historii kolonisty {0}. Kliknij, aby spróbować ponownie, lub załóż kolonię, a zostanie ona napisana tam.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>Narrator opisuje pochodzenie każdego osadnika początkowego podczas twojego wyboru i aktualizuje opis, gdy zmienia się jego dzieciństwo lub dorosłość. Najedź na historię, aby przeczytać jej część. Historie są zachowywane po założeniu kolonii. Spisano: {0} z {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>zakładka Profil</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>stworzony w kolonii, a nie spotkany</RWAI_EncounterMade>
 </LanguageData>

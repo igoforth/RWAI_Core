@@ -352,6 +352,12 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_FeatureMemories>kolonistide mälestused toimuvast</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>kuidas kolonistidega esimest korda kohtuti</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI taustalood vahekaardil Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>elulood algkolonistide valimise ajal</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>Kirjutan tegelase {0} lugu...</RWAI_StartingWriting>
+    <RWAI_StartingReady>{0} elulugu on kirja pandud</RWAI_StartingReady>
+    <RWAI_StartingFailed>{0} lugu ebaõnnestus. Klõpsa uuesti proovimiseks</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>Jutuvestja ei saanud tegelase {0} lugu kirja panna. Klõpsa uuesti proovimiseks või alusta asundusega ja see kirjutatakse seal.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>Jutustaja kirjutab valimise ajal iga algse asuniku päritolu ning kirjutab selle uuesti, kui nende lapsepõlv või täiskasvanuiga muutub. Osa lugemiseks liigu kursoriga taustalool. Lood säilitatakse asunduse alustamisel. Kirjutatud: {0}/{1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>vahekaart Profiil</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>loodud koloonias, mitte kohatud</RWAI_EncounterMade>
 </LanguageData>

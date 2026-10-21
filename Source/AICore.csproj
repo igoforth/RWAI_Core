@@ -110,6 +110,8 @@
         <Compile Include="Profiles\ProfilePatches.cs" />
         <Compile Include="Profiles\ProfileService.cs" />
         <Compile Include="Profiles\RecordTranslator.cs" />
+        <Compile Include="Profiles\StartingStories.cs" />
+        <Compile Include="Profiles\StartingStoryPatches.cs" />
         <Compile Include="ScheduledTasks.cs" />
         <Compile Include="UI\CardShelf.cs" />
         <Compile Include="UI\Confirmation.cs" />

@@ -352,6 +352,12 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma alteraçã
     <RWAI_FeatureMemories>as memórias dos colonos sobre o que acontece</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>como os colonos foram encontrados pela primeira vez</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>as histórias de fundo do RimWorldAI no separador Bio</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>histórias de vida ao escolher os colonos iniciais</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>A escrever a história de {0}...</RWAI_StartingWriting>
+    <RWAI_StartingReady>A história de {0} está escrita</RWAI_StartingReady>
+    <RWAI_StartingFailed>A história de {0} falhou. Clique para tentar novamente</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>O narrador não conseguiu escrever a história de {0}. Clica para tentar novamente, ou começa a colónia e será escrita lá.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>O narrador escreve de onde vem cada colonizador inicial enquanto escolhes, e volta a escrevê-lo quando a sua infância ou idade adulta muda. Passa o cursor sobre uma história de fundo para ler essa parte. As histórias são mantidas quando a colónia começa. Escritas: {0} de {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>o separador Perfil</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>criado na colónia, não encontrado</RWAI_EncounterMade>
 </LanguageData>

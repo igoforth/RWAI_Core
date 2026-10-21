@@ -70,6 +70,7 @@ public static class DevActionsRegistration
             enabled: () => SelectedPawn() is not null && AICoreMod.Ledger?.Session is not null));
 
         InstallProfiles();
+        InstallStartingStories();
 
         handles.Add(DevActions.Register("Ledger", "Checkpoint now",
             () =>
@@ -98,6 +99,44 @@ public static class DevActionsRegistration
             DevLog.Actions.Error($"error test record");
         }));
         handles.Add(DevActions.Register("Feed", "Fail a test span", () => throw new InvalidOperationException("the test span failed as asked")));
+    }
+
+    // The new-game screen's stories (StartingStories), for its character page.
+    private static void InstallStartingStories()
+    {
+        handles.Add(DevActions.Register("Profiles", "New-game screen: write selected pawn's story again",
+            () =>
+            {
+                var pawn = StartingStories.Selected() ?? throw new InvalidOperationException("open the new-game screen's character page first");
+                var starting = AICoreMod.Starting ?? throw new InvalidOperationException("no starting stories");
+                if (starting.StoryOf(pawn) is null) throw new InvalidOperationException("the pawn has no story on this screen (not a person, or the page has not drawn yet)");
+                starting.Retry(pawn);
+            },
+            DevActions.Throttled(() => StartingStories.Selected() is { } pawn && AICoreMod.Starting is { } starting
+                ? $"{pawn.LabelShort}: {starting.StoryOf(pawn)?.Phase.ToString() ?? "no story"}; {starting.Board.ReadyCount} ready, {starting.Board.WritingCount} writing of {starting.Board.Count}" : "", StatusInterval),
+            () => StartingStories.Selected() is not null && AICoreMod.Starting is not null));
+        handles.Add(DevActions.Register("Profiles", "New-game screen: dump the stories",
+            () =>
+            {
+                var starting = AICoreMod.Starting ?? throw new InvalidOperationException("no starting stories");
+                var text = new StringBuilder();
+                foreach (var pawn in Find.GameInitData?.startingAndOptionalPawns ?? [])
+                {
+                    if (pawn is null) continue;
+                    var story = starting.Board.Of(pawn.thingIDNumber);
+                    _ = text.Append(pawn.LabelShort).Append(" (").Append(pawn.thingIDNumber).Append("): ")
+                        .Append(story is null ? "no story" : $"{story.Phase} since {story.Since:HH:mm:ss}, job {story.JobId?.ToString(CultureInfo.InvariantCulture) ?? "none"}{(story.Error is { } error ? ", " + error : "")}")
+                        .Append("\nfingerprint now: ").Append(StartingStories.Fingerprint(pawn)).Append("\nwritten for:     ").Append(story?.Fingerprint ?? "-").Append('\n');
+                    if (story?.Origin is { } origin)
+                    {
+                        _ = text.Append("origin (stored): ").Append(origin.Text).Append("\nchildhood: ").Append(origin.Childhood ?? "-")
+                            .Append("\nadulthood: ").Append(origin.Adulthood ?? "-").Append("\nlanguage: ").Append(origin.Language?.ToString() ?? "-").Append('\n');
+                    }
+                    _ = text.Append('\n');
+                }
+                WriteLog("starting-stories", text.ToString());
+            },
+            enabled: () => StartingStories.Configuring && AICoreMod.Starting is not null));
     }
 
     private static void InstallProfiles()
@@ -216,7 +255,8 @@ public static class DevActionsRegistration
             () => SelectedPawn() is not null && AICoreMod.Profiles?.Session is not null));
     }
 
-    private static Pawn? SelectedPawn() => Current.ProgramState == ProgramState.Playing ? Find.Selector?.SingleSelectedThing as Pawn : null;
+    // The selected pawn in a game, or the pawn the new-game screen's character page shows.
+    private static Pawn? SelectedPawn() => Current.ProgramState == ProgramState.Playing ? Find.Selector?.SingleSelectedThing as Pawn : StartingStories.Selected();
 
     // Writes a text file into RWAI/logs/ and opens the folder.
     private static void WriteLog(string name, string text)

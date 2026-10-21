@@ -352,6 +352,12 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_FeatureMemories>a telepesek emlékei a történtekről</RWAI_FeatureMemories>
     <RWAI_FeatureProfiles>hogyan találkoztak először a telepesekkel</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI háttértörténetek az Életrajz fülön</RWAI_FeatureBioTab>
+    <RWAI_FeatureStartingStories>élettörténetek a kezdő telepesek kiválasztásakor</RWAI_FeatureStartingStories>
+    <RWAI_StartingWriting>{0} történetének megírása...</RWAI_StartingWriting>
+    <RWAI_StartingReady>{0} története meg van írva</RWAI_StartingReady>
+    <RWAI_StartingFailed>{0} története nem sikerült. Kattints az újrázáshoz</RWAI_StartingFailed>
+    <RWAI_StartingFailedTip>A mesélő nem tudta megírni {0} történetét. Kattints a próbálkozáshoz, vagy indítsd el a kolóniát, és ott fog megíródni.</RWAI_StartingFailedTip>
+    <RWAI_StartingTip>A mesélő megírja, honnan származik az egyes kezdő telepesek mindegyike, miközben választasz, és újra megírja, ha a gyermek- vagy felnőttkoruk megváltozik. Vigyél egy háttértörténet fölé a kurzort a hozzá tartozó rész elolvasásához. A történetek megmaradnak, amikor a kolónia elindul. Megírva: {0} / {1}.</RWAI_StartingTip>
     <RWAI_FeatureProfileTab>a Profil fül</RWAI_FeatureProfileTab>
     <RWAI_EncounterMade>a kolóniában készült, nem találkoztak vele</RWAI_EncounterMade>
 </LanguageData>

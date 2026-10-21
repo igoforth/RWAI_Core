@@ -506,6 +506,18 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_FeatureProfiles>how colonists were first met</RWAI_FeatureProfiles>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the mod's own backstory texts in the game's Bio tab. Keep RimWorldAI as it is. -->
     <RWAI_FeatureBioTab>RimWorldAI backstories in the Bio tab</RWAI_FeatureBioTab>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: writing each starting colonist's life story on the screen where the player picks them before a new colony. -->
+    <RWAI_FeatureStartingStories>life stories while choosing starting colonists</RWAI_FeatureStartingStories>
+    <!-- On the screen where the player picks starting colonists, a short line beside an icon while the storyteller writes where this colonist comes from. {0} is the colonist's short name. -->
+    <RWAI_StartingWriting>Writing {0}'s story...</RWAI_StartingWriting>
+    <!-- On the screen where the player picks starting colonists, a short line beside an icon once this colonist's life story is written. {0} is the colonist's short name. -->
+    <RWAI_StartingReady>{0}'s story is written</RWAI_StartingReady>
+    <!-- On the screen where the player picks starting colonists, a short line beside an icon when writing this colonist's life story failed; clicking it tries again. {0} is the colonist's short name. -->
+    <RWAI_StartingFailed>{0}'s story failed. Click to retry</RWAI_StartingFailed>
+    <!-- Tooltip on that line when writing the life story failed. {0} is the colonist's short name. -->
+    <RWAI_StartingFailedTip>The storyteller could not write {0}'s story. Click to try again, or start the colony and it will be written there.</RWAI_StartingFailedTip>
+    <!-- Tooltip on the starting-colonists screen about the life stories. {0} is how many starting colonists' stories are written, {1} how many starting colonists there are. -->
+    <RWAI_StartingTip>The storyteller writes where each starting colonist comes from while you choose, and writes it again when their childhood or adulthood changes. Hover a backstory to read its part. The stories are kept when the colony starts. Written: {0} of {1}.</RWAI_StartingTip>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the mod's own Profile tab on colonists. Use the same word as RWAI_ProfileTab. -->
     <RWAI_FeatureProfileTab>the Profile tab</RWAI_FeatureProfileTab>
     <!-- In the line that tells a language model where and how the player first met a person; never shown to the player. How the person came about when the colony made them (built, printed or grown there, as an android is) rather than met them. -->

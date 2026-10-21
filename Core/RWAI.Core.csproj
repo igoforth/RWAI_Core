@@ -150,6 +150,7 @@
         <Compile Include="Profiles\ProfileResolver.cs" />
         <Compile Include="Profiles\ReflectedNode.cs" />
         <Compile Include="Profiles\Saga.cs" />
+        <Compile Include="Profiles\StartingStories.cs" />
         <Compile Include="Profiles\Translation.cs" />
         <Compile Include="RuntimeCatalog.cs" />
         <Compile Include="RuntimeInstall.cs" />
