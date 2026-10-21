@@ -228,7 +228,9 @@ public static class TopicWeights
 
     // The trigger kind's taste (16.4's table, with 19's situational kinds): Chitchat favours what is recent, light and
     // at hand; DeepTalk what lasts and what the pawn wants and fears; KindWords what the two share; a Slight's or an
-    // Insult's initiator only what it has on the listener (their shared events), its own things a fifth.
+    // Insult's initiator only what it has on the listener (their shared events), its own things a fifth; a romance,
+    // proposal or breakup what the pair shares and what lasts, never the moment's situational items; a recruit talk's
+    // prisoner its past, wants and fears. A fight's aftermath and a break draw nothing (TopicSampler.Counts).
     public static double Fit(string def, TopicItem item, bool initiator)
     {
         ArgumentNullException.ThrowIfNull(item);
@@ -270,10 +272,29 @@ public static class TopicWeights
             case "Slight" or "Insult" when initiator:
                 return item.Shared ? 1.0 : 0.2;
             case "RomanceAttempt" or "MarriageProposal" or "Breakup":
-                // the outcome is the game's; what the two share and what each wants is what voices it
+                // the outcome is the game's; what the two share, what each wants and fears and has lived through
+                // voices it; what the speaker happens to be doing, wearing or passing never does
+                if (situational) return 0;
                 if (item.Kind == TopicKind.Memory && item.Decay == MemoryDecay.Fleeting) return 0.3;
                 if (item.Shared) return initiator ? 1.5 : 2.0;
-                return item.Kind == TopicKind.Want ? 1.5 : situational ? 0.3 : 1.0;
+                return item.Kind switch
+                {
+                    TopicKind.Want or TopicKind.Saga => 1.5,
+                    TopicKind.Fear => 1.25,
+                    TopicKind.Habit => 0.3,
+                    _ => 1.0,
+                };
+            case "RecruitAttempt":
+                // a prisoner answers from who it is and what it wants: its past, its wants and fears, how captivity
+                // feels; what it wears or is doing in the cell is a poor reason to stay or join
+                if (item.Kind == TopicKind.Memory) return item.Decay == MemoryDecay.Fleeting ? 0.5 : 1.0;
+                return item.Kind switch
+                {
+                    TopicKind.Want or TopicKind.Fear or TopicKind.Origin or TopicKind.Saga => 1.5,
+                    TopicKind.Feeling => 1.0,
+                    _ when situational => 0.3,
+                    _ => 1.0,
+                };
             default:
                 return 1.0;
         }
@@ -315,7 +336,7 @@ public static class TopicSampler
         // the asker one, the one who answers two (16.8)
         "RomanceAttempt" or "MarriageProposal" or "Breakup" => (1, small ? 1 : 2),
         // the fight and the moment carry an aftermath; a prisoner may bring up one thing of its own
-        "FightAftermath" or "MentalBreak" => (0, 0),
+        "FightAftermath" or "FightAftermathAlone" or "MentalBreak" => (0, 0),
         "RecruitAttempt" => (0, 1),
         _ => (1, 1),
     };

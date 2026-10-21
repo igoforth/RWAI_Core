@@ -240,12 +240,16 @@ public static class ConversationCatalog
     public static TriggerSpec? For(string? def) => Held.FirstOrDefault(s => string.Equals(s.Def, def, StringComparison.Ordinal));
 
     // Situations (9.3), which accompany what the game did and queue for the budget: two fighters picking themselves
-    // up (the game's cathartic or angering thought stands; the sides add a little either way), and a pawn whose mind
-    // breaks saying a line or two aloud.
+    // up (the game's cathartic or angering thought stands; the sides add a little either way) or, when one is out, the
+    // other alone over them, and a pawn whose mind breaks saying a line or two aloud.
     public static TriggerSpec FightAftermath { get; } = new("FightAftermath", ConversationTier.B, 4, 2_500, 300, Calm,
         [new(ConversationThought.DeepTalk, 2, 8), new(ConversationThought.Slighted, -5, -1), None],
         [new(ConversationThought.DeepTalk, 2, 8), new(ConversationThought.Slighted, -5, -1), None])
     { Trigger = "fight_aftermath" };
+
+    // A fight that left one fighter knocked out or dead: the other, standing over them, says a line or two alone.
+    public static TriggerSpec FightAftermathAlone { get; } = new("FightAftermathAlone", ConversationTier.B, 4, 2_500, 160, Calm, [], [])
+    { Trigger = "fight_aftermath", Monologue = true };
 
     public static TriggerSpec MentalBreak { get; } = new("MentalBreak", ConversationTier.B, 4, 2_500, 160, Calm, [], []) { Trigger = "mental_break", Monologue = true };
 

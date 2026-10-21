@@ -121,13 +121,52 @@ public class TopicWeightTests
         Assert.Equal(2.0, TopicWeights.Fit("MarriageProposal", Item(TopicKind.Memory, MemoryDecay.Lasting, 6, shared: true), false));
         Assert.Equal(1.5, TopicWeights.Fit("RomanceAttempt", Item(TopicKind.Want), true));
         Assert.Equal(0.3, TopicWeights.Fit("Breakup", Item(TopicKind.Memory, MemoryDecay.Fleeting, 2, shared: true), false));
-        Assert.Equal(0.3, TopicWeights.Fit("Breakup", Item(TopicKind.Gear), true));
+    }
+
+    [Theory]
+    [InlineData("RomanceAttempt")]
+    [InlineData("MarriageProposal")]
+    [InlineData("Breakup")]
+    public void A_rolled_outcome_never_draws_the_moment_s_situational_items(string def)
+    {
+        foreach (var kind in new[] { TopicKind.Job, TopicKind.Gear, TopicKind.Nearby, TopicKind.Feeling, TopicKind.Saw })
+        {
+            Assert.Equal(0, TopicWeights.Fit(def, Item(kind), true));
+            Assert.Equal(0, TopicWeights.Fit(def, Item(kind), false));
+        }
+        Assert.Equal(1.5, TopicWeights.Fit(def, Item(TopicKind.Saga), true));
+        Assert.Equal(1.25, TopicWeights.Fit(def, Item(TopicKind.Fear), true));
+        Assert.True(TopicWeights.Fit(def, Item(TopicKind.Memory, MemoryDecay.Ordinary, 5, shared: true), true) > TopicWeights.Fit(def, Item(TopicKind.Habit), true));
+    }
+
+    [Fact]
+    public void An_asker_with_only_its_current_job_and_a_want_brings_up_the_want()
+    {
+        // the romance that opened on "Wandering again": the asker's pool held its job beside the profile parts
+        var wander = new TopicItem(TopicKind.Job, "Wait_Wander", TopicPool.SituationBase, TopicOpenness.Open, false, "busy with", "wandering");
+        var want = new TopicItem(TopicKind.Want, "want", TopicPool.WantBase, TopicOpenness.Open, false, "a want", "a home of their own");
+        for (var seed = 0; seed < 200; seed++)
+        {
+            var weighted = new[] { wander, want }.Select(i => (i, i.Base * TopicWeights.Fit("RomanceAttempt", i, initiator: true)));
+            Assert.Equal([want], TopicSampler.Draw(weighted, 1, seed));
+        }
+    }
+
+    [Fact]
+    public void A_prisoner_answers_from_its_past_and_wants_more_than_from_its_cell()
+    {
+        Assert.Equal(1.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Want), false));
+        Assert.Equal(1.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Origin), false));
+        Assert.Equal(1.0, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Feeling), false));
+        Assert.Equal(0.3, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Job), false));
+        Assert.Equal(0.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Memory, MemoryDecay.Fleeting, 3), false));
     }
 
     [Theory]
     [InlineData("RomanceAttempt", false, 1, 2)]
     [InlineData("MarriageProposal", true, 1, 1)]
     [InlineData("FightAftermath", false, 0, 0)]
+    [InlineData("FightAftermathAlone", false, 0, 0)]
     [InlineData("MentalBreak", false, 0, 0)]
     [InlineData("RecruitAttempt", false, 0, 1)]
     public void The_new_kinds_draw_their_counts(string def, bool small, int initiator, int recipient) =>
