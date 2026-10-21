@@ -47,11 +47,15 @@ public sealed record LineBounds(int Min, int Max, int Budget)
     public const int DyadMinLines = 1;
     public const int MostLines = 8;
     public const int MonologueLines = 2;
+    public const int GroupMinLines = 3;
 
     public static LineBounds Dyad(int budget) => new(DyadMinLines, MostLines, budget);
 
     // One speaker alone: a line or two.
     public static LineBounds Monologue(int budget) => new(1, MonologueLines, budget);
+
+    // A few gathered: three lines at least, so more than two of them may speak.
+    public static LineBounds Group(int budget) => new(GroupMinLines, MostLines, budget);
 }
 
 // A reply's lines checked against the request: speakers that index no speaker are dropped, text is trimmed, empty

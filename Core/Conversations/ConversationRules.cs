@@ -156,7 +156,11 @@ public sealed record ThoughtRange(ConversationThought Thought, int Min, int Max)
 }
 
 // The choices one side has: who it is about (From's view of To, indexes into the speakers) and the thoughts offered.
-public sealed record SideOptions(int From, int To, IReadOnlyList<ThoughtRange> Thoughts);
+public sealed record SideOptions(int From, int To, IReadOnlyList<ThoughtRange> Thoughts)
+{
+    // Whether the reply has anything to choose for this side: more than one thought, or a range of opinion.
+    public bool HasChoice => Thoughts.Count > 1 || Thoughts.Any(t => t.HasRange);
+}
 
 // What one kind of trigger is: its tier and severity, the per-pair throttle, how long its exchange runs (characters in
 // all, LineBounds.Budget), the escalations it may end in, and the thoughts each side may take (5.2): the recipient's
@@ -185,6 +189,17 @@ public sealed record TriggerSpec(
     // One speaker alone, aloud and to no one (1:0): no sides, a line or two.
     public bool Monologue { get; init; }
 
+    // A few gathered (1:n, CONVERSATION.md 24): the initiator and two to four others, sides between the initiator and
+    // each other speaker, a budget by the group's size.
+    public bool Group { get; init; }
+
+    // The sides the reply fills for a conversation of this many speakers: none alone, a dyad's two, or a group's.
+    public IReadOnlyList<SideOptions> Sides(int speakers)
+    {
+        if (Monologue || speakers < 2) return [];
+        return Group ? GroupSides(speakers) : DyadSides();
+    }
+
     // The sides a dyad's reply fills, in the order the wire carries them: the initiator's view of the recipient
     // (0 to 1), then the recipient's view of the initiator (1 to 0). A side with nothing offered is left out.
     public IReadOnlyList<SideOptions> DyadSides()
@@ -192,6 +207,21 @@ public sealed record TriggerSpec(
         var sides = new List<SideOptions>();
         if (InitiatorSide.Count > 0) sides.Add(new SideOptions(0, 1, InitiatorSide));
         if (RecipientSide.Count > 0) sides.Add(new SideOptions(1, 0, RecipientSide));
+        return sides;
+    }
+
+    // A group's 2(n−1) sides (CONVERSATION.md 3.2's 1:n shape, as vanilla's interaction with many pawns has it): for
+    // each other speaker in order, the initiator's view of it and its view of the initiator, offered as a dyad's. The
+    // others' views of one another stay as they were: each of them took part beside the initiator, not with every
+    // other one, and a side costs the reply a key and a reaction.
+    public IReadOnlyList<SideOptions> GroupSides(int speakers)
+    {
+        var sides = new List<SideOptions>();
+        for (var other = 1; other < speakers; other++)
+        {
+            if (InitiatorSide.Count > 0) sides.Add(new SideOptions(0, other, InitiatorSide));
+            if (RecipientSide.Count > 0) sides.Add(new SideOptions(other, 0, RecipientSide));
+        }
         return sides;
     }
 }
@@ -264,6 +294,15 @@ public static class ConversationCatalog
     public static TriggerSpec FightAftermathAlone { get; } = new("FightAftermathAlone", ConversationTier.B, 4, 2_500, 160, Calm, [], [])
     { Trigger = "fight_aftermath", Monologue = true };
 
+    // A few colonists gathered at a party, a game or a table (CONVERSATION.md 24): the initiator gets a talk going with
+    // two to four others. It accompanies nothing of vanilla's and leaves what a chitchat would: each other speaker's
+    // view of the initiator none (vanilla's chitchat) or slighted, the initiator's of each none. Its throttle holds the
+    // same group (ConversationKeys.Group) for a day; the budget grows with the group (GroupRules.Budget).
+    public static TriggerSpec GroupChat { get; } = new("GroupChat", ConversationTier.B, 2, GroupRules.GroupThrottleTicks, GroupRules.Budget(GroupRules.MinSpeakers), Calm,
+        [SmallTalk, new(ConversationThought.Slighted, -3, -1)],
+        [SmallTalk])
+    { Trigger = "group_chat", Group = true };
+
     public static TriggerSpec MentalBreak { get; } = new("MentalBreak", ConversationTier.B, 4, 2_500, 160, Calm, [], []) { Trigger = "mental_break", Monologue = true };
 
     // A warden session's closing recruit attempt (9.4), voiced after vanilla's worker settled it: a threshold outcome
@@ -283,11 +322,13 @@ public static class ConversationCatalog
     // The ending the prompt states and the lines climb to: a rolled fight, or none.
     public static ConversationEnding? Ending(bool fightRolled) => fightRolled ? ConversationEnding.SocialFight : null;
 
-    // A dyad of the kind, or the longer climb of a rolled fight; a monologue's line or two.
-    public static LineBounds Lines(TriggerSpec spec, bool fightRolled)
+    // A dyad of the kind, or the longer climb of a rolled fight; a monologue's line or two; a group's lines at the budget
+    // its size takes.
+    public static LineBounds Lines(TriggerSpec spec, bool fightRolled, int speakers = 2)
     {
         ArgumentNullException.ThrowIfNull(spec);
         if (spec.Monologue) return LineBounds.Monologue(spec.Budget);
+        if (spec.Group) return LineBounds.Group(GroupRules.Budget(speakers));
         return LineBounds.Dyad(fightRolled ? FightBudget : spec.Budget);
     }
 }
@@ -422,5 +463,13 @@ public static class ConversationKeys
     {
         var (low, high) = a < b ? (a, b) : (b, a);
         return string.Create(CultureInfo.InvariantCulture, $"{def}:{low}:{high}");
+    }
+
+    // The per-group throttle key: the def and the pawns in ascending id, so the same few gathered again are held back
+    // whoever opens.
+    public static string Group(string def, IEnumerable<int> pawns)
+    {
+        ArgumentNullException.ThrowIfNull(pawns);
+        return $"{def}:{string.Join(':', pawns.Distinct().Order())}";
     }
 }

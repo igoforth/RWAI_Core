@@ -231,13 +231,14 @@ public static class TopicWeights
     // Insult's initiator only what it has on the listener (their shared events), its own things a fifth; a romance,
     // proposal or breakup what the pair shares and what lasts, never the moment's situational items; a recruit talk's
     // prisoner its past, wants and fears. A fight's aftermath and a break draw nothing (TopicSampler.Counts).
+    // A few gathered talk as a chitchat does.
     public static double Fit(string def, TopicItem item, bool initiator)
     {
         ArgumentNullException.ThrowIfNull(item);
         var situational = TopicWords.Situational(item.Kind);
         switch (def)
         {
-            case "Chitchat":
+            case "Chitchat" or "GroupChat":
                 if (item.Kind == TopicKind.Memory)
                 {
                     var fit = item.AgeDays < RecentDays ? 1.5 : 1.0;
@@ -340,6 +341,11 @@ public static class TopicSampler
         "RecruitAttempt" => (0, 1),
         _ => (1, 1),
     };
+
+    // How many items each of a group's speakers draws, initiator first: one each, so five gathered list five items
+    // (CONVERSATION.md 24); the local 2B lists the initiator's and the next speaker's only.
+    public static IReadOnlyList<int> GroupCounts(int speakers, bool small) =>
+        [.. Enumerable.Range(0, Math.Max(0, speakers)).Select(i => small && i > 1 ? 0 : 1)];
 
     // The weighted items, best key first, `count` of them at most, none whose Id is excluded; with deepFirst the first
     // is the best-keyed item TopicWeights.Deep accepts, when there is one.
@@ -489,6 +495,22 @@ public sealed class TopicLedger
                 if (recent[i].Speakers.Any(s => s.Id == pawn)) found.Add(recent[i]);
             }
             return found;
+        }
+    }
+
+    // The latest talks among a group inside the window before nowTick, newest first: every talk two of them had, each
+    // conversation once however many of them were in it.
+    public IReadOnlyList<PairTalk> GroupTalks(IReadOnlyCollection<int> group, long nowTick, int limit = MaxTalks, long windowTicks = TalkWindowTicks)
+    {
+        ArgumentNullException.ThrowIfNull(group);
+        lock (gate)
+        {
+            var found = talks
+                .Where(t => group.Contains(t.A) && group.Contains(t.B) && t.Tick <= nowTick && nowTick - t.Tick <= windowTicks)
+                .OrderByDescending(t => t.Tick)
+                .DistinctBy(t => (t.Tick, t.Def, t.Gist))
+                .Take(limit);
+            return [.. found];
         }
     }
 

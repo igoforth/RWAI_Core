@@ -93,7 +93,7 @@ public class PythonInteropTests
             Assert.Empty(spoken.Used!);
             Assert.Equal("stub", spoken.Gist);
 
-            // a rolled romance: its ending beside the calm word, no sides; and a break line, one speaker alone
+            // a rolled romance: its ending beside the calm word, no sides
             var romance = Conversations.ConversationCatalog.RomanceAttempt;
             var rebuffed = fight with
             {
@@ -105,21 +105,7 @@ public class PythonInteropTests
             var voiced = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(4, DateTime.UtcNow, SupportedLanguage.English, rebuffed), CancellationToken.None)).Result);
             Assert.Equal("none", voiced.Escalation);
             Assert.Empty(voiced.Sides);
-            var alone = Conversations.ConversationCatalog.MentalBreak;
-            var monologue = fight with
-            {
-                Key = "c3",
-                Trigger = new Conversations.ConversationTrigger(alone.Trigger, null, alone.Def, alone.Tier, alone.Severity, "Ada is losing control (sad wander) and speaks aloud, to no one in particular.", null,
-                    [], Conversations.ConversationCatalog.Offered(alone, 0, fightRolled: false)),
-                Speakers = [fight.Speakers[0]],
-                Lines = Conversations.ConversationCatalog.Lines(alone, fightRolled: false),
-                Talked = [],
-                Topics = [],
-            };
-            var said = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(5, DateTime.UtcNow, SupportedLanguage.English, monologue), CancellationToken.None)).Result);
-            Assert.InRange(said.Lines.Count, 1, 2);
-            Assert.All(said.Lines, line => Assert.Equal(0, line.Speaker));
-
+            await OneAndManyRoundTrip(transport, fight);
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
 
@@ -132,6 +118,44 @@ public class PythonInteropTests
             if (File.Exists(socket)) File.Delete(socket);
             if (Directory.Exists(root)) Directory.Delete(root, recursive: true);
         }
+    }
+
+    // a break line, one speaker alone; and a few gathered: four speakers, only the sides with a choice asked (each other
+    // speaker's view of the initiator)
+    private static async Task OneAndManyRoundTrip(JsonRpcTransport transport, Job.Conversation fight)
+    {
+        var alone = Conversations.ConversationCatalog.MentalBreak;
+        var monologue = fight with
+        {
+            Key = "c3",
+            Trigger = new Conversations.ConversationTrigger(alone.Trigger, null, alone.Def, alone.Tier, alone.Severity, "Ada is losing control (sad wander) and speaks aloud, to no one in particular.", null,
+                [], Conversations.ConversationCatalog.Offered(alone, 0, fightRolled: false)),
+            Speakers = [fight.Speakers[0]],
+            Lines = Conversations.ConversationCatalog.Lines(alone, fightRolled: false),
+            Talked = [],
+            Topics = [],
+        };
+        var said = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(5, DateTime.UtcNow, SupportedLanguage.English, monologue), CancellationToken.None)).Result);
+        Assert.InRange(said.Lines.Count, 1, 2);
+        Assert.All(said.Lines, line => Assert.Equal(0, line.Speaker));
+
+        var gathered = Conversations.ConversationCatalog.GroupChat;
+        var four = new[] { fight.Speakers[0], fight.Speakers[1], new Conversations.ConversationSpeaker(5, "Cy", null, 20, "Cy.", ""), new Conversations.ConversationSpeaker(6, "Dee", "female", 31, "Dee.", "Dee is dancing.") };
+        var group = fight with
+        {
+            Key = "c4",
+            Trigger = new Conversations.ConversationTrigger(gathered.Trigger, "Chitchat", "chitchat", gathered.Tier, gathered.Severity, "Ada gets a conversation going with Bo, Cy and Dee.", null,
+                [.. gathered.Sides(four.Length).Where(side => side.HasChoice)], Conversations.ConversationCatalog.Offered(gathered, 0, fightRolled: false)),
+            Speakers = four,
+            Lines = Conversations.ConversationCatalog.Lines(gathered, fightRolled: false, four.Length),
+            Topics = [new Conversations.TopicOffer(3, "a want", "a dance floor")],
+        };
+        var chatted = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(6, DateTime.UtcNow, SupportedLanguage.English, group), CancellationToken.None)).Result);
+        Assert.InRange(chatted.Lines.Count, 3, 8);
+        Assert.Equal(0, chatted.Lines[0].Speaker);
+        Assert.All(chatted.Lines, line => Assert.InRange(line.Speaker, 0, 3));
+        Assert.Equal([(1, 0), (2, 0), (3, 0)], chatted.Sides.Select(side => (side.From, side.To)));
+        Assert.Equal("none", chatted.Escalation);
     }
 }
 

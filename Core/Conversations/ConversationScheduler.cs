@@ -9,7 +9,8 @@ namespace AICore.Conversations;
 // (a dev action, a player's order) skips the budget and the caps but never puts a pawn in two conversations at once.
 // FollowsEvent marks a situation that voices what the game just did (a fight's end, a break, a recruit attempt): the
 // per-pawn cooldown, which paces the talk that led there, does not hold it back; the bucket, the daily cap and the
-// pair throttle still do.
+// pair throttle still do. Ambient marks talk nothing in the game waits for (a few gathered, CONVERSATION.md 24): like
+// chitchat it needs a speaker on screen or selected and the bucket over half full, but it may queue.
 public sealed record ConversationCandidate(
     string Key,
     ConversationTier Tier,
@@ -24,7 +25,8 @@ public sealed record ConversationCandidate(
     long PairThrottleTicks = 0,
     int Cost = 1,
     bool Forced = false,
-    bool FollowsEvent = false)
+    bool FollowsEvent = false,
+    bool Ambient = false)
 {
     // Severity, plus 2 with the selected pawn, plus 1 on screen, plus 1 for a pair with history.
     public int Priority => Severity + (Selected ? 2 : 0) + (OnScreen ? 1 : 0) + (History ? 1 : 0);
@@ -80,7 +82,8 @@ public sealed record SchedulerSnapshot(
 //     an event), past its daily cap, or the pair is inside its throttle window;
 //  3. admit when the bucket and the lane allow;
 //  4. otherwise an intercepted trigger is declined (vanilla runs now) and any other queued.
-// Chitchat is admitted only with a participant on screen or selected and the bucket over half full, and never queued.
+// Chitchat is admitted only with a participant on screen or selected and the bucket over half full, and never queued;
+// an ambient trigger takes the same bar and may queue.
 // A provider whose plan takes only tiers A and B (Claude Code) declines tier C.
 public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate rate = ConversationRate.Normal)
 {
@@ -122,6 +125,9 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
     public bool IsQueued(string key) => queue.Exists(q => string.Equals(q.Candidate.Key, key, StringComparison.Ordinal));
 
     public bool Speaking(int pawn) => inFlight.Values.Any(c => c.Speakers.Contains(pawn));
+
+    // Whether the pair (or group) key is inside its throttle window at tick.
+    public bool PairHeld(string pairKey, long tick) => pairs.TryGetValue(pairKey, out var until) && tick < until;
 
     public SchedulerVerdict Offer(ConversationCandidate candidate, SchedulerGate gate, double now, long tick)
     {
@@ -224,6 +230,8 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
             if (candidate.PairKey is { } pair && pairs.TryGetValue(pair, out var until) && tick < until) return Decline("pair throttle");
             if (candidate.Chitchat && !(candidate.OnScreen || candidate.Selected)) return Decline("chitchat off screen");
             if (candidate.Chitchat && !Budget.AboveHalf(now)) return Decline("chitchat budget");
+            if (candidate.Ambient && !(candidate.OnScreen || candidate.Selected)) return Decline("ambient off screen");
+            if (candidate.Ambient && !Budget.AboveHalf(now)) return Decline("ambient budget");
         }
         var lane = LaneOpen(gate);
         if (lane && (candidate.Forced || Budget.CanSpend(candidate.Cost, candidate.Tier))) return new SchedulerVerdict(Admission.Admit, "admitted");
