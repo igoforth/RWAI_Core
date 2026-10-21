@@ -319,12 +319,15 @@ public static class ConversationEffects
     public static ConversationEscalation Escalation(IReadOnlyList<ConversationEscalation> offered, string? reply, bool fightRolled) =>
         fightRolled ? ConversationEscalation.SocialFight : Escalation(offered, reply);
 
-    // At apply time a fight whose preconditions broke (apart, drafted, downed, in a mental state, not possible both
-    // ways) becomes a cold shoulder; a cold shoulder or fight with a speaker gone is dropped.
-    public static ConversationEscalation AtApply(ConversationEscalation chosen, bool bothAlive, bool fightPossibleNow) => chosen switch
+    // At apply time a cold shoulder or fight with a speaker gone is dropped. A fight is only ever the one vanilla's
+    // roll started, so it never cools to a cold shoulder: when the two are already at it (the game started a fight
+    // between them meanwhile) the fight stands as what happened, and when its preconditions broke (drafted, downed,
+    // in another mental state, out of reach, not possible both ways) nothing comes of it.
+    public static ConversationEscalation AtApply(ConversationEscalation chosen, bool bothAlive, bool fightPossibleNow, bool fightingNow) => chosen switch
     {
         _ when !bothAlive => ConversationEscalation.None,
-        ConversationEscalation.SocialFight when !fightPossibleNow => ConversationEscalation.ColdShoulder,
+        ConversationEscalation.SocialFight when fightingNow => ConversationEscalation.SocialFight,
+        ConversationEscalation.SocialFight when !fightPossibleNow => ConversationEscalation.None,
         _ => chosen,
     };
 

@@ -170,6 +170,27 @@ public class ConversationSchedulerTests
     }
 
     [Fact]
+    public void A_situation_that_follows_an_event_is_not_held_back_by_the_talk_that_led_to_it()
+    {
+        var scheduler = new ConversationScheduler(BudgetPolicy.For(ModelProvider.ChatGpt, ModelSize.SMALL));
+        var chat = new ConversationCandidate("c", ConversationTier.C, 1, [1, 2], Intercepted: true, OnScreen: true);
+        Assert.True(scheduler.Offer(chat, SchedulerGate.Open, 0, 0).Admitted);
+        scheduler.Finished("c");
+
+        // the chitchat ended in a fight; its aftermath comes inside the chitchat's cooldown
+        var key = ConversationKeys.Pair("FightAftermath", 1, 2);
+        var aftermath = new ConversationCandidate("f", ConversationTier.B, 4, [1, 2], Intercepted: false, PairKey: key, PairThrottleTicks: 2_500, FollowsEvent: true);
+        Assert.True(scheduler.Offer(aftermath, SchedulerGate.Open, 30, 600).Admitted);
+        scheduler.Finished("f");
+        // still one per pair inside the throttle, and a busy speaker still waits
+        Assert.Equal("pair throttle", scheduler.Offer(aftermath with { Key = "g" }, SchedulerGate.Open, 40, 1_200).Reason);
+        Assert.True(scheduler.Offer(Talk("busy", ConversationTier.A, speakers: [3, 4]), SchedulerGate.Open, 40, 1_200).Admitted);
+        Assert.Equal("speaker busy", scheduler.Offer(aftermath with { Key = "h", Speakers = [3, 5], PairKey = null }, SchedulerGate.Open, 40, 1_200).Reason);
+        // the chat loop's own talk still waits out the cooldown
+        Assert.Equal("speaker cooldown", scheduler.Offer(Talk("b", speakers: [1, 6]), SchedulerGate.Open, 45, 1_200).Reason);
+    }
+
+    [Fact]
     public void A_pawn_voices_at_most_twelve_b_and_c_conversations_a_day()
     {
         var scheduler = new ConversationScheduler(BudgetPolicy.For(ModelProvider.ChatGpt, ModelSize.SMALL), ConversationRate.High);
@@ -371,7 +392,7 @@ public class ConversationEffectsTests
     }
 
     [Fact]
-    public void An_escalation_not_offered_is_none_and_a_fight_that_cannot_start_cools_to_a_cold_shoulder()
+    public void An_escalation_not_offered_is_none()
     {
         var calm = ConversationCatalog.Offered(ConversationCatalog.DeepTalk, -60, fightRolled: false);
         Assert.Equal(ConversationEscalation.None, ConversationEffects.Escalation(calm, "social_fight"));
@@ -380,8 +401,24 @@ public class ConversationEffectsTests
         Assert.DoesNotContain(ConversationEscalation.SocialFight, heated);
         Assert.Equal(ConversationEscalation.ColdShoulder, ConversationEffects.Escalation(heated, "cold_shoulder"));
 
-        Assert.Equal(ConversationEscalation.ColdShoulder, ConversationEffects.AtApply(ConversationEscalation.SocialFight, bothAlive: true, fightPossibleNow: false));
-        Assert.Equal(ConversationEscalation.None, ConversationEffects.AtApply(ConversationEscalation.ColdShoulder, bothAlive: false, fightPossibleNow: true));
+        Assert.Equal(ConversationEscalation.None, ConversationEffects.AtApply(ConversationEscalation.ColdShoulder, bothAlive: false, fightPossibleNow: true, fightingNow: false));
+        Assert.Equal(ConversationEscalation.ColdShoulder, ConversationEffects.AtApply(ConversationEscalation.ColdShoulder, bothAlive: true, fightPossibleNow: false, fightingNow: false));
+    }
+
+    [Fact]
+    public void A_rolled_fight_never_cools_to_a_cold_shoulder()
+    {
+        var offered = ConversationCatalog.Offered(ConversationCatalog.ChitchatSpec, -80, fightRolled: true);
+        // the reply cannot trade the fight for a cold shoulder
+        var chosen = ConversationEffects.Escalation(offered, "cold_shoulder", fightRolled: true);
+        Assert.Equal(ConversationEscalation.SocialFight, chosen);
+
+        Assert.Equal(ConversationEscalation.SocialFight, ConversationEffects.AtApply(chosen, bothAlive: true, fightPossibleNow: true, fightingNow: false));
+        // drafted, downed, out of reach: nothing comes of it
+        Assert.Equal(ConversationEscalation.None, ConversationEffects.AtApply(chosen, bothAlive: true, fightPossibleNow: false, fightingNow: false));
+        // the game set them fighting meanwhile (always social fight, another interaction's roll): the fight stands
+        Assert.Equal(ConversationEscalation.SocialFight, ConversationEffects.AtApply(chosen, bothAlive: true, fightPossibleNow: false, fightingNow: true));
+        Assert.Equal(ConversationEscalation.None, ConversationEffects.AtApply(chosen, bothAlive: false, fightPossibleNow: false, fightingNow: true));
     }
 
     [Theory]

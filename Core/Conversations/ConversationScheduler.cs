@@ -7,6 +7,9 @@ namespace AICore.Conversations;
 // and PairThrottleTicks are the per-pair throttle (ConversationKeys.Pair and the spec's window). OnScreen, Selected and
 // History (a family relation, lovers, or an opinion of 40 or more in magnitude either way) raise the priority; Forced
 // (a dev action, a player's order) skips the budget and the caps but never puts a pawn in two conversations at once.
+// FollowsEvent marks a situation that voices what the game just did (a fight's end, a break, a recruit attempt): the
+// per-pawn cooldown, which paces the talk that led there, does not hold it back; the bucket, the daily cap and the
+// pair throttle still do.
 public sealed record ConversationCandidate(
     string Key,
     ConversationTier Tier,
@@ -20,7 +23,8 @@ public sealed record ConversationCandidate(
     string? PairKey = null,
     long PairThrottleTicks = 0,
     int Cost = 1,
-    bool Forced = false)
+    bool Forced = false,
+    bool FollowsEvent = false)
 {
     // Severity, plus 2 with the selected pawn, plus 1 on screen, plus 1 for a pair with history.
     public int Priority => Severity + (Selected ? 2 : 0) + (OnScreen ? 1 : 0) + (History ? 1 : 0);
@@ -72,8 +76,8 @@ public sealed record SchedulerSnapshot(
 //
 // Offer runs the rules in order:
 //  1. decline when the gate is closed (not Online, the limit not ok, recording or the feature off);
-//  2. decline when a speaker is in a conversation in flight, inside its real-time cooldown, past its daily cap, or
-//     the pair is inside its throttle window;
+//  2. decline when a speaker is in a conversation in flight, inside its real-time cooldown (unless the trigger follows
+//     an event), past its daily cap, or the pair is inside its throttle window;
 //  3. admit when the bucket and the lane allow;
 //  4. otherwise an intercepted trigger is declined (vanilla runs now) and any other queued.
 // Chitchat is admitted only with a participant on screen or selected and the bucket over half full, and never queued.
@@ -215,7 +219,7 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
         if (!candidate.Forced)
         {
             if (Budget.Policy.TiersAbOnly && candidate.Tier == ConversationTier.C) return Decline("tier C off on this provider");
-            if (candidate.Speakers.Any(p => InCooldown(p, candidate.Tier, now))) return Decline("speaker cooldown");
+            if (!candidate.FollowsEvent && candidate.Speakers.Any(p => InCooldown(p, candidate.Tier, now))) return Decline("speaker cooldown");
             if (candidate.Speakers.Any(p => PastDailyCap(p, candidate.Tier, tick))) return Decline("daily cap");
             if (candidate.PairKey is { } pair && pairs.TryGetValue(pair, out var until) && tick < until) return Decline("pair throttle");
             if (candidate.Chitchat && !(candidate.OnScreen || candidate.Selected)) return Decline("chitchat off screen");

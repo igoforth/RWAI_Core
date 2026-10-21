@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace AICore.Conversations;
 
 // How a pawn stands when a situation would voice it, as the game side reads it: able to say something aloud (alive, on
@@ -54,14 +56,26 @@ public static class SituationRules
     };
 }
 
-// Whether a reply's lines play over the speakers: they are still together (alive, on one map, near each other) and
-// the moment still holds (a break line's break goes on). A reply to an interaction plays only inside LateSeconds, after
-// which the chat loop has moved on; a situation's lines play whenever the reply lands before its timeout. Lines that
-// do not play are still stored and shown in the log.
+// Whether a reply's lines play over the speakers. Every speaker must be alive and on one map (a pawn carried counts
+// where its carrier is), and the moment must still hold (a break line's break goes on). A reply to an interaction
+// plays only near each other and inside LateSeconds, after which the chat loop has moved on; a situation voices what
+// already happened to the speakers (a fight's end, a break), so its lines play wherever each stands, downed or carried
+// off, whenever the reply lands before its timeout. Lines that do not play are still stored and shown in the log.
 public static class ConversationPlayback
 {
     public const double LateSeconds = 20;
 
-    public static bool Plays(bool accompanies, double seconds, bool together, bool momentHolds) =>
-        together && momentHolds && (accompanies || seconds <= LateSeconds);
+    // Why the lines do not play, for the dev feed, or null when they do.
+    public static string? NotPlayed(bool accompanies, double seconds, bool alive, bool sameMap, bool near, bool momentHolds)
+    {
+        if (!alive) return "a speaker died";
+        if (!sameMap) return "the speakers are on different maps";
+        if (!momentHolds) return "the moment passed";
+        if (accompanies) return null;
+        if (!near) return "the speakers moved apart";
+        return seconds <= LateSeconds ? null : string.Create(CultureInfo.InvariantCulture, $"the reply came after {seconds:0.0} s");
+    }
+
+    public static bool Plays(bool accompanies, double seconds, bool alive, bool sameMap, bool near, bool momentHolds) =>
+        NotPlayed(accompanies, seconds, alive, sameMap, near, momentHolds) is null;
 }
