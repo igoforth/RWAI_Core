@@ -134,11 +134,21 @@ public static class ConversationWords
         thought is ConversationThought.KindWords or ConversationThought.Insulted && Math.Abs(opinion) >= MoodSideEffectAt;
 }
 
-// One thought a side may take and the opinion range offered with it (inclusive). A fixed thought (chitchat, none)
-// has Min = Max = 0.
+// One thought a side may take and the opinion range offered with it (inclusive). A fixed thought (none) has
+// Min = Max = 0. The model is offered Thought's word; Means is the thought that word applies when it differs: "none"
+// on a talk whose vanilla floor is small talk applies vanilla's chitchat (Ordinary).
 public sealed record ThoughtRange(ConversationThought Thought, int Min, int Max)
 {
     public static ThoughtRange Fixed(ConversationThought thought) => new(thought, 0, 0);
+
+    // "none" offered as the ordinary effect of having talked: it applies vanilla's own thought for it (chitchat's
+    // cumulative +0.66), exactly what vanilla's interaction would have given.
+    public static ThoughtRange Ordinary(ConversationThought vanilla) => Fixed(ConversationThought.None) with { Means = vanilla };
+
+    public ConversationThought? Means { get; init; }
+
+    // The thought this choice applies.
+    public ConversationThought Applies => Means ?? Thought;
 
     public bool HasRange => Min != Max;
 
@@ -197,19 +207,22 @@ public static class ConversationCatalog
     public const int FightBudget = 540;
 
     private static readonly ThoughtRange None = ThoughtRange.Fixed(ConversationThought.None);
-    private static readonly ThoughtRange Chitchat = ThoughtRange.Fixed(ConversationThought.Chitchat);
+
+    // "none" where talking at all leaves vanilla's chitchat: a chitchat (vanilla gives it to both), a deep talk or kind
+    // words that did not land (the recipient's floor). The reaction words never include chitchat itself.
+    private static readonly ThoughtRange SmallTalk = ThoughtRange.Ordinary(ConversationThought.Chitchat);
 
     private static readonly IReadOnlyList<ConversationEscalation> Calm = [ConversationEscalation.None];
     private static readonly IReadOnlyList<ConversationEscalation> Cool = [ConversationEscalation.None, ConversationEscalation.ColdShoulder];
     private static readonly IReadOnlyList<ConversationEscalation> Heated = [ConversationEscalation.None, ConversationEscalation.ColdShoulder, ConversationEscalation.SocialFight];
 
     public static TriggerSpec ChitchatSpec { get; } = new("Chitchat", ConversationTier.C, 1, 6_000, 300, Cool,
-        [Chitchat, new(ConversationThought.Slighted, -3, -1), None],
-        [Chitchat, None]);
+        [SmallTalk, new(ConversationThought.Slighted, -3, -1)],
+        [SmallTalk]);
 
     public static TriggerSpec DeepTalk { get; } = new("DeepTalk", ConversationTier.B, 3, 6_000, 420, Calm,
-        [new(ConversationThought.DeepTalk, 3, 15), Chitchat, None],
-        [new(ConversationThought.DeepTalk, 3, 15), Chitchat, None]);
+        [new(ConversationThought.DeepTalk, 3, 15), SmallTalk],
+        [new(ConversationThought.DeepTalk, 3, 15), SmallTalk]);
 
     public static TriggerSpec Slight { get; } = new("Slight", ConversationTier.B, 4, 2_500, 300, Heated,
         [new(ConversationThought.Slighted, -5, -1), None],
@@ -220,8 +233,8 @@ public static class ConversationCatalog
         [None, new(ConversationThought.Slighted, -5, -1)]);
 
     public static TriggerSpec KindWords { get; } = new("KindWords", ConversationTier.B, 3, 6_000, 360, Calm,
-        [new(ConversationThought.KindWords, 5, 15), Chitchat],
-        [None, Chitchat]);
+        [new(ConversationThought.KindWords, 5, 15), SmallTalk],
+        [None]);
 
     public static IReadOnlyList<TriggerSpec> PhaseOne { get; } = [ChitchatSpec, DeepTalk, Slight, Insult, KindWords];
 
@@ -282,7 +295,8 @@ public static class ConversationCatalog
 // Validation of a reply's effects against what the trigger offered, after the grammar (which makes these impossible
 // on the local model; a hosted reply is checked only by the schema): a thought not offered for the side is none, a
 // thought whose sign disagrees with its opinion takes the thought's vanilla value, and a value outside the range is
-// clamped. Sides the trigger did not offer are dropped, and a missing side is none.
+// clamped. Sides the trigger did not offer are dropped, and a missing side is none. A side records the thought it
+// applies: a none that means vanilla's chitchat is stored as chitchat.
 public static class ConversationEffects
 {
     public static ConversationSide Clamp(SideOptions options, ConversationSide? reply)
@@ -297,7 +311,7 @@ public static class ConversationEffects
         }
         var opinion = range.HasRange ? reply?.Opinion ?? 0 : range.Min;
         if (range.HasRange && Math.Sign(opinion) != Math.Sign(ConversationWords.VanillaOpinion(tag))) opinion = ConversationWords.VanillaOpinion(tag);
-        return new ConversationSide(options.From, options.To, ConversationWords.Of(range.Thought), range.Clamp(opinion));
+        return new ConversationSide(options.From, options.To, ConversationWords.Of(range.Applies), range.Clamp(opinion));
     }
 
     // Every offered side once, in the offered order, each from the reply's side with the same (From, To).

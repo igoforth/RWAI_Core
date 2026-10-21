@@ -110,8 +110,9 @@ public abstract record EventPayload
     // tick is the apply tick; TriggerTick is when it was said). Trigger names what started it ("interaction", ...),
     // Def the vanilla InteractionDef and LogId its PlayLogEntry when there is one. Speakers lists the voiced pawns,
     // initiator first, and each line's Speaker indexes it; About is a pawn talked about who has no voice. Lines hold
-    // name placeholders (NameTokens); every other field keeps the names as they stood. Sides is the opinion each
-    // speaker took of another, Escalation none, cold_shoulder or social_fight. Gist is what they spoke of in a short
+    // name placeholders (NameTokens) and mark a speaker's unspoken thoughts (ConversationLine.Thought); every other
+    // field keeps the names as they stood. Sides is the opinion each speaker took of another, Escalation none,
+    // cold_shoulder or social_fight. Gist is what they spoke of in a short
     // phrase (name placeholders too) and Topics the drawn items the lines touched (CONVERSATION.md 16.7); both are null
     // in rows written before them. Ending is what the game decided and the words played out
     // (ConversationWords.Of(ConversationEnding): romance_accepted, broke_up, recruited, ...), "void" when it no longer
@@ -142,8 +143,10 @@ public abstract record EventPayload
     }
 }
 
-// One line of a conversation: the index of its speaker in the conversation's speakers and the words.
-public sealed record ConversationLine(int Speaker, string Text);
+// One line of a conversation: the index of its speaker in the conversation's speakers and the words. Thought is true
+// for a line the speaker thinks and leaves unsaid, null for a spoken line (rows written before thoughts read as
+// spoken, and a spoken line stores no thought field).
+public sealed record ConversationLine(int Speaker, string Text, bool? Thought = null);
 
 // How one speaker (From, an index into the speakers) came away about another (To): a thought tag from the fixed set
 // (ConversationThoughts) and the opinion it carries, already inside the trigger's bounds.

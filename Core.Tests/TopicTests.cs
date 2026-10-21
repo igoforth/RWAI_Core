@@ -375,12 +375,13 @@ public class TopicTextTests
         var persona = new Persona("warm", "plain", "hopeful", "a full kitchen", "fire", "hums");
         var origin = new PawnOrigin("⟦pawn:1|Odile⟧ grew up in a river town. She cooked for a caravan.");
 
-        var card = PawnCard.Voice("Odile", persona, origin, key => key == "pawn:1" ? "Odile" : null);
+        var card = PawnCard.Voice(persona, origin, key => key == "pawn:1" ? "Odile" : null);
 
-        Assert.Equal("Odile: warm temperament, plain speech, hopeful outlook.\nOdile grew up in a river town.\n", card);
+        Assert.Equal("warm temperament, plain speech, hopeful outlook.\nOdile grew up in a river town.\n", card);
         Assert.DoesNotContain("kitchen", card, StringComparison.Ordinal);
-        Assert.Equal("Odile.\nOdile grew up in a river town.\n", PawnCard.Voice("Odile", null, origin));
-        Assert.Null(PawnCard.Voice("Odile", null, null));
+        Assert.Equal("Odile grew up in a river town.\n", PawnCard.Voice(null, origin));
+        Assert.Equal("warm temperament, plain speech, hopeful outlook.\n", PawnCard.Voice(persona, null));
+        Assert.Null(PawnCard.Voice(null, null));
         Assert.True(PawnCard.Tokens(card!) < 40);
     }
 }

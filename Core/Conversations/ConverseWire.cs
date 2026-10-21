@@ -18,7 +18,7 @@ namespace AICore;
 // already decided, ConversationWords.Of(ConversationEnding)) travel as null when absent.
 // escalations holds "none", or exactly "social_fight" when that is the ending. One speaker alone is a monologue: no
 // sides, lines of that speaker only.
-// result: {lines: [{speaker, text}], sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
+// result: {lines: [{speaker, text, thought?}] (thought true on a line the speaker leaves unsaid, absent on speech), sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
 //   used: [index into topics] (on the local provider also what the lines say of them), gist (null when the reply had none)}
 // A bad param is -32602, a reply that does not parse -32603, a provider failure -32603 with data {code, status}.
 public sealed record ConverseParams(

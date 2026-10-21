@@ -369,8 +369,55 @@ public class ConversationEffectsTests
     [Fact]
     public void A_thought_not_offered_for_the_side_is_none()
     {
-        var side = ConversationEffects.Clamp(DeepTalkRecipient, new ConversationSide(1, 0, "insulted", -10));
+        var side = ConversationEffects.Clamp(ConversationCatalog.Slight.DyadSides()[1], new ConversationSide(1, 0, "insulted", -10));
         Assert.Equal(("none", 0), (side.Thought, side.Opinion));
+    }
+
+    [Fact]
+    public void No_side_offers_chitchat_as_a_word()
+    {
+        var words = ConversationCatalog.Held.Append(ConversationCatalog.FightAftermath)
+            .SelectMany(spec => spec.DyadSides()).SelectMany(side => side.Thoughts).Select(t => ConversationWords.Of(t.Thought));
+        Assert.DoesNotContain("chitchat", words);
+    }
+
+    [Fact]
+    public void None_on_a_chitchat_applies_vanilla_s_chitchat_to_both()
+    {
+        var sides = ConversationCatalog.ChitchatSpec.DyadSides();
+        // the initiator has none alone, the recipient none or slighted, as the reply's schema offers them
+        Assert.Equal(["none"], sides[0].Thoughts.Select(t => ConversationWords.Of(t.Thought)));
+        Assert.Equal(["none", "slighted"], sides[1].Thoughts.Select(t => ConversationWords.Of(t.Thought)));
+        Assert.Equal(new ConversationSide(0, 1, "chitchat", 0), ConversationEffects.Clamp(sides[0], new ConversationSide(0, 1, "none", 0)));
+        Assert.Equal(new ConversationSide(1, 0, "chitchat", 0), ConversationEffects.Clamp(sides[1], new ConversationSide(1, 0, "none", 0)));
+        Assert.Equal(new ConversationSide(1, 0, "slighted", -2), ConversationEffects.Clamp(sides[1], new ConversationSide(1, 0, "slighted", -2)));
+        // a missing side or a word not offered falls to the same ordinary effect
+        Assert.Equal("chitchat", ConversationEffects.Clamp(sides[0], null).Thought);
+        Assert.Equal("chitchat", ConversationEffects.Clamp(sides[1], new ConversationSide(1, 0, "insulted", -9)).Thought);
+    }
+
+    [Fact]
+    public void None_on_a_deep_talk_or_kind_words_falls_to_chitchat_and_elsewhere_stays_nothing()
+    {
+        Assert.Equal("chitchat", ConversationEffects.Clamp(DeepTalkRecipient, new ConversationSide(1, 0, "none", 0)).Thought);
+        Assert.Equal("chitchat", ConversationEffects.Clamp(DeepTalkRecipient, new ConversationSide(1, 0, "insulted", -10)).Thought);
+        var kind = ConversationCatalog.KindWords.DyadSides();
+        // vanilla gives the one who says kind words nothing, and the one who hears them at least small talk
+        Assert.Equal("none", ConversationEffects.Clamp(kind[0], new ConversationSide(0, 1, "none", 0)).Thought);
+        Assert.Equal("chitchat", ConversationEffects.Clamp(kind[1], new ConversationSide(1, 0, "none", 0)).Thought);
+        Assert.Equal("none", ConversationEffects.Clamp(ConversationCatalog.Slight.DyadSides()[1], new ConversationSide(1, 0, "none", 0)).Thought);
+        Assert.Equal("none", ConversationEffects.Clamp(ConversationCatalog.FightAftermath.DyadSides()[0], new ConversationSide(0, 1, "none", 0)).Thought);
+    }
+
+    [Fact]
+    public void The_wire_offers_none_where_it_means_chitchat()
+    {
+        var wire = ConverseWire.Params(new Job.Conversation("c",
+            new ConversationTrigger("interaction", "Chitchat", "chitchat", ConversationTier.C, 1, "Ada makes small talk with Bo.", null,
+                ConversationCatalog.ChitchatSpec.DyadSides(), [ConversationEscalation.None]),
+            [new ConversationSpeaker(1, "Ada", null, 30, "", ""), new ConversationSpeaker(2, "Bo", null, 30, "", "")], [], "", "",
+            LineBounds.Dyad(300), []), SupportedLanguage.English);
+        Assert.Equal([["none"], ["none", "slighted"]], wire.Trigger.Sides.Select(s => s.Thoughts.Select(t => t.Tag).ToArray()));
     }
 
     [Fact]
@@ -651,7 +698,7 @@ public class SituationTextTests
     {
         Assert.Equal(
             "Ada is eating simple meal. Ada is on edge: grieving Dorn, slept in the cold. Hungry, in pain. Ada has bandaged cut (left arm).\n" +
-            "Ada about Bo: friend (opinion 34), lover; gets on easily; fond memory: kind words.",
+            "Ada about Bo: friend (34), lover; gets on easily; fond memory: kind words.",
             SituationText.Speaker(Ada));
     }
 
@@ -689,7 +736,7 @@ public class SituationTextTests
     [Fact]
     public void A_stance_says_when_two_pawns_grate_and_what_still_stings()
     {
-        Assert.Equal("Bo about Ada: dislikes (opinion -30); grates on Bo; sore memory: insulted.",
+        Assert.Equal("Bo about Ada: dislikes (-30); grates on Bo; sore memory: insulted.",
             SituationText.Stance("Bo", new StanceFacts("Ada", -30, null, -1.5f, "insulted", -1)));
     }
 
@@ -951,6 +998,53 @@ public class ConverseWireTests
         Assert.Contains("\"log_id\":77", payload.ToJson(), StringComparison.Ordinal);
         Assert.Equal(payload.Lines, back.Lines);
         Assert.Equal(payload.Sides, back.Sides);
+    }
+
+    [Fact]
+    public void A_thought_line_round_trips_and_a_spoken_line_stores_no_thought_field()
+    {
+        var payload = new EventPayload.Conversation("interaction", "Slight", 78, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
+            null, "", [new ConversationLine(0, "Nice hat."), new ConversationLine(1, "As if she knows hats.", Thought: true)], null, "none");
+        var json = payload.ToJson();
+
+        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(json));
+
+        Assert.Equal(payload.Lines, back.Lines);
+        Assert.Null(back.Lines[0].Thought);
+        Assert.True(back.Lines[1].Thought);
+        Assert.Contains("{\"speaker\":0,\"text\":\"Nice hat.\"}", json, StringComparison.Ordinal);
+        Assert.Contains("\"thought\":true", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_conversation_stored_before_thoughts_reads_every_line_as_spoken()
+    {
+        const string stored = """{"kind":"conversation","trigger":"interaction","def":"Chitchat","log_id":5,"trigger_tick":1000,"initiator":{"id":1,"name":"Ada"},"speakers":[{"id":1,"name":"Ada"},{"id":2,"name":"Bo"}],"place":"","lines":[{"speaker":0,"text":"Cold out."},{"speaker":1,"text":"It is."}],"escalation":"none"}""";
+
+        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(stored));
+
+        Assert.All(back.Lines, l => Assert.Null(l.Thought));
+    }
+
+    [Fact]
+    public void Clean_keeps_a_thought_marked_and_reads_any_other_line_as_spoken()
+    {
+        IReadOnlyList<ConversationLine> reply = [new(0, "Hello.", Thought: false), new(1, " Not  now. ", Thought: true), new(0, "Fine.")];
+
+        var lines = ConversationLines.Clean(reply, 2, new LineBounds(1, 8, 100));
+
+        Assert.Equal([new ConversationLine(0, "Hello."), new ConversationLine(1, "Not now.", true), new ConversationLine(0, "Fine.")], lines);
+    }
+
+    [Fact]
+    public void A_reply_s_thoughts_read_back_into_the_result_case()
+    {
+        const string reply = """{"lines":[{"speaker":0,"text":"Lovely stew."},{"speaker":0,"text":"Too much salt again.","thought":true},{"speaker":1,"text":"Thanks."}],"sides":[],"escalation":"none","note":null}""";
+
+        var result = ConverseWire.Result(Sample(), JsonSerializer.Deserialize(reply, RpcJsonContext.Default.ConverseWireResult)!);
+
+        Assert.Equal([null, true, null], result.Lines.Select(l => l.Thought));
+        Assert.Equal("Too much salt again.", result.Lines[1].Text);
     }
 
     [Fact]

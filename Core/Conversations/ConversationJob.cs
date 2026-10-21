@@ -55,7 +55,8 @@ public sealed record LineBounds(int Min, int Max, int Budget)
 }
 
 // A reply's lines checked against the request: speakers that index no speaker are dropped, text is trimmed, empty
-// lines go, and Fit holds the rest to the bounds.
+// lines go, a thought stays marked true and every other line reads as spoken (null), and Fit holds the rest to the
+// bounds.
 public static class ConversationLines
 {
     // A sentence ends after one of these that no other follows, where a space comes next or the mark is full width.
@@ -71,7 +72,7 @@ public static class ConversationLines
             if (line is null || line.Speaker < 0 || line.Speaker >= speakers) continue;
             var text = string.Join(' ', (line.Text ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
             if (text.Length == 0) continue;
-            kept.Add(line with { Text = text });
+            kept.Add(line with { Text = text, Thought = line.Thought == true ? true : null });
         }
         return Fit(kept, bounds);
     }

@@ -91,7 +91,7 @@ public sealed record SituationPhrases
 
     // Stance: {0} the speaker, {1} the other, {2} the opinion word, {3} the opinion; Grates' {0} the speaker;
     // FondMemory's and SoreMemory's {0} the memory's label
-    public string Stance { get; init; } = "{0} about {1}: {2} (opinion {3})";
+    public string Stance { get; init; } = "{0} about {1}: {2} ({3})";
     public string GetsOn { get; init; } = "gets on easily";
     public string Grates { get; init; } = "grates on {0}";
     public string FondMemory { get; init; } = "fond memory: {0}";
@@ -228,7 +228,7 @@ public static class SituationText
         return Fit(string.Join('\n', stances.Prepend(body).Where(l => l.Length > 0)), SpeakerChars);
     }
 
-    // "Ada about Bo: friend (opinion 34), lover; gets on easily; fond memory: kind words."
+    // "Ada about Bo: friend (34), lover; gets on easily; fond memory: kind words."
     public static string Stance(string name, StanceFacts stance, SituationPhrases? phrases = null)
     {
         ArgumentNullException.ThrowIfNull(stance);

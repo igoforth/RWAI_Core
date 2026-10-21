@@ -200,11 +200,10 @@ public sealed class ProfileService
     // The voice card a conversation shows (PawnCard.Voice): the persona's three words and the origin's first sentence,
     // as they read now, in the current language only (a part in another one is left out and the pawn queued for its
     // translation, as Card does). Null when the pawn has neither yet.
-    public string? VoiceCard(int pawn, string name)
+    public string? VoiceCard(int pawn)
     {
-        ArgumentNullException.ThrowIfNull(name);
         var records = PromptRecords(pawn);
-        return PawnCard.Voice(name, records.Persona, records.Origin, GameNames.Directory.Resolve, CardLabels.Current);
+        return PawnCard.Voice(records.Persona, records.Origin, GameNames.Directory.Resolve, CardLabels.Current);
     }
 
     // The pawn's parts a prompt may show: those in the current language, every placeholder filled in with the current

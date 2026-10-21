@@ -457,7 +457,7 @@ public sealed class RwaiBridgeTools
             place = c.Place,
             severity = e.Severity,
             speakers = c.Speakers.Select(p => new { id = p.Id, name = p.Name }).ToList(),
-            lines = c.Lines.Select(l => $"{Speaker(l.Speaker)}: {GameNames.Render(l.Text)}").ToList(),
+            lines = c.Lines.Select(l => $"{Speaker(l.Speaker)}{(l.Thought == true ? " (thought)" : "")}: {GameNames.Render(l.Text)}").ToList(),
             sides = c.Sides?.Select(s => new { from = Speaker(s.From), to = Speaker(s.To), thought = s.Thought, opinion = s.Opinion }).ToList(),
             escalation = c.Escalation,
             ending = c.Ending,

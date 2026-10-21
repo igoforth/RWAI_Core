@@ -38,12 +38,12 @@ public class ConversationShapeTests
     public void A_conversation_reads_as_lines_with_the_speakers_names()
     {
         var payload = new EventPayload.Conversation("interaction", "DeepTalk", 77, 90, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
-            null, "Evening.", [new ConversationLine(0, "Sit, \u27e6pawn:2|Bo\u27e7."), new ConversationLine(1, "Thanks.")], [new ConversationSide(1, 0, "deep_talk", 8)], "none");
+            null, "Evening.", [new ConversationLine(0, "Sit, \u27e6pawn:2|Bo\u27e7."), new ConversationLine(1, "Thanks."), new ConversationLine(0, "Good.", Thought: true)], [new ConversationSide(1, 0, "deep_talk", 8)], "none");
         var stored = new StoredEvent(5, "t", 100, EventKind.Conversation, 3, 1, payload.ToJson()) { Pawns = [new EventPawn(1, PawnRole.Doer), new EventPawn(2, PawnRole.Subject)] };
 
         var json = JsonSerializer.Serialize(RwaiBridgeTools.ShapeConversation(stored));
 
-        Assert.Contains("\"lines\":[\"Ada: Sit, Bo.\",\"Bo: Thanks.\"]", json, StringComparison.Ordinal);
+        Assert.Contains("\"lines\":[\"Ada: Sit, Bo.\",\"Bo: Thanks.\",\"Ada (thought): Good.\"]", json, StringComparison.Ordinal);
         Assert.Contains("\"logId\":77", json, StringComparison.Ordinal);
         Assert.Contains("\"from\":\"Bo\",\"to\":\"Ada\"", json, StringComparison.Ordinal);
         Assert.Contains("\"ending\":null", json, StringComparison.Ordinal);

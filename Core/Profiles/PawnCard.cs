@@ -69,11 +69,11 @@ public static class PawnCard
     }
 
     // The voice card a conversation shows (CONVERSATION.md 16.2): how the pawn speaks and who it is, without what it
-    // might talk about, which the conversation draws apart (TopicPool). The persona's three words as Render opens the
-    // card with them, then the origin's first sentence as a fixed identity line; null when the pawn has neither.
-    public static string? Voice(string name, Persona? persona, PawnOrigin? origin, Func<string, string?>? names = null, PawnCardLabels? labels = null)
+    // might talk about, which the conversation draws apart (TopicPool). The server heads the card with the pawn's name,
+    // gender and age, so the card starts with the persona's three words in one sentence, then the origin's first
+    // sentence on its own line as a fixed identity line; null when the pawn has neither.
+    public static string? Voice(Persona? persona, PawnOrigin? origin, Func<string, string?>? names = null, PawnCardLabels? labels = null)
     {
-        ArgumentNullException.ThrowIfNull(name);
         var l = labels ?? PawnCardLabels.English;
         var resolve = names ?? (static _ => null);
         var words = new List<string>();
@@ -85,7 +85,8 @@ public static class PawnCard
         }
         var first = origin is not null && Conversations.TopicText.Sentences(NameTokens.Render(origin.Text, resolve)) is [var opening, ..] ? opening : null;
         if (words.Count == 0 && first is null) return null;
-        var text = new StringBuilder(words.Count > 0 ? TextFrame.Format(l.Persona, name, string.Join(l.ListSeparator, words)) : name + l.FullStop).Append('\n');
+        var text = new StringBuilder();
+        if (words.Count > 0) text.Append(string.Join(l.ListSeparator, words)).Append(l.FullStop).Append('\n');
         if (first is not null) text.Append(ProfileText.Fit(first, VoiceLineChars)).Append('\n');
         return text.ToString();
     }
