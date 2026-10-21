@@ -10,6 +10,21 @@ public class PythonInteropTests
 
     private static string ServerDir => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "AIServer"));
 
+    // The romance again with pair knowledge: an impression in the prompt, both pairs asked, each learns a fact.
+    private static async Task KnowsRoundTrip(JsonRpcTransport transport, Job.Conversation rebuffed, JobResult.Conversation unasked)
+    {
+        Assert.Empty(unasked.Knows ?? []);
+        var knowing = rebuffed with
+        {
+            Key = "c2k",
+            Impressions = [new Conversations.PairImpression(1, 0, "Blunt, but she means well.")],
+            Knows = [new Conversations.KnowsAsk(0, 1), new Conversations.KnowsAsk(1, 0)],
+        };
+        var known = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(7, DateTime.UtcNow, SupportedLanguage.English, knowing), CancellationToken.None)).Result);
+        Assert.Equal([(0, 1), (1, 0)], known.Knows!.Select(k => (k.From, k.To)));
+        Assert.All(known.Knows!, k => Assert.False(string.IsNullOrWhiteSpace(k.Learned)));
+    }
+
     [Fact]
     public async Task Hello_job_ping_and_shutdown_round_trip_through_the_real_server()
     {
@@ -106,6 +121,7 @@ public class PythonInteropTests
             Assert.Equal("none", voiced.Escalation);
             Assert.Empty(voiced.Sides);
             await OneAndManyRoundTrip(transport, fight);
+            await KnowsRoundTrip(transport, rebuffed, voiced);
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
 
@@ -156,6 +172,17 @@ public class PythonInteropTests
         Assert.All(chatted.Lines, line => Assert.InRange(line.Speaker, 0, 3));
         Assert.Equal([(1, 0), (2, 0), (3, 0)], chatted.Sides.Select(side => (side.From, side.To)));
         Assert.Equal("none", chatted.Escalation);
+
+        // the group with pair knowledge: an impression of the initiator in the prompt, only the initiator's pairs asked
+        var knowing = group with
+        {
+            Key = "c4k",
+            Impressions = [new Conversations.PairImpression(2, 0, "Ada deals fair.")],
+            Knows = Conversations.AcquaintanceRules.Pairs(four.Length),
+        };
+        var known = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(8, DateTime.UtcNow, SupportedLanguage.English, knowing), CancellationToken.None)).Result);
+        Assert.Equal([(0, 1), (1, 0), (0, 2), (2, 0), (0, 3), (3, 0)], known.Knows!.Select(k => (k.From, k.To)));
+        Assert.Equal([(1, 0), (2, 0), (3, 0)], known.Sides.Select(side => (side.From, side.To)));
     }
 }
 
@@ -277,10 +304,13 @@ public class PythonConsolidationInteropTests : LedgerTest
 
             // max 2 events: the two most severe, oldest first, scored 1 and 2 by the stub
             Assert.Equal([(second, 1), (third, 2)], result.Events.Select(e => (e.Seq, e.Score)));
+            // the stub judges the first open and the second close
+            Assert.Equal(["open", "close"], result.Events.Select(e => e.Openness));
             Assert.Equal("Ana sorted 2 events.", result.Memory);
             Assert.Equal(2, AICore.Perception.ConsolidationLedger.Apply(session, request, result, 400));
             await session.FlushAsync();
             Assert.Equal([third, second], session.Query.SalienceForPawn(pawn).Select(s => s.EventSeq));
+            Assert.Equal([Ledger.MemoryOpenness.Close, Ledger.MemoryOpenness.Open], session.Query.SalienceForPawn(pawn).Select(s => s.Openness!.Value));
             Assert.Null(session.Query.LatestSalience(pawn, first));
             Assert.Equal(third, AICore.Perception.ConsolidationLedger.Plan(session, pawn).SinceSeq);
 

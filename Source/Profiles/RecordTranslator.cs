@@ -1,4 +1,5 @@
 using System.Globalization;
+using AICore.Conversations;
 using AICore.Ledger;
 using RimWorld;
 using Verse;
@@ -9,7 +10,8 @@ namespace AICore.Profiles;
 // none, so a stored text in another language (TextLanguage) never reaches one: before a job embeds a pawn's parts,
 // Then translates whatever of them is in another language and runs the job from the answer (a failed translation
 // lets the job go anyway, so nothing waits forever). A run covers one pawn: its origin and Bio parts, persona, saga
-// and memory row with the score reasons the prompts read (PawnTranslation.Plan), in batches sent one after another,
+// and memory row with the score reasons the prompts read (PawnTranslation.Plan), and what it knows of others (its
+// acquaintance rows, AcquaintanceTranslation), in batches sent one after another,
 // each answer stored on the game thread as new row versions (Source and Tick unchanged) while the stored text is
 // still the one that was sent. One run per pawn at a time; a job that asks while one runs waits for it.
 // Beside the jobs, the Bio tab and the Profile tab Notice the pawns they draw, and Tick runs a quiet pass after a
@@ -29,6 +31,8 @@ public sealed class RecordTranslator
     private readonly Dictionary<int, Run> runs = [];
     private readonly List<int> waiting = [];
     private readonly HashSet<int> noticed = [];
+    // pawns whose acquaintance rows hold a text in another language, as a conversation found them; cleared by a run
+    private readonly HashSet<int> stale = [];
     private readonly Dictionary<int, (int Failures, DateTime Until)> held = [];
     private LedgerSession? seededFor;
     private SupportedLanguage? scannedFor;
@@ -49,6 +53,8 @@ public sealed class RecordTranslator
         public NameSet Names { get; set; } = NameSet.Empty;
         public IReadOnlyDictionary<string, string> Gone { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
         public IReadOnlyDictionary<string, string> Current { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
+        // the other pawns of the pawn's acquaintance rows the run sends texts of
+        public IReadOnlyList<int> Others { get; set; } = [];
         public uint? JobId { get; set; }
     }
 
@@ -77,7 +83,7 @@ public sealed class RecordTranslator
     public int Running => runs.Count;
 
     // Whether every part of the pawn the prompts read is in the current language.
-    public bool Matches(int pawn) => profiles.StoredRecords(pawn).InLanguage(Language);
+    public bool Matches(int pawn) => !stale.Contains(pawn) && profiles.StoredRecords(pawn).InLanguage(Language);
 
     // Runs next once the pawn's parts are in the current language: at once when they are (or no server or session is
     // there to translate them), else after the translation, with whether it succeeded. A pawn whose translation
@@ -110,6 +116,13 @@ public sealed class RecordTranslator
     {
         if (!noticed.Add(pawn) || runs.ContainsKey(pawn)) return;
         if (!Matches(pawn)) Soon(pawn);
+    }
+
+    // A conversation left out what the pawn knows of another for its language: the pawn's rows go with its next run,
+    // queued ahead of the quiet pass.
+    public void Stale(int pawn)
+    {
+        if (stale.Add(pawn)) Soon(pawn);
     }
 
     // Queues the pawn ahead of the quiet pass (a conversation card left a part out for its language).
@@ -190,6 +203,7 @@ public sealed class RecordTranslator
         }
         waiting.Clear();
         noticed.Clear();
+        stale.Clear();
         held.Clear();
         scannedFor = null;
     }
@@ -206,6 +220,7 @@ public sealed class RecordTranslator
             try
             {
                 found = [.. ReadAll(current).Where(p => p.Value.Mismatched(language) > 0).Select(p => p.Key)];
+                found.AddRange(Acquaintances(current).Where(r => r.Value.Mismatched(language)).Select(r => r.Key.Holder).Distinct().Where(h => !found.Contains(h)));
             }
             catch (Exception ex)
             {
@@ -218,6 +233,8 @@ public sealed class RecordTranslator
                 if (!ReferenceEquals(seededFor, current)) return;
                 scannedFor = language;
                 var mismatched = found.ToHashSet();
+                // a holder whose only texts in another language are what it knows of others
+                stale.UnionWith(found);
                 var colony = PawnsFinder.AllMaps_FreeColonists.Concat(PawnsFinder.AllMaps_PrisonersOfColony).Select(p => p.thingIDNumber).Where(mismatched.Contains).ToList();
                 var others = found.Where(p => !colony.Contains(p) && PawnLookup.Find(p) is not null);
                 waiting.RemoveAll(mismatched.Contains);
@@ -225,6 +242,17 @@ public sealed class RecordTranslator
                 if (waiting.Count > 0) LogTool.Message($"Translations: {waiting.Count} pawns hold texts in another language than {language}; translating them quietly, {colony.Count} of the colony first");
             });
         });
+    }
+
+    // Every acquaintance row along the chain, by its holder and the other pawn.
+    private static Dictionary<(int Holder, int Other), Acquaintance> Acquaintances(LedgerSession current)
+    {
+        var rows = new Dictionary<(int, int), Acquaintance>();
+        foreach (var row in current.Query.LatestStates(Acquaintance.Kind))
+        {
+            if (Acquaintance.TryKey(row.Key, out var holder, out var other) && Acquaintance.FromJson(row.PayloadJson) is { } known) rows[(holder, other)] = known;
+        }
+        return rows;
     }
 
     private static Dictionary<int, PawnRecords> ReadAll(LedgerSession current)
@@ -284,12 +312,16 @@ public sealed class RecordTranslator
         IReadOnlyList<NamedText> placeholders;
         IReadOnlyDictionary<string, string> gone;
         IReadOnlyDictionary<string, string> current;
+        IReadOnlyList<int> others;
         try
         {
             var reasons = records.Memory is { } memory && PawnRecords.MemoryDiffers(memory, run.Language)
                 ? run.Session.Query.TopMemories(run.Pawn, PawnTranslation.Reasons, nowTick).Select(m => m.Salience).ToList()
                 : [];
-            batches = PawnTranslation.Plan(records, reasons, run.Language);
+            var known = Acquaintances(run.Session).Where(r => r.Key.Holder == run.Pawn).ToDictionary(r => r.Key.Other, r => r.Value);
+            var acquaintances = AcquaintanceTranslation.Groups(known, run.Language);
+            batches = [.. PawnTranslation.Plan(records, reasons, run.Language), .. PawnTranslation.Pack(acquaintances)];
+            others = [.. known.Keys];
             placeholders = [.. batches.SelectMany(b => b).SelectMany(t => NameTokens.Placeholders(t.Text))];
             var directory = GameNames.Directory;
             var unresolved = directory.Unresolved(placeholders);
@@ -305,6 +337,7 @@ public sealed class RecordTranslator
         {
             if (!IsCurrent(run)) return;
             run.Batches = batches;
+            run.Others = others;
             run.Current = current;
             run.Gone = gone;
             // the reasons' placeholders too, which the records read on the game thread did not hold; a gone label is no name
@@ -352,7 +385,18 @@ public sealed class RecordTranslator
         foreach (var reason in translated.Reasons)
         {
             if (run.Session.Query.LatestSalience(run.Pawn, reason.EventSeq) is { } row && string.Equals(row.Reason, reason.Sent, StringComparison.Ordinal))
-                _ = run.Session.SetSalience(run.Pawn, reason.EventSeq, row.Score, row.Decay, reason.Text);
+                _ = run.Session.SetSalience(run.Pawn, reason.EventSeq, row.Score, row.Decay, reason.Text, row.Openness);
+        }
+        if (batch.Any(t => t.Key.StartsWith(AcquaintanceTranslation.Prefix, StringComparison.Ordinal)))
+        {
+            // against the rows as stored now: a conversation since may have written a new version
+            var rows = new Dictionary<int, Acquaintance>();
+            foreach (var other in run.Others)
+            {
+                if (run.Session.LatestState(Acquaintance.Kind, Acquaintance.Key(run.Pawn, other)) is { } row && Acquaintance.FromJson(row.PayloadJson) is { } known) rows[other] = known;
+            }
+            foreach (var (other, row) in AcquaintanceTranslation.Apply(rows, batch, result.Texts, run.Language, run.Names.Tokenize))
+                _ = run.Session.SetState(Acquaintance.Kind, Acquaintance.Key(run.Pawn, other), row.ToJson());
         }
         run.Done++;
         Next(run);
@@ -373,6 +417,7 @@ public sealed class RecordTranslator
         else if (failure is null)
         {
             _ = held.Remove(run.Pawn);
+            _ = stale.Remove(run.Pawn);
             LogTool.Debug($"Translations: {run.Name} ({run.Pawn}) is in {run.Language}");
             if (run.Language != Language && run.Then.Count > 0 && session() is { } current && online())
             {

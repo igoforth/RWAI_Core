@@ -211,6 +211,9 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProfileWants>Chce:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Strachy:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Zvyk:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Tajemství:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Přání {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Strach {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Vaše poznámky</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Původ předmětu {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Osobnost postavy {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_CardSaga>Sága:</RWAI_CardSaga>
     <RWAI_CardMemory>Vzpomínka: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>...</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, zvaný {1}, je {2}letý muž, který se připojil k kolonií {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, zvaná {1}, je {2}letá žena, která se připojila k kolonií {3} {4}.</RWAI_DraftIdentityColonistFemale>

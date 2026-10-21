@@ -211,6 +211,9 @@
     <RWAI_ProfileWants>需求：</RWAI_ProfileWants>
     <RWAI_ProfileFears>恐惧：</RWAI_ProfileFears>
     <RWAI_ProfileHabit>习惯：</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>秘密：</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>欲望 {0}：</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>恐惧 {0}：</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>你的笔记</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0}的起源</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0}的人格</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@
     <RWAI_CardSaga>英雄史诗：</RWAI_CardSaga>
     <RWAI_CardMemory>记忆：{0}</RWAI_CardMemory>
     <RWAI_CardComma>，</RWAI_CardComma>
+    <RWAI_CardSemicolon>；</RWAI_CardSemicolon>
     <RWAI_CardFullStop>。</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}，简称{1}，是一位{2}岁的男子，于{4}加入了{3}。</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}，被称为{1}，是一位{2}岁的女性，于{4}加入了{3}。</RWAI_DraftIdentityColonistFemale>

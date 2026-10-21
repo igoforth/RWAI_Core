@@ -211,6 +211,9 @@
     <RWAI_ProfileWants>Требуется:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Страхи:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Привычка:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Секрет:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Желание {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Страх {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Ваши заметки</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Происхождение {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Персонаж {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@
     <RWAI_CardSaga>Сага:</RWAI_CardSaga>
     <RWAI_CardMemory>Воспоминания: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, по прозвищу {1}, — {2}-летний мужчина, присоединившийся к поселению «{3}» {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, по имени {1}, — {2}-летняя женщина, присоединившаяся к поселению «{3}» {4}.</RWAI_DraftIdentityColonistFemale>

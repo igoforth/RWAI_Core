@@ -101,7 +101,16 @@ public sealed class LedgerFile
         LedgerSchema.Configure(connection, LedgerSchema.WriterCacheKib);
         if (!LedgerSchema.QuickCheck(connection))
             throw new InvalidDataException("quick_check reported damage");
-        LedgerSchema.Migrate(connection);
+        try
+        {
+            LedgerSchema.Migrate(connection);
+        }
+        catch (SqliteException ex)
+        {
+            // a sound file whose migration failed (locked, disk full) is left as it is: the ledger stays unavailable this
+            // time and the step runs again at the next open, rather than the history being quarantined
+            throw new InvalidOperationException($"migrating ledger {path} failed: {ex.Message}", ex);
+        }
     }
 
     private static void Quarantine(string path)

@@ -282,7 +282,7 @@ public class ProfileFixtureTests(ITestOutputHelper output)
     [Fact]
     public void A_persona_follows_the_draft_with_its_habit_marked()
     {
-        var persona = new Persona("warm", "plain", "hopeful", "a kitchen of his own", "drowning", "hums a low tune when he cooks");
+        var persona = PersonaOf.Plain("warm", "plain", "hopeful", "a kitchen of his own", "drowning", "hums a low tune when he cooks");
         var views = ProfilePipeline.Run(ProfileFixture.Xml("Cheda"), new ProfileFixture(ProfileFixture.Cheda), persona);
         Assert.EndsWith("""
             Persona of Cheda Hummingbird (how he behaves when well):
@@ -460,9 +460,9 @@ public class ProfileRowTests
     [Fact]
     public void Persona_round_trips_in_snake_case()
     {
-        var persona = new Persona("calm", "terse", "wary", "a quiet room", "fire", "counts the doors", ProfileSource.Player, 9);
+        var persona = PersonaOf.Plain("calm", "terse", "wary", "a quiet room", "fire", "counts the doors", ProfileSource.Player, 9);
         var json = persona.ToJson();
-        Assert.Equal("{\"temperament\":\"calm\",\"speech\":\"terse\",\"outlook\":\"wary\",\"wants\":\"a quiet room\",\"fears\":\"fire\",\"habit\":\"counts the doors\",\"source\":\"Player\",\"tick\":9}", json);
+        Assert.Equal("{\"temperament\":\"calm\",\"speech\":\"terse\",\"outlook\":\"wary\",\"wants\":[{\"text\":\"a quiet room\"}],\"fears\":[{\"text\":\"fire\"}],\"habit\":{\"text\":\"counts the doors\"},\"secret\":\"\",\"source\":\"Player\",\"tick\":9}", json);
         Assert.Equal(persona, Persona.FromJson(json));
         Assert.Null(Persona.FromJson("not json"));
         Assert.Equal("persona", Persona.Kind);
@@ -473,11 +473,11 @@ public class ProfileRowTests
     public void Persona_slots_are_cut_to_their_caps()
     {
         var long60 = string.Join(' ', Enumerable.Repeat("longword", 12));
-        var clipped = new Persona("extraordinarily", "terse", "wary", long60, "fire", "  hums   softly ").Clipped();
+        var clipped = PersonaOf.Plain("extraordinarily", "terse", "wary", long60, "fire", "  hums   softly ").Clipped();
         Assert.True(clipped.Temperament.Length <= ProfileLimits.MaxPersonaWord);
-        Assert.True(clipped.Wants.Length <= ProfileLimits.MaxPersonaPhrase);
-        Assert.EndsWith("longword", clipped.Wants, StringComparison.Ordinal);
-        Assert.Equal("hums softly", clipped.Habit);
+        Assert.True(clipped.Wants[0].Text.Length <= ProfileLimits.MaxPersonaPhrase);
+        Assert.EndsWith("longword", clipped.Wants[0].Text, StringComparison.Ordinal);
+        Assert.Equal("hums softly", clipped.Habit.Text);
     }
 
     [Fact]

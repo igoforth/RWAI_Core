@@ -211,6 +211,9 @@
     <RWAI_ProfileWants>需求：</RWAI_ProfileWants>
     <RWAI_ProfileFears>恐懼：</RWAI_ProfileFears>
     <RWAI_ProfileHabit>習慣：</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>秘密：</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>渴望{0}：</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>恐懼 {0}：</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>你的筆記</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0}的起源</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0} 的人格面具</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@
     <RWAI_CardSaga>英雄事蹟：</RWAI_CardSaga>
     <RWAI_CardMemory>記憶：{0}</RWAI_CardMemory>
     <RWAI_CardComma>，</RWAI_CardComma>
+    <RWAI_CardSemicolon>；</RWAI_CardSemicolon>
     <RWAI_CardFullStop>。</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}，綽號{1}，是一名{2}歲的男性，於{4}加入了{3}。</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}，暱稱{1}，是一位{2}歲的女性，於{4}加入了{3}。</RWAI_DraftIdentityColonistFemale>

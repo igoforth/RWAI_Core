@@ -211,6 +211,9 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_ProfileWants>Ønsker:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Frygt:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Vane:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Hemmelighed:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Ønske {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Frygt {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Dine noter</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Oprindelse af {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0}s persona</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Hukommelse: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, kaldet {1}, er en {2}-årig mand, der sluttede sig til {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, kaldet {1}, er en {2} år gammel kvinde, der sluttede sig til {3} {4}.</RWAI_DraftIdentityColonistFemale>

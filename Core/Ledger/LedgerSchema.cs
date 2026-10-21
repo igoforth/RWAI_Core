@@ -8,13 +8,13 @@ namespace AICore.Ledger;
 // mod deletes rows: state changes are new versions and history is kept per timeline.
 public static class LedgerSchema
 {
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2;
 
     // Page cache per connection: the writer touches few pages, readers walk indexes.
     public const int WriterCacheKib = 16 * 1024;
     public const int ReaderCacheKib = 32 * 1024;
 
-    private const string CreateV1 = """
+    internal const string CreateV1 = """
         CREATE TABLE timelines (
             id        TEXT PRIMARY KEY NOT NULL,
             parent_id TEXT,
@@ -73,7 +73,13 @@ public static class LedgerSchema
         CREATE INDEX ix_salience_timeline_seq ON salience(timeline_id, seq);
         """;
 
-    private static readonly IDataMigration<SchemaStore>[] migrations = [new CreateTables()];
+    // Version 2: whom a pawn would tell a memory (MemoryOpenness), judged at consolidation. Nullable with no default,
+    // so the step rewrites no row: NULL means not judged, and readers apply MemoryOpennessRules.Effective.
+    internal const string AddOpennessV2 = """
+        ALTER TABLE salience ADD COLUMN openness INTEGER CHECK (openness IS NULL OR openness BETWEEN 0 AND 2);
+        """;
+
+    private static readonly IDataMigration<SchemaStore>[] migrations = [new CreateTables(), new AddSalienceOpenness()];
 
     // Journal and durability settings are per connection; WAL is persistent in the file but harmless to repeat.
     internal static void Configure(SqliteConnection connection, int cacheKib)
@@ -211,6 +217,21 @@ public static class LedgerSchema
             using var command = data.Connection.CreateCommand();
             command.Transaction = data.Transaction;
             command.CommandText = CreateV1;
+            _ = command.ExecuteNonQuery();
+        }
+    }
+
+    private sealed class AddSalienceOpenness : IDataMigration<SchemaStore>
+    {
+        public int From => 1;
+
+        public int To => 2;
+
+        public void Apply(SchemaStore data)
+        {
+            using var command = data.Connection.CreateCommand();
+            command.Transaction = data.Transaction;
+            command.CommandText = AddOpennessV2;
             _ = command.ExecuteNonQuery();
         }
     }

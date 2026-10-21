@@ -211,6 +211,9 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProfileWants>Dorește:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Frici:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Obicei:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Secret:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Dorință {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Teama {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Notițele tale</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Originea lui {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona lui {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Memorie: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, numit {1}, este un bărbat în vârstă de {2} de ani care s-a alăturat coloniei {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, numită {1}, este o femeie de {2} de ani care s-a alăturat coloniei {3} {4}.</RWAI_DraftIdentityColonistFemale>

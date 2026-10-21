@@ -211,6 +211,9 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_ProfileWants>Sucht:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Ängste:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Gewohnheit:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Geheimnis:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Wunsch {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Angst {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Deine Notizen</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Ursprung von {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona von {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Erinnerung: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>German semicolon mark placeholder translation needed, but English semicolon works as-is: ;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, genannt {1}, ist ein {2}-jähriger Mann, der sich {3} {4} angeschlossen hat.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, genannt {1}, ist eine {2}-jährige Frau, die sich {3} {4} angeschlossen hat.</RWAI_DraftIdentityColonistFemale>

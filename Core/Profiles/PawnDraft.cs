@@ -179,9 +179,9 @@ public static class PawnDraft
         if (persona.Temperament.Length > 0) text.Append("temperament: ").Append(persona.Temperament).Append('\n');
         if (persona.Speech.Length > 0) text.Append("speech: ").Append(persona.Speech).Append('\n');
         if (persona.Outlook.Length > 0) text.Append("outlook: ").Append(persona.Outlook).Append('\n');
-        if (persona.Wants.Length > 0) text.Append("wants: ").Append(persona.Wants).Append('\n');
-        if (persona.Fears.Length > 0) text.Append("fears: ").Append(persona.Fears).Append('\n');
-        if (persona.Habit.Length > 0) text.Append("habit when able: ").Append(persona.Habit).Append('\n');
+        if (persona.Wants.Count > 0) text.Append("wants: ").AppendJoin("; ", persona.Wants.Select(w => w.Text)).Append('\n');
+        if (persona.Fears.Count > 0) text.Append("fears: ").AppendJoin("; ", persona.Fears.Select(f => f.Text)).Append('\n');
+        if (persona.Habit.Text.Length > 0) text.Append("habit when able: ").Append(persona.Habit.Text).Append('\n');
         return text.ToString();
     }
 

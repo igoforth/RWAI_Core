@@ -198,10 +198,51 @@ public enum MemoryDecay
 // How much one event matters to one pawn, 0 to 10, how long that lasts, and the model's one-clause reason. Rows are
 // append-only: a re-score (which may change the class as well as the score) is another row, and the latest row for
 // (pawn, event) along the timeline chain is the visible one.
-public sealed record SalienceRow(long Seq, string TimelineId, int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason)
+// Openness is whom the pawn would tell it (null: not judged, a row from before the judgement; see
+// MemoryOpennessRules.Effective).
+public sealed record SalienceRow(long Seq, string TimelineId, int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason, MemoryOpenness? Openness = null)
 {
     public const int MinScore = 0;
     public const int MaxScore = 10;
+
+    public MemoryOpenness EffectiveOpenness => MemoryOpennessRules.Effective(Openness, Score);
+}
+
+// Whom a pawn would tell a thing: anyone, only someone close, or nobody unless very close. Judged by the model beside
+// a memory's score (consolidation), beside each origin sentence (the split) and beside each persona phrase; the
+// ledger stores the number (salience.openness, CHECK 0 to 2), so a word is never renumbered or reused. Never shown
+// to the player.
+public enum MemoryOpenness
+{
+    Open = 0,
+    Close = 1,
+    Private = 2,
+}
+
+public static class MemoryOpennessRules
+{
+    // A memory nobody judged counts as close from this score up.
+    public const int CloseScore = 8;
+
+    public static MemoryOpenness Effective(MemoryOpenness? judged, int score) =>
+        judged ?? (score >= CloseScore ? MemoryOpenness.Close : MemoryOpenness.Open);
+
+    // The wire words, as the server's replies spell them.
+    public static string Word(MemoryOpenness openness) => openness switch
+    {
+        MemoryOpenness.Close => "close",
+        MemoryOpenness.Private => "private",
+        _ => "open",
+    };
+
+    // The word as an openness, or null for anything else (a reply from an older server, a malformed word).
+    public static MemoryOpenness? Parse(string? word) => word switch
+    {
+        "open" => MemoryOpenness.Open,
+        "close" => MemoryOpenness.Close,
+        "private" => MemoryOpenness.Private,
+        _ => null,
+    };
 }
 
 // The half-life of each decay class in ticks; Permanent has none and keeps its score. The default scale is a day for

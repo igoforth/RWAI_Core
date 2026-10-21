@@ -6,14 +6,18 @@ namespace AICore.Tests;
 
 public class TopicPoolTests
 {
-    private const string Origin = "Odile grew up in a river town. She cooked for a caravan at twelve. Raiders scattered it, and she walked eleven days alone.";
-
     private static TopicProfile Profile(bool sharedSaga = false) => new(
-        Origin,
         [new TopicSagaEntry(5_000, "Odile pulled Bram out of the burning storeroom.", sharedSaga)],
-        "a full kitchen and a table where everyone eats",
-        "fire",
-        "hums while she works");
+        [new PersonaPhrase("a full kitchen and a table where everyone eats")],
+        [new PersonaPhrase("fire")],
+        new PersonaPhrase("hums while she works"),
+        null);
+
+    private static Persona Persona(string secret = "she left her brother to the raiders") => new("warm", "plain", "hopeful",
+        [new PersonaPhrase("a full kitchen", MemoryOpenness.Open), new PersonaPhrase("a child of her own", MemoryOpenness.Close), new PersonaPhrase("her brother found")],
+        [new PersonaPhrase("fire", MemoryOpenness.Open), new PersonaPhrase("being left behind")],
+        new PersonaPhrase("hums while she works", MemoryOpenness.Close),
+        secret);
 
     private static TopicMemory Memory(long seq, int score, MemoryDecay decay = MemoryDecay.Ordinary, bool shared = false) =>
         new(seq, "Raid", "she held the door", score, decay, score, 2, "2 days ago", shared);
@@ -26,16 +30,39 @@ public class TopicPoolTests
         var memory = Assert.Single(pool, i => i.Kind == TopicKind.Memory);
         Assert.Equal(("shared, 2 days ago", "Raid; she held the door", 0.6), (memory.Label, memory.Text, memory.Base));
         Assert.True(memory.Shared);
-        // the origin's first sentence is on the voice card; the others are items
-        Assert.Equal(["She cooked for a caravan at twelve.", "Raiders scattered it, and she walked eleven days alone."],
-            pool.Where(i => i.Kind == TopicKind.Origin).Select(i => i.Text));
-        Assert.Equal("to tell, from the past", pool.First(i => i.Kind == TopicKind.Origin).Label);
         Assert.Equal(TopicPool.SagaBase, Assert.Single(pool, i => i.Kind == TopicKind.Saga).Base);
         Assert.Equal("to tell", Assert.Single(pool, i => i.Kind == TopicKind.Saga).Label);
-        Assert.Equal(TopicOpenness.Close, Assert.Single(pool, i => i.Kind == TopicKind.Fear).Openness);
-        Assert.Equal(TopicOpenness.Open, Assert.Single(pool, i => i.Kind == TopicKind.Want).Openness);
+        Assert.Equal(MemoryOpenness.Close, Assert.Single(pool, i => i.Kind == TopicKind.Fear).Openness);
+        Assert.Equal(MemoryOpenness.Open, Assert.Single(pool, i => i.Kind == TopicKind.Want).Openness);
         Assert.Equal(("worn or carried", TopicPool.SituationBase), (Assert.Single(pool, i => i.Kind == TopicKind.Gear).Label, pool.Single(i => i.Kind == TopicKind.Gear).Base));
         Assert.Equal("memory:10", memory.Id);
+    }
+
+    [Fact]
+    public void Each_want_and_fear_is_its_own_item_with_its_judged_openness_and_the_first_keeps_the_old_key()
+    {
+        var pool = TopicPool.Build([], TopicProfile.For([], Persona(), 0.25), []);
+
+        Assert.Equal([("want", MemoryOpenness.Open), ("want.1", MemoryOpenness.Close), ("want.2", MemoryOpenness.Open)],
+            pool.Where(i => i.Kind == TopicKind.Want).Select(i => (i.Key, i.Openness)));
+        // an unjudged fear counts as close, a judged one keeps its word
+        Assert.Equal([("fear", MemoryOpenness.Open), ("fear.1", MemoryOpenness.Close)], pool.Where(i => i.Kind == TopicKind.Fear).Select(i => (i.Key, i.Openness)));
+        Assert.Equal(MemoryOpenness.Close, Assert.Single(pool, i => i.Kind == TopicKind.Habit).Openness);
+        Assert.Equal("want:want", pool.First(i => i.Kind == TopicKind.Want).Id);
+    }
+
+    [Theory]
+    [InlineData(0.65, false)]
+    [InlineData(0.9, true)]
+    [InlineData(1.0, true)]
+    public void The_secret_is_an_item_only_for_a_listener_close_enough_and_always_private(double closeness, bool offered)
+    {
+        var pool = TopicPool.Build([], TopicProfile.For([], Persona(), closeness), []);
+
+        var secret = pool.Where(i => i.Kind == TopicKind.Secret).ToList();
+        Assert.Equal(offered, secret.Count == 1);
+        if (offered) Assert.Equal(("secret", MemoryOpenness.Private, "something kept from all but the closest"), (secret[0].Key, secret[0].Openness, secret[0].Label));
+        Assert.DoesNotContain(TopicPool.Build([], TopicProfile.For([], Persona(secret: ""), 1.0), []), i => i.Kind == TopicKind.Secret);
     }
 
     [Fact]
@@ -43,8 +70,40 @@ public class TopicPoolTests
     {
         var pool = TopicPool.Build([Memory(1, 7), Memory(2, 8)], TopicProfile.Empty, []);
 
-        Assert.Equal([TopicOpenness.Open, TopicOpenness.Close], pool.Select(i => i.Openness));
+        Assert.Equal([MemoryOpenness.Open, MemoryOpenness.Close], pool.Select(i => i.Openness));
     }
+
+    [Fact]
+    public void A_judged_memory_keeps_the_word_consolidation_gave_it_whatever_its_score()
+    {
+        var pool = TopicPool.Build(
+            [Memory(1, 9) with { Openness = MemoryOpenness.Open }, Memory(2, 3) with { Openness = MemoryOpenness.Private }],
+            TopicProfile.Empty with { Saga = [new TopicSagaEntry(5, "She held the gate alone.", false, MemoryOpenness.Close), new TopicSagaEntry(6, "She sang at the wedding.", false)] },
+            []);
+
+        Assert.Equal([MemoryOpenness.Open, MemoryOpenness.Private], pool.Where(i => i.Kind == TopicKind.Memory).Select(i => i.Openness));
+        // a saga entry is as open as its event was judged; a deed nobody judged is the colony's to sing
+        Assert.Equal([MemoryOpenness.Close, MemoryOpenness.Open], pool.Where(i => i.Kind == TopicKind.Saga).Select(i => i.Openness));
+    }
+
+    [Fact]
+    public void A_private_memory_weighs_a_fifteenth_of_an_open_one_with_a_friend_and_nearly_all_with_a_lover()
+    {
+        var friend = TopicWeights.Closeness(30, TopicTie.None);
+        var lover = TopicWeights.Closeness(30, TopicTie.Partner);
+
+        Assert.Equal(0.065, TopicWeights.Willing(MemoryOpenness.Private, friend) / TopicWeights.Willing(MemoryOpenness.Open, friend), 4);
+        Assert.Equal(0.1, TopicWeights.Willing(MemoryOpenness.Private, lover), 4);
+        Assert.Equal(1.0, TopicWeights.Willing(MemoryOpenness.Close, lover), 4);
+    }
+
+    [Theory]
+    [InlineData(null, 7, MemoryOpenness.Open)]
+    [InlineData(null, 8, MemoryOpenness.Close)]
+    [InlineData(MemoryOpenness.Private, 2, MemoryOpenness.Private)]
+    [InlineData(MemoryOpenness.Open, 10, MemoryOpenness.Open)]
+    public void An_unjudged_row_reads_by_today_s_rule(MemoryOpenness? judged, int score, MemoryOpenness expected) =>
+        Assert.Equal(expected, MemoryOpennessRules.Effective(judged, score));
 
     [Fact]
     public void A_memory_without_its_reason_is_its_event_alone_and_a_saw_item_is_dated()
@@ -60,7 +119,7 @@ public class TopicPoolTests
     {
         var long_ = string.Join(' ', Enumerable.Repeat("word", 200)) + ".";
         var han = new string('火', 300) + "。";
-        var pool = TopicPool.Build([], TopicProfile.Empty with { Wants = long_, Fears = han }, []);
+        var pool = TopicPool.Build([], TopicProfile.Empty with { Wants = [new PersonaPhrase(long_)], Fears = [new PersonaPhrase(han)] }, []);
 
         Assert.All(pool, i => Assert.InRange(SituationText.Measure(i.Text), 1, TopicPool.MaxItemChars));
     }
@@ -69,7 +128,7 @@ public class TopicPoolTests
     public void The_labels_come_from_the_phrases()
     {
         var phrases = TopicPhrases.English with { Shared = "gemeinsam erlebt, {0}", Want = "ein Wunsch" };
-        var pool = TopicPool.Build([Memory(1, 5, shared: true)], TopicProfile.Empty with { Wants = "Brot" }, [], phrases);
+        var pool = TopicPool.Build([Memory(1, 5, shared: true)], TopicProfile.Empty with { Wants = [new PersonaPhrase("Brot")] }, [], phrases);
 
         Assert.Equal(["gemeinsam erlebt, 2 days ago", "ein Wunsch"], pool.Select(i => i.Label));
     }
@@ -78,7 +137,7 @@ public class TopicPoolTests
 public class TopicWeightTests
 {
     private static TopicItem Item(TopicKind kind, MemoryDecay? decay = null, int? score = null, double age = 0, bool shared = false) =>
-        new(kind, "k", 0.5, TopicOpenness.Open, shared, "label", "text", decay, score, age);
+        new(kind, "k", 0.5, MemoryOpenness.Open, shared, "label", "text", decay, score, age);
 
     [Theory]
     [InlineData(-80, TopicTie.None, 0.0)]
@@ -95,9 +154,9 @@ public class TopicWeightTests
     [Fact]
     public void Willingness_falls_with_closeness_for_what_is_said_to_few()
     {
-        Assert.Equal(1.0, TopicWeights.Willing(TopicOpenness.Open, 0));
-        Assert.Equal(0.4225, TopicWeights.Willing(TopicOpenness.Close, 0.65), 4);
-        Assert.Equal(0.065, TopicWeights.Willing(TopicOpenness.Private, 0.65), 4);
+        Assert.Equal(1.0, TopicWeights.Willing(MemoryOpenness.Open, 0));
+        Assert.Equal(0.4225, TopicWeights.Willing(MemoryOpenness.Close, 0.65), 4);
+        Assert.Equal(0.065, TopicWeights.Willing(MemoryOpenness.Private, 0.65), 4);
     }
 
     [Fact]
@@ -143,8 +202,8 @@ public class TopicWeightTests
     public void An_asker_with_only_its_current_job_and_a_want_brings_up_the_want()
     {
         // the romance that opened on "Wandering again": the asker's pool held its job beside the profile parts
-        var wander = new TopicItem(TopicKind.Job, "Wait_Wander", TopicPool.SituationBase, TopicOpenness.Open, false, "busy with", "wandering");
-        var want = new TopicItem(TopicKind.Want, "want", TopicPool.WantBase, TopicOpenness.Open, false, "a want", "a home of their own");
+        var wander = new TopicItem(TopicKind.Job, "Wait_Wander", TopicPool.SituationBase, MemoryOpenness.Open, false, "busy with", "wandering");
+        var want = new TopicItem(TopicKind.Want, "want", TopicPool.WantBase, MemoryOpenness.Open, false, "a want", "a home of their own");
         for (var seed = 0; seed < 200; seed++)
         {
             var weighted = new[] { wander, want }.Select(i => (i, i.Base * TopicWeights.Fit("RomanceAttempt", i, initiator: true)));
@@ -156,7 +215,7 @@ public class TopicWeightTests
     public void A_prisoner_answers_from_its_past_and_wants_more_than_from_its_cell()
     {
         Assert.Equal(1.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Want), false));
-        Assert.Equal(1.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Origin), false));
+        Assert.Equal(1.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Secret), false));
         Assert.Equal(1.0, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Feeling), false));
         Assert.Equal(0.3, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Job), false));
         Assert.Equal(0.5, TopicWeights.Fit("RecruitAttempt", Item(TopicKind.Memory, MemoryDecay.Fleeting, 3), false));
@@ -181,7 +240,7 @@ public class TopicLedgerTests
         "interaction", "Chitchat", 1, tick, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")], null, "", [new ConversationLine(0, "Hi.")], null, "none",
         gist, topics.Length > 0 ? topics : null);
 
-    private static readonly TopicItem Raid = new(TopicKind.Memory, "10", 0.6, TopicOpenness.Open, false, "", "Raid");
+    private static readonly TopicItem Raid = new(TopicKind.Memory, "10", 0.6, MemoryOpenness.Open, false, "", "Raid");
 
     [Fact]
     public void An_item_told_to_this_listener_is_cut_and_recovers()
@@ -257,14 +316,14 @@ public class TopicLedgerTests
         var ledger = TopicLedger.From([stored]);
 
         Assert.Equal("the stew", Assert.Single(ledger.Talks(1, 2, 600)).Gist);
-        Assert.Equal(0.25, ledger.Told(1, 2, new TopicItem(TopicKind.Want, "want", 0.5, TopicOpenness.Open, false, "", "x"), 500), 3);
+        Assert.Equal(0.25, ledger.Told(1, 2, new TopicItem(TopicKind.Want, "want", 0.5, MemoryOpenness.Open, false, "", "x"), 500), 3);
     }
 }
 
 public class TopicSamplerTests
 {
-    private static (TopicItem, double) Weighted(string key, double weight, TopicKind kind = TopicKind.Origin, MemoryDecay? decay = null) =>
-        (new TopicItem(kind, key, weight, TopicOpenness.Open, false, "", key, decay), weight);
+    private static (TopicItem, double) Weighted(string key, double weight, TopicKind kind = TopicKind.Saga, MemoryDecay? decay = null) =>
+        (new TopicItem(kind, key, weight, MemoryOpenness.Open, false, "", key, decay), weight);
 
     [Fact]
     public void The_same_seed_draws_the_same_items_and_another_seed_others()
@@ -292,7 +351,7 @@ public class TopicSamplerTests
     public void Too_light_and_excluded_items_are_never_drawn()
     {
         List<(TopicItem, double)> pool = [Weighted("feather", 0.01), Weighted("taken", 0.8), Weighted("left", 0.3)];
-        var excluded = new HashSet<string>(StringComparer.Ordinal) { "origin:taken" };
+        var excluded = new HashSet<string>(StringComparer.Ordinal) { "saga:taken" };
 
         Assert.Equal(["left"], TopicSampler.Draw(pool, 3, 7, exclude: excluded).Select(i => i.Key));
         Assert.Empty(TopicSampler.Draw(pool, 0, 7));
@@ -370,18 +429,145 @@ public class TopicTextTests
     }
 
     [Fact]
-    public void The_voice_card_is_the_persona_s_words_and_the_origin_s_first_sentence()
+    public void The_voice_card_is_the_persona_s_words_and_the_whole_origin_without_the_secret()
     {
-        var persona = new Persona("warm", "plain", "hopeful", "a full kitchen", "fire", "hums");
+        var persona = new Persona("warm", "plain", "hopeful", [new PersonaPhrase("a full kitchen")], [new PersonaPhrase("fire")], new PersonaPhrase("hums"), "she stole the seed stock");
         var origin = new PawnOrigin("⟦pawn:1|Odile⟧ grew up in a river town. She cooked for a caravan.");
 
-        var card = PawnCard.Voice(persona, origin, key => key == "pawn:1" ? "Odile" : null);
+        var card = PawnCard.Voice(persona, origin, 0.25, key => key == "pawn:1" ? "Odile" : null);
 
-        Assert.Equal("warm temperament, plain speech, hopeful outlook.\nOdile grew up in a river town.\n", card);
+        Assert.Equal("warm temperament, plain speech, hopeful outlook.\nOdile grew up in a river town. She cooked for a caravan.\n", card);
         Assert.DoesNotContain("kitchen", card, StringComparison.Ordinal);
-        Assert.Equal("Odile grew up in a river town.\n", PawnCard.Voice(null, origin));
-        Assert.Equal("warm temperament, plain speech, hopeful outlook.\n", PawnCard.Voice(persona, null));
-        Assert.Null(PawnCard.Voice(null, null));
-        Assert.True(PawnCard.Tokens(card!) < 40);
+        Assert.DoesNotContain("seed", card, StringComparison.Ordinal);
+        Assert.Equal("Odile grew up in a river town. She cooked for a caravan.\n", PawnCard.Voice(null, origin, 0));
+        Assert.Equal("warm temperament, plain speech, hopeful outlook.\n", PawnCard.Voice(persona, null, 1));
+        Assert.Null(PawnCard.Voice(null, null, 1));
+    }
+
+    private static readonly PawnOrigin Judged = new("Odile grew up in a river town. She ate from a corpse when the hunger broke her. She loves Bram.",
+        Openness: [MemoryOpenness.Open, MemoryOpenness.Private, MemoryOpenness.Close]);
+
+    [Theory]
+    [InlineData(0.0, "Odile grew up in a river town.")]
+    [InlineData(0.6, "Odile grew up in a river town.")]
+    [InlineData(0.65, "Odile grew up in a river town. She loves Bram.")]
+    [InlineData(0.9, "Odile grew up in a river town. She ate from a corpse when the hunger broke her. She loves Bram.")]
+    public void The_voice_card_tells_each_origin_sentence_only_to_a_listener_close_enough_for_it(double closeness, string told) =>
+        Assert.Equal(told + "\n", PawnCard.Voice(null, Judged, closeness));
+
+    // a group's card goes by the least close of everyone present: a partner beside a stranger hears only the open part
+    [Theory]
+    [InlineData(new[] { 0.95, 0.25 }, "Odile grew up in a river town.")]
+    [InlineData(new[] { 0.95, 0.7 }, "Odile grew up in a river town. She loves Bram.")]
+    [InlineData(new[] { 0.95, 0.9 }, "Odile grew up in a river town. She ate from a corpse when the hunger broke her. She loves Bram.")]
+    [InlineData(new double[0], "Odile grew up in a river town.")]
+    public void A_group_card_tells_only_what_the_least_close_of_them_may_hear(double[] audience, string told) =>
+        Assert.Equal(told + "\n", PawnCard.Voice(null, Judged, TopicWeights.LeastClose(audience)));
+
+    [Fact]
+    public void A_group_holds_its_origins_to_a_share_that_keeps_five_inside_the_local_context()
+    {
+        Assert.Equal(ProfileLimits.MaxOrigin, GroupRules.OriginChars(3));
+        Assert.Equal(600, GroupRules.OriginChars(4));
+        Assert.Equal(480, GroupRules.OriginChars(5));
+        Assert.All(Enumerable.Range(GroupRules.MinSpeakers, GroupRules.MaxSpeakers - GroupRules.MinSpeakers + 1),
+            n => Assert.True(n * GroupRules.OriginChars(n) <= GroupRules.GroupOriginChars || GroupRules.OriginChars(n) == ProfileLimits.MaxOrigin));
+
+        // five speakers whose whole origins are at the cap: each card's origin within its share, the five within the
+        // group's characters, about 140 tokens a card
+        var sentence = "She walked the salt road for a year and sold what the dead left behind. ";
+        var full = new PawnOrigin(string.Concat(Enumerable.Repeat(sentence, 20))[..ProfileLimits.MaxOrigin].TrimEnd());
+        var cards = Enumerable.Range(0, 5).Select(_ => PawnCard.Voice(null, full, 1, maxOrigin: GroupRules.OriginChars(5))!).ToList();
+        Assert.All(cards, card => Assert.InRange(card.TrimEnd('\n').Length, 1, GroupRules.OriginChars(5)));
+        Assert.True(cards.Sum(card => card.Length) <= GroupRules.GroupOriginChars + 5);
+        Assert.All(cards, card => Assert.EndsWith(".\n", card, StringComparison.Ordinal));
+        Assert.InRange(cards.Sum(PawnCard.Tokens), 1, 700);
+    }
+
+    // over its share, a card gives up its private sentences first, then its close ones, then the last of the rest
+    [Fact]
+    public void A_group_card_over_its_share_drops_private_then_close_then_the_last_sentences()
+    {
+        static OriginSentence S(int i, string text, MemoryOpenness openness) => new(i, text, openness);
+        List<OriginSentence> told =
+        [
+            S(0, "Odile grew up in a river town.", MemoryOpenness.Open),
+            S(1, "She ate from a corpse once.", MemoryOpenness.Private),
+            S(2, "She loves Bram.", MemoryOpenness.Close),
+            S(3, "She cooks well.", MemoryOpenness.Open),
+        ];
+
+        Assert.Equal("Odile grew up in a river town. She ate from a corpse once. She loves Bram. She cooks well.", PawnCard.OriginTold(told, 750));
+        Assert.Equal("Odile grew up in a river town. She loves Bram. She cooks well.", PawnCard.OriginTold(told, 70));
+        Assert.Equal("Odile grew up in a river town. She cooks well.", PawnCard.OriginTold(told, 50));
+        Assert.Equal("Odile grew up in a river town.", PawnCard.OriginTold(told, 40));
+        Assert.Equal("Odile grew up in a river town.", PawnCard.OriginTold(told, 12));
+    }
+
+    [Theory]
+    [InlineData(MemoryOpenness.Open, 0.0, true)]
+    [InlineData(MemoryOpenness.Close, 0.6, false)]
+    [InlineData(MemoryOpenness.Close, ProfileOpenness.CloseFrom, true)]
+    [InlineData(MemoryOpenness.Private, 0.65, false)]
+    [InlineData(MemoryOpenness.Private, ProfileOpenness.PrivateFrom, true)]
+    public void A_part_is_told_from_its_threshold(MemoryOpenness openness, double closeness, bool told) =>
+        Assert.Equal(told, ProfileOpenness.Tells(openness, closeness));
+
+    [Fact]
+    public void A_friend_hears_close_parts_and_a_partner_or_close_kin_private_ones()
+    {
+        Assert.True(ProfileOpenness.Tells(MemoryOpenness.Close, TopicWeights.Closeness(20, TopicTie.None)));
+        Assert.False(ProfileOpenness.Tells(MemoryOpenness.Close, TopicWeights.Closeness(0, TopicTie.Kin)));
+        Assert.True(ProfileOpenness.Tells(MemoryOpenness.Private, TopicWeights.Closeness(-30, TopicTie.Partner)));
+        Assert.True(ProfileOpenness.Tells(MemoryOpenness.Private, TopicWeights.Closeness(0, TopicTie.CloseKin)));
+        Assert.False(ProfileOpenness.Tells(MemoryOpenness.Private, TopicWeights.Closeness(59, TopicTie.None)));
+    }
+
+    [Fact]
+    public void An_origin_never_judged_is_told_whole()
+    {
+        var unjudged = Judged with { Openness = null };
+
+        Assert.Equal(Judged.Text + "\n", PawnCard.Voice(null, unjudged, 0));
+        Assert.All(unjudged.Sentences(), sentence => Assert.Equal(ProfileOpenness.OriginSentence, sentence.Openness));
+    }
+
+    // a translation that merged or split sentences, or a rendered name holding a full stop: the words no longer line up,
+    // so every sentence takes the most guarded one until the split judges the text again
+    [Fact]
+    public void An_origin_whose_judged_count_no_longer_matches_is_as_guarded_as_its_most_private_sentence()
+    {
+        var stale = Judged with { Openness = [MemoryOpenness.Open, MemoryOpenness.Private] };
+        var open = Judged with { Openness = [MemoryOpenness.Open] };
+
+        Assert.All(stale.Sentences(), sentence => Assert.Equal(MemoryOpenness.Private, sentence.Openness));
+        Assert.Empty(stale.Told(0.65));
+        Assert.Equal(stale.Sentences().Count, stale.Told(0.9).Count);
+        Assert.All(open.Sentences(), sentence => Assert.Equal(MemoryOpenness.Open, sentence.Openness));
+    }
+
+    [Fact]
+    public void A_translation_that_changes_the_sentence_count_sends_the_origin_back_to_the_split()
+    {
+        var german = Judged with { Language = SupportedLanguage.German };
+        List<TranslationText> sent = [new(PawnTranslation.OriginKey, german.Text, TranslationKind.Origin, SupportedLanguage.German)];
+        static string Same(string text) => text;
+
+        var merged = PawnTranslation.Apply(new PawnRecords(german, null, null, null), sent,
+            new Dictionary<string, string>(StringComparer.Ordinal) { [PawnTranslation.OriginKey] = "Odile grew up in a river town and loves Bram." }, SupportedLanguage.English, Same);
+        var kept = PawnTranslation.Apply(new PawnRecords(german, null, null, null), sent,
+            new Dictionary<string, string>(StringComparer.Ordinal) { [PawnTranslation.OriginKey] = "Odile grew up by a river. Hunger broke her once. She loves Bram." }, SupportedLanguage.English, Same);
+
+        Assert.True(merged.Origin!.PartsStale);
+        Assert.Equal(german.Openness, merged.Origin.Openness);
+        Assert.False(kept.Origin!.PartsStale);
+    }
+
+    [Fact]
+    public void An_edited_origin_drops_its_judgements()
+    {
+        var edited = Judged.Edited("Odile grew up in a river town. She loves Bram.", 9, SupportedLanguage.English);
+
+        Assert.Null(edited.Openness);
     }
 }

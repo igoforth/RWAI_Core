@@ -211,6 +211,9 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_ProfileWants>Pragnie:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Lęki:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Nawyk:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Tajemnica:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Pragnienie {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Lęk {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Twoje notatki</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Pochodzenie {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Osobowość postaci {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Wspomnienia: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>ball</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, zwany {1}, to {2}-letni mężczyzna, który dołączył do osady {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, zwana {1}, to {2}-letnia kobieta, która dołączyła do osady {3} {4}.</RWAI_DraftIdentityColonistFemale>

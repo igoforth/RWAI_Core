@@ -211,6 +211,9 @@ Les souvenirs sont triés pendant que les colons dorment, les histoires sont ré
     <RWAI_ProfileWants>Désirs :</RWAI_ProfileWants>
     <RWAI_ProfileFears>Peurs :</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Habitude :</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Secret :</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Désir {0} :</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Peur {0} :</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Vos notes</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Origine de {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona de {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Les souvenirs sont triés pendant que les colons dorment, les histoires sont ré
     <RWAI_CardSaga>Saga :</RWAI_CardSaga>
     <RWAI_CardMemory>Mémoire : {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, appelé {1}, est un homme âgé de {2} ans qui a rejoint {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, appelée {1}, est une femme âgée de {2} ans qui a rejoint {3} {4}.</RWAI_DraftIdentityColonistFemale>

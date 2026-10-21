@@ -14,7 +14,8 @@ public sealed class LedgerQuery : IDisposable
     private const string ChainOnSalience = "json_each(@chain) c ON v.timeline_id = json_extract(c.value, '$[0]') AND v.seq <= json_extract(c.value, '$[1]')";
     private const string EventColumns = "e.seq, e.timeline_id, e.tick, e.kind, e.severity, e.fmt, e.payload";
     private const string StateColumns = "s.seq, s.timeline_id, s.kind, s.key, s.payload";
-    private const string SalienceColumns = "v.seq, v.timeline_id, v.pawn, v.event_seq, v.score, v.decay, v.reason";
+    private const string SalienceColumns = "v.seq, v.timeline_id, v.pawn, v.event_seq, v.score, v.decay, v.reason, v.openness";
+    private const int SalienceWidth = 8;
 
     private readonly SqliteConnection connection;
     private readonly Lock gate = new();
@@ -288,7 +289,7 @@ public sealed class LedgerQuery : IDisposable
                     if (salience.EventSeq == lastEvent) continue;
                     lastEvent = salience.EventSeq;
                     if (salience.Score == 0 || salience.EventSeq > throughSeq) continue;
-                    var stored = ReadEvent(reader, 7);
+                    var stored = ReadEvent(reader, SalienceWidth);
                     candidates.Add(new PawnMemory(stored, salience, PawnMemory.Decay(salience.Score, salience.Decay, stored.Tick, nowTick, policy)));
                 }
             }
@@ -386,7 +387,8 @@ public sealed class LedgerQuery : IDisposable
             reader.GetInt64(at + 3),
             reader.GetInt32(at + 4),
             (MemoryDecay)reader.GetInt32(at + 5),
-            reader.IsDBNull(at + 6) ? null : reader.GetString(at + 6));
+            reader.IsDBNull(at + 6) ? null : reader.GetString(at + 6),
+            reader.IsDBNull(at + 7) ? null : (MemoryOpenness)reader.GetInt32(at + 7));
 
     private static string SeqJson(IEnumerable<long> seqs) =>
         "[" + string.Join(',', seqs.Select(seq => seq.ToString(CultureInfo.InvariantCulture))) + "]";

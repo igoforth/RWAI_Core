@@ -78,6 +78,45 @@ public class LedgerSchemaTests : LedgerTest
         _ = Assert.Throws<ArgumentException>(() => LedgerSchema.PayloadIndexExpression("$.a'); DROP TABLE events; --"));
     }
 
+    // A file a 0.0.16 or older AICore wrote: version 1, no openness column. The step adds the column, rewrites no row,
+    // and the old score reads as not judged; a new row on it carries its word.
+    [Fact]
+    public async Task A_version_one_file_migrates_and_keeps_its_rows_unjudged()
+    {
+        Directory.CreateDirectory(Dir);
+        using (var v1 = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = DbPath(), Pooling = false }.ToString()))
+        {
+            v1.Open();
+            _ = Scalar(v1, LedgerSchema.CreateV1);
+            _ = Scalar(v1, "INSERT INTO timelines VALUES ('T1', NULL, NULL, '2026-10-01T00:00:00Z');");
+            _ = Scalar(v1, """INSERT INTO events VALUES (1, 'T1', 100, 1, 3, 1, '{"kind":"note","text":"the old raid"}');""");
+            _ = Scalar(v1, "INSERT INTO event_pawns VALUES (7, 1, 0);");
+            _ = Scalar(v1, "INSERT INTO salience VALUES (2, 'T1', 7, 1, 9, 3, 'lost an arm');");
+            _ = Scalar(v1, "INSERT INTO save_points VALUES ('T1', 2, '2026-10-01T01:00:00Z', 'old');");
+            _ = Scalar(v1, "PRAGMA user_version = 1;");
+        }
+
+        var file = OpenFile();
+        Assert.False(file.Quarantined);
+        using (var connection = file.OpenConnection(readOnly: true, LedgerSchema.ReaderCacheKib))
+        {
+            Assert.Equal(2, LedgerSchema.UserVersion(connection));
+            Assert.Equal("1", Scalar(connection, "SELECT COUNT(*) FROM pragma_table_info('salience') WHERE name = 'openness';"));
+            Assert.Equal("1|1", Scalar(connection, "SELECT COUNT(*) || '|' || SUM(openness IS NULL) FROM salience;"));
+        }
+
+        await using var session = OpenSession(file, new SaveToken("T1", 2));
+        var old = session.Query.LatestSalience(7, 1);
+        Assert.NotNull(old);
+        Assert.Equal((9, "lost an arm", (MemoryOpenness?)null, MemoryOpenness.Close), (old.Score, old.Reason, old.Openness, old.EffectiveOpenness));
+
+        _ = session.SetSalience(7, 1, 9, MemoryDecay.Permanent, "lost an arm", MemoryOpenness.Private);
+        await session.FlushAsync();
+        Assert.False(session.WriterFaulted, session.WriterFault);
+        Assert.Equal(MemoryOpenness.Private, session.Query.LatestSalience(7, 1)!.Openness);
+        Assert.Equal(MemoryOpenness.Private, Assert.Single(session.Query.TopMemories(7, 5, 200)).Salience.Openness);
+    }
+
     [Fact]
     public void File_names_are_safe_and_distinct_per_seed()
     {

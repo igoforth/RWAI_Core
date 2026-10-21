@@ -211,6 +211,9 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProfileWants>Soovid:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Hirmud:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Harjumus:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Saladus:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Soov {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Hirm {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Sinu märkmed</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0} päritolu</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Tegelase {0} isiksus</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_CardSaga>Saaga:</RWAI_CardSaga>
     <RWAI_CardMemory>Mälu: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>null</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, hüüdnimega {1}, on {2}-aastane mees, kes liitus asundusega {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, hüüdnimega {1}, on {2}-aastane naine, kes liitus asundusega {3} {4}.</RWAI_DraftIdentityColonistFemale>

@@ -82,7 +82,8 @@ public static class ConsolidationLedger
             if (scoredEvent.Score is < SalienceRow.MinScore or > SalienceRow.MaxScore || !TryDecay(scoredEvent.Decay, out var decay)) continue;
             if (!scored.Add(scoredEvent.Seq)) continue;
             var reason = Clip(scoredEvent.Reason, ConsolidationLimits.MaxReasonLength);
-            _ = session.SetSalience(request.Pawn, scoredEvent.Seq, scoredEvent.Score, decay, reason is null || names is null ? reason : names.Tokenize(reason));
+            _ = session.SetSalience(request.Pawn, scoredEvent.Seq, scoredEvent.Score, decay, reason is null || names is null ? reason : names.Tokenize(reason),
+                MemoryOpennessRules.Parse(scoredEvent.Openness));
         }
         var written = Clip(result.Memory, ConsolidationLimits.MaxMemoryLength);
         var text = (written is null || names is null ? written : names.Tokenize(written)) ?? request.Previous?.Text ?? "";

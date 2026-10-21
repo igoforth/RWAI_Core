@@ -210,6 +210,9 @@
     <RWAI_ProfileWants>원하는 항목:</RWAI_ProfileWants>
     <RWAI_ProfileFears>공포 목록:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>습성:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>비밀:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>원하는 것 {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>공포 {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>내 메모</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0}의 기원</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0}의 페르소나</RWAI_ProfileEditPersona>
@@ -231,6 +234,7 @@
     <RWAI_CardSaga>영웅담:</RWAI_CardSaga>
     <RWAI_CardMemory>기억: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>제</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{1}(으)로 불리는 {0}은(는) {4}에 {3}에 합류한 {2}세 남성입니다.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{1}(으)로 불리는 {0}은(는) {4}에 {3}에 합류한 {2}세 여성입니다.</RWAI_DraftIdentityColonistFemale>

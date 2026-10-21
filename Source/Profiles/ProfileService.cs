@@ -197,13 +197,14 @@ public sealed class ProfileService
         return PawnCard.Render(name, persona, origin, saga, memory, names: GameNames.Directory.Resolve, labels: CardLabels.Current);
     }
 
-    // The voice card a conversation shows (PawnCard.Voice): the persona's three words and the origin's first sentence,
-    // as they read now, in the current language only (a part in another one is left out and the pawn queued for its
-    // translation, as Card does). Null when the pawn has neither yet.
-    public string? VoiceCard(int pawn)
+    // The voice card a conversation shows (PawnCard.Voice): the persona's three words and the origin paragraph, as
+    // much of it as the pawn would tell a listener this close (TopicWeights.Closeness), as they read now, in the
+    // current language only (a part in another one is left out and the pawn queued for its translation, as Card does).
+    // Null when the pawn has neither yet. A group's card holds the origin to maxOrigin characters (GroupRules.OriginChars).
+    public string? VoiceCard(int pawn, double closeness, int maxOrigin = ProfileLimits.MaxOrigin)
     {
         var records = PromptRecords(pawn);
-        return PawnCard.Voice(records.Persona, records.Origin, GameNames.Directory.Resolve, CardLabels.Current);
+        return PawnCard.Voice(records.Persona, records.Origin, closeness, GameNames.Directory.Resolve, CardLabels.Current, maxOrigin);
     }
 
     // The pawn's parts a prompt may show: those in the current language, every placeholder filled in with the current
@@ -639,7 +640,14 @@ public sealed class ProfileService
         }
         if (string.Equals(stored.Text, split, StringComparison.Ordinal))
         {
-            var parts = stored with { Childhood = Part(run, result.Childhood), Adulthood = run.Facts.Adult ? Part(run, result.Adulthood) : null, PartsStale = false, PartsLanguage = language };
+            var parts = stored with
+            {
+                Childhood = Part(run, result.Childhood),
+                Adulthood = run.Facts.Adult ? Part(run, result.Adulthood) : null,
+                PartsStale = false,
+                PartsLanguage = language,
+                Openness = result.Openness is { } openness ? new(openness) : null,
+            };
             if (!parts.HasParts)
             {
                 Unanswered(run, "the split came back empty");

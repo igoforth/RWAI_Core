@@ -254,13 +254,16 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     private static async Task<JobResult.OriginSplit> SendAsync(JsonRpcConnection connection, Job.OriginSplit job, SupportedLanguage language, CancellationToken token)
     {
         var facts = job.Facts;
+        // an origin of more sentences than the split judges (a player's list of short ones) goes unjudged rather than refused
+        var split = Conversations.TopicText.Sentences(job.Text);
+        IReadOnlyList<string> sentences = split.Count <= Profiles.ProfileOpenness.MaxJudgedSentences ? split : [];
         var wire = await connection.InvokeAsync(
             "split_origin",
-            new SplitOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Text, language),
+            new SplitOriginParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony, job.Text, language, sentences),
             RpcJsonContext.Default.SplitOriginParams,
             RpcJsonContext.Default.SplitOriginResult,
             token).ConfigureAwait(false);
-        return new JobResult.OriginSplit(job.Pawn, wire.Childhood ?? "", wire.Adulthood);
+        return new JobResult.OriginSplit(job.Pawn, wire.Childhood ?? "", wire.Adulthood, SentenceOpenness(wire.Openness, sentences.Count));
     }
 
     private static async Task<JobResult.Persona> SendAsync(JsonRpcConnection connection, Job.Persona job, SupportedLanguage language, CancellationToken token)
@@ -272,8 +275,26 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             RpcJsonContext.Default.WritePersonaParams,
             RpcJsonContext.Default.PersonaWire,
             token).ConfigureAwait(false);
-        return new JobResult.Persona(job.Pawn, new Profiles.Persona(wire.Temperament ?? "", wire.Speech ?? "", wire.Outlook ?? "", wire.Wants ?? "", wire.Fears ?? "", wire.Habit ?? ""));
+        return new JobResult.Persona(job.Pawn, new Profiles.Persona(wire.Temperament ?? "", wire.Speech ?? "", wire.Outlook ?? "",
+            Phrases(wire.Wants), Phrases(wire.Fears), Phrase(wire.Habit), wire.Secret ?? ""));
     }
+
+    // The split's words when there is exactly one known word per sentence sent, else null (the per-kind rule).
+    internal static IReadOnlyList<Ledger.MemoryOpenness>? SentenceOpenness(IReadOnlyList<string>? words, int sentences)
+    {
+        if (words is null || sentences == 0 || words.Count != sentences) return null;
+        var parsed = words.Select(Ledger.MemoryOpennessRules.Parse).ToList();
+        return parsed.TrueForAll(o => o is not null) ? [.. parsed.Select(o => o!.Value)] : null;
+    }
+
+    private static Profiles.EquatableList<Profiles.PersonaPhrase> Phrases(IReadOnlyList<PersonaPhraseWire>? wire) =>
+        new((wire ?? []).Where(p => p is not null).Select(Phrase));
+
+    private static Profiles.PersonaPhrase Phrase(PersonaPhraseWire? wire) =>
+        new(wire?.Text ?? "", Ledger.MemoryOpennessRules.Parse(wire?.Openness));
+
+    private static PersonaPhraseWire Wire(Profiles.PersonaPhrase phrase) =>
+        new(phrase.Text, phrase.Openness is { } openness ? Ledger.MemoryOpennessRules.Word(openness) : null);
 
     private static async Task<JobResult.Saga> SendAsync(JsonRpcConnection connection, Job.Saga job, SupportedLanguage language, CancellationToken token)
     {
@@ -285,7 +306,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
             new WriteSagaParams(facts.Name, facts.Age, facts.Gender, facts.Traits, facts.Adult, facts.BornInColony,
                 job.LedgerPath, chain.RootElement.Clone(), job.Pawn, job.EventSeq, job.NowTick,
                 job.Background,
-                new PersonaWire(persona.Temperament, persona.Speech, persona.Outlook, persona.Wants, persona.Fears, persona.Habit),
+                new PersonaWire(persona.Temperament, persona.Speech, persona.Outlook, [.. persona.Wants.Select(Wire)], [.. persona.Fears.Select(Wire)], Wire(persona.Habit)),
                 [.. job.Entries.Select(e => new SagaEntryWire(e.Tick, e.Text))], job.MaxEntries, language, job.Names),
             RpcJsonContext.Default.WriteSagaParams,
             RpcJsonContext.Default.WriteSagaResult,

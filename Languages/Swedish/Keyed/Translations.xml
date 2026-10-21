@@ -211,6 +211,9 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_ProfileWants>Vill ha:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Rädslor:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Vana:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Hemlighet:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Önskar {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Rädsla {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Dina anteckningar</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Ursprung för {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0}s persona</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Minnen sorteras medan kolonister sover, berättelser skrivs när personer väcke
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Minne: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, kallad {1}, är en {2} år gammal man som anslöt sig till {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, kallas {1}, är en {2} år gammal kvinna som gick med i {3} {4}.</RWAI_DraftIdentityColonistFemale>

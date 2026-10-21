@@ -211,6 +211,9 @@
     <RWAI_ProfileWants>Бажає:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Страхи:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Звичка:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Таємниця:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Бажання {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Страх {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Ваші нотатки</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Походження {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Особистість {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@
     <RWAI_CardSaga>Сага:</RWAI_CardSaga>
     <RWAI_CardMemory>Спогад: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>Cruz</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, на ім'я {1}, — {2}-річний чоловік, який приєднався до поселення {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, на ім'я {1}, це {2}-річна жінка, яка приєдналася до поселення {3} {4}.</RWAI_DraftIdentityColonistFemale>

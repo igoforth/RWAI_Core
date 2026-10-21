@@ -219,8 +219,17 @@ public class JsonRpcTransportTests
     private static Task<string> ProfileServer(FakeRpcServer.Received request) => request.Method switch
     {
         "write_origin" => Task.FromResult(FakeRpcServer.Json(new { text = "Ana was raised by wolves." })),
-        "split_origin" => Task.FromResult(FakeRpcServer.Json(new { childhood = "Ana was raised by wolves.", adulthood = (string?)null })),
-        "write_persona" => Task.FromResult(FakeRpcServer.Json(new { temperament = "calm", speech = "terse", outlook = "wary", wants = "a home", fears = "fire", habit = "whittles" })),
+        "split_origin" => Task.FromResult(FakeRpcServer.Json(new { childhood = "Ana was raised by wolves.", adulthood = (string?)null, openness = new[] { "close" } })),
+        "write_persona" => Task.FromResult(FakeRpcServer.Json(new
+        {
+            temperament = "calm",
+            speech = "terse",
+            outlook = "wary",
+            wants = new object[] { new { text = "a home", openness = "open" }, new { text = "her brother back" } },
+            fears = new[] { new { text = "fire", openness = "private" } },
+            habit = new { text = "whittles", openness = "close" },
+            secret = "she ran from the fight at Karn",
+        })),
         "write_saga" => Task.FromResult(FakeRpcServer.Json(new { text = "She held the gate.", retire = 2 })),
         "translate_texts" => Task.FromResult(FakeRpcServer.Json(new { texts = new[] { new { key = "origin", text = "Ana在芦苇丛中长大。" }, new { key = "speech", text = "简洁" } } })),
         _ => FakeRpcServer.Standard(request),
@@ -256,20 +265,26 @@ public class JsonRpcTransportTests
         Assert.Equal("Ana, called Ana, ...", wire.GetProperty("draft").GetString());
 
         var split = Assert.IsType<JobResult.OriginSplit>((await transport.SendAsync(new JobRequest(2, DateTime.UtcNow, SupportedLanguage.English, new Job.OriginSplit(7, Facts, "Ana was raised by wolves.")), CancellationToken.None)).Result);
-        Assert.Equal(new JobResult.OriginSplit(7, "Ana was raised by wolves.", null), split);
+        Assert.Equal(("Ana was raised by wolves.", null), (split.Childhood, split.Adulthood));
+        Assert.Equal([Ledger.MemoryOpenness.Close], split.Openness);
         wire = Assert.Single(server.Requests, r => r.Method == "split_origin").Params!.Value;
+        Assert.Equal(["Ana was raised by wolves."], wire.GetProperty("sentences").EnumerateArray().Select(s => s.GetString()));
         Assert.Equal("Ana was raised by wolves.", wire.GetProperty("origin").GetString());
         Assert.False(wire.GetProperty("adult").GetBoolean());
         Assert.Equal("Ana", wire.GetProperty("name").GetString());
 
         var persona = Assert.IsType<JobResult.Persona>((await transport.SendAsync(new JobRequest(3, DateTime.UtcNow, SupportedLanguage.English, new Job.Persona(7, Facts, "Ana was raised by wolves.")), CancellationToken.None)).Result);
-        Assert.Equal(new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles"), persona.Value);
+        Assert.Equal(new Profiles.Persona("calm", "terse", "wary",
+            [new Profiles.PersonaPhrase("a home", Ledger.MemoryOpenness.Open), new Profiles.PersonaPhrase("her brother back")],
+            [new Profiles.PersonaPhrase("fire", Ledger.MemoryOpenness.Private)],
+            new Profiles.PersonaPhrase("whittles", Ledger.MemoryOpenness.Close),
+            "she ran from the fight at Karn"), persona.Value);
         wire = Assert.Single(server.Requests, r => r.Method == "write_persona").Params!.Value;
         Assert.Equal("Ana was raised by wolves.", wire.GetProperty("origin").GetString());
 
         var chain = new Ledger.TimelineChain([("tl-b", long.MaxValue), ("tl-a", 30)]);
         var saga = new Job.Saga("/ledgers/w.db", chain, 7, 412, 90000, Facts, "Ana was raised by wolves and led a caravan.",
-            new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles"), [new Profiles.SagaEntry(100, "Came in winter.", 3)], 6);
+            PersonaOf.Plain("calm", "terse", "wary", "a home", "fire", "whittles", secret: "she ran from the fight at Karn"), [new Profiles.SagaEntry(100, "Came in winter.", 3)], 6);
         var sung = Assert.IsType<JobResult.Saga>((await transport.SendAsync(new JobRequest(4, DateTime.UtcNow, SupportedLanguage.English, saga), CancellationToken.None)).Result);
         Assert.Equal(new JobResult.Saga(7, 412, "She held the gate.", 2), sung);
         wire = Assert.Single(server.Requests, r => r.Method == "write_saga").Params!.Value;
@@ -279,7 +294,10 @@ public class JsonRpcTransportTests
         Assert.Equal(412, wire.GetProperty("event_seq").GetInt64());
         Assert.Equal(90000, wire.GetProperty("now_tick").GetInt64());
         Assert.Equal("Ana was raised by wolves and led a caravan.", wire.GetProperty("origin").GetString());
-        Assert.Equal("whittles", wire.GetProperty("persona").GetProperty("habit").GetString());
+        Assert.Equal("whittles", wire.GetProperty("persona").GetProperty("habit").GetProperty("text").GetString());
+        Assert.Equal("a home", wire.GetProperty("persona").GetProperty("wants")[0].GetProperty("text").GetString());
+        // the secret is a conversation's alone
+        Assert.False(wire.GetProperty("persona").TryGetProperty("secret", out _));
         Assert.False(wire.GetProperty("persona").TryGetProperty("source", out _));
         Assert.Equal(100, wire.GetProperty("entries")[0].GetProperty("tick").GetInt64());
         Assert.Equal("Came in winter.", wire.GetProperty("entries")[0].GetProperty("text").GetString());

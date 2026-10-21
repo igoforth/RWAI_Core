@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
+using AICore.Ledger;
 
 namespace AICore.Profiles;
 
@@ -17,7 +18,10 @@ public static class ProfileLimits
 {
     // the server's word rule (profiles.py MAX_WORD_CHARS), room for a long word in German or Finnish
     public const int MaxPersonaWord = 24;
-    public const int MaxPersonaPhrase = 60;
+    // a want, fear, habit or secret
+    public const int MaxPersonaPhrase = 90;
+    // the most wants and the most fears a persona holds (the model writes 2 or 3 of each)
+    public const int MaxPersonaItems = 3;
     public const int MaxOrigin = 750;
     public const int MaxOriginPart = 420;
     public const int MaxSagaEntry = 240;
@@ -66,32 +70,75 @@ public static class ProfileText
 // persona job from the origin and the traits and then canon for every later job; a player's edit is a new version
 // with Source = Player and changes how the pawn acts from then on, never the origin or the saga already written.
 // Temperament, speech and outlook are one word each (the job picks from a closed list, a player writes any word);
-// wants, fears and habit one short phrase each. Stances toward other people are not part of it: they change with
-// opinion, so a job computes them live.
-// Language is the one the six slots were written in (TextLanguage; null for a row written before languages were
+// wants and fears up to MaxPersonaItems short phrases each, the habit one, each with whom the pawn would tell it
+// (PersonaPhrase); the secret is one phrase only a partner or close kin would hear (always private), which only a
+// conversation's topics carry. Stances toward other people are not part of it: they change with opinion, so a job
+// computes them live.
+// A row from before several phrases holds each of wants, fears and habit as one string and no secret, and reads as one
+// phrase each that nobody judged (PersonaPhrasesConverter).
+// Language is the one the slots were written in (TextLanguage; null for a row written before languages were
 // recorded), which a translation changes without touching Source or Tick.
-public sealed record Persona(string Temperament, string Speech, string Outlook, string Wants, string Fears, string Habit, ProfileSource Source = ProfileSource.Model, long Tick = 0,
+public sealed record Persona(
+    string Temperament,
+    string Speech,
+    string Outlook,
+    [property: JsonConverter(typeof(PersonaPhrasesConverter))] EquatableList<PersonaPhrase> Wants,
+    [property: JsonConverter(typeof(PersonaPhrasesConverter))] EquatableList<PersonaPhrase> Fears,
+    [property: JsonConverter(typeof(PersonaPhraseConverter))] PersonaPhrase Habit,
+    string Secret = "",
+    ProfileSource Source = ProfileSource.Model,
+    long Tick = 0,
     SupportedLanguage? Language = null)
 {
     public const string Kind = "persona";
 
     public static string Key(int pawn) => ProfileText.Key(pawn);
 
-    // Every slot cut to its cap; a slot left empty stays empty.
+    // Every slot cut to its cap; a phrase left empty is dropped, and a slot left empty stays empty.
     public Persona Clipped() => this with
     {
         Temperament = ProfileText.Clip(Temperament, ProfileLimits.MaxPersonaWord),
         Speech = ProfileText.Clip(Speech, ProfileLimits.MaxPersonaWord),
         Outlook = ProfileText.Clip(Outlook, ProfileLimits.MaxPersonaWord),
-        Wants = ProfileText.Clip(Wants, ProfileLimits.MaxPersonaPhrase),
-        Fears = ProfileText.Clip(Fears, ProfileLimits.MaxPersonaPhrase),
-        Habit = ProfileText.Clip(Habit, ProfileLimits.MaxPersonaPhrase),
+        Wants = Phrases(Wants),
+        Fears = Phrases(Fears),
+        Habit = Habit with { Text = ProfileText.Clip(Habit.Text, ProfileLimits.MaxPersonaPhrase) },
+        Secret = ProfileText.Clip(Secret, ProfileLimits.MaxPersonaPhrase),
     };
+
+    private static EquatableList<PersonaPhrase> Phrases(IEnumerable<PersonaPhrase> phrases) => new(phrases
+        .Select(p => p with { Text = ProfileText.Clip(p.Text, ProfileLimits.MaxPersonaPhrase) })
+        .Where(p => p.Text.Length > 0)
+        .Take(ProfileLimits.MaxPersonaItems));
+
+    // The player's edit as a new persona: a phrase whose text is one the previous version held keeps that phrase's
+    // openness; any other phrase is left unjudged and counts by its kind.
+    public static Persona Edited(Persona? previous, string temperament, string speech, string outlook, IEnumerable<string> wants, IEnumerable<string> fears, string habit, string secret)
+    {
+        ArgumentNullException.ThrowIfNull(wants);
+        ArgumentNullException.ThrowIfNull(fears);
+        return new Persona(temperament, speech, outlook,
+            new(wants.Select(w => Kept(w, previous?.Wants ?? []))),
+            new(fears.Select(f => Kept(f, previous?.Fears ?? []))),
+            Kept(habit, previous is null ? [] : [previous.Habit]),
+            secret).Clipped();
+    }
+
+    private static PersonaPhrase Kept(string text, IEnumerable<PersonaPhrase> before)
+    {
+        var line = ProfileText.Clip(text, ProfileLimits.MaxPersonaPhrase);
+        var same = before.FirstOrDefault(p => string.Equals(ProfileText.Clip(p.Text, ProfileLimits.MaxPersonaPhrase), line, StringComparison.Ordinal));
+        return new PersonaPhrase(line, same?.Openness);
+    }
 
     public string ToJson() => JsonSerializer.Serialize(this, ProfileJsonContext.Default.Persona);
 
     public static Persona? FromJson(string json) => ProfileJson.Read(json, ProfileJsonContext.Default.Persona);
 }
+
+// One of the persona's phrases (a want, a fear, the habit) and whom the pawn would tell it, as the persona job judged
+// it (null: not judged, which counts by its kind, ProfileOpenness).
+public sealed record PersonaPhrase(string Text, MemoryOpenness? Openness = null);
 
 // The pawn's life before the colony: Text is one paragraph woven from its vanilla childhood and adulthood backstories,
 // canon, and what the pawn card carries. Childhood and Adulthood are derived from Text by the split job for the Bio
@@ -101,9 +148,13 @@ public sealed record Persona(string Temperament, string Speech, string Outlook, 
 // A row written before the origin was one paragraph holds only the two parts, and reads with Text as the two joined.
 // Language is the one Text was written in and PartsLanguage the one the parts were (TextLanguage; null for a row
 // written before languages were recorded): the split runs in its job's language, which may differ from the text's.
+// Openness is whom the pawn would tell each sentence of Text (TopicText.Sentences of the rendered text), judged by the
+// split; null until it answers, and dropped by an edit. A list whose count no longer matches the sentences (a
+// translation that split a sentence, a clipped text) is ignored, and every sentence counts by its kind.
 public sealed record PawnOrigin(string Text, string? Childhood = null, string? Adulthood = null, ProfileSource Source = ProfileSource.Model, long Tick = 0,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PartsStale = false,
-    SupportedLanguage? Language = null, SupportedLanguage? PartsLanguage = null)
+    SupportedLanguage? Language = null, SupportedLanguage? PartsLanguage = null,
+    [property: JsonConverter(typeof(OpennessListConverter))] EquatableList<MemoryOpenness>? Openness = null)
 {
     public const string Kind = "origin";
 
@@ -119,7 +170,25 @@ public sealed record PawnOrigin(string Text, string? Childhood = null, string? A
     // The player's new text in the language it was typed in, keeping this version's parts (marked stale when there are
     // any) until the split answers.
     public PawnOrigin Edited(string text, long tick, SupportedLanguage language) =>
-        this with { Text = text, Source = ProfileSource.Player, Tick = tick, PartsStale = HasParts, Language = language };
+        this with { Text = text, Source = ProfileSource.Player, Tick = tick, PartsStale = HasParts, Language = language, Openness = null };
+
+    // The text's sentences, each with whom the pawn would tell it: as the split judged them while the count matches;
+    // when it no longer matches (a translation merged or split sentences, a rendered name holds a full stop) every
+    // sentence takes the most guarded word judged, so a private sentence never opens up before the split judges the
+    // text again; never judged, ProfileOpenness.OriginSentence. Call it on the origin rendered (its names filled in),
+    // as the split was sent.
+    public IReadOnlyList<OriginSentence> Sentences()
+    {
+        var sentences = Conversations.TopicText.Sentences(Text);
+        if (Openness is not { Count: > 0 } judged) return [.. sentences.Select((text, i) => new OriginSentence(i, text, ProfileOpenness.OriginSentence))];
+        if (judged.Count == sentences.Count) return [.. sentences.Select((text, i) => new OriginSentence(i, text, judged[i]))];
+        var guarded = judged.Max();
+        return [.. sentences.Select((text, i) => new OriginSentence(i, text, guarded))];
+    }
+
+    // The sentences a speaker tells a listener this close (TopicWeights.Closeness): open ones always, close ones from
+    // ProfileOpenness.CloseFrom, private ones from ProfileOpenness.PrivateFrom.
+    public IReadOnlyList<OriginSentence> Told(double closeness) => [.. Sentences().Where(s => ProfileOpenness.Tells(s.Openness, closeness))];
 
     public PawnOrigin Clipped() => this with
     {

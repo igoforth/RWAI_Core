@@ -362,7 +362,13 @@ public static class StoredNames
     {
         ArgumentNullException.ThrowIfNull(persona);
         ArgumentNullException.ThrowIfNull(map);
-        return persona with { Wants = map(persona.Wants), Fears = map(persona.Fears), Habit = map(persona.Habit) };
+        return persona with
+        {
+            Wants = new(persona.Wants.Select(w => w with { Text = map(w.Text) })),
+            Fears = new(persona.Fears.Select(f => f with { Text = map(f.Text) })),
+            Habit = persona.Habit with { Text = map(persona.Habit.Text) },
+            Secret = map(persona.Secret),
+        };
     }
 
     public static PawnSaga Map(PawnSaga saga, Func<string, string> map)
@@ -417,7 +423,9 @@ public static class StoredNames
 
     public static IEnumerable<string?> Texts(PawnOrigin? origin) => origin is null ? [] : [origin.Text, origin.Childhood, origin.Adulthood];
 
-    public static IEnumerable<string?> Texts(Persona? persona) => persona is null ? [] : [persona.Wants, persona.Fears, persona.Habit];
+    public static IEnumerable<string?> Texts(Persona? persona) => persona is null
+        ? []
+        : [.. persona.Wants.Select(w => w.Text), .. persona.Fears.Select(f => f.Text), persona.Habit.Text, persona.Secret];
 
     public static IEnumerable<string?> Texts(PawnSaga? saga) => saga is null ? [] : saga.Entries.Select(e => (string?)e.Text);
 

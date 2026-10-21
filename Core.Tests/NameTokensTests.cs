@@ -153,9 +153,10 @@ public class NameTokensTests
         var names = new NameSet(Names);
         var origin = StoredNames.Map(new PawnOrigin("Black grew up.", "Black was a child.", null), names.Tokenize);
         Assert.Equal([Pawn(Black, "Black") + " grew up.", Pawn(Black, "Black") + " was a child.", null], StoredNames.Texts(origin));
-        var persona = StoredNames.Map(new Persona("Black", "terse", "wary", "a home for Black", "Whale", "sings to New Tribe"), names.Tokenize);
+        var persona = StoredNames.Map(PersonaOf.Plain("Black", "terse", "wary", "a home for Black", "Whale", "sings to New Tribe", secret: "Black lied to Whale"), names.Tokenize);
         Assert.Equal("Black", persona.Temperament);
-        Assert.Equal([$"a home for {Pawn(Black, "Black")}", Pawn(Whale, "Whale"), $"sings to {NameTokens.Token(NameKeys.Colony, "New Tribe")}"], StoredNames.Texts(persona));
+        Assert.Equal([$"a home for {Pawn(Black, "Black")}", Pawn(Whale, "Whale"), $"sings to {NameTokens.Token(NameKeys.Colony, "New Tribe")}", $"{Pawn(Black, "Black")} lied to {Pawn(Whale, "Whale")}"],
+            StoredNames.Texts(persona));
     }
 
     [Fact]
@@ -209,7 +210,7 @@ public class NameTokensTests
         var rows = new[]
         {
             Row(1, PawnOrigin.Kind, new PawnOrigin("Black grew up in New Tribe.", "Black was small.", null).ToJson()),
-            Row(2, Persona.Kind, new Persona("calm", "terse", "wary", "a quiet life", "fire", "hums").ToJson()),
+            Row(2, Persona.Kind, PersonaOf.Plain("calm", "terse", "wary", "a quiet life", "fire", "hums").ToJson()),
             Row(3, PawnSaga.Kind, new PawnSaga([new SagaEntry(10, "Black slew Whale.", 4)]).ToJson()),
             Row(4, PawnMemoryState.Kind, new PawnMemoryState("Black misses Whale.", 9, 10, 2).ToJson()),
             Row(5, PawnMemoryState.Kind, new PawnMemoryState("Black misses Whale.", 9, 10, 2).ToJson()) with { Key = "colony" },

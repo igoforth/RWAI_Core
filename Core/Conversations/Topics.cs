@@ -9,31 +9,24 @@ namespace AICore.Conversations;
 // (PawnCard.Voice); what it brings up changes from talk to talk, and what it already told this listener weighs less.
 // Pure: the mod reads the game and the ledger into the inputs, and renders the labels through TopicPhrases.
 
-// The kinds of things a speaker brings up: its scored memories, the origin's sentences after the first, the saga
-// entries, the persona's want, fear and habit, and what stands out about it right now (how it feels, what it wears or
-// carries, what it is doing, something nearby, something it saw that the other did not).
+// The kinds of things a speaker brings up: its scored memories, the saga entries, the persona's wants, fears, habit
+// and secret, what stands out about it right now (how it feels, what it wears or carries, what it is doing, something
+// nearby, something it saw that the other did not), and a fact it holds of the listener (pair knowledge). The origin is
+// on the voice card (PawnCard.Voice), not drawn.
 public enum TopicKind
 {
     Memory,
-    Origin,
     Saga,
     Want,
     Fear,
     Habit,
+    Secret,
     Feeling,
     Gear,
     Job,
     Nearby,
     Saw,
-}
-
-// How readily a speaker raises a thing: with anyone, only with someone close, or not at all unless very close. Until
-// consolidation judges it per event (16.5), a fear and a memory scored 8 or more count as Close and the rest as Open.
-public enum TopicOpenness
-{
-    Open,
-    Close,
-    Private,
+    Fact,
 }
 
 // The wire and payload words of the kinds.
@@ -42,15 +35,16 @@ public static class TopicWords
     public static string Of(TopicKind kind) => kind switch
     {
         TopicKind.Memory => "memory",
-        TopicKind.Origin => "origin",
         TopicKind.Saga => "saga",
         TopicKind.Want => "want",
         TopicKind.Fear => "fear",
         TopicKind.Habit => "habit",
+        TopicKind.Secret => "secret",
         TopicKind.Feeling => "feeling",
         TopicKind.Gear => "gear",
         TopicKind.Job => "job",
         TopicKind.Nearby => "nearby",
+        TopicKind.Fact => "fact",
         _ => "saw",
     };
 
@@ -65,7 +59,7 @@ public sealed record TopicItem(
     TopicKind Kind,
     string Key,
     double Base,
-    TopicOpenness Openness,
+    MemoryOpenness Openness,
     bool Shared,
     string Label,
     string Text,
@@ -78,17 +72,29 @@ public sealed record TopicItem(
 
 // A scored event of the speaker's as the pool takes it: the event rendered as a line in the game's language, the
 // speaker's score reason (null when it is in another language), the score, class and decayed weight
-// (PawnMemory.Weight), its age, the game's "ago" for it, and whether the listener took part in it.
-public sealed record TopicMemory(long EventSeq, string Event, string? Reason, int Score, MemoryDecay Decay, double Weight, double AgeDays, string Ago, bool Shared);
+// (PawnMemory.Weight), its age, the game's "ago" for it, whether the listener took part in it, and whom the speaker
+// would tell it (null: not judged; MemoryOpennessRules.Effective reads it by score).
+public sealed record TopicMemory(long EventSeq, string Event, string? Reason, int Score, MemoryDecay Decay, double Weight, double AgeDays, string Ago, bool Shared,
+    MemoryOpenness? Openness = null);
 
-// The speaker's profile parts as the prompt may show them (rendered, in the game's language): the origin paragraph, the
-// saga entries (with whether the listener figures in each one's event), and the persona's want, fear and habit.
-public sealed record TopicProfile(string? Origin, IReadOnlyList<TopicSagaEntry> Saga, string? Wants, string? Fears, string? Habit)
+// The speaker's profile parts as the prompt may show them (rendered, in the game's language): the saga entries (with
+// whether the listener figures in each one's event), and the persona's wants, fears, habit and, for a listener close
+// enough to hear it, its secret.
+public sealed record TopicProfile(IReadOnlyList<TopicSagaEntry> Saga, IReadOnlyList<PersonaPhrase> Wants, IReadOnlyList<PersonaPhrase> Fears, PersonaPhrase? Habit, string? Secret)
 {
-    public static TopicProfile Empty { get; } = new(null, [], null, null, null);
+    public static TopicProfile Empty { get; } = new([], [], [], null, null);
+
+    // The parts for a listener this close (TopicWeights.Closeness): the secret only from ProfileOpenness.PrivateFrom.
+    public static TopicProfile For(IReadOnlyList<TopicSagaEntry> saga, Persona? persona, double closeness) => new(
+        saga,
+        persona?.Wants ?? [],
+        persona?.Fears ?? [],
+        persona?.Habit,
+        persona is not null && ProfileOpenness.Tells(ProfileOpenness.Secret, closeness) ? persona.Secret : null);
 }
 
-public sealed record TopicSagaEntry(long Tick, string Text, bool Shared);
+// A saga entry is as open as the pawn judged its event (null: not judged, and a deed the colony sings counts as open).
+public sealed record TopicSagaEntry(long Tick, string Text, bool Shared, MemoryOpenness? Openness = null);
 
 // Something that stands out about the speaker now, already in words: Key keeps it the same thing from talk to talk
 // (a def name, an event seq); Ago is the game's "ago" for a Saw item.
@@ -104,30 +110,33 @@ public sealed record TopicPhrases
     public string ToTell { get; init; } = "to tell, {0}";
     public string SharedPlain { get; init; } = "shared";
     public string ToTellPlain { get; init; } = "to tell";
-    public string FromPast { get; init; } = "to tell, from the past";
     public string Want { get; init; } = "a want";
-    public string Fear { get; init; } = "a fear, said only to someone close";
+    public string Fear { get; init; } = "a fear";
     public string Habit { get; init; } = "a habit, done more than said";
+    public string Secret { get; init; } = "something kept from all but the closest";
     public string Feeling { get; init; } = "how it feels right now";
     public string Gear { get; init; } = "worn or carried";
     public string Job { get; init; } = "busy with";
     public string Nearby { get; init; } = "something nearby";
+    // a fact the speaker holds of the listener (pair knowledge); {0} is the listener
+    public string KnownOf { get; init; } = "known of {0}";
     public string ClauseSeparator { get; init; } = "; ";
 }
 
-// The pool for one speaker and listener (16.3): every memory, the origin's sentences after the first (the first is
-// on the voice card), the saga entries, the want, fear and habit, and the situational items. Bases: a memory its
-// decayed score over 10, the profile parts fixed priors chosen so a fresh score of 6 and a saga entry weigh alike, the
-// situation 0.35 (19). Each text is held to MaxItemChars as SituationText.Measure counts it.
+// The pool for one speaker and listener (16.3): every memory, the saga entries, each want and fear, the habit, the
+// secret when the listener may hear it, and the situational items; the origin is on the voice card. Bases: a memory
+// its decayed score over 10, the profile parts fixed priors chosen so a fresh score of 6 and a saga entry weigh alike,
+// the situation 0.35 (19). A phrase is as open as the persona job judged it, else as its kind (ProfileOpenness). The
+// first want's and fear's told-index keys are "want" and "fear", the later ones "want.1", "fear.2". Each text is held
+// to MaxItemChars as SituationText.Measure counts it.
 public static class TopicPool
 {
     public const int MaxItemChars = 220;
     public const int MemoryLimit = 24;
-    public const int CloseScore = 8;
     public const double SagaBase = 0.6;
     public const double WantBase = 0.5;
     public const double FearBase = 0.4;
-    public const double OriginBase = 0.3;
+    public const double SecretBase = 0.8;
     public const double HabitBase = 0.15;
     public const double SituationBase = 0.35;
 
@@ -142,20 +151,20 @@ public static class TopicPool
         {
             if (string.IsNullOrWhiteSpace(m.Event) || m.Score <= 0) continue;
             var text = string.IsNullOrWhiteSpace(m.Reason) ? m.Event.Trim() : m.Event.Trim().TrimEnd('.', '。') + p.ClauseSeparator + m.Reason.Trim();
-            var openness = m.Score >= CloseScore ? TopicOpenness.Close : TopicOpenness.Open;
+            var openness = MemoryOpennessRules.Effective(m.Openness, m.Score);
             items.Add(Item(TopicKind.Memory, Key(m.EventSeq), m.Weight / SalienceRow.MaxScore, openness, m.Shared,
                 TextFrame.Format(m.Shared ? p.Shared : p.ToTell, m.Ago), text, m.Decay, m.Score, m.AgeDays));
         }
-        var sentences = TopicText.Sentences(profile.Origin ?? "");
-        for (var i = 1; i < sentences.Count; i++) items.Add(Item(TopicKind.Origin, Key(i), OriginBase, TopicOpenness.Open, false, p.FromPast, sentences[i]));
         foreach (var entry in profile.Saga)
         {
             if (string.IsNullOrWhiteSpace(entry.Text)) continue;
-            items.Add(Item(TopicKind.Saga, Key(entry.Tick), SagaBase, TopicOpenness.Open, entry.Shared, entry.Shared ? p.SharedPlain : p.ToTellPlain, entry.Text));
+            items.Add(Item(TopicKind.Saga, Key(entry.Tick), SagaBase, entry.Openness ?? MemoryOpenness.Open, entry.Shared, entry.Shared ? p.SharedPlain : p.ToTellPlain, entry.Text));
         }
-        if (!string.IsNullOrWhiteSpace(profile.Wants)) items.Add(Item(TopicKind.Want, "want", WantBase, TopicOpenness.Open, false, p.Want, profile.Wants));
-        if (!string.IsNullOrWhiteSpace(profile.Fears)) items.Add(Item(TopicKind.Fear, "fear", FearBase, TopicOpenness.Close, false, p.Fear, profile.Fears));
-        if (!string.IsNullOrWhiteSpace(profile.Habit)) items.Add(Item(TopicKind.Habit, "habit", HabitBase, TopicOpenness.Open, false, p.Habit, profile.Habit));
+        Phrases(items, TopicKind.Want, profile.Wants, WantBase, ProfileOpenness.Want, p.Want);
+        Phrases(items, TopicKind.Fear, profile.Fears, FearBase, ProfileOpenness.Fear, p.Fear);
+        if (profile.Habit is { } habit && !string.IsNullOrWhiteSpace(habit.Text))
+            items.Add(Item(TopicKind.Habit, "habit", HabitBase, habit.Openness ?? ProfileOpenness.Habit, false, p.Habit, habit.Text));
+        if (!string.IsNullOrWhiteSpace(profile.Secret)) items.Add(Item(TopicKind.Secret, "secret", SecretBase, ProfileOpenness.Secret, false, p.Secret, profile.Secret));
         foreach (var s in situation)
         {
             if (!TopicWords.Situational(s.Kind) || string.IsNullOrWhiteSpace(s.Text)) continue;
@@ -167,12 +176,25 @@ public static class TopicPool
                 TopicKind.Nearby => p.Nearby,
                 _ => s.Ago is null ? p.ToTellPlain : TextFrame.Format(p.ToTell, s.Ago),
             };
-            items.Add(Item(s.Kind, s.Key, SituationBase, TopicOpenness.Open, false, label, s.Text));
+            items.Add(Item(s.Kind, s.Key, SituationBase, MemoryOpenness.Open, false, label, s.Text));
         }
         return items;
     }
 
-    private static TopicItem Item(TopicKind kind, string key, double weight, TopicOpenness openness, bool shared, string label, string text,
+    private static void Phrases(List<TopicItem> items, TopicKind kind, IReadOnlyList<PersonaPhrase> phrases, double weight, MemoryOpenness byKind, string label)
+    {
+        for (var i = 0; i < phrases.Count && i < ProfileLimits.MaxPersonaItems; i++)
+        {
+            if (string.IsNullOrWhiteSpace(phrases[i].Text)) continue;
+            items.Add(Item(kind, PhraseKey(kind, i), weight, phrases[i].Openness ?? byKind, false, label, phrases[i].Text));
+        }
+    }
+
+    // A want's or fear's told-index key: the kind's word for the first, as before there were several, then word.index.
+    public static string PhraseKey(TopicKind kind, int index) =>
+        index == 0 ? TopicWords.Of(kind) : TopicWords.Of(kind) + "." + index.ToString(CultureInfo.InvariantCulture);
+
+    private static TopicItem Item(TopicKind kind, string key, double weight, MemoryOpenness openness, bool shared, string label, string text,
         MemoryDecay? decay = null, int? score = null, double ageDays = 0) =>
         new(kind, key, weight, openness, shared, label.Trim(), TopicText.Fit(text.Trim(), MaxItemChars), decay, score, ageDays);
 
@@ -197,6 +219,16 @@ public static class TopicWeights
     public const double AnyoneCut = 0.7;
     public const double RecentDays = 3;
 
+    // How close a speaker is to an audience: to the least close of it, so nothing reaches anyone present that it would
+    // not tell them (a group's card and draw, CONVERSATION.md 24 and 25.3); with no one else, a stranger's 0.
+    public static double LeastClose(IEnumerable<double> closeness)
+    {
+        ArgumentNullException.ThrowIfNull(closeness);
+        var least = double.PositiveInfinity;
+        foreach (var c in closeness) least = Math.Min(least, c);
+        return double.IsPositiveInfinity(least) ? 0 : least;
+    }
+
     // Closeness 0 to 1: the stance's opinion band, raised by a tie.
     public static double Closeness(int opinion, TopicTie tie)
     {
@@ -219,10 +251,10 @@ public static class TopicWeights
         };
     }
 
-    public static double Willing(TopicOpenness openness, double closeness) => openness switch
+    public static double Willing(MemoryOpenness openness, double closeness) => openness switch
     {
-        TopicOpenness.Close => closeness * closeness,
-        TopicOpenness.Private => 0.1 * closeness,
+        MemoryOpenness.Close => closeness * closeness,
+        MemoryOpenness.Private => 0.1 * closeness,
         _ => 1.0,
     };
 
@@ -248,7 +280,7 @@ public static class TopicWeights
                 return item.Kind switch
                 {
                     TopicKind.Habit => 1.5,
-                    TopicKind.Fear => 0.3,
+                    TopicKind.Fear or TopicKind.Secret => 0.3,
                     _ when situational => 1.5,
                     _ => 1.0,
                 };
@@ -261,14 +293,14 @@ public static class TopicWeights
                 };
                 return item.Kind switch
                 {
-                    TopicKind.Want or TopicKind.Fear or TopicKind.Origin or TopicKind.Saga => 1.75,
+                    TopicKind.Want or TopicKind.Fear or TopicKind.Secret or TopicKind.Saga => 1.75,
                     TopicKind.Habit => 0.3,
                     _ when situational => 0.3,
                     _ => 1.0,
                 };
             case "KindWords":
                 if (item.Shared) return 2.0;
-                if (item.Kind == TopicKind.Fear) return 0.3;
+                if (item.Kind is TopicKind.Fear or TopicKind.Secret) return 0.3;
                 return item.Kind == TopicKind.Memory && item.Score >= 7 ? 0.5 : 1.0;
             case "Slight" or "Insult" when initiator:
                 return item.Shared ? 1.0 : 0.2;
@@ -281,7 +313,7 @@ public static class TopicWeights
                 return item.Kind switch
                 {
                     TopicKind.Want or TopicKind.Saga => 1.5,
-                    TopicKind.Fear => 1.25,
+                    TopicKind.Fear or TopicKind.Secret => 1.25,
                     TopicKind.Habit => 0.3,
                     _ => 1.0,
                 };
@@ -291,7 +323,7 @@ public static class TopicWeights
                 if (item.Kind == TopicKind.Memory) return item.Decay == MemoryDecay.Fleeting ? 0.5 : 1.0;
                 return item.Kind switch
                 {
-                    TopicKind.Want or TopicKind.Fear or TopicKind.Origin or TopicKind.Saga => 1.5,
+                    TopicKind.Want or TopicKind.Fear or TopicKind.Secret or TopicKind.Saga => 1.5,
                     TopicKind.Feeling => 1.0,
                     _ when situational => 0.3,
                     _ => 1.0,
@@ -301,11 +333,11 @@ public static class TopicWeights
         }
     }
 
-    // A deep talk opens on something that lasts: a want, a fear, a saga entry or a lasting memory.
+    // A deep talk opens on something that lasts: a want, a fear, a secret, a saga entry or a lasting memory.
     public static bool Deep(TopicItem item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        return item.Kind is TopicKind.Want or TopicKind.Fear or TopicKind.Saga
+        return item.Kind is TopicKind.Want or TopicKind.Fear or TopicKind.Secret or TopicKind.Saga
             || (item.Kind == TopicKind.Memory && item.Decay is MemoryDecay.Lasting or MemoryDecay.Permanent);
     }
 }

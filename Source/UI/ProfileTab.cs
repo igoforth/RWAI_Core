@@ -169,9 +169,11 @@ public sealed class ITab_Profile : ITab
         if (persona is null) return Paragraph("RWAI_ProfilePersonaNone".Translate(), width, y, gray: true) + ProfileTabLayout.Gap * 2f;
         y = Paragraph(WrittenBy(persona.Source, persona.Tick), width, y, gray: true);
         y = Paragraph("RWAI_ProfilePersonaLine".Translate(persona.Temperament, persona.Speech, persona.Outlook), width, y + 4f);
-        if (persona.Wants.Length > 0) y = Paragraph("RWAI_ProfileWants".Translate() + " " + persona.Wants, width, y);
-        if (persona.Fears.Length > 0) y = Paragraph("RWAI_ProfileFears".Translate() + " " + persona.Fears, width, y);
-        if (persona.Habit.Length > 0) y = Paragraph("RWAI_ProfileHabit".Translate() + " " + persona.Habit, width, y);
+        var separator = CardLabels.Current.PhraseSeparator;
+        if (persona.Wants.Count > 0) y = Paragraph("RWAI_ProfileWants".Translate() + " " + string.Join(separator, persona.Wants.Select(w => w.Text)), width, y);
+        if (persona.Fears.Count > 0) y = Paragraph("RWAI_ProfileFears".Translate() + " " + string.Join(separator, persona.Fears.Select(f => f.Text)), width, y);
+        if (persona.Habit.Text.Length > 0) y = Paragraph("RWAI_ProfileHabit".Translate() + " " + persona.Habit.Text, width, y);
+        if (persona.Secret.Length > 0) y = Paragraph("RWAI_ProfileSecret".Translate() + " " + persona.Secret, width, y);
         return y + ProfileTabLayout.Gap * 2f;
     }
 
@@ -251,17 +253,27 @@ public sealed class ProfileEditor(string title, IReadOnlyList<EditorField> field
         [new("RWAI_ProfileOrigin".Translate(), origin?.Text ?? "", ProfileLimits.MaxOrigin, Multiline: true)],
         texts => AICoreMod.Profiles?.WriteOrigin(pawn, texts[0]) ?? false);
 
-    public static ProfileEditor Persona(int pawn, string name, Persona? persona) => new(
-        "RWAI_ProfileEditPersona".Translate(name),
+    // The three words, one line per want and per fear (up to ProfileLimits.MaxPersonaItems each; an empty line is
+    // dropped), the habit and the secret. Whom the pawn would tell each phrase stays behind the scenes: an unchanged
+    // phrase keeps it, a changed or new one counts by its kind (Persona.Edited).
+    public static ProfileEditor Persona(int pawn, string name, Persona? persona)
+    {
+        const int Items = ProfileLimits.MaxPersonaItems;
+        List<EditorField> fields =
         [
             new("RWAI_ProfileTemperament".Translate(), persona?.Temperament ?? "", ProfileLimits.MaxPersonaWord, Multiline: false),
             new("RWAI_ProfileSpeech".Translate(), persona?.Speech ?? "", ProfileLimits.MaxPersonaWord, Multiline: false),
             new("RWAI_ProfileOutlook".Translate(), persona?.Outlook ?? "", ProfileLimits.MaxPersonaWord, Multiline: false),
-            new("RWAI_ProfileWants".Translate(), persona?.Wants ?? "", ProfileLimits.MaxPersonaPhrase, Multiline: false),
-            new("RWAI_ProfileFears".Translate(), persona?.Fears ?? "", ProfileLimits.MaxPersonaPhrase, Multiline: false),
-            new("RWAI_ProfileHabit".Translate(), persona?.Habit ?? "", ProfileLimits.MaxPersonaPhrase, Multiline: false),
-        ],
-        texts => AICoreMod.Profiles?.WritePersona(pawn, new Profiles.Persona(texts[0], texts[1], texts[2], texts[3], texts[4], texts[5])) ?? false);
+        ];
+        for (var i = 0; i < Items; i++)
+            fields.Add(new("RWAI_ProfileWantLine".Translate(i + 1), persona is not null && i < persona.Wants.Count ? persona.Wants[i].Text : "", ProfileLimits.MaxPersonaPhrase, Multiline: false));
+        for (var i = 0; i < Items; i++)
+            fields.Add(new("RWAI_ProfileFearLine".Translate(i + 1), persona is not null && i < persona.Fears.Count ? persona.Fears[i].Text : "", ProfileLimits.MaxPersonaPhrase, Multiline: false));
+        fields.Add(new("RWAI_ProfileHabit".Translate(), persona?.Habit.Text ?? "", ProfileLimits.MaxPersonaPhrase, Multiline: false));
+        fields.Add(new("RWAI_ProfileSecret".Translate(), persona?.Secret ?? "", ProfileLimits.MaxPersonaPhrase, Multiline: false));
+        return new("RWAI_ProfileEditPersona".Translate(name), fields, texts => AICoreMod.Profiles?.WritePersona(pawn,
+            Profiles.Persona.Edited(persona, texts[0], texts[1], texts[2], texts.Skip(3).Take(Items), texts.Skip(3 + Items).Take(Items), texts[3 + (2 * Items)], texts[4 + (2 * Items)])) ?? false);
+    }
 
     // An entry to change (emptied, it is removed), or a new one when entry is null.
     public static ProfileEditor SagaEntry(int pawn, string name, SagaEntry? entry) => new(

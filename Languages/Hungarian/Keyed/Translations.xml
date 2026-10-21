@@ -211,6 +211,9 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProfileWants>Szükségletei:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Félelmek:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Szokás:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Titok:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>{0}. vágy:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>{0}. félelem:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Jegyzetek</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0} származása</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0} személyisége</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Emlék: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, avagy {1}, egy {2} éves férfi, aki csatlakozott a(z) {3} kolóniához {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, avagy {1}, egy {2} éves nő, aki csatlakozott a(z) {3} kolóniához {4}.</RWAI_DraftIdentityColonistFemale>

@@ -211,6 +211,9 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProfileWants>Wil:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Angsten:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Gewoonte:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Geheim:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Wens {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Angst {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Jouw notities</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Oorsprong van {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona van {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Herinnering: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>matrix</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, genaamd {1}, is een {2}-jarige man die zich {4} bij {3} heeft gevoegd.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, genaamd {1}, is een {2}-jarige vrouw die zich {4} bij {3} heeft gevoegd.</RWAI_DraftIdentityColonistFemale>

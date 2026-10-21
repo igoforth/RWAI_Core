@@ -19,7 +19,8 @@ public sealed record SnapshotPawn(int Pawn, int Role);
 // import maps it to the seq the event gets there.
 public sealed record SnapshotEvent(long Seq, long Tick, int Kind, int Severity, int Fmt, JsonElement Payload, IReadOnlyList<SnapshotPawn> Pawns);
 
-public sealed record SnapshotSalience(int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason);
+// Openness is null for a row nobody judged, and in a snapshot written before openness existed.
+public sealed record SnapshotSalience(int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason, MemoryOpenness? Openness = null);
 
 // The portable part of a timeline, carried in the save for the case where its ledger is not at hand (another
 // machine, cloud sync): every current state row, every visible salience row with the events it scores, and a
@@ -79,7 +80,7 @@ public sealed class LedgerSnapshot
                 .Take(memoriesPerPawn))
             .OrderBy(v => v.Pawn).ThenBy(v => v.EventSeq)
             .ToList();
-        var salience = kept.Select(v => new SnapshotSalience(v.Pawn, v.EventSeq, v.Score, v.Decay, v.Reason)).ToList();
+        var salience = kept.Select(v => new SnapshotSalience(v.Pawn, v.EventSeq, v.Score, v.Decay, v.Reason, v.Openness)).ToList();
         var scored = kept.Select(v => v.EventSeq).Distinct().Order().Select(seq => ToSnapshot(events[seq])).ToList();
         return (salience, scored);
     }
@@ -264,7 +265,7 @@ public sealed class LedgerSnapshot
         using (var insertSalience = connection.CreateCommand())
         {
             insertSalience.Transaction = transaction;
-            insertSalience.CommandText = "INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, decay, reason) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @decay, @reason);";
+            insertSalience.CommandText = "INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, decay, reason, openness) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @decay, @reason, @openness);";
             foreach (var row in Salience)
             {
                 if (!imported.TryGetValue(row.EventSeq, out var eventSeq)) continue;
@@ -276,6 +277,7 @@ public sealed class LedgerSnapshot
                 _ = insertSalience.Parameters.AddWithValue("@score", row.Score);
                 _ = insertSalience.Parameters.AddWithValue("@decay", (int)row.Decay);
                 _ = insertSalience.Parameters.AddWithValue("@reason", row.Reason is null ? DBNull.Value : row.Reason);
+                _ = insertSalience.Parameters.AddWithValue("@openness", row.Openness is { } openness ? (int)openness : (object)DBNull.Value);
                 _ = insertSalience.ExecuteNonQuery();
             }
         }

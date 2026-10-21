@@ -211,6 +211,9 @@
     <RWAI_ProfileWants>欲求:</RWAI_ProfileWants>
     <RWAI_ProfileFears>恐怖:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>習慣:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>秘密：</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>欲求 {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>恐怖 {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>メモ</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0}の起源</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0}のペルソナ</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@
     <RWAI_CardSaga>英雄伝:</RWAI_CardSaga>
     <RWAI_CardMemory>記憶: {0}</RWAI_CardMemory>
     <RWAI_CardComma>、</RWAI_CardComma>
+    <RWAI_CardSemicolon>；</RWAI_CardSemicolon>
     <RWAI_CardFullStop>。</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{1}と呼ばれる{0}は、{4}に{3}に加わった{2}歳の男性です。</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{1}こと{0}は{2}歳の女性で、{4}に{3}に加わりました。</RWAI_DraftIdentityColonistFemale>

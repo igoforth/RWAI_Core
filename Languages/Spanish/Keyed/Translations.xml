@@ -211,6 +211,9 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_ProfileWants>Deseos:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Miedos:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Hábitat:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Secreto:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Deseo {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Miedo {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Tus notas</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Origen de {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona de {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Memoria: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>0</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, llamado {1}, es un hombre de {2} años que se unió a {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, llamada {1}, es una mujer de {2} años que se unió a {3} {4}.</RWAI_DraftIdentityColonistFemale>

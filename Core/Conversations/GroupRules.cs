@@ -1,4 +1,5 @@
 using System.Globalization;
+using AICore.Profiles;
 
 namespace AICore.Conversations;
 
@@ -45,6 +46,17 @@ public static class GroupRules
     // Characters in all: a chitchat's 300 and 60 more a speaker past two (360, 420, 480), so each voice has room for
     // about a line and the talk stays a chat (CONVERSATION.md 18's steps of 60).
     public static int Budget(int speakers) => 300 + (60 * (Math.Clamp(speakers, MinSpeakers, MaxSpeakers) - 2));
+
+    // The origins on a group's cards, in characters in all (CONVERSATION.md 24 and 25.3). Each card carries the whole
+    // origin its speaker would tell the least close of everyone present, up to ProfileLimits.MaxOrigin (750, about
+    // 215 tokens); five of those would add about 1,000 tokens to a request that measured about 1,000 on the local 4B
+    // with one sentence each. Sharing 2,400 characters keeps three at the full 750 and holds four to 600 and five to
+    // 480 (about 140 tokens each): a five's request then comes to about 1,600 tokens in English, perhaps twice that in
+    // a script the local tokenizer splits finely, and with the reply's 658 stays well inside the local 8,192.
+    // PawnCard.OriginTold drops private, then close, then the last sentences to fit.
+    public const int GroupOriginChars = 2400;
+
+    public static int OriginChars(int speakers) => Math.Min(ProfileLimits.MaxOrigin, GroupOriginChars / Math.Clamp(speakers, MinSpeakers, MaxSpeakers));
 
     // Whether two gathered colonists are in each other's company: two at a pastime, one at a pastime beside one at a
     // meal, or two at the same table; two meals at different tables are not one company.

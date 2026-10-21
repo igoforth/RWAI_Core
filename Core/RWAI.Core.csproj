@@ -89,6 +89,7 @@
         <Compile Include="Conversations\SituationRules.cs" />
         <Compile Include="Conversations\SituationText.cs" />
         <Compile Include="Conversations\Topics.cs" />
+        <Compile Include="Conversations\Acquaintance.cs" />
         <Compile Include="DataMigrations.cs" />
         <Compile Include="PatchReport.cs" />
         <Compile Include="Diagnostics\DevActions.cs" />
@@ -144,6 +145,7 @@
         <Compile Include="Profiles\PawnDigest.cs" />
         <Compile Include="Profiles\PawnCard.cs" />
         <Compile Include="Profiles\PawnDraft.cs" />
+        <Compile Include="Profiles\Openness.cs" />
         <Compile Include="Profiles\Persona.cs" />
         <Compile Include="Profiles\ProfileClean.cs" />
         <Compile Include="Profiles\ProfilePipeline.cs" />

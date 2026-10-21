@@ -189,7 +189,7 @@ public class ConsolidationLedgerTests : LedgerTest
         var result = new JobResult.Consolidation(Pawn, b,
         [
             new ScoredEvent(a, 3, "fleeting", "a passing scare"),
-            new ScoredEvent(b, 9, "Lasting", "lost a friend"),
+            new ScoredEvent(b, 9, "Lasting", "lost a friend", "private"),
             new ScoredEvent(b, 1, "ordinary", "repeat of b is ignored"),
             new ScoredEvent(before, 5, "ordinary", "outside the window"),
             new ScoredEvent(b + 100, 5, "ordinary", "past the window"),
@@ -204,6 +204,8 @@ public class ConsolidationLedgerTests : LedgerTest
         var rows = session.Query.SalienceForPawn(Pawn);
         Assert.Equal([(b, 9, MemoryDecay.Lasting, "lost a friend"), (a, 3, MemoryDecay.Fleeting, "a passing scare")],
             rows.Select(r => (r.EventSeq, r.Score, r.Decay, r.Reason)));
+        // a judged word is stored; a verdict without one (an older server) is left not judged
+        Assert.Equal([MemoryOpenness.Private, (MemoryOpenness?)null], rows.Select(r => r.Openness));
         var memory = PawnMemoryState.FromJson(session.LatestState(PawnMemoryState.Kind, "7")!.PayloadJson);
         Assert.Equal(new PawnMemoryState("Ana still grieves for Bo.", b, 30, 2, SupportedLanguage.German), memory);
         var after = ConsolidationLedger.Plan(session, Pawn);
@@ -294,7 +296,7 @@ public class ConsolidationTransportTests
             {
                 pawn = 7,
                 through_seq = 42,
-                events = new[] { new { seq = 40, score = 8, decay = "lasting", reason = "saw a friend fall" } },
+                events = new[] { new { seq = 40, score = 8, decay = "lasting", reason = "saw a friend fall", openness = "close" } },
                 memory = "Ana remembers the raid.",
             }))
             : FakeRpcServer.Standard(r));
@@ -307,7 +309,7 @@ public class ConsolidationTransportTests
 
         var result = Assert.IsType<JobResult.Consolidation>(response.Result);
         Assert.Equal((7, 42L, "Ana remembers the raid."), (result.Pawn, result.ThroughSeq, result.Memory));
-        Assert.Equal(new ScoredEvent(40, 8, "lasting", "saw a friend fall"), Assert.Single(result.Events));
+        Assert.Equal(new ScoredEvent(40, 8, "lasting", "saw a friend fall", "close"), Assert.Single(result.Events));
         var wire = Assert.Single(server.Requests, r => r.Method == "consolidate").Params!.Value;
         Assert.Equal("/tmp/world.db", wire.GetProperty("ledger_path").GetString());
         Assert.Equal(JsonValueKind.Array, wire.GetProperty("chain").ValueKind);

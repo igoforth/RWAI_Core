@@ -12,14 +12,17 @@ namespace AICore;
 //   speakers [{pawn, name, gender, age, card, situation}] (2 to 6), listeners [{pawn, name, note}], scene, shared,
 //   lines {min, max, budget} (budget: characters in all as SituationText.Measure counts them), names {key: name} (the object the other jobs take),
 //   talked [text] (up to 5, newest first: what the pair already talked about, each with how long ago),
-//   topics [{speaker, label, text}] (up to 12: what each speaker might bring up; the server numbers them t1 on by speaker)
+//   topics [{speaker, label, text}] (up to 12: what each speaker might bring up; the server numbers them t1 on by speaker),
+//   impressions [{from, to, text}] (how one speaker sees another, a fact of the prompt), knows [{from, to}] (the ordered
+//   pairs whose knowledge the reply writes: both of a dyad, the initiator's in a group; empty for none)
 // trigger.sides is one entry per side, in the order the reply fills them: {from, to, thoughts: [{tag, min, max}]},
 // chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the ending the game
 // already decided, ConversationWords.Of(ConversationEnding)) travel as null when absent.
 // escalations holds "none", or exactly "social_fight" when that is the ending. One speaker alone is a monologue: no
 // sides, lines of that speaker only.
 // result: {lines: [{speaker, text, thought?}] (thought true on a line the speaker leaves unsaid, absent on speech), sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
-//   used: [index into topics] (on the local provider also what the lines say of them), gist (null when the reply had none)}
+//   used: [index into topics] (on the local provider also what the lines say of them), gist (null when the reply had none),
+//   knows: [{from, to, learned, impression}] (each asked pair that learned something; either text null when absent)}
 // A bad param is -32602, a reply that does not parse -32603, a provider failure -32603 with data {code, status}.
 public sealed record ConverseParams(
     SupportedLanguage Language,
@@ -31,7 +34,9 @@ public sealed record ConverseParams(
     ConverseLinesWire Lines,
     IReadOnlyDictionary<string, string> Names,
     IReadOnlyList<string> Talked,
-    IReadOnlyList<ConverseTopicWire> Topics);
+    IReadOnlyList<ConverseTopicWire> Topics,
+    IReadOnlyList<ConverseImpressionWire> Impressions,
+    IReadOnlyList<ConversePairWire> Knows);
 
 public sealed record ConverseTriggerWire(
     string Kind,
@@ -59,13 +64,20 @@ public sealed record ConverseLinesWire(int Min, int Max, int Budget);
 
 public sealed record ConverseTopicWire(int Speaker, string Label, string Text);
 
+public sealed record ConverseImpressionWire(int From, int To, string Text);
+
+public sealed record ConversePairWire(int From, int To);
+
+public sealed record ConverseKnowsWire(int From, int To, string? Learned, string? Impression);
+
 public sealed record ConverseWireResult(
     IReadOnlyList<ConversationLine>? Lines,
     IReadOnlyList<ConversationSide>? Sides,
     string? Escalation,
     string? Note,
     IReadOnlyList<int>? Used = null,
-    string? Gist = null);
+    string? Gist = null,
+    IReadOnlyList<ConverseKnowsWire>? Knows = null);
 
 public static class ConverseWire
 {
@@ -95,7 +107,9 @@ public static class ConverseWire
             new ConverseLinesWire(job.Lines.Min, job.Lines.Max, job.Lines.Budget),
             Names(job.Names),
             job.Talked ?? [],
-            [.. (job.Topics ?? []).Select(t => new ConverseTopicWire(t.Speaker, t.Label, t.Text))]);
+            [.. (job.Topics ?? []).Select(t => new ConverseTopicWire(t.Speaker, t.Label, t.Text))],
+            [.. (job.Impressions ?? []).Select(i => new ConverseImpressionWire(i.From, i.To, i.Text))],
+            [.. (job.Knows ?? []).Select(k => new ConversePairWire(k.From, k.To))]);
     }
 
     // The first name a key has wins, as NameSet keeps the job's own pawn first.
@@ -115,7 +129,14 @@ public static class ConverseWire
         ArgumentNullException.ThrowIfNull(wire);
         var offered = job.Topics?.Count ?? 0;
         IReadOnlyList<int> used = [.. (wire.Used ?? []).Where(i => i >= 0 && i < offered).Distinct()];
+        // only what was asked, once a pair
+        var asked = (job.Knows ?? []).ToHashSet();
+        var knows = (wire.Knows ?? [])
+            .Where(k => k is not null && asked.Contains(new KnowsAsk(k.From, k.To)))
+            .DistinctBy(k => (k.From, k.To))
+            .Select(k => new KnowsLearned(k.From, k.To, k.Learned, k.Impression))
+            .ToList();
         return new JobResult.Conversation(job.Key, wire.Lines ?? [], wire.Sides ?? [], wire.Escalation ?? "none", wire.Note, used,
-            string.IsNullOrWhiteSpace(wire.Gist) ? null : wire.Gist.Trim());
+            string.IsNullOrWhiteSpace(wire.Gist) ? null : wire.Gist.Trim(), knows);
     }
 }

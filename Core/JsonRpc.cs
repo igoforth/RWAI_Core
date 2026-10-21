@@ -466,10 +466,16 @@ public sealed record ConsolidateWireResult(int Pawn, long ThroughSeq, IReadOnlyL
 
 public sealed record WriteOriginResult(string Text);
 
-// split_origin's result: Adulthood is null for a pawn that is not an adult.
-public sealed record SplitOriginResult(string Childhood, string? Adulthood);
+// split_origin's result: Adulthood is null for a pawn that is not an adult; Openness one word ("open", "close",
+// "private") per sentence sent, in order (null from a server that judged none).
+public sealed record SplitOriginResult(string Childhood, string? Adulthood, IReadOnlyList<string>? Openness = null);
 
-public sealed record PersonaWire(string Temperament, string Speech, string Outlook, string Wants, string Fears, string Habit);
+// A persona phrase on the wire: its text and its openness word (null: not judged).
+public sealed record PersonaPhraseWire(string Text, string? Openness = null);
+
+// write_persona's result, and the persona write_saga is sent (without its secret).
+public sealed record PersonaWire(string Temperament, string Speech, string Outlook, IReadOnlyList<PersonaPhraseWire> Wants, IReadOnlyList<PersonaPhraseWire> Fears,
+    PersonaPhraseWire Habit, string? Secret = null);
 
 public sealed record SagaEntryWire(long Tick, string Text);
 
@@ -479,7 +485,9 @@ public sealed record SagaEntryWire(long Tick, string Text);
 // the colony made rather than met.
 public sealed record WriteOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Draft, SupportedLanguage Language, string? Encounter = null, bool MadeInColony = false);
 
-public sealed record SplitOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language);
+// Sentences are the origin's (TopicText.Sentences), which the reply judges one by one.
+public sealed record SplitOriginParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language,
+    IReadOnlyList<string> Sentences);
 
 public sealed record WritePersonaParams(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony, string Origin, SupportedLanguage Language);
 

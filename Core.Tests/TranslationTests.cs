@@ -12,7 +12,7 @@ public class TranslationTests
     private const string Ana = "⟦pawn:7|Ana⟧";
 
     private static readonly PawnOrigin EnglishOrigin = new($"{Ana} grew up among the reeds.", $"{Ana} was a reed child.", "She hunted.", ProfileSource.Player, 5, Language: En, PartsLanguage: En);
-    private static readonly Persona EnglishPersona = new("calm", "terse", "wary", "a quiet workshop", "the sea", "hums", ProfileSource.Model, 6, En);
+    private static readonly Persona EnglishPersona = PersonaOf.Plain("calm", "terse", "wary", "a quiet workshop", "the sea", "hums", ProfileSource.Model, 6, En);
     private static readonly PawnSaga EnglishSaga = new([new SagaEntry(100, $"{Ana} held the gate.", 3, En), new SagaEntry(200, "She found water.", 4, Zh)], ProfileSource.Model, 7);
     private static readonly PawnMemoryState EnglishMemory = new($"{Ana} still grieves.", 40, 50, 2, En);
     private static readonly PawnRecords Records = new(EnglishOrigin, EnglishPersona, EnglishSaga, EnglishMemory);
@@ -43,7 +43,7 @@ public class TranslationTests
         Assert.Equal(EnglishMemory, PawnMemoryState.FromJson(EnglishMemory.ToJson()));
         Assert.Equal(EnglishOrigin, PawnOrigin.FromJson(EnglishOrigin.ToJson()));
         Assert.Equal(EnglishSaga.Entries, PawnSaga.FromJson(EnglishSaga.ToJson())!.Entries);
-        Assert.DoesNotContain("language", new Persona("calm", "terse", "wary", "a", "b", "c").ToJson(), StringComparison.Ordinal);
+        Assert.DoesNotContain("language", PersonaOf.Plain("calm", "terse", "wary", "a", "b", "c").ToJson(), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -91,7 +91,7 @@ public class TranslationTests
     {
         var batches = PawnTranslation.Plan(Records, [Reason(9, "she nearly died"), Reason(9, "repeat"), Reason(10, " "), Reason(11, $"{Ana} won")], Zh);
         var texts = batches.SelectMany(b => b).ToList();
-        Assert.Equal(["origin", "childhood", "adulthood", "temperament", "speech", "outlook", "wants", "fears", "habit", "saga.0", "memory", "reason.9", "reason.11"], texts.Select(t => t.Key));
+        Assert.Equal(["origin", "childhood", "adulthood", "temperament", "speech", "outlook", "wants.0", "fears.0", "habit", "saga.0", "memory", "reason.9", "reason.11"], texts.Select(t => t.Key));
         Assert.Equal([TranslationKind.Origin, TranslationKind.Bio, TranslationKind.Bio], texts.Take(3).Select(t => t.Kind));
         Assert.Equal(TranslationKind.PersonaWord, texts.Single(t => t.Key == "speech").Kind);
         Assert.Equal(TranslationKind.PersonaPhrase, texts.Single(t => t.Key == "habit").Kind);
@@ -141,14 +141,14 @@ public class TranslationTests
         var sent = PawnTranslation.Plan(Records, [Reason(9, "she nearly died")], Zh).SelectMany(b => b).ToList();
         var answer = Answer(
             ("origin", "Ana在芦苇丛中长大。"), ("childhood", "Ana是芦苇的孩子。"), ("adulthood", "她以狩猎为生。"),
-            ("temperament", "冷静"), ("speech", "简洁 寡言"), ("outlook", "警惕"), ("wants", "一间安静的工坊"), ("fears", "大海"), ("habit", "哼歌"),
+            ("temperament", "冷静"), ("speech", "简洁 寡言"), ("outlook", "警惕"), ("wants.0", "一间安静的工坊"), ("fears.0", "大海"), ("habit", "哼歌"),
             ("saga.0", "Ana守住了大门。"), ("memory", "Ana仍在哀悼。"), ("reason.9", "她差点死了"));
         static string Store(string text) => text.Replace("Ana", Ana, StringComparison.Ordinal);
 
         var translated = PawnTranslation.Apply(Records, sent, answer, Zh, Store);
 
         Assert.Equal(EnglishOrigin with { Text = $"{Ana}在芦苇丛中长大。", Childhood = $"{Ana}是芦苇的孩子。", Adulthood = "她以狩猎为生。", Language = Zh, PartsLanguage = Zh }, translated.Origin);
-        Assert.Equal(new Persona("冷静", "简洁", "警惕", "一间安静的工坊", "大海", "哼歌", ProfileSource.Model, 6, Zh), translated.Persona);
+        Assert.Equal(PersonaOf.Plain("冷静", "简洁", "警惕", "一间安静的工坊", "大海", "哼歌", ProfileSource.Model, 6, Zh), translated.Persona);
         Assert.Equal([new SagaEntry(100, $"{Ana}守住了大门。", 3, Zh), EnglishSaga.Entries[1]], translated.Saga!.Entries);
         Assert.Equal(EnglishSaga.Tick, translated.Saga.Tick);
         Assert.Equal(EnglishMemory with { Text = $"{Ana}仍在哀悼。", Language = Zh }, translated.Memory);

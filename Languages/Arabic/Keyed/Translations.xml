@@ -211,6 +211,9 @@
     <RWAI_ProfileWants>يريد:</RWAI_ProfileWants>
     <RWAI_ProfileFears>المخاوف:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>عادة:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>السر:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>الرغبة {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>الخوف {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>ملاحظاتك</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>أصل {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>شخصية {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@
     <RWAI_CardSaga>السيرة:</RWAI_CardSaga>
     <RWAI_CardMemory>الذاكرة: {0}</RWAI_CardMemory>
     <RWAI_CardComma>،</RWAI_CardComma>
+    <RWAI_CardSemicolon>؛</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}، والمُسمى {1}، هو رجل يبلغ من العمر {2} عامًا، وانضم إلى {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}، وتُدعى {1}، هي امرأة تبلغ من العمر {2} عاماً انضمت إلى {3} {4}.</RWAI_DraftIdentityColonistFemale>

@@ -231,6 +231,12 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProfileWants>Wants:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Fears:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Habit:</RWAI_ProfileHabit>
+    <!-- The Profile tab's line for a colonist's secret, something they share only with a partner or close family; followed by the secret's text. -->
+    <RWAI_ProfileSecret>Secret:</RWAI_ProfileSecret>
+    <!-- A line label in the persona editor: one of up to three things the colonist wants; {0} is its number (1, 2 or 3). -->
+    <RWAI_ProfileWantLine>Want {0}:</RWAI_ProfileWantLine>
+    <!-- A line label in the persona editor: one of up to three things the colonist fears; {0} is its number (1, 2 or 3). -->
+    <RWAI_ProfileFearLine>Fear {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Your notes</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Origin of {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona of {0}</RWAI_ProfileEditPersona>
@@ -265,6 +271,8 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_CardMemory>Memory: {0}</RWAI_CardMemory>
     <!-- The comma that separates items of a list in this language, alone (a full-width comma in Chinese or Japanese). -->
     <RWAI_CardComma>,</RWAI_CardComma>
+    <!-- Written into a prompt and shown on the Profile tab: the mark between two phrases of one list, as in "Wants: a home; a dog of her own". Write only the mark (a semicolon in English); a space follows it unless the mark is full width. -->
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <!-- The full stop that ends a sentence in this language, alone (。 in Chinese and Japanese). -->
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
 

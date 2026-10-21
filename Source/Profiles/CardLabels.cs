@@ -29,6 +29,7 @@ public static class CardLabels
                 Saga = Frame("RWAI_CardSaga", english.Saga),
                 Memory = Frame("RWAI_CardMemory", english.Memory),
                 ListSeparator = TextFrame.Separator(english.ListSeparator, Text("RWAI_CardComma")),
+                PhraseSeparator = TextFrame.Separator(english.PhraseSeparator, Text("RWAI_CardSemicolon")),
                 FullStop = Text("RWAI_CardFullStop")?.Trim() is { Length: > 0 } stop ? stop : english.FullStop,
             };
             language = active;

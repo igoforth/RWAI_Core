@@ -44,8 +44,8 @@ public sealed class LedgerWriter : IAsyncDisposable
         insertPawn = Prepare("INSERT OR IGNORE INTO event_pawns(pawn, seq, role) VALUES (@pawn, @seq, @role);", "@pawn", "@seq", "@role");
         insertState = Prepare("INSERT INTO state(seq, timeline_id, kind, key, payload) VALUES (@seq, @timeline, @kind, @key, @payload);",
             "@seq", "@timeline", "@kind", "@key", "@payload");
-        insertSalience = Prepare("INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, decay, reason) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @decay, @reason);",
-            "@seq", "@timeline", "@pawn", "@event_seq", "@score", "@decay", "@reason");
+        insertSalience = Prepare("INSERT INTO salience(seq, timeline_id, pawn, event_seq, score, decay, reason, openness) VALUES (@seq, @timeline, @pawn, @event_seq, @score, @decay, @reason, @openness);",
+            "@seq", "@timeline", "@pawn", "@event_seq", "@score", "@decay", "@reason", "@openness");
         insertSavePoint = Prepare("INSERT INTO save_points(timeline_id, seq, saved_at, save_name) VALUES (@timeline, @seq, @saved_at, @save_name);",
             "@timeline", "@seq", "@saved_at", "@save_name");
         drain = Task.Run(DrainAsync);
@@ -75,14 +75,15 @@ public sealed class LedgerWriter : IAsyncDisposable
     }
 
     // How much an event matters to one pawn and how long that lasts; a later call for the same (pawn, event)
-    // supersedes this one, class included.
-    public long Salience(int pawn, long eventSeq, int score, MemoryDecay decay, string? reason)
+    // supersedes this one, class and openness included (a null openness is "not judged").
+    public long Salience(int pawn, long eventSeq, int score, MemoryDecay decay, string? reason, MemoryOpenness? openness = null)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(score, SalienceRow.MinScore);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(score, SalienceRow.MaxScore);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(eventSeq);
         if (!Enum.IsDefined(decay)) throw new ArgumentOutOfRangeException(nameof(decay), decay, "unknown decay class");
-        return Enqueue(seq => new Command.Salience(seq, pawn, eventSeq, score, decay, reason));
+        if (openness is { } judged && !Enum.IsDefined(judged)) throw new ArgumentOutOfRangeException(nameof(openness), openness, "unknown openness");
+        return Enqueue(seq => new Command.Salience(seq, pawn, eventSeq, score, decay, reason, openness));
     }
 
     // Records that a save was written at the current head and returns that head: the save's watermark.
@@ -228,6 +229,7 @@ public sealed class LedgerWriter : IAsyncDisposable
                     insertSalience.Parameters["@score"].Value = v.Score;
                     insertSalience.Parameters["@decay"].Value = (int)v.Decay;
                     insertSalience.Parameters["@reason"].Value = v.Reason is null ? DBNull.Value : v.Reason;
+                    insertSalience.Parameters["@openness"].Value = v.Openness is { } openness ? (int)openness : (object)DBNull.Value;
                     _ = insertSalience.ExecuteNonQuery();
                     break;
                 case Command.Index x:
@@ -296,7 +298,7 @@ public sealed class LedgerWriter : IAsyncDisposable
 
         public sealed record State(long Seq, string Kind, string Key, string PayloadJson) : Command;
 
-        public sealed record Salience(long Seq, int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason) : Command;
+        public sealed record Salience(long Seq, int Pawn, long EventSeq, int Score, MemoryDecay Decay, string? Reason, MemoryOpenness? Openness) : Command;
 
         public sealed record SavePoint(long Seq, DateTime SavedAt, string? SaveName) : Command;
 

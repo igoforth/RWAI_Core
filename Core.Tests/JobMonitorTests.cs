@@ -154,7 +154,7 @@ public class JobMonitorTests
         Assert.Equal("Bio tab", JobSummary.Kind(new Job.OriginSplit(7, facts, "Ana grew up.")));
         Assert.Equal("Ana (7)", JobSummary.Subject(new Job.OriginSplit(7, facts, "Ana grew up.")));
         Assert.Equal("Persona", JobSummary.Kind(new Job.Persona(7, facts, "Ana grew up.")));
-        var persona = new Profiles.Persona("calm", "terse", "wary", "a home", "fire", "whittles");
+        var persona = PersonaOf.Plain("calm", "terse", "wary", "a home", "fire", "whittles");
         var saga = new Job.Saga("ledger.db", Ledger.TimelineChain.Only("t1"), 7, 12, 1, facts, "Ana grew up.", persona, [], 6);
         Assert.Equal("Saga entry", JobSummary.Kind(saga));
         Assert.Equal("Ana (7), event 12", JobSummary.Subject(saga));

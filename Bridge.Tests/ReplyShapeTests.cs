@@ -28,7 +28,7 @@ public class ReplyShapeTests
         var salience = RwaiBridgeTools.ShapeSalience(new SalienceRow(9, "t", 12, 5, 6, MemoryDecay.Lasting, "it mattered"));
         var stored = RwaiBridgeTools.ShapeEvent(new StoredEvent(5, "t", 100, EventKind.Death, 7, 1, "{}"));
 
-        Assert.Equal(["seq", "eventSeq", "score", "decay", "reason"], Keys(salience));
+        Assert.Equal(["seq", "eventSeq", "score", "decay", "openness", "reason"], Keys(salience));
         Assert.All(Keys(stored), key => Assert.True(char.IsLower(key[0]), key));
     }}
 

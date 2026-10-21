@@ -824,7 +824,7 @@ public class SituationPhrasesTests
             Temperament = "性情{0}", Speech = "说话{0}", Outlook = "看待未来{0}", Persona = "{0}：{1}。", Wants = "渴望：{0}。",
             Fears = "害怕：{0}。", Habit = "习惯：{0}。", Origin = "出身：{0}", Saga = "传奇：", Memory = "记忆：{0}", ListSeparator = "，", FullStop = "。",
         };
-        var card = PawnCard.Render("切达", new Persona("温和", "朴实", "乐观", "自己的厨房", "溺水", "做饭时哼歌"),
+        var card = PawnCard.Render("切达", PersonaOf.Plain("温和", "朴实", "乐观", "自己的厨房", "溺水", "做饭时哼歌"),
             new PawnOrigin("切达从小拾荒。", null, null), new PawnSaga([new SagaEntry(1, "他守住了大门。")]), "切达记得那次袭击。", labels: labels);
         Assert.Equal("切达：性情温和，说话朴实，看待未来乐观。渴望：自己的厨房。害怕：溺水。习惯：做饭时哼歌。\n出身：切达从小拾荒。\n传奇：\n- 他守住了大门。\n记忆：切达记得那次袭击。\n", card);
     }

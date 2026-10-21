@@ -211,6 +211,9 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
     <RWAI_ProfileWants>Desideri:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Paure:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Abitudine:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Segreto:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Desiderio {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Paura {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Le tue note</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Origine di {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona di {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ I ricordi vengono riordinati mentre i coloni dormono, le storie vengono scritte 
     <RWAI_CardSaga>Imprese:</RWAI_CardSaga>
     <RWAI_CardMemory>Memoria: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, detto {1}, è un uomo di {2} anni che si è unito a {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, detta {1}, è una donna di {2} anni che si è unita a {3} {4}.</RWAI_DraftIdentityColonistFemale>

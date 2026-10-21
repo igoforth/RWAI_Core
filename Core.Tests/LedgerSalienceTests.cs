@@ -233,7 +233,7 @@ public class LedgerSalienceTests : LedgerTest
             for (var i = 2; i <= 10; i++)
                 _ = source.Append(Note(i * 10, $"event {i}", 7));
             _ = source.SetSalience(7, cutEvent, 3, MemoryDecay.Ordinary, "first thoughts");
-            _ = source.SetSalience(7, cutEvent, 9, MemoryDecay.Permanent, "the scar remains");
+            _ = source.SetSalience(7, cutEvent, 9, MemoryDecay.Permanent, "the scar remains", MemoryOpenness.Private);
             _ = source.SetSalience(8, cutEvent, 2, MemoryDecay.Ordinary, null);
             await source.FlushAsync();
 
@@ -242,6 +242,7 @@ public class LedgerSalienceTests : LedgerTest
             Assert.Equal([10L], built.Events.Select(e => e.Tick));
             Assert.Equal([(7, cutEvent, 9, "the scar remains"), (8, cutEvent, 2, (string?)null)], built.Salience.Select(v => (v.Pawn, v.EventSeq, v.Score, v.Reason)));
             Assert.Equal([MemoryDecay.Permanent, MemoryDecay.Ordinary], built.Salience.Select(v => v.Decay));
+            Assert.Equal([MemoryOpenness.Private, (MemoryOpenness?)null], built.Salience.Select(v => v.Openness));
             Assert.Equal((1, 1, 2), (built.Manifest.StateCount, built.Manifest.EventCount, built.Manifest.SalienceCount));
 
             var full = source.BuildSnapshot("v", "s", source.Head);
@@ -263,6 +264,7 @@ public class LedgerSalienceTests : LedgerTest
         var memories = imported.Query.TopMemories(7, 5, 100 * Day);
         var memory = Assert.Single(memories);
         Assert.Equal((10L, 9, MemoryDecay.Permanent, "the scar remains"), (memory.Event.Tick, memory.Salience.Score, memory.Salience.Decay, memory.Salience.Reason));
+        Assert.Equal(MemoryOpenness.Private, memory.Salience.Openness);
         Assert.Equal(9, memory.Weight);
         Assert.Equal(imported.TimelineId, memory.Salience.TimelineId);
         Assert.Equal((2, MemoryDecay.Ordinary), (imported.Query.LatestSalience(8, memory.Event.Seq)!.Score, imported.Query.LatestSalience(8, memory.Event.Seq)!.Decay));

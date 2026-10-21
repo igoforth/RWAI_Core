@@ -26,6 +26,8 @@ public enum TranslationKind
     Saga,
     Memory,
     Reason,
+    Fact,
+    Impression,
 }
 
 public static class TranslationKinds
@@ -39,6 +41,8 @@ public static class TranslationKinds
         TranslationKind.Saga => "saga",
         TranslationKind.Memory => "memory",
         TranslationKind.Reason => "reason",
+        TranslationKind.Fact => "fact",
+        TranslationKind.Impression => "impression",
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 
@@ -52,6 +56,8 @@ public static class TranslationKinds
         TranslationKind.Saga => ProfileLimits.MaxSagaEntry,
         TranslationKind.Memory => ConsolidationLimits.MaxMemoryLength,
         TranslationKind.Reason => ConsolidationLimits.MaxReasonLength,
+        TranslationKind.Fact => Conversations.AcquaintanceLimits.FactChars,
+        TranslationKind.Impression => Conversations.AcquaintanceLimits.ImpressionChars,
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
     };
 }
@@ -101,14 +107,17 @@ public sealed record PawnRecords(PawnOrigin? Origin, Persona? Persona, PawnSaga?
     public static bool MemoryDiffers(PawnMemoryState memory, SupportedLanguage current) =>
         !string.IsNullOrWhiteSpace(memory.Text) && TextLanguage.Differs(memory.Language, current);
 
+    // The persona's texts under their reply keys: the three words, each want and fear ("wants.0", "fears.1"), the habit
+    // and the secret.
     public static IEnumerable<(string Key, string Text, TranslationKind Kind)> PersonaTexts(Persona persona) =>
     [
         ("temperament", persona.Temperament, TranslationKind.PersonaWord),
         ("speech", persona.Speech, TranslationKind.PersonaWord),
         ("outlook", persona.Outlook, TranslationKind.PersonaWord),
-        ("wants", persona.Wants, TranslationKind.PersonaPhrase),
-        ("fears", persona.Fears, TranslationKind.PersonaPhrase),
-        ("habit", persona.Habit, TranslationKind.PersonaPhrase),
+        .. persona.Wants.Select((w, i) => (PawnTranslation.PhraseKey("wants", i), w.Text, TranslationKind.PersonaPhrase)),
+        .. persona.Fears.Select((f, i) => (PawnTranslation.PhraseKey("fears", i), f.Text, TranslationKind.PersonaPhrase)),
+        ("habit", persona.Habit.Text, TranslationKind.PersonaPhrase),
+        ("secret", persona.Secret, TranslationKind.PersonaPhrase),
     ];
 }
 
@@ -143,6 +152,8 @@ public static class PawnTranslation
     public const string MemoryKey = "memory";
 
     public static string SagaKey(int index) => "saga." + index.ToString(CultureInfo.InvariantCulture);
+
+    public static string PhraseKey(string slot, int index) => slot + "." + index.ToString(CultureInfo.InvariantCulture);
 
     public static string ReasonKey(long eventSeq) => "reason." + eventSeq.ToString(CultureInfo.InvariantCulture);
 
@@ -186,7 +197,8 @@ public static class PawnTranslation
         return Pack(groups, batchChars);
     }
 
-    private static List<IReadOnlyList<TranslationText>> Pack(List<List<TranslationText>> groups, int batchChars)
+    // Groups packed into batches of at most batchChars source characters, a group never split.
+    public static IReadOnlyList<IReadOnlyList<TranslationText>> Pack(IEnumerable<IReadOnlyList<TranslationText>> groups, int batchChars = BatchChars)
     {
         var batches = new List<IReadOnlyList<TranslationText>>();
         var batch = new List<TranslationText>();
@@ -230,7 +242,12 @@ public static class PawnTranslation
         if (stored.Origin is { } o)
         {
             var updated = o;
-            if (Translated(OriginKey, o.Text) is { } text) updated = updated with { Text = text, Language = language };
+            if (Translated(OriginKey, o.Text) is { } text)
+            {
+                updated = updated with { Text = text, Language = language };
+                // the judged words follow the sentences; a translation that merged or split them is judged again by the split
+                if (o.Openness is { Count: > 0 } judged && Conversations.TopicText.Sentences(text).Count != judged.Count) updated = updated with { PartsStale = true };
+            }
             var partsSent = bySent.ContainsKey(ChildhoodKey) || bySent.ContainsKey(AdulthoodKey);
             if (partsSent)
             {
@@ -250,14 +267,18 @@ public static class PawnTranslation
             if (slots.Count > 0 && values.Values.All(v => v is not null))
             {
                 string Slot(string key, string kept) => values.TryGetValue(key, out var v) && v is not null ? v : kept;
+                // each phrase keeps whom the pawn would tell it: a translation is the same phrase in another language
+                EquatableList<PersonaPhrase> Phrases(string slot, EquatableList<PersonaPhrase> kept) =>
+                    new(kept.Select((phrase, i) => phrase with { Text = Slot(PhraseKey(slot, i), phrase.Text) }));
                 persona = p with
                 {
                     Temperament = Slot("temperament", p.Temperament),
                     Speech = Slot("speech", p.Speech),
                     Outlook = Slot("outlook", p.Outlook),
-                    Wants = Slot("wants", p.Wants),
-                    Fears = Slot("fears", p.Fears),
-                    Habit = Slot("habit", p.Habit),
+                    Wants = Phrases("wants", p.Wants),
+                    Fears = Phrases("fears", p.Fears),
+                    Habit = p.Habit with { Text = Slot("habit", p.Habit.Text) },
+                    Secret = Slot("secret", p.Secret),
                     Language = language,
                 };
             }

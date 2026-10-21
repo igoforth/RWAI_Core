@@ -211,6 +211,9 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_ProfileWants>Ønsker:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Frykt:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Vane:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Hemmelighet:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Ønske {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Frykt {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Dine notater</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Opprinnelsen til {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Personaen til {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Minne: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, kalt {1}, er en {2} år gammel mann som ble med i {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, kalt {1}, er en {2} år gammel kvinne som ble med i {3} {4}.</RWAI_DraftIdentityColonistFemale>

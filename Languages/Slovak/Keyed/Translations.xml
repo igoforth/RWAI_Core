@@ -211,6 +211,9 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProfileWants>Chce:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Strachy:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Zvyk:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Tajomstvo:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Túžba {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Strach {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Tvoje poznámky</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Pôvod objektu {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Osobnosť postavy {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_CardSaga>Sága:</RWAI_CardSaga>
     <RWAI_CardMemory>Spomienka: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>0</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, volaný {1}, je {2}-ročný muž, ktorý sa pripojil k osade {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, nazývaná {1}, je {2}-ročná žena, ktorá sa pripojila k osade {3} {4}.</RWAI_DraftIdentityColonistFemale>

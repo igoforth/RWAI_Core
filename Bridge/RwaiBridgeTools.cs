@@ -126,7 +126,7 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/list_salience",
-        Description = "The latest visible salience row per event for a pawn after a seq: the model's score, decay class and reason.",
+        Description = "The latest visible salience row per event for a pawn after a seq: the model's score, decay class, openness (null: not judged) and reason.",
         ResultDescription = "salience rows and page.",
         Tags = ["rwai"])]
     public static object ListSalience(
@@ -164,6 +164,7 @@ public sealed class RwaiBridgeTools
                 kind = m.Event.Kind.ToString(),
                 score = m.Salience.Score,
                 decay = m.Salience.Decay.ToString(),
+                openness = m.Salience.Openness?.ToString(),
                 weight = Math.Round(m.Weight, 3),
                 reason = m.Salience.Reason is null ? null : GameNames.Render(m.Salience.Reason),
                 payload = m.Event.PayloadJson,
@@ -430,7 +431,7 @@ public sealed class RwaiBridgeTools
             account is null ? null : new AccountReport(account.SignedIn, account.AccountName, live?.NeedsLogin ?? !account.SignedIn, account.Limit, live?.LimitDetail ?? "", live?.LastError ?? "", live?.Model ?? ""));
     }
 
-    internal static object ShapeSalience(SalienceRow r) => new { seq = r.Seq, eventSeq = r.EventSeq, score = r.Score, decay = r.Decay.ToString(), reason = r.Reason is null ? null : GameNames.Render(r.Reason) };
+    internal static object ShapeSalience(SalienceRow r) => new { seq = r.Seq, eventSeq = r.EventSeq, score = r.Score, decay = r.Decay.ToString(), openness = r.Openness?.ToString(), reason = r.Reason is null ? null : GameNames.Render(r.Reason) };
 
     internal static object ShapeEvent(StoredEvent e) => new
     {

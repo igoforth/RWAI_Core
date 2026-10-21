@@ -211,6 +211,9 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProfileWants>İstekler:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Korkular:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Alışkanlık:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Sır:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>İstek {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Korku {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Notlarınız</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>{0} Kökeni</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>{0} Personası</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_CardSaga>Destan:</RWAI_CardSaga>
     <RWAI_CardMemory>Hafıza: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{1} olarak anılan {0}, {4} {3} kolonisine katılmış {2} yaşında bir erkektir.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{1} olarak anılan {0}, {4} {3} kolonisine katılmış {2} yaşında bir kadındır.</RWAI_DraftIdentityColonistFemale>

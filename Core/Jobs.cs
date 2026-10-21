@@ -102,15 +102,18 @@ public abstract record Job
     // the mod's own correlation and does not travel.
     public sealed record Origin(int Pawn, ProfileFacts Facts, string Draft, string? Encounter = null, bool MadeInColony = false) : Job;
 
-    // Retell the stored origin paragraph (Text) as the Bio tab's childhood and adulthood texts; runs after Origin and
-    // again whenever the origin changes.
+    // Retell the stored origin paragraph (Text) as the Bio tab's childhood and adulthood texts, and judge whom the pawn
+    // would tell each of its sentences (TopicText.Sentences of Text, sent numbered); runs after Origin and again
+    // whenever the origin changes.
     public sealed record OriginSplit(int Pawn, ProfileFacts Facts, string Text) : Job;
 
     // Invent how the pawn acts and speaks, seeded by its origin paragraph (Background) and traits; runs after the split.
+    // The reply judges whom the pawn would tell each want and fear and its habit.
     public sealed record Persona(int Pawn, ProfileFacts Facts, string Background) : Job;
 
     // Write one saga entry for an event the pawn would tell its grandchildren about. The server reads the event and
-    // the events around it from the ledger, as a consolidation does. Background is the origin, Character the persona;
+    // the events around it from the ledger, as a consolidation does. Background is the origin, Character the persona
+    // (its secret never travels: only a conversation's topics carry it);
     // Entries are the saga as it stands, oldest first, and once it holds MaxEntries the reply names one to retire.
     // Background, Character and Entries travel rendered with the current names; Names maps the placeholder keys of
     // what the server reads itself (the event's score reason) to their current names.
@@ -136,9 +139,11 @@ public abstract record Job
     // One exchange between pawns (CONVERSATION.md 4): the trigger with the effects it offers, the voiced speakers'
     // cards and situations, who else hears it, the scene and the shared recent events, and how many lines to write.
     // Talked is what the pair already talked about, newest first, each a gist (or the talk's kind) with how long ago;
-    // Topics what each speaker might bring up (CONVERSATION.md 16). Names are the names the request holds (speakers,
-    // listeners, the colony), which the mod tokenizes the reply's lines and gist against on store; the server does not
-    // need them. Key is the mod's own correlation and does not travel.
+    // Topics what each speaker might bring up (CONVERSATION.md 16). Impressions are how one speaker sees another as
+    // past talks wrote it, and Knows the ordered pairs whose knowledge the reply writes (pair knowledge,
+    // CONVERSATION.md 25). Names are the names the request holds (speakers, listeners, the colony), which the mod
+    // tokenizes the reply's lines and gist against on store; the server does not need them. Key is the mod's own
+    // correlation and does not travel.
     public sealed record Conversation(
         string Key,
         AICore.Conversations.ConversationTrigger Trigger,
@@ -149,7 +154,9 @@ public abstract record Job
         AICore.Conversations.LineBounds Lines,
         IReadOnlyList<Profiles.NamedText> Names,
         IReadOnlyList<string>? Talked = null,
-        IReadOnlyList<AICore.Conversations.TopicOffer>? Topics = null) : Job;
+        IReadOnlyList<AICore.Conversations.TopicOffer>? Topics = null,
+        IReadOnlyList<AICore.Conversations.PairImpression>? Impressions = null,
+        IReadOnlyList<AICore.Conversations.KnowsAsk>? Knows = null) : Job;
 }
 
 public abstract record JobResult
@@ -169,8 +176,9 @@ public abstract record JobResult
     // The origin paragraph.
     public sealed record Origin(int Pawn, string Text) : JobResult;
 
-    // The Bio tab's two texts; Adulthood is null for a pawn that is not an adult.
-    public sealed record OriginSplit(int Pawn, string Childhood, string? Adulthood) : JobResult;
+    // The Bio tab's two texts; Adulthood is null for a pawn that is not an adult. Openness holds one word per sentence
+    // the job sent, in order, or is null when the reply carried none or not exactly that many.
+    public sealed record OriginSplit(int Pawn, string Childhood, string? Adulthood, IReadOnlyList<Ledger.MemoryOpenness>? Openness = null) : JobResult;
 
     public sealed record Persona(int Pawn, Profiles.Persona Value) : JobResult;
 
@@ -184,8 +192,8 @@ public abstract record JobResult
 
     // The exchange as written: the lines (speaker indexes into the request's speakers), the sides' thoughts and
     // opinions, the escalation chosen and an optional note, then the topics the lines touched (indices into the
-    // request's Topics) and the gist, what they spoke of in a short phrase. The mod checks every part against what the
-    // request offered (ConversationEffects) before anything applies.
+    // request's Topics) and the gist, what they spoke of in a short phrase, and what each asked pair learned. The mod
+    // checks every part against what the request offered (ConversationEffects) before anything applies.
     public sealed record Conversation(
         string Key,
         IReadOnlyList<Ledger.ConversationLine> Lines,
@@ -193,7 +201,8 @@ public abstract record JobResult
         string Escalation,
         string? Note,
         IReadOnlyList<int>? Used = null,
-        string? Gist = null) : JobResult;
+        string? Gist = null,
+        IReadOnlyList<AICore.Conversations.KnowsLearned>? Knows = null) : JobResult;
 }
 
 // Who the pawn is, as plain facts the prompt states; numbers are inputs to the model, not verdicts.
@@ -203,8 +212,9 @@ public sealed record PawnFacts(string Name, int Age, string? Gender, IReadOnlyLi
 // backstory and whether it was born in the colony.
 public sealed record ProfileFacts(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony);
 
-// The model's verdict on one event for one pawn: 0 to 10, a decay class by its wire name, and a one-clause reason.
-public sealed record ScoredEvent(long Seq, int Score, string Decay, string Reason);
+// The model's verdict on one event for one pawn: 0 to 10, a decay class by its wire name, a one-clause reason, and
+// whom the pawn would tell it (MemoryOpenness by its wire name; null from a server that does not judge it).
+public sealed record ScoredEvent(long Seq, int Score, string Decay, string Reason, string? Openness = null);
 
 public sealed record JobRequest(uint JobId, DateTime Time, SupportedLanguage Language, Job Job);
 

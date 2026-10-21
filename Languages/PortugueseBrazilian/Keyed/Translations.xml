@@ -211,6 +211,9 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_ProfileWants>Deseja:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Medos:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Hábitats:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Segredo:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Desejo {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Medo {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Suas notas</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Origem de {0}</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Persona de {0}</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_CardSaga>Saga:</RWAI_CardSaga>
     <RWAI_CardMemory>Memória: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, chamado {1}, é um homem de {2} anos que se juntou a {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, chamada {1}, é uma mulher de {2} anos que se juntou a {3} {4}.</RWAI_DraftIdentityColonistFemale>

@@ -258,7 +258,14 @@ public sealed class StartingStories(Func<bool> writable, Func<bool> allowed, Job
     {
         var now = DateTime.UtcNow;
         if (board.Of(pawn) is not { Origin: { } held } story || story.JobId != jobId) return;
-        var parts = held with { Childhood = Part(names, result.Childhood), Adulthood = facts.Adult ? Part(names, result.Adulthood) : null, PartsStale = false, PartsLanguage = language };
+        var parts = held with
+        {
+            Childhood = Part(names, result.Childhood),
+            Adulthood = facts.Adult ? Part(names, result.Adulthood) : null,
+            PartsStale = false,
+            PartsLanguage = language,
+            Openness = result.Openness is { } openness ? new(openness) : null,
+        };
         if (!parts.HasParts)
         {
             _ = board.Failed(pawn, fingerprint, jobId, "the split came back empty", now);

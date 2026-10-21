@@ -211,6 +211,9 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProfileWants>Haluaa:</RWAI_ProfileWants>
     <RWAI_ProfileFears>Pelot:</RWAI_ProfileFears>
     <RWAI_ProfileHabit>Tapa:</RWAI_ProfileHabit>
+    <RWAI_ProfileSecret>Salaisuus:</RWAI_ProfileSecret>
+    <RWAI_ProfileWantLine>Haluaa {0}:</RWAI_ProfileWantLine>
+    <RWAI_ProfileFearLine>Pelko {0}:</RWAI_ProfileFearLine>
     <RWAI_ProfileNotes>Muistiinpanosi</RWAI_ProfileNotes>
     <RWAI_ProfileEditOrigin>Kohteen {0} alkuperä</RWAI_ProfileEditOrigin>
     <RWAI_ProfileEditPersona>Hahmon {0} Persona</RWAI_ProfileEditPersona>
@@ -232,6 +235,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_CardSaga>Saaga:</RWAI_CardSaga>
     <RWAI_CardMemory>Muisto: {0}</RWAI_CardMemory>
     <RWAI_CardComma>,</RWAI_CardComma>
+    <RWAI_CardSemicolon>;</RWAI_CardSemicolon>
     <RWAI_CardFullStop>.</RWAI_CardFullStop>
     <RWAI_DraftIdentityColonistMale>{0}, kutsumanimeltään {1}, on {2}-vuotias mies, joka liittyi siirtokuntaan {3} {4}.</RWAI_DraftIdentityColonistMale>
     <RWAI_DraftIdentityColonistFemale>{0}, jota kutsutaan nimellä {1}, on {2}-vuotias nainen, joka liittyi siirtokuntaan {3} {4}.</RWAI_DraftIdentityColonistFemale>
