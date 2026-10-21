@@ -114,6 +114,9 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
 
     public bool IsInFlight(string key) => inFlight.ContainsKey(key);
 
+    // Whether the candidate still waits in the queue (not yet admitted, expired or shed).
+    public bool IsQueued(string key) => queue.Exists(q => string.Equals(q.Candidate.Key, key, StringComparison.Ordinal));
+
     public bool Speaking(int pawn) => inFlight.Values.Any(c => c.Speakers.Contains(pawn));
 
     public SchedulerVerdict Offer(ConversationCandidate candidate, SchedulerGate gate, double now, long tick)

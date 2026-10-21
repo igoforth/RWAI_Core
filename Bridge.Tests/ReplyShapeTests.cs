@@ -46,5 +46,6 @@ public class ConversationShapeTests
         Assert.Contains("\"lines\":[\"Ada: Sit, Bo.\",\"Bo: Thanks.\"]", json, StringComparison.Ordinal);
         Assert.Contains("\"logId\":77", json, StringComparison.Ordinal);
         Assert.Contains("\"from\":\"Bo\",\"to\":\"Ada\"", json, StringComparison.Ordinal);
+        Assert.Contains("\"ending\":null", json, StringComparison.Ordinal);
     }
 }

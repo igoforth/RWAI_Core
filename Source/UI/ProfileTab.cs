@@ -88,6 +88,7 @@ public sealed class ITab_Profile : ITab
         y = DrawSaga(pawn, name, saga, width, y);
         y = DrawPersona(pawn, name, persona, width, y);
         if (notes is not null) y = DrawNotes(pawn, name, notes, width, y);
+        y = ProfileTabSections.Draw(pawn, width, y);
         contentHeight = y;
         Widgets.EndScrollView();
         Text.Font = font;
@@ -108,7 +109,7 @@ public sealed class ITab_Profile : ITab
     }
 
     // A section header: the heading and, when given, a button; returns whether it was clicked and the y below it.
-    private static (bool Clicked, float Y) Header(string heading, string? button, float width, float y)
+    public static (bool Clicked, float Y) Header(string heading, string? button, float width, float y)
     {
         var (label, buttonRect) = ProfileTabLayout.Header(width, y);
         Text.Font = GameFont.Medium;
@@ -120,7 +121,7 @@ public sealed class ITab_Profile : ITab
         return (clicked, y + ProfileTabLayout.HeaderHeight);
     }
 
-    private static float Paragraph(string text, float width, float y, bool gray = false)
+    public static float Paragraph(string text, float width, float y, bool gray = false)
     {
         var height = Text.CalcHeight(text, width);
         if (gray) GUI.color = Color.gray;
@@ -185,6 +186,46 @@ public sealed class ITab_Profile : ITab
 
     private static void EditOrigin(Pawn pawn, string name, PawnOrigin? origin) =>
         Find.WindowStack.Add(ProfileEditor.Origin(pawn.thingIDNumber, name, origin));
+}
+
+// A part a feature mod adds to the Profile tab, drawn below the tab's own sections with ITab_Profile.Header and
+// Paragraph so it reads like them (AIConversations lists a pawn's recent conversations). Game thread; a section reads
+// only what it holds in memory.
+public interface IProfileTabSection
+{
+    // Draws the section for the pawn at y in a view of the given width and returns the y below it.
+    float Draw(Pawn pawn, float width, float y);
+}
+
+public static class ProfileTabSections
+{
+    private static readonly List<IProfileTabSection> sections = [];
+    private static readonly HashSet<IProfileTabSection> failed = [];
+
+    public static void Add(IProfileTabSection section)
+    {
+        ArgumentNullException.ThrowIfNull(section);
+        if (!sections.Contains(section)) sections.Add(section);
+    }
+
+    // Every section in the order added; one that throws is logged once and left out from then on.
+    internal static float Draw(Pawn pawn, float width, float y)
+    {
+        foreach (var section in sections)
+        {
+            if (failed.Contains(section)) continue;
+            try
+            {
+                y = section.Draw(pawn, width, y);
+            }
+            catch (Exception ex)
+            {
+                _ = failed.Add(section);
+                LogTool.Core.Error($"A Profile tab section ({section.GetType().FullName}) failed and is left out: {ex}");
+            }
+        }
+        return y;
+    }
 }
 
 // One text the editor edits: its label, the text it starts from, the stored cap, and whether it takes several lines.

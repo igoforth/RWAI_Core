@@ -269,6 +269,11 @@ public static class TopicWeights
                 return item.Kind == TopicKind.Memory && item.Score >= 7 ? 0.5 : 1.0;
             case "Slight" or "Insult" when initiator:
                 return item.Shared ? 1.0 : 0.2;
+            case "RomanceAttempt" or "MarriageProposal" or "Breakup":
+                // the outcome is the game's; what the two share and what each wants is what voices it
+                if (item.Kind == TopicKind.Memory && item.Decay == MemoryDecay.Fleeting) return 0.3;
+                if (item.Shared) return initiator ? 1.5 : 2.0;
+                return item.Kind == TopicKind.Want ? 1.5 : situational ? 0.3 : 1.0;
             default:
                 return 1.0;
         }
@@ -287,8 +292,9 @@ public static class TopicWeights
 // by the log entry, the trigger tick and the speaker so a replay of the same trigger draws the same items. An item
 // under MinWeight is never drawn. Chitchat draws one item a speaker, or none when vanilla's own topic carries the talk
 // (half the time); DeepTalk two a speaker, the first from what lasts; KindWords, Slight and Insult one for the
-// initiator and the recipient one half the time. The local 2B draws one a speaker in a deep talk and none for the
-// recipient otherwise.
+// initiator and the recipient one half the time. A romance, proposal or breakup one for the asker and two for the one
+// who answers; a fight's aftermath and a break nothing; a recruit attempt one for the prisoner. The local 2B draws one a
+// speaker in a deep talk and none for the recipient otherwise.
 public static class TopicSampler
 {
     public const double MinWeight = 0.02;
@@ -306,6 +312,11 @@ public static class TopicSampler
         "Chitchat" => (1, 1),
         "DeepTalk" => small ? (1, 1) : (2, 2),
         "KindWords" or "Slight" or "Insult" => (1, small ? 0 : (recipientSeed & 2) == 0 ? 1 : 0),
+        // the asker one, the one who answers two (16.8)
+        "RomanceAttempt" or "MarriageProposal" or "Breakup" => (1, small ? 1 : 2),
+        // the fight and the moment carry an aftermath; a prisoner may bring up one thing of its own
+        "FightAftermath" or "MentalBreak" => (0, 0),
+        "RecruitAttempt" => (0, 1),
         _ => (1, 1),
     };
 
@@ -358,6 +369,10 @@ public sealed record Telling(int Teller, int Listener, string Kind, string Key, 
 // conversation from before gists, which the line names by its kind).
 public sealed record PairTalk(int A, int B, long Tick, string? Def, string? Gist);
 
+// One conversation as the Profile tab lists it: when it was said, what started it (the trigger word and the def), its
+// gist and ending as stored (gist with name placeholders), and who spoke, initiator first.
+public sealed record Talk(long Tick, string Trigger, string? Def, string? Gist, string? Ending, IReadOnlyList<PawnRef> Speakers);
+
 // The told index (16.7) and the pairs' past talks, per ledger session: read once from the visible conversation events
 // and kept current from every conversation the session writes. Told is the cut 16.4 describes: 1 / (1 + 3 Σ
 // exp(-age / 10 days)) over the times the speaker raised the item with this listener (a shared recollection: the pair,
@@ -367,9 +382,13 @@ public sealed class TopicLedger
     public const int MaxTalks = 3;
     public const long TalkWindowTicks = 15 * DecayPolicy.TicksPerDay;
 
+    // the newest conversations kept for the Profile tab's list, across all pawns
+    public const int MaxRecent = 2_000;
+
     private readonly Lock gate = new();
     private readonly List<Telling> tellings = [];
     private readonly List<PairTalk> talks = [];
+    private readonly List<Talk> recent = [];
 
     public int Count
     {
@@ -395,9 +414,14 @@ public sealed class TopicLedger
     {
         ArgumentNullException.ThrowIfNull(conversation);
         var speakers = conversation.Speakers ?? [];
-        if (speakers.Count < 2) return;
         lock (gate)
         {
+            if (speakers.Count > 0)
+            {
+                recent.Add(new Talk(conversation.TriggerTick, conversation.Trigger, conversation.Def, conversation.Gist, conversation.Ending, speakers));
+                if (recent.Count > MaxRecent) recent.RemoveAt(0);
+            }
+            if (speakers.Count < 2) return;
             for (var i = 0; i < speakers.Count; i++)
             {
                 for (var j = i + 1; j < speakers.Count; j++)
@@ -431,6 +455,20 @@ public sealed class TopicLedger
             }
         }
         return 1 / (1 + (TopicWeights.ToldFactor * sum)) * Math.Pow(TopicWeights.AnyoneCut, elsewhere);
+    }
+
+    // The pawn's latest conversations, as any speaker, newest first.
+    public IReadOnlyList<Talk> Recent(int pawn, int limit)
+    {
+        lock (gate)
+        {
+            var found = new List<Talk>();
+            for (var i = recent.Count - 1; i >= 0 && found.Count < limit; i--)
+            {
+                if (recent[i].Speakers.Any(s => s.Id == pawn)) found.Add(recent[i]);
+            }
+            return found;
+        }
     }
 
     // The pair's latest talks inside the window before nowTick, newest first.

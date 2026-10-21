@@ -33,6 +33,24 @@ public enum ConversationEscalation
     SocialFight,
 }
 
+// How a conversation ends when the game has already decided it before the words are written (roll-first, CONVERSATION.md
+// 17): a social fight vanilla's roll started; a romance, proposal or breakup the game rolled at vanilla's odds (the
+// breakup at the talk-it-out prior, ConversationOdds); a recruit attempt's result, which vanilla's worker settled
+// before the conversation began. The prompt states it as the ending and the reply carries no decision.
+public enum ConversationEnding
+{
+    SocialFight,
+    RomanceAccepted,
+    RomanceRebuffed,
+    ProposalAccepted,
+    ProposalRejected,
+    BrokeUp,
+    TalkedOut,
+    Recruited,
+    ResistanceBroken,
+    ResistanceWorn,
+}
+
 // The wire and payload names of the tags and escalations, and the vanilla numbers behind each thought.
 public static class ConversationWords
 {
@@ -54,6 +72,20 @@ public static class ConversationWords
     };
 
     public static string Of(ConversationTier tier) => tier.ToString();
+
+    public static string Of(ConversationEnding ending) => ending switch
+    {
+        ConversationEnding.SocialFight => "social_fight",
+        ConversationEnding.RomanceAccepted => "romance_accepted",
+        ConversationEnding.RomanceRebuffed => "romance_rebuffed",
+        ConversationEnding.ProposalAccepted => "proposal_accepted",
+        ConversationEnding.ProposalRejected => "proposal_rejected",
+        ConversationEnding.BrokeUp => "broke_up",
+        ConversationEnding.TalkedOut => "talked_out",
+        ConversationEnding.Recruited => "recruited",
+        ConversationEnding.ResistanceBroken => "resistance_broken",
+        _ => "resistance_worn",
+    };
 
     // An unknown word is None, so a reply that names something this build does not know leaves nothing.
     public static ConversationThought Thought(string? word) => word switch
@@ -131,6 +163,18 @@ public sealed record TriggerSpec(
 {
     public bool IsChitchat => string.Equals(Def, "Chitchat", StringComparison.Ordinal);
 
+    // The event's trigger word: "interaction" for a vanilla interaction, else the situation's own ("fight_aftermath").
+    public string Trigger { get; init; } = "interaction";
+
+    // The severity when the outcome the game rolled is a yes (an accepted romance, a recruit); else Severity.
+    public int? YesSeverity { get; init; }
+
+    // A romance, proposal or breakup: the game rolls the outcome at admission and the held worker applies exactly that.
+    public bool Consequential { get; init; }
+
+    // One speaker alone, aloud and to no one (1:0): no sides, a line or two.
+    public bool Monologue { get; init; }
+
     // The sides a dyad's reply fills, in the order the wire carries them: the initiator's view of the recipient
     // (0 to 1), then the recipient's view of the initiator (1 to 0). A side with nothing offered is left out.
     public IReadOnlyList<SideOptions> DyadSides()
@@ -181,7 +225,33 @@ public static class ConversationCatalog
 
     public static IReadOnlyList<TriggerSpec> PhaseOne { get; } = [ChitchatSpec, DeepTalk, Slight, Insult, KindWords];
 
-    public static TriggerSpec? For(string? def) => PhaseOne.FirstOrDefault(s => string.Equals(s.Def, def, StringComparison.Ordinal));
+    // The romance, proposal and breakup the hold intercepts (9.2): the worker gives its own thoughts, so no sides.
+    public static TriggerSpec RomanceAttempt { get; } = new("RomanceAttempt", ConversationTier.A, 6, 0, 420, Calm, [], []) { YesSeverity = 7, Consequential = true };
+
+    public static TriggerSpec MarriageProposal { get; } = new("MarriageProposal", ConversationTier.A, 8, 0, 420, Calm, [], []) { Consequential = true };
+
+    public static TriggerSpec Breakup { get; } = new("Breakup", ConversationTier.A, 7, 0, 420, Calm, [], []) { Consequential = true };
+
+    public static IReadOnlyList<TriggerSpec> Consequential { get; } = [RomanceAttempt, MarriageProposal, Breakup];
+
+    // Every interaction the hold may intercept.
+    public static IReadOnlyList<TriggerSpec> Held { get; } = [.. PhaseOne, .. Consequential];
+
+    public static TriggerSpec? For(string? def) => Held.FirstOrDefault(s => string.Equals(s.Def, def, StringComparison.Ordinal));
+
+    // Situations (9.3), which accompany what the game did and queue for the budget: two fighters picking themselves
+    // up (the game's cathartic or angering thought stands; the sides add a little either way), and a pawn whose mind
+    // breaks saying a line or two aloud.
+    public static TriggerSpec FightAftermath { get; } = new("FightAftermath", ConversationTier.B, 4, 2_500, 300, Calm,
+        [new(ConversationThought.DeepTalk, 2, 8), new(ConversationThought.Slighted, -5, -1), None],
+        [new(ConversationThought.DeepTalk, 2, 8), new(ConversationThought.Slighted, -5, -1), None])
+    { Trigger = "fight_aftermath" };
+
+    public static TriggerSpec MentalBreak { get; } = new("MentalBreak", ConversationTier.B, 4, 2_500, 160, Calm, [], []) { Trigger = "mental_break", Monologue = true };
+
+    // A warden session's closing recruit attempt (9.4), voiced after vanilla's worker settled it: a threshold outcome
+    // the conversation only states.
+    public static TriggerSpec RecruitAttempt { get; } = new("RecruitAttempt", ConversationTier.B, 3, 0, 360, Calm, [], []) { YesSeverity = 6 };
 
     // The escalations offered for one trigger. A rolled fight is the ending, so it is the only word; otherwise the
     // fight is never offered, and the cold shoulder only where the kind has it and the lower of the two opinions is
@@ -194,12 +264,13 @@ public static class ConversationCatalog
     }
 
     // The ending the prompt states and the lines climb to: a rolled fight, or none.
-    public static ConversationEscalation? Ending(bool fightRolled) => fightRolled ? ConversationEscalation.SocialFight : null;
+    public static ConversationEnding? Ending(bool fightRolled) => fightRolled ? ConversationEnding.SocialFight : null;
 
-    // A dyad of the kind, or the longer climb of a rolled fight.
+    // A dyad of the kind, or the longer climb of a rolled fight; a monologue's line or two.
     public static LineBounds Lines(TriggerSpec spec, bool fightRolled)
     {
         ArgumentNullException.ThrowIfNull(spec);
+        if (spec.Monologue) return LineBounds.Monologue(spec.Budget);
         return LineBounds.Dyad(fightRolled ? FightBudget : spec.Budget);
     }
 }
@@ -258,12 +329,61 @@ public static class ConversationEffects
     public static bool FightOnFallback(bool? fightRoll, bool bothAlive, bool fightPossibleNow) => fightRoll == true && bothAlive && fightPossibleNow;
 }
 
+// The odds of the consequential outcomes (CONVERSATION.md 17, recommendation 5): the game rolls them when the
+// conversation is admitted, at vanilla's own chance for a romance (SuccessChance) and a proposal (AcceptanceChance).
+// Vanilla's breakup has no roll once picked; the breakup goes ahead at 0.5 + 0.5 × InverseLerp(0, -100, opinion) of
+// the initiator's opinion of the partner (section 10, question 4), so a couple at neutral talks it out half the time
+// and one at -100 never does. A talked-out breakup leaves both a deep talk at the low end of its range and keeps the
+// pair's next breakup away for TalkedOutTicks.
+public static class ConversationOdds
+{
+    public const long TalkedOutTicks = 60_000;
+    public const int TalkedOutOpinion = 3;
+
+    public static double BreakupGoesAhead(int opinion) => 0.5 + (0.5 * Math.Clamp(-opinion / 100.0, 0, 1));
+
+    // The ending a roll of `value` (in [0, 1)) against `chance` gives the kind, or null for a kind the game does not
+    // roll.
+    public static ConversationEnding? Roll(string def, double chance, double value)
+    {
+        var yes = value < chance;
+        return def switch
+        {
+            "RomanceAttempt" => yes ? ConversationEnding.RomanceAccepted : ConversationEnding.RomanceRebuffed,
+            "MarriageProposal" => yes ? ConversationEnding.ProposalAccepted : ConversationEnding.ProposalRejected,
+            "Breakup" => yes ? ConversationEnding.BrokeUp : ConversationEnding.TalkedOut,
+            _ => null,
+        };
+    }
+
+    // A recruit attempt's result as vanilla's worker settled it (a threshold outcome, 5.4): joined, the resistance
+    // gone, or worn down; null when nothing moved (a recruit the game would not make), which is not voiced.
+    public static ConversationEnding? Recruit(bool joined, double resistanceBefore, double resistanceAfter)
+    {
+        if (joined) return ConversationEnding.Recruited;
+        if (resistanceBefore > 0 && resistanceAfter <= 0) return ConversationEnding.ResistanceBroken;
+        return resistanceAfter < resistanceBefore ? ConversationEnding.ResistanceWorn : null;
+    }
+
+    // Whether the held worker runs on its yes branch (the chance forced to 2) or its no branch (forced to -1); a
+    // breakup's worker runs only when it goes ahead, and a talked-out one never.
+    public static bool Yes(ConversationEnding ending) => ending is ConversationEnding.RomanceAccepted or ConversationEnding.ProposalAccepted
+        or ConversationEnding.BrokeUp or ConversationEnding.Recruited;
+}
+
 // The severity the conversation event is written at: the trigger's, plus 1 for a fight, plus 1 when any side's
 // opinion is 10 or more in magnitude, capped at 9 (10 stays the game's own catastrophes').
 public static class ConversationSeverity
 {
     public const int Cap = 9;
     public const int StrongOpinion = 10;
+
+    // The trigger's own severity: the kind's, or its yes severity when the game's outcome was a yes.
+    public static int Base(TriggerSpec spec, ConversationEnding? ending)
+    {
+        ArgumentNullException.ThrowIfNull(spec);
+        return ending is { } said && ConversationOdds.Yes(said) && spec.YesSeverity is { } yes ? yes : spec.Severity;
+    }
 
     public static int Of(int triggerSeverity, ConversationEscalation escalation, IEnumerable<ConversationSide>? sides)
     {

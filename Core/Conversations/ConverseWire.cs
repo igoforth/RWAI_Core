@@ -14,9 +14,10 @@ namespace AICore;
 //   talked [text] (up to 5, newest first: what the pair already talked about, each with how long ago),
 //   topics [{speaker, label, text}] (up to 12: what each speaker might bring up; the server numbers them t1 on by speaker)
 // trigger.sides is one entry per side, in the order the reply fills them: {from, to, thoughts: [{tag, min, max}]},
-// chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the escalation word the
-// game already rolled) travel as null when absent.
-// escalations holds "none" unless an ending is set, and then exactly the ending.
+// chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the ending the game
+// already decided, ConversationWords.Of(ConversationEnding)) travel as null when absent.
+// escalations holds "none", or exactly "social_fight" when that is the ending. One speaker alone is a monologue: no
+// sides, lines of that speaker only.
 // result: {lines: [{speaker, text}], sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
 //   used: [index into topics] (on the local provider also what the lines say of them), gist (null when the reply had none)}
 // A bad param is -32602, a reply that does not parse -32603, a provider failure -32603 with data {code, status}.

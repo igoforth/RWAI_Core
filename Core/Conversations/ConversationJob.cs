@@ -25,7 +25,8 @@ public sealed record TopicOffer(int Speaker, string Label, string Text);
 // What started the conversation: Kind names the trigger family ("interaction" for the chat loop), Def the vanilla
 // InteractionDef, Label its label, Seed vanilla's rendered sentence (or the code's own description). Sides are the
 // thought choices per side (5.2), empty for a consequential trigger; Escalations the words offered, and Ending the
-// outcome the game already rolled (a social fight), which the prompt states and Escalations then holds alone.
+// outcome the game already decided (a rolled fight, romance, proposal or breakup, a recruit attempt's result), which the
+// prompt states; for a rolled fight Escalations holds it alone.
 public sealed record ConversationTrigger(
     string Kind,
     string? Def,
@@ -36,7 +37,7 @@ public sealed record ConversationTrigger(
     ConversationAbout? About,
     IReadOnlyList<SideOptions> Sides,
     IReadOnlyList<ConversationEscalation> Escalations,
-    ConversationEscalation? Ending = null);
+    ConversationEnding? Ending = null);
 
 // How long the reply runs (CONVERSATION.md 18): Budget characters in all as SituationText.Measure counts them, in Min
 // to Max lines, the initiator's first and any speaker's after. The prompt states only the budget; the line counts are
@@ -45,8 +46,12 @@ public sealed record LineBounds(int Min, int Max, int Budget)
 {
     public const int DyadMinLines = 1;
     public const int MostLines = 8;
+    public const int MonologueLines = 2;
 
     public static LineBounds Dyad(int budget) => new(DyadMinLines, MostLines, budget);
+
+    // One speaker alone: a line or two.
+    public static LineBounds Monologue(int budget) => new(1, MonologueLines, budget);
 }
 
 // A reply's lines checked against the request: speakers that index no speaker are dropped, text is trimmed, empty

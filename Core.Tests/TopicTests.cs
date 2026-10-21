@@ -117,7 +117,21 @@ public class TopicWeightTests
         Assert.Equal(0.2, TopicWeights.Fit("Insult", Item(TopicKind.Want), true));
         Assert.Equal(1.0, TopicWeights.Fit("Insult", Item(TopicKind.Want), false));
         Assert.Equal(2.0, TopicWeights.Fit("KindWords", Item(TopicKind.Saga, shared: true), true));
+        // a rolled outcome: what the two share, the one who answers most, and what each wants; never the passing
+        Assert.Equal(2.0, TopicWeights.Fit("MarriageProposal", Item(TopicKind.Memory, MemoryDecay.Lasting, 6, shared: true), false));
+        Assert.Equal(1.5, TopicWeights.Fit("RomanceAttempt", Item(TopicKind.Want), true));
+        Assert.Equal(0.3, TopicWeights.Fit("Breakup", Item(TopicKind.Memory, MemoryDecay.Fleeting, 2, shared: true), false));
+        Assert.Equal(0.3, TopicWeights.Fit("Breakup", Item(TopicKind.Gear), true));
     }
+
+    [Theory]
+    [InlineData("RomanceAttempt", false, 1, 2)]
+    [InlineData("MarriageProposal", true, 1, 1)]
+    [InlineData("FightAftermath", false, 0, 0)]
+    [InlineData("MentalBreak", false, 0, 0)]
+    [InlineData("RecruitAttempt", false, 0, 1)]
+    public void The_new_kinds_draw_their_counts(string def, bool small, int initiator, int recipient) =>
+        Assert.Equal((initiator, recipient), TopicSampler.Counts(def, small, 0));
 }
 
 public class TopicLedgerTests
@@ -176,6 +190,24 @@ public class TopicLedgerTests
         Assert.Equal(["the clay", "the bread", null], talks.Select(t => t.Gist));
         Assert.Empty(ledger.Talks(1, 2, 60 * Day));
         Assert.Empty(ledger.Talks(1, 3, 21 * Day));
+    }
+
+    [Fact]
+    public void A_pawn_s_recent_conversations_come_newest_first_monologues_and_endings_included()
+    {
+        var ledger = new TopicLedger();
+        ledger.Add(Talk(10, "the stew"));
+        ledger.Add(Talk(20, null) with { Def = "RomanceAttempt", Ending = "romance_accepted" });
+        ledger.Add(Talk(30, null) with { Trigger = "mental_break", Def = null, Speakers = [new PawnRef(2, "Bo")] });
+        ledger.Add(Talk(40, "the clay") with { Speakers = [new PawnRef(3, "Cy"), new PawnRef(4, "Di")] });
+
+        var ada = ledger.Recent(1, 8);
+        Assert.Equal([20L, 10L], ada.Select(t => t.Tick));
+        Assert.Equal("romance_accepted", ada[0].Ending);
+        Assert.Equal(["mental_break", "interaction", "interaction"], ledger.Recent(2, 8).Select(t => t.Trigger));
+        Assert.Single(ledger.Recent(2, 1));
+        // a monologue is nobody's pair talk
+        Assert.Equal(2, ledger.Talks(1, 2, 100).Count);
     }
 
     [Fact]

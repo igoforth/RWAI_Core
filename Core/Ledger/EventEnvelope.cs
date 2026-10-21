@@ -113,7 +113,10 @@ public abstract record EventPayload
     // name placeholders (NameTokens); every other field keeps the names as they stood. Sides is the opinion each
     // speaker took of another, Escalation none, cold_shoulder or social_fight. Gist is what they spoke of in a short
     // phrase (name placeholders too) and Topics the drawn items the lines touched (CONVERSATION.md 16.7); both are null
-    // in rows written before them. A row written with a decision field reads as before: the field is ignored.
+    // in rows written before them. Ending is what the game decided and the words played out
+    // (ConversationWords.Of(ConversationEnding): romance_accepted, broke_up, recruited, ...), "void" when it no longer
+    // could apply, and null for a talk with no outcome of its own. A row written with a decision field reads as
+    // before: the field is ignored.
     public sealed record Conversation(
         string Trigger,
         string? Def,
@@ -127,7 +130,8 @@ public abstract record EventPayload
         IReadOnlyList<ConversationSide>? Sides,
         string Escalation,
         string? Gist = null,
-        IReadOnlyList<TopicRef>? Topics = null) : EventPayload;
+        IReadOnlyList<TopicRef>? Topics = null,
+        string? Ending = null) : EventPayload;
 
     public string ToJson() => JsonSerializer.Serialize(this, LedgerJsonContext.Default.EventPayload);
 

@@ -93,6 +93,33 @@ public class PythonInteropTests
             Assert.Empty(spoken.Used!);
             Assert.Equal("stub", spoken.Gist);
 
+            // a rolled romance: its ending beside the calm word, no sides; and a break line, one speaker alone
+            var romance = Conversations.ConversationCatalog.RomanceAttempt;
+            var rebuffed = fight with
+            {
+                Key = "c2",
+                Trigger = new Conversations.ConversationTrigger("interaction", romance.Def, "romance attempt", romance.Tier, romance.Severity, "Ada makes a romantic advance on Bo.", null,
+                    romance.DyadSides(), Conversations.ConversationCatalog.Offered(romance, 0, fightRolled: false), Conversations.ConversationEnding.RomanceRebuffed),
+                Lines = Conversations.ConversationCatalog.Lines(romance, fightRolled: false),
+            };
+            var voiced = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(4, DateTime.UtcNow, SupportedLanguage.English, rebuffed), CancellationToken.None)).Result);
+            Assert.Equal("none", voiced.Escalation);
+            Assert.Empty(voiced.Sides);
+            var alone = Conversations.ConversationCatalog.MentalBreak;
+            var monologue = fight with
+            {
+                Key = "c3",
+                Trigger = new Conversations.ConversationTrigger(alone.Trigger, null, alone.Def, alone.Tier, alone.Severity, "Ada is losing control (sad wander) and speaks aloud, to no one in particular.", null,
+                    [], Conversations.ConversationCatalog.Offered(alone, 0, fightRolled: false)),
+                Speakers = [fight.Speakers[0]],
+                Lines = Conversations.ConversationCatalog.Lines(alone, fightRolled: false),
+                Talked = [],
+                Topics = [],
+            };
+            var said = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(5, DateTime.UtcNow, SupportedLanguage.English, monologue), CancellationToken.None)).Result);
+            Assert.InRange(said.Lines.Count, 1, 2);
+            Assert.All(said.Lines, line => Assert.Equal(0, line.Speaker));
+
             await Task.Delay(500); // a few heartbeats
             Assert.True(transport.IsConnected);
 

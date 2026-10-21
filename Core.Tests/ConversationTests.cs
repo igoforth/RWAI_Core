@@ -401,11 +401,101 @@ public class ConversationEffectsTests
     {
         Assert.Equal([ConversationEscalation.SocialFight], ConversationCatalog.Offered(ConversationCatalog.Insult, -80, fightRolled: true));
         Assert.Equal([ConversationEscalation.SocialFight], ConversationCatalog.Offered(ConversationCatalog.Slight, 40, fightRolled: true));
-        Assert.Equal(ConversationEscalation.SocialFight, ConversationCatalog.Ending(fightRolled: true));
+        Assert.Equal(ConversationEnding.SocialFight, ConversationCatalog.Ending(fightRolled: true));
         Assert.Null(ConversationCatalog.Ending(fightRolled: false));
         Assert.Equal(new LineBounds(1, 8, 540), ConversationCatalog.Lines(ConversationCatalog.Slight, fightRolled: true));
         Assert.Equal(new LineBounds(1, 8, 300), ConversationCatalog.Lines(ConversationCatalog.Slight, fightRolled: false));
     }
+
+    [Theory]
+    [InlineData("RomanceAttempt", 0.12, 0.11, ConversationEnding.RomanceAccepted)]
+    [InlineData("RomanceAttempt", 0.12, 0.12, ConversationEnding.RomanceRebuffed)]
+    [InlineData("MarriageProposal", 0.9, 0.5, ConversationEnding.ProposalAccepted)]
+    [InlineData("MarriageProposal", 0.0, 0.0, ConversationEnding.ProposalRejected)]
+    [InlineData("Breakup", 0.5, 0.49, ConversationEnding.BrokeUp)]
+    [InlineData("Breakup", 0.5, 0.5, ConversationEnding.TalkedOut)]
+    public void A_consequential_outcome_is_the_roll_against_vanilla_s_chance(string def, double chance, double value, ConversationEnding expected) =>
+        Assert.Equal(expected, ConversationOdds.Roll(def, chance, value));
+
+    [Fact]
+    public void Only_romances_proposals_and_breakups_are_rolled() => Assert.Null(ConversationOdds.Roll("DeepTalk", 1, 0));
+
+    [Theory]
+    [InlineData(50, 0.5)]
+    [InlineData(0, 0.5)]
+    [InlineData(-50, 0.75)]
+    [InlineData(-100, 1.0)]
+    [InlineData(-200, 1.0)]
+    public void A_breakup_goes_ahead_more_surely_the_less_the_initiator_likes_the_partner(int opinion, double expected) =>
+        Assert.Equal(expected, ConversationOdds.BreakupGoesAhead(opinion), 6);
+
+    [Theory]
+    [InlineData(true, 2.0, 2.0, ConversationEnding.Recruited)]
+    [InlineData(false, 0.8, 0.0, ConversationEnding.ResistanceBroken)]
+    [InlineData(false, 5.0, 4.2, ConversationEnding.ResistanceWorn)]
+    public void A_recruit_attempt_states_what_vanilla_s_worker_settled(bool joined, double before, double after, ConversationEnding expected) =>
+        Assert.Equal(expected, ConversationOdds.Recruit(joined, before, after));
+
+    [Fact]
+    public void A_recruit_attempt_that_moved_nothing_is_not_voiced() => Assert.Null(ConversationOdds.Recruit(false, 0, 0));
+
+    [Fact]
+    public void Consequential_kinds_are_held_without_sides_and_with_the_calm_word_only()
+    {
+        foreach (var spec in ConversationCatalog.Consequential)
+        {
+            Assert.True(spec.Consequential);
+            Assert.Same(spec, ConversationCatalog.For(spec.Def));
+            Assert.Empty(spec.DyadSides());
+            Assert.Equal(ConversationTier.A, spec.Tier);
+            Assert.Equal([ConversationEscalation.None], ConversationCatalog.Offered(spec, -80, fightRolled: false));
+        }
+        Assert.Null(ConversationCatalog.For(ConversationCatalog.RecruitAttempt.Def));
+        Assert.Null(ConversationCatalog.For(ConversationCatalog.FightAftermath.Def));
+    }
+
+    [Fact]
+    public void A_yes_raises_the_severity_where_the_kind_has_one()
+    {
+        Assert.Equal(7, ConversationSeverity.Base(ConversationCatalog.RomanceAttempt, ConversationEnding.RomanceAccepted));
+        Assert.Equal(6, ConversationSeverity.Base(ConversationCatalog.RomanceAttempt, ConversationEnding.RomanceRebuffed));
+        Assert.Equal(6, ConversationSeverity.Base(ConversationCatalog.RecruitAttempt, ConversationEnding.Recruited));
+        Assert.Equal(3, ConversationSeverity.Base(ConversationCatalog.RecruitAttempt, ConversationEnding.ResistanceWorn));
+        Assert.Equal(8, ConversationSeverity.Base(ConversationCatalog.MarriageProposal, ConversationEnding.ProposalAccepted));
+        Assert.Equal(4, ConversationSeverity.Base(ConversationCatalog.FightAftermath, null));
+    }
+
+    [Fact]
+    public void A_monologue_says_a_line_or_two_with_no_sides()
+    {
+        var spec = ConversationCatalog.MentalBreak;
+        Assert.True(spec.Monologue);
+        Assert.Equal("mental_break", spec.Trigger);
+        Assert.Equal(new LineBounds(1, 2, spec.Budget), ConversationCatalog.Lines(spec, fightRolled: false));
+        Assert.Empty(spec.DyadSides());
+    }
+
+    [Fact]
+    public void A_fight_s_aftermath_offers_a_little_either_way_on_both_sides()
+    {
+        var sides = ConversationCatalog.FightAftermath.DyadSides();
+        Assert.Equal(2, sides.Count);
+        Assert.All(sides, side => Assert.Equal([ConversationThought.DeepTalk, ConversationThought.Slighted, ConversationThought.None], side.Thoughts.Select(t => t.Thought)));
+        Assert.Equal("fight_aftermath", ConversationCatalog.FightAftermath.Trigger);
+    }
+
+    [Theory]
+    [InlineData(ConversationEnding.SocialFight, "social_fight")]
+    [InlineData(ConversationEnding.RomanceAccepted, "romance_accepted")]
+    [InlineData(ConversationEnding.RomanceRebuffed, "romance_rebuffed")]
+    [InlineData(ConversationEnding.ProposalAccepted, "proposal_accepted")]
+    [InlineData(ConversationEnding.ProposalRejected, "proposal_rejected")]
+    [InlineData(ConversationEnding.BrokeUp, "broke_up")]
+    [InlineData(ConversationEnding.TalkedOut, "talked_out")]
+    [InlineData(ConversationEnding.Recruited, "recruited")]
+    [InlineData(ConversationEnding.ResistanceBroken, "resistance_broken")]
+    [InlineData(ConversationEnding.ResistanceWorn, "resistance_worn")]
+    public void Every_ending_has_the_wire_word_the_server_knows(ConversationEnding ending, string word) => Assert.Equal(word, ConversationWords.Of(ending));
 
     [Fact]
     public void A_rolled_fight_stands_whatever_the_reply_says()
@@ -707,6 +797,35 @@ public class ConverseWireTests
         Assert.False(lines.TryGetProperty("max_chars", out _));
         Assert.Equal("Ada", root.GetProperty("names").GetProperty("pawn:412").GetString());
         Assert.Equal("The Kinship", root.GetProperty("names").GetProperty("colony").GetString());
+    }
+
+    [Fact]
+    public void A_rolled_outcome_travels_as_its_ending_word_beside_the_calm_word()
+    {
+        var spec = ConversationCatalog.RomanceAttempt;
+        var job = Sample() with
+        {
+            Trigger = new ConversationTrigger("interaction", spec.Def, "romance attempt", spec.Tier, spec.Severity, "Ada makes a romantic advance on Bo.", null,
+                spec.DyadSides(), ConversationCatalog.Offered(spec, 0, fightRolled: false), ConversationEnding.RomanceRebuffed),
+        };
+        var json = JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
+        using var doc = JsonDocument.Parse(json);
+        var trigger = doc.RootElement.GetProperty("trigger");
+
+        Assert.Equal("romance_rebuffed", trigger.GetProperty("ending").GetString());
+        Assert.Equal(["none"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
+        Assert.Equal(0, trigger.GetProperty("sides").GetArrayLength());
+    }
+
+    [Fact]
+    public void A_conversation_s_ending_round_trips_through_the_payload()
+    {
+        var payload = new EventPayload.Conversation("interaction", "Breakup", 7, 100, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")], null, "",
+            [new ConversationLine(0, "We need to talk.")], null, "none", Ending: "talked_out");
+
+        var read = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(payload.ToJson()));
+        Assert.Equal("talked_out", read.Ending);
+        Assert.Contains("\"ending\":\"talked_out\"", payload.ToJson(), StringComparison.Ordinal);
     }
 
     [Fact]
