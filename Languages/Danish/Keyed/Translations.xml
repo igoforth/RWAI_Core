@@ -354,6 +354,7 @@ Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som pe
     <RWAI_FeatureSaveNames>gemmenavne i koloniens historie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>baggrundsarbejde (minder, profiler og oversættelser)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonisternes minder om det, der sker</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>hvor ankomster sker og hvem der så dem</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>hvordan kolonisterne først blev mødt</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI-baggrundshistorier i Bio-fanen</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>livshistorier mens der vælges startkolonister</RWAI_FeatureStartingStories>

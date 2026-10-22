@@ -354,6 +354,7 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_FeatureSaveNames>a mentések nevei a kolónia történetében</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>a háttérmunka (emlékek, profilok és fordítások)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>a telepesek emlékei a történtekről</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>ahol az érkezések történnek, és kik látták őket</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>hogyan találkoztak először a telepesekkel</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI háttértörténetek az Életrajz fülön</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>élettörténetek a kezdő telepesek kiválasztásakor</RWAI_FeatureStartingStories>

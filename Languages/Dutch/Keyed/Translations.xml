@@ -354,6 +354,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_FeatureSaveNames>opslagnamen in de geschiedenis van de kolonie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>werk op de achtergrond (herinneringen, profielen en vertalingen)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>de herinneringen van kolonisten aan wat er gebeurt</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>waar aankomsten plaatsvinden en wie ze heeft gezien</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>hoe kolonisten voor het eerst werden ontmoet</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI-achtergronden in het tabblad Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>levensverhalen tijdens het kiezen van de beginnende kolonisten</RWAI_FeatureStartingStories>

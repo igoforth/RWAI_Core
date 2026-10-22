@@ -510,6 +510,8 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_FeatureBackground>background work (memories, profiles and translations)</RWAI_FeatureBackground>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: recording the events colonists see and live through, which their memories are written from. -->
     <RWAI_FeatureMemories>colonists' memories of what happens</RWAI_FeatureMemories>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: telling where a raid, a visitor or a drop pod arrived, so the colonists near it count as having seen or heard it. -->
+    <RWAI_FeatureEventPlaces>where arrivals happen and who saw them</RWAI_FeatureEventPlaces>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: recording where and how the player first met each person, which their life story ends with. -->
     <RWAI_FeatureProfiles>how colonists were first met</RWAI_FeatureProfiles>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the mod's own backstory texts in the game's Bio tab. Keep RimWorldAI as it is. -->

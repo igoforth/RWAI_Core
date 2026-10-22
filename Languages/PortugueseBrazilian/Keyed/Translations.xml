@@ -354,6 +354,7 @@ O {2} pode alterar estes termos. Quando o RimWorldAI se adaptar a uma mudança, 
     <RWAI_FeatureSaveNames>os nomes dos saves na história da colônia</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>o trabalho em segundo plano (memórias, perfis e traduções)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>as memórias dos colonos sobre o que acontece</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>onde as chegadas acontecem e quem as viu</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>como os colonos foram encontrados pela primeira vez</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>as histórias de fundo do RimWorldAI na aba Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>histórias de vida ao escolher colonos iniciais</RWAI_FeatureStartingStories>

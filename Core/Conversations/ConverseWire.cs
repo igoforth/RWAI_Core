@@ -8,16 +8,19 @@ namespace AICore;
 // back in one place (ConverseWire), so a change to the server's shape touches this file and nothing else.
 //
 // params:
-//   language, trigger {kind, def, label, tier, severity, seed, about, sides, escalations, ending},
+//   language, trigger {kind, def, label, tier, severity, seed, about, sides, escalations, ending, perceived},
 //   speakers [{pawn, name, gender, age, card, situation}] (2 to 6), listeners [{pawn, name, note}], scene, shared,
 //   lines {min, max, budget} (budget: characters in all as SituationText.Measure counts them), names {key: name} (the object the other jobs take),
 //   talked [text] (up to 5, newest first: what the pair already talked about, each with how long ago),
 //   topics [{speaker, label, text}] (up to 12: what each speaker might bring up; the server numbers them t1 on by speaker),
 //   impressions [{from, to, text}] (how one speaker sees another, a fact of the prompt), knows [{from, to}] (the ordered
 //   pairs whose knowledge the reply writes: both of a dyad, the initiator's in a group; empty for none)
+// trigger.perceived ([{speaker, sense: "saw" | "heard"}]) says how each speaker of a remark took in its event; absent
+// for every other trigger.
 // trigger.sides is one entry per side, in the order the reply fills them: {from, to, thoughts: [{tag, min, max}]},
 // chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the ending the game
-// already decided, ConversationWords.Of(ConversationEnding)) travel as null when absent.
+// already decided, ConversationWords.Of(ConversationEnding)) travel as null when absent; about.gender is left out when the
+// pawn has none.
 // escalations holds "none", or exactly "social_fight" when that is the ending. One speaker alone is a monologue: no
 // sides, lines of that speaker only.
 // result: {lines: [{speaker, text, thought?}] (thought true on a line the speaker leaves unsaid, absent on speech), sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
@@ -48,9 +51,12 @@ public sealed record ConverseTriggerWire(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] ConverseAboutWire? About,
     IReadOnlyList<ConverseSideWire> Sides,
     IReadOnlyList<string> Escalations,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Ending);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Ending,
+    IReadOnlyList<ConversePerceivedWire>? Perceived = null);
 
-public sealed record ConverseAboutWire(int Pawn, string Name, string Card);
+public sealed record ConversePerceivedWire(int Speaker, string Sense);
+
+public sealed record ConverseAboutWire(int Pawn, string Name, string Card, string? Gender = null);
 
 public sealed record ConverseSideWire(int From, int To, IReadOnlyList<ConverseThoughtWire> Thoughts);
 
@@ -96,10 +102,11 @@ public static class ConverseWire
                 ConversationWords.Of(trigger.Tier),
                 trigger.Severity,
                 trigger.Seed,
-                trigger.About is { } about ? new ConverseAboutWire(about.Pawn, about.Name, about.Card) : null,
+                trigger.About is { } about ? new ConverseAboutWire(about.Pawn, about.Name, about.Card, about.Gender) : null,
                 [.. trigger.Sides.Select(Side)],
                 [.. trigger.Escalations.Select(ConversationWords.Of)],
-                trigger.Ending is { } ending ? ConversationWords.Of(ending) : null),
+                trigger.Ending is { } ending ? ConversationWords.Of(ending) : null,
+                trigger.Perceived is { Count: > 0 } perceived ? [.. perceived.Select(p => new ConversePerceivedWire(p.Speaker, p.Sense))] : null),
             [.. job.Speakers.Select(s => new ConverseSpeakerWire(s.Pawn, s.Name, s.Gender, s.Age, s.Card, s.Situation))],
             [.. job.Listeners.Select(l => new ConverseListenerWire(l.Pawn, l.Name, l.Note))],
             job.Scene,

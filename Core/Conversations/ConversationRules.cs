@@ -193,6 +193,14 @@ public sealed record TriggerSpec(
     // each other speaker, a budget by the group's size.
     public bool Group { get; init; }
 
+    // Talk nothing in the game waits for (a few gathered, a remark): it needs a speaker on screen or selected and the
+    // bucket over half full, may queue, and follows no event, so the speakers' cooldowns and caps hold it back.
+    public bool Ambient { get; init; }
+
+    // A reaction to an event the speakers saw or heard (CONVERSATION.md 26): one speaker, or a short exchange of two;
+    // no sides, no topics, a public card.
+    public bool Remark { get; init; }
+
     // The sides the reply fills for a conversation of this many speakers: none alone, a dyad's two, or a group's.
     public IReadOnlyList<SideOptions> Sides(int speakers)
     {
@@ -301,7 +309,15 @@ public static class ConversationCatalog
     public static TriggerSpec GroupChat { get; } = new("GroupChat", ConversationTier.B, 2, GroupRules.GroupThrottleTicks, GroupRules.Budget(GroupRules.MinSpeakers), Calm,
         [SmallTalk, new(ConversationThought.Slighted, -3, -1)],
         [SmallTalk])
-    { Trigger = "group_chat", Group = true };
+    { Trigger = "group_chat", Group = true, Ambient = true };
+
+    // An event the colony perceived (CONVERSATION.md 26): the one who saw or heard it says something, alone or with a
+    // second witness beside it. It accompanies what happened and leaves no thought; its pacing is RemarkPacer's.
+    public static TriggerSpec EventRemark { get; } = new("EventRemark", ConversationTier.B, 3, 0, RemarkRules.MonologueBudget, Calm, [], [])
+    { Trigger = "event_remark", Monologue = true, Ambient = true, Remark = true };
+
+    public static TriggerSpec EventRemarkPair { get; } = new("EventRemarkPair", ConversationTier.B, 3, 0, RemarkRules.PairBudget, Calm, [], [])
+    { Trigger = "event_remark", Ambient = true, Remark = true };
 
     public static TriggerSpec MentalBreak { get; } = new("MentalBreak", ConversationTier.B, 4, 2_500, 160, Calm, [], []) { Trigger = "mental_break", Monologue = true };
 
@@ -323,12 +339,13 @@ public static class ConversationCatalog
     public static ConversationEnding? Ending(bool fightRolled) => fightRolled ? ConversationEnding.SocialFight : null;
 
     // A dyad of the kind, or the longer climb of a rolled fight; a monologue's line or two; a group's lines at the budget
-    // its size takes.
+    // its size takes; a remark's two to four lines between two.
     public static LineBounds Lines(TriggerSpec spec, bool fightRolled, int speakers = 2)
     {
         ArgumentNullException.ThrowIfNull(spec);
         if (spec.Monologue) return LineBounds.Monologue(spec.Budget);
         if (spec.Group) return LineBounds.Group(GroupRules.Budget(speakers));
+        if (spec.Remark) return LineBounds.Remark(spec.Budget);
         return LineBounds.Dyad(fightRolled ? FightBudget : spec.Budget);
     }
 }

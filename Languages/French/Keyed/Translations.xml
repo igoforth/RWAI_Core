@@ -354,6 +354,7 @@ Les souvenirs sont triés pendant que les colons dorment, les histoires sont ré
     <RWAI_FeatureSaveNames>les noms des sauvegardes dans l'histoire de la colonie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>le travail en arrière-plan (souvenirs, profils et traductions)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>les souvenirs des colons de ce qui se passe</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>où les arrivées se produisent et qui les a vues</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>comment les colons ont été rencontrés la première fois</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>les historiques RimWorldAI dans l'onglet Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>récits de vie lors du choix des colonistes de départ</RWAI_FeatureStartingStories>

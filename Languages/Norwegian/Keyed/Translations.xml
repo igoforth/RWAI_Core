@@ -354,6 +354,7 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_FeatureSaveNames>lagringsnavn i koloniens historie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>bakgrunnsarbeid (minner, profiler og oversettelser)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonistenes minner om det som skjer</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>hvor ankomster skjer og hvem som så dem</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>hvordan kolonistene først ble møtt</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI-bakgrunnshistorier i Bio-fanen</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>livshistorier mens du velger startkolonister</RWAI_FeatureStartingStories>

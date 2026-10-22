@@ -354,6 +354,7 @@ Erinnerungen werden sortiert, während die Kolonisten schlafen, Geschichten werd
     <RWAI_FeatureSaveNames>Spielstandnamen in der Geschichte der Kolonie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>die Arbeit im Hintergrund (Erinnerungen, Profile und Übersetzungen)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>die Erinnerungen der Kolonisten an das Geschehen</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>wo Ankünfte stattfinden und wer sie gesehen hat</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>wie die Kolonisten zum ersten Mal getroffen wurden</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI-Hintergrundgeschichten im Bio-Tab</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>Lebensgeschichten bei der Auswahl der Startkolonisten</RWAI_FeatureStartingStories>

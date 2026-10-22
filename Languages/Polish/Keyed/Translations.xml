@@ -354,6 +354,7 @@ Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy p
     <RWAI_FeatureSaveNames>nazwy zapisów w historii kolonii</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>praca w tle (wspomnienia, profile i tłumaczenia)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>wspomnienia kolonistów o tym, co się dzieje</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>gdzie docierają przybysze i kto ich widział</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>jak po raz pierwszy spotkano kolonistów</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>historie RimWorldAI w zakładce Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>historie życia podczas wyboru kolonistów początkowych</RWAI_FeatureStartingStories>

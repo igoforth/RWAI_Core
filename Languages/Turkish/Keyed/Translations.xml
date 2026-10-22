@@ -354,6 +354,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_FeatureSaveNames>koloni geçmişindeki kayıt adları</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>arka plan işleri (anılar, profiller ve çeviriler)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonistlerin olup bitenlere dair anıları</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>varışların gerçekleştiği yer ve onları kimlerin gördüğü</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>kolonistlerle ilk nasıl karşılaşıldığı</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>Biyografi sekmesindeki RimWorldAI geçmiş hikâyeleri</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>başlangıç kolonistleri seçilirken hayat hikayeleri</RWAI_FeatureStartingStories>

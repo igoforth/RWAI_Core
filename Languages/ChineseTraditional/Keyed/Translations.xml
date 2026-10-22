@@ -354,6 +354,7 @@
     <RWAI_FeatureSaveNames>殖民地歷史中的存檔名稱</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>背景工作（記憶、檔案與翻譯）</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>殖民者對所發生之事的記憶</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>空降或訪客抵達的地點以及目擊者</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>初次遇見殖民者的經過</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>簡歷分頁中的 RimWorldAI 背景故事</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>選擇初始殖民者時顯示生平故事</RWAI_FeatureStartingStories>

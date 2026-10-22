@@ -1,0 +1,281 @@
+using System.Text.Json;
+using AICore.Conversations;
+using AICore.Ledger;
+using AICore.Perception;
+
+namespace AICore.Tests;
+
+// Event remarks (CONVERSATION.md 26): which events, who speaks, the pacing and the live place on the feed.
+public class RemarkRulesTests
+{
+    [Theory]
+    [InlineData(EventKind.Death, 9, null, false, true, true, null)]
+    [InlineData(EventKind.Conversation, 9, null, false, true, true, "a conversation")]
+    [InlineData(EventKind.Note, 9, null, false, true, true, "nothing that happened in place")]
+    [InlineData(EventKind.Incident, 8, false, false, true, true, "silenced by its def")]
+    [InlineData(EventKind.Message, 5, null, true, true, true, "on the deny list")]
+    [InlineData(EventKind.Message, 3, null, false, true, true, "below the floor")]
+    [InlineData(EventKind.Tale, 2, true, false, true, true, null)]
+    [InlineData(EventKind.Downed, 6, null, false, false, false, "no place")]
+    [InlineData(EventKind.Downed, 6, null, false, true, false, "no witness")]
+    public void Skip_takes_the_default_rule_and_the_defs_override(EventKind kind, int severity, bool? declared, bool denied, bool place, bool perceived, string? reason) =>
+        Assert.Equal(reason, RemarkRules.Skip(kind, severity, declared, denied, place, perceived));
+
+    [Fact]
+    public void A_death_and_a_downing_share_one_bucket()
+    {
+        Assert.Equal(RemarkRules.Bucket(EventKind.Death), RemarkRules.Bucket(EventKind.Downed));
+        Assert.Equal(RemarkRules.Bucket(EventKind.Incident), RemarkRules.Bucket(EventKind.Letter));
+        Assert.NotEqual(RemarkRules.Bucket(EventKind.Death), RemarkRules.Bucket(EventKind.MentalState));
+    }
+
+    [Fact]
+    public void A_witness_speaks_before_one_who_only_heard_then_the_closest_to_the_victim()
+    {
+        RemarkPerceiver[] perceivers =
+        [
+            new(1, Saw: false, Free: true, Closeness: 0.9, X: 10, Z: 10),
+            new(2, Saw: true, Free: true, Closeness: 0.25, X: 30, Z: 30),
+            new(3, Saw: true, Free: true, Closeness: 0.65, X: 40, Z: 40),
+        ];
+
+        Assert.Equal([3], RemarkRules.Speakers(perceivers, 0, 0));
+    }
+
+    [Fact]
+    public void A_second_free_perceiver_within_the_pair_radius_makes_a_pair_never_three()
+    {
+        RemarkPerceiver[] perceivers =
+        [
+            new(1, true, true, 0.4, 10, 10),
+            new(2, true, true, 0.4, 14, 10),
+            new(3, false, true, 0.4, 11, 11),
+            new(4, true, true, 0.4, 40, 40),
+        ];
+
+        // 1 is nearest the place; of those within six cells of it, the witness before the hearer
+        Assert.Equal([1, 2], RemarkRules.Speakers(perceivers, 9, 9));
+    }
+
+    [Fact]
+    public void Busy_perceivers_are_passed_over_and_none_free_is_no_one()
+    {
+        RemarkPerceiver[] busy = [new(1, true, false, 0.9, 0, 0), new(2, false, false, 0.9, 1, 1)];
+        Assert.Empty(RemarkRules.Speakers(busy, 0, 0));
+        RemarkPerceiver[] one = [new(1, true, false, 0.9, 0, 0), new(2, false, true, 0.1, 50, 50), new(3, true, true, 0.1, 80, 80)];
+        Assert.Equal([3], RemarkRules.Speakers(one, 0, 0));
+    }
+
+    [Fact]
+    public void The_pacer_holds_a_pawn_a_bucket_a_map_and_a_combat_window()
+    {
+        var pacer = new RemarkPacer();
+        Assert.Null(pacer.MapHeld(1, "harm", 1_000));
+        Assert.True(pacer.CombatReady(1, 1_000));
+        pacer.Offered(1, "harm", [7], 1_000, duringThreat: true);
+
+        Assert.False(pacer.PawnReady(7, 1_000 + RemarkRules.PawnThrottleTicks - 1));
+        Assert.True(pacer.PawnReady(7, 1_000 + RemarkRules.PawnThrottleTicks));
+        Assert.True(pacer.PawnReady(8, 1_001));
+        Assert.NotNull(pacer.MapHeld(1, "news", 1_000 + RemarkRules.MapIntervalTicks - 1));
+        Assert.Null(pacer.MapHeld(1, "news", 1_000 + RemarkRules.MapIntervalTicks));
+        Assert.NotNull(pacer.MapHeld(1, "harm", 1_000 + RemarkRules.MapIntervalTicks));
+        Assert.Null(pacer.MapHeld(1, "harm", 1_000 + RemarkRules.BucketThrottleTicks));
+        Assert.Null(pacer.MapHeld(2, "harm", 1_001));
+        Assert.False(pacer.CombatReady(1, 1_000 + RemarkRules.CombatIntervalTicks - 1));
+        Assert.True(pacer.CombatReady(2, 1_001));
+
+        pacer.Reset();
+        Assert.True(pacer.PawnReady(7, 1_001));
+    }
+
+    [Fact]
+    public void A_map_holds_its_strongest_remark_and_lets_it_go_while_recent()
+    {
+        var holds = new RemarkHolds<string>();
+        Assert.Null(holds.Hold(1, "downed", 6, 100));
+        Assert.Equal("downed", holds.Hold(1, "death", 9, 200));
+        Assert.Equal("weaker", holds.Hold(1, "weaker", 4, 300));
+        Assert.Equal("death", holds.Release(1, 200 + RemarkRules.HeldTicks, out var stale));
+        Assert.False(stale);
+        Assert.Equal(0, holds.Count);
+
+        _ = holds.Hold(2, "old", 5, 0);
+        Assert.Null(holds.Release(2, RemarkRules.HeldTicks + 1, out stale));
+        Assert.True(stale);
+        Assert.Null(holds.Release(3, 0, out stale));
+        Assert.False(stale);
+    }
+
+    [Fact]
+    public void Counts_render_what_was_seen_offered_and_why_not()
+    {
+        var counts = new RemarkCounts();
+        counts.Saw(place: true, witnesses: true);
+        counts.Saw(place: true, witnesses: false);
+        counts.Saw(place: false, witnesses: true);
+        counts.Skipped("no witness");
+        counts.Offer();
+        counts.Spoke();
+        counts.Drop("dropped: timed out");
+
+        Assert.Equal((3, 2, 1, 1, 1, 1), (counts.Seen, counts.WithPlace, counts.WithWitnesses, counts.Offered, counts.Spoken, counts.Dropped));
+        Assert.Equal("3 events seen, 2 with a place, 1 with witnesses; 1 offered, 1 spoken, 1 dropped; dropped: timed out 1, no witness 1", counts.Render());
+        counts.Reset();
+        Assert.Equal("0 events seen, 0 with a place, 0 with witnesses; 0 offered, 0 spoken, 0 dropped", counts.Render());
+    }
+
+    [Theory]
+    [InlineData("{0} is fully healed.", "Ada is fully healed.", true)]
+    [InlineData("{0} is fully healed.", "ADA IS FULLY HEALED.", true)]
+    [InlineData("{0} is fully healed.", "Ada is wounded.", false)]
+    [InlineData("Critical alert: {0}", "Critical alert: Colonist needs rescue", true)]
+    [InlineData("{PAWN_labelShort} has formed a caravan {1}. Orders", "Ada has formed a caravan to the east. Orders", true)]
+    [InlineData("{0}", "anything", false)]
+    [InlineData("{0}.", "anything.", false)]
+    public void A_keyed_pattern_matches_the_messages_built_from_its_key(string template, string text, bool matches) =>
+        Assert.Equal(matches, KeyedPattern.Of(template).Matches(text));
+
+    [Fact]
+    public void A_keyed_pattern_wants_its_parts_in_order()
+    {
+        var pattern = KeyedPattern.Of("{0} left {1} behind");
+        Assert.Equal(["left", "behind"], pattern.Parts);
+        Assert.True(pattern.Matches("Ada left Bo behind"));
+        Assert.False(pattern.Matches("behind it all, Ada left"));
+    }
+
+    [Fact]
+    public void A_letters_opening_is_its_first_sentence_cut_at_a_word()
+    {
+        Assert.Equal("Raiders have arrived from the east.", RemarkText.Opening("Raiders have arrived from the east. They will attack at once."));
+        var longText = string.Join(' ', Enumerable.Repeat("word", 80)) + ".";
+        var cut = RemarkText.Opening(longText);
+        Assert.True(cut.Length <= RemarkText.MaxChars + 3);
+        Assert.EndsWith("word...", cut, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_remark_is_ambient_without_sides_or_topics_and_a_pair_says_two_to_four_lines()
+    {
+        var alone = ConversationCatalog.EventRemark;
+        var pair = ConversationCatalog.EventRemarkPair;
+        Assert.True(alone is { Remark: true, Ambient: true, Monologue: true });
+        Assert.True(pair is { Remark: true, Ambient: true, Monologue: false, Group: false });
+        Assert.True(ConversationCatalog.GroupChat.Ambient);
+        Assert.Empty(pair.Sides(2));
+        Assert.Equal(LineBounds.Monologue(RemarkRules.MonologueBudget), ConversationCatalog.Lines(alone, fightRolled: false, speakers: 1));
+        Assert.Equal(new LineBounds(2, RemarkRules.PairMaxLines, RemarkRules.PairBudget), ConversationCatalog.Lines(pair, fightRolled: false));
+        Assert.Equal((0, 0), TopicSampler.Counts(pair.Def, small: false, 0));
+        Assert.Equal(["none"], ConversationCatalog.Offered(pair, -50, fightRolled: false).Select(ConversationWords.Of));
+    }
+
+    [Fact]
+    public void A_remark_carries_how_each_speaker_took_it_in_and_others_carry_nothing()
+    {
+        var spec = ConversationCatalog.EventRemarkPair;
+        var job = new Job.Conversation("r1",
+            new ConversationTrigger(spec.Trigger, null, spec.Def, spec.Tier, spec.Severity, "Bo was killed by a raider.", null, [], [ConversationEscalation.None],
+                Perceived: [new PerceivedBy(0, Saw: true), new PerceivedBy(1, Saw: false)]),
+            [new ConversationSpeaker(1, "Ada", "female", 30, "", ""), new ConversationSpeaker(2, "Cy", "male", 40, "", "")],
+            [], "", "", ConversationCatalog.Lines(spec, fightRolled: false), []);
+        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams));
+        var trigger = doc.RootElement.GetProperty("trigger");
+
+        Assert.Equal("event_remark", trigger.GetProperty("kind").GetString());
+        Assert.Equal(["saw", "heard"], trigger.GetProperty("perceived").EnumerateArray().Select(p => p.GetProperty("sense").GetString()));
+        Assert.Equal([0, 1], trigger.GetProperty("perceived").EnumerateArray().Select(p => p.GetProperty("speaker").GetInt32()));
+
+        Assert.Equal(JsonValueKind.Null, trigger.GetProperty("about").ValueKind);
+        var about = job with { Trigger = job.Trigger with { About = new ConversationAbout(3, "Bo", "steady.", "male") } };
+        using var withAbout = JsonDocument.Parse(JsonSerializer.Serialize(ConverseWire.Params(about, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams));
+        Assert.Equal("male", withAbout.RootElement.GetProperty("trigger").GetProperty("about").GetProperty("gender").GetString());
+
+        var plain = job with { Trigger = job.Trigger with { Perceived = null } };
+        using var none = JsonDocument.Parse(JsonSerializer.Serialize(ConverseWire.Params(plain, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams));
+        Assert.False(none.RootElement.GetProperty("trigger").TryGetProperty("perceived", out _));
+    }
+}
+
+public class EventPlacesTests
+{
+    [Fact]
+    public void The_center_is_the_place_nearest_the_centroid_on_the_busiest_map()
+    {
+        EventPlace[] places = [new(1, 0, 0), new(1, 10, 0), new(1, 4, 1), new(2, 5, 5)];
+        Assert.Equal(new EventPlace(1, 4, 1), EventPlaces.Center(places));
+        Assert.Null(EventPlaces.Center([]));
+        // a tie between maps goes to the lower id
+        Assert.Equal(new EventPlace(1, 3, 3), EventPlaces.Center([new(2, 9, 9), new(1, 3, 3)]));
+    }
+
+    [Fact]
+    public void Threats_carry_as_violence_and_the_rest_as_quiet()
+    {
+        Assert.Equal(PerceptionKind.Violence, EventPlaces.ForIncident("ThreatBig"));
+        Assert.Equal(PerceptionKind.Quiet, EventPlaces.ForIncident("FactionArrival"));
+        Assert.Equal(PerceptionKind.Quiet, EventPlaces.ForIncident(null));
+        Assert.Equal(PerceptionKind.Violence, EventPlaces.ForLetter(LetterUrgency.AnyThreat));
+        Assert.Equal(PerceptionKind.Quiet, EventPlaces.ForLetter(LetterUrgency.AnyLetter));
+        Assert.Equal(PerceptionKind.Violence, EventPlaces.ForMessage("PawnDeath"));
+        Assert.Equal(PerceptionKind.Quiet, EventPlaces.ForMessage("PositiveEvent"));
+    }
+}
+
+public class EventFeedPlaceTests : LedgerTest
+{
+    private static EventEnvelope Letter(long tick, string label, EventPlace? place) =>
+        new(tick, 8, new EventPayload.Letter("ThreatBig", label, null, null)) { Place = place };
+
+    [Fact]
+    public async Task Every_listener_hears_each_written_event_with_its_seq_and_place_and_a_disposed_one_stops()
+    {
+        await using var session = OpenSession(OpenFile());
+        var feed = new EventFeed(() => session, () => true, new EventThrottle(_ => 1));
+        var first = new List<(long, EventPlace?)>();
+        var second = new List<long>();
+        using var one = feed.Listen((seq, e) => first.Add((seq, e.Place)));
+        var two = feed.Listen((seq, _) => second.Add(seq));
+        using var broken = feed.Listen((_, _) => throw new InvalidOperationException("a listener's own failure"));
+
+        var a = feed.Record(Letter(10, "Raid", new EventPlace(3, 4, 5)), "a");
+        two.Dispose();
+        var b = feed.Record(Letter(20, "Visitors", null), "b");
+
+        Assert.Equal([(a, new EventPlace(3, 4, 5)), (b, null)], first);
+        Assert.Equal([a], second);
+    }
+
+    [Fact]
+    public async Task A_folded_letter_keeps_its_place_and_the_scopes_spawns_name_where_it_happened()
+    {
+        await using var session = OpenSession(OpenFile());
+        var feed = new EventFeed(() => session, () => true);
+        Assert.False(feed.Scoped);
+        feed.Spawned(new EventPlace(1, 99, 99), pawn: true);
+
+        feed.Enter(CaptureScope.Event);
+        Assert.True(feed.Scoped);
+        Assert.Null(feed.SpawnedPlace());
+        _ = feed.Record(Letter(10, "Raid", new EventPlace(1, 2, 3)), "Raid");
+        _ = feed.Record(Letter(10, "Second", new EventPlace(1, 7, 7)), "Second");
+        feed.Spawned(new EventPlace(1, 50, 50), pawn: false);
+        feed.Spawned(new EventPlace(1, 10, 10), pawn: true);
+        feed.Spawned(new EventPlace(1, 12, 10), pawn: true);
+        Assert.Equal(new EventPlace(1, 10, 10), feed.SpawnedPlace());
+        var (letter, place) = feed.TakeFolded();
+        Assert.Equal(("Raid", new EventPlace(1, 2, 3)), (letter?.Label, place));
+        feed.Exit(CaptureScope.Event);
+
+        Assert.Null(feed.SpawnedPlace());
+        Assert.Equal((null, null), feed.TakeFolded());
+    }
+
+    [Fact]
+    public void Perceived_means_someone_saw_or_heard_it_besides_those_it_happened_to()
+    {
+        var payload = new EventPayload.Death(new PawnRef(1, "Ana"), "colonist", null, null);
+        Assert.False(new EventEnvelope(1, 9, payload, new EventPawn(1, PawnRole.Victim), new EventPawn(2, PawnRole.Doer)).Perceived);
+        Assert.True(new EventEnvelope(1, 9, payload, new EventPawn(1, PawnRole.Victim), new EventPawn(3, PawnRole.Heard)).Perceived);
+    }
+}

@@ -86,6 +86,7 @@
         <Compile Include="Conversations\ConversationScheduler.cs" />
         <Compile Include="Conversations\ConverseWire.cs" />
         <Compile Include="Conversations\GroupRules.cs" />
+        <Compile Include="Conversations\RemarkRules.cs" />
         <Compile Include="Conversations\SituationRules.cs" />
         <Compile Include="Conversations\SituationText.cs" />
         <Compile Include="Conversations\Topics.cs" />
@@ -129,6 +130,7 @@
         <Compile Include="ModLog.cs" />
         <Compile Include="Perception\Consolidation.cs" />
         <Compile Include="Perception\EventFeed.cs" />
+        <Compile Include="Perception\EventPlaces.cs" />
         <Compile Include="Perception\EventSeverity.cs" />
         <Compile Include="Perception\EventThrottle.cs" />
         <Compile Include="Perception\LullDetector.cs" />

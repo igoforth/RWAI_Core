@@ -354,6 +354,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_FeatureSaveNames>názvy uložených her v historii kolonie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>práce na pozadí (vzpomínky, profily a překlady)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>vzpomínky kolonistů na to, co se děje</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>kde dochází k příjezdům a kdo je viděl</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>jak se s kolonisty poprvé setkali</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>minulosti od RimWorldAI v kartě Životopis</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>životní příběhy při výběru počátečních kolonistů</RWAI_FeatureStartingStories>

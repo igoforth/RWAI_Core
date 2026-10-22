@@ -162,7 +162,13 @@ public sealed record TopicRef(int Speaker, string Kind, string Key, bool Told);
 // name placeholder is made of it. Null for a named pawn and in rows recorded before the flag existed.
 public sealed record PawnRef(int Id, string Name, string? Gender = null, bool? Unnamed = null);
 
-// What a producer hands to the writer: the fixed envelope plus the payload and the pawns it concerns.
+// Where an event happened while the game runs: the map's uniqueID and the cell. Live only: the writer stores neither
+// it nor anything derived from it, so it reaches listeners of the feed (EventFeed.Listen) and never the ledger or a save.
+[StructLayout(LayoutKind.Auto)]
+public readonly record struct EventPlace(int Map, int X, int Z);
+
+// What a producer hands to the writer: the fixed envelope plus the payload and the pawns it concerns. Place is where it
+// happened, when the hook knows (live only, see EventPlace).
 public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload, IReadOnlyList<EventPawn> Pawns)
 {
     public EventEnvelope(long tick, int severity, EventPayload payload, params EventPawn[] pawns)
@@ -171,6 +177,11 @@ public sealed record EventEnvelope(long Tick, int Severity, EventPayload Payload
     }
 
     public EventKind Kind => Payload.Kind;
+
+    public EventPlace? Place { get; init; }
+
+    // Whether anyone saw or heard it besides those it happened to (PawnRole.Witness or Heard).
+    public bool Perceived => Pawns.Any(p => p.Role is PawnRole.Witness or PawnRole.Heard);
 }
 
 // An event row as the ledger holds it. The payload stays JSON until a reader asks for the typed form.

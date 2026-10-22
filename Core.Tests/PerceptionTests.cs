@@ -356,8 +356,8 @@ public class EventFeedScopeTests : LedgerTest
         Assert.Equal(0, feed.Record(Message(10, "Ana died."), "Ana died."));
         var death = feed.Record(Death(10, 7), "Human7");
         Assert.True(death > 0);
-        Assert.Equal("Death: Ana", feed.TakeFoldedLetter()?.Label);
-        Assert.Null(feed.TakeFoldedLetter());
+        Assert.Equal("Death: Ana", feed.TakeFolded().Letter?.Label);
+        Assert.Null(feed.TakeFolded().Letter);
         feed.Exit(CaptureScope.Event);
 
         Assert.True(feed.Record(Letter(20, "Raid"), "Raid") > 0);
@@ -375,7 +375,7 @@ public class EventFeedScopeTests : LedgerTest
         feed.Exit(CaptureScope.Event);
         Assert.Equal(0, feed.Record(Message(10, "still inside"), "still inside"));
         feed.Exit(CaptureScope.Event);
-        Assert.Null(feed.TakeFoldedLetter());
+        Assert.Null(feed.TakeFolded().Letter);
         feed.Exit(CaptureScope.Event);
         Assert.True(feed.Record(Message(11, "outside"), "outside") > 0);
     }

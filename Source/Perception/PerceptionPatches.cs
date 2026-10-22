@@ -29,30 +29,34 @@ public static class Archive_Add_Patch
                 case Letter letter:
                     if (!letter.CanShowInLetterStack) return;
                     AICoreMod.Profiles?.Encounters.Letter(archivable.ArchivedLabel, archivable.ArchivedTooltip);
-                    Record(tick, EventSeverity.Letter(letter.def?.defName, Capture.Urgency(letter.def)), letter.def?.defName ?? nameof(Letter), archivable, letter.relatedFaction?.Name, letter.lookTargets);
+                    Record(tick, EventSeverity.Letter(letter.def?.defName, Capture.Urgency(letter.def)), letter.def?.defName ?? nameof(Letter), archivable, letter.relatedFaction?.Name, letter.lookTargets,
+                        EventPlaces.ForLetter(Capture.Urgency(letter.def)));
                     break;
                 case Message message:
                     var text = Capture.Clip(message.text) ?? "";
-                    _ = AICoreMod.Events!.Record(
-                        new EventEnvelope(tick, EventSeverity.Message(message.def?.defName), new EventPayload.Message(message.def?.defName ?? "", text), Capture.LookPawns(message.lookTargets)),
-                        text);
+                    var envelope = new EventEnvelope(tick, EventSeverity.Message(message.def?.defName), new EventPayload.Message(message.def?.defName ?? "", text), Capture.LookPawns(message.lookTargets));
+                    _ = AICoreMod.Events!.Record(Placed(envelope, message.lookTargets, EventPlaces.ForMessage(message.def?.defName)), text);
                     break;
                 case ArchivedDialog dialog:
-                    Record(tick, EventSeverity.Letter(null), nameof(ArchivedDialog), archivable, dialog.relatedFaction?.Name, archivable.LookTargets);
+                    Record(tick, EventSeverity.Letter(null), nameof(ArchivedDialog), archivable, dialog.relatedFaction?.Name, archivable.LookTargets, PerceptionKind.Quiet);
                     break;
                 default:
-                    Record(tick, EventSeverity.LetterDefault, archivable.GetType().Name, archivable, null, archivable.LookTargets);
+                    Record(tick, EventSeverity.LetterDefault, archivable.GetType().Name, archivable, null, archivable.LookTargets, PerceptionKind.Quiet);
                     break;
             }
         });
     }
 
-    private static void Record(long tick, int severity, string def, IArchivable archivable, string? faction, LookTargets? targets)
+    private static void Record(long tick, int severity, string def, IArchivable archivable, string? faction, LookTargets? targets, PerceptionKind reach)
     {
         var label = Capture.Clip(archivable.ArchivedLabel) ?? def;
         var payload = new EventPayload.Letter(def, label, Capture.Clip(archivable.ArchivedTooltip), faction);
-        _ = AICoreMod.Events!.Record(new EventEnvelope(tick, severity, payload, Capture.LookPawns(targets)), label);
+        _ = AICoreMod.Events!.Record(Placed(new EventEnvelope(tick, severity, payload, Capture.LookPawns(targets)), targets, reach), label);
     }
+
+    // Where the look targets point, with whoever perceived it there (Capture.Placed).
+    private static EventEnvelope Placed(EventEnvelope envelope, LookTargets? targets, PerceptionKind reach) =>
+        Capture.Where(targets) is { } where ? Capture.Placed(envelope, where.Map, where.Cell, reach) : envelope;
 }
 
 // Alert_Critical.AlertActiveUpdate sends "Critical alert: ..." as a ThreatBig message the frame an alert turns on.
@@ -110,7 +114,7 @@ public static class Pawn_Kill_Patch
             if (killer is not null && killer != __instance) pawns.Add(new EventPawn(killer.thingIDNumber, PawnRole.Doer));
             Witnesses.Add(pawns, __state.Map, __state.Cell, Violent(dinfo, __instance) ? PerceptionKind.Violence : PerceptionKind.Quiet);
             var payload = new EventPayload.Death(Capture.Ref(__instance), __instance.KindLabel, cause, Capture.RefOrNull(killer));
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns), __instance.ThingID);
+            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns) { Place = Capture.PlaceOf(__state.Map, __state.Cell) }, __instance.ThingID);
         });
     }
 
@@ -142,7 +146,8 @@ public static class Pawn_HealthTracker_MakeDowned_Patch
             if (attacker is not null && attacker != ___pawn) pawns.Add(new EventPawn(attacker.thingIDNumber, PawnRole.Doer));
             if (___pawn.Spawned) Witnesses.Add(pawns, ___pawn.Map, ___pawn.Position, Pawn_Kill_Patch.Violent(dinfo, ___pawn) ? PerceptionKind.Violence : PerceptionKind.Quiet);
             var payload = new EventPayload.Downed(Capture.Ref(___pawn), ___pawn.KindLabel, cause, Capture.RefOrNull(attacker));
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns), ___pawn.ThingID);
+            var place = ___pawn.Spawned ? Capture.PlaceOf(___pawn.Map, ___pawn.Position) : null;
+            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns) { Place = place }, ___pawn.ThingID);
         });
     }
 
@@ -169,7 +174,8 @@ public static class MentalStateHandler_TryStartMentalState_Patch
             if (otherPawn is not null && otherPawn != ___pawn) pawns.Add(new EventPawn(otherPawn.thingIDNumber, PawnRole.Victim));
             if (___pawn.Spawned) Witnesses.Add(pawns, ___pawn.Map, ___pawn.Position, stateDef.IsAggro ? PerceptionKind.Violence : PerceptionKind.Quiet);
             var payload = new EventPayload.MentalState(Capture.Ref(___pawn), stateDef.defName, stateDef.label ?? stateDef.defName, Capture.Clip(reason), Capture.RefOrNull(otherPawn));
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns), Subject(stateDef, ___pawn, otherPawn));
+            var place = ___pawn.Spawned ? Capture.PlaceOf(___pawn.Map, ___pawn.Position) : null;
+            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns) { Place = place }, Subject(stateDef, ___pawn, otherPawn));
         });
     }
 
@@ -210,17 +216,42 @@ public static class IncidentWorker_TryExecute_Patch
         if (!__result || __instance?.def is not { } def || parms is null) return;
         Capture.Run("IncidentWorker.TryExecute", () =>
         {
-            var letter = AICoreMod.Events!.TakeFoldedLetter();
+            var events = AICoreMod.Events!;
+            var (letter, letterPlace) = events.TakeFolded();
             // TryExecute answers true without running the worker when the incident needs colonists and the map has none
             if (parms.target is Map map && def.requireColonistsPresent && map.mapPawns.FreeColonistsSpawnedCount == 0) return;
             var category = def.category?.defName;
             var points = parms.points >= 0 ? (int)Math.Round(parms.points) : -1;
             var payload = new EventPayload.Incident(def.defName, def.label ?? def.defName, category ?? "", parms.faction?.Name, points, letter?.Label, letter?.Text);
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Incident(category), payload), def.defName);
+            var envelope = new EventEnvelope(Capture.Tick, EventSeverity.Incident(category), payload);
+            // where it happened: among what it spawned (raiders, pods, travellers), else where its letter pointed, else
+            // the spawn centre the storyteller chose
+            var place = events.SpawnedPlace() ?? letterPlace ?? (parms.target is Map target ? Capture.PlaceOf(target, parms.spawnCenter) : null);
+            if (place is { } at && Find.Maps.Find(m => m.uniqueID == at.Map) is { } placeMap)
+                envelope = Capture.Placed(envelope, placeMap, new IntVec3(at.X, 0, at.Z), EventPlaces.ForIncident(category));
+            _ = events.Record(envelope, def.defName);
         });
     }
 
     public static void Finalizer(bool __state) => Capture.Exit(CaptureScope.Event, __state);
+}
+
+// Inside an Event scope (an incident's TryExecute above all), what the game spawns says where the event happened: a
+// raid's pawns and pods, a trader's caravan, a cargo pod, a ship chunk. Every spawn passes here (the shorter overloads
+// forward to this one), so the postfix asks the feed's one flag before it reads anything.
+[PatchFeature("RWAI_FeatureEventPlaces")]
+[HarmonyPatch(typeof(GenSpawn), nameof(GenSpawn.Spawn), [typeof(Thing), typeof(IntVec3), typeof(Map), typeof(Rot4), typeof(WipeMode), typeof(bool), typeof(bool)])]
+public static class GenSpawn_Spawn_Patch
+{
+    public static void Postfix(Thing __result, Map map, bool respawningAfterLoad)
+    {
+        if (AICoreMod.Events is not { Scoped: true } events || __result is null || map is null || respawningAfterLoad) return;
+        if (__result is not (Pawn or Skyfaller) && __result.def?.category is not (ThingCategory.Building or ThingCategory.Item)) return;
+        Capture.Run("GenSpawn.Spawn", () =>
+        {
+            if (Capture.PlaceOf(map, __result.Position) is { } place) events.Spawned(place, __result is Pawn);
+        });
+    }
 }
 
 [PatchFeature("RWAI_FeatureMemories")]
@@ -236,16 +267,21 @@ public static class TaleRecorder_RecordTale_Patch
         {
             var pawns = new List<EventPawn>();
             var refs = new List<PawnRef>();
+            Pawn? placed = null;
             foreach (var pawn in (args ?? []).OfType<Pawn>())
             {
                 if (refs.Exists(r => r.Id == pawn.thingIDNumber)) continue;
                 pawns.Add(new EventPawn(pawn.thingIDNumber, PawnRole.Subject));
                 refs.Add(Capture.Ref(pawn));
+                if (placed is null && pawn.Spawned) placed = pawn;
             }
             List<string> symbols = [.. new[] { def.firstPawnSymbol, def.secondPawnSymbol }.Take(refs.Count).Where(s => !s.NullOrEmpty())];
             var payload = new EventPayload.Tale(def.defName, def.label ?? def.defName, refs, symbols.Count == 0 ? null : symbols);
             var subject = def.defName + ":" + string.Join(',', refs.Select(r => r.Id));
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, pawns), subject);
+            var envelope = new EventEnvelope(Capture.Tick, severity, payload, pawns);
+            // a tale happens where its first pawn on a map stands
+            if (placed is not null) envelope = Capture.Placed(envelope, placed.Map, placed.Position, PerceptionKind.Quiet);
+            _ = AICoreMod.Events!.Record(envelope, subject);
         });
     }
 }
@@ -304,7 +340,8 @@ public static class InteractionCapture
             var single = recipients.Count == 1 && entry is not PlayLogEntry_InteractionWithMany ? Capture.Ref(recipients[0]) : null;
             var payload = new EventPayload.Interaction(def.defName, def.label ?? def.defName, Capture.Ref(initiator), single, outcomes);
             var subject = $"{def.defName}:{initiator.ThingID}:{(single is null ? "many" : recipients[0].ThingID)}";
-            seq = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Interaction(def.defName, outcomes, facts), payload, pawns), subject);
+            var place = initiator.Spawned ? Capture.PlaceOf(initiator.Map, initiator.Position) : null;
+            seq = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, EventSeverity.Interaction(def.defName, outcomes, facts), payload, pawns) { Place = place }, subject);
         });
         return seq;
     }

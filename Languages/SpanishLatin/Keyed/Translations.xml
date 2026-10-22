@@ -354,6 +354,7 @@ Los recuerdos se clasifican mientras los colonos duermen, las historias se escri
     <RWAI_FeatureSaveNames>los nombres de las partidas guardadas en la historia de la colonia</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>el trabajo en segundo plano (recuerdos, perfiles y traducciones)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>los recuerdos de los colonos sobre lo que sucede</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>dónde ocurren las llegadas y quién las vio</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>cómo se conoció por primera vez a los colonos</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>los trasfondos de RimWorldAI en la pestaña Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>historias de vida al elegir a los colonos iniciales</RWAI_FeatureStartingStories>

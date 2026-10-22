@@ -113,7 +113,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
             () => runtime.Snapshot.Status == ServerStatus.Online,
             () => Settings?.RecordEvents ?? true, Client);
-        events.Written = consolidator.Perceived;
+        _ = events.Listen((_, envelope) => consolidator.Perceived(envelope));
         Events = events;
         Consolidator = consolidator;
         // Profiles are written one pawn at a time under the same rule, except that on a hosted provider the player must

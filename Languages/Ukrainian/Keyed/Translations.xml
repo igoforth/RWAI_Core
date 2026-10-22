@@ -354,6 +354,7 @@
     <RWAI_FeatureSaveNames>назви збережень в історії колонії</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>фонова робота (спогади, профілі та переклади)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>спогади колоністів про те, що відбувається</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>де відбуваються прибуття та хто їх бачив</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>як уперше зустріли колоністів</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>передісторії RimWorldAI у вкладці «Біо»</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>життєписи під час вибору початкових поселенців</RWAI_FeatureStartingStories>

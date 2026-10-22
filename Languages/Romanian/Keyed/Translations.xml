@@ -354,6 +354,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_FeatureSaveNames>numele salvărilor în istoria coloniei</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>munca din fundal (amintiri, profiluri și traduceri)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>amintirile coloniștilor despre ce se întâmplă</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>unde au loc sosirile și cine le-a văzut</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>cum au fost întâlniți prima dată coloniștii</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>trecutul scris de RimWorldAI în fila Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>poveștile de viață în timpul alegerii coloniștilor de început</RWAI_FeatureStartingStories>

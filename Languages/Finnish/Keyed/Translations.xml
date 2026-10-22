@@ -354,6 +354,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_FeatureSaveNames>tallennusten nimet siirtokunnan historiassa</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>taustatyö (muistot, profiilit ja käännökset)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>siirtolaisten muistot tapahtumista</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>missä saapumiset tapahtuvat ja kuka näki ne</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>miten siirtolaiset tavattiin ensimmäisen kerran</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI-taustatarinat Bio-välilehdellä</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>elämäntarinat aloittavia siirtolaisia valittaessa</RWAI_FeatureStartingStories>

@@ -354,6 +354,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_FeatureSaveNames>salvestuste nimed koloonia ajaloos</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>taustatöö (mälestused, profiilid ja tõlked)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonistide mälestused toimuvast</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>kuhu saabumised toimuvad ja kes neid nägi</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>kuidas kolonistidega esimest korda kohtuti</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>RimWorldAI taustalood vahekaardil Bio</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>elulood algkolonistide valimise ajal</RWAI_FeatureStartingStories>

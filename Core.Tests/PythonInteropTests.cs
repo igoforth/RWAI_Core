@@ -155,6 +155,22 @@ public class PythonInteropTests
         Assert.InRange(said.Lines.Count, 1, 2);
         Assert.All(said.Lines, line => Assert.Equal(0, line.Speaker));
 
+        // a remark of two who saw and heard a death: the senses on the wire, the lines a short exchange, no sides
+        var remark = Conversations.ConversationCatalog.EventRemarkPair;
+        var reaction = fight with
+        {
+            Key = "c3r",
+            Trigger = new Conversations.ConversationTrigger(remark.Trigger, null, remark.Def, remark.Tier, remark.Severity, "Cy was killed by a raider (gunshot).", null,
+                [], Conversations.ConversationCatalog.Offered(remark, 0, fightRolled: false), Perceived: [new Conversations.PerceivedBy(0, Saw: true), new Conversations.PerceivedBy(1, Saw: false)]),
+            Lines = Conversations.ConversationCatalog.Lines(remark, fightRolled: false),
+            Talked = [],
+            Topics = [],
+        };
+        var reacted = Assert.IsType<JobResult.Conversation>((await transport.SendAsync(new JobRequest(9, DateTime.UtcNow, SupportedLanguage.English, reaction), CancellationToken.None)).Result);
+        Assert.InRange(reacted.Lines.Count, 2, Conversations.RemarkRules.PairMaxLines);
+        Assert.Equal(0, reacted.Lines[0].Speaker);
+        Assert.Empty(reacted.Sides);
+
         var gathered = Conversations.ConversationCatalog.GroupChat;
         var four = new[] { fight.Speakers[0], fight.Speakers[1], new Conversations.ConversationSpeaker(5, "Cy", null, 20, "Cy.", ""), new Conversations.ConversationSpeaker(6, "Dee", "female", 31, "Dee.", "Dee is dancing.") };
         var group = fight with

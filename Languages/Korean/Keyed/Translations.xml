@@ -353,6 +353,7 @@
     <RWAI_FeatureSaveNames>콜로니 역사 속 저장 이름</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>백그라운드 작업(기억, 프로필, 번역)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>일어난 일에 대한 정착민의 기억</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>습격자/방문자/수송 포드 도착 위치 및 목격자</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>정착민을 처음 만난 경위</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>바이오 탭의 RimWorldAI 배경 이야기</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>시작 정착민 선택 화면의 생애 이야기</RWAI_FeatureStartingStories>

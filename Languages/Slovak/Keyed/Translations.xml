@@ -354,6 +354,7 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_FeatureSaveNames>názvy uložených hier v histórii kolónie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>práca na pozadí (spomienky, profily a preklady)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>spomienky kolonistov na to, čo sa deje</RWAI_FeatureMemories>
+    <RWAI_FeatureEventPlaces>kde dochádza k príchodom a kto ich videl</RWAI_FeatureEventPlaces>
     <RWAI_FeatureProfiles>ako sa s kolonistami prvýkrát stretli</RWAI_FeatureProfiles>
     <RWAI_FeatureBioTab>minulosti od RimWorldAI v karte Životopis</RWAI_FeatureBioTab>
     <RWAI_FeatureStartingStories>životné príbehy pri výbere začínajúcich kolonistov</RWAI_FeatureStartingStories>

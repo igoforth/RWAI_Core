@@ -14,8 +14,9 @@ public sealed record ConversationSpeaker(int Pawn, string Name, string? Gender, 
 // A pawn in earshot who does not speak, with a short note on what it is doing.
 public sealed record ConversationListener(int Pawn, string Name, string Note);
 
-// A pawn talked about who has no voice (the deceased at a funeral): its card only.
-public sealed record ConversationAbout(int Pawn, string Name, string Card);
+// A pawn talked about who has no voice (the deceased at a funeral, the one a remark's event happened to): its card and
+// its gender's label in the game's language (null for a pawn without one), so the lines refer to it rightly.
+public sealed record ConversationAbout(int Pawn, string Name, string Card, string? Gender = null);
 
 // Something one speaker (an index into the speakers) might bring up, as the prompt shows it: how it is offered
 // ("shared, 2 days ago", "a want") and the thing itself, both in the game's language (TopicPool). The server numbers
@@ -26,7 +27,8 @@ public sealed record TopicOffer(int Speaker, string Label, string Text);
 // InteractionDef, Label its label, Seed vanilla's rendered sentence (or the code's own description). Sides are the
 // thought choices per side (5.2), empty for a consequential trigger; Escalations the words offered, and Ending the
 // outcome the game already decided (a rolled fight, romance, proposal or breakup, a recruit attempt's result), which the
-// prompt states; for a rolled fight Escalations holds it alone.
+// prompt states; for a rolled fight Escalations holds it alone. Perceived says, for a remark, how each speaker took in
+// the event it reacts to (null for every other trigger).
 public sealed record ConversationTrigger(
     string Kind,
     string? Def,
@@ -37,7 +39,14 @@ public sealed record ConversationTrigger(
     ConversationAbout? About,
     IReadOnlyList<SideOptions> Sides,
     IReadOnlyList<ConversationEscalation> Escalations,
-    ConversationEnding? Ending = null);
+    ConversationEnding? Ending = null,
+    IReadOnlyList<PerceivedBy>? Perceived = null);
+
+// How a speaker (an index into the speakers) took in the event it remarks on: saw it happen, or only heard it.
+public sealed record PerceivedBy(int Speaker, bool Saw)
+{
+    public string Sense => Saw ? "saw" : "heard";
+}
 
 // How long the reply runs (CONVERSATION.md 18): Budget characters in all as SituationText.Measure counts them, in Min
 // to Max lines, the initiator's first and any speaker's after. The prompt states only the budget; the line counts are
@@ -56,6 +65,9 @@ public sealed record LineBounds(int Min, int Max, int Budget)
 
     // A few gathered: three lines at least, so more than two of them may speak.
     public static LineBounds Group(int budget) => new(GroupMinLines, MostLines, budget);
+
+    // Two remarking on what they just saw: a line each at least, a few words between them.
+    public static LineBounds Remark(int budget) => new(2, RemarkRules.PairMaxLines, budget);
 }
 
 // A reply's lines checked against the request: speakers that index no speaker are dropped, text is trimmed, empty

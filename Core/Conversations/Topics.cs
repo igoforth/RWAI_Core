@@ -369,7 +369,7 @@ public static class TopicSampler
         // the asker one, the one who answers two (16.8)
         "RomanceAttempt" or "MarriageProposal" or "Breakup" => (1, small ? 1 : 2),
         // the fight and the moment carry an aftermath; a prisoner may bring up one thing of its own
-        "FightAftermath" or "FightAftermathAlone" or "MentalBreak" => (0, 0),
+        "FightAftermath" or "FightAftermathAlone" or "MentalBreak" or "EventRemark" or "EventRemarkPair" => (0, 0),
         "RecruitAttempt" => (0, 1),
         _ => (1, 1),
     };

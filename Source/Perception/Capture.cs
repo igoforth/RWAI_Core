@@ -82,6 +82,36 @@ internal static class Capture
         return found;
     }
 
+    // The place of a cell on a map, or null when either is not a place (EventPlace is live only, never stored).
+    public static EventPlace? PlaceOf(Map? map, IntVec3 cell) =>
+        map is not null && cell.IsValid && cell.InBounds(map) ? new EventPlace(map.uniqueID, cell.x, cell.z) : null;
+
+    // Where a letter's or message's look targets point: the first target on a map (a thing where it is held, a carried
+    // pawn at its carrier), or nothing for targets on the world map or none.
+    public static (Map Map, IntVec3 Cell)? Where(LookTargets? targets)
+    {
+        if (targets?.targets is not { } list) return null;
+        foreach (var target in list)
+        {
+            if (target.HasThing && target.Thing is { MapHeld: { } held } thing) return (held, thing.PositionHeld);
+            if (!target.HasThing && target.Map is { } map && target.Cell.IsValid) return (map, target.Cell);
+        }
+        return null;
+    }
+
+    // The envelope with its place, and with the colony's perceivers of the kind around it when it has none yet (the pawns
+    // a letter names keep their roles). An envelope about to fold into an open Event scope gets its place only: its own
+    // row is never written.
+    public static EventEnvelope Placed(EventEnvelope envelope, Map? map, IntVec3 cell, PerceptionKind kind)
+    {
+        if (PlaceOf(map, cell) is not { } place) return envelope;
+        var folds = AICoreMod.Events?.Scoped == true && envelope.Kind is EventKind.Letter or EventKind.Message or EventKind.Tale;
+        if (folds || envelope.Perceived) return envelope with { Place = place };
+        var pawns = envelope.Pawns.ToList();
+        Witnesses.Add(pawns, map, cell, kind);
+        return envelope with { Pawns = pawns, Place = place };
+    }
+
     public static LetterUrgency Urgency(LetterDef? def) => def?.pauseMode switch
     {
         AutomaticPauseMode.MajorThreat => LetterUrgency.MajorThreat,
