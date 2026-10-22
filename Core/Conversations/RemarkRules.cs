@@ -4,11 +4,30 @@ using AICore.Ledger;
 
 namespace AICore.Conversations;
 
-// One pawn who perceived an event, as the remark's speaker pick reads it: whether it saw (else only heard) it, whether it
-// is free to say something now (able to speak, in no conversation, not breaking, not held by its own throttle), how
-// close it is to the ones the event happened to (TopicWeights.Closeness, the closest of them) and where it stands.
+// What keeps a perceiver from remarking now, checked in this order: not the colony's, unable to speak (asleep, out
+// cold, mute), in a mental break, a remark of its own queued or in flight, speaking in a conversation that matters (one
+// written, or one queued; Talk is its def). A talk that yields (TriggerSpec.Yields) keeps no one: the remark cuts it
+// short. There is no per-pawn remark throttle: the event-level pacing (RemarkPacer) and the scheduler's bucket and daily
+// cap hold remarks back.
+public enum WitnessHold
+{
+    Free,
+    NotColony,
+    CannotSpeak,
+    InBreak,
+    InRemark,
+    InTalk,
+    QueuedTalk,
+}
+
+// One pawn who perceived an event, as the remark's speaker pick reads it: whether it saw (else only heard) it, what
+// keeps it from saying something now (Hold; Talk is the def of the conversation it is in), how close it is to the ones
+// the event happened to (TopicWeights.Closeness, the closest of them) and where it stands.
 [StructLayout(LayoutKind.Auto)]
-public readonly record struct RemarkPerceiver(int Pawn, bool Saw, bool Free, double Closeness, int X, int Z);
+public readonly record struct RemarkPerceiver(int Pawn, bool Saw, WitnessHold Hold, double Closeness, int X, int Z, string? Talk = null)
+{
+    public bool Free => Hold == WitnessHold.Free;
+}
 
 // Event remarks (CONVERSATION.md 26): when an event the colony perceived happens, one of those who saw or heard it says
 // something about it, or two standing together trade a few words. Which events, by default rules and the overrides a
@@ -23,8 +42,6 @@ public static class RemarkRules
     public const int MonologueBudget = 160;
     public const int PairBudget = 240;
     public const int PairMaxLines = 4;
-    // the same pawn remarks at most once in this many ticks (an in-game hour)
-    public const long PawnThrottleTicks = 2_500;
     // one remark a map for each bucket in this many ticks: a raid's deaths and downs are one bucket
     public const long BucketThrottleTicks = 2_500;
     // any two remarks on one map at least this far apart
@@ -33,6 +50,14 @@ public static class RemarkRules
     public const long CombatIntervalTicks = 2_500;
     // a remark held through a threat is let go after it ends only when its event is this recent (about six hours)
     public const long HeldTicks = 15_000;
+    // an event at this severity or more, or any death, skips the map's pacing (still one remark for it, and a threat's
+    // allowance and hold still apply): a colonist downed (6) waits its turn, a death does not
+    public const int SevereSeverity = 8;
+    // when every witness is in a conversation that matters, the remark tries again this often (real seconds) for as long
+    // as a queued conversation waits (ConversationScheduler's expiry), then drops
+    public const double RetrySeconds = 1;
+    public const double WaitSeconds = ConversationScheduler.QueueExpirySeconds;
+    public const long WaitTicks = ConversationScheduler.QueueExpiryTicks;
 
     // Why the event is not remarked on, or null when it is one to voice. `declared` is the def's own say
     // (RWAIEventExtension.remark: false never, true even below the floor), `denied` the deny list's.
@@ -47,14 +72,59 @@ public static class RemarkRules
         return perceived ? null : "no witness";
     }
 
-    // The pacing bucket of a kind: harm to a pawn (a death, a downing: a raid's many count as one), a break, news (an
+    // A thought about another pawn (a lover lost, kin taken) at this mood or worse gives its thinker a line of its own
+    // (CONVERSATION.md 26.10), unless the thinker already spoke of that pawn within FeltWindowTicks (it witnessed the
+    // death or the carry-off and remarked on it).
+    public const int FeltMood = -10;
+    public const long FeltWindowTicks = 2_500;
+    // a thought's line is considered this many ticks after it, so the remark of those who saw what caused it goes first
+    public const int FeltDelayTicks = 60;
+
+    // Why a thought gives its thinker no line, or null: it is about no one else, its def says never (or always, below the
+    // mood), the deny list names it, it is milder than FeltMood, or it has no place (the thinker is not on a map).
+    public static string? FeltSkip(int mood, bool aboutOther, bool? declared, bool denied, bool hasPlace)
+    {
+        if (!aboutOther) return "a thought about no one else";
+        if (declared == false) return "silenced by its def";
+        if (denied) return "on the deny list";
+        if (mood > FeltMood && declared != true) return "a mild feeling";
+        return hasPlace ? null : "no place";
+    }
+
+    // A death, or an event at SevereSeverity or more: not held back by the map's pacing.
+    public static bool Severe(EventKind kind, int severity) => kind == EventKind.Death || severity >= SevereSeverity;
+
+    // The feed's words for what keeps a witness from speaking.
+    public static string Word(WitnessHold hold, string? talk = null) => hold switch
+    {
+        WitnessHold.NotColony => "not the colony's",
+        WitnessHold.CannotSpeak => "not able to speak",
+        WitnessHold.InBreak => "in a break",
+        WitnessHold.InTalk => talk is null ? "in a conversation" : $"in a conversation of kind {talk}",
+        WitnessHold.QueuedTalk => talk is null ? "speaking in a queued talk" : $"speaking in a queued talk of kind {talk}",
+        WitnessHold.InRemark => "a remark of theirs is in flight",
+        _ => "free",
+    };
+
+    // Whether a remark nobody is free for may wait: some witness is only kept by a conversation, which ends soon.
+    public static bool Waits(IReadOnlyList<RemarkPerceiver> perceivers)
+    {
+        ArgumentNullException.ThrowIfNull(perceivers);
+        return perceivers.Any(p => p.Hold is WitnessHold.InTalk or WitnessHold.QueuedTalk);
+    }
+
+    // Whether a waiting remark has waited long enough: real seconds and game ticks since its first try.
+    public static bool WaitOver(double seconds, long ticks) => seconds >= WaitSeconds || ticks >= WaitTicks;
+
+    // The pacing bucket of a kind: harm to a pawn (a death, a downing, a carry-off: a raid's many count as one), a break, news (an
     // incident, a letter, a message), a tale, an interaction.
     public static string Bucket(EventKind kind) => kind switch
     {
-        EventKind.Death or EventKind.Downed => "harm",
+        EventKind.Death or EventKind.Downed or EventKind.CarriedOff => "harm",
         EventKind.MentalState => "break",
         EventKind.Incident or EventKind.Letter or EventKind.Message => "news",
         EventKind.Tale => "tale",
+        EventKind.Thought => "feeling",
         EventKind.Interaction => "words",
         _ => "other",
     };
@@ -88,16 +158,13 @@ public static class RemarkRules
     private static int Distance(RemarkPerceiver p, int x, int z) => ((p.X - x) * (p.X - x)) + ((p.Z - z) * (p.Z - z));
 }
 
-// When remarks may go (RemarkRules' windows): per pawn, per map and bucket, per map, and while a threat is active one a
-// map per CombatIntervalTicks. Game thread only; Reset starts a new session over.
+// When remarks may go (RemarkRules' windows): per map and bucket, per map, and while a threat is active one a map per
+// CombatIntervalTicks. Game thread only; Reset starts a new session over.
 public sealed class RemarkPacer
 {
-    private readonly Dictionary<int, long> pawns = [];
     private readonly Dictionary<(int Map, string Bucket), long> buckets = [];
     private readonly Dictionary<int, long> maps = [];
     private readonly Dictionary<int, long> combat = [];
-
-    public bool PawnReady(int pawn, long tick) => !Within(pawns, pawn, tick, RemarkRules.PawnThrottleTicks);
 
     // Why the map does not take a remark of this bucket now, or null.
     public string? MapHeld(int map, string bucket, long tick)
@@ -110,18 +177,15 @@ public sealed class RemarkPacer
     public bool CombatReady(int map, long tick) => !Within(combat, map, tick, RemarkRules.CombatIntervalTicks);
 
     // A remark was admitted or queued.
-    public void Offered(int map, string bucket, IEnumerable<int> speakers, long tick, bool duringThreat)
+    public void Offered(int map, string bucket, long tick, bool duringThreat)
     {
-        ArgumentNullException.ThrowIfNull(speakers);
         maps[map] = tick;
         buckets[(map, bucket)] = tick;
         if (duringThreat) combat[map] = tick;
-        foreach (var pawn in speakers) pawns[pawn] = tick;
     }
 
     public void Reset()
     {
-        pawns.Clear();
         buckets.Clear();
         maps.Clear();
         combat.Clear();
@@ -129,6 +193,33 @@ public sealed class RemarkPacer
 
     private static bool Within<TKey>(Dictionary<TKey, long> marks, TKey key, long tick, long window)
         where TKey : notnull => marks.TryGetValue(key, out var at) && tick - at < window;
+}
+
+// Who spoke in a remark about whom, and when (a remark's speakers and the pawns its event happened to), so a thought
+// about the same pawn soon after gives no second line (RemarkRules.FeltWindowTicks). Game thread only.
+public sealed class RemarkAbouts
+{
+    private readonly Dictionary<(int Speaker, int About), long> spoke = [];
+
+    public void Spoke(IEnumerable<int> speakers, IEnumerable<int> about, long tick)
+    {
+        ArgumentNullException.ThrowIfNull(speakers);
+        ArgumentNullException.ThrowIfNull(about);
+        var abouts = about.ToList();
+        foreach (var speaker in speakers)
+        {
+            foreach (var other in abouts) spoke[(speaker, other)] = tick;
+        }
+        if (spoke.Count > 1024)
+        {
+            foreach (var key in spoke.Where(s => tick - s.Value >= RemarkRules.FeltWindowTicks).Select(s => s.Key).ToList()) _ = spoke.Remove(key);
+        }
+    }
+
+    public bool Recent(int speaker, int about, long tick) =>
+        spoke.TryGetValue((speaker, about), out var at) && tick >= at && tick - at < RemarkRules.FeltWindowTicks;
+
+    public void Clear() => spoke.Clear();
 }
 
 // The remark each map holds while a threat is active: the strongest event (the newer among equals), let go once the
@@ -169,7 +260,10 @@ public sealed class RemarkHolds<T>
 // and every reason one was not offered.
 public sealed class RemarkCounts
 {
+    public const string NoneFree = "no witness is free to speak";
+
     private readonly Dictionary<string, int> skips = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> unfree = new(StringComparer.Ordinal);
 
     public int Seen { get; private set; }
 
@@ -185,6 +279,9 @@ public sealed class RemarkCounts
 
     public IReadOnlyDictionary<string, int> Skips => skips;
 
+    // Why each witness of a remark nobody was free for was kept (RemarkRules.Word), counted per witness.
+    public IReadOnlyDictionary<string, int> Unfree => unfree;
+
     public void Saw(bool place, bool witnesses)
     {
         Seen++;
@@ -196,6 +293,18 @@ public sealed class RemarkCounts
     {
         ArgumentNullException.ThrowIfNull(reason);
         skips[reason] = skips.TryGetValue(reason, out var count) ? count + 1 : 1;
+    }
+
+    // A remark not offered because no witness was free: one skip, and each witness's reason in the breakdown.
+    public void NoneWasFree(IEnumerable<RemarkPerceiver> perceivers)
+    {
+        ArgumentNullException.ThrowIfNull(perceivers);
+        Skipped(NoneFree);
+        foreach (var p in perceivers.Where(p => !p.Free))
+        {
+            var word = RemarkRules.Word(p.Hold, p.Talk);
+            unfree[word] = unfree.TryGetValue(word, out var count) ? count + 1 : 1;
+        }
     }
 
     public void Offer() => Offered++;
@@ -212,11 +321,17 @@ public sealed class RemarkCounts
     {
         Seen = WithPlace = WithWitnesses = Offered = Spoken = Dropped = 0;
         skips.Clear();
+        unfree.Clear();
     }
 
     public string Render() => string.Create(CultureInfo.InvariantCulture,
         $"{Seen} events seen, {WithPlace} with a place, {WithWitnesses} with witnesses; {Offered} offered, {Spoken} spoken, {Dropped} dropped")
-        + (skips.Count == 0 ? "" : "; " + string.Join(", ", skips.OrderByDescending(s => s.Value).ThenBy(s => s.Key, StringComparer.Ordinal).Select(s => string.Create(CultureInfo.InvariantCulture, $"{s.Key} {s.Value}"))));
+        + (skips.Count == 0 ? "" : "; " + string.Join(", ", Ordered(skips).Select(s => string.Equals(s.Key, NoneFree, StringComparison.Ordinal) && unfree.Count > 0
+            ? string.Create(CultureInfo.InvariantCulture, $"{s.Key} {s.Value} (witnesses: {string.Join(", ", Ordered(unfree).Select(u => string.Create(CultureInfo.InvariantCulture, $"{u.Key} {u.Value}")))})")
+            : string.Create(CultureInfo.InvariantCulture, $"{s.Key} {s.Value}"))));
+
+    private static IEnumerable<KeyValuePair<string, int>> Ordered(Dictionary<string, int> counts) =>
+        counts.OrderByDescending(s => s.Value).ThenBy(s => s.Key, StringComparer.Ordinal);
 }
 
 // The literal parts of a keyed text between its placeholders ("{0} is fully healed." gives " is fully healed."), for

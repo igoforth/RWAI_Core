@@ -11,8 +11,9 @@ namespace AICore.Conversations;
 
 // The kinds of things a speaker brings up: its scored memories, the saga entries, the persona's wants, fears, habit
 // and secret, what stands out about it right now (how it feels, what it wears or carries, what it is doing, something
-// nearby, something it saw that the other did not), and a fact it holds of the listener (pair knowledge). The origin is
-// on the voice card (PawnCard.Voice), not drawn.
+// nearby, something it saw that the other did not), a fact it holds of the listener (pair knowledge), and what cannot
+// wait (UrgentTopics: someone it cares for down and bleeding nearby, a death on the map just now, enemies about). The
+// origin is on the voice card (PawnCard.Voice), not drawn.
 public enum TopicKind
 {
     Memory,
@@ -27,6 +28,7 @@ public enum TopicKind
     Nearby,
     Saw,
     Fact,
+    Urgent,
 }
 
 // The wire and payload words of the kinds.
@@ -45,6 +47,7 @@ public static class TopicWords
         TopicKind.Job => "job",
         TopicKind.Nearby => "nearby",
         TopicKind.Fact => "fact",
+        TopicKind.Urgent => "urgent",
         _ => "saw",
     };
 
@@ -118,6 +121,8 @@ public sealed record TopicPhrases
     public string Gear { get; init; } = "worn or carried";
     public string Job { get; init; } = "busy with";
     public string Nearby { get; init; } = "something nearby";
+    // something that cannot wait, happening around them now (UrgentTopics)
+    public string Urgent { get; init; } = "happening now";
     // a fact the speaker holds of the listener (pair knowledge); {0} is the listener
     public string KnownOf { get; init; } = "known of {0}";
     public string ClauseSeparator { get; init; } = "; ";
@@ -127,8 +132,10 @@ public sealed record TopicPhrases
 // secret when the listener may hear it, and the situational items; the origin is on the voice card. Bases: a memory
 // its decayed score over 10, the profile parts fixed priors chosen so a fresh score of 6 and a saga entry weigh alike,
 // the situation 0.35 (19). A phrase is as open as the persona job judged it, else as its kind (ProfileOpenness). The
-// first want's and fear's told-index keys are "want" and "fear", the later ones "want.1", "fear.2". Each text is held
-// to MaxItemChars as SituationText.Measure counts it.
+// first want's and fear's told-index keys are "want" and "fear", the later ones "want.1", "fear.2". What cannot wait
+// (TopicKind.Urgent) weighs UrgentBase, many times anything else, so with its fit (TopicWeights.UrgentFit) it is
+// usually drawn when present while the told cut still lets it give way once said. Each text is held to MaxItemChars as
+// SituationText.Measure counts it.
 public static class TopicPool
 {
     public const int MaxItemChars = 220;
@@ -139,6 +146,7 @@ public static class TopicPool
     public const double SecretBase = 0.8;
     public const double HabitBase = 0.15;
     public const double SituationBase = 0.35;
+    public const double UrgentBase = 20;
 
     public static IReadOnlyList<TopicItem> Build(IEnumerable<TopicMemory> memories, TopicProfile profile, IEnumerable<TopicSituation> situation, TopicPhrases? phrases = null)
     {
@@ -167,6 +175,12 @@ public static class TopicPool
         if (!string.IsNullOrWhiteSpace(profile.Secret)) items.Add(Item(TopicKind.Secret, "secret", SecretBase, ProfileOpenness.Secret, false, p.Secret, profile.Secret));
         foreach (var s in situation)
         {
+            if (s.Kind == TopicKind.Urgent && !string.IsNullOrWhiteSpace(s.Text))
+            {
+                // a visible fact of the moment: anyone may hear it
+                items.Add(Item(TopicKind.Urgent, s.Key, UrgentBase, MemoryOpenness.Open, false, p.Urgent, s.Text));
+                continue;
+            }
             if (!TopicWords.Situational(s.Kind) || string.IsNullOrWhiteSpace(s.Text)) continue;
             var label = s.Kind switch
             {
@@ -218,6 +232,8 @@ public static class TopicWeights
     public const double ToldFactor = 3;
     public const double AnyoneCut = 0.7;
     public const double RecentDays = 3;
+    // what cannot wait fits every kind of talk that draws, a romance's and a quarrel's too: people stop to speak of it
+    public const double UrgentFit = 3;
 
     // How close a speaker is to an audience: to the least close of it, so nothing reaches anyone present that it would
     // not tell them (a group's card and draw, CONVERSATION.md 24 and 25.3); with no one else, a stranger's 0.
@@ -263,10 +279,11 @@ public static class TopicWeights
     // Insult's initiator only what it has on the listener (their shared events), its own things a fifth; a romance,
     // proposal or breakup what the pair shares and what lasts, never the moment's situational items; a recruit talk's
     // prisoner its past, wants and fears. A fight's aftermath and a break draw nothing (TopicSampler.Counts).
-    // A few gathered talk as a chitchat does.
+    // A few gathered talk as a chitchat does. What cannot wait fits all of them alike (UrgentFit).
     public static double Fit(string def, TopicItem item, bool initiator)
     {
         ArgumentNullException.ThrowIfNull(item);
+        if (item.Kind == TopicKind.Urgent) return UrgentFit;
         var situational = TopicWords.Situational(item.Kind);
         switch (def)
         {
@@ -356,9 +373,11 @@ public static class TopicSampler
     public static int Seed(int? logId, long tick, int pawn) =>
         StableHash.Fnv1a32(string.Create(CultureInfo.InvariantCulture, $"{logId ?? -1}|{tick}|{pawn}"));
 
-    // Whether this chitchat's subject is vanilla's topic in the beat rather than drawn items.
-    public static bool VanillaTopicTurn(int? logId, long tick) =>
-        (StableHash.Fnv1a32(string.Create(CultureInfo.InvariantCulture, $"{logId ?? -1}|{tick}|topic")) & 1) == 0;
+    // Whether this chitchat's subject is vanilla's topic in the beat rather than drawn items. Never while something cannot
+    // wait (urgent): vanilla's light topic (the weather, a hat) would put it out of the draw, and two people beside a
+    // bleeding friend do not chat about lunch.
+    public static bool VanillaTopicTurn(int? logId, long tick, bool urgent = false) =>
+        !urgent && (StableHash.Fnv1a32(string.Create(CultureInfo.InvariantCulture, $"{logId ?? -1}|{tick}|topic")) & 1) == 0;
 
     // How many items each side draws.
     public static (int Initiator, int Recipient) Counts(string def, bool small, int recipientSeed) => def switch
@@ -380,7 +399,7 @@ public static class TopicSampler
         [.. Enumerable.Range(0, Math.Max(0, speakers)).Select(i => small && i > 1 ? 0 : 1)];
 
     // The weighted items, best key first, `count` of them at most, none whose Id is excluded; with deepFirst the first
-    // is the best-keyed item TopicWeights.Deep accepts, when there is one.
+    // is the best-keyed item TopicWeights.Deep accepts, when there is one, unless an urgent item keyed best.
     public static IReadOnlyList<TopicItem> Draw(IEnumerable<(TopicItem Item, double Weight)> weighted, int count, int seed, bool deepFirst = false, IReadOnlySet<string>? exclude = null)
     {
         ArgumentNullException.ThrowIfNull(weighted);
@@ -396,7 +415,8 @@ public static class TopicSampler
         }
         var ordered = keyed.OrderByDescending(k => k.Key).Select(k => k.Item).ToList();
         var chosen = new List<TopicItem>();
-        if (deepFirst && ordered.FirstOrDefault(TopicWeights.Deep) is { } first) chosen.Add(first);
+        // what cannot wait goes before what lasts when it keyed best (a one-item deep talk mid-raid speaks of the raid)
+        if (deepFirst && ordered.FirstOrDefault() is not { Kind: TopicKind.Urgent } && ordered.FirstOrDefault(TopicWeights.Deep) is { } first) chosen.Add(first);
         foreach (var item in ordered)
         {
             if (chosen.Count >= count) break;

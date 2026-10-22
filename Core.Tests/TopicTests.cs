@@ -571,3 +571,120 @@ public class TopicTextTests
         Assert.Null(edited.Openness);
     }
 }
+
+public class UrgentTopicTests
+{
+    private static TopicMemory Memory(long seq, int score) => new(seq, "Raid " + seq, "she held the door", score, MemoryDecay.Ordinary, score, 1, "a day ago", false);
+
+    private static readonly TopicProfile Profile = new(
+        [new TopicSagaEntry(5_000, "Odile pulled Bram out of the burning storeroom.", false)],
+        [new PersonaPhrase("a full kitchen"), new PersonaPhrase("her brother found")],
+        [new PersonaPhrase("fire")],
+        new PersonaPhrase("hums while she works"),
+        null);
+
+    [Fact]
+    public void An_urgent_moment_is_an_open_item_with_its_label_and_a_base_above_all_else()
+    {
+        var pool = TopicPool.Build([Memory(1, 6)], Profile, [new TopicSituation(TopicKind.Urgent, "downed:7", "Watkins lies downed nearby."), new TopicSituation(TopicKind.Gear, "Gun", "a rifle")]);
+        var urgent = Assert.Single(pool, i => i.Kind == TopicKind.Urgent);
+        Assert.Equal(("urgent:downed:7", "happening now", MemoryOpenness.Open, TopicPool.UrgentBase), (urgent.Id, urgent.Label, urgent.Openness, urgent.Base));
+        Assert.All(pool.Where(i => i.Kind != TopicKind.Urgent), i => Assert.True(i.Base < urgent.Base / 10));
+    }
+
+    [Theory]
+    [InlineData("Chitchat")]
+    [InlineData("GroupChat")]
+    [InlineData("DeepTalk")]
+    [InlineData("KindWords")]
+    [InlineData("Insult")]
+    [InlineData("RomanceAttempt")]
+    [InlineData("RecruitAttempt")]
+    public void Every_drawing_kind_of_talk_fits_what_cannot_wait(string def)
+    {
+        var urgent = TopicPool.Build([], TopicProfile.Empty, [new TopicSituation(TopicKind.Urgent, "threat:1", "Enemies are near.")])[0];
+        Assert.Equal(TopicWeights.UrgentFit, TopicWeights.Fit(def, urgent, initiator: true));
+    }
+
+    // A mature pool (24 memories, the profile, the moment's things) still draws the urgent item first most of the time,
+    // for chitchat and for a deep talk, whose first pick otherwise goes to what lasts; once told it gives way more often.
+    [Theory]
+    [InlineData("Chitchat", 1)]
+    [InlineData("DeepTalk", 1)]
+    [InlineData("DeepTalk", 2)]
+    public void The_urgent_item_usually_wins_the_draw_and_the_told_cut_lets_it_give_way(string def, int count)
+    {
+        var memories = Enumerable.Range(1, 24).Select(i => Memory(i, 3 + (i % 6))).ToList();
+        IReadOnlyList<TopicSituation> moment = [new(TopicKind.Urgent, "threat:1", "Enemies are near."), new(TopicKind.Gear, "Gun", "a rifle"), new(TopicKind.Job, "Haul", "hauling wood")];
+        var pool = TopicPool.Build(memories, Profile, moment);
+        var told = new TopicLedger();
+        int Wins(double cut) => Enumerable.Range(0, 400).Count(seed =>
+            TopicSampler.Draw(pool.Select(i => (i, i.Base * TopicWeights.Fit(def, i, true) * (i.Kind == TopicKind.Urgent ? cut : 1))), count, seed, def == "DeepTalk")
+                .Any(i => i.Kind == TopicKind.Urgent));
+        var fresh = Wins(told.Told(1, 2, pool[0], 0));
+        var once = Wins(0.25);
+        Assert.True(fresh >= 300, $"{def}: drawn {fresh} of 400");
+        Assert.True(once < fresh, $"{def}: told {once}, fresh {fresh}");
+    }
+
+    [Fact]
+    public void An_urgent_item_overrides_the_vanilla_topic_turn()
+    {
+        var turns = Enumerable.Range(0, 200).Count(logId => TopicSampler.VanillaTopicTurn(logId, 1_000));
+        Assert.InRange(turns, 60, 140);
+        Assert.Equal(0, Enumerable.Range(0, 200).Count(logId => TopicSampler.VanillaTopicTurn(logId, 1_000, urgent: true)));
+    }
+
+    [Fact]
+    public void Moments_order_the_bleeding_first_then_the_downed_the_newest_deaths_and_a_threat()
+    {
+        UrgentMoment[] moments =
+        [
+            new(UrgentKind.Threat, 1),
+            new(UrgentKind.Died, 9, Ago: 2_000),
+            new(UrgentKind.Died, 8, Ago: UrgentTopics.DeathWindowTicks + 1),
+            new(UrgentKind.Downed, 4),
+            new(UrgentKind.Downed, 5, TicksLeft: 3_000),
+            new(UrgentKind.Died, 9, Ago: 2_000),
+        ];
+
+        Assert.Equal(["downed:5", "downed:4", "died:9"], UrgentTopics.Pick(moments).Select(UrgentTopics.Key));
+        Assert.Equal(["died:9", "threat:1"], UrgentTopics.Pick(moments.Where(m => m.Kind != UrgentKind.Downed)).Select(UrgentTopics.Key));
+    }
+
+    [Theory]
+    [InlineData(0.6, true)]
+    [InlineData(0.65, true)]
+    [InlineData(0.4, false)]
+    public void Only_someone_the_speaker_cares_for_counts_when_downed(double closeness, bool cares)
+    {
+        Assert.Equal(cares, UrgentTopics.Cares(closeness));
+        Assert.True(UrgentTopics.Cares(TopicWeights.Closeness(-30, TopicTie.Partner)));
+        Assert.True(UrgentTopics.Cares(TopicWeights.Closeness(0, TopicTie.Kin)));
+    }
+
+    [Fact]
+    public void Bleeding_is_said_only_when_it_runs_out_within_a_day()
+    {
+        Assert.Equal(2_500, UrgentTopics.Bleeding(2_500));
+        Assert.Null(UrgentTopics.Bleeding(UrgentTopics.BleedingOutTicks));
+        Assert.Null(UrgentTopics.Bleeding(int.MaxValue));
+    }
+
+    [Fact]
+    public void Recent_deaths_are_kept_per_map_inside_the_window()
+    {
+        var deaths = new RecentDeaths();
+        deaths.Died(1, 7, 1_000);
+        deaths.Died(1, 8, 2_000);
+        deaths.Died(2, 9, 2_000);
+
+        Assert.Equal([(8, 2_000L), (7, 1_000L)], deaths.On(1, 3_000));
+        Assert.Equal([(8, 2_000L)], deaths.On(1, 1_000 + UrgentTopics.DeathWindowTicks + 1));
+        // a newer death prunes the ones past the window
+        deaths.Died(1, 10, 50_000);
+        Assert.Equal(1, deaths.Count);
+        deaths.Clear();
+        Assert.Empty(deaths.On(2, 2_000));
+    }
+}

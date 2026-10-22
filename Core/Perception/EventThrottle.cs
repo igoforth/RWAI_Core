@@ -29,6 +29,8 @@ public sealed class EventThrottle(Func<EventKind, long>? window = null)
         EventKind.Message => 600,
         EventKind.Death => 60,
         EventKind.Downed => 2_500,
+        // one carry is one event: a carrier who sets the pawn down and picks it up again on the way out is the same
+        EventKind.CarriedOff => 7_500,
         EventKind.MentalState => 2_500,
         EventKind.Incident => 60,
         EventKind.Tale => 2_500,

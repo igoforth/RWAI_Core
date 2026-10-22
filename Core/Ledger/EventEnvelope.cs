@@ -19,6 +19,7 @@ public enum EventKind
     Interaction = 9,
     Thought = 10,
     Conversation = 11,
+    CarriedOff = 12,
 }
 
 public enum PawnRole
@@ -48,6 +49,7 @@ public readonly record struct EventPawn(int Pawn, PawnRole Role);
 [JsonDerivedType(typeof(Interaction), "interaction")]
 [JsonDerivedType(typeof(Thought), "thought")]
 [JsonDerivedType(typeof(Conversation), "conversation")]
+[JsonDerivedType(typeof(CarriedOff), "carried_off")]
 public abstract record EventPayload
 {
     // Payload layout version written to events.fmt; bump when a case changes shape in a way a reader must know about.
@@ -68,6 +70,7 @@ public abstract record EventPayload
         Interaction => EventKind.Interaction,
         Thought => EventKind.Thought,
         Conversation => EventKind.Conversation,
+        CarriedOff => EventKind.CarriedOff,
         _ => throw new InvalidOperationException($"unmapped payload {GetType().Name}"),
     };
 
@@ -102,6 +105,11 @@ public abstract record EventPayload
     // Recipient is null for a speech to many (they are in the event's pawns) or to no one; Outcome names the rule
     // packs the game appended (SocialFightStarted, RomanceAttemptAccepted, ...).
     public sealed record Interaction(string Def, string Label, PawnRef Initiator, PawnRef? Recipient, IReadOnlyList<string>? Outcome) : EventPayload;
+
+    // A pawn carried off by someone not of the colony (a raider hauling a downed colonist toward the edge, a prisoner's
+    // own people taking it): the moment the carry starts, which people can see; the game's kidnapping tale and letter
+    // come only at the map's edge. Faction is the carrier's, as the game names it.
+    public sealed record CarriedOff(PawnRef Pawn, string PawnKind, PawnRef Carrier, string? Faction) : EventPayload;
 
     // A memory a pawn gained, with its mood effect rounded to whole points.
     public sealed record Thought(PawnRef Pawn, string Def, string Label, int Mood, PawnRef? Other) : EventPayload;

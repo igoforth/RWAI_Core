@@ -34,9 +34,9 @@ public class RemarkRulesTests
     {
         RemarkPerceiver[] perceivers =
         [
-            new(1, Saw: false, Free: true, Closeness: 0.9, X: 10, Z: 10),
-            new(2, Saw: true, Free: true, Closeness: 0.25, X: 30, Z: 30),
-            new(3, Saw: true, Free: true, Closeness: 0.65, X: 40, Z: 40),
+            new(1, Saw: false, Hold: WitnessHold.Free, Closeness: 0.9, X: 10, Z: 10),
+            new(2, Saw: true, Hold: WitnessHold.Free, Closeness: 0.25, X: 30, Z: 30),
+            new(3, Saw: true, Hold: WitnessHold.Free, Closeness: 0.65, X: 40, Z: 40),
         ];
 
         Assert.Equal([3], RemarkRules.Speakers(perceivers, 0, 0));
@@ -47,10 +47,10 @@ public class RemarkRulesTests
     {
         RemarkPerceiver[] perceivers =
         [
-            new(1, true, true, 0.4, 10, 10),
-            new(2, true, true, 0.4, 14, 10),
-            new(3, false, true, 0.4, 11, 11),
-            new(4, true, true, 0.4, 40, 40),
+            new(1, true, WitnessHold.Free, 0.4, 10, 10),
+            new(2, true, WitnessHold.Free, 0.4, 14, 10),
+            new(3, false, WitnessHold.Free, 0.4, 11, 11),
+            new(4, true, WitnessHold.Free, 0.4, 40, 40),
         ];
 
         // 1 is nearest the place; of those within six cells of it, the witness before the hearer
@@ -60,23 +60,92 @@ public class RemarkRulesTests
     [Fact]
     public void Busy_perceivers_are_passed_over_and_none_free_is_no_one()
     {
-        RemarkPerceiver[] busy = [new(1, true, false, 0.9, 0, 0), new(2, false, false, 0.9, 1, 1)];
+        RemarkPerceiver[] busy = [new(1, true, WitnessHold.InTalk, 0.9, 0, 0, "DeepTalk"), new(2, false, WitnessHold.CannotSpeak, 0.9, 1, 1)];
         Assert.Empty(RemarkRules.Speakers(busy, 0, 0));
-        RemarkPerceiver[] one = [new(1, true, false, 0.9, 0, 0), new(2, false, true, 0.1, 50, 50), new(3, true, true, 0.1, 80, 80)];
+        RemarkPerceiver[] one = [new(1, true, WitnessHold.InBreak, 0.9, 0, 0), new(2, false, WitnessHold.Free, 0.1, 50, 50), new(3, true, WitnessHold.Free, 0.1, 80, 80)];
         Assert.Equal([3], RemarkRules.Speakers(one, 0, 0));
     }
 
+    [Theory]
+    [InlineData(-12, true, null, false, true, null)]
+    [InlineData(-10, true, null, false, true, null)]
+    [InlineData(-9, true, null, false, true, "a mild feeling")]
+    [InlineData(-3, true, true, false, true, null)]
+    [InlineData(-20, false, null, false, true, "a thought about no one else")]
+    [InlineData(-20, true, false, false, true, "silenced by its def")]
+    [InlineData(-20, true, null, true, true, "on the deny list")]
+    [InlineData(-20, true, null, false, false, "no place")]
+    public void A_thought_about_another_pawn_gives_its_thinker_a_line(int mood, bool aboutOther, bool? declared, bool denied, bool place, string? reason) =>
+        Assert.Equal(reason, RemarkRules.FeltSkip(mood, aboutOther, declared, denied, place));
+
     [Fact]
-    public void The_pacer_holds_a_pawn_a_bucket_a_map_and_a_combat_window()
+    public void A_thinker_who_just_spoke_of_the_pawn_gives_no_second_line()
+    {
+        var abouts = new RemarkAbouts();
+        abouts.Spoke([1, 2], [9], 1_000);
+
+        Assert.True(abouts.Recent(1, 9, 1_000 + RemarkRules.FeltWindowTicks - 1));
+        Assert.True(abouts.Recent(2, 9, 1_500));
+        Assert.False(abouts.Recent(1, 9, 1_000 + RemarkRules.FeltWindowTicks));
+        Assert.False(abouts.Recent(1, 8, 1_500));
+        Assert.False(abouts.Recent(3, 9, 1_500));
+        abouts.Clear();
+        Assert.False(abouts.Recent(1, 9, 1_001));
+        Assert.Equal("feeling", RemarkRules.Bucket(EventKind.Thought));
+        Assert.Equal("felt", new PerceivedBy(0, Saw: false, Felt: true).Sense);
+    }
+
+    [Fact]
+    public void A_remark_waits_only_when_a_witness_is_kept_by_a_conversation()
+    {
+        Assert.True(RemarkRules.Waits([new(1, true, WitnessHold.InTalk, 0.9, 0, 0, "DeepTalk"), new(2, true, WitnessHold.CannotSpeak, 0, 0, 0)]));
+        Assert.True(RemarkRules.Waits([new(1, true, WitnessHold.QueuedTalk, 0.9, 0, 0, "FightAftermath")]));
+        Assert.False(RemarkRules.Waits([new(1, true, WitnessHold.InRemark, 0.9, 0, 0), new(2, true, WitnessHold.InBreak, 0, 0, 0)]));
+        Assert.False(RemarkRules.WaitOver(RemarkRules.WaitSeconds - 1, RemarkRules.WaitTicks - 1));
+        Assert.True(RemarkRules.WaitOver(RemarkRules.WaitSeconds, 0));
+        Assert.True(RemarkRules.WaitOver(0, RemarkRules.WaitTicks));
+    }
+
+    [Theory]
+    [InlineData(EventKind.Death, 4, true)]
+    [InlineData(EventKind.Downed, 6, false)]
+    [InlineData(EventKind.Incident, RemarkRules.SevereSeverity, true)]
+    [InlineData(EventKind.MentalState, RemarkRules.SevereSeverity - 1, false)]
+    public void A_death_or_a_severe_event_is_not_paced(EventKind kind, int severity, bool severe) =>
+        Assert.Equal(severe, RemarkRules.Severe(kind, severity));
+
+    [Theory]
+    [InlineData(WitnessHold.NotColony, null, "not the colony's")]
+    [InlineData(WitnessHold.CannotSpeak, null, "not able to speak")]
+    [InlineData(WitnessHold.InBreak, null, "in a break")]
+    [InlineData(WitnessHold.InRemark, null, "a remark of theirs is in flight")]
+    [InlineData(WitnessHold.InTalk, "DeepTalk", "in a conversation of kind DeepTalk")]
+    [InlineData(WitnessHold.QueuedTalk, "FightAftermath", "speaking in a queued talk of kind FightAftermath")]
+    public void Each_hold_names_the_check_that_failed(WitnessHold hold, string? talk, string word) =>
+        Assert.Equal(word, RemarkRules.Word(hold, talk));
+
+    [Fact]
+    public void None_free_counts_break_down_by_each_witness_reason()
+    {
+        var counts = new RemarkCounts();
+        counts.NoneWasFree([new(1, true, WitnessHold.InTalk, 0, 0, 0, "DeepTalk"), new(2, true, WitnessHold.InRemark, 0, 0, 0)]);
+        counts.NoneWasFree([new(3, true, WitnessHold.InTalk, 0, 0, 0, "DeepTalk"), new(4, true, WitnessHold.Free, 0, 0, 0)]);
+
+        Assert.Equal(2, counts.Skips[RemarkCounts.NoneFree]);
+        Assert.Equal(2, counts.Unfree["in a conversation of kind DeepTalk"]);
+        Assert.Equal(1, counts.Unfree["a remark of theirs is in flight"]);
+        Assert.False(counts.Unfree.ContainsKey("free"));
+        Assert.EndsWith("no witness is free to speak 2 (witnesses: in a conversation of kind DeepTalk 2, a remark of theirs is in flight 1)", counts.Render(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_pacer_holds_a_bucket_a_map_and_a_combat_window()
     {
         var pacer = new RemarkPacer();
         Assert.Null(pacer.MapHeld(1, "harm", 1_000));
         Assert.True(pacer.CombatReady(1, 1_000));
-        pacer.Offered(1, "harm", [7], 1_000, duringThreat: true);
+        pacer.Offered(1, "harm", 1_000, duringThreat: true);
 
-        Assert.False(pacer.PawnReady(7, 1_000 + RemarkRules.PawnThrottleTicks - 1));
-        Assert.True(pacer.PawnReady(7, 1_000 + RemarkRules.PawnThrottleTicks));
-        Assert.True(pacer.PawnReady(8, 1_001));
         Assert.NotNull(pacer.MapHeld(1, "news", 1_000 + RemarkRules.MapIntervalTicks - 1));
         Assert.Null(pacer.MapHeld(1, "news", 1_000 + RemarkRules.MapIntervalTicks));
         Assert.NotNull(pacer.MapHeld(1, "harm", 1_000 + RemarkRules.MapIntervalTicks));
@@ -86,7 +155,8 @@ public class RemarkRulesTests
         Assert.True(pacer.CombatReady(2, 1_001));
 
         pacer.Reset();
-        Assert.True(pacer.PawnReady(7, 1_001));
+        Assert.Null(pacer.MapHeld(1, "harm", 1_001));
+        Assert.True(pacer.CombatReady(1, 1_001));
     }
 
     [Fact]

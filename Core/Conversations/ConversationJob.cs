@@ -42,10 +42,11 @@ public sealed record ConversationTrigger(
     ConversationEnding? Ending = null,
     IReadOnlyList<PerceivedBy>? Perceived = null);
 
-// How a speaker (an index into the speakers) took in the event it remarks on: saw it happen, or only heard it.
-public sealed record PerceivedBy(int Speaker, bool Saw)
+// How a speaker (an index into the speakers) took in the event it remarks on: saw it happen, only heard it, or felt it
+// (a thought about another pawn it just gained: it learned of it, or only now feels what it means).
+public sealed record PerceivedBy(int Speaker, bool Saw, bool Felt = false)
 {
-    public string Sense => Saw ? "saw" : "heard";
+    public string Sense => Felt ? "felt" : Saw ? "saw" : "heard";
 }
 
 // How long the reply runs (CONVERSATION.md 18): Budget characters in all as SituationText.Measure counts them, in Min

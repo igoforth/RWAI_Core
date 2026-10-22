@@ -154,6 +154,39 @@ public static class Pawn_HealthTracker_MakeDowned_Patch
     public static void Finalizer(bool __state) => Capture.Exit(CaptureScope.Event, __state);
 }
 
+// A pawn picked up by a carrier not of the colony (EventSeverity.CarriedOff): the moment a kidnapping can be seen, since
+// the game's tale and letter come only once the carrier leaves the map. The carry is watched, not the job, so a modded
+// kidnap job counts too. Both overloads: the haul toil's (Thing, int, bool) and the plain one. Pawns are never split, so
+// the carried thing is the item itself.
+[PatchFeature("RWAI_FeatureMemories")]
+[HarmonyPatch]
+public static class Pawn_CarryTracker_TryStartCarry_Patch
+{
+    public static IEnumerable<System.Reflection.MethodBase> TargetMethods() =>
+    [
+        AccessTools.Method(typeof(Pawn_CarryTracker), nameof(Pawn_CarryTracker.TryStartCarry), [typeof(Thing)]),
+        AccessTools.Method(typeof(Pawn_CarryTracker), nameof(Pawn_CarryTracker.TryStartCarry), [typeof(Thing), typeof(int), typeof(bool)]),
+    ];
+
+    public static void Postfix(Pawn_CarryTracker __instance, Thing item)
+    {
+        if (item is not Pawn carried || __instance?.pawn is not { Spawned: true } carrier || !ReferenceEquals(__instance.CarriedThing, carried)) return;
+        Capture.Run("Pawn_CarryTracker.TryStartCarry", () =>
+        {
+            if (!carried.RaceProps.Humanlike || carried.Dead) return;
+            var player = Faction.OfPlayer;
+            var hostile = carrier.HostileTo(player);
+            var severity = EventSeverity.CarriedOff(Capture.Standing(carried), carried.Downed, carrier.Faction == player, hostile, carrier.Faction == carried.Faction);
+            if (severity == 0) return;
+            List<EventPawn> pawns = [new(carried.thingIDNumber, PawnRole.Victim), new(carrier.thingIDNumber, PawnRole.Doer)];
+            Witnesses.Add(pawns, carrier.Map, carrier.Position, EventPlaces.ForCarriedOff(hostile));
+            var payload = new EventPayload.CarriedOff(Capture.Ref(carried), carried.KindLabel, Capture.Ref(carrier), carrier.Faction?.Name);
+            var envelope = new EventEnvelope(Capture.Tick, severity, payload, pawns) { Place = Capture.PlaceOf(carrier.Map, carrier.Position) };
+            _ = AICoreMod.Events!.Record(envelope, carried.ThingID);
+        });
+    }
+}
+
 [PatchFeature("RWAI_FeatureMemories")]
 [HarmonyPatch(typeof(MentalStateHandler), nameof(MentalStateHandler.TryStartMentalState))]
 public static class MentalStateHandler_TryStartMentalState_Patch
@@ -366,7 +399,10 @@ public static class MemoryThoughtHandler_TryGainMemory_Patch
             if (severity == 0) return;
             var other = otherPawn ?? newThought.otherPawn;
             var payload = new EventPayload.Thought(Capture.Ref(pawn), def.defName, newThought.LabelCap, (int)Math.Round(mood), Capture.RefOrNull(other));
-            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, new EventPawn(pawn.thingIDNumber, PawnRole.Subject)), $"{def.defName}:{pawn.ThingID}");
+            // the thinker's cell, live only: a thought is felt, not seen, so it gains no witnesses (a remark mod voices the
+            // thinker alone)
+            var place = pawn.Spawned ? Capture.PlaceOf(pawn.Map, pawn.Position) : null;
+            _ = AICoreMod.Events!.Record(new EventEnvelope(Capture.Tick, severity, payload, new EventPawn(pawn.thingIDNumber, PawnRole.Subject)) { Place = place }, $"{def.defName}:{pawn.ThingID}");
         });
     }
 }

@@ -37,4 +37,7 @@ public static class EventPlaces
         "ThreatBig" or "ThreatSmall" or "PawnDeath" => PerceptionKind.Violence,
         _ => PerceptionKind.Quiet,
     };
+
+    // A pawn carried off: a raider's grab is the noise of violence, anyone else's carry is seen, not heard.
+    public static PerceptionKind ForCarriedOff(bool hostile) => hostile ? PerceptionKind.Violence : PerceptionKind.Quiet;
 }

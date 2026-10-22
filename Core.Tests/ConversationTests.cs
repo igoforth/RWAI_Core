@@ -170,6 +170,77 @@ public class ConversationSchedulerTests
     }
 
     [Fact]
+    public void A_remark_passes_over_a_chitchat_in_flight_and_its_cooldown_but_not_a_talk_that_matters()
+    {
+        var scheduler = new ConversationScheduler(BudgetPolicy.For(ModelProvider.ChatGpt, ModelSize.SMALL));
+        var chat = new ConversationCandidate("c", ConversationTier.C, 1, [1, 2], Intercepted: true, Chitchat: true, OnScreen: true, Yields: true);
+        Assert.True(scheduler.Offer(chat, SchedulerGate.Open, 0, 0).Admitted);
+        var remark = new ConversationCandidate("r", ConversationTier.B, 3, [1], Intercepted: false, OnScreen: true, Ambient: true, Interrupts: true);
+        var other = new ConversationCandidate("o", ConversationTier.B, 3, [2], Intercepted: false, OnScreen: true, Ambient: true);
+
+        // anything else waits for the chitchat; the remark is admitted and names what it cuts short
+        Assert.Equal("speaker busy", scheduler.Offer(other, SchedulerGate.Open, 1, 0).Reason);
+        Assert.Equal(["c"], scheduler.Yielding(remark));
+        Assert.True(scheduler.Offer(remark, SchedulerGate.Open, 1, 0).Admitted);
+        scheduler.Finished("c");
+        scheduler.Finished("r");
+
+        // the chitchat's cooldown holds the others back, not a remark; the remark's own cooldown holds the next remark
+        Assert.Equal("speaker cooldown", scheduler.Offer(other with { Key = "o2" }, SchedulerGate.Open, 30, 0).Reason);
+        Assert.True(scheduler.Offer(remark with { Key = "r2", Speakers = [2] }, SchedulerGate.Open, 30, 0).Admitted);
+        scheduler.Finished("r2");
+        Assert.Equal("speaker cooldown", scheduler.Offer(remark with { Key = "r3", Speakers = [2] }, SchedulerGate.Open, 31, 0).Reason);
+    }
+
+    [Fact]
+    public void A_talk_that_matters_blocks_a_remark_and_a_rolled_fight_makes_a_chitchat_one()
+    {
+        var scheduler = new ConversationScheduler(BudgetPolicy.For(ModelProvider.ChatGpt, ModelSize.SMALL));
+        Assert.True(scheduler.Offer(Talk("deep", speakers: [1, 2]), SchedulerGate.Open, 0, 0).Admitted);
+        var remark = new ConversationCandidate("r", ConversationTier.B, 3, [1], Intercepted: false, OnScreen: true, Ambient: true, Interrupts: true);
+        Assert.Equal(Admission.Decline, scheduler.Offer(remark, SchedulerGate.Open, 0, 0).Admission);
+        Assert.True(scheduler.SpeakingFirmly(1));
+
+        var chat = new ConversationCandidate("c", ConversationTier.C, 1, [3, 4], Intercepted: true, Chitchat: true, OnScreen: true, Yields: true);
+        Assert.True(scheduler.Offer(chat, SchedulerGate.Open, 0, 0).Admitted);
+        Assert.False(scheduler.SpeakingFirmly(3));
+        scheduler.Firm("c", 0);
+        Assert.True(scheduler.SpeakingFirmly(3));
+        Assert.Empty(scheduler.Yielding(remark with { Key = "r2", Speakers = [3] }));
+        Assert.Equal("speaker busy", scheduler.Offer(remark with { Key = "r2", Speakers = [3] }, SchedulerGate.Open, 0, 0).Reason);
+        scheduler.Finished("c");
+        Assert.Equal("speaker cooldown", scheduler.Offer(remark with { Key = "r3", Speakers = [3] }, SchedulerGate.Open, 10, 0).Reason);
+    }
+
+    [Fact]
+    public void A_remark_takes_the_lane_slot_of_the_talk_it_cuts_short()
+    {
+        // the local provider runs one conversation at a time
+        var scheduler = Local();
+        var chat = new ConversationCandidate("c", ConversationTier.C, 1, [1, 2], Intercepted: true, Chitchat: true, OnScreen: true, Yields: true);
+        Assert.True(scheduler.Offer(chat, SchedulerGate.Open, 0, 0).Admitted);
+        var remark = new ConversationCandidate("r", ConversationTier.B, 3, [1], Intercepted: false, OnScreen: true, Ambient: true, Interrupts: true);
+        Assert.True(scheduler.Offer(remark, SchedulerGate.Open, 0, 0).Admitted);
+        // a remark by someone else waits for the lane
+        var verdict = scheduler.Offer(remark with { Key = "r2", Speakers = [5], Forced = true }, SchedulerGate.Open, 0, 0);
+        Assert.Equal((Admission.Queue, "lane"), (verdict.Admission, verdict.Reason));
+        Assert.True(scheduler.Unqueue("r2"));
+        Assert.False(scheduler.Unqueue("r2"));
+    }
+
+    [Fact]
+    public void Chitchat_and_group_talk_yield_and_nothing_else_does()
+    {
+        Assert.True(ConversationCatalog.ChitchatSpec.Yields);
+        Assert.True(ConversationCatalog.GroupChat.Yields);
+        TriggerSpec[] firm = [ConversationCatalog.DeepTalk, ConversationCatalog.KindWords, ConversationCatalog.Slight, ConversationCatalog.Insult,
+            .. ConversationCatalog.Consequential, ConversationCatalog.FightAftermath, ConversationCatalog.FightAftermathAlone, ConversationCatalog.MentalBreak,
+            ConversationCatalog.RecruitAttempt, ConversationCatalog.EventRemark, ConversationCatalog.EventRemarkPair,
+        ];
+        Assert.All(firm, spec => Assert.False(spec.Yields, spec.Def));
+    }
+
+    [Fact]
     public void A_situation_that_follows_an_event_is_not_held_back_by_the_talk_that_led_to_it()
     {
         var scheduler = new ConversationScheduler(BudgetPolicy.For(ModelProvider.ChatGpt, ModelSize.SMALL));

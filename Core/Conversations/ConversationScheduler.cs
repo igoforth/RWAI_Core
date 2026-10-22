@@ -10,7 +10,9 @@ namespace AICore.Conversations;
 // FollowsEvent marks a situation that voices what the game just did (a fight's end, a break, a recruit attempt): the
 // per-pawn cooldown, which paces the talk that led there, does not hold it back; the bucket, the daily cap and the
 // pair throttle still do. Ambient marks talk nothing in the game waits for (a few gathered, CONVERSATION.md 24): like
-// chitchat it needs a speaker on screen or selected and the bucket over half full, but it may queue.
+// chitchat it needs a speaker on screen or selected and the bucket over half full, but it may queue. Yields marks talk an
+// interrupting one (a remark, Interrupts) may cut short (TriggerSpec.Yields): neither it in flight nor the cooldown it
+// left holds the interrupting one back, and it does not take a lane slot from it; the caller cancels it on admission.
 public sealed record ConversationCandidate(
     string Key,
     ConversationTier Tier,
@@ -26,7 +28,9 @@ public sealed record ConversationCandidate(
     int Cost = 1,
     bool Forced = false,
     bool FollowsEvent = false,
-    bool Ambient = false)
+    bool Ambient = false,
+    bool Yields = false,
+    bool Interrupts = false)
 {
     // Severity, plus 2 with the selected pawn, plus 1 on screen, plus 1 for a pair with history.
     public int Priority => Severity + (Selected ? 2 : 0) + (OnScreen ? 1 : 0) + (History ? 1 : 0);
@@ -79,7 +83,8 @@ public sealed record SchedulerSnapshot(
 // Offer runs the rules in order:
 //  1. decline when the gate is closed (not Online, the limit not ok, recording or the feature off);
 //  2. decline when a speaker is in a conversation in flight, inside its real-time cooldown (unless the trigger follows
-//     an event), past its daily cap, or the pair is inside its throttle window;
+//     an event), past its daily cap, or the pair is inside its throttle window; an interrupting trigger passes over a
+//     talk that yields and the cooldown such a talk left;
 //  3. admit when the bucket and the lane allow;
 //  4. otherwise an intercepted trigger is declined (vanilla runs now) and any other queued.
 // Chitchat is admitted only with a participant on screen or selected and the bucket over half full, and never queued;
@@ -110,6 +115,8 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
     private sealed class PawnRecord
     {
         public double CooldownUntil { get; set; } = double.NegativeInfinity;
+        // the cooldown left by talk that does not yield, which holds back an interrupting trigger too
+        public double FirmCooldownUntil { get; set; } = double.NegativeInfinity;
         public List<long> Voiced { get; } = [];
     }
 
@@ -125,6 +132,32 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
     public bool IsQueued(string key) => queue.Exists(q => string.Equals(q.Candidate.Key, key, StringComparison.Ordinal));
 
     public bool Speaking(int pawn) => inFlight.Values.Any(c => c.Speakers.Contains(pawn));
+
+    // Whether the pawn speaks in a conversation in flight that does not yield to an interrupting one.
+    public bool SpeakingFirmly(int pawn) => inFlight.Values.Any(c => !c.Yields && c.Speakers.Contains(pawn));
+
+    // The talks in flight that yield and share a speaker with the candidate: what it cuts short when it interrupts.
+    public IReadOnlyList<string> Yielding(ConversationCandidate candidate)
+    {
+        ArgumentNullException.ThrowIfNull(candidate);
+        return [.. inFlight.Values.Where(c => c.Yields && !string.Equals(c.Key, candidate.Key, StringComparison.Ordinal) && c.Speakers.Any(candidate.Speakers.Contains)).Select(c => c.Key)];
+    }
+
+    // A talk in flight no longer yields (its social fight was rolled): it and the cooldown it left now hold an
+    // interrupting trigger back like any other.
+    public void Firm(string key, double now)
+    {
+        if (!inFlight.TryGetValue(key, out var candidate) || !candidate.Yields) return;
+        inFlight[key] = candidate with { Yields = false };
+        var cooldown = Cooldown(candidate.Tier);
+        foreach (var pawn in candidate.Speakers)
+        {
+            if (cooldown > 0 && pawns.TryGetValue(pawn, out var record)) record.FirmCooldownUntil = Math.Max(record.FirmCooldownUntil, now + cooldown);
+        }
+    }
+
+    // Takes a candidate out of the queue (cut short before it began); true when it was there.
+    public bool Unqueue(string key) => queue.RemoveAll(q => string.Equals(q.Candidate.Key, key, StringComparison.Ordinal)) > 0;
 
     // Whether the pair (or group) key is inside its throttle window at tick.
     public bool PairHeld(string pairKey, long tick) => pairs.TryGetValue(pairKey, out var until) && tick < until;
@@ -188,6 +221,7 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
         {
             if (!pawns.TryGetValue(pawn, out var record)) continue;
             record.CooldownUntil = double.NegativeInfinity;
+            record.FirmCooldownUntil = double.NegativeInfinity;
             var at = record.Voiced.LastIndexOf(tick);
             if (at >= 0) record.Voiced.RemoveAt(at);
         }
@@ -221,11 +255,11 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
         if (!gate.LimitOk) return Decline("provider limit");
         if (!gate.Recording) return Decline("recording off");
         if (!gate.Enabled) return Decline("feature off");
-        if (candidate.Speakers.Any(Speaking)) return Decline("speaker busy");
+        if (candidate.Speakers.Any(candidate.Interrupts ? SpeakingFirmly : Speaking)) return Decline("speaker busy");
         if (!candidate.Forced)
         {
             if (Budget.Policy.TiersAbOnly && candidate.Tier == ConversationTier.C) return Decline("tier C off on this provider");
-            if (!candidate.FollowsEvent && candidate.Speakers.Any(p => InCooldown(p, candidate.Tier, now))) return Decline("speaker cooldown");
+            if (!candidate.FollowsEvent && candidate.Speakers.Any(p => InCooldown(p, candidate.Tier, now, candidate.Interrupts))) return Decline("speaker cooldown");
             if (candidate.Speakers.Any(p => PastDailyCap(p, candidate.Tier, tick))) return Decline("daily cap");
             if (candidate.PairKey is { } pair && pairs.TryGetValue(pair, out var until) && tick < until) return Decline("pair throttle");
             if (candidate.Chitchat && !(candidate.OnScreen || candidate.Selected)) return Decline("chitchat off screen");
@@ -233,7 +267,7 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
             if (candidate.Ambient && !(candidate.OnScreen || candidate.Selected)) return Decline("ambient off screen");
             if (candidate.Ambient && !Budget.AboveHalf(now)) return Decline("ambient budget");
         }
-        var lane = LaneOpen(gate);
+        var lane = LaneOpen(gate, candidate.Interrupts ? Yielding(candidate).Count : 0);
         if (lane && (candidate.Forced || Budget.CanSpend(candidate.Cost, candidate.Tier))) return new SchedulerVerdict(Admission.Admit, "admitted");
         var reason = lane ? "budget" : "lane";
         if (candidate.Intercepted || candidate.Chitchat) return Decline(reason);
@@ -243,15 +277,23 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
     // At most the provider's concurrency of conversations at once; with one slot, a conversation goes only when the
     // client's queue is empty and nothing but conversations is in flight, so a queued consolidation or art job always
     // goes first and a held interaction never waits behind one into its fallback.
-    private bool LaneOpen(SchedulerGate gate)
+    // Talks the candidate cuts short (yielding) leave their slots to it.
+    private bool LaneOpen(SchedulerGate gate, int yielding)
     {
         var width = Math.Max(1, Budget.Policy.Concurrency);
-        if (inFlight.Count >= width) return false;
+        if (inFlight.Count - yielding >= width) return false;
         return width > 1 || (gate.ClientQueued == 0 && gate.OtherInFlight == 0);
     }
 
-    private bool InCooldown(int pawn, ConversationTier tier, double now) =>
-        tier != ConversationTier.A && pawns.TryGetValue(pawn, out var record) && now < record.CooldownUntil;
+    private bool InCooldown(int pawn, ConversationTier tier, double now, bool firmOnly) =>
+        tier != ConversationTier.A && pawns.TryGetValue(pawn, out var record) && now < (firmOnly ? record.FirmCooldownUntil : record.CooldownUntil);
+
+    private static double Cooldown(ConversationTier tier) => tier switch
+    {
+        ConversationTier.C => TierCCooldownSeconds,
+        ConversationTier.B => TierBCooldownSeconds,
+        _ => 0,
+    };
 
     private bool PastDailyCap(int pawn, ConversationTier tier, long tick) =>
         tier != ConversationTier.A && pawns.TryGetValue(pawn, out var record) && record.Voiced.Count(t => tick - t < TicksPerDay && t <= tick) >= DailyCap;
@@ -262,12 +304,7 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
         admitted++;
         if (!candidate.Forced) Budget.Spend(candidate.Cost);
         if (candidate.PairKey is { } pair && candidate.PairThrottleTicks > 0) pairs[pair] = tick + candidate.PairThrottleTicks;
-        var cooldown = candidate.Tier switch
-        {
-            ConversationTier.C => TierCCooldownSeconds,
-            ConversationTier.B => TierBCooldownSeconds,
-            _ => 0,
-        };
+        var cooldown = Cooldown(candidate.Tier);
         foreach (var pawn in candidate.Speakers)
         {
             if (!pawns.TryGetValue(pawn, out var record))
@@ -276,6 +313,7 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
                 pawns[pawn] = record;
             }
             if (cooldown > 0) record.CooldownUntil = Math.Max(record.CooldownUntil, now + cooldown);
+            if (cooldown > 0 && !candidate.Yields) record.FirmCooldownUntil = Math.Max(record.FirmCooldownUntil, now + cooldown);
             if (candidate.Tier == ConversationTier.A) continue;
             record.Voiced.Add(tick);
             _ = record.Voiced.RemoveAll(t => tick - t >= TicksPerDay);

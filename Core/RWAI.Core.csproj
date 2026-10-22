@@ -90,6 +90,7 @@
         <Compile Include="Conversations\SituationRules.cs" />
         <Compile Include="Conversations\SituationText.cs" />
         <Compile Include="Conversations\Topics.cs" />
+        <Compile Include="Conversations\UrgentTopics.cs" />
         <Compile Include="Conversations\Acquaintance.cs" />
         <Compile Include="DataMigrations.cs" />
         <Compile Include="PatchReport.cs" />

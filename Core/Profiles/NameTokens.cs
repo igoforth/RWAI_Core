@@ -451,6 +451,7 @@ public static class PayloadPeople
     {
         EventPayload.Death d => Present(d.Pawn, d.Killer),
         EventPayload.Downed d => Present(d.Pawn, d.Attacker),
+        EventPayload.CarriedOff c => Present(c.Pawn, c.Carrier),
         EventPayload.MentalState m => Present(m.Pawn, m.Other),
         EventPayload.Tale t => t.Pawns ?? [],
         EventPayload.Interaction i => Present(i.Initiator, i.Recipient),

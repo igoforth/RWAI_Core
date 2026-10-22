@@ -16,6 +16,7 @@ public class EventPayloadTests
         { new EventPayload.Tale("KilledColonist", "killed colonist", [new PawnRef(30, "Raider"), new PawnRef(7, "Ana")], ["KILLER", "VICTIM"]), EventKind.Tale, "tale" },
         { new EventPayload.Interaction("Insult", "insult", new PawnRef(7, "Ana"), new PawnRef(8, "Bo"), ["SocialFightStarted"]), EventKind.Interaction, "interaction" },
         { new EventPayload.Thought(new PawnRef(7, "Ana"), "ColonistDied", "Colonist died", -12, new PawnRef(9, "Cy")), EventKind.Thought, "thought" },
+        { new EventPayload.CarriedOff(new PawnRef(7, "Ana"), "colonist", new PawnRef(30, "Raider"), "Bloody Pirates"), EventKind.CarriedOff, "carried_off" },
     };
 
     [Theory]
@@ -50,14 +51,39 @@ public class EventPayloadTests
     public void Kind_numbers_are_stable()
     {
         Assert.Equal(
-            [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-            new[] { EventKind.Note, EventKind.ArtDescribed, EventKind.Letter, EventKind.Message, EventKind.Death, EventKind.Downed, EventKind.MentalState, EventKind.Incident, EventKind.Tale, EventKind.Interaction, EventKind.Thought }.Select(k => (int)k));
+            [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            new[] { EventKind.Note, EventKind.ArtDescribed, EventKind.Letter, EventKind.Message, EventKind.Death, EventKind.Downed, EventKind.MentalState, EventKind.Incident, EventKind.Tale, EventKind.Interaction, EventKind.Thought, EventKind.Conversation, EventKind.CarriedOff }.Select(k => (int)k));
         Assert.Equal(4, (int)PawnRole.Heard);
     }
 }
 
 public class EventSeverityTests
 {
+    [Theory]
+    [InlineData(PawnStanding.Colonist, true, false, true, false, 7)]
+    [InlineData(PawnStanding.Colonist, false, false, true, false, 7)]
+    [InlineData(PawnStanding.Ward, false, false, true, true, 5)]
+    [InlineData(PawnStanding.Stranger, true, false, true, false, 5)]
+    [InlineData(PawnStanding.Stranger, false, false, true, false, 0)]
+    [InlineData(PawnStanding.Colonist, true, true, false, false, 0)]
+    [InlineData(PawnStanding.Stranger, true, false, false, true, 0)]
+    [InlineData(PawnStanding.HostileHumanlike, true, false, true, true, 0)]
+    public void A_carry_off_is_a_colonist_ward_or_downed_ally_taken_by_someone_else(PawnStanding carried, bool downed, bool carrierOfColony, bool hostile, bool sameFaction, int severity)
+    {
+        Assert.Equal(severity, EventSeverity.CarriedOff(carried, downed, carrierOfColony, hostile, sameFaction));
+        if (severity > 0) Assert.True(severity >= AICore.Conversations.RemarkRules.SeverityFloor);
+    }
+
+    [Fact]
+    public void One_carry_off_per_victim_inside_its_window()
+    {
+        var throttle = new EventThrottle();
+        Assert.True(throttle.Admit(EventKind.CarriedOff, "Human7", 100));
+        Assert.False(throttle.Admit(EventKind.CarriedOff, "Human7", 100 + EventThrottle.DefaultWindow(EventKind.CarriedOff) - 1));
+        Assert.True(throttle.Admit(EventKind.CarriedOff, "Human8", 101));
+        Assert.Equal("harm", AICore.Conversations.RemarkRules.Bucket(EventKind.CarriedOff));
+    }
+
     [Theory]
     [InlineData("ThreatBig", LetterUrgency.MajorThreat, 8)]
     [InlineData("Death", LetterUrgency.AnyLetter, 8)]

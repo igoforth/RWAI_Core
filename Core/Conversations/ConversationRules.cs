@@ -198,8 +198,13 @@ public sealed record TriggerSpec(
     public bool Ambient { get; init; }
 
     // A reaction to an event the speakers saw or heard (CONVERSATION.md 26): one speaker, or a short exchange of two;
-    // no sides, no topics, a public card.
+    // no sides, no topics, a public card. A remark cuts short a talk that yields (Yields).
     public bool Remark { get; init; }
+
+    // Low-value talk a remark may cut short (chitchat, a few gathered): it does not keep its speakers from remarking on
+    // what just happened, nor does the cooldown it leaves. A queued or written one is cancelled (a held chitchat then runs
+    // vanilla's parts), one playing stops; a rolled social fight makes the talk one that matters.
+    public bool Yields { get; init; }
 
     // The sides the reply fills for a conversation of this many speakers: none alone, a dyad's two, or a group's.
     public IReadOnlyList<SideOptions> Sides(int speakers)
@@ -256,7 +261,8 @@ public static class ConversationCatalog
 
     public static TriggerSpec ChitchatSpec { get; } = new("Chitchat", ConversationTier.C, 1, 6_000, 300, Cool,
         [SmallTalk, new(ConversationThought.Slighted, -3, -1)],
-        [SmallTalk]);
+        [SmallTalk])
+    { Yields = true };
 
     public static TriggerSpec DeepTalk { get; } = new("DeepTalk", ConversationTier.B, 3, 6_000, 420, Calm,
         [new(ConversationThought.DeepTalk, 3, 15), SmallTalk],
@@ -309,7 +315,7 @@ public static class ConversationCatalog
     public static TriggerSpec GroupChat { get; } = new("GroupChat", ConversationTier.B, 2, GroupRules.GroupThrottleTicks, GroupRules.Budget(GroupRules.MinSpeakers), Calm,
         [SmallTalk, new(ConversationThought.Slighted, -3, -1)],
         [SmallTalk])
-    { Trigger = "group_chat", Group = true, Ambient = true };
+    { Trigger = "group_chat", Group = true, Ambient = true, Yields = true };
 
     // An event the colony perceived (CONVERSATION.md 26): the one who saw or heard it says something, alone or with a
     // second witness beside it. It accompanies what happened and leaves no thought; its pacing is RemarkPacer's.
