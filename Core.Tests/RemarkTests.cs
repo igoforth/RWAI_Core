@@ -115,6 +115,19 @@ public class RemarkRulesTests
         Assert.Equal(severe, RemarkRules.Severe(kind, severity));
 
     [Theory]
+    // outside a threat: the map's windows hold back all but a severe event
+    [InlineData(false, false, false, "a harm remark on the map just now", true, RemarkPacing.Throttled)]
+    [InlineData(false, true, false, "a harm remark on the map just now", true, RemarkPacing.Go)]
+    [InlineData(false, false, false, null, false, RemarkPacing.Go)]
+    // during a threat: only the combat interval, and what it holds back is a hold candidate, severe or not
+    [InlineData(true, false, false, "a harm remark on the map just now", true, RemarkPacing.Go)]
+    [InlineData(true, false, false, "another remark on the map just now", false, RemarkPacing.Hold)]
+    [InlineData(true, true, false, null, false, RemarkPacing.Hold)]
+    [InlineData(true, false, true, "another remark on the map just now", false, RemarkPacing.Go)]
+    public void During_a_threat_only_the_combat_interval_paces_and_the_rest_is_held(bool threat, bool severe, bool forced, string? mapHeld, bool combatReady, RemarkPacing pacing) =>
+        Assert.Equal(pacing, RemarkRules.Pacing(threat, severe, forced, mapHeld, combatReady));
+
+    [Theory]
     [InlineData(WitnessHold.NotColony, null, "not the colony's")]
     [InlineData(WitnessHold.CannotSpeak, null, "not able to speak")]
     [InlineData(WitnessHold.InBreak, null, "in a break")]
@@ -347,5 +360,50 @@ public class EventFeedPlaceTests : LedgerTest
         var payload = new EventPayload.Death(new PawnRef(1, "Ana"), "colonist", null, null);
         Assert.False(new EventEnvelope(1, 9, payload, new EventPawn(1, PawnRole.Victim), new EventPawn(2, PawnRole.Doer)).Perceived);
         Assert.True(new EventEnvelope(1, 9, payload, new EventPawn(1, PawnRole.Victim), new EventPawn(3, PawnRole.Heard)).Perceived);
+    }
+}
+
+public class RemarkAboutTests
+{
+    [Theory]
+    [InlineData(false, true, false, false, false, false, false, PawnSide.Colonist)]
+    [InlineData(true, true, false, false, false, false, false, PawnSide.ColonyAnimal)]
+    [InlineData(false, false, true, false, false, true, true, PawnSide.Prisoner)]
+    [InlineData(false, true, false, true, false, false, false, PawnSide.Slave)]
+    [InlineData(false, false, false, false, true, false, true, PawnSide.Guest)]
+    [InlineData(false, false, false, false, false, true, true, PawnSide.Enemy)]
+    [InlineData(true, false, false, false, false, true, false, PawnSide.HostileAnimal)]
+    [InlineData(false, false, false, false, false, false, true, PawnSide.Visitor)]
+    [InlineData(false, false, false, false, false, false, false, PawnSide.Stranger)]
+    [InlineData(true, false, false, false, false, false, false, PawnSide.WildAnimal)]
+    public void A_pawn_s_side_comes_from_what_the_game_says_of_it(bool animal, bool colonys, bool prisoner, bool slave, bool guest, bool hostile, bool faction, PawnSide side) =>
+        Assert.Equal(side, SideWords.Of(animal, colonys, prisoner, slave, guest, hostile, faction));
+
+    [Fact]
+    public void Every_side_has_a_frame_and_an_enemy_names_its_faction()
+    {
+        Assert.All(Enum.GetValues<PawnSide>(), side => Assert.StartsWith("RWAI_ConvSide", SideWords.Frame(side, faction: true).Key, StringComparison.Ordinal));
+        Assert.Contains("{0}", SideWords.Frame(PawnSide.Enemy, faction: true).English, StringComparison.Ordinal);
+        Assert.DoesNotContain("{0}", SideWords.Frame(PawnSide.Enemy, faction: false).English, StringComparison.Ordinal);
+        Assert.Contains("{1}", SideWords.Frame(PawnSide.ColonyAnimal, faction: false).English, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Deeds_are_what_the_doer_did_to_the_speakers_or_the_colony_lately()
+    {
+        var deeds = new RecentDeeds();
+        deeds.Add(new Deed(EventKind.Downed, 9, 1, "Lester", true, 1_000));
+        deeds.Add(new Deed(EventKind.Downed, 9, 2, "Watkins", true, 1_500));
+        deeds.Add(new Deed(EventKind.CarriedOff, 9, 1, "Lester", true, 2_000));
+        deeds.Add(new Deed(EventKind.Downed, 9, 50, "a raider", false, 2_100));
+        deeds.Add(new Deed(EventKind.Downed, 8, 1, "Lester", true, 2_200));
+        deeds.Add(new Deed(EventKind.Downed, 9, 9, "self", true, 2_300));
+
+        Assert.Equal(["Lester", "Watkins", "Lester"], deeds.By(9, [3], 2_500).Select(d => d.VictimName));
+        Assert.Equal(EventKind.CarriedOff, deeds.By(9, [3], 2_500)[0].Kind);
+        // one who is not the colony's counts when it is a speaker
+        Assert.Contains(deeds.By(9, [50], 2_500), d => d.Victim == 50);
+        Assert.Empty(deeds.By(9, [3], 2_000 + RecentDeeds.DeedWindowTicks + 1));
+        Assert.True(deeds.By(9, [50], 2_500).Count <= RecentDeeds.MaxDeeds);
     }
 }

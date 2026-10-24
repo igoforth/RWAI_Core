@@ -277,13 +277,14 @@ public static class EventSeverity
 
     // A pawn carried off (EventPayload.CarriedOff): only by a carrier not of the colony that is hostile to it or of
     // another faction than the carried pawn (a rescue by the colony or by the pawn's own friendly people is not one), and
-    // only a colonist (7), a ward (5: a prisoner, slave or guest) or a downed ally (5); anything else is 0.
+    // only a colonist (8: as grave as a death for the remarks' pacing, RemarkRules.SevereSeverity), a ward (5: a
+    // prisoner, slave or guest) or a downed ally (5); anything else is 0.
     public static int CarriedOff(PawnStanding carried, bool downed, bool carrierOfColony, bool carrierHostile, bool sameFaction)
     {
         if (carrierOfColony || (!carrierHostile && sameFaction)) return 0;
         return carried switch
         {
-            PawnStanding.Colonist => 7,
+            PawnStanding.Colonist => 8,
             PawnStanding.Ward => 5,
             PawnStanding.Stranger when downed => 5,
             _ => 0,

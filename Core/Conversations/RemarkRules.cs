@@ -20,6 +20,15 @@ public enum WitnessHold
     QueuedTalk,
 }
 
+// What the pacing does with an event's remark (RemarkRules.Pacing): offer it now, drop it as throttled, or hold it
+// through the threat.
+public enum RemarkPacing
+{
+    Go,
+    Throttled,
+    Hold,
+}
+
 // One pawn who perceived an event, as the remark's speaker pick reads it: whether it saw (else only heard) it, what
 // keeps it from saying something now (Hold; Talk is the def of the conversation it is in), how close it is to the ones
 // the event happened to (TopicWeights.Closeness, the closest of them) and where it stands.
@@ -93,6 +102,17 @@ public static class RemarkRules
 
     // A death, or an event at SevereSeverity or more: not held back by the map's pacing.
     public static bool Severe(EventKind kind, int severity) => kind == EventKind.Death || severity >= SevereSeverity;
+
+    // How an event's remark is paced: outside a threat the map's interval and bucket windows (MapHeld) hold it back
+    // unless it is severe; while a threat is active on the map those windows do not apply, the only pacing is the combat
+    // interval (combatReady), and what that holds back becomes the map's hold candidate (RemarkHolds: the strongest kept,
+    // let go when the threat ends). A forced remark is never paced.
+    public static RemarkPacing Pacing(bool threat, bool severe, bool forced, string? mapHeld, bool combatReady)
+    {
+        if (forced) return RemarkPacing.Go;
+        if (threat) return combatReady ? RemarkPacing.Go : RemarkPacing.Hold;
+        return severe || mapHeld is null ? RemarkPacing.Go : RemarkPacing.Throttled;
+    }
 
     // The feed's words for what keeps a witness from speaking.
     public static string Word(WitnessHold hold, string? talk = null) => hold switch
@@ -394,4 +414,94 @@ public static class RemarkText
         var cut = first.LastIndexOf(' ', MaxChars);
         return (cut > MaxChars / 2 ? first[..cut] : first[..MaxChars]).TrimEnd() + "...";
     }
+}
+
+// Who a pawn is to the colony, as a remark's prompt states it of the one its event is about and of the one who did it
+// (CONVERSATION.md 26.11): the model reads a raider's death as an enemy's, and the colony's dog as the colony's.
+public enum PawnSide
+{
+    Colonist,
+    ColonyAnimal,
+    Prisoner,
+    Slave,
+    Guest,
+    Enemy,
+    HostileAnimal,
+    Visitor,
+    Stranger,
+    WildAnimal,
+}
+
+// The keyed frame for a side, its English default and whether it names the faction ({0}) or the pawn's kind ({1}). A
+// side with a faction the game names reads "an enemy of the colony, of the Filth Slickers"; without one, the plain frame.
+public static class SideWords
+{
+    public static (string Key, string English) Frame(PawnSide side, bool faction) => side switch
+    {
+        PawnSide.Colonist => ("RWAI_ConvSideColonist", "one of the colony"),
+        PawnSide.ColonyAnimal => ("RWAI_ConvSideColonyAnimal", "the colony's {1}"),
+        PawnSide.Prisoner => ("RWAI_ConvSidePrisoner", "a prisoner of the colony"),
+        PawnSide.Slave => ("RWAI_ConvSideSlave", "a slave of the colony"),
+        PawnSide.Guest => ("RWAI_ConvSideGuest", "a guest of the colony"),
+        PawnSide.Enemy when faction => ("RWAI_ConvSideEnemyOf", "an enemy of the colony, of {0}"),
+        PawnSide.Enemy => ("RWAI_ConvSideEnemy", "an enemy of the colony"),
+        PawnSide.HostileAnimal => ("RWAI_ConvSideHostileAnimal", "{1}, hostile to the colony"),
+        PawnSide.Visitor when faction => ("RWAI_ConvSideVisitorOf", "a visitor, of {0}"),
+        PawnSide.Visitor => ("RWAI_ConvSideVisitor", "a visitor"),
+        PawnSide.Stranger => ("RWAI_ConvSideStranger", "a stranger to the colony"),
+        _ => ("RWAI_ConvSideWildAnimal", "{1}, a wild animal"),
+    };
+
+    // The side of a pawn from what the game says of it: animal or not, the colony's (and as what), hostile to it, of a
+    // faction. A humanlike of a faction that is not hostile is a visitor; one of none a stranger.
+    public static PawnSide Of(bool animal, bool colonys, bool prisoner, bool slave, bool guest, bool hostile, bool faction)
+    {
+        if (prisoner) return PawnSide.Prisoner;
+        if (slave) return PawnSide.Slave;
+        if (guest) return PawnSide.Guest;
+        if (colonys) return animal ? PawnSide.ColonyAnimal : PawnSide.Colonist;
+        if (hostile) return animal ? PawnSide.HostileAnimal : PawnSide.Enemy;
+        if (animal) return PawnSide.WildAnimal;
+        return faction ? PawnSide.Visitor : PawnSide.Stranger;
+    }
+}
+
+// One harm the feed wrote: who did it (Doer), to whom (Victim, its name as recorded, whether it is the colony's), what
+// (a death, a downing, a carry-off) and when.
+public sealed record Deed(EventKind Kind, int Doer, int Victim, string VictimName, bool VictimColonys, long Tick);
+
+// What pawns did to the colony's people lately (CONVERSATION.md 26.11), from the feed's deaths, downings and carry-offs
+// with a doer: a remark about a pawn states what it did to the speakers or the colony's own within DeedWindowTicks,
+// newest first, MaxDeeds at most. Live only, never saved; game thread only.
+public sealed class RecentDeeds
+{
+    // three in-game hours: the fight a remark falls in, not the season
+    public const long DeedWindowTicks = 7_500;
+    public const int MaxDeeds = 3;
+    private readonly List<Deed> deeds = [];
+
+    public int Count => deeds.Count;
+
+    public void Add(Deed deed)
+    {
+        ArgumentNullException.ThrowIfNull(deed);
+        if (deed.Doer == deed.Victim) return;
+        _ = deeds.RemoveAll(d => deed.Tick - d.Tick > DeedWindowTicks || (d.Kind == deed.Kind && d.Doer == deed.Doer && d.Victim == deed.Victim));
+        deeds.Add(deed);
+    }
+
+    // What `doer` did inside the window to one of `speakers` or to one of the colony's.
+    public IReadOnlyList<Deed> By(int doer, IReadOnlyCollection<int> speakers, long tick)
+    {
+        ArgumentNullException.ThrowIfNull(speakers);
+        return
+        [
+            .. deeds
+                .Where(d => d.Doer == doer && (d.VictimColonys || speakers.Contains(d.Victim)) && d.Tick <= tick && tick - d.Tick <= DeedWindowTicks)
+                .OrderByDescending(d => d.Tick)
+                .Take(MaxDeeds),
+        ];
+    }
+
+    public void Clear() => deeds.Clear();
 }

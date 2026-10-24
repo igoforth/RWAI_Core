@@ -60,8 +60,8 @@ public class EventPayloadTests
 public class EventSeverityTests
 {
     [Theory]
-    [InlineData(PawnStanding.Colonist, true, false, true, false, 7)]
-    [InlineData(PawnStanding.Colonist, false, false, true, false, 7)]
+    [InlineData(PawnStanding.Colonist, true, false, true, false, 8)]
+    [InlineData(PawnStanding.Colonist, false, false, true, false, 8)]
     [InlineData(PawnStanding.Ward, false, false, true, true, 5)]
     [InlineData(PawnStanding.Stranger, true, false, true, false, 5)]
     [InlineData(PawnStanding.Stranger, false, false, true, false, 0)]
@@ -72,6 +72,7 @@ public class EventSeverityTests
     {
         Assert.Equal(severity, EventSeverity.CarriedOff(carried, downed, carrierOfColony, hostile, sameFaction));
         if (severity > 0) Assert.True(severity >= AICore.Conversations.RemarkRules.SeverityFloor);
+        if (carried == PawnStanding.Colonist && severity > 0) Assert.True(AICore.Conversations.RemarkRules.Severe(EventKind.CarriedOff, severity));
     }
 
     [Fact]

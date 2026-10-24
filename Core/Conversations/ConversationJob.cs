@@ -15,8 +15,11 @@ public sealed record ConversationSpeaker(int Pawn, string Name, string? Gender, 
 public sealed record ConversationListener(int Pawn, string Name, string Note);
 
 // A pawn talked about who has no voice (the deceased at a funeral, the one a remark's event happened to): its card and
-// its gender's label in the game's language (null for a pawn without one), so the lines refer to it rightly.
-public sealed record ConversationAbout(int Pawn, string Name, string Card, string? Gender = null);
+// its gender's label in the game's language (null for a pawn without one), so the lines refer to it rightly; who it is
+// to the colony (Side, SideWords: "an enemy of the colony, of the Filth Slickers"); and what it did to the speakers or
+// the colony's own just before (Did: verb phrases with how long ago, "brought down Lester 2 hours ago", RecentDeeds),
+// all in the game's language.
+public sealed record ConversationAbout(int Pawn, string Name, string Card, string? Gender = null, string? Side = null, IReadOnlyList<string>? Did = null);
 
 // Something one speaker (an index into the speakers) might bring up, as the prompt shows it: how it is offered
 // ("shared, 2 days ago", "a want") and the thing itself, both in the game's language (TopicPool). The server numbers

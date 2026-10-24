@@ -20,7 +20,8 @@ namespace AICore;
 // trigger.sides is one entry per side, in the order the reply fills them: {from, to, thoughts: [{tag, min, max}]},
 // chitchat and none as min = max = 0. trigger.about ({pawn, name, card}) and trigger.ending (the ending the game
 // already decided, ConversationWords.Of(ConversationEnding)) travel as null when absent; about.gender is left out when the
-// pawn has none.
+// pawn has none, about.side (who it is to the colony) and about.did (what it did to the speakers' people just before,
+// verb phrases) when there is nothing to say; an older server ignores both.
 // escalations holds "none", or exactly "social_fight" when that is the ending. One speaker alone is a monologue: no
 // sides, lines of that speaker only.
 // result: {lines: [{speaker, text, thought?}] (thought true on a line the speaker leaves unsaid, absent on speech), sides: [{from, to, thought, opinion}] in the params' order, escalation, note,
@@ -56,7 +57,7 @@ public sealed record ConverseTriggerWire(
 
 public sealed record ConversePerceivedWire(int Speaker, string Sense);
 
-public sealed record ConverseAboutWire(int Pawn, string Name, string Card, string? Gender = null);
+public sealed record ConverseAboutWire(int Pawn, string Name, string Card, string? Gender = null, string? Side = null, IReadOnlyList<string>? Did = null);
 
 public sealed record ConverseSideWire(int From, int To, IReadOnlyList<ConverseThoughtWire> Thoughts);
 
@@ -102,7 +103,7 @@ public static class ConverseWire
                 ConversationWords.Of(trigger.Tier),
                 trigger.Severity,
                 trigger.Seed,
-                trigger.About is { } about ? new ConverseAboutWire(about.Pawn, about.Name, about.Card, about.Gender) : null,
+                trigger.About is { } about ? new ConverseAboutWire(about.Pawn, about.Name, about.Card, about.Gender, about.Side, about.Did is { Count: > 0 } did ? did : null) : null,
                 [.. trigger.Sides.Select(Side)],
                 [.. trigger.Escalations.Select(ConversationWords.Of)],
                 trigger.Ending is { } ending ? ConversationWords.Of(ending) : null,
