@@ -3,9 +3,9 @@ using AICore.Profiles;
 
 namespace AICore.Conversations;
 
-// The parts of a conversation request (CONVERSATION.md 4.1), as the job carries them; JsonRpcTransport maps them to
-// the converse wire. Speakers are indexed from 0, the initiator first; every index in the trigger and the reply
-// refers to that order.
+// The parts of a conversation request (CONVERSATION.md 4.1), as the job carries them; ConversationBuilder turns them
+// into the prompt. Speakers are indexed from 0, the initiator first; every index in the trigger and the reply refers
+// to that order.
 
 // A voiced pawn: its card (PawnCard.Render without the situation, the stable part a model server can cache across
 // calls) and its situation apart.

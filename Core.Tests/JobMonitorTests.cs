@@ -48,9 +48,9 @@ public class JobMonitorTests
         monitor.Finished(1, JobOutcome.Failed, "server gone");
         monitor.Sent(2);
 
-        var board = JobBoardRows.ToDevBoard(monitor.Board, DateTime.UtcNow.AddSeconds(2), connected: true);
+        var board = JobBoardRows.ToDevBoard(monitor.Board, DateTime.UtcNow.AddSeconds(2), ready: true);
 
-        Assert.Equal("1 queued, 1 in flight, 1 finished, connected", board.Status);
+        Assert.Equal("1 queued, 1 in flight, 1 finished, ready", board.Status);
         var flying = Assert.Single(board.InFlight);
         Assert.Equal(("2", "Grand sculpture", AICore.Diagnostics.DevBoardOutcome.Pending), (flying.Id, flying.Subject, flying.Outcome));
         Assert.StartsWith("sent ", flying.Time, StringComparison.Ordinal);
@@ -58,7 +58,7 @@ public class JobMonitorTests
         var done = Assert.Single(board.History);
         Assert.Equal(("1", AICore.Diagnostics.DevBoardOutcome.Failed, "server gone"), (done.Id, done.Outcome, done.Summary));
         Assert.EndsWith("ms", done.Duration, StringComparison.Ordinal);
-        Assert.Equal("0 queued, 0 in flight, 0 finished, no connection", JobBoardRows.ToDevBoard(JobBoard.Empty, DateTime.UtcNow, connected: false).Status);
+        Assert.Equal("0 queued, 0 in flight, 0 finished, not ready", JobBoardRows.ToDevBoard(JobBoard.Empty, DateTime.UtcNow, ready: false).Status);
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public class JobMonitorTests
     public void Summaries_name_the_job_and_clip_the_result()
     {
         var facts = new PawnFacts("Ada", 30, "female", [], 5);
-        var consolidation = new Job.Consolidation("ledger.db", new Ledger.TimelineChain([("t1", long.MaxValue)]), 42, 0, 10, 40, 1, facts);
+        var consolidation = new Job.Consolidation(42, 0, 10, 40, 1, facts);
         Assert.Equal("Consolidation", JobSummary.Kind(consolidation));
         Assert.Equal("Ada (42)", JobSummary.Subject(consolidation));
         Assert.Equal("2 scored; Ada slept\nwell.", JobSummary.Result(new JobResult.Consolidation(42, 10, [new ScoredEvent(1, 5, "Ordinary", "r"), new ScoredEvent(2, 3, "Fleeting", "r")], "Ada slept\nwell.")));
@@ -155,7 +155,7 @@ public class JobMonitorTests
         Assert.Equal("Ana (7)", JobSummary.Subject(new Job.OriginSplit(7, facts, "Ana grew up.")));
         Assert.Equal("Persona", JobSummary.Kind(new Job.Persona(7, facts, "Ana grew up.")));
         var persona = PersonaOf.Plain("calm", "terse", "wary", "a home", "fire", "whittles");
-        var saga = new Job.Saga("ledger.db", Ledger.TimelineChain.Only("t1"), 7, 12, 1, facts, "Ana grew up.", persona, [], 6);
+        var saga = new Job.Saga(7, 12, 1, facts, "Ana grew up.", persona, [], 6);
         Assert.Equal("Saga entry", JobSummary.Kind(saga));
         Assert.Equal("Ana (7), event 12", JobSummary.Subject(saga));
         Assert.Equal("Ana grew up and went to sea.", JobSummary.Result(new JobResult.Origin(7, "Ana grew up and went to sea.")));

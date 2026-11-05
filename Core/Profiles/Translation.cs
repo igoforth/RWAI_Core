@@ -16,7 +16,7 @@ public static class TextLanguage
     public static bool Differs(SupportedLanguage? recorded, SupportedLanguage current) => Of(recorded) != current;
 }
 
-// What a stored text is, which sets its shape and cap on both sides of the wire (translation.KINDS on the server).
+// What a stored text is, which sets its shape and cap (TranslationKinds.Cap).
 public enum TranslationKind
 {
     Origin,

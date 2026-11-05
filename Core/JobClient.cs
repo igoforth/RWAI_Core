@@ -3,7 +3,7 @@ using AICore.Diagnostics;
 
 namespace AICore;
 
-// Queues jobs until a transport is connected, then one delivery loop per connection keeps up to the server's
+// Queues jobs until a transport is connected, then one delivery loop per connection keeps up to the transport's
 // MaxConcurrentJobs in flight, in queue order, and hands each response to its callback as soon as it arrives.
 // Responses can come back in any order, so nothing here or in a caller may assume one job's callback runs before
 // another's; a caller that needs an order (one pawn's profile chain) submits the next job from the previous one's
@@ -39,10 +39,10 @@ public sealed class JobClient : IAsyncDisposable
 
     public bool IsConnected => _transport?.IsConnected == true;
 
-    // How many jobs the connected server answers at once; 1 with no transport or before its handshake.
+    // How many jobs the connected transport answers at once; 1 with no transport.
     public int MaxConcurrentJobs => Math.Max(1, _transport?.MaxConcurrentJobs ?? 1);
 
-    // Installed by whoever owns the server connection; null until a transport exists.
+    // Installed by whoever runs the provider; null until a transport exists.
     public IJobTransport? Transport
     {
         get => _transport;
@@ -143,7 +143,7 @@ public sealed class JobClient : IAsyncDisposable
     }
 
     // Cancels one job: a queued job is dropped when its turn comes, a job in flight is cancelled on the
-    // server through $/cancelRequest. Its callback is never run.
+    // provider. Its callback is never run.
     public void Cancel(uint jobId)
     {
         lock (_gate)
@@ -211,7 +211,7 @@ public sealed class JobClient : IAsyncDisposable
             ? callback(result)
             : throw new InvalidOperationException($"job {response.JobId} answered with {response.Result.GetType().Name}, not {typeof(TResult).Name}");
 
-    // Runs for the life of one connection: sends while fewer than the server's limit are in flight, and once the
+    // Runs for the life of one connection: sends while fewer than the transport's limit are in flight, and once the
     // connection is gone (or the client is disabled) waits for every flight to land before it returns.
     private async Task DeliverAsync(IJobTransport transport, CancellationToken token)
     {
@@ -269,8 +269,8 @@ public sealed class JobClient : IAsyncDisposable
         catch (OperationCanceledException) when (flight.IsCancellationRequested)
         {
             Land(jobId);
-            Monitor.Finished(jobId, JobOutcome.Cancelled, "cancelled on the server");
-            Unanswered(job, JobOutcome.Cancelled, "cancelled on the server");
+            Monitor.Finished(jobId, JobOutcome.Cancelled, "cancelled");
+            Unanswered(job, JobOutcome.Cancelled, "cancelled");
             return;
         }
         catch (Exception ex) when (!transport.IsConnected)

@@ -79,12 +79,12 @@ internal static class ConsolidationFixture
     }
 
     // The window a lull consolidates: everything after the first run's watermark, cut to twelve of fourteen.
-    public static Job.Consolidation WindowJob(Seqs seqs, string path) =>
-        new(path, TimelineChain.Only(Timeline), Ana, seqs.Note, seqs.Last, 12, NowTick, Facts, Names: Names);
+    public static Job.Consolidation WindowJob(Seqs seqs) =>
+        new(Ana, seqs.Note, seqs.Last, 12, NowTick, Facts);
 
     // One window of a rebuild: from the downing on, anchored only on what the run wrote through it.
-    public static Job.Consolidation RebuildJob(Seqs seqs, string path) =>
-        new(path, TimelineChain.Only(Timeline), Ana, seqs.Downed, seqs.Last, 40, NowTick, Facts, Rebuild: true, Names: Names);
+    public static Job.Consolidation RebuildJob(Seqs seqs) =>
+        new(Ana, seqs.Downed, seqs.Last, 40, NowTick, Facts, Rebuild: true);
 }
 
 // The conversation jobs the golden fixtures under Fixtures/Jobs/converse were captured from, one per case the server's
@@ -94,7 +94,13 @@ internal static class ConversationFixtures
     public static readonly ConversationSpeaker Ada = new(412, "Ada", "female", 34, "Ada, blunt.", "Ada is eating.");
     public static readonly ConversationSpeaker Bo = new(977, "Bo", "male", 29, "Bo, proud.", "Bo is tired.");
 
-    public static readonly IReadOnlyList<NamedText> Names = [new("pawn:412", "Ada"), new("pawn:977", "Bo"), new("colony", "Oakhollow")];
+    // The current names a job's builder renders with, as the game's directory would hold them: every speaker and the colony.
+    public static IReadOnlyDictionary<string, string> Names(Job.Conversation job)
+    {
+        var names = new Dictionary<string, string>(StringComparer.Ordinal) { ["pawn:412"] = "Ada", ["pawn:977"] = "Bo", ["colony"] = "Oakhollow" };
+        foreach (var speaker in job.Speakers) _ = names.TryAdd($"pawn:{speaker.Pawn}", speaker.Name);
+        return names;
+    }
 
     public static readonly IReadOnlyList<SideOptions> InsultSides =
     [
@@ -130,7 +136,7 @@ internal static class ConversationFixtures
     {
         var trigger = new ConversationTrigger("interaction", "Insult", "insult", ConversationTier.B, 5, "Ada insults Bo.", about,
             sides ?? InsultSides, escalations ?? [ConversationEscalation.None, ConversationEscalation.ColdShoulder], ending);
-        return new Job.Conversation("insult", trigger, speakers ?? [Ada, Bo], listeners ?? [], scene, shared, lines ?? new LineBounds(2, 8, 360), Names, talked, topics, impressions, knows);
+        return new Job.Conversation("insult", trigger, speakers ?? [Ada, Bo], listeners ?? [], scene, shared, lines ?? new LineBounds(2, 8, 360), talked, topics, impressions, knows);
     }
 
     public static Job.Conversation Sideless() => Insult(sides: [], escalations: [ConversationEscalation.None]);
@@ -157,8 +163,7 @@ internal static class ConversationFixtures
         var sides = Enumerable.Range(1, count - 1).Select(i => new SideOptions(i, 0, [new(ConversationThought.None, 0, 0), new(ConversationThought.Slighted, -3, -1)])).ToList();
         var seed = $"Ada gets a conversation going with {string.Join(", ", names.Skip(1).Take(count - 2))} and {names[count - 1]}.";
         var trigger = new ConversationTrigger("group_chat", "Chitchat", "chitchat", ConversationTier.B, 2, seed, null, sides, [ConversationEscalation.None]);
-        return new Job.Conversation("group", trigger, speakers, [], "Evening. The rec room.", "", new LineBounds(3, 8, 300 + 60 * (count - 2)),
-            [.. speakers.Select(s => new NamedText($"pawn:{s.Pawn}", s.Name))], Knows: knows);
+        return new Job.Conversation("group", trigger, speakers, [], "Evening. The rec room.", "", new LineBounds(3, 8, 300 + 60 * (count - 2)), Knows: knows);
     }
 
     public static Job.Conversation GroupKnowing() => Group(4, [.. Enumerable.Range(1, 3).SelectMany(i => new KnowsAsk[] { new(0, i), new(i, 0) })]);
@@ -170,7 +175,7 @@ internal static class ConversationFixtures
             [], [ConversationEscalation.None], null, perceived);
         var speakers = new[] { Ada, Bo }.Take(perceived.Length).ToList();
         var lines = perceived.Length == 1 ? new LineBounds(1, 2, 160) : new LineBounds(2, 4, 240);
-        return new Job.Conversation("remark", trigger, speakers, [], "Evening. The dining room.", "", lines, Names);
+        return new Job.Conversation("remark", trigger, speakers, [], "Evening. The dining room.", "", lines);
     }
 
     public static ConversationAbout Tombstone { get; } = new(5, "Tombstone", "a drifter.", "female", "an enemy of the colony, of the Filth Slickers",
@@ -195,4 +200,17 @@ internal static class ConversationFixtures
         ["remark-pair"] = RemarkPair,
         ["felt"] = Felt,
     };
+}
+
+// An artwork's facts as AIItems sends them: a sculpture whose image tells a tale.
+internal static class TestArt
+{
+    public static ArtPiece Piece { get; } = new("grand sculpture", "wooden", "masterwork",
+        new ArtTale("Ana getting hypothermia", "15th of Septober, 5500", null, [new ArtPerson("Ana Reed", "female", "colonist", "New Arrivals")]));
+}
+
+// A book's facts as AIItems sends them: a tome that advances a dark study, with a chance of a break and a lead.
+internal static class TestBook
+{
+    public static BookFacts Facts { get; } = new("tome", "excellent", [], [], ["Void provocation"], null, "2.5%", Quest: true);
 }

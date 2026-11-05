@@ -231,7 +231,7 @@ public sealed class ConversationScheduler(BudgetPolicy policy, ConversationRate 
     // but ok caps the bucket until the next ok).
     public void Throttled(double now) => Budget.Throttled(now);
 
-    public void Limit(string? limit) => Budget.Capped = string.Equals(limit, "plan_cap", StringComparison.Ordinal);
+    public void Limit(Providers.ProviderLimit limit) => Budget.Capped = limit == Providers.ProviderLimit.PlanCap;
 
     // A new game session: nothing in flight or queued carries over, and the pawn and pair windows start over.
     public void Reset()

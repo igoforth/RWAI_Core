@@ -1,6 +1,6 @@
 namespace AICore;
 
-// The job contract shared with AIServer; the Python side mirrors it in jobs.py.
+// The job contract: what each kind of job carries and what it answers with.
 
 public enum SupportedLanguage
 {
@@ -52,8 +52,8 @@ public static class UpdateLanguage
     public static void Refresh() => active = reader();
 }
 
-// A closed set of job kinds: each case is one RPC method on the server. Adding a kind means adding a
-// case here and in JobResult, and one arm in JsonRpcTransport.SendAsync.
+// A closed set of job kinds. Adding a kind means adding a case here and in JobResult, and a builder for it in
+// JobBuilders.Register.
 public abstract record Job
 {
     // Title and Description are the game's own for the artwork's image, without rich-text tags; Piece holds its facts.
@@ -65,35 +65,28 @@ public abstract record Job
     // holds what reading it does. The answer is a new title and cover text.
     public sealed record BookDescription(int ThingHash, BookFacts Book, string Title, string Description) : Job;
 
-    // Write the one line carved on the grave of the one who lies in it (Facts). The server reads how they died from the
-    // ledger (the pawn's latest Death event along Chain) when LedgerPath is given; Names maps the placeholder keys of
-    // what it reads to their current names. Pawn is the dead pawn's thingIDNumber, echoed back.
-    public sealed record Epitaph(int Pawn, EpitaphFacts Facts, string? LedgerPath = null, Ledger.TimelineChain? Chain = null, IReadOnlyDictionary<string, string>? Names = null) : Job;
+    // Write the one line carved on the grave of the one who lies in it (Facts). The builder reads how they died from
+    // the open ledger (the pawn's latest Death event). Pawn is the dead pawn's thingIDNumber, echoed back.
+    public sealed record Epitaph(int Pawn, EpitaphFacts Facts) : Job;
 
     // Tell the legend of a relic as the faithful of its ideoligion tell it. Precept is the relic precept's ID, echoed
     // back.
     public sealed record RelicLegend(int Precept, RelicFacts Relic, IdeoFacts Ideo) : Job;
 
-    // Sort what one pawn perceived since its last consolidation. The server reads the events itself from the ledger
-    // file (read-only, through the chain), so the job carries where to look and who the pawn is, never event bodies:
-    // the window is the pawn's events with SinceSeq < seq <= ThroughSeq, at most MaxEvents of them, most severe first
-    // when there are more. NowTick dates the pawn's top memories for the anchors. Rebuild marks one window of a run
-    // that re-sorts the pawn's history from the start: its anchors are only what the run wrote through SinceSeq (the
-    // memory row written through exactly that seq and the scores of events up to it), so the earlier run's memory
-    // and scores never anchor the new ones. Names maps the placeholder keys of the rows the server reads (the pawn's
-    // state rows and score reasons) to their current names (NameTokens); null sends none, and the server renders
-    // each placeholder with the name it stored.
+    // Sort what one pawn perceived since its last consolidation. The builder reads the events from the open ledger, so
+    // the job carries who the pawn is and which window, never event bodies: the window is the pawn's events with
+    // SinceSeq < seq <= ThroughSeq, at most MaxEvents of them, most severe first when there are more. NowTick dates the
+    // pawn's top memories for the anchors. Rebuild marks one window of a run that re-sorts the pawn's history from the
+    // start: its anchors are only what the run wrote through SinceSeq (the memory row written through exactly that seq
+    // and the scores of events up to it), so the earlier run's memory and scores never anchor the new ones.
     public sealed record Consolidation(
-        string LedgerPath,
-        Ledger.TimelineChain Chain,
         int Pawn,
         long SinceSeq,
         long ThroughSeq,
         int MaxEvents,
         long NowTick,
         PawnFacts Facts,
-        bool Rebuild = false,
-        IReadOnlyDictionary<string, string>? Names = null) : Job;
+        bool Rebuild = false) : Job;
 
     // Weave the pawn's life before the colony into one paragraph from Draft, the pre-colony part of its draft
     // (PawnDraft.RenderOrigin), closing with where and how the player first met the pawn when Encounter (its
@@ -111,15 +104,12 @@ public abstract record Job
     // The reply judges whom the pawn would tell each want and fear and its habit.
     public sealed record Persona(int Pawn, ProfileFacts Facts, string Background) : Job;
 
-    // Write one saga entry for an event the pawn would tell its grandchildren about. The server reads the event and
-    // the events around it from the ledger, as a consolidation does. Background is the origin, Character the persona
-    // (its secret never travels: only a conversation's topics carry it);
-    // Entries are the saga as it stands, oldest first, and once it holds MaxEntries the reply names one to retire.
-    // Background, Character and Entries travel rendered with the current names; Names maps the placeholder keys of
-    // what the server reads itself (the event's score reason) to their current names.
+    // Write one saga entry for an event the pawn would tell its grandchildren about. The builder reads the event and
+    // the events around it from the open ledger, as a consolidation does. Background is the origin, Character the
+    // persona (its secret never travels: only a conversation's topics carry it); Entries are the saga as it stands,
+    // oldest first, and once it holds MaxEntries the reply names one to retire. Background, Character and Entries
+    // travel rendered with the current names.
     public sealed record Saga(
-        string LedgerPath,
-        Ledger.TimelineChain Chain,
         int Pawn,
         long EventSeq,
         long NowTick,
@@ -127,13 +117,12 @@ public abstract record Job
         string Background,
         Profiles.Persona Character,
         IReadOnlyList<Profiles.SagaEntry> Entries,
-        int MaxEntries,
-        IReadOnlyDictionary<string, string>? Names = null) : Job;
+        int MaxEntries) : Job;
 
     // Write one pawn's stored texts (Texts, each with its name placeholders, PawnTranslation) again in the job's
     // language: the same facts, details and names, each under its key. Name is the pawn's for the prompt; Names maps
-    // the placeholder keys the texts hold to their current names, which the server shows the model and checks the
-    // reply keeps. Pawn is the mod's own correlation and does not travel.
+    // the placeholder keys the texts hold to their current names, which the builder shows the model as markers and
+    // checks the reply keeps. Pawn is the mod's own correlation and does not travel.
     public sealed record Translation(int Pawn, string Name, IReadOnlyList<Profiles.TranslationText> Texts, IReadOnlyDictionary<string, string>? Names = null) : Job;
 
     // One exchange between pawns (CONVERSATION.md 4): the trigger with the effects it offers, the voiced speakers'
@@ -141,9 +130,7 @@ public abstract record Job
     // Talked is what the pair already talked about, newest first, each a gist (or the talk's kind) with how long ago;
     // Topics what each speaker might bring up (CONVERSATION.md 16). Impressions are how one speaker sees another as
     // past talks wrote it, and Knows the ordered pairs whose knowledge the reply writes (pair knowledge,
-    // CONVERSATION.md 25). Names are the names the request holds (speakers, listeners, the colony), which the mod
-    // tokenizes the reply's lines and gist against on store; the server does not need them. Key is the mod's own
-    // correlation and does not travel.
+    // CONVERSATION.md 25). Key is the mod's own correlation and does not travel.
     public sealed record Conversation(
         string Key,
         AICore.Conversations.ConversationTrigger Trigger,
@@ -152,7 +139,6 @@ public abstract record Job
         string Scene,
         string Shared,
         AICore.Conversations.LineBounds Lines,
-        IReadOnlyList<Profiles.NamedText> Names,
         IReadOnlyList<string>? Talked = null,
         IReadOnlyList<AICore.Conversations.TopicOffer>? Topics = null,
         IReadOnlyList<AICore.Conversations.PairImpression>? Impressions = null,
@@ -170,7 +156,7 @@ public abstract record JobResult
 
     public sealed record RelicLegend(int Precept, string Text) : JobResult;
 
-    // One score per event the server sorted, and the pawn's condensed memory as of ThroughSeq.
+    // One score per event the model sorted, and the pawn's condensed memory as of ThroughSeq.
     public sealed record Consolidation(int Pawn, long ThroughSeq, IReadOnlyList<ScoredEvent> Events, string Memory) : JobResult;
 
     // The origin paragraph.
@@ -183,7 +169,7 @@ public abstract record JobResult
     public sealed record Persona(int Pawn, Profiles.Persona Value) : JobResult;
 
     // Text is the new entry; Retire is null while the saga had room, else the index of the sent entry to drop or -1
-    // to drop the new one. The mod enforces both whatever the server sent (SagaRules.Merge).
+    // to drop the new one. The mod enforces both whatever the model answered (SagaRules.Merge).
     public sealed record Saga(int Pawn, long EventSeq, string Text, int? Retire) : JobResult;
 
     // Each sent text's key with its text in the job's language, its names written out (the mod stores it with them
@@ -213,21 +199,21 @@ public sealed record PawnFacts(string Name, int Age, string? Gender, IReadOnlyLi
 public sealed record ProfileFacts(string Name, int Age, string? Gender, IReadOnlyList<string> Traits, bool Adult, bool BornInColony);
 
 // The model's verdict on one event for one pawn: 0 to 10, a decay class by its wire name, a one-clause reason, and
-// whom the pawn would tell it (MemoryOpenness by its wire name; null from a server that does not judge it).
+// whom the pawn would tell it (MemoryOpenness by its wire name; null when the reply did not judge it).
 public sealed record ScoredEvent(long Seq, int Score, string Decay, string Reason, string? Openness = null);
 
 public sealed record JobRequest(uint JobId, DateTime Time, SupportedLanguage Language, Job Job);
 
 public sealed record JobResponse(uint JobId, TimeSpan Duration, SupportedLanguage Language, JobResult Result);
 
-// The wire transport between the mod and AIServer. JobClient owns connection state and
-// job bookkeeping; implementations only move one request to one response, and may be asked to move
-// MaxConcurrentJobs of them at once.
+// What answers jobs (the JobRunner over the active provider). JobClient owns connection state and job
+// bookkeeping; implementations only move one request to one response, and may be asked to move MaxConcurrentJobs
+// of them at once. ConnectAsync and DisconnectAsync bracket a run.
 public interface IJobTransport : IAsyncDisposable
 {
     bool IsConnected { get; }
 
-    // How many jobs the server answers at once, as its handshake reported it; 1 before the handshake.
+    // How many jobs the provider answers at once; 1 before one is active.
     int MaxConcurrentJobs => 1;
 
     Task ConnectAsync(CancellationToken token);

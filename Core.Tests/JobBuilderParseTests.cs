@@ -234,7 +234,7 @@ public class JobBuilderParseTests
     public void The_saga_s_retire_choices_follow_the_cap()
     {
         var persona = new Persona("calm", "terse", "wary", new([new("x")]), new([new("y")]), new("z"));
-        var room = new Job.Saga("w.db", TimelineChain.Only("T"), 7, 5, 1, Facts, "origin", persona, [new SagaEntry(1, "a"), new SagaEntry(2, "b")], 6);
+        var room = new Job.Saga(7, 5, 1, Facts, "origin", persona, [new SagaEntry(1, "a"), new SagaEntry(2, "b")], 6);
         Assert.Null(SagaBuilder.Retire(room));
         var full = room with { Entries = [.. Enumerable.Range(0, 6).Select(i => new SagaEntry(i, "e"))] };
         Assert.Equal([-1, 0, 1, 2, 3, 4, 5], SagaBuilder.Retire(full));

@@ -7,7 +7,7 @@ namespace AICore.Profiles;
 
 // The mod's side of profiles. It keeps the backlog of pawns waiting for one, seeded per ledger session from the
 // persona rows already written and fed by the first-relevance hooks (ProfilePatches). Tick, from the scheduled task
-// table, writes profiles while the server is Online, as many pawns at once as the server answers jobs at once
+// table, writes profiles while the runtime is Online, as many pawns at once as the provider answers jobs at once
 // (JobClient.MaxConcurrentJobs). Each pawn's chain is strictly ordered, the next job submitted from the previous
 // one's answer, and a pawn never has two jobs at once (its chain, its split or its saga entry): the pawn is reflected
 // on the game thread, write_origin weaves its life before the colony into one paragraph from the draft, split_origin
@@ -34,7 +34,7 @@ public sealed class ProfileService
     // How many waiting pawns one tick may look up before it gives up for the tick (pawns no longer in the world).
     private const int TakesPerTick = 4;
 
-    // The pawn's events around a saga's moment that the server reads, on either side (profiles.py's SAGA_CONTEXT_*).
+    // The pawn's events around a saga's moment that the builder reads, on either side.
     private const int SagaContextBefore = 4;
     private const int SagaContextAfter = 2;
 
@@ -273,7 +273,7 @@ public sealed class ProfileService
         return true;
     }
 
-    // Queues the pawn's stored origin for the split alone; it runs once the server is Online and the pawn has no
+    // Queues the pawn's stored origin for the split alone; it runs once the runtime is Online and the pawn has no
     // other job. False when the pawn has no origin.
     public bool SplitAgain(int pawn)
     {
@@ -333,8 +333,8 @@ public sealed class ProfileService
 
     // The scheduled task: offers the colony's own people (a colonist who joined or was born, a prisoner taken, since
     // the last tick or before this load; the profiled ones cost a set lookup), gives up a job that never answered,
-    // releases the retries whose delay has passed, then while the server is Online starts queued splits and waiting
-    // pawns until as many pawns are in flight as the server answers jobs at once.
+    // releases the retries whose delay has passed, then while the runtime is Online starts queued splits and waiting
+    // pawns until as many pawns are in flight as the provider answers jobs at once.
     public void Tick()
     {
         if (Verse.Current.ProgramState != ProgramState.Playing) return;
@@ -380,7 +380,7 @@ public sealed class ProfileService
     }
 
     // Writes the pawn's origin and persona now, out of turn, replacing any it has; false when no game, session or
-    // server is there, the pawn has a job in flight, or it cannot be reflected now.
+    // runtime is there, the pawn has a job in flight, or it cannot be reflected now.
     public bool ProfileNow(Pawn pawn)
     {
         ArgumentNullException.ThrowIfNull(pawn);
@@ -397,7 +397,7 @@ public sealed class ProfileService
     // One saga entry for an event the pawn would tell its grandchildren about, from the consolidation that scored it
     // (SagaRules.Candidate) or a developer's request. A pawn without an origin and persona yet is offered first and
     // its entry written once they exist, as is one whose profile chain or split is in flight; one saga job per pawn
-    // runs at a time, and an event already in the saga is skipped. Nothing starts while the server is not Online.
+    // runs at a time, and an event already in the saga is skipped. Nothing starts while the runtime is not Online.
     // Returns whether an entry was started or set to wait.
     public bool SagaFor(int pawn, long eventSeq)
     {
@@ -704,11 +704,10 @@ public sealed class ProfileService
         if (waitingSagas.Remove(run.Pawn, out var eventSeq)) _ = SagaFor(run.Pawn, eventSeq);
     }
 
-    // Worker: the server reads the event from the file, so the writer is flushed first; the event's tick dates the
+    // Worker: the builder reads the event from the file, so the writer is flushed first; the event's tick dates the
     // entry, which keeps the saga in the order things happened.
-    // The entries are sent rendered, with the score reason and the conversation lines the server reads given their
-    // current names; the reply is stored against the pawn's names, the people around the event and the placeholders
-    // of what was sent.
+    // The entries are sent rendered; the reply is stored against the pawn's names, the people around the event and the
+    // placeholders of what was sent.
     private void SubmitSaga(LedgerSession current, int pawn, long eventSeq, long now, ProfileFacts facts, SagaInput input, SupportedLanguage language)
     {
         long tick;
@@ -729,8 +728,7 @@ public sealed class ProfileService
             _ = GameThread.Perform(() => sagas.Remove(pawn));
             return;
         }
-        var names = GameNames.Directory.Subset(placeholders.Concat(people).Select(p => p.Key));
-        var job = new Job.Saga(current.File.Path, current.Chain, pawn, eventSeq, now, facts, input.Origin, input.Persona, input.Rendered, SagaLimits.MaxEntries, names);
+        var job = new Job.Saga(pawn, eventSeq, now, facts, input.Origin, input.Persona, input.Rendered, SagaLimits.MaxEntries);
         var jobId = client.Submit<JobResult.Saga>(
             job,
             result => GameThread.Perform(() => SagaWritten(current, pawn, input.Stored, new SagaEntry(tick, result.Text, eventSeq, language), result.Retire, GameNames.ForJob(pawn, people, placeholders))),

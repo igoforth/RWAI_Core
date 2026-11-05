@@ -329,7 +329,7 @@ public class JobBuilderLedgerGoldenTests : LedgerTest
     private static IReadOnlyList<SagaEntry> Entries(int count) => [.. Enumerable.Range(0, count).Select(i => new SagaEntry(1000 * (i + 1), $"Ana Reed did the {i}th deed."))];
 
     private Job.Saga SagaJob(long moment, int entries) =>
-        new(DbPath(), TimelineChain.Only("T"), Pawn, moment, 20000, GoldenJobs.Facts, GoldenJobs.OriginText, GoldenJobs.Persona, Entries(entries), 6, Names);
+        new(Pawn, moment, 20000, GoldenJobs.Facts, GoldenJobs.OriginText, GoldenJobs.Persona, Entries(entries), 6);
 
     [Fact]
     public void Saga_with_room()

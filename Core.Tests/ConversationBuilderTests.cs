@@ -35,15 +35,15 @@ public class ConversationBuilderTests : IDisposable
 
     private static string Fixture(string folder, string file) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Jobs", "converse", folder, file));
 
-    private static ConversationFacts Facts(Job.Conversation job) => new(job, JobRunner.Names(job));
+    private static ConversationFacts Facts(Job.Conversation job) => new(job, ConversationFixtures.Names(job));
 
     private static BuildContext Context(bool constrained = false, SupportedLanguage language = SupportedLanguage.English) => new(null, null, language, constrained);
 
     private static StructuredRequest Build(Job.Conversation job, bool constrained = false, SupportedLanguage language = SupportedLanguage.English) =>
-        new ConversationBuilder().Build(job, Context(constrained, language) with { Names = JobRunner.Names(job) });
+        new ConversationBuilder().Build(job, Context(constrained, language) with { Names = ConversationFixtures.Names(job) });
 
     private static JobResult.Conversation Parse(Job.Conversation job, JsonNode reply, bool constrained = false) =>
-        Assert.IsType<JobResult.Conversation>(new ConversationBuilder().Parse(reply.ToJsonString(ReplyJson), job, Context(constrained) with { Names = JobRunner.Names(job) }));
+        Assert.IsType<JobResult.Conversation>(new ConversationBuilder().Parse(reply.ToJsonString(ReplyJson), job, Context(constrained) with { Names = ConversationFixtures.Names(job) }));
 
     private static string Prompt(Job.Conversation job) => ConversationPrompt.Build(Facts(job));
 

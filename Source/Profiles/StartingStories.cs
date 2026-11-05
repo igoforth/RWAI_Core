@@ -6,7 +6,7 @@ namespace AICore.Profiles;
 // The new-game screen's side of origins: while the player picks the starting pawns (Page_ConfigureStartingPawns),
 // each pawn's origin and its Bio parts are written before any game or ledger exists, the selected pawn first and the
 // other starting pawns one at a time behind it (StartingStoryBoard decides; at most two jobs at once, within what the
-// server answers at once). A pawn is reflected as in a game (PawnReflection: on the new-game screen the game holds the
+// provider answers at once). A pawn is reflected as in a game (PawnReflection: on the new-game screen the game holds the
 // starting pawns as temporary pawns, its world and factions exist, its map and colony do not), its draft rendered in
 // the game's language and closed with a founder's encounter from the scenario and the starting tile; write_origin and
 // split_origin are the jobs ProfileService sends. Answers are held in memory, their names already placeholders
@@ -27,7 +27,7 @@ public sealed class StartingStories(Func<bool> writable, Func<bool> allowed, Job
 
     public StartingStoryBoard Board => board;
 
-    // Whether stories can be written now: the server is Online and, on a hosted provider, the notice was read. Asks
+    // Whether stories can be written now: the runtime is Online and, on a hosted provider, the notice was read. Asks
     // nothing; allowed, asked only when a story is due, also shows the notice the first time it is not read.
     public bool Writable => isWritable();
 

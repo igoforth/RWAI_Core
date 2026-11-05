@@ -252,32 +252,6 @@ public class RemarkRulesTests
         Assert.Equal((0, 0), TopicSampler.Counts(pair.Def, small: false, 0));
         Assert.Equal(["none"], ConversationCatalog.Offered(pair, -50, fightRolled: false).Select(ConversationWords.Of));
     }
-
-    [Fact]
-    public void A_remark_carries_how_each_speaker_took_it_in_and_others_carry_nothing()
-    {
-        var spec = ConversationCatalog.EventRemarkPair;
-        var job = new Job.Conversation("r1",
-            new ConversationTrigger(spec.Trigger, null, spec.Def, spec.Tier, spec.Severity, "Bo was killed by a raider.", null, [], [ConversationEscalation.None],
-                Perceived: [new PerceivedBy(0, Saw: true), new PerceivedBy(1, Saw: false)]),
-            [new ConversationSpeaker(1, "Ada", "female", 30, "", ""), new ConversationSpeaker(2, "Cy", "male", 40, "", "")],
-            [], "", "", ConversationCatalog.Lines(spec, fightRolled: false), []);
-        using var doc = JsonDocument.Parse(JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams));
-        var trigger = doc.RootElement.GetProperty("trigger");
-
-        Assert.Equal("event_remark", trigger.GetProperty("kind").GetString());
-        Assert.Equal(["saw", "heard"], trigger.GetProperty("perceived").EnumerateArray().Select(p => p.GetProperty("sense").GetString()));
-        Assert.Equal([0, 1], trigger.GetProperty("perceived").EnumerateArray().Select(p => p.GetProperty("speaker").GetInt32()));
-
-        Assert.Equal(JsonValueKind.Null, trigger.GetProperty("about").ValueKind);
-        var about = job with { Trigger = job.Trigger with { About = new ConversationAbout(3, "Bo", "steady.", "male") } };
-        using var withAbout = JsonDocument.Parse(JsonSerializer.Serialize(ConverseWire.Params(about, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams));
-        Assert.Equal("male", withAbout.RootElement.GetProperty("trigger").GetProperty("about").GetProperty("gender").GetString());
-
-        var plain = job with { Trigger = job.Trigger with { Perceived = null } };
-        using var none = JsonDocument.Parse(JsonSerializer.Serialize(ConverseWire.Params(plain, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams));
-        Assert.False(none.RootElement.GetProperty("trigger").TryGetProperty("perceived", out _));
-    }
 }
 
 public class EventPlacesTests

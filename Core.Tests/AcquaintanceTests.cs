@@ -183,27 +183,4 @@ public class AcquaintanceTests
         Assert.Equal(["Bo was a miner."], AcquaintanceTranslation.Apply(moved, group, answer, En, Same)[7].Facts.Take(1).Select(f => f.Text));
         Assert.Equal("Anders.", AcquaintanceTranslation.Apply(moved, group, answer, En, Same)[7].Impression);
     }
-
-    [Fact]
-    public void The_wire_carries_impressions_and_asks_and_reads_back_only_what_was_asked()
-    {
-        var job = new Job.Conversation("c",
-            new ConversationTrigger("interaction", "Chitchat", "chitchat", ConversationTier.C, 1, "Ada chats with Bo.", null, [], [ConversationEscalation.None]),
-            [new ConversationSpeaker(412, "Ada", "female", 34, "card", ""), new ConversationSpeaker(977, "Bo", "male", 29, "card", "")],
-            [], "", "", LineBounds.Dyad(300), [],
-            Impressions: [new PairImpression(1, 0, "Sharp, but fair.")],
-            Knows: [new KnowsAsk(0, 1), new KnowsAsk(1, 0)]);
-
-        var json = JsonSerializer.Serialize(ConverseWire.Params(job, En), RpcJsonContext.Default.ConverseParams);
-        using var doc = JsonDocument.Parse(json);
-        var impression = doc.RootElement.GetProperty("impressions")[0];
-        Assert.Equal((1, 0, "Sharp, but fair."), (impression.GetProperty("from").GetInt32(), impression.GetProperty("to").GetInt32(), impression.GetProperty("text").GetString()));
-        Assert.Equal(2, doc.RootElement.GetProperty("knows").GetArrayLength());
-
-        var wire = JsonSerializer.Deserialize(
-            """{"lines":[{"speaker":0,"text":"Hi."}],"sides":[],"escalation":"none","knows":[{"from":0,"to":1,"learned":"Bo was a miner.","impression":null},{"from":0,"to":1,"learned":"again","impression":null},{"from":2,"to":0,"learned":"x","impression":"y"}]}""",
-            RpcJsonContext.Default.ConverseWireResult)!;
-        var result = ConverseWire.Result(job, wire);
-        Assert.Equal([new KnowsLearned(0, 1, "Bo was a miner.", null)], result.Knows);
-    }
 }

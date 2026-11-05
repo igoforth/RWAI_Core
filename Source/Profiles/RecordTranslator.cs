@@ -85,7 +85,7 @@ public sealed class RecordTranslator
     // Whether every part of the pawn the prompts read is in the current language.
     public bool Matches(int pawn) => !stale.Contains(pawn) && profiles.StoredRecords(pawn).InLanguage(Language);
 
-    // Runs next once the pawn's parts are in the current language: at once when they are (or no server or session is
+    // Runs next once the pawn's parts are in the current language: at once when they are (or no runtime or session is
     // there to translate them), else after the translation, with whether it succeeded. A pawn whose translation
     // failed lately goes on untranslated until its backoff passes.
     public void Then(int pawn, Action<bool> next)
@@ -132,7 +132,7 @@ public sealed class RecordTranslator
         waiting.Insert(0, pawn);
     }
 
-    // Translates the pawn's records now, whatever the backoff says; false when nothing needs it or no session, server
+    // Translates the pawn's records now, whatever the backoff says; false when nothing needs it or no session, runtime
     // or name is there.
     public bool Now(int pawn)
     {
@@ -142,7 +142,7 @@ public sealed class RecordTranslator
     }
 
     // The scheduled task: a new session or a new language starts the quiet pass over, a run that never answered is
-    // given up, and while the server is Online and the job client idle the next waiting pawn starts.
+    // given up, and while the runtime is Online and the job client idle the next waiting pawn starts.
     public void Tick()
     {
         if (Verse.Current.ProgramState != ProgramState.Playing) return;

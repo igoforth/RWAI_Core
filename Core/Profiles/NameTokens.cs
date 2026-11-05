@@ -269,6 +269,17 @@ public sealed class NameDirectory(IReadOnlyDictionary<string, string> names, IRe
 
     public static NameDirectory Empty { get; } = new(new Dictionary<string, string>(StringComparer.Ordinal));
 
+    // Every key the directory renders, with what it renders as now: a name, or a label for a pawn without one.
+    public IReadOnlyDictionary<string, string> Current
+    {
+        get
+        {
+            var all = new Dictionary<string, string>(labels, StringComparer.Ordinal);
+            foreach (var (key, name) in names) all[key] = name;
+            return all;
+        }
+    }
+
     public string? Resolve(string key) => names.TryGetValue(key, out var name) ? name : null;
 
     public bool IsLabel(string key) => labels.ContainsKey(key);

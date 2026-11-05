@@ -174,7 +174,7 @@ public class JobClientTests
         var board = client.Monitor.Board;
         Assert.Empty(board.InFlight);
         Assert.Equal([JobOutcome.Ok, JobOutcome.Cancelled], board.History.Select(e => e.Outcome));
-        Assert.Equal("cancelled on the server", board.History[1].Summary);
+        Assert.Equal("cancelled", board.History[1].Summary);
         Assert.True(client.IsConnected);
     }
 

@@ -53,7 +53,7 @@ public class ConsolidationBuilderTests : LedgerTest
     {
         var w = new RawLedger(OpenFile());
         var seqs = ConsolidationFixture.Write(w);
-        return (ConsolidationFixture.WindowJob(seqs, DbPath()), ConsolidationFixture.RebuildJob(seqs, DbPath()), w);
+        return (ConsolidationFixture.WindowJob(seqs), ConsolidationFixture.RebuildJob(seqs), w);
     }
 
     [Theory]

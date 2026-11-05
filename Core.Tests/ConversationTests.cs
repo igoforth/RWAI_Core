@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using AICore.Conversations;
 using AICore.Ledger;
 using AICore.Profiles;
+using AICore.Providers;
 
 namespace AICore.Tests;
 
@@ -327,10 +328,10 @@ public class ConversationSchedulerTests
     public void The_plan_cap_stops_every_conversation_until_the_limit_is_ok()
     {
         var scheduler = new ConversationScheduler(BudgetPolicy.For(ModelProvider.ChatGpt, ModelSize.SMALL));
-        scheduler.Limit("plan_cap");
+        scheduler.Limit(ProviderLimit.PlanCap);
         Assert.Equal("budget", scheduler.Offer(Talk("a", ConversationTier.A), SchedulerGate.Open, 0, 0).Reason);
 
-        scheduler.Limit("ok");
+        scheduler.Limit(ProviderLimit.Ok);
         Assert.True(scheduler.Offer(Talk("b", ConversationTier.A), SchedulerGate.Open, 60, 0).Admitted);
     }
 }
@@ -478,17 +479,6 @@ public class ConversationEffectsTests
         Assert.Equal("chitchat", ConversationEffects.Clamp(kind[1], new ConversationSide(1, 0, "none", 0)).Thought);
         Assert.Equal("none", ConversationEffects.Clamp(ConversationCatalog.Slight.DyadSides()[1], new ConversationSide(1, 0, "none", 0)).Thought);
         Assert.Equal("none", ConversationEffects.Clamp(ConversationCatalog.FightAftermath.DyadSides()[0], new ConversationSide(0, 1, "none", 0)).Thought);
-    }
-
-    [Fact]
-    public void The_wire_offers_none_where_it_means_chitchat()
-    {
-        var wire = ConverseWire.Params(new Job.Conversation("c",
-            new ConversationTrigger("interaction", "Chitchat", "chitchat", ConversationTier.C, 1, "Ada makes small talk with Bo.", null,
-                ConversationCatalog.ChitchatSpec.DyadSides(), [ConversationEscalation.None]),
-            [new ConversationSpeaker(1, "Ada", null, 30, "", ""), new ConversationSpeaker(2, "Bo", null, 30, "", "")], [], "", "",
-            LineBounds.Dyad(300), []), SupportedLanguage.English);
-        Assert.Equal([["none"], ["none", "slighted"]], wire.Trigger.Sides.Select(s => s.Thoughts.Select(t => t.Tag).ToArray()));
     }
 
     [Fact]
@@ -913,211 +903,9 @@ public class SituationPhrasesTests
     }
 }
 
-// The converse wire as the server reads it: snake_case, the trigger's sides with their options, names as pairs.
-public class ConverseWireTests
+// Stored conversation payloads from before the reply lost its decision still read.
+public class ConversationPayloadTests
 {
-    private static Job.Conversation Sample() => new(
-        "c1",
-        new ConversationTrigger("interaction", "Insult", "insult", ConversationTier.B, 5, "Ada insulted Bo.", null,
-            ConversationCatalog.Insult.DyadSides(), ConversationCatalog.Offered(ConversationCatalog.Insult, -30, fightRolled: false)),
-        [new ConversationSpeaker(412, "Ada", "female", 34, "Ada: card", "Ada is eating."), new ConversationSpeaker(977, "Bo", "male", 29, "Bo: card", "Bo is cooking.")],
-        [new ConversationListener(1203, "Cy", "eating at the next table")],
-        "Evening.",
-        "",
-        ConversationCatalog.Lines(ConversationCatalog.Insult, fightRolled: false),
-        [new NamedText("pawn:412", "Ada"), new NamedText(NameKeys.Colony, "The Kinship")]);
-
-    [Fact]
-    public void The_params_carry_the_documented_fields()
-    {
-        var json = JsonSerializer.Serialize(ConverseWire.Params(Sample(), SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
-        using var doc = JsonDocument.Parse(json);
-        var root = doc.RootElement;
-
-        Assert.Equal((int)SupportedLanguage.English, root.GetProperty("language").GetInt32());
-        var trigger = root.GetProperty("trigger");
-        Assert.Equal("B", trigger.GetProperty("tier").GetString());
-        Assert.False(trigger.TryGetProperty("decision", out _));
-        Assert.Equal(JsonValueKind.Null, trigger.GetProperty("about").ValueKind);
-        Assert.Equal(JsonValueKind.Null, trigger.GetProperty("ending").ValueKind);
-        Assert.False(trigger.TryGetProperty("fight", out _));
-        var recipient = trigger.GetProperty("sides")[1];
-        Assert.Equal((1, 0), (recipient.GetProperty("from").GetInt32(), recipient.GetProperty("to").GetInt32()));
-        Assert.Equal("insulted", recipient.GetProperty("thoughts")[0].GetProperty("tag").GetString());
-        Assert.Equal(-15, recipient.GetProperty("thoughts")[0].GetProperty("min").GetInt32());
-        Assert.Equal(["none", "cold_shoulder"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
-        Assert.Equal("Ada: card", root.GetProperty("speakers")[0].GetProperty("card").GetString());
-        var lines = root.GetProperty("lines");
-        Assert.Equal((1, 8, 360), (lines.GetProperty("min").GetInt32(), lines.GetProperty("max").GetInt32(), lines.GetProperty("budget").GetInt32()));
-        Assert.False(lines.TryGetProperty("max_chars", out _));
-        Assert.Equal("Ada", root.GetProperty("names").GetProperty("pawn:412").GetString());
-        Assert.Equal("The Kinship", root.GetProperty("names").GetProperty("colony").GetString());
-    }
-
-    [Fact]
-    public void A_rolled_outcome_travels_as_its_ending_word_beside_the_calm_word()
-    {
-        var spec = ConversationCatalog.RomanceAttempt;
-        var job = Sample() with
-        {
-            Trigger = new ConversationTrigger("interaction", spec.Def, "romance attempt", spec.Tier, spec.Severity, "Ada makes a romantic advance on Bo.", null,
-                spec.DyadSides(), ConversationCatalog.Offered(spec, 0, fightRolled: false), ConversationEnding.RomanceRebuffed),
-        };
-        var json = JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
-        using var doc = JsonDocument.Parse(json);
-        var trigger = doc.RootElement.GetProperty("trigger");
-
-        Assert.Equal("romance_rebuffed", trigger.GetProperty("ending").GetString());
-        Assert.Equal(["none"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
-        Assert.Equal(0, trigger.GetProperty("sides").GetArrayLength());
-    }
-
-    [Fact]
-    public void A_conversation_s_ending_round_trips_through_the_payload()
-    {
-        var payload = new EventPayload.Conversation("interaction", "Breakup", 7, 100, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")], null, "",
-            [new ConversationLine(0, "We need to talk.")], null, "none", Ending: "talked_out");
-
-        var read = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(payload.ToJson()));
-        Assert.Equal("talked_out", read.Ending);
-        Assert.Contains("\"ending\":\"talked_out\"", payload.ToJson(), StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void A_rolled_fight_travels_as_the_ending_with_its_word_alone_and_its_budget()
-    {
-        var job = Sample() with
-        {
-            Trigger = Sample().Trigger with { Escalations = ConversationCatalog.Offered(ConversationCatalog.Insult, -30, fightRolled: true), Ending = ConversationCatalog.Ending(fightRolled: true) },
-            Lines = ConversationCatalog.Lines(ConversationCatalog.Insult, fightRolled: true),
-        };
-        var json = JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
-        using var doc = JsonDocument.Parse(json);
-        var trigger = doc.RootElement.GetProperty("trigger");
-
-        Assert.Equal("social_fight", trigger.GetProperty("ending").GetString());
-        Assert.Equal(["social_fight"], trigger.GetProperty("escalations").EnumerateArray().Select(e => e.GetString()));
-        Assert.Equal(540, doc.RootElement.GetProperty("lines").GetProperty("budget").GetInt32());
-    }
-
-    [Fact]
-    public void The_reply_reads_back_into_the_result_case()
-    {
-        const string reply = """{"lines":[{"speaker":0,"text":"You burned the stew."},{"speaker":1,"text":"Cook it yourself."}],"sides":[{"from":1,"to":0,"thought":"insulted","opinion":-9}],"escalation":"cold_shoulder","note":null}""";
-        var wire = JsonSerializer.Deserialize(reply, RpcJsonContext.Default.ConverseWireResult)!;
-
-        var result = ConverseWire.Result(Sample(), wire);
-
-        Assert.Equal("c1", result.Key);
-        Assert.Equal(2, result.Lines.Count);
-        Assert.Equal(new ConversationSide(1, 0, "insulted", -9), Assert.Single(result.Sides));
-        Assert.Equal("cold_shoulder", result.Escalation);
-    }
-
-    [Fact]
-    public void The_past_talks_and_the_topics_travel_and_used_and_gist_read_back()
-    {
-        var job = Sample() with
-        {
-            Talked = ["the clay for the oven (3 hours ago)"],
-            Topics = [new TopicOffer(0, "a want", "a full kitchen"), new TopicOffer(1, "shared, 2 days ago", "the raid")],
-        };
-        var json = JsonSerializer.Serialize(ConverseWire.Params(job, SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
-        using var doc = JsonDocument.Parse(json);
-
-        Assert.Equal("the clay for the oven (3 hours ago)", doc.RootElement.GetProperty("talked")[0].GetString());
-        var topic = doc.RootElement.GetProperty("topics")[1];
-        Assert.Equal((1, "shared, 2 days ago", "the raid"), (topic.GetProperty("speaker").GetInt32(), topic.GetProperty("label").GetString(), topic.GetProperty("text").GetString()));
-
-        const string reply = """{"lines":[{"speaker":0,"text":"A kitchen."}],"sides":[],"escalation":"none","note":null,"used":[1,1,7,-1],"gist":" a full kitchen "}""";
-        var result = ConverseWire.Result(job, JsonSerializer.Deserialize(reply, RpcJsonContext.Default.ConverseWireResult)!);
-        Assert.Equal([1], result.Used!);
-        Assert.Equal("a full kitchen", result.Gist);
-
-        var plain = JsonSerializer.Serialize(ConverseWire.Params(Sample(), SupportedLanguage.English), RpcJsonContext.Default.ConverseParams);
-        using var empty = JsonDocument.Parse(plain);
-        Assert.Equal(0, empty.RootElement.GetProperty("topics").GetArrayLength());
-        var old = ConverseWire.Result(Sample(), JsonSerializer.Deserialize("""{"lines":[],"sides":[],"escalation":"none"}""", RpcJsonContext.Default.ConverseWireResult)!);
-        Assert.Empty(old.Used!);
-        Assert.Null(old.Gist);
-    }
-
-    [Fact]
-    public void The_conversation_event_keeps_its_gist_and_topics()
-    {
-        var payload = new EventPayload.Conversation("interaction", "DeepTalk", 77, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
-            null, "", [new ConversationLine(0, "Sit.")], null, "none", "⟦pawn:2|Bo⟧'s stew", [new TopicRef(0, "want", "want", Told: true)]);
-
-        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(payload.ToJson()));
-
-        Assert.Equal("⟦pawn:2|Bo⟧'s stew", back.Gist);
-        Assert.Equal(new TopicRef(0, "want", "want", true), Assert.Single(back.Topics!));
-        Assert.Contains("\"gist\":", payload.ToJson(), StringComparison.Ordinal);
-        Assert.Equal([new NamedText("pawn:2", "Bo")], PayloadPeople.Placeholders(back).Distinct());
-    }
-
-    [Fact]
-    public void The_conversation_event_round_trips_through_the_ledger_json()
-    {
-        var payload = new EventPayload.Conversation("interaction", "DeepTalk", 77, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
-            null, "the dining room", [new ConversationLine(0, "⟦pawn:2|Bo⟧, sit.")], [new ConversationSide(1, 0, "deep_talk", 8)], "none");
-
-        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(payload.ToJson()));
-
-        Assert.Equal(EventKind.Conversation, back.Kind);
-        Assert.Contains("\"kind\":\"conversation\"", payload.ToJson(), StringComparison.Ordinal);
-        Assert.Contains("\"log_id\":77", payload.ToJson(), StringComparison.Ordinal);
-        Assert.Equal(payload.Lines, back.Lines);
-        Assert.Equal(payload.Sides, back.Sides);
-    }
-
-    [Fact]
-    public void A_thought_line_round_trips_and_a_spoken_line_stores_no_thought_field()
-    {
-        var payload = new EventPayload.Conversation("interaction", "Slight", 78, 1_000, new PawnRef(1, "Ada"), [new PawnRef(1, "Ada"), new PawnRef(2, "Bo")],
-            null, "", [new ConversationLine(0, "Nice hat."), new ConversationLine(1, "As if she knows hats.", Thought: true)], null, "none");
-        var json = payload.ToJson();
-
-        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(json));
-
-        Assert.Equal(payload.Lines, back.Lines);
-        Assert.Null(back.Lines[0].Thought);
-        Assert.True(back.Lines[1].Thought);
-        Assert.Contains("{\"speaker\":0,\"text\":\"Nice hat.\"}", json, StringComparison.Ordinal);
-        Assert.Contains("\"thought\":true", json, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void A_conversation_stored_before_thoughts_reads_every_line_as_spoken()
-    {
-        const string stored = """{"kind":"conversation","trigger":"interaction","def":"Chitchat","log_id":5,"trigger_tick":1000,"initiator":{"id":1,"name":"Ada"},"speakers":[{"id":1,"name":"Ada"},{"id":2,"name":"Bo"}],"place":"","lines":[{"speaker":0,"text":"Cold out."},{"speaker":1,"text":"It is."}],"escalation":"none"}""";
-
-        var back = Assert.IsType<EventPayload.Conversation>(EventPayload.FromJson(stored));
-
-        Assert.All(back.Lines, l => Assert.Null(l.Thought));
-    }
-
-    [Fact]
-    public void Clean_keeps_a_thought_marked_and_reads_any_other_line_as_spoken()
-    {
-        IReadOnlyList<ConversationLine> reply = [new(0, "Hello.", Thought: false), new(1, " Not  now. ", Thought: true), new(0, "Fine.")];
-
-        var lines = ConversationLines.Clean(reply, 2, new LineBounds(1, 8, 100));
-
-        Assert.Equal([new ConversationLine(0, "Hello."), new ConversationLine(1, "Not now.", true), new ConversationLine(0, "Fine.")], lines);
-    }
-
-    [Fact]
-    public void A_reply_s_thoughts_read_back_into_the_result_case()
-    {
-        const string reply = """{"lines":[{"speaker":0,"text":"Lovely stew."},{"speaker":0,"text":"Too much salt again.","thought":true},{"speaker":1,"text":"Thanks."}],"sides":[],"escalation":"none","note":null}""";
-
-        var result = ConverseWire.Result(Sample(), JsonSerializer.Deserialize(reply, RpcJsonContext.Default.ConverseWireResult)!);
-
-        Assert.Equal([null, true, null], result.Lines.Select(l => l.Thought));
-        Assert.Equal("Too much salt again.", result.Lines[1].Text);
-    }
-
     [Fact]
     public void A_stored_conversation_with_a_decision_field_still_reads()
     {
@@ -1133,8 +921,7 @@ public class ConverseWireTests
     }
 }
 
-// The server counts a line and trims a reply the same way (AIServer/tests/test_measure.py reads the same cases from
-// its copy, AIServer/tests/fixtures/conversation_lengths.json, and checks that the two copies are one file).
+// The shared length cases: how a line is counted and how a reply is trimmed to its budget.
 public class MeasureParityTests
 {
     private static readonly Lazy<JsonNode> Cases = new(() => JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ConversationLengths.json")))!);

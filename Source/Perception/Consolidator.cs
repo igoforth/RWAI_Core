@@ -10,8 +10,8 @@ namespace AICore.Perception;
 // colonist's sleep state (the job driver's asleep flag, as RestUtility.Awake reads it) and feeds LullDetector. A lull
 // collects the pawn's facts on the game thread, then plans on the thread pool (the memory row and the window, read
 // through the session), submits the job, and applies the result back on the game thread, where a result for a
-// session that is no longer current is dropped. Pawns are skipped while the server is not Online and catch up at
-// their next lull. The job carries the current names of the placeholders the server will read in the pawn's rows, and
+// session that is no longer current is dropped. Pawns are skipped while the runtime is not Online and catch up at
+// their next lull. The builder renders the placeholders it reads in the pawn's rows with the game's current names, and
 // the reasons and memory are stored with the names the job had replaced by placeholders (GameNames.ForJob over the
 // window's people and those placeholders).
 public sealed class Consolidator
@@ -53,7 +53,7 @@ public sealed class Consolidator
 
     public LullDetector Detector => detector;
 
-    // Runs the job once the pawn's stored parts are in the current language (the server reads them from the ledger
+    // Runs the job once the pawn's stored parts are in the current language (the builder reads them from the ledger
     // as the anchors, so a part in another language is translated and stored first); without it the job goes at once.
     // Game thread.
     public Action<int, Action>? Prepare { get; set; }
@@ -62,8 +62,8 @@ public sealed class Consolidator
     // picked from it (one the pawn would tell its grandchildren about); a rebuild re-sorts old history and never calls it.
     public Action<int, long>? Remarkable { get; set; }
 
-    // A consolidation now, whatever the lull rules say; false when no game, session or server is there for it, or the
-    // pawn already has a consolidation or rebuild in flight (jobs answer in any order once the server runs several at
+    // A consolidation now, whatever the lull rules say; false when no game, session or runtime is there for it, or the
+    // pawn already has a consolidation or rebuild in flight (jobs answer in any order once the provider runs several at
     // once, so one pawn never has two).
     public bool Consolidate(Pawn pawn)
     {
@@ -82,9 +82,9 @@ public sealed class Consolidator
     // seq 0 through the pawn's newest event now, each an ordinary consolidation marked Rebuild so only what this run
     // wrote anchors it, applied as usual (new salience rows and a new memory row per window; nothing is overwritten,
     // the newest visible row wins). No lull fires for the pawn while it runs. Returns the window count (0 when the
-    // pawn has no events), or null when no game, session or server is there, or a rebuild or consolidation of the pawn
+    // pawn has no events), or null when no game, session or runtime is there, or a rebuild or consolidation of the pawn
     // is in flight: its windows go one at a time, each sent from the previous one's answer, and never beside another
-    // job for the pawn, since jobs answer in any order once the server runs several at once.
+    // job for the pawn, since jobs answer in any order once the provider runs several at once.
     // Game thread.
     public int? Reconsolidate(Pawn pawn)
     {
@@ -105,7 +105,7 @@ public sealed class Consolidator
         return windows.Count;
     }
 
-    // Stops a pawn's rebuild: the window in flight is cancelled on the server and no further window is sent. The
+    // Stops a pawn's rebuild: the window in flight is cancelled and no further window is sent. The
     // windows already applied stay. False when none is running.
     public bool CancelReconsolidation(Pawn pawn)
     {
@@ -181,7 +181,7 @@ public sealed class Consolidator
         (int)Math.Round((pawn.needs?.mood?.CurLevelPercentage ?? 0.5f) * 100));
 
     // Worker: sends the run's next window once the file holds everything the window before it wrote, since the
-    // server reads that memory row and those scores as the anchors.
+    // builder reads that memory row and those scores as the anchors.
     private void SubmitWindow(Rebuild run)
     {
         if (run.Cancelled)
@@ -205,7 +205,7 @@ public sealed class Consolidator
             _ = GameThread.Perform(() => EndRebuild(run, "the ledger could not be read"));
             return;
         }
-        var job = new Job.Consolidation(run.Session.File.Path, run.Session.Chain, run.Pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, run.Tick, run.Facts, Rebuild: true, names.Current);
+        var job = new Job.Consolidation(run.Pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, run.Tick, run.Facts, Rebuild: true);
         var language = UpdateLanguage.ActiveLanguage;
         var jobId = client.Submit<JobResult.Consolidation>(
             job,
@@ -281,7 +281,7 @@ public sealed class Consolidator
             return;
         }
 
-        // the server reads the window from the file, so it must hold every row the window counted
+        // the builder reads the window from the file, so it must hold every row the window counted
         if (!current.FlushAsync().Wait(TimeSpan.FromSeconds(5)))
             LogTool.Warning("Ledger writer is behind; the consolidation may see fewer events than it counted");
         JobNames names;
@@ -295,7 +295,7 @@ public sealed class Consolidator
             _ = GameThread.Perform(() => detector.Failed(pawn));
             return;
         }
-        var job = new Job.Consolidation(current.File.Path, current.Chain, pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, tick, facts, Names: names.Current);
+        var job = new Job.Consolidation(pawn, request.SinceSeq, request.ThroughSeq, ConsolidationLimits.MaxEvents, tick, facts);
         var language = UpdateLanguage.ActiveLanguage;
         var accepted = client.AddJob<JobResult.Consolidation>(job, result => GameThread.Perform(() =>
         {
@@ -315,10 +315,9 @@ public sealed class Consolidator
 }
 
 // The names of one consolidation, read on the worker that submits it: the people the window's events and the anchors'
-// top memories name (with the placeholders of their conversation lines), the placeholders the pawn's rows and score
-// reasons hold, and the current names of all those keys, which the job carries for the server's reads. Set builds, on
-// the game thread, the names the reply is stored against.
-internal sealed record JobNames(IReadOnlyList<Profiles.NamedText> People, IReadOnlyList<Profiles.NamedText> Placeholders, IReadOnlyDictionary<string, string> Current)
+// top memories name (with the placeholders of their conversation lines) and the placeholders the pawn's rows and score
+// reasons hold. Set builds, on the game thread, the names the reply is stored against.
+internal sealed record JobNames(IReadOnlyList<Profiles.NamedText> People, IReadOnlyList<Profiles.NamedText> Placeholders)
 {
     public static JobNames Read(LedgerSession session, int pawn, ConsolidationRequest request, long nowTick, bool rebuild)
     {
@@ -329,7 +328,7 @@ internal sealed record JobNames(IReadOnlyList<Profiles.NamedText> People, IReadO
                 .Concat(Profiles.StoredNameInputs.AnchorPeople(session, pawn, nowTick, rebuild ? request.SinceSeq : null))
                 .Distinct(),
         ];
-        return new JobNames(people, placeholders, Profiles.GameNames.Directory.Subset(placeholders.Concat(people).Select(p => p.Key)));
+        return new JobNames(people, placeholders);
     }
 
     public Profiles.NameSet Set(int pawn) => Profiles.GameNames.ForJob(pawn, People, Placeholders);
