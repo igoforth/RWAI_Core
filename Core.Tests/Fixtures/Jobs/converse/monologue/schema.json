@@ -1,0 +1,40 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "object",
+ "properties": {
+  "interaction": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 2,
+   "items": {
+    "type": "object",
+    "properties": {
+     "pawn": {
+      "type": "string",
+      "enum": [
+       "Ada"
+      ]
+     },
+     "line": {
+      "type": "string",
+      "pattern": "^(\"[^\"*\\\\\\x00-\\x1f]{1,160}\"|\\*[^\"*\\\\\\x00-\\x1f]{1,160}\\*)$"
+     }
+    },
+    "required": [
+     "pawn",
+     "line"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "gist": {
+   "type": "string",
+   "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+  }
+ },
+ "required": [
+  "interaction",
+  "gist"
+ ],
+ "additionalProperties": false
+}

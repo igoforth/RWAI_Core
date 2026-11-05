@@ -197,6 +197,11 @@
         <Compile Include="Jobs\PersonaBuilder.cs" />
         <Compile Include="Jobs\SagaBuilder.cs" />
         <Compile Include="Jobs\TranslationBuilder.cs" />
+        <Compile Include="Jobs\ConsolidationBuilder.cs" />
+        <Compile Include="Jobs\ConversationBuilder.cs" />
+        <Compile Include="Jobs\ConversationFacts.cs" />
+        <Compile Include="Jobs\ConversationPrompt.cs" />
+        <Compile Include="Jobs\ConversationShape.cs" />
         <Compile Include="Jobs\JobBuilders.cs" />
     </ItemGroup>
 

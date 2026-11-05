@@ -1,0 +1,15 @@
+Ada (female, 20): Ada, easy.
+
+Bo (male, 21): Bo, easy.
+
+Cy (female, 22): Cy, easy.
+
+Dee (male, 23): Dee, easy.
+
+Where and when it happens: Evening. The rec room.
+How Ada is right now: Ada is relaxing.
+How Bo is right now: Bo is relaxing.
+How Cy is right now: Cy is relaxing.
+How Dee is right now: Dee is relaxing.
+
+What happens: Ada gets a conversation going with Bo, Cy and Dee.

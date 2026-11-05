@@ -1,0 +1,334 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "object",
+ "properties": {
+  "interaction": {
+   "type": "array",
+   "minItems": 3,
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "properties": {
+     "pawn": {
+      "type": "string",
+      "enum": [
+       "Ada",
+       "Bo",
+       "Cy",
+       "Dee"
+      ]
+     },
+     "line": {
+      "type": "string",
+      "pattern": "^(\"[^\"*\\\\\\x00-\\x1f]{1,420}\"|\\*[^\"*\\\\\\x00-\\x1f]{1,420}\\*)$"
+     }
+    },
+    "required": [
+     "pawn",
+     "line"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "changes": {
+   "type": "object",
+   "properties": {
+    "Bo→Ada": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "none"
+        },
+        "opinion": {
+         "type": "integer",
+         "const": 0
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "slighted"
+        },
+        "opinion": {
+         "type": "integer",
+         "enum": [
+          -3,
+          -2,
+          -1
+         ]
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "Cy→Ada": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "none"
+        },
+        "opinion": {
+         "type": "integer",
+         "const": 0
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "slighted"
+        },
+        "opinion": {
+         "type": "integer",
+         "enum": [
+          -3,
+          -2,
+          -1
+         ]
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "Dee→Ada": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "none"
+        },
+        "opinion": {
+         "type": "integer",
+         "const": 0
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "slighted"
+        },
+        "opinion": {
+         "type": "integer",
+         "enum": [
+          -3,
+          -2,
+          -1
+         ]
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    }
+   },
+   "required": [
+    "Bo→Ada",
+    "Cy→Ada",
+    "Dee→Ada"
+   ],
+   "additionalProperties": false
+  },
+  "knows": {
+   "type": "object",
+   "properties": {
+    "Ada→Bo": {
+     "type": "object",
+     "properties": {
+      "learned": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[^\"\\\\\\x00-\\x1f]{2,89}[.!?…。！？؟]$"
+       },
+       "maxItems": 1
+      },
+      "impression": {
+       "type": "string",
+       "pattern": "^[^\"\\\\\\x00-\\x1f]{2,99}[.!?…。！？؟]$"
+      }
+     },
+     "required": [
+      "learned",
+      "impression"
+     ],
+     "additionalProperties": false
+    },
+    "Bo→Ada": {
+     "type": "object",
+     "properties": {
+      "learned": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[^\"\\\\\\x00-\\x1f]{2,89}[.!?…。！？؟]$"
+       },
+       "maxItems": 1
+      },
+      "impression": {
+       "type": "string",
+       "pattern": "^[^\"\\\\\\x00-\\x1f]{2,99}[.!?…。！？؟]$"
+      }
+     },
+     "required": [
+      "learned",
+      "impression"
+     ],
+     "additionalProperties": false
+    },
+    "Ada→Cy": {
+     "type": "object",
+     "properties": {
+      "learned": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[^\"\\\\\\x00-\\x1f]{2,89}[.!?…。！？؟]$"
+       },
+       "maxItems": 1
+      },
+      "impression": {
+       "type": "string",
+       "pattern": "^[^\"\\\\\\x00-\\x1f]{2,99}[.!?…。！？؟]$"
+      }
+     },
+     "required": [
+      "learned",
+      "impression"
+     ],
+     "additionalProperties": false
+    },
+    "Cy→Ada": {
+     "type": "object",
+     "properties": {
+      "learned": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[^\"\\\\\\x00-\\x1f]{2,89}[.!?…。！？؟]$"
+       },
+       "maxItems": 1
+      },
+      "impression": {
+       "type": "string",
+       "pattern": "^[^\"\\\\\\x00-\\x1f]{2,99}[.!?…。！？؟]$"
+      }
+     },
+     "required": [
+      "learned",
+      "impression"
+     ],
+     "additionalProperties": false
+    },
+    "Ada→Dee": {
+     "type": "object",
+     "properties": {
+      "learned": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[^\"\\\\\\x00-\\x1f]{2,89}[.!?…。！？؟]$"
+       },
+       "maxItems": 1
+      },
+      "impression": {
+       "type": "string",
+       "pattern": "^[^\"\\\\\\x00-\\x1f]{2,99}[.!?…。！？؟]$"
+      }
+     },
+     "required": [
+      "learned",
+      "impression"
+     ],
+     "additionalProperties": false
+    },
+    "Dee→Ada": {
+     "type": "object",
+     "properties": {
+      "learned": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[^\"\\\\\\x00-\\x1f]{2,89}[.!?…。！？؟]$"
+       },
+       "maxItems": 1
+      },
+      "impression": {
+       "type": "string",
+       "pattern": "^[^\"\\\\\\x00-\\x1f]{2,99}[.!?…。！？؟]$"
+      }
+     },
+     "required": [
+      "learned",
+      "impression"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "Ada→Bo",
+    "Bo→Ada",
+    "Ada→Cy",
+    "Cy→Ada",
+    "Ada→Dee",
+    "Dee→Ada"
+   ],
+   "additionalProperties": false
+  },
+  "gist": {
+   "type": "string",
+   "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+  }
+ },
+ "required": [
+  "interaction",
+  "changes",
+  "knows",
+  "gist"
+ ],
+ "additionalProperties": false
+}

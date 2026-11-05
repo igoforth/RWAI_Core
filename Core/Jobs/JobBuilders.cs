@@ -17,5 +17,7 @@ public static class JobBuilders
         table[typeof(Job.Persona)] = new PersonaBuilder();
         table[typeof(Job.Saga)] = new SagaBuilder();
         table[typeof(Job.Translation)] = new TranslationBuilder();
+        table[typeof(Job.Consolidation)] = new ConsolidationBuilder();
+        table[typeof(Job.Conversation)] = new ConversationBuilder();
     }
 }

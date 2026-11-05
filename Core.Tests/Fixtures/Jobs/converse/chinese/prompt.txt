@@ -1,0 +1,13 @@
+Ada（female，34 岁）：Ada, blunt.
+
+Bo（male，29 岁）：Bo, proud.
+
+发生的地点与时间：Evening. The dining room.
+Ada 当前的状态：Ada is eating.
+Bo 当前的状态：Bo is tired.
+
+发生情况：Ada insults Bo.
+
+事后他们之间的关系可能会如何发展 (escalation)：
+- none：就此作罢，再无后续。
+- cold_shoulder：受犯者在一段时间内拒绝与对方交谈

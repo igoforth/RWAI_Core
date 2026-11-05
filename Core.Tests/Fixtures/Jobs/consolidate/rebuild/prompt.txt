@@ -1,0 +1,32 @@
+You are the memory of Ana, a colonist in a RimWorld colony. Age: 31. Gender: female. Traits: Brawler, Kind. Mood right now: 62 out of 100.
+
+Earlier memories of Ana:
+Current state:
+- Memory: Ana fought at the gate of The Kinship and saw Bo fall.
+- Origin: Born on a rimworld farm, Ana learned to fight before she learned to read. She came to The Kinship with the first ship.
+- Persona: fierce, blunt, hopeful; wants a quiet winter and Bo's respect; fears losing the well again and fire; habit when able: sharpens her knife at dusk
+- The player's notes: Keep her away from the stills.
+- Saga: day 1, 00h: Ana dug the first well.
+Top memories, most salient first:
+- day 1, 00h: note: the old well collapsed (salience 8, lasting: the well was home)
+- day 3, 01h: downed: Bo (colonist) was downed by gunshot at the hands of Mol (salience 7, lasting: Bo fell beside her)
+
+While awake, Ana took part in or noticed these 9 events, oldest first. Each line gives the event number in brackets, the time, the kind of event, what happened, and how Ana was there (as doer, subject, victim, witness, or heard it).
+[13] day 3, 01h: mental state: Cy went into tantrum (saw a friend fall) (heard it)
+[14] day 3, 01h: tale: social fight: Cy, Dee (as witness)
+[15] day 3, 02h: interaction: Bo: kind words with Ana (as subject)
+[16] day 3, 02h: thought: Ana felt: Colonist downed (-6 mood) about Bo (as subject)
+[17] day 3, 02h: message: Ana harvested the last of the corn. (as subject)
+[18] day 3, 02h: note: tripped over the dog (as subject)
+[19] day 3, 02h: carried off: Dee (colonist) was carried off by Mol of Pirates (as witness)
+[20] day 3, 03h: conversation: Bo and Ana talked (chitchat), the kitchen: Bo: "Ana, you held the gate." Ana: "Barely." (as subject)
+[21] day 3, 03h: art described: described the art "Weight of Dawn" (as doer)
+The others in these events: Cy, Dee (female), Bo (male), Mol.
+
+Ana is resting now, and the mind sorts the day. Go through the events in the order given. For each one write:
+- reason: one short clause, from Ana's point of view, saying why the event matters to Ana or why it passes by;
+- score: a whole number from 0 to 10 for how much the event matters to Ana, judged against the earlier memories, where 0 is forgotten by morning and 10 changes Ana's life;
+- decay: how long the event stays with Ana: fleeting for about a day, ordinary for about two weeks, lasting for a season, permanent for good;
+- open: whether Ana would bring it up: open (would tell anyone), close (only to someone close), private (keeps it to themselves).
+Then write memory: two to four sentences written fresh in your own words, opening with the name Ana and speaking of Ana in the third person throughout, that fold today's events into the earlier memories, keeping what still matters and letting go of what faded.
+Write the reasons and the memory in the language of these instructions, and keep names exactly as written.

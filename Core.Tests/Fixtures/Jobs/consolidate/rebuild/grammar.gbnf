@@ -1,0 +1,16 @@
+root ::= "{\"events\":[" e0 "," e1 "," e2 "," e3 "," e4 "," e5 "," e6 "," e7 "," e8 "],\"memory\":\"" memory "\"}"
+e0 ::= "{\"seq\":13,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e1 ::= "{\"seq\":14,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e2 ::= "{\"seq\":15,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e3 ::= "{\"seq\":16,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e4 ::= "{\"seq\":17,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e5 ::= "{\"seq\":18,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e6 ::= "{\"seq\":19,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e7 ::= "{\"seq\":20,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+e8 ::= "{\"seq\":21,\"reason\":\"" reason "\",\"score\":" score ",\"decay\":\"" decay "\",\"open\":\"" open "\"}"
+reason ::= char{1,160}
+memory ::= "Ana" " " char{1,1196}
+char ::= [^"\\\x00-\x1f]
+score ::= "10" | [0-9]
+decay ::= "fleeting" | "ordinary" | "lasting" | "permanent"
+open ::= "open" | "close" | "private"
