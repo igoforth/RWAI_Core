@@ -141,7 +141,7 @@ public static class UIRoot_UIRootUpdate_Patch
     {
         if (AICoreMod.Runtime is not { } runtime) return;
         AICoreMod.ChatGptAccount?.Pump(runtime.State);
-        AICoreMod.ClaudeCodeAccount?.Pump(runtime.State);
+        AICoreMod.ClaudeCodeAccount?.Pump();
     }
 
     public static void Postfix()

@@ -67,6 +67,10 @@ public static class ProviderErrorCodes
     public const string NoShape = "no_shape";
     public const string Unavailable = "unavailable";
     public const string Timeout = "timeout";
+    public const string NotOnPlan = "not_on_plan";
+    public const string NotManaged = "not_managed";
+    public const string InUse = "in_use";
+    public const string UnknownLogin = "unknown_login";
 }
 
 // The provider could not answer: not signed in, the plan's limit, the endpoint down, a rejected request. Code is the

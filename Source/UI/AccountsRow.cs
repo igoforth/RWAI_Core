@@ -21,7 +21,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     {
         Widgets.DrawBoxSolid(rect, Background);
         account.Pump(runtime.State);
-        claude.Pump(runtime.State);
+        claude.Pump();
         var row = new Rect(rect.x, rect.y, rect.width, ShelfLayout.AccountRowHeight);
         foreach (var provider in ModelProviders.Offered)
         {
