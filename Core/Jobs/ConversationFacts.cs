@@ -17,10 +17,12 @@ public sealed class ConversationFacts
 
     public ConversationFacts(Job.Conversation job, IReadOnlyDictionary<string, string>? names)
     {
+        ArgumentNullException.ThrowIfNull(job);
         Job = job;
         this.names = names;
         var plain = job.Speakers.Select(s => s.Name.Trim()).ToList();
-        Labels = [.. plain.Select((name, i) => plain.Count(n => string.Equals(n, name, StringComparison.Ordinal)) == 1 ? name : $"{name} ({I(i + 1)})")];
+        var shared = plain.GroupBy(name => name, StringComparer.Ordinal).Where(g => g.Skip(1).Any()).Select(g => g.Key).ToHashSet(StringComparer.Ordinal);
+        Labels = [.. plain.Select((name, i) => shared.Contains(name) ? $"{name} ({I(i + 1)})" : name)];
         Talked = [.. (job.Talked ?? []).Select(Render)];
         Topics = job.Topics ?? [];
         TopicOrder = [.. Enumerable.Range(0, Topics.Count).OrderBy(i => Topics[i].Speaker)];
@@ -65,11 +67,23 @@ public sealed class ConversationFacts
 
     public string Label(int speaker) => Labels[speaker];
 
-    public string SideKey(SideOptions side) => Labels[side.From] + Arrow + Labels[side.To];
+    public string SideKey(SideOptions side)
+    {
+        ArgumentNullException.ThrowIfNull(side);
+        return Labels[side.From] + Arrow + Labels[side.To];
+    }
 
-    public string KnowsKey(KnowsAsk ask) => Labels[ask.From] + Arrow + Labels[ask.To];
+    public string KnowsKey(KnowsAsk ask)
+    {
+        ArgumentNullException.ThrowIfNull(ask);
+        return Labels[ask.From] + Arrow + Labels[ask.To];
+    }
 
-    public static string Tag(ThoughtRange thought) => ConversationWords.Of(thought.Thought);
+    public static string Tag(ThoughtRange thought)
+    {
+        ArgumentNullException.ThrowIfNull(thought);
+        return ConversationWords.Of(thought.Thought);
+    }
 
     public string Render(string? text) => text is null ? "" : NameTokens.Render(text, key => names is not null && names.TryGetValue(key, out var name) ? name : null).Trim();
 

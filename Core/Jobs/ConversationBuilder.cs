@@ -93,7 +93,7 @@ public sealed class ConversationBuilder : IJobBuilder
 // ConversationLines.Fit), the sides, the escalation, the ids taken up, the gist and the knowledge. The lines, the
 // sides and the escalation are checked and fail the talk when they break the bounds; the topics, the gist and the
 // knowledge inform later talks and decide nothing, so a reply may lack them or hold a malformed entry without failing.
-public static class ConversationReply
+public static partial class ConversationReply
 {
     // A topic counts as touched by the lines when this share of its content words is said (at least 2 of them, or its
     // only one); a word of fewer than MinWord letters is no content word, and in a script written without spaces each
@@ -106,7 +106,8 @@ public static class ConversationReply
         "that this these those with from they them their there then than have were when what which while would could should about into your just been some more over only also like will said each very much".Split(' '),
         StringComparer.Ordinal);
 
-    private static readonly Regex Words = new(@"\w+", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
+    [GeneratedRegex(@"\w+", RegexOptions.CultureInvariant, 2000)]
+    private static partial Regex Words();
 
     public static JobResult.Conversation Read(string reply, ConversationFacts facts)
     {
@@ -232,7 +233,7 @@ public static class ConversationReply
         ArgumentNullException.ThrowIfNull(text);
         var words = new HashSet<string>(StringComparer.Ordinal);
 #pragma warning disable CA1308 // the words are compared lowered, as the server compared them
-        foreach (Match match in Words.Matches(text.ToLowerInvariant()))
+        foreach (Match match in Words().Matches(text.ToLowerInvariant()))
 #pragma warning restore CA1308
         {
             var word = match.Value;
@@ -259,7 +260,8 @@ public static class ConversationReply
         {
             var words = ContentWords(facts.Topics[index].Text, skip);
             var need = Math.Min(words.Count, Math.Max(2, (int)Math.Ceiling(TouchedShare * words.Count)));
-            if (words.Count > 0 && words.Count(said.Contains) >= need) found.Add(index);
+            var hits = words.Count(said.Contains);
+            if (words.Count > 0 && hits >= need) found.Add(index);
         }
         return found;
     }

@@ -126,13 +126,13 @@ public static class ConversationShape
     private static string ChangesGrammar(ConversationFacts facts)
     {
         var rules = new StringBuilder("changes ::= \"{\" ");
-        rules.Append(string.Join(" \",\" ", facts.Trigger.Sides.Select((_, i) => "s" + I(i)))).Append(" \"}\"\n");
+        rules.AppendJoin(" \",\" ", facts.Trigger.Sides.Select((_, i) => "s" + I(i))).Append(" \"}\"\n");
         for (var i = 0; i < facts.Trigger.Sides.Count; i++)
         {
             var side = facts.Trigger.Sides[i];
             var alternatives = side.Thoughts.Select((thought, j) =>
                 GrammarWriter.Literal(Json(facts.SideKey(side)) + ":{\"reaction\":" + Json(ConversationFacts.Tag(thought)) + ",\"opinion\":") + " o" + I(i) + "-" + I(j) + " \"}\"");
-            rules.Append('s').Append(I(i)).Append(" ::= ").Append(string.Join(" | ", alternatives)).Append('\n');
+            rules.Append('s').Append(I(i)).Append(" ::= ").AppendJoin(" | ", alternatives).Append('\n');
             for (var j = 0; j < side.Thoughts.Count; j++)
                 rules.Append('o').Append(I(i)).Append('-').Append(I(j)).Append(" ::= ").Append(Choice(Opinions(side.Thoughts[j]).Select(Json))).Append('\n');
         }
@@ -142,7 +142,7 @@ public static class ConversationShape
     private static string KnowsGrammar(ConversationFacts facts)
     {
         var rules = new StringBuilder("knows ::= \"{\" ");
-        rules.Append(string.Join(" \",\" ", facts.Knows.Select((_, i) => "k" + I(i)))).Append(" \"}\"\n");
+        rules.AppendJoin(" \",\" ", facts.Knows.Select((_, i) => "k" + I(i))).Append(" \"}\"\n");
         for (var i = 0; i < facts.Knows.Count; i++)
         {
             rules.Append('k').Append(I(i)).Append(" ::= ").Append(GrammarWriter.Literal(Json(facts.KnowsKey(facts.Knows[i])) + ":{\"learned\":["))
@@ -173,7 +173,7 @@ public static class ConversationShape
         for (var n = 1; n <= units; n++) rules.Append('l').Append(I(n)).Append(" ::= f").Append(I(n)).Append(" | st t").Append(I(n)).Append(" st\n");
         for (var i = 0; i < facts.Labels.Count; i++)
             rules.Append("sp").Append(I(i)).Append(" ::= ").Append(GrammarWriter.Literal("{\"pawn\":" + Json(facts.Labels[i]) + ",\"line\":\"")).Append('\n');
-        rules.Append("spk ::= ").Append(string.Join(" | ", facts.Labels.Select((_, i) => "sp" + I(i)))).Append('\n');
+        rules.Append("spk ::= ").AppendJoin(" | ", facts.Labels.Select((_, i) => "sp" + I(i))).Append('\n');
         rules.Append("sq ::= ").Append(GrammarWriter.Literal("\\\"")).Append('\n');
         rules.Append("st ::= ").Append(GrammarWriter.Literal(ThoughtMark.ToString())).Append('\n');
         rules.Append("q ::= ").Append(GrammarWriter.Literal("\"}")).Append('\n');

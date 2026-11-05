@@ -16,7 +16,7 @@ namespace AICore.Jobs;
 // the grammar tags the events with their seqs in order, so the local sampler never copies a number; the schema keys
 // them by seq, so a hosted reply carries those seqs and no others; Parse reads either and drops a stray.
 // ConsolidationLedger.Apply writes the salience rows and the memory row.
-public sealed class ConsolidationBuilder : IJobBuilder
+public sealed partial class ConsolidationBuilder : IJobBuilder
 {
     public const string RequestName = "consolidate";
 
@@ -36,7 +36,8 @@ public sealed class ConsolidationBuilder : IJobBuilder
 
     public static IReadOnlyList<string> OpennessNames { get; } = ["open", "close", "private"];
 
-    private static readonly Regex RegexSpecials = new(@"[\\^$.|?*+()\[\]{}]", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+    [GeneratedRegex(@"[\\^$.|?*+()\[\]{}]", RegexOptions.CultureInvariant, 1000)]
+    private static partial Regex RegexSpecials();
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
@@ -193,7 +194,7 @@ public sealed class ConsolidationBuilder : IJobBuilder
     private static string EventsGrammar(IReadOnlyList<long> seqs)
     {
         var rules = new StringBuilder();
-        rules.Append("events ::= \"[\" ").Append(string.Join(" \",\" ", seqs.Select((_, i) => "e" + I(i)))).Append(" \"]\"\n");
+        rules.Append("events ::= \"[\" ").AppendJoin(" \",\" ", seqs.Select((_, i) => "e" + I(i))).Append(" \"]\"\n");
         for (var i = 0; i < seqs.Count; i++)
         {
             rules.Append('e').Append(I(i)).Append(" ::= ")
@@ -204,8 +205,8 @@ public sealed class ConsolidationBuilder : IJobBuilder
         rules.Append("reason ::= char").Append(Repeat(1, ConsolidationLimits.MaxReasonLength)).Append('\n');
         rules.Append("char ::= ").Append(CharClass.Text.Pattern).Append('\n');
         rules.Append("score ::= \"10\" | [0-9]\n");
-        rules.Append("decay ::= ").Append(string.Join(" | ", DecayNames.Select(GrammarWriter.Literal))).Append('\n');
-        rules.Append("open ::= ").Append(string.Join(" | ", OpennessNames.Select(GrammarWriter.Literal))).Append('\n');
+        rules.Append("decay ::= ").AppendJoin(" | ", DecayNames.Select(GrammarWriter.Literal)).Append('\n');
+        rules.Append("open ::= ").AppendJoin(" | ", OpennessNames.Select(GrammarWriter.Literal)).Append('\n');
         return rules.ToString();
     }
 
@@ -222,7 +223,7 @@ public sealed class ConsolidationBuilder : IJobBuilder
     public static string RegexLiteral(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
-        return RegexSpecials.Replace(text, m => "\\" + m.Value);
+        return RegexSpecials().Replace(text, m => "\\" + m.Value);
     }
 
     // The verdicts for the given seqs (anything else is dropped) and the memory text, from either reply shape.
