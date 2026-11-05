@@ -1,3 +1,4 @@
+using AICore.Jobs;
 using AICore.Ledger;
 using AICore.Perception;
 using AICore.Profiles;
@@ -28,6 +29,14 @@ public class AICoreMod : Mod, ISettingsCardProvider
     // Who answers while the runtime is enabled, by the chosen provider, and the transport that runs their jobs.
     public static ModelHosts? Hosts { get; private set; }
     public static JobRunner? Runner { get; private set; }
+
+    // The builder for every job kind the runner answers in process.
+    private static Dictionary<Type, IJobBuilder> Builders()
+    {
+        var table = new Dictionary<Type, IJobBuilder>();
+        JobBuilders.Register(table);
+        return table;
+    }
     // One HTTP client for the downloads and the providers, alive for the game's lifetime.
     public static HttpClient Http { get; } = RuntimeInstall.CreateHttpClient();
     // The hosted providers' accounts as the settings UI drives them, shared by the accounts strip and the Runtime card.
@@ -84,7 +93,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
             () => modVersion,
             () => settings.Provider);
         Server = server;
-        var runner = new JobRunner(new Dictionary<Type, IJobBuilder>(), () => Ledger?.Session?.Query, fallback: () => server.Transport);
+        var runner = new JobRunner(Builders(), () => Ledger?.Session?.Query, fallback: () => server.Transport);
         Runner = runner;
         RuntimeSupervisor? supervisor = null;
         var slots = new Dictionary<ModelProvider, ProviderSlot>

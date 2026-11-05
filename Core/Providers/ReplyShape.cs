@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 
 namespace AICore.Providers;
 
@@ -53,6 +54,24 @@ public abstract record ReplyShape
     public static ReplyShape Arr(ReplyShape item, int min, int max) => new ArrayShape(item, min, max);
 
     public static ReplyShape Nullable(ReplyShape inner) => new NullableShape(inner);
+
+    // The literal null: a field the reply writes nothing into.
+    public static ReplyShape Null { get; } = new NullShape();
+
+    // One of the listed integers, in the listed order.
+    public static ReplyShape Choice(IReadOnlyList<int> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        return values.Count > 0 ? new ChoiceShape(values) : throw new ArgumentException("a choice lists at least one value", nameof(values));
+    }
+
+    // A text that opens with the name and a space and runs on for 1 to cap - name - 1 characters of the Text class,
+    // so the whole stays within cap: the third-person opening the profile jobs force.
+    public static ReplyShape Named(string name, int cap)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        return new NamedShape(name, cap);
+    }
 
     // A value whose schema and grammar are written by hand: the schema node as is, the grammar rules verbatim, and
     // the name of the rule among them that the value fits. The rules must not name root or collide with the
@@ -189,6 +208,35 @@ public abstract record ReplyShape
             body.Append(GrammarWriter.Literal("]"));
             return writer.Rule(hint, body.ToString());
         }
+    }
+
+    private sealed record NullShape : ReplyShape
+    {
+        internal override JsonNode SchemaNode() => new JsonObject { ["type"] = "null" };
+
+        internal override string GrammarTerm(GrammarWriter writer, string hint) => GrammarWriter.Literal("null");
+    }
+
+    private sealed record ChoiceShape(IReadOnlyList<int> Values) : ReplyShape
+    {
+        internal override JsonNode SchemaNode() => new JsonObject { ["type"] = "integer", ["enum"] = new JsonArray([.. Values.Select(v => (JsonNode)JsonValue.Create(v))]) };
+
+        internal override string GrammarTerm(GrammarWriter writer, string hint) =>
+            writer.Rule(hint, string.Join(" | ", Values.Select(v => GrammarWriter.Literal(v.ToString(CultureInfo.InvariantCulture)))));
+    }
+
+    private sealed record NamedShape(string Name, int Cap) : ReplyShape
+    {
+        private static readonly Regex RegexSpecials = new(@"[\\^$.|?*+()\[\]{}]", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+
+        // What follows the name and its space.
+        private int Rest => Math.Max(1, Cap - Name.Length - 1);
+
+        internal override JsonNode SchemaNode() =>
+            new JsonObject { ["type"] = "string", ["pattern"] = "^" + RegexSpecials.Replace(Name, m => "\\" + m.Value) + " " + CharClass.Text.Pattern + string.Create(CultureInfo.InvariantCulture, $"{{1,{Rest}}}") + "$" };
+
+        internal override string GrammarTerm(GrammarWriter writer, string hint) =>
+            writer.Rule(hint, "\"\\\"\" " + GrammarWriter.StringLiteral(Name + " ") + " " + writer.Class(CharClass.Text) + string.Create(CultureInfo.InvariantCulture, $"{{1,{Rest}}}") + " \"\\\"\"");
     }
 
     private sealed record NullableShape(ReplyShape Inner) : ReplyShape

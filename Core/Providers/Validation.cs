@@ -14,12 +14,30 @@ public static class Validation
     public static string DefaultRetryFrame(string error) =>
         "Your previous reply did not fit the required shape: " + error + "\nReply once more in exactly the shape asked for, with that corrected.";
 
-    public static async Task<StructuredReply> OnceAsync(IProvider provider, StructuredRequest request, Func<string, string> retryFrame, CancellationToken token)
+    public static Task<StructuredReply> OnceAsync(IProvider provider, StructuredRequest request, Func<string, string> retryFrame, CancellationToken token) =>
+        OnceAsync(provider, request, retryFrame, null, token);
+
+    // fault reads a reply that is in shape for what the shape cannot say (a translation that lost a name's marker) and
+    // gives what is wrong, or null. A faulted reply is asked for once more with the frame carrying the fault, in shape
+    // again; a second fault fails the job.
+    public static async Task<StructuredReply> OnceAsync(IProvider provider, StructuredRequest request, Func<string, string> retryFrame, Func<string, string?>? fault, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(retryFrame);
-        var reply = await provider.CompleteAsync(request, request.Prompt, token).ConfigureAwait(false);
+        var reply = await ShapedAsync(provider, request, request.Prompt, retryFrame, token).ConfigureAwait(false);
+        if (fault is null || fault(reply.Text) is not { } first) return reply;
+        var again = await ShapedAsync(provider, request, request.Prompt + "\n\n" + retryFrame(first), retryFrame, token).ConfigureAwait(false);
+        if (fault(again.Text) is { } second)
+            throw new StructuredReplyException($"reply to {request.Name} was asked for again and still faulted: {second}");
+        return again with { Usage = reply.Usage.Plus(again.Usage) };
+    }
+
+    // One reply in the request's shape to the prompt: a constrained provider's checked as JSON, any other's against the
+    // schema, asked once more with the retry frame when it misses.
+    private static async Task<StructuredReply> ShapedAsync(IProvider provider, StructuredRequest request, string prompt, Func<string, string> retryFrame, CancellationToken token)
+    {
+        var reply = await provider.CompleteAsync(request, prompt, token).ConfigureAwait(false);
         if (provider.ConstrainsReplies)
         {
             if (ParseError(reply.Text) is { } notJson) throw new StructuredReplyException($"reply to {request.Name} is not JSON: {notJson}");
@@ -27,7 +45,7 @@ public static class Validation
         }
         var schema = request.Shape.ToSchema();
         if (SchemaCheck.Error(schema, reply.Text) is not { } first) return reply;
-        var again = await provider.CompleteAsync(request, request.Prompt + "\n\n" + retryFrame(first), token).ConfigureAwait(false);
+        var again = await provider.CompleteAsync(request, prompt + "\n\n" + retryFrame(first), token).ConfigureAwait(false);
         var merged = again with { Usage = reply.Usage.Plus(again.Usage) };
         if (SchemaCheck.Error(schema, again.Text) is { } second)
             throw new StructuredReplyException($"reply did not fit {request.Name} after a retry: {second}");

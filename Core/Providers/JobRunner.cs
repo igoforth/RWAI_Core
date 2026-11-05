@@ -15,6 +15,11 @@ public interface IJobBuilder
     StructuredRequest Build(Job job, BuildContext context);
 
     JobResult Parse(string reply, Job job, BuildContext context);
+
+    // What is wrong with a reply that is in shape yet cannot be used as it stands (a translation that lost a name's
+    // marker), worded for the retry frame; null when nothing is. The reply is asked for once more with it, and a second
+    // fault fails the job.
+    string? Fault(string reply, Job job, BuildContext context) => null;
 }
 
 // The in-process transport: builds each job's request with the builder for its kind, completes it on the active
@@ -84,7 +89,7 @@ public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, F
             var context = new BuildContext(ledger(), Names(request.Job), request.Language);
             var structured = builder.Build(request.Job, context);
             var reply = await gate.RunAsync(
-                () => Validation.OnceAsync(active, structured, retry, token),
+                () => Validation.OnceAsync(active, structured, retry, text => builder.Fault(text, request.Job, context), token),
                 error => JobGate.IsThrottle(error, active.Status),
                 token).ConfigureAwait(false);
             var result = builder.Parse(reply.Text, request.Job, context);

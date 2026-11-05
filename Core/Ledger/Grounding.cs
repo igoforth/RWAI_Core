@@ -340,6 +340,23 @@ public static class Grounding
         return Prompts.Text(Prompts.Grounding.PersonaLine, values);
     }
 
+    // The other pawns the events name, each once in order of appearance, with the gender when the ledger has it ("Morg
+    // (male), Icamdue (female)"), so a text about them refers to them rightly; "-" when there are none.
+    public static string DescribePeople(IEnumerable<StoredEvent> events, int pawn)
+    {
+        ArgumentNullException.ThrowIfNull(events);
+        var people = new Dictionary<int, PawnRef>();
+        var order = new List<int>();
+        foreach (var reference in events.SelectMany(PayloadPeople.Of))
+        {
+            if (reference.Id == pawn) continue;
+            if (!people.TryGetValue(reference.Id, out var known)) order.Add(reference.Id);
+            if (known is null || string.IsNullOrEmpty(known.Gender)) people[reference.Id] = reference;
+        }
+        var listed = Prompts.ListComma(order.Select(id => people[id]).Select(p => string.IsNullOrEmpty(p.Gender) ? p.Name : $"{p.Name} ({p.Gender})"));
+        return listed.Length > 0 ? listed : "-";
+    }
+
     // A pawn's stored part as a prompt line, its placeholders rendered: the memory, the origin paragraph, the persona,
     // the saga and the player's notes. Other kinds (the encounter, the Bio tab switch) are bookkeeping or history the
     // origin already tells, and give null, as does a part with no text. Only the fields a prompt shows are read, so the

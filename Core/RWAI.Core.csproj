@@ -187,6 +187,17 @@
         <Compile Include="Profiles\PhraseCase.cs" />
         <Compile Include="Conversations\Gist.cs" />
         <Compile Include="Ledger\Grounding.cs" />
+        <Compile Include="Jobs\JobText.cs" />
+        <Compile Include="Jobs\ArtBuilder.cs" />
+        <Compile Include="Jobs\BookBuilder.cs" />
+        <Compile Include="Jobs\EpitaphBuilder.cs" />
+        <Compile Include="Jobs\RelicBuilder.cs" />
+        <Compile Include="Jobs\OriginBuilder.cs" />
+        <Compile Include="Jobs\SplitBuilder.cs" />
+        <Compile Include="Jobs\PersonaBuilder.cs" />
+        <Compile Include="Jobs\SagaBuilder.cs" />
+        <Compile Include="Jobs\TranslationBuilder.cs" />
+        <Compile Include="Jobs\JobBuilders.cs" />
     </ItemGroup>
 
     <ItemGroup>
