@@ -12,7 +12,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private const float ButtonWidth = 180f;
     private const float ButtonHeight = 30f;
     private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
-    private readonly ChatGptAccount account = AICoreMod.ChatGptAccount ?? new(() => AICoreMod.Server?.Transport);
+    private readonly ChatGptAccount account = AICoreMod.ChatGptAccount ?? new(() => AICoreMod.ChatGpt);
     private readonly ClaudeCodeAccount claude = AICoreMod.ClaudeCodeAccount ?? new(() => AICoreMod.Server?.Transport);
     private readonly CustomServerSetup setup = AICoreMod.CustomServerSetup ?? new(() => AICoreMod.CustomServer);
     // What the key field shows: one mark per typed character; the key itself stays in the setup
