@@ -16,14 +16,20 @@ public sealed record CustomServerConfig([property: JsonPropertyName("url")] stri
 {
     public const string FileName = "custom.json";
 
+    // A field the record spells in another type is read as unset, so an edited file still loads.
     public static CustomServerConfig Load(string path)
     {
         try
         {
             if (!File.Exists(path)) return new CustomServerConfig();
-            var read = JsonSerializer.Deserialize(File.ReadAllText(path), CustomServerJsonContext.Default.CustomServerConfig);
-            if (read is null) return new CustomServerConfig();
-            return read with { Shape = CustomServerProvider.Shapes.Contains(read.Shape ?? "", StringComparer.Ordinal) ? read.Shape : null };
+            if (JsonNode.Parse(File.ReadAllText(path)) is not JsonObject read) return new CustomServerConfig();
+            var shape = Text(read["shape"]);
+            return new CustomServerConfig(
+                Text(read["url"]) ?? "",
+                Text(read["key"]) ?? "",
+                Text(read["model"]) ?? "",
+                CustomServerProvider.Shapes.Contains(shape ?? "", StringComparer.Ordinal) ? shape : null,
+                read["grammar"] is JsonValue flag && flag.GetValueKind() is JsonValueKind.True or JsonValueKind.False ? flag.GetValue<bool>() : null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
@@ -31,6 +37,8 @@ public sealed record CustomServerConfig([property: JsonPropertyName("url")] stri
             return new CustomServerConfig();
         }
     }
+
+    private static string? Text(JsonNode? node) => node is JsonValue value && value.GetValueKind() == JsonValueKind.String ? value.GetValue<string>() : null;
 
     // Written atomically with owner-only permissions.
     public void Save(string path)
@@ -44,6 +52,7 @@ public sealed record CustomServerConfig([property: JsonPropertyName("url")] stri
     }
 
     // What the settings UI may show: everything but the key itself.
+    [JsonIgnore]
     public ProviderConfigResult Public => new(Address, Model, Key.Length > 0, Shape, Grammar);
 
     // The server's base URL: http(s)://host[:port][/path] with any /v1, /chat/completions and trailing slash removed.

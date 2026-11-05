@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "write_persona",
+  "description": "How a colonist acts and speaks, in the game's language: one word each for temperament, speech and outlook; two or three short phrases for what the colonist wants and for what the colonist fears, and one for a habit, each with whom the colonist would tell it (open: anyone, close: only someone close, private: nobody unless very close); and one short phrase for a secret the colonist keeps from all but the closest.",
+  "type": "object",
+  "properties": {
+    "temperament": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x40\\x5b-\\x60\\x7b-\\x7f\\u3000-\\u303f\\uff01-\\uff20][^\\x00-\\x26\\x28-\\x2c\\x2e-\\x40\\x5b-\\x60\\x7b-\\x7f\\u3000-\\u303f\\uff01-\\uff20]{0,23}$"
+    },
+    "speech": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x40\\x5b-\\x60\\x7b-\\x7f\\u3000-\\u303f\\uff01-\\uff20][^\\x00-\\x26\\x28-\\x2c\\x2e-\\x40\\x5b-\\x60\\x7b-\\x7f\\u3000-\\u303f\\uff01-\\uff20]{0,23}$"
+    },
+    "outlook": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x40\\x5b-\\x60\\x7b-\\x7f\\u3000-\\u303f\\uff01-\\uff20][^\\x00-\\x26\\x28-\\x2c\\x2e-\\x40\\x5b-\\x60\\x7b-\\x7f\\u3000-\\u303f\\uff01-\\uff20]{0,23}$"
+    },
+    "wants": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+          },
+          "open": {
+            "type": "string",
+            "enum": [
+              "open",
+              "close",
+              "private"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "open"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fears": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+          },
+          "open": {
+            "type": "string",
+            "enum": [
+              "open",
+              "close",
+              "private"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "open"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "habit": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+        },
+        "open": {
+          "type": "string",
+          "enum": [
+            "open",
+            "close",
+            "private"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "open"
+      ],
+      "additionalProperties": false
+    },
+    "secret": {
+      "type": "string",
+      "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+    }
+  },
+  "required": [
+    "temperament",
+    "speech",
+    "outlook",
+    "wants",
+    "fears",
+    "habit",
+    "secret"
+  ],
+  "additionalProperties": false
+}

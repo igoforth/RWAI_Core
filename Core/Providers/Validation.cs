@@ -177,10 +177,12 @@ public static class SchemaCheck
         }
         if (value.GetValueKind() == JsonValueKind.Number)
         {
-            var number = value.GetValue<double>();
-            if (rules["minimum"] is JsonValue minimum && number < minimum.GetValue<double>()) return $"{path} is below {minimum.GetValue<double>()}";
-            if (rules["maximum"] is JsonValue maximum && number > maximum.GetValue<double>()) return $"{path} is above {maximum.GetValue<double>()}";
+            var number = Number(value);
+            if (rules["minimum"] is JsonValue minimum && number < Number(minimum)) return $"{path} is below {Number(minimum)}";
+            if (rules["maximum"] is JsonValue maximum && number > Number(maximum)) return $"{path} is above {Number(maximum)}";
         }
         return null;
     }
+
+    private static double Number(JsonValue value) => double.Parse(value.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture);
 }

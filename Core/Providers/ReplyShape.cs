@@ -18,10 +18,10 @@ public sealed record CharClass(string Pattern)
     public static CharClass Line { get; } = new(@"[^""*\\\x00-\x1f]");
 
     // The first character of a single word (a persona's temperament, speech, outlook): a letter in any script.
-    public static CharClass WordFirst { get; } = new(@"[^\x00-\x40\x5b-\x60\x7b-\x7f　-〿！-＠]");
+    public static CharClass WordFirst { get; } = new(@"[^\x00-\x40\x5b-\x60\x7b-\x7f\u3000-\u303f\uff01-\uff20]");
 
     // The rest of a single word: letters, an apostrophe or a hyphen, nothing that would make it two.
-    public static CharClass Word { get; } = new(@"[^\x00-\x26\x28-\x2c\x2e-\x40\x5b-\x60\x7b-\x7f　-〿！-＠]");
+    public static CharClass Word { get; } = new(@"[^\x00-\x26\x28-\x2c\x2e-\x40\x5b-\x60\x7b-\x7f\u3000-\u303f\uff01-\uff20]");
 }
 
 // The form of a reply, described once: ToSchema emits the closed draft-07 JSON schema a hosted provider constrains
@@ -106,6 +106,8 @@ public abstract record ReplyShape
 
         internal override string GrammarTerm(GrammarWriter writer, string hint)
         {
+            // the reply's own rule takes the root name before any field can
+            var name = writer.Name(hint);
             var body = new GrammarBody();
             body.Literal("{");
             for (var i = 0; i < Fields.Count; i++)
@@ -115,7 +117,8 @@ public abstract record ReplyShape
                 body.Term(shape.GrammarTerm(writer, key));
             }
             body.Literal("}");
-            return writer.Rule(hint, body.ToString());
+            writer.Add(name, body.ToString());
+            return name;
         }
     }
 
@@ -215,12 +218,33 @@ internal sealed class GrammarWriter
     private readonly List<(string Name, string Body)> rules = [];
     private readonly List<string> raw = [];
     private readonly Dictionary<string, string> classes = new(StringComparer.Ordinal);
-    private readonly HashSet<string> names = new(StringComparer.Ordinal) { "root" };
+    private readonly HashSet<string> names = new(StringComparer.Ordinal);
+    private bool rootTaken;
+
+    // A unique rule name made from the hint; the first ask for "root" is the root rule itself.
+    public string Name(string hint)
+    {
+        if (!rootTaken && string.Equals(hint, "root", StringComparison.Ordinal))
+        {
+            rootTaken = true;
+            _ = names.Add("root");
+            return "root";
+        }
+        if (!rootTaken)
+        {
+            // a field named root must leave the name to the reply's own rule
+            rootTaken = true;
+            _ = names.Add("root");
+        }
+        return Unique(Sanitize(hint));
+    }
+
+    public void Add(string name, string body) => rules.Add((name, body));
 
     // A rule under a name made from the hint; returns the name.
     public string Rule(string hint, string body)
     {
-        var name = string.Equals(hint, "root", StringComparison.Ordinal) ? "root" : Unique(Sanitize(hint));
+        var name = Name(hint);
         rules.Add((name, body));
         return name;
     }
@@ -252,12 +276,41 @@ internal sealed class GrammarWriter
         return text.ToString();
     }
 
-    // A GBNF literal producing text as the content of a JSON string: JSON-escaped, then GBNF-escaped.
+    // A GBNF literal producing the text as is (JSON syntax: braces, quoted keys, a quoted enum value).
     public static string Literal(string text)
     {
-        var content = JsonSerializer.Serialize(text, LiteralOptions)[1..^1];
-        return "\"" + content.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal) + "\"";
+        var escaped = new StringBuilder("\"");
+        foreach (var ch in text)
+        {
+            switch (ch)
+            {
+                case '\\':
+                    escaped.Append("\\\\");
+                    break;
+                case '"':
+                    escaped.Append("\\\"");
+                    break;
+                case '\n':
+                    escaped.Append("\\n");
+                    break;
+                case '\r':
+                    escaped.Append("\\r");
+                    break;
+                case '\t':
+                    escaped.Append("\\t");
+                    break;
+                default:
+                    if (ch < ' ') escaped.Append(CultureInfo.InvariantCulture, $"\\x{(int)ch:x2}");
+                    else escaped.Append(ch);
+                    break;
+            }
+        }
+        return escaped.Append('"').ToString();
     }
+
+    // A GBNF literal producing text as the content of a JSON string: JSON-escaped, then GBNF-escaped (a name that
+    // opens a memory, a fixed phrase inside a string).
+    public static string StringLiteral(string text) => Literal(JsonSerializer.Serialize(text, LiteralOptions)[1..^1]);
 
     private static readonly JsonSerializerOptions LiteralOptions = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 

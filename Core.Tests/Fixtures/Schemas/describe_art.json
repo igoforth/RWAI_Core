@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "describe_art",
+  "description": "One artwork: a new title, then its lore in one paragraph; each opens with a word, and the lore's length is bounded so a short or runaway reply never fits.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\x7f][^\"\\\\\\x00-\\x1f]{0,59}$"
+    },
+    "description": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\x7f][^\"\\\\\\x00-\\x1f]{79,599}$"
+    }
+  },
+  "required": ["title", "description"],
+  "additionalProperties": false
+}
