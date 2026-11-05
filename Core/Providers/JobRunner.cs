@@ -5,8 +5,9 @@ using AICore.Ledger;
 namespace AICore.Providers;
 
 // What a builder has besides the job: the open ledger's reader (null outside a game), the names map the job carries
-// (placeholder keys to rendered names), and the language the prompt is written in.
-public sealed record BuildContext(LedgerQuery? Ledger, IReadOnlyDictionary<string, string>? Names, SupportedLanguage Language);
+// (placeholder keys to rendered names), the language the prompt is written in, and whether the provider samples under
+// the grammar (Constrained), so a builder can read a reply as the local sampler shapes it.
+public sealed record BuildContext(LedgerQuery? Ledger, IReadOnlyDictionary<string, string>? Names, SupportedLanguage Language, bool Constrained = false);
 
 // One job kind's request and reply: Build turns the job's facts into a StructuredRequest, Parse reads the reply text
 // (already in shape) into the job's result.
@@ -81,7 +82,7 @@ public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, F
         using var span = DevLog.Provider.Operation($"job {request.JobId} {JobSummary.Kind(request.Job)}");
         try
         {
-            var context = new BuildContext(ledger(), Names(request.Job), request.Language);
+            var context = new BuildContext(ledger(), Names(request.Job), request.Language, active.ConstrainsReplies);
             var structured = builder.Build(request.Job, context);
             var reply = await gate.RunAsync(
                 () => Validation.OnceAsync(active, structured, retry, token),
@@ -103,9 +104,17 @@ public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, F
         Job.Consolidation consolidation => consolidation.Names,
         Job.Saga saga => saga.Names,
         Job.Translation translation => translation.Names,
-        Job.Conversation conversation => conversation.Names.ToDictionary(n => n.Key, n => n.Name, StringComparer.Ordinal),
+        Job.Conversation conversation => FirstNames(conversation.Names),
         _ => null,
     };
+
+    // The first name a key has wins, as NameSet keeps the job's own pawn first.
+    private static Dictionary<string, string> FirstNames(IEnumerable<Profiles.NamedText> names)
+    {
+        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var name in names) _ = map.TryAdd(name.Key, name.Name);
+        return map;
+    }
 
     public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 }

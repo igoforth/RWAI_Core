@@ -187,6 +187,12 @@
         <Compile Include="Profiles\PhraseCase.cs" />
         <Compile Include="Conversations\Gist.cs" />
         <Compile Include="Ledger\Grounding.cs" />
+        <Compile Include="Jobs\ConsolidationBuilder.cs" />
+        <Compile Include="Jobs\ConversationBuilder.cs" />
+        <Compile Include="Jobs\ConversationFacts.cs" />
+        <Compile Include="Jobs\ConversationPrompt.cs" />
+        <Compile Include="Jobs\ConversationShape.cs" />
+        <Compile Include="Jobs\JobBuilders.cs" />
     </ItemGroup>
 
     <ItemGroup>
