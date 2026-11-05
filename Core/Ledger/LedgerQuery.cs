@@ -119,16 +119,115 @@ public sealed class LedgerQuery : IDisposable
         }
     }
 
-    public IReadOnlyList<StoredEvent> EventsByKind(EventKind kind, int limit = 50)
+    public IReadOnlyList<StoredEvent> EventsByKind(EventKind kind, int limit = 50) => EventsByKind(kind, 0, limit);
+
+    // The visible events of one kind from a tick on, newest first, with their pawns.
+    public IReadOnlyList<StoredEvent> EventsByKind(EventKind kind, long sinceTick, int limit)
     {
-        using var span = DevLog.Ledger.Method($"{kind} limit {limit}");
+        using var span = DevLog.Ledger.Method($"{kind} since tick {sinceTick} limit {limit}");
         lock (gate)
         {
             using var command = Command(
-                $"SELECT {EventColumns} FROM events e CROSS JOIN {ChainOnEvents} WHERE e.kind = @kind ORDER BY e.seq DESC LIMIT @limit;");
+                $"SELECT {EventColumns} FROM events e CROSS JOIN {ChainOnEvents} WHERE e.kind = @kind AND e.tick >= @since ORDER BY e.seq DESC LIMIT @limit;");
             _ = command.Parameters.AddWithValue("@kind", (int)kind);
+            _ = command.Parameters.AddWithValue("@since", sinceTick);
             _ = command.Parameters.AddWithValue("@limit", limit);
             return WithPawns(ReadEvents(command));
+        }
+    }
+
+    // The current value of every kind under one key, in kind order: what a pawn's id resolves to.
+    public IReadOnlyList<StateRow> LatestStatesForKey(string key)
+    {
+        using var span = DevLog.Ledger.Method($"{key}");
+        ArgumentNullException.ThrowIfNull(key);
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {StateColumns} FROM state s CROSS JOIN {ChainOnState} WHERE s.key = @key ORDER BY s.kind, s.seq DESC;");
+            _ = command.Parameters.AddWithValue("@key", key);
+            using var reader = command.ExecuteReader();
+            var rows = new List<StateRow>();
+            string? lastKind = null;
+            while (reader.Read())
+            {
+                var row = ReadState(reader);
+                if (string.Equals(row.Kind, lastKind, StringComparison.Ordinal)) continue;
+                rows.Add(row);
+                lastKind = row.Kind;
+            }
+            return rows;
+        }
+    }
+
+    // The pawn's visible events with sinceSeq < seq <= throughSeq, oldest first, with their pawns: the window a
+    // consolidation sorts. When there are more than limit, the most severe are kept (ties to the newer event), so a
+    // raid that floods the window keeps its deaths and drops its footnotes.
+    public IReadOnlyList<StoredEvent> WindowEvents(int pawn, long sinceSeq, long throughSeq, int limit)
+    {
+        using var span = DevLog.Ledger.Method($"{pawn} {sinceSeq}..{throughSeq} limit {limit}");
+        if (limit <= 0 || throughSeq <= sinceSeq) return [];
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {EventColumns} FROM event_pawns p CROSS JOIN events e ON e.seq = p.seq CROSS JOIN {ChainOnEvents} " +
+                "WHERE p.pawn = @pawn AND p.seq > @since AND p.seq <= @through ORDER BY e.severity DESC, p.seq DESC LIMIT @limit;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            _ = command.Parameters.AddWithValue("@since", sinceSeq);
+            _ = command.Parameters.AddWithValue("@through", throughSeq);
+            _ = command.Parameters.AddWithValue("@limit", limit);
+            return WithPawns([.. ReadEvents(command).OrderBy(e => e.Seq)]);
+        }
+    }
+
+    // The pawn's visible events nearest seq on either side (up to before earlier and after later, the event at seq
+    // itself left out), oldest first, with their pawns: the context of one moment.
+    public IReadOnlyList<StoredEvent> EventsAround(int pawn, long seq, int before, int after)
+    {
+        using var span = DevLog.Ledger.Method($"{pawn} around {seq} -{before} +{after}");
+        lock (gate)
+        {
+            var found = new List<StoredEvent>();
+            using (var earlier = Command(
+                $"SELECT {EventColumns} FROM event_pawns p CROSS JOIN events e ON e.seq = p.seq CROSS JOIN {ChainOnEvents} " +
+                "WHERE p.pawn = @pawn AND p.seq < @seq ORDER BY p.seq DESC LIMIT @limit;"))
+            {
+                _ = earlier.Parameters.AddWithValue("@pawn", pawn);
+                _ = earlier.Parameters.AddWithValue("@seq", seq);
+                _ = earlier.Parameters.AddWithValue("@limit", Math.Max(0, before));
+                found.AddRange(ReadEvents(earlier));
+            }
+            using (var later = Command(
+                $"SELECT {EventColumns} FROM event_pawns p CROSS JOIN events e ON e.seq = p.seq CROSS JOIN {ChainOnEvents} " +
+                "WHERE p.pawn = @pawn AND p.seq > @seq ORDER BY p.seq LIMIT @limit;"))
+            {
+                _ = later.Parameters.AddWithValue("@pawn", pawn);
+                _ = later.Parameters.AddWithValue("@seq", seq);
+                _ = later.Parameters.AddWithValue("@limit", Math.Max(0, after));
+                found.AddRange(ReadEvents(later));
+            }
+            return WithPawns([.. found.OrderBy(e => e.Seq)]);
+        }
+    }
+
+    // The pawn's own death as the chain sees it, the newest when several were recorded, with its pawns; null when the
+    // ledger holds none. Deaths the pawn only caused or saw are left out.
+    public StoredEvent? DeathOf(int pawn)
+    {
+        using var span = DevLog.Ledger.Method($"{pawn}");
+        lock (gate)
+        {
+            using var command = Command(
+                $"SELECT {EventColumns} FROM event_pawns p CROSS JOIN events e ON e.seq = p.seq CROSS JOIN {ChainOnEvents} " +
+                "WHERE p.pawn = @pawn AND e.kind = @kind ORDER BY p.seq DESC LIMIT 20;");
+            _ = command.Parameters.AddWithValue("@pawn", pawn);
+            _ = command.Parameters.AddWithValue("@kind", (int)EventKind.Death);
+            foreach (var stored in ReadEvents(command))
+            {
+                if (stored.DecodePayload() is EventPayload.Death death && death.Pawn.Id == pawn)
+                    return WithPawns([stored])[0];
+            }
+            return null;
         }
     }
 

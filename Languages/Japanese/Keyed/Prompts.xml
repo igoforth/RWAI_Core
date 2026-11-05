@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>種類: {0}\n素材: {1}\n品質: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>ゲーム内の作品説明:\n{0}\nタイトル: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>入植地の記録が伝えるその出来事：\n出来事: {0}\n日時: {1}\n場所: {2}\n人物: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>芸術作品に数単語の新しいタイトルを付け、その伝承（作品が描いている背景の物語）を3〜6文で書いてください。ゲーム内の説明はシーンを描写しており、その詳細はゲーム独自の創作です。一方、出来事の記録は実際に起こったことです。人物、出来事、日付は記録にある通りに正確に保持してください。記録で死亡が語られていない限り登場人物は全員生き残り、日付は記録の表記通りにコロニー独自のカレンダーの月名を維持します。動機、雰囲気、コロニーがそれをどう受け止めたかなど、記録で明確にされていない点のみを創作してください。トーンは、厳粛なものから皮肉めいたものまで作品の雰囲気に合わせてください。タイトルと伝承は、この指示と同じ言語で書いてください。</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>芸術作品に数単語の新しいタイトルを付け、そのフレーバーテキスト（描かれている光景の背景となる物語）を3〜6文で執筆してください。このシーンはゲームオリジナルの創作です。そこに描かれているものをベースに、人々の動機、雰囲気、そして入植地がそこから何を得たのかを膨らませて創作してください。文体は、厳粛なものから皮肉めいたものまで、作品のトーンに合わせてください。タイトルとフレーバーテキストは、この指示と同じ言語で執筆してください。</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>制作者である芸術家: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>伝承には、制作者について知られている事実に忠実であり、そのアーティストの手腕が表れるようにしてください。</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>芸術作品の名前はそのままとします。ゲーム内に登場する通りの正確な名称をタイトルとし、その伝承（作品が描いている背景の物語）を3句から6句の文章で記述してください。伝承の中でその作品に言及する際は、どこであってもその名称を用いてください。ゲーム内の説明は場面を描写しており、その詳細はゲーム独自の設定です。出来事の記録は実際に起こった内容です。人物、出来事、日付は記録にある通りに正確に保ってください。記録で死亡が語られていない限り、登場人物は全員その出来事を生き延びます。日付の月名は植民地独自のカレンダーの綴りをそのまま使用してください。動機、雰囲気、植民地の人々がそれをどう受け止めたかなど、記録で語られていない部分のみを創作してください。語り口調は、厳粛なものから皮肉めいたものまで作品の雰囲気に合わせてください。伝承はこの指示で使われている言語で書いてください。</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>芸術作品の名前はそのままとします。ゲーム内に登場するタイトルをそのまま記載し、その伝承（それが何を描いているのかの背景となる物語）を3句から6句で書いてください。伝承の中でその作品に言及する際は、常にその名前で呼んでください。その場面はゲーム独自の発想によるものです。描かれている内容を発展させ、登場人物の動機、雰囲気、そして入植地がそこから何を得たのかを創作してください。トーンは重厚なものから皮肉めいたものまで、作品に合わせて変えてください。伝承はこの指示と同じ言語で書いてください。</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>ここに眠る者: {0}\n死亡日: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>この作品は石棺の銘板です。そのフレーバーテキストで、ここに眠る者を、その人について知られていることに忠実に称えてください。</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>ゲーム内の本の説明:\n種類: {0}\n品質: {1}\nタイトル: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>読むことで得られるもの:\n教えるスキル: {0}\n進む研究: {1}\n進む闇の存在の研究: {2}\n読書の楽しみ: {3}\n読書1時間あたりの精神崩壊の確率: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>探し求める価値のあるものへの手がかりを秘めている。</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>本に数語の新しいタイトルを付け、その表紙に載せる紹介文を執筆してください。中身と読む理由について2〜4文で書いてください。ゲーム内の説明はゲームオリジナルの創作です。自由に膨らませてください。この本を読むことで学べることと得られることは記載のとおりに保ち、本の題材はそこから導いてください。文体は、無味乾燥なものから扇情的なものまで、本の種類に合わせてください。タイトルと紹介文は、この指示と同じ言語で執筆してください。</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>ここに眠る者:\n名前: {0}\n性別: {1}\n年齢: {2}\n死亡日: {3}\n眠る場所: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>死の経緯: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>眠る場所に刻まれた墓碑銘を書いてください。故人をたたえ、知られている事実に忠実な、120文字以内の一行です。墓碑銘は、この指示と同じ言語で書いてください。</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>聖遺物:\n名前: {0}\n種類: {1}\n素材: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>それを神聖視するイデオリジョン:\n名前: {0}\n文化: {1}\nミーム: {2}\n神々: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>イデオリジョン自身による自らについての言葉:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>この聖遺物の伝説を、イデオリジョンの信徒が語るとおりに書いてください。その由来と、なぜ神聖なのかを三文から五文で語ります。伝説は、この指示と同じ言語で書いてください。</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>イデオリジョン自身の言葉は正典です。そこに述べられた事実はすべて保ち、伝説をその枠の中に置いてください。</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>神々の名は、上の記録にあるとおりにだけ挙げてください。</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>あなたはRimWorldの入植者である{0}の記憶です。年齢: {1}。性別: {2}。性格: {3}。現在の心情: {4} / 100。\n\n{0}の過去の記憶:\n{5}\n\n起きている間、{0}は以下の{6}件の出来事に参加したか、またはそれに気づきました（古い順）。各行には括弧内の出来事番号、時間、出来事の種類、何が起こったか、そして{0}がどのように関わったか（実行者、対象、被害者、目撃者、噂で聞いた、など）が示されています。\n{7}\nこれらの出来事に登場する他の人々: {8}。\n\n{0}は現在休息中で、心が1日の出来事を整理しています。提示された順番に従って出来事を振り返ってください。各出来事について以下を記述してください：\n- reason: {0}の視点から、なぜその出来事が{0}にとって重要なのか、あるいはなぜ気にと留めないのかを示す短い節1つ。\n- score: 過去の記憶に照らし合わせて、その出来事が{0}にとってどれほど重要かを表す0から10までの整数（0は朝までに忘れるもの、10は{0}の人生を変えるもの）。\n- decay: その出来事が{0}の記憶にどのくらい残るか（fleeting: 約1日、ordinary: 約2週間、lasting: 約1季節、permanent: 永久）。\n- open: {0}がそれを話題にするかどうか（open: 誰にでも話す、close: 親しい人にだけ話す、private: 自分だけの秘密にする）。\n最後に memory を記述してください: {0}の名前で始まり、終始{0}を三人称で表現する、あなた自身の言葉で新しく書かれた2〜4文。重要であり続けるものを残し、薄れ去ったものを手放しながら、今日の出来事を過去の記憶へと織り交ぜてください。\nreasonとmemoryはこの指示と同じ言語（日本語）で書き、名前は書かれている通りに正確に保持してください。</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>あなたはRimWorldの入植地の語り部です。ゲームマスターが卓上でキャラクターについて語るように、三人称視点で、生々しく具体的に、少し高尚に、そして彼らの記録に忠実に語ってください。</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>コロニーに加入する前の {0} の記録。年齢: {1}。性別: {2}。特質: {3}。\n{4}\n\nテキストの執筆: {0} の生い立ちについて、ゲームマスターが卓上でキャラクターの物語を始めるような切り出し方で、{0} という名前から始まる5〜6文の1段落（約600文字）を書いてください。{5}\n記録は骨組みに過ぎません。自身の言葉と描写で、1文につき1つの瞬間を描き、その人生を生き生きと語ってください。{0} が行ったこと、選択したこと、発言したことを通して特質やスキルを表し、バックストーリーの各出来事を独自の場所、人物、詳細を伴うシーンへと昇華させてください。記録に余地がある場合は人物、場所、出来事に名前を付け、バックストーリーで起きたこと、特質、人間関係、年齢など、記載されているすべての事実を正確に保ってください。\nこの指示と同じ言語で執筆し、名前は書かれている通りに正確に保持してください。</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>幼少期と成人期をひとつの人生へと紡ぎ合わせます。その子供がいかにして大人になったのか、その間に何があったのか、そして何が {0} をコロニーへと導いたのかを描いてください。</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>{0} のこれまでの半生として、その幼少期を語ってください。{0} がどこから来たのか、どのように育ったのか、そして何がきっかけでこのコロニーにやってきたのかを含めてください。</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>入植地での{0}の誕生と、その後に続いた年月、そして{0}が現在の人物に至るまでの物語を語ってください。</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>{0} との最初の出会いの場所と状況: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>幼少期と大人になってからの人生をひとつの物語として紡いでください：その子供がどのようにして大人になったのか、その間に何が起こったのか、そしてなぜ {0} は最初に買われた場所に行き着いたのかを描いてください。</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>{0} のこれまでの人生として、その幼少期を語ってください：{0} がどこから来たのか、{0} がどのように育ったのか、そしてなぜ {0} と初めて出会ったその場所にたどり着いたのか。</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>最初の出会いの記録が伝えるように、パラグラフの締めくくりとして、{0}が今どこにいるのか、そしてどのようにして{0}がそこに辿り着いたのかを記述してください。パラグラフの文字数に余裕がない場合は、これらを1つの節にまとめてください。</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>{0} が作られた場所と経緯: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0}は出会った相手ではありません。コロニーが{0}を作ったのです。そこで組み立てられたか、印刷されたか、育てられたのです。背景は{0}が何として作られたのか、そして{0}が作られた時に持たされた記憶として語り、記録が伝えるように、コロニーでの{0}の誕生とそこでの最初の日々でパラグラフを締めくくってください。パラグラフの文字数に余裕がない場合は、これを1つの節にまとめてください。</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>{0}の生い立ち（公式設定）。年齢：{1}。性別：{2}。特性：{3}。\n{4}\n\nこの生い立ちを、{0}のバックストーリーテキストとしてリテイクしてください。ゲーム内のバックストーリー記述の形式に従い、簡潔に、三人称で、それぞれの期間の生い立ちで語られている内容のみから抽出して、2〜3文程度で記述してください。\n{5}\nこの指示の言語で執筆し、名前は書かれている通りに正確に保持してください。</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- childhood: {0} の幼少期。名前 {0} で始まります。</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- 子供時代：入植地に来る前の{0}の全生涯。名前の「{0}」から始まります。</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: 以下の生い立ちの番号付きの文（計{0}文）のそれぞれに対し、順番に{1}がそれを話すかどうかを単語1つで答えてください: open（誰にでも話す）、close（親しい人にだけ話す）、private（誰にも話さず自分の胸にしまっておく）。\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- 成人期：コロニーに来る前の {0} の大人の生い立ち。{0} の肩書に影響します。</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>あなたはRimWorldのDMです。入植者の性格を考案してください。これらはバックストーリーを参照しません。\n\n小文字の1単語：\nTemperament: 気質（どのように感じ、反応するか）。\nSpeech: 話し方（どのように話すか）。\nOutlook: 見通し（今後の日々をどのように捉えているか）。\n\n小文字の2〜3個のフレーズ：\nWants: 望み（深い願望から日常的な望みまで、最も望んでいること）。\nFears: 恐れ（深い恐怖からくだらない悩みまで、最も恐れていること）。\n\n小文字の短い1フレーズ：\nHabit: 癖（非非番時のちょっとした癖）。\nSecret: 秘密（彼らが行ったある行動の理由。パートナーや親しい肉親以外には隠されている）。\n\n各フレーズは60文字未満に収めてください。各「望み」、「恐れ」、「癖」には、誰にでもオープン、親しい人にだけ話す、非公開のいずれかのラベルを付けてください。</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}、{1}歳</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}歳</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1})。\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>入植者である{0}の英雄譚。年齢: {1}。性別: {2}。特徴: {3}。\n\n{0}の生い立ち:\n{4}\n\n{0}の人物像: {5}\n\nこれまでの物語（古い順、括弧内に番号付き）:\n{6}\n\n後世まで語り継がれる{0}の瞬間:\n{7}\nその時、{0}が直面していた状況:\n{8}\nこれらの出来事に関わった人々: {9}\n\n文章を執筆してください: {0}という名前から始まる1〜2文で物語の次のエントリを書き、ゲームマスターが卓上で偉業を語るようにこの瞬間を描写してください。誰が誰に何をしたかを含め、書かれた出来事に忠実でありつつ、{0}がどのようにその瞬間に向き合ったかを人物像を反映させて表現してください。\n{10}\nこの指示の言語で執筆し、名前は書かれている通りに正確に保持してください。</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>サガには新しいエントリーの余地があるため、retire: null と記述してください。</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>サガのエントリ数が上限の{0}件に達したため、1つのエントリを削除する必要があります。「retire: {1}の物語において最も重要度の低いエントリの括弧内の番号」を入力するか、-1 を入力してサガを現状のまま維持し、新しい出来事を見送ってください。</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}。{1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>あなたはRimWorldのDM（ゲームマスター）です。ロールプレイを行ってください。</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>トピック: インタラクションに含まれるリスト項目のID。少ないほど好ましいです。</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>会話の内容: {0} が会話を切り出します。各行は発言（二重引用符を使用）か、その人が心の中で思ったこと（アスタリスクを使用）のいずれかであり、同じ人が2回連続で発言・思考することもあります。その人の声と本心で、感じていることに忠実に書いてください。結末が自然に思えるように、その場のやり取りを描写してください。全行合わせて最大 {1} 文字以内で収めてください。</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>やり取り：まず{0}が口を開き、その後は誰からでも順不同で発言します。各行は声に出した会話（ダブルクォーテーションを使用）か、その人が心の中で思った独白（アスタリスクを使用）のどちらかとし、自分の言葉で表現してください。集まった全員が発言できるようにし、それぞれの立場や本心に忠実な声と思考で、その場の展開を描写してください。全員の合計文字数は最大{1}文字とします。</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>interaction: この人物が一人で発言または思考する内容。各行は声に出した台詞（二重引用符を使用）か、心の中の独白（アスタリスクを使用）のいずれかとし、本人の言葉で記述してください。その人物固有の口調や思考、本心を反映させて書いてください。全体で最大{0}文字以内。</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>interaction: 目の前で起きた出来事に対して{0}がその場でどう反応するか。各行は口から出た言葉（二重引用符を使用）か、心の中の独り言（アスタリスクを使用）のいずれかで、本人の言葉で記述してください。報告ではなく反応です。誰もが見ればわかるような出来事の再説明は避けてください。その出来事や対象に対する本人の本心に忠実に描写してください。全体で最大{1}文字以内。</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>相互作用：{0} がその場で起きたことに真っ先に反応し、もう一人が答えます。目の前の出来事に対して互いに交わされる短い言葉です。各行は口に出した言葉（二重引用符を使用）か、その人が心の中で思ったこと（アスタリスクを使用）のいずれかであり、それぞれの言葉で表現します。状況の報告ではなく反応です。両者が見ればわかることを言い直さないでください。出来事自体やそれに関わった人々に対するそれぞれの本心に忠実に描写してください。二人の会話全体で最大 {1} 文字以内とします。</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Changes: このやり取りによって各自の感情がどう変化したか。そのペアに対して提示された言葉から反応（reaction）を選び、意見（opinion）はその考えの範囲内の整数で指定します。0から離れるほど効果が強くなります。</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: その後のお互いの関係性。その見出しの下にリストされている単語のいずれか1つ。</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Knows: 各ペア A→B について、A が B に関して現在知っていること。learned: このやり取りで B が話した、または示した、10日後も維持される B の人生、過去、計画、望みに関する事実を、{0} 文字以内の短い文章で1つ、または空のリスト。impression: このやり取りの後、A が B をどう見ているか、A 自身の言葉による {1} 文字以内の1行。</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>要旨: 会話の要約。最大{0}文字の短いフレーズ。</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} は {1} です。</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>その直前、{0}は{1}。</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0}（{1}、{2}歳）: {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}、{2}歳)。</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>語られるのみで、関与することのない{0}について：\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>会話に加わらず、噂の対象となっている{0}（{1}）について:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>発生する場所と時間：{0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>最近の二人の関係: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>{0} の現在の状況: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>{0}から見た{1}の印象: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>発生する事象: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0}はそれが起きるのを自分の目で見た。</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0}はそれを目撃しておらず、近くから音が聞こえただけだった。</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0}はそれを直接見たわけではありませんが、たった今その事実を知り、その意味を噛みしめて強く感じています。</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>聞こえる範囲: {0}</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0}が話題にするかもしれないこと:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>過去のやり取り:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}。</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}：{2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>結末：二人は殴り合いになり、最後の行で喧嘩が勃発します。</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>結末：{0} は {1} の気持ちに応え、二人は恋人同士になります。二人の会話がその結末へと繋がるようにし、言葉から承諾の意がはっきりと伝わるようにしてください。</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>結末：{0} は {1} のアプローチを断ります。その言葉から拒絶がはっきりと伝わるよう、会話を展開させてください。</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>結末：{0}が{1}に結婚を申し込み、{1}が承諾します。</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>結末：{0}が{1}に結婚を申し込み、{1}は断ります。</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>会話の結末: {0}は今この場で{1}との恋愛関係を終わらせ、最後の行でそれを決定決定づけます。</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>結末：{0} は {1} との関係を終わらせかけますが、2人でしっかり話し合い、ひとまず一緒に居続けることになります。</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>結末：{0}はコロニーへの加入に同意する。</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>結末：{0}はまだ加入に同意してはいませんが、抵抗する気力は完全に潰えています。</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>会話の結末: {0}はまだ加入を拒否しているが、以前ほど頑なではない。</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: それは流れ去り、それ以上のことは起こらない</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: 感情を害された側が、しばらくの間相手と話すことを拒否すること</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>会話後に2人の関係がどのようになるか (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: 取っ組み合いの喧嘩になる</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>RimWorldコロニーにおける、ある人物の物語からのテキストです（それぞれの括弧内のキーに対応しています）：\n{0}\n\n同じキーの下に、これらの指示の言語で各テキストを再度記述してください。すべての事実、詳細、出来事、同じ順序、同じ人物、同じ語り口で、この言語の語り手が伝えるような独自の句読点を用いて、書かれている内容をすべて保持してください。各テキストの長さは現在とほぼ同じにし、1語のテキストは1語で書き、何も追加しないでください。</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>{0} のそれぞれが名前を表しています。名前が該当する文章中の場所に、すべてのマーカーを書かれたとおり正確にコピーし、その場所や隣には何も書かないでください。</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] はマーカー {1} を見失いました</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] にはマーカー {1} がありますが、そのテキストにはありません</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] はマーカー {1} の隣に名前を書きます。マーカーだけを書いてください</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>JSONオブジェクト1つだけで返信してください。その前後に何も含めず、以下のJSONスキーマに完全に準拠してください：\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>前回の返答は要求された形式に適合していませんでした: {0}\n修正した上で、要求された形式に正確に従ってもう一度返答してください。</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0}、および{1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}、{1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>{0}日目 {1}時</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>メモ</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>芸術作品の描写</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>手紙</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>メッセージ</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>死亡</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>連れ去られた</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0}（{1}）は{2}によって連れ去られました</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0}（{1}）は{3}の{2}に連れ去られました</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>倒れた</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>精神崩壊</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>インシデント</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>語り継がれる記憶</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>社交</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>心情</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>会話</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>対象として</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>実行者として</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>被害者として</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>目撃者として</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>音を聞いた</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>重要度 {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}、{1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>重要度 {0}、{1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>重要度 {0}, 減衰: {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>儚い</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>一般的</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>有効期間：</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>永続</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>芸術作品「{0}」に説明をつけました</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0}（{1}）が死亡しました</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0}（{1}）は{2}で死亡した</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0}（{1}）は{2}に殺されました</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0}（{1}）は{3}によって殺され、{2}により死亡した</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0}（{1}）が倒れました</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0}（{1}）は{2}によって倒れました</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0}（{1}）は{2}の手によってダウンさせられた</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}) は {3} の {2} により倒されました</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0}は{1}状態になった</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} が {2} に対して {1} の状態になりました</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0}は{1}状態になりました（原因：{2}）</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} は {2} に対して {1} の状態になりました ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{1}による{0}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}、{1} ポイント</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{1}による{0}、{2}ポイント</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>殺害者の{0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>被害者: {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>入植者{0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>動物の{0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>囚人{0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>主催者: {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>売主 {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>人物 {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>治療者 {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>{0}の死体</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>子供の{0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>参加者: {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}：{1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}：{2}と{1}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>社交的な喧嘩が始まった</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>ロマンスを受け入れました</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>ロマンスは拒絶された</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>求婚は受け入れられました</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>プロポーズは断られました</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>プロポーズは断られ、二人は破局しました</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>囚人は勧誘に応じた</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>囚人は勧誘を拒否した</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>改宗に成功した</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>改宗は失敗した</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>改宗は失敗し、恨みが残りました</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>改宗の試みは失敗し、暴力沙汰に発展しました</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0}は「{1}」を感じました（心情: {2}）</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0}は{3}に対して「{1}」（心情への影響：{2}）と感じました。</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} が話しました ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0}が{2}について話しました（{1}）</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>{0}の会話（{1}）を耳にした</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>{0}が{2}について話しているのを小耳に挟んだ（{1}）</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>深い対話</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>当てこすり</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>侮辱</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>優しい言葉</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>雑談</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} が声に出して言った（{1}）</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>アプローチを試みる</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>結婚の申し込み</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>別れについての話し合い</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>勧誘の対話</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>殴り合いの後の会話</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>精神崩壊中に発せられる言葉</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>二人は別れた</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>ふたりは話し合い、別れずに一緒にいることを選んだ</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>囚人の抵抗感が薄れた</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>囚人はまだ拒否しているが、その態度は少し軟化していた</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{1}での{0}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; そっけない対応で会話が終わった</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; 殴り合いの喧嘩に発展した</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}：「{1}」</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0}の心の中の考え：*{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>現在の状態：</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>最も印象的な記憶（強い順）:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>最近の出来事（新しい順）：</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>記録なし</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>記憶: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>出身: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>ペルソナ: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}、{1}、{2}。望むこと：{3}。恐れること：{4}。余裕がある時の習慣：{5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>英雄譚: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>プレイヤーのメモ: {0}</RWAI_PromptStateNotes>
+</LanguageData>

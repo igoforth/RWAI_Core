@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Tip: {0}\nMaterial: {1}\nCalitate: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Opera de artă, așa cum o descrie jocul:\n{0}\nTitlu: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Evenimentul pe care îl înfățișează, din înregistrările coloniei:\nEveniment: {0}\nDată: {1}\nLoc: {2}\nPersoane: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Dă-i operei de artă un titlu nou din câteva cuvinte și scrie descrierea ei istorică: povestea din spatele a ceea ce înfățișează, în trei până la șase propoziții. Descrierea jocului conturează scena, iar detaliile ei sunt propria invenție a jocului; registrul evenimentului este ceea ce s-a întâmplat cu adevărat. Păstrează persoanele, evenimentul și data exact așa cum le oferă registrul: toți cei implicați supraviețuiesc evenimentului, cu excepția cazului în care registrul menționează un deces, iar data păstrează numele lunii din calendarul coloniei exact așa cum este scris în registru. Inventează doar ceea ce registrul lasă neclar, cum ar fi motivele, starea de spirit și ce a înțeles colonia din asta. Lasă tonul să urmeze stilul piesei, de la grav la ironic. Scrie titlul și descrierea istorică în limba acestor instrucțiuni.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Dă operei de artă un titlu nou din câteva cuvinte și scrie descrierea acesteia: povestea din spatele a ceea ce înfățișează, în trei până la șase propoziții. Scena este o invenție a jocului; dezvoltă pe baza a ceea ce arată și inventează motivele oamenilor, atmosfera și ce a înțeles colonia din asta. Lasă tonul să urmeze piesa, de la grav la ironic. Scrie titlul și descrierea în limba acestor instrucțiuni.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Artistul care a făcut-o: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Lasă povestea să arate ceva din mâna artistului, fidel celor știute despre el.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Opera își păstrează numele: dă titlul exact așa cum îl dă jocul și scrie povestea ei: ce se află în spatele a ceea ce arată, în trei până la șase propoziții, numind piesa cu acest nume oriunde povestea o pomenește. Descrierea jocului zugrăvește scena, iar detaliile ei sunt invenția jocului; consemnarea evenimentului este ceea ce s-a întâmplat. Păstrează persoanele, evenimentul și data exact așa cum le dă consemnarea: toți cei din ea supraviețuiesc evenimentului, dacă consemnarea nu vorbește despre o moarte, iar data păstrează numele lunii din calendarul coloniei așa cum îl scrie consemnarea. Inventează doar ce lasă consemnarea deschis, precum motivele, starea de spirit și ce a înțeles colonia din asta. Lasă tonul să urmeze piesa, de la grav la ironic. Scrie povestea în limba acestor instrucțiuni.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Opera își păstrează numele: dă titlul exact așa cum îl dă jocul și scrie povestea ei: ce se află în spatele a ceea ce arată, în trei până la șase propoziții, numind piesa cu acest nume oriunde povestea o pomenește. Scena este invenția jocului; construiește pe ce arată ea și inventează motivele oamenilor, starea de spirit și ce a înțeles colonia din asta. Lasă tonul să urmeze piesa, de la grav la ironic. Scrie povestea în limba acestor instrucțiuni.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Cel care se odihnește în el: {0}\nDecedat: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Piesa este placa unui sarcofag: lasă-i povestea să-l cinstească pe cel care se odihnește în el, fidelă celor știute despre el.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Cartea, așa cum o descrie jocul:\nTip: {0}\nCalitate: {1}\nTitlu: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Ce aduce citirea ei:\nPredă abilitățile: {0}\nAvansează cercetarea: {1}\nAvansează studiul entităților întunecate: {2}\nPlăcerea lecturii: {3}\nȘansa unei căderi psihice pe oră de lectură: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Ascunde un indiciu spre ceva ce merită căutat.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Dă cărții un titlu nou din câteva cuvinte și scrie textul de pe coperta ei: două până la patru propoziții despre ce se află înăuntru și de ce ar citi-o cineva. Descrierea jocului este o invenție a jocului; dezvolt-o liber. Păstrează exact ceea ce predă și aduce citirea cărții și lasă subiectul cărții să decurgă din asta. Lasă tonul să urmeze felul cărții, de la sec la senzațional. Scrie titlul și textul de copertă în limba acestor instrucțiuni.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Cine se odihnește aici:\nNume: {0}\nGen: {1}\nVârstă: {2}\nDecedat: {3}\nLoc de odihnă: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Cum a murit: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Scrie epitaful săpat pe locul său de odihnă: un singur rând de cel mult 120 de caractere care îi aduce cinstire, fidel celor știute despre această persoană. Scrie epitaful în limba acestor instrucțiuni.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Relicva:\nNume: {0}\nFel: {1}\nMaterial: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Ideoligia care o socotește sfântă:\nNume: {0}\nCultură: {1}\nMeme: {2}\nZeități: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Propriile cuvinte ale ideoligiei despre ea însăși:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Scrie legenda acestei relicve așa cum o povestesc credincioșii ideoligiei: trei până la cinci propoziții despre locul de unde provine și de ce este sfântă. Scrie legenda în limba acestor instrucțiuni.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Propriile cuvinte ale ideoligiei sunt canon: păstrează fiecare fapt pe care îl afirmă și așază legenda în cadrul lor.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Numește zeitățile doar așa cum le dă înregistrarea de mai sus.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Ești memoria lui {0}, un colonist dintr-o colonie RimWorld. Vârstă: {1}. Gen: {2}. Trăsături: {3}. Starea de spirit în acest moment: {4} din 100.\n\nAmintiri mai vechi ale lui {0}:\n{5}\n\nÎn timp ce era treaz(ă), {0} a luat parte sau a observat aceste {6} evenimente, cele mai vechi primele. Fiecare linie oferă numărul evenimentului în paranteze drepte, timpul, tipul de eveniment, ce s-a întâmplat și cum a fost {0} acolo (ca făptaș, subiect, victimă, martor sau a auzit despre asta).\n{7}\nCelelalte persoane din aceste evenimente: {8}.\n\n{0} se odihnește acum, iar mintea își sortează ziua. Treci prin evenimente în ordinea dată. Pentru fiecare scrie:\n- reason: o clauză scurtă, din punctul de vedere al lui {0}, care spune de ce evenimentul contează pentru {0} sau de ce trece neobservat;\n- score: un număr întreg de la 0 la 10 pentru cât de mult contează evenimentul pentru {0}, judecat în raport cu amintirile anterioare, unde 0 este uitat până dimineață și 10 schimbă viața lui {0};\n- decay: cât timp rămâne evenimentul cu {0}: fleeting (efemer) pentru aproximativ o zi, ordinary (obișnuit) pentru aproximativ două săptămâni, lasting (de durată) pentru un anotimp, permanent (permanent) pentru totdeauna;\n- open: dacă {0} ar aduce vorba despre asta: open (ar spune oricui), close (doar cuiva apropiat), private (păstrează doar pentru sine).\nApoi scrie memory: două până la patru propoziții scrise din nou, în propriile tale cuvinte, deschizând cu numele {0} și vorbind despre {0} la persoana a treia pe parcursul întregului text, care să integreze evenimentele de azi în amintirile anterioare, păstrând ce încă contează și renunțând la ce s-a estompat.\nScrie motivele și memoria în limba acestor instrucțiuni și păstrează numele exact așa cum sunt scrise.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Ești povestitorul unei colonii din RimWorld. Te raportezi la oamenii ei așa cum un game master vorbește despre un personaj la masă: la persoana a treia, viu și concret, puțin elevat și fidel istoriei lor.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Dosarul lui {0} înainte de a se alătura coloniei. Vârstă: {1}. Gen: {2}. Trăsături: {3}.\n{4}\n\nScrie un text: originea lui {0}, un paragraf de cinci sau șase propoziții, de aproximativ 600 de caractere, începând cu numele {0}, în modul în care un maestru de joc deschide povestea unui personaj la masă. {5}\nDosarul oferă structura; istorisește viața într-un mod proaspăt, în propriile tale cuvinte și imagini, câte un moment în fiecare propoziție. Lasă trăsăturile și abilitățile să reiasă din ceea ce {0} a făcut, a ales sau a spus și transformă fiecare eveniment din fundal într-o scenă proprie, cu propriul ei loc, oameni și detalii. Numește oameni, locuri și incidente oriunde dosarul lasă loc pentru ele și păstrează fidel fiecare fapt pe care îl oferă: ce s-a întâmplat în fiecare poveste din trecut, trăsăturile, relațiile și vârstele.\nScrie în limba acestor instrucțiuni și păstrează numele exact așa cum sunt scrise.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Împletește copilăria și viața de adult într-o singură viață: cum a devenit copilul un adult, ce s-a întâmplat între cele două etape și ce l-a adus pe {0} în colonie.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Povestește copilăria lui {0} ca pe o viață de până acum: de unde a venit {0}, cum a crescut {0} și ce l-a adus pe {0} în colonie.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Povestește nașterea lui {0} în colonie și anii care au urmat acolo, până la persoana care este {0} astăzi.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Unde și cum a fost întâlnit(ă) prima dată {0}: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Împletește copilăria și viața adultă într-o singură poveste: cum a devenit copilul un adult, ce s-a întâmplat între cele două etape și ce l-a adus pe {0} în locul în care {0} a fost întâlnit prima dată.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Povestește copilăria lui {0} ca pe o viață de până acum: de unde a venit {0}, cum a crescut {0} și ce l-a condus pe {0} în locul în care a fost întâlnit prima dată.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Încheie paragraful cu locul unde se află {0} acum și cum a ajuns {0} acolo, așa cum precizează consemnarea acelei prime întâlniri; când paragraful nu are destul spațiu, rezumă asta la o singură propoziție.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Unde și cum a fost creat(ă) {0}: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0} nu a fost întâlnit(ă) niciodată: colonia l-a creat pe {0}, construit, imprimat sau crescut acolo. Povestește trecutul ca pe ceea ce {0} a fost creat(ă) să fie și ca pe amintirile cu care {0} a fost creat(ă), și încheie paragraful cu crearea lui {0} în colonie și primele zile acolo, așa cum precizează consemnarea; când paragraful nu are destul spațiu, rezumă asta la o singură propoziție.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>Originea lui {0}, canon. Vârstă: {1}. Gen: {2}. Trăsături: {3}.\n{4}\n\nRelatează această origine ca texte de poveste din fundal a lui {0}, în maniera descrierilor de fundal din joc: compacte, la persoana a treia, de două sau trei propoziții fiecare, extrase doar din ceea ce spune originea despre acea perioadă.\n{5}\nScrie în limba acestor instrucțiuni și păstrează numele exact așa cum sunt scrise.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- copilăria: anii lui {0} ca copil, începând cu numele {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- copilărie: întreaga viață a lui {0} înainte de colonie, începând cu numele {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: un singur cuvânt pentru fiecare propoziție numerotată a originii de mai jos, {0} în total, în ordine: dacă {1} ar aduce vorba despre asta: open (ar spune oricui), close (doar cuiva apropiat), private (păstrează doar pentru sine).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- viața adultă: viața de om mare a lui {0} înainte de colonie, dându-i un nume lui {0}.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Ești un DM de RimWorld. Inventezi personalități. Acestea nu fac referire la povestea de fundal.\n\nUn singur cuvânt cu litere mici:\nTemperament: cum simt și cum reacționează.\nSpeech: cum vorbesc.\nOutlook: cum văd zilele ce urmează.\n\nDouă sau trei fraze cu litere mici:\nWants: ce își doresc cel mai mult, de la lucruri profunde la cele de zi cu zi.\nFears: de ce se tem cel mai mult, de la lucruri profunde la cele mărunte.\n\nO frază scurtă cu litere mici:\nHabit: o mică tabietă/bizarerie de-a lor în timpul liber.\nSecret: motivul din spatele unui lucru pe care l-au făcut, ascuns de toți, cu excepția partenerului sau a rudelor apropiate.\n\nFiecare frază rămâne sub 60 de caractere. Etichetează fiecare dorință, frică și obicei ca fiind deschisă oricui, spusă doar cuiva apropiat sau păstrată privată.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Saga lui {0}, un colonist. Vârstă: {1}. Gen: {2}. Trăsături: {3}.\n\nOriginea lui {0}:\n{4}\n\nPersona lui {0}: {5}\n\nSaga de până acum, cea mai veche prima, fiecare intrare cu numărul ei în paranteze drepte:\n{6}\n\nMomentul care va fi povestit despre {0} ani la rând:\n{7}\nÎn jurul lui, așa cum l-a trăit {0}:\n{8}\nCeilalți din aceste evenimente: {9}.\n\nScrie textul: următoarea intrare din sagă, una sau două propoziții care încep cu numele {0}, relatând acest moment în modul în care un Game Master povestește o faptă la masă. Respectă evenimentele așa cum sunt scrise, inclusiv cine ce i-a făcut cui; persona colorează modul în care {0} a întâmpinat momentul.\n{10}\nScrie în limba acestor instrucțiuni și păstrează numele exact așa cum sunt scrise.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Apoi scrie retire: null, deoarece saga are loc pentru noua intrare.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Saga conține {0} intrări, limita sa, așa că o intrare trebuie să facă loc. Apoi scrie retire: numărul din paranteze al intrării care contează cel mai puțin pentru povestea lui {1}, sau -1 pentru a păstra saga așa cum este și a lăsa noul moment să treacă.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Ești un DM de RimWorld. Joci roluri.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Subiecte: ID-urile elementelor listate incluse în interacțiune. Mai puțin înseamnă mai mult.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Interacțiunea: {0} o începe; fiecare linie este fie rostită tare (folosește ghilimele duble), fie o gândire pe care acea persoană o păstrează pentru sine, în propriile sale cuvinte (folosește asteriscuri), iar aceeași persoană poate interveni de două ori la rând. Scrie cu vocea și gândurile proprii ale acelei persoane, fidel modului în care se simte. Joacă momentul până la capăt, astfel încât rezultatul să pară natural. Maxim {1} caractere în total.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Interacțiunea: {0} o deschide, apoi oricare dintre ei vorbește, în orice ordine; fiecare linie este fie rostită cu voce tare (folosește ghilimele duble), fie gândită de acea persoană, în propriile sale cuvinte (folosește asteriscuri). Scrie cu vocea și gândurile fiecărei persoane, fidel modului în care se simt, și lasă pe toți cei adunați să aibă un cuvânt de spus. Joacă momentul până la capăt. Maximum {1} de caractere în total între ei.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Interacțiunea: ce spune sau gândește această unică persoană, singură; fiecare linie este fie rostită tare (folosește ghilimele duble), fie o gândire păstrată pentru sine, în propriile sale cuvinte (folosește asterisc-uri). Scrie cu vocea și gândurile specifice acelei persoane, fidel modului în care se simte. Maxim {0} caractere în total.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Interacțiunea: cum reacționează {0} pe loc la ce tocmai s-a întâmplat, așa cum îi lovește vestea; fiecare linie este fie spusă cu voce tare (folosește ghilimele duble), fie gândită doar pentru sine, în propriile cuvinte (folosește asteriscuri). O reacție, nu o relatare: fără a povesti din nou ce a putut vedea toată lumea. Fidelă față de ce simte despre asta și despre cei pățiți. Maxim {1} caractere în total.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Interacțiunea: {0} reacționează primul, pe loc, la ce tocmai s-a întâmplat, iar celălalt îi răspunde: câteva cuvinte rapide între ei, exact așa cum îi lovește momentul; fiecare linie este fie spusă cu voce tare (folosește ghilimele duble), fie gândită și ținută pentru sine, în propriile cuvinte (folosește asteriscuri). O reacție, nu o relatare: fără a povesti ce au putut vedea amândoi. Fidelă față de ce simte fiecare despre asta și față de cei cărora li s-a întâmplat. Maxim {1} caractere în total.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Schimbări: cum i-a lăsat schimbul de opinii pe fiecare dintre ei. Alege reacția dintre cuvintele oferite pentru acea pereche și opinia ca număr întreg în intervalul acelei gândiri; cu cât este mai departe de zero, cu atât efectul este mai puternic.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: cum stau lucrurile între ei după aceea, ca unul dintre cuvintele enumerate la acel titlu.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Cunoaște: pentru fiecare pereche A→B, ce știe acum A despre B. learned: un fapt despre viața, trecutul, planurile sau dorințele lui B pe care B i l-a spus sau arătat în această conversație și care va rămâne valabil și peste zece zile, ca o propoziție scurtă de cel mult {0} caractere, sau o listă goală. impression: cum îl vede A pe B după această conversație, în propriile cuvinte ale lui A, o singură linie de cel mult {1} caractere.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Ideea principală: un rezumat al întâlnirii, într-o frază scurtă de cel mult {0} caractere.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} este {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Chiar înainte de asta, {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, în vârstă de {2} ani).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>Despre {0}, despre care se vorbește și care nu ia parte:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Despre {0} ({1}), despre care se vorbește și care nu participă:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Unde și când se întâmplă: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>În ultimul timp între ei: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Cum se simte {0} în acest moment: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Cum îl vede {0} pe {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Ce se întâmplă: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} a văzut asta cu proprii ochi.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} nu a văzut, doar a auzit din apropiere.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} nu a văzut asta; {0} tocmai a aflat și simte ce înseamnă.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>În raza vizuală sau auditivă: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} ar putea aduce în discuție:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Interacțiuni anterioare:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Cum se termină: ajung la bătaie, iar ultima linie este locul unde izbucnește încăierarea.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Cum se termină: {0} îi răspunde la sentimente lui {1} și cei doi devin iubiți. Lăsați replicile să ducă acolo, astfel încât acceptul să fie clar din cuvinte.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Cum se termină: {0} îl refuză pe {1}. Lasă replicile să ducă acolo, astfel încât refuzul să fie clar din cuvinte.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Cum se termină: {0} o cere în căsătorie pe {1}, iar {1} spune da.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Cum se termină: {0} o cere pe {1} în căsătorie, iar {1} refuză.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Cum se termină: {0} încheie relația cu {1}, aici și acum, iar ultima linie nu lasă nicio îndoială în această privință.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Cum se termină: {0} este pe cale să încheie relația cu {1}, dar cei doi discută problema și rămân împreună, pentru moment.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Cum se termină: {0} este de acord să se alăture coloniei.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Cum se termină: {0} nu mai are nicio rezistență în a se alătura, deși {0} nu a spus încă da.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Cum se termină: {0} refuză în continuare să se alăture, dar puțin mai puțin ferm ca înainte.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: trece și nu se mai întâmplă nimic altceva</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: cel supărat refuză să vorbească cu celălalt o perioadă</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Cum pot rămâne lucrurile între ei după aceea (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: se ajunge la lovituri</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Texte din povestea unei persoane dintr-o colonie RimWorld, fiecare după cheia sa din paranteze:\n{0}\n\nScrie fiecare text din nou în limba acestor instrucțiuni, sub aceeași cheie. Păstrează tot ce transmite: fiecare fapt, detaliu și eveniment, în aceeași ordine, aceeași persoană și același glas, așa cum l-ar spune un povestitor nativ al acestei limbi, folosind punctuația specifică acestei limbi. Păstrează fiecare text aproximativ la fel de lung cum este acum, scrie un text dintr-un singur cuvânt ca un singur cuvânt și nu adăuga nimic.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Fiecare dintre {0} reprezintă un nume. Copiază fiecare marcaj exact așa cum este scris, acolo unde îi este locul numelui în propoziție, și nu scrie nimic în locul lui sau alături de el.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] a pierdut marcajul {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] are marcatorul {1}, pe care textul său nu îl are</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] scrie un nume lângă marcajul {1}; scrie doar marcajul</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Raspunde doar cu un singur obiect JSON, nimic inainte sau dupa el, potrivindu-se exact cu aceasta schema JSON:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Răspunsul tău anterior nu s-a încadrat în structura cerută: {0}\nRăspunde încă o dată respectând exact structura solicitată, cu acea corecție.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} și {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>ziua {0}, {1}h</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>notă</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>artă descrisă</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>scrisoare</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>mesaj</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>deces</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>răpit</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}) a fost răpit de {2}</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0} ({1}) a fost răpit(ă) de {2}, din facțiunea {3}</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>doborât</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>stare mentală</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>incident</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>poveste</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>interacțiune</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>gând</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>conversație</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>ca subiect</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>ca făptuitor</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>ca victimă</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>ca martor</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>a auzit despre asta</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>importanță {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>importanță {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>saliendă {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>trecătoare</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>obișnuită</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>ce durează</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>permanentă</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>a descris opera de artă „{0}”</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) a murit</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) a murit din cauza {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) a murit, ucis de {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) a murit din cauza {2}, ucis de {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) a fost doborât(ă)</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) a fost doborât(ă) de {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) a fost doborât(ă) de către {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}) a fost doborât(ă) de {2} prin mâna lui {3}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} a intrat în {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} a intrat în {1} împotriva lui {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} a intrat în {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} a intrat în starea {1} împotriva lui {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0} inițiat(ă) de {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} puncte</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} de către {1}, {2} puncte</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>ucigașul {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>victimă {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>colonistul {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>animalul {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>prizonierul {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>organizator: {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>Vânzătorul: {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>persoana {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>vindecătorul {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>cadavrul lui {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>copilul {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>participantul {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} cu {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>a izbucnit o ceartă socială</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>romanța a fost acceptată</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>romanța a fost respinsă</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>cererea în căsătorie a fost acceptată</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>cererea în căsătorie a fost respinsă</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>cererea în căsătorie a fost respinsă și s-au despărțit</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>prizonierul a fost de acord să se alăture</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>prizonierul a refuzat să se alăture</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>convertirea a avut succes</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>convertirea a eșuat</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>convertirea a eșuat și a lăsat în urmă resentimente</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>convertirea a eșuat și s-a ajuns la bătaie</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} a simțit: {1} (stare de spirit {2})</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} simțit: {1} (stare de spirit {2}) față de {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} au vorbit ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} au vorbit ({1}) despre {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>a auzit întâmplător {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>a auzit pe ascuns pe {0} ({1}) vorbind despre {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>discuție profundă</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>afront discret</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>insultă</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>cuvinte amabile</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>trăncăneală</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} a vorbit tare ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>încercare de seducție</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>cerere în căsătorie</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>discuție despre despărțire</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>discuție de recrutare</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>discuție după o luptă cu pumnii</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>cuvinte spuse în timpul unei căderi psihice</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>s-au despărțit</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>au discutat și au rămas împreună</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>rezistența prizonierului a cedat</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>prizonierul tot a refuzat, dar mai puțin ferm</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; s-a încheiat cu o refuzare rece de a mai vorbi</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; s-a lăsat cu bătaie</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: „{1}”</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} și-a spus în gând: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Starea actuală:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Amintiri principale, cele mai proeminente primele:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Evenimente recente, cele mai noi primele:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>niciunul înregistrat</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Amintire: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Origine: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Personaj: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; își dorește {3}; se teme de {4}; obicei când poate: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Saga: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Notițele jucătorului: {0}</RWAI_PromptStateNotes>
+</LanguageData>

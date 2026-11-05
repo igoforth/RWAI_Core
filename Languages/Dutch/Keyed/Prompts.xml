@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Type: {0}\nMateriaal: {1}\nKwaliteit: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Het kunstwerk, zoals het spel het omschrijft:\n{0}\nTitel: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>De gebeurtenis die het afbeeldt, uit de archieven van de kolonie:\nGebeurtenis: {0}\nDatum: {1}\nPlaats: {2}\nMensen: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Geef het kunstwerk een nieuwe titel van een paar woorden en schrijf de overlevering ervan: het verhaal achter wat het toont, in drie tot zes zinnen. De beschrijving van het spel schetst de scène en de details ervan zijn de eigen uitvinding van het spel; het verslag van de gebeurtenis is wat er werkelijk is gebeurd. Houd de mensen, de gebeurtenis en de datum precies zoals het verslag ze geeft: iedereen erin overleeft de gebeurtenis, tenzij het verslag melding maakt van een dood, en de datum behoudt de maandnaam van de eigen kalender van de kolonie zoals het verslag deze spelt. Verzind alleen wat het verslag openlaat, zoals motieven, de sfeer en wat de kolonie ervan maakte. Laat de toon het kunstwerk volgen, van ernstig tot wrang. Schrijf de titel en de overlevering in de taal van deze instructies.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Geef het kunstwerk een nieuwe titel van een paar woorden en schrijf de bijbehorende geschiedenis: het verhaal achter wat het toont, in drie tot zes zinnen. De scène is een eigen verzinsel van het spel; bouw voort op wat er te zien is en verzin de motieven van de betrokkenen, de sfeer en wat de kolonie ervan maakte. Laat de toon aansluiten bij het kunstwerk, variërend van ernstig tot wrang. Schrijf de titel en de geschiedenis in de taal van deze instructies.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>De kunstenaar die het maakte: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Laat de achtergrond iets van de hand van de kunstenaar tonen, trouw aan wat er over hem of haar bekend is.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Het kunstwerk houdt zijn naam: geef de titel precies zoals het spel hem geeft, en schrijf de achtergrond ervan: het verhaal achter wat het toont, in drie tot zes zinnen, en noem het stuk bij die naam waar het verhaal het noemt. De beschrijving van het spel schetst de scène, en de details ervan zijn de eigen verzinsels van het spel; het verslag van de gebeurtenis is wat er werkelijk gebeurde. Houd de personen, de gebeurtenis en de datum precies zoals het verslag ze geeft: iedereen erin overleeft de gebeurtenis, tenzij het verslag van een dood vertelt, en de datum houdt de maandnaam van de eigen kalender van de kolonie zoals het verslag die spelt. Verzin alleen wat het verslag openlaat, zoals beweegredenen, stemming en wat de kolonie ervan vond. Laat de toon het stuk volgen, van ernstig tot droog-ironisch. Schrijf de achtergrond in de taal van deze instructies.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Het kunstwerk houdt zijn naam: geef de titel precies zoals het spel hem geeft, en schrijf de achtergrond ervan: het verhaal achter wat het toont, in drie tot zes zinnen, en noem het stuk bij die naam waar het verhaal het noemt. De scène is het eigen verzinsel van het spel; bouw voort op wat ze toont, en verzin de beweegredenen van de mensen, de stemming en wat de kolonie ervan vond. Laat de toon het stuk volgen, van ernstig tot droog-ironisch. Schrijf de achtergrond in de taal van deze instructies.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Wie erin rust: {0}\nOverleden: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Het werk is de plaat van een sarcofaag: laat de geschiedenis ervan eer bewijzen aan wie erin rust, trouw aan wat er over die persoon bekend is.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Het boek, zoals het spel het omschrijft:\nType: {0}\nKwaliteit: {1}\nTitel: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Wat het lezen ervan oplevert:\nLeert de vaardigheden: {0}\nBrengt het onderzoek verder: {1}\nBrengt de studie van duistere entiteiten verder: {2}\nLeesplezier: {3}\nKans op een inzinking per uur lezen: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Het bevat een spoor naar iets dat het zoeken waard is.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Geef het boek een nieuwe titel van een paar woorden en schrijf de flaptekst op de omslag: twee tot vier zinnen over wat erin staat en waarom je het zou lezen. De omschrijving van het spel is een eigen verzinsel van het spel; bouw er vrij op voort. Houd precies aan wat het lezen van het boek leert en oplevert, en laat het onderwerp van het boek daaruit voortvloeien. Laat de toon aansluiten bij het soort boek, van droog tot sensationeel. Schrijf de titel en de flaptekst in de taal van deze instructies.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Wie hier rust:\nNaam: {0}\nGeslacht: {1}\nLeeftijd: {2}\nOverleden: {3}\nRustplaats: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Hoe de dood kwam: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Schrijf het grafschrift dat in de rustplaats is gebeiteld: één regel van hooguit 120 tekens die de overledene eert en trouw blijft aan wat over diegene bekend is. Schrijf het grafschrift in de taal van deze instructies.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Het relikwie:\nNaam: {0}\nSoort: {1}\nMateriaal: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>De ideoligie die het heilig houdt:\nNaam: {0}\nCultuur: {1}\nMemen: {2}\nGodheden: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>De eigen woorden van de ideoligie over zichzelf:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Schrijf de legende van dit relikwie zoals de gelovigen van de ideoligie haar vertellen: drie tot vijf zinnen over waar het vandaan kwam en waarom het heilig is. Schrijf de legende in de taal van deze instructies.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>De eigen woorden van de ideoligie zijn canon: behoud elk feit dat ze noemen en plaats de legende daarbinnen.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Noem de godheden alleen zoals het verslag hierboven ze geeft.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Je bent het geheugen van {0}, een kolonist in een RimWorld-kolonie. Leeftijd: {1}. Geslacht: {2}. Eigenschappen: {3}. Stemming op dit moment: {4} uit 100.\n\nEerdere herinneringen van {0}:\n{5}\n\nTijdens het wakker zijn nam {0} deel aan of bemerkte deze {6} gebeurtenissen, de oudste eerst. Elke regel geeft het gebeurtenisnummer tussen haakjes, de tijd, het soort gebeurtenis, wat er gebeurde, en hoe {0} erbij betrokken was (als dader, onderwerp, slachtoffer, getuige, of erover hoorde).\n{7}\nDe anderen in deze gebeurtenissen: {8}.\n\n{0} rust nu uit, en de geest ordent de dag. Neem de gebeurtenissen door in de opgegeven volgorde. Schrijf voor elke gebeurtenis:\n- reason: één korte bijzin, vanuit het perspectief van {0}, die zegt waarom de gebeurtenis er toe doet voor {0} of waarom deze voorbijgaat;\n- score: een geheel getal van 0 tot 10 voor de mate waarin de gebeurtenis er toe doet voor {0}, afgewogen tegen de eerdere herinneringen, waarbij 0 's ochtends vergeten is en 10 het leven van {0} verandert;\n- decay: hoe lang de gebeurtenis bij {0} blijft: vluchtig (fleeting) voor ongeveer een dag, gewoon (ordinary) voor ongeveer twee weken, blijvend (lasting) voor een seizoen, permanent (permanent) voor altijd;\n- open: of {0} het ter sprake zou brengen: open (zou het iedereen vertellen), close (alleen tegen iemand die dichtbij staat), private (houdt het voor zichzelf).\nSchrijf daarna memory: twee tot vier zinnen, nieuw geschreven in je eigen woorden, die openen met de naam {0} en gedurende het hele stuk over {0} in de derde persoon spreken, waarin de gebeurtenissen van vandaag worden verweven met de eerdere herinneringen, waarbij bewaard blijft wat er nog toe doet en losgelaten wordt wat is vervaagd.\nSchrijf de redenen en de herinnering in de taal van deze instructies, en behoud namen exact zoals ze zijn geschreven.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Je bent de verhalenverteller van een RimWorld-kolonie. Je vertelt over haar bewoners zoals een spelleider vertelt over een personage aan tafel: in de derde persoon, levendig en concreet, een tikkeltje verheven, en getrouw aan hun verslag.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Het dossier van {0} voordat deze zich bij de kolonie voegde. Leeftijd: {1}. Geslacht: {2}. Eigenschappen: {3}.\n{4}\n\nSchrijf tekst: de herkomst van {0}, één alinea van vijf of zes zinnen, ongeveer 600 tekens, beginnend met de naam {0}, zoals een spelleider het verhaal van een personage aan tafel begint. {5}\nHet dossier biedt de houvast; vertel het leven opnieuw, in je eigen woorden en beelden, één moment per zin. Laat de eigenschappen en vaardigheden doorschemeren in wat {0} deed, koos of zei, en maak van elke gebeurtenis uit de achtergrond een eigen scène, met een eigen plek, mensen en details. Noem mensen, plekken en incidenten waar het dossier daar ruimte voor laat, en blijf trouw aan elk feit dat het geeft: wat er in elke achtergrond is gebeurd, de eigenschappen, de relaties en de leeftijden.\nSchrijf in de taal van deze instructies en houd namen exact zoals ze geschreven zijn.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Weef de kindertijd en de volwassenheid aaneen tot één leven: hoe het kind de volwassene werd, wat er tussentijds is gebeurd en wat {0} naar de kolonie heeft gebracht.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Vertel de jeugd van {0} als één tot nu toe geleefd leven: waar {0} vandaan kwam, hoe {0} is opgegroeid en wat {0} naar de kolonie heeft gebracht.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Vertel over de geboorte van {0} in de kolonie en de jaren die daarop volgden, tot aan de persoon die {0} vandaag de dag is.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Waar en hoe {0} voor het eerst werd ontmoet: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Weef de kindertijd en de volwassenheid aaneen tot één leven: hoe het kind de volwassene werd, wat er tussentijds is gebeurd en wat {0} heeft geleid naar de plek waar {0} voor het eerst werd ontmoet.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Vertel de jeugd van {0} als één leven tot nu toe: waar {0} vandaan kwam, hoe {0} opgroeide en wat {0} heeft geleid naar de plek waar {0} voor het eerst werd ontmoet.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Sluit de alinea af met waar {0} nu is en hoe {0} daar terecht is gekomen, zoals het verslag van die eerste ontmoeting het vertelt; als de alinea te weinig ruimte heeft, beperk dit dan tot één bijzin.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Waar en hoe {0} werd gemaakt: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0} werd nooit ontmoet: de kolonie maakte {0}, daar gebouwd, geprint of gekweekt. Vertel de achtergrondverhalen als wat {0} moest worden en de herinneringen waarmee {0} werd gemaakt, en sluit de alinea af met het maken van {0} in de kolonie en de eerste dagen daar, zoals het verslag ervan het vertelt; als de alinea te weinig ruimte heeft, beperk dit dan tot één bijzin.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>De oorsprong van {0}, canon. Leeftijd: {1}. Geslacht: {2}. Eigenschappen: {3}.\n{4}\n\nHertel deze oorsprong als de achtergrondverhaal-teksten van {0}, op de wijze van de achtergrondbeschrijvingen van het spel zelf: compact, in de derde persoon, elk twee of drie zinnen, uitsluitend gebaseerd op wat de oorsprong over die periode vertelt.\n{5}\nSchrijf in de taal van deze instructies en houd namen exact zoals ze geschreven zijn.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- kindertijd: de jaren van {0} als kind, beginnend met de naam {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- kindertijd: het gehele leven van {0} vóór de kolonie, beginnend met de naam {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: één woord voor elke genummerde zin van de achtergrond hieronder, {0} in totaal, in volgorde: of {1} het ter sprake zou brengen: open (zou het aan iedereen vertellen), close (alleen aan iemand die hecht is), private (houdt het voor zichzelf).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- volwassenheid: het volwassen leven van {0} vóór de kolonie, dat de naam van {0} bepaalt.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Je bent een RimWorld-DM. Je verzint persoonlijkheden. Ze verwijzen niet naar de achtergrond.\n\nÉén kleine letter woord:\nTemperament: hoe ze zich voelen en reageren.\nSpeech: hoe ze praten.\nOutlook: hoe ze de komende dagen zien.\n\nTwee of drie kleine letter frases:\nWants: wat ze het liefste willen, van het diepe tot het alledaagse.\nFears: waar ze het meest bang voor zijn, van het diepe tot het lullige.\n\nÉén korte kleine letter frase:\nHabit: een kleine eigenaardigheid van hen buiten diensttijd.\nSecret: de reden achter iets dat ze hebben gedaan, verborgen voor iedereen behalve een partner of nabije familie.\n\nElke frase blijft onder de 60 tekens. Label elke want, fear en habit als open voor iedereen, alleen verteld aan iemand die dichtbij staat, of privé gehouden.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>De saga van {0}, een kolonist. Leeftijd: {1}. Geslacht: {2}. Eigenschappen: {3}.\n\nHet ontstaan van {0}:\n{4}\n\nDe persona van {0}: {5}\n\nDe saga tot nu toe, oudste eerst, elke vermelding met het nummer tussen haakjes:\n{6}\n\nHet moment dat nog jaren over {0} verteld zal worden:\n{7}\nEromheen, zoals {0} het beleefde:\n{8}\nDe anderen in deze gebeurtenissen: {9}.\n\nSchrijf tekst: de volgende vermelding in de saga, één of twee zinnen die openen met de naam {0}, en vertel dit moment zoals een spelleider een daad aan tafel vertelt. Houd je aan de gebeurtenissen zoals ze zijn geschreven, inclusief wie wat bij wie deed; de persona kleurt hoe {0} het moment tegemoet trad.\n{10}\nSchrijf in de taal van deze instructies en houd namen exact zoals ze geschreven zijn.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Schrijf dan retire: null, aangezien de saga ruimte heeft voor de nieuwe vermelding.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>De saga bevat {0} vermeldingen, het maximum, dus één vermelding moet wijken. Schrijf vervolgens retire: het nummer tussen haakjes van de vermelding die het minste uitmaakt voor het verhaal van {1}, of -1 om de saga te laten zoals hij is en het nieuwe moment te laten gaan.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Je bent een RimWorld-DM. Je doet aan rollenspel.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Onderwerpen: de id's van de vermelde items die in de interactie zijn opgenomen. Minder is meer.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>De interactie: {0} begint; elke regel is ofwel hardop gesproken (gebruik dubbele Aanhalingstekens) of een gedachte die die persoon voor zichzelf houdt, in hun eigen woorden (gebruik sterretjes), en dezelfde persoon mag twee keer achter elkaar aan de beurt komen. Schrijf vanuit de eigen stem en gedachten van die persoon, getrouw aan hoe zij zich voelen. Speel het moment uit, zodat de uitkomst natuurlijk overkomt. Maximaal {1} tekens samen.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>De interactie: {0} begint het, waarna eenieder van hen spreekt, in willekeurige volgorde; elke regel is ofwel hardop uitgesproken (gebruik dubbele quotes) of een gedachte die die persoon voor zichzelf houdt, in hun eigen woorden (gebruik sterretjes). Schrijf vanuit het eigen stemgeluid en de gedachten van elke persoon, getrouw aan hoe zij zich voelen, en laat iedereen die aanwezig is iets zeggen. Speel het moment uit. Maximaal {1} tekens in totaal.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>De interactie: wat deze enkele persoon zegt of denkt, alleen; elke regel wordt ofwel hardop uitgesproken (gebruik dubbele Aanhalingstekens) of is een gedachte die ze voor zichzelf houden, in hun eigen woorden (gebruik sterretjes). Schrijf vanuit de eigen stem en gedachten van die persoon, getrouw aan hoe ze zich voelen. Maximaal {0} tekens in totaal.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>De interactie: hoe {0} ter plekke reageert op wat er zojuist is gebeurd, zoals het hen treft; elke regel wordt ofwel hardop uitgeroepen (gebruik dubbele AScII-aanhalingstekens) of is een gedachte voor zichzelf, in hun eigen woorden (gebruik astersken). Een reactie, geen verslag: geen navertelling van wat iedereen kon zien. Trouw aan hoe zij erover denken en voelen over degenen overkomen is. Maximaal {1} tekens in totaal.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>De interactie: {0} reageert als eerste, ter plekke, op wat er zojuist is gebeurd, en de ander antwoordt: een paar snelle woorden tussen hen terwijl het hen raakt; elke regel wordt óf hardop gezegd (gebruik dubbele Aanhalingstekens) óf is een gedachte die die persoon voor zichzelf houdt, in eigen woorden (gebruik sterretjes). Een reactie, geen verslag: geen navertelling van wat beiden konden zien. Getrouw aan hoe ieder erover denkt en voelt over de betrokkenen. Maximaal {1} tekens samen.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Veranderingen: hoe de uitwisseling hen allen heeft achtergelaten. Kies de reactie uit de woorden die voor dat paar worden aangeboden en de mening als een geheel getal binnen het bereik van die gedachte; hoe verder van nul, hoe sterker het effect.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: hoe de zaken er daarna tussen hen voorstaan, als een van de woorden die onder dat kopje vermeld staan.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Weet: voor elk paar A→B, wat A nu weet van B. learned: één feit over B's leven, verleden, plannen of wensen dat B heeft verteld of getoond in deze uitwisseling en dat over tien dagen nog steeds geldt, als een korte zin van maximaal {0} tekens, of een lege lijst. impression: hoe A B ziet na deze uitwisseling, in A's eigen woorden, één regel van maximaal {1} tekens.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Kern: een samenvatting van de ontmoeting, in een korte zin van hoogstens {0} tekens.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} is {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Vlak daarvoor heeft {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>Over {0}, over wie gesproken wordt en die geen deel uitmaakt:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Over {0} ({1}), over wie gesproken wordt en die niet deelneemt:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Waar en wanneer het gebeurt: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>De laatste tijd tussen hen: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Hoe {0} er nu aan toe is: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Hoe {0} {1} ziet: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Wat er gebeurt: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} zag het gebeuren.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} heeft het niet gezien, maar alleen van dichtbij gehoord.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} heeft het niet gezien; {0} heeft het zojuist vernomen en voelt de impact ervan.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Binnen gehoorsafstand: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} snijdt mogelijk het volgende aan:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Eerdere interacties:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Hoe het eindigt: ze raken slaags, en in de laatste regel breekt het gevecht uit.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Hoe het eindigt: {0} beantwoordt de gevoelens van {1}, en de twee worden geliefden. Laat de dialoog hiernaartoe leiden, zodat de 'ja' duidelijk uit de woorden blijkt.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Hoe het eindigt: {0} wijst {1} af. Laat de dialoog hiernaartoe leiden, zodat de afwijzing duidelijk blijkt uit de woorden.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Hoe het eindigt: {0} vraagt {1} om te trouwen, en {1} zegt ja.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Hoe het eindigt: {0} vraagt {1} ten huwelijk, en {1} zegt nee.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Hoe het eindigt: {0} beëindigt hier en nu de relatie met {1}, en de laatste regel laat daar geen twijfel over bestaan.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Hoe het eindigt: {0} staat op het punt de relatie met {1} te beëindigen, maar de twee praten het uit en blijven bij elkaar, voor nu.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Hoe het eindigt: {0} stemt ermee in om zich bij de kolonie aan te sluiten.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Hoe het eindigt: {0} heeft geen weerstand meer over om zich aan te sluiten, hoewel {0} nog geen 'ja' heeft gezegd.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Hoe het eindigt: {0} weigert nog steeds zich aan te sluiten, een klein beetje minder vastberaden dan voorheen.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: het gaat voorbij, en er komt niets meer uit voort</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: de beledigde weigert een tijdje met de ander te praten</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Hoe de zaken er naderhand tussen hen voor kunnen staan (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: het komt tot slagen</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Teksten uit het verhaal van één persoon in een RimWorld-kolonie, elk achter de bijbehorende sleutel tussen haakjes:\n{0}\n\nSchrijf elke tekst opnieuw in de taal van deze instructies, onder dezelfde sleutel. Behoud alles wat er staat: elk feit, detail en gebeurtenis, in dezelfde volgorde, dezelfde persoon en dezelfde stem, zoals een verhalenverteller die thuis is in deze taal het zou vertellen, met de tegelyktydige interpunctie van deze taal. Houd elke tekst ongeveer even lang als hij nu is, schrijf een tekst van één woord als één woord, en voeg niets toe.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Elk van {0} staat voor een naam. Kopieer elke marker precies zoals deze geschreven is, waar de naam in de zin hoort, en schrijf niets op die plek of erin de buurt.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] is de markering {1} kwijtgeraakt</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] heeft de markering {1}, die de tekst ervan niet heeft</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] schrijft een naam naast de markering {1}; schrijf alleen de markering</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Antwoord met slechts één JSON-object, niets ervoor of erachter, dat exact overeenkomt met dit JSON-schema:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Je vorige antwoord voldeed niet aan de vereiste vorm: {0}\nAntwoord nogmaals in precies de gevraagde vorm, met die correctie.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} en {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>dag {0}, {1}u</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>notitie</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>kunstwerk beschreven</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>brief</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>bericht</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>overlijden</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>ontvoerd</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}) is ontvoerd door {2}</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0} ({1}) is ontvoerd door {2} van {3}</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>neergehaald</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>mentale toestand</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>incident</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>verhaal</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>sociale interactie</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>gedachte</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>gesprek</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>als onderwerp</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>als dader</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>als slachtoffer</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>als getuige</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>hoorde het</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>relevantie {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>gewicht {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>relevantie {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>vluchtig</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>gewoon</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>lang</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>permanent</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>beschreef het kunstwerk "{0}"</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) is gestorven</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) is overleden aan {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) is gestorven, gedood door {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) is overleden aan {2}, gedood door {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) is neergehaald</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) is neergemaakt door {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) is neergemaaid door {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}) is neergehaald door {2} door toedoen van {3}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} raakte in {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} raakte in {1} tegen {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} raakte in een {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} raakte in {1} tegen {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0} door {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} punten</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} door {1}, {2} punten</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>moordenaar {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>slachtoffer {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>kolonist {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>dier {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>gevangene {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>organisator {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>verkoper {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>persoon {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>genezer {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>lijk van {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>kind {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>aanwezige {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} met {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>er is een sociale ruzie ontstaan</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>de romance is geaccepteerd</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>de romance is afgewezen</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>het huwelijksaanzoek werd geaccepteerd</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>het huwelijksaanzoek werd afgewezen</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>het huwelijksaanzoek werd afgewezen en ze gingen uit elkaar</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>de gevangene stemde ermee in om zich aan te sluiten</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>De gevangene weigerde zich aan te sluiten</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>de bekering is geslaagd</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>de bekering is mislukt</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>De bekeringspoging is mislukt en heeft tot wrok geleid.</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>de bekering is mislukt en uitgelopen op een handgemeen</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} voelde zich: {1} ({2} stemming)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} voelde: {1} ({2} humeur) over {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} spraken ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} spraken ({1}) over {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>{0} opgevangen ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>hoorde {0} ({1}) praten over {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>diepgaand gesprek</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>steekje</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>belediging</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>lieve woorden</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>kletspraatje</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} sprak hardop ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>romantische toenadering</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>huwelijksaanzoek</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>praten over uit elkaar gaan</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>wervingsgesprek</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>gesprek na een vuistgevecht</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>woorden tijdens een psychose</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>ze zijn uit elkaar gegaan</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>ze hebben het uitgepraat en zijn bij elkaar gebleven</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>De weerstand van de gevangene is gebroken</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>de gevangene weigerde nog steeds, minder beslist</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; het eindigde in een koude schouder</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; het liep uit op een vuistgevecht</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: "{1}"</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} dacht: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Huidige staat:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Belangrijkste herinneringen, meest opvallende eerst:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Recente gebeurtenissen, nieuwste eerst:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>niets vastgelegd</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Herinnering: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Herkomst: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Persona: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; wil {3}; vreest {4}; gewoonte indien mogelijk: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Saga: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>De notities van de speler: {0}</RWAI_PromptStateNotes>
+</LanguageData>

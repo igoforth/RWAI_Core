@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- An artwork's type, material and quality, one line each, as the game lists them. Placeholders: {0} defin, {1} stuff, {2} quality. -->
+    <RWAI_PromptArtShort>Type: {0}\nMaterial: {1}\nQuality: {2}</RWAI_PromptArtShort>
+    <!-- The first part of the prompt for an artwork's title and lore: the piece's facts, the game's own title and the game's own description, each on its own line. Placeholders: {0} piece, {1} title, {2} description. -->
+    <RWAI_PromptArt>The artwork, as the game describes it:\n{0}\nTitle: {1}\n{2}</RWAI_PromptArt>
+    <!-- Part of the prompt for an artwork whose image depicts a recorded event: what happened, when (the colony's calendar), where, and who was there. Placeholders: {0} what, {1} when, {2} where, {3} people. -->
+    <RWAI_PromptArtTale>The event it depicts, from the colony's records:\nEvent: {0}\nDate: {1}\nPlace: {2}\nPeople: {3}</RWAI_PromptArtTale>
+    <!-- The task of the prompt for an artwork whose image depicts a recorded event: a new title and the lore. "These instructions" are this prompt. -->
+    <RWAI_PromptArtTaskTale>Give the artwork a new title of a few words, and write its lore: the story behind what it shows, in three to six sentences. The game's description paints the scene, and its details are the game's own invention; the record of the event is what happened. Keep the people, the event and the date exactly as the record gives them: everyone in it lives through the event unless the record tells of a death, and the date keeps the month name of the colony's own calendar as the record spells it. Invent only what the record leaves open, such as motives, mood and what the colony made of it. Let the tone follow the piece, from grave to wry. Write the title and the lore in the language of these instructions.</RWAI_PromptArtTaskTale>
+    <!-- The task of the prompt for an artwork whose image depicts no recorded event: a new title and the lore. "These instructions" are this prompt. -->
+    <RWAI_PromptArtTask>Give the artwork a new title of a few words, and write its lore: the story behind what it shows, in three to six sentences. The scene is the game's own invention; build on what it shows, and invent the people's motives, the mood and what the colony made of it. Let the tone follow the piece, from grave to wry. Write the title and the lore in the language of these instructions.</RWAI_PromptArtTask>
+    <!-- Part of the prompt for an artwork's lore: the colonist who made it, {0}, then a short profile of that colonist already written in this language, {1} (left out when there is none). Keep both placeholders on lines of their own. Placeholders: {0} name, {1} card. -->
+    <RWAI_PromptArtAuthor>The artist who made it: {0}\n{1}</RWAI_PromptArtAuthor>
+    <!-- Added to the task of writing an artwork's title and lore when the prompt names the artist who made it. -->
+    <RWAI_PromptArtTaskArtist>Let the lore show something of the artist's hand, true to what is known of them.</RWAI_PromptArtTaskArtist>
+    <!-- The task for an artwork whose name the game keeps (a unique weapon, a piece in a belief's style), when the prompt gives the record of the event the image depicts. "These instructions" are this prompt. -->
+    <RWAI_PromptArtTaskNamedTale>The artwork keeps its name: give the title exactly as the game gives it, and write its lore: the story behind what it shows, in three to six sentences, calling the piece by that name wherever the lore names it. The game's description paints the scene, and its details are the game's own invention; the record of the event is what happened. Keep the people, the event and the date exactly as the record gives them: everyone in it lives through the event unless the record tells of a death, and the date keeps the month name of the colony's own calendar as the record spells it. Invent only what the record leaves open, such as motives, mood and what the colony made of it. Let the tone follow the piece, from grave to wry. Write the lore in the language of these instructions.</RWAI_PromptArtTaskNamedTale>
+    <!-- The task for an artwork whose name the game keeps (a unique weapon, a piece in a belief's style), when its image depicts no recorded event. "These instructions" are this prompt. -->
+    <RWAI_PromptArtTaskNamed>The artwork keeps its name: give the title exactly as the game gives it, and write its lore: the story behind what it shows, in three to six sentences, calling the piece by that name wherever the lore names it. The scene is the game's own invention; build on what it shows, and invent the people's motives, the mood and what the colony made of it. Let the tone follow the piece, from grave to wry. Write the lore in the language of these instructions.</RWAI_PromptArtTaskNamed>
+    <!-- Part of the prompt for the lore of a sarcophagus's plate: the person buried in it, {0}, the date of their death in the colony's calendar, {1}, then a short profile of that person already written in this language, {2}. Each line is left out when its fact is missing, so keep every placeholder on a line of its own. Placeholders: {0} name, {1} died, {2} card. -->
+    <RWAI_PromptArtDeceased>The one who lies in it: {0}\nDied: {1}\n{2}</RWAI_PromptArtDeceased>
+    <!-- Added to the task of writing an artwork's title and lore when the artwork is the carved plate of a sarcophagus and the prompt names the person buried in it. -->
+    <RWAI_PromptArtTaskDeceased>The piece is the plate of a sarcophagus: let its lore honour the one who lies in it, true to what is known of them.</RWAI_PromptArtTaskDeceased>
+
+    <!-- The first part of the prompt for a book's new title and cover blurb: the kind of book (novel, textbook, schematic, tome, map), {0}, its quality, {1}, the game's own title, {2}, and the game's own cover text, {3}. A line is left out when its fact is missing, so keep every placeholder on a line of its own. Placeholders: {0} kind, {1} quality, {2} title, {3} description. -->
+    <RWAI_PromptBook>The book, as the game describes it:\nType: {0}\nQuality: {1}\nTitle: {2}\n{3}</RWAI_PromptBook>
+    <!-- Part of the prompt for a book: what reading it does. {0} are the skills it teaches, {1} the research projects it advances, {2} the studies of dark entities it advances, {3} how much recreation reading it gives (a percentage as the game writes it), {4} the chance per hour of reading that the reader suffers a mental break (a percentage). Each line is left out when its fact is missing, so keep every placeholder on a line of its own. Placeholders: {0} skills, {1} research, {2} anomaly, {3} joy, {4} mental_break. -->
+    <RWAI_PromptBookEffects>What reading it does:\nTeaches the skills: {0}\nAdvances the research: {1}\nAdvances the study of dark entities: {2}\nReading pleasure: {3}\nChance of a mental break per hour of reading: {4}</RWAI_PromptBookEffects>
+    <!-- Part of the prompt for a book or a map that holds a hidden lead to an adventure (a quest the reader may discover). -->
+    <RWAI_PromptBookQuest>It holds a lead to something worth seeking out.</RWAI_PromptBookQuest>
+    <!-- The task of the prompt for a book: a new title and the blurb on its cover. "These instructions" are this prompt. -->
+    <RWAI_PromptBookTask>Give the book a new title of a few words, and write the blurb on its cover: two to four sentences on what lies inside and why one would read it. The game's description is the game's own invention; build on it freely. Keep what reading the book teaches and does exactly as given, and let the book's subject follow from it. Let the tone follow the kind of book, from dry to lurid. Write the title and the blurb in the language of these instructions.</RWAI_PromptBookTask>
+
+    <!-- The first part of the prompt for an epitaph: the dead person's full name, {0}, gender, {1}, age at death in years, {2}, the date of their death in the colony's calendar, {3}, the kind of grave they lie in (a grave, a sarcophagus), {4}, then a short profile of them already written in this language, {5}. A line is left out when its fact is missing, so keep every placeholder on a line of its own. Placeholders: {0} name, {1} gender, {2} age, {3} died, {4} resting_place, {5} card. -->
+    <RWAI_PromptEpitaph>Who lies here:\nName: {0}\nGender: {1}\nAge: {2}\nDied: {3}\nResting place: {4}\n{5}</RWAI_PromptEpitaph>
+    <!-- Part of the prompt for an epitaph: how the person died, {0}, a sentence from the colony's records. Placeholders: {0} death. -->
+    <RWAI_PromptEpitaphDeath>How they died: {0}</RWAI_PromptEpitaphDeath>
+    <!-- The task of the prompt for an epitaph, the line carved on a grave. "These instructions" are this prompt. -->
+    <RWAI_PromptEpitaphTask>Write the epitaph carved on their resting place: one line of at most 120 characters that honours them, true to what is known of them. Write the epitaph in the language of these instructions.</RWAI_PromptEpitaphTask>
+
+    <!-- The first part of the prompt for a relic's legend: the relic's own name, {0}, the kind of thing it is (a dagger, a crown), {1}, and its material, {2}. A line is left out when its fact is missing, so keep every placeholder on a line of its own. Placeholders: {0} name, {1} kind, {2} material. -->
+    <RWAI_PromptRelic>The relic:\nName: {0}\nKind: {1}\nMaterial: {2}</RWAI_PromptRelic>
+    <!-- Part of the prompt for a relic's legend: the ideoligion (the game's word for a religion or ideology) that holds the relic sacred: its name, {0}, its culture, {1}, its memes (the game's word for its core beliefs), {2}, and its deities, {3}. A line is left out when its fact is missing, so keep every placeholder on a line of its own. Placeholders: {0} name, {1} culture, {2} memes, {3} deities. -->
+    <RWAI_PromptRelicIdeo>The ideoligion that holds it sacred:\nName: {0}\nCulture: {1}\nMemes: {2}\nDeities: {3}</RWAI_PromptRelicIdeo>
+    <!-- Part of the prompt for a relic's legend: the ideoligion's own description of itself, {0}, often written by the player. Placeholders: {0} description. -->
+    <RWAI_PromptRelicScripture>The ideoligion's own words about itself:\n{0}</RWAI_PromptRelicScripture>
+    <!-- The task of the prompt for a relic's legend. "The ideoligion" is the game's word for a religion or ideology; "these instructions" are this prompt. -->
+    <RWAI_PromptRelicTask>Write the legend of this relic as the faithful of the ideoligion tell it: three to five sentences on where it came from and why it is holy. Write the legend in the language of these instructions.</RWAI_PromptRelicTask>
+    <!-- Added to the task of writing a relic's legend when the prompt gives the ideoligion's own description of itself, which the player often wrote. -->
+    <RWAI_PromptRelicTaskCanon>The ideoligion's own words are canon: keep every fact they state and set the legend within them.</RWAI_PromptRelicTaskCanon>
+    <!-- Added to the task of writing a relic's legend when the prompt lists the ideoligion's deities. -->
+    <RWAI_PromptRelicTaskDeities>Name the deities only as the record above gives them.</RWAI_PromptRelicTaskDeities>
+
+    <!-- The whole prompt of a consolidation, spoken as the colonist's own memory sorting a stretch of events: the colonist's name, age, gender, traits and mood, the anchors block (current state, top memories), the event lines with their count, the people in them, and the reply fields asked for. Keep the field names (reason, score, decay, open, memory) exactly as written. Placeholders: {0} name, {1} age, {2} gender, {3} traits, {4} mood, {5} anchors, {6} count, {7} events, {8} people. -->
+    <RWAI_PromptConsolidate>You are the memory of {0}, a colonist in a RimWorld colony. Age: {1}. Gender: {2}. Traits: {3}. Mood right now: {4} out of 100.\n\nEarlier memories of {0}:\n{5}\n\nWhile awake, {0} took part in or noticed these {6} events, oldest first. Each line gives the event number in brackets, the time, the kind of event, what happened, and how {0} was there (as doer, subject, victim, witness, or heard it).\n{7}\nThe others in these events: {8}.\n\n{0} is resting now, and the mind sorts the day. Go through the events in the order given. For each one write:\n- reason: one short clause, from {0}'s point of view, saying why the event matters to {0} or why it passes by;\n- score: a whole number from 0 to 10 for how much the event matters to {0}, judged against the earlier memories, where 0 is forgotten by morning and 10 changes {0}'s life;\n- decay: how long the event stays with {0}: fleeting for about a day, ordinary for about two weeks, lasting for a season, permanent for good;\n- open: whether {0} would bring it up: open (would tell anyone), close (only to someone close), private (keeps it to themselves).\nThen write memory: two to four sentences written fresh in your own words, opening with the name {0} and speaking of {0} in the third person throughout, that fold today's events into the earlier memories, keeping what still matters and letting go of what faded.\nWrite the reasons and the memory in the language of these instructions, and keep names exactly as written.</RWAI_PromptConsolidate>
+
+    <!-- The system text of every profile job but the persona: who is speaking. -->
+    <RWAI_PromptStoryteller>You are the storyteller of a RimWorld colony. You tell of its people the way a game master tells of a character at the table: in the third person, vivid and concrete, a little elevated, and true to the record of them.</RWAI_PromptStoryteller>
+    <!-- The prompt for a colonist's origin paragraph: name, age, gender, traits, the game's record of the colonist (the draft) and the scope sentence chosen for the life told. The word "text" names the reply field and stays as written. Placeholders: {0} name, {1} age, {2} gender, {3} traits, {4} draft, {5} scope. -->
+    <RWAI_PromptOrigin>The record of {0} before joining the colony. Age: {1}. Gender: {2}. Traits: {3}.\n{4}\n\nWrite text: the origin of {0}, one paragraph of five or six sentences, about 600 characters, opening with the name {0}, the way a game master opens the tale of a character at the table. {5}\nThe record gives the bones; tell the life fresh, in your own words and images, one moment to a sentence. Let the traits and skills show through what {0} did, chose or said, and turn each backstory event into a scene of your own, with its own place, people and detail. Name people, places and incidents wherever the record leaves room for them, and keep true every fact it gives: what happened in each backstory, the traits, the relations and the ages.\nWrite in the language of these instructions, and keep names exactly as written.</RWAI_PromptOrigin>
+    <!-- The scope of the origin of a grown colonist met by the colony: childhood and adulthood as one life. Placeholders: {0} name. -->
+    <RWAI_PromptOriginAdult>Weave the childhood and the adulthood into one life: how the child became the adult, what happened between the two, and what brought {0} to the colony.</RWAI_PromptOriginAdult>
+    <!-- The scope of the origin of a child met by the colony. Placeholders: {0} name. -->
+    <RWAI_PromptOriginChild>Tell the childhood of {0} as one life so far: where {0} came from, how {0} grew up, and what brought {0} to the colony.</RWAI_PromptOriginChild>
+    <!-- The scope of the origin of a colonist born in the colony. Placeholders: {0} name. -->
+    <RWAI_PromptOriginBirth>Tell the birth of {0} in the colony and the years that followed there, up to the person {0} is today.</RWAI_PromptOriginBirth>
+    <!-- The last line of the record behind a colonist's origin: where and how the colony first met them, a line the game wrote, already in this language. Placeholders: {0} name, {1} encounter. -->
+    <RWAI_PromptOriginEncounter>Where and how {0} was first met: {1}</RWAI_PromptOriginEncounter>
+    <!-- The scope of the origin of a grown colonist, when the record tells where the colony first met them. Placeholders: {0} name. -->
+    <RWAI_PromptOriginAdultMet>Weave the childhood and the adulthood into one life: how the child became the adult, what happened between the two, and what led {0} to the place where {0} was first met.</RWAI_PromptOriginAdultMet>
+    <!-- The scope of the origin of a child, when the record tells where the colony first met them. Placeholders: {0} name. -->
+    <RWAI_PromptOriginChildMet>Tell the childhood of {0} as one life so far: where {0} came from, how {0} grew up, and what led {0} to the place where {0} was first met.</RWAI_PromptOriginChildMet>
+    <!-- Added to the origin task when the record tells where the colony first met the colonist: how the paragraph closes. Placeholders: {0} name. -->
+    <RWAI_PromptOriginClose>Close the paragraph with where {0} is now and how {0} came to be there, as the record of that first meeting tells it; when the paragraph is short of room, keep this to one clause.</RWAI_PromptOriginClose>
+    <!-- The last line of the record behind a colonist's origin, for a colonist the colony made (built, printed or grown there) rather than met. {1} is a line the game wrote about the place and the making, already in this language. Placeholders: {0} name, {1} encounter. -->
+    <RWAI_PromptOriginMadeEncounter>Where and how {0} was made: {1}</RWAI_PromptOriginMadeEncounter>
+    <!-- The scope of the origin of a colonist the colony made (built, printed or grown there, as an android or a vat-grown body is) rather than met. {0} is the colonist's name; keep it uninflected. Placeholders: {0} name. -->
+    <RWAI_PromptOriginMade>{0} was never met: the colony made {0}, built, printed or grown there. Tell the backstories as what {0} was made to be and the memories {0} was made with, and close the paragraph with the making of {0} in the colony and the first days there, as the record of it tells; when the paragraph is short of room, keep this to one clause.</RWAI_PromptOriginMade>
+    <!-- The prompt that retells an origin paragraph as the Bio tab's backstory texts: name, age, gender, traits, the origin, and the parts asked for (one line each, from the split_* strings). Placeholders: {0} name, {1} age, {2} gender, {3} traits, {4} origin, {5} parts. -->
+    <RWAI_PromptSplit>The origin of {0}, canon. Age: {1}. Gender: {2}. Traits: {3}.\n{4}\n\nRetell this origin as the backstory texts of {0}, in the manner of the game's own backstory descriptions: compact, in the third person, two or three sentences each, drawn only from what the origin tells of that period.\n{5}\nWrite in the language of these instructions, and keep names exactly as written.</RWAI_PromptSplit>
+    <!-- One of the parts a split asks for: the childhood of a grown colonist. Keep the leading dash and the word before the colon as written. Placeholders: {0} name. -->
+    <RWAI_PromptSplitChildhood>- childhood: the years of {0} as a child, opening with the name {0}.</RWAI_PromptSplitChildhood>
+    <!-- One of the parts a split asks for: the whole life so far of a child. Keep the leading dash and the word before the colon as written. Placeholders: {0} name. -->
+    <RWAI_PromptSplitChild>- childhood: the whole life of {0} before the colony, opening with the name {0}.</RWAI_PromptSplitChild>
+    <!-- A line of the request that retells a colonist's origin: the reply's field "open" (keep the word open, and the words open, close and private, in English: they are the reply's key and values) judges each sentence of the origin, listed below it numbered as [1], [2] and so on ({2}). {1} is the colonist's name, keep it uninflected; {0} is how many sentences there are. Placeholders: {0} count, {1} name, {2} sentences. -->
+    <RWAI_PromptSplitOpen>- open: one word for each numbered sentence of the origin below, {0} in all, in order: whether {1} would bring it up: open (would tell anyone), close (only to someone close), private (keeps it to themselves).\n{2}</RWAI_PromptSplitOpen>
+    <!-- One of the parts a split asks for: the adulthood. Keep the leading dash and the word before the colon as written. Placeholders: {0} name. -->
+    <RWAI_PromptSplitAdulthood>- adulthood: the grown life of {0} before the colony, naming {0}.</RWAI_PromptSplitAdulthood>
+    <!-- The system text of the request that invents a colonist's persona (temperament, speech and outlook as one word each; wants, fears, a habit and a secret as short phrases). "They don't reference the backstory" is deliberate: the persona stands apart from the origin and adds what it leaves unsaid, so keep that sense and do not soften it. Keep the headings Temperament, Speech, Outlook, Wants, Fears, Habit and Secret in English: they name the reply's fields. Keep "lowercase" before "word" and "phrases" where the language has letter case (drop it where it has none). The reply's field names and the openness values open, close and private stay in English in the reply because the reply's format forces them; this text describes them in words (open to anyone, only told to someone close, kept private), so translate those words. -->
+    <RWAI_PromptPersonaSystem>You're a RimWorld DM. You invent personalities. They don't reference the backstory.\n\nOne lowercase word:\nTemperament: how they feel and react.\nSpeech: how they talk.\nOutlook: how they see the days ahead.\n\nTwo or three lowercase phrases:\nWants: what they want most, from the deep to the everyday.\nFears: what they dread most, from the deep to the petty.\n\nOne short lowercase phrase:\nHabit: a small quirk of theirs off duty.\nSecret: the reason behind something they did, kept from all but a partner or close kin.\n\nEach phrase stays under 60 characters. Label each want, fear, and habit as open to anyone, only told to someone close, or kept private.</RWAI_PromptPersonaSystem>
+    <!-- Inside the brackets after a colonist's name on their card: {0} (already a word in this language: male, female) and {1} in years, as in "Radya (male, 33)". Placeholders: {0} gender, {1} age. -->
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <!-- Inside the brackets after the name of a colonist who has no gender on their card: {0} in years, as in "Unit-7 (33)". Placeholders: {0} age. -->
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <!-- The request for a colonist's persona: their card, then their origin story ({3}). {0} is the colonist's name (keep it uninflected), {1} their gender and age (persona_who_t), {2} their traits as the game names them, already joined as a list ("Masochist, Too smart and Recluse"). Placeholders: {0} name, {1} who, {2} traits, {3} origin. -->
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <!-- The request for the persona of a colonist with no traits: their card, then their origin story ({2}). {0} is the colonist's name (keep it uninflected), {1} their gender and age (persona_who_t). Placeholders: {0} name, {1} who, {2} origin. -->
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <!-- The prompt for the next entry of a colonist's saga: name, age, gender, traits, the origin, the persona line, the saga so far (numbered), the moment to tell, the events around it, the people in them, and the retire instruction. The words "text" and "retire" name reply fields and stay as written. Placeholders: {0} name, {1} age, {2} gender, {3} traits, {4} origin, {5} persona, {6} entries, {7} event, {8} context, {9} people, {10} retire. -->
+    <RWAI_PromptSaga>The saga of {0}, a colonist. Age: {1}. Gender: {2}. Traits: {3}.\n\nThe origin of {0}:\n{4}\n\nThe persona of {0}: {5}\n\nThe saga so far, oldest first, each entry with its number in brackets:\n{6}\n\nThe moment that will be told of {0} for years:\n{7}\nAround it, as {0} lived it:\n{8}\nThe others in these events: {9}.\n\nWrite text: the next entry of the saga, one or two sentences opening with the name {0}, telling this moment the way a game master recounts a deed at the table. Keep to the events as written, including who did what to whom; the persona colours how {0} met the moment.\n{10}\nWrite in the language of these instructions, and keep names exactly as written.</RWAI_PromptSaga>
+    <!-- The retire instruction of a saga prompt when the saga has room. "retire" and "null" are reply tokens and stay as written. -->
+    <RWAI_PromptSagaRoom>Then write retire: null, since the saga has room for the new entry.</RWAI_PromptSagaRoom>
+    <!-- The retire instruction of a saga prompt when the saga is full. "retire" is a reply field and stays as written. Placeholders: {0} max, {1} name. -->
+    <RWAI_PromptSagaFull>The saga holds {0} entries, its limit, so one entry gives way. Then write retire: the number in brackets of the entry that matters least to the story of {1}, or -1 to keep the saga as it is and let the new moment go.</RWAI_PromptSagaFull>
+    <!-- An event, {0}, followed by why it mattered to the colonist, {1}. Placeholders: {0} moment, {1} reason. -->
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+
+    <!-- Opens the instructions for writing a conversation between RimWorld colonists, as a game master (DM) who plays the people. The definitions of the reply's fields follow it. -->
+    <RWAI_PromptConverseSystem>You're a RimWorld DM. You roleplay.</RWAI_PromptConverseSystem>
+    <!-- Defines the reply's field "topics": the ids (like t1, kept exactly) of the listed items the conversation takes up; fewer is better. The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. -->
+    <RWAI_PromptConverseFieldTopics>Topics: the ids of the listed items included in the interaction. Less is more.</RWAI_PromptConverseFieldTopics>
+    <!-- Defines the reply's field "interaction", the lines of a conversation between colonists. A spoken line is written between plain ASCII double quotes " and an unspoken thought between asterisks *: keep exactly these two marks, not the language's own quotation marks. {1} is how long all the lines together may be, counted in this language's own characters (for Chinese, Japanese and Korean the number is already given in those characters, so write it as such: 字, 文字, 자). The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. Placeholders: {0} first, {1} budget. -->
+    <RWAI_PromptConverseFieldInteraction>The interaction: {0} opens it; each line is either spoken aloud (use double quotes) or a thought that person keeps to themselves, in their own words (use asterisks), and the same person may go twice in a row. Write with that person's own voice and thoughts, true to how they feel. Play the moment out, so the outcome appears natural. {1} characters max between them.</RWAI_PromptConverseFieldInteraction>
+    <!-- Defines the reply's field "interaction", the lines of a conversation among three to five colonists gathered together, which {0} opens. A spoken line is written between plain ASCII double quotes " and an unspoken thought between asterisks *: keep exactly these two marks, not the language's own quotation marks. {1} is how long all the lines together may be, counted in this language's own characters (for Chinese, Japanese and Korean the number is already given in those characters, so write it as such: 字, 文字, 자). The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. Placeholders: {0} first, {1} budget. -->
+    <RWAI_PromptConverseFieldInteractionGroup>The interaction: {0} opens it, then anyone of them speaks, in any order; each line is either spoken aloud (use double quotes) or a thought that person keeps to themselves, in their own words (use asterisks). Write with each person's own voice and thoughts, true to how they feel, and let everyone gathered have a say. Play the moment out. {1} characters max between them.</RWAI_PromptConverseFieldInteractionGroup>
+    <!-- Defines the reply's field "interaction" when one colonist speaks alone, to no one in particular. A spoken line is written between plain ASCII double quotes " and an unspoken thought between asterisks *: keep exactly these two marks, not the language's own quotation marks. {0} is how long all the lines together may be, counted in this language's own characters (for Chinese, Japanese and Korean the number is already given in those characters, so write it as such: 字, 文字, 자). The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. Placeholders: {0} budget. -->
+    <RWAI_PromptConverseFieldInteractionAlone>The interaction: what this one person says or thinks, alone; each line is either spoken aloud (use double quotes) or a thought kept to themselves, in their own words (use asterisks). Write with that person's own voice and thoughts, true to how they feel. {0} characters max in all.</RWAI_PromptConverseFieldInteractionAlone>
+    <!-- Defines the reply's field "interaction" when one colonist, {0}, reacts on the spot to something that just happened before their eyes or within their hearing (a death, a fall, a raid arriving). It should read as a reaction, not as a report of the event. A spoken line is written between plain ASCII double quotes " and an unspoken thought between asterisks *: keep exactly these two marks, not the language's own quotation marks. {1} is how long all the lines together may be, counted in this language's own characters (for Chinese, Japanese and Korean the number is already given in those characters, so write it as such: 字, 文字, 자). The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. Placeholders: {0} first, {1} budget. -->
+    <RWAI_PromptConverseFieldInteractionRemark>The interaction: how {0} reacts on the spot to what just happened, as it strikes them; each line is either blurted aloud (use double quotes) or a thought kept to themselves, in their own words (use asterisks). A reaction, not a report: no retelling of what everyone could see. True to how they feel about it and about those it happened to. {1} characters max in all.</RWAI_PromptConverseFieldInteractionRemark>
+    <!-- Defines the reply's field "interaction" when two colonists standing together react on the spot to something that just happened before their eyes or within their hearing; {0} speaks first and the other answers. It should read as a reaction, not as a report of the event. A spoken line is written between plain ASCII double quotes " and an unspoken thought between asterisks *: keep exactly these two marks, not the language's own quotation marks. {1} is how long all the lines together may be, counted in this language's own characters (for Chinese, Japanese and Korean the number is already given in those characters, so write it as such: 字, 文字, 자). The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. Placeholders: {0} first, {1} budget. -->
+    <RWAI_PromptConverseFieldInteractionRemarkPair>The interaction: {0} reacts first, on the spot, to what just happened, and the other answers: a few quick words between them as it strikes them; each line is either said aloud (use double quotes) or a thought that person keeps to themselves, in their own words (use asterisks). A reaction, not a report: no retelling of what both could see. True to how each feels about it and about those it happened to. {1} characters max between them.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <!-- Defines the reply's field "changes": for each pair A→B, how A now feels about B, as a reaction word chosen from those offered (kept exactly as written) and an opinion number within that word's range. The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. -->
+    <RWAI_PromptConverseFieldChanges>Changes: how the exchange left each of them. Choose reaction from the words offered for that pair and opinion as a whole number within that thought's range; the further from zero, the stronger the effect.</RWAI_PromptConverseFieldChanges>
+    <!-- Defines the reply's field "escalation": one of the words listed in the prompt (kept exactly as written), each with what it means. The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. -->
+    <RWAI_PromptConverseFieldEscalation>Escalation: how things stand between them afterwards, as one of the words listed under that heading.</RWAI_PromptConverseFieldEscalation>
+    <!-- Defines the reply's field "knows": for each pair A→B, what colonist A now knows of colonist B after the conversation. "learned" is one lasting fact about B that B said or showed, as a short sentence of at most {0} characters, or an empty list; "impression" is how A sees B now, one line of at most {1} characters in A's own words. The reply's field names (topics, interaction, changes, reaction, opinion, escalation, knows, learned, impression, gist) stay in English. Placeholders: {0} fact, {1} impression. -->
+    <RWAI_PromptConverseFieldKnows>Knows: for each pair A→B, what A now holds of B. learned: one fact of B's life, past, plans or wishes that B told or showed in this exchange and that will still hold in ten days, as a short sentence of at most {0} characters, or an empty list. impression: how A sees B after this exchange, in A's own words, one line of at most {1} characters.</RWAI_PromptConverseFieldKnows>
+    <!-- Defines the reply's field "gist": what the conversation was about, as a short phrase of at most {0} characters. The reply's field names (topics, interaction, changes, reaction, opinion, escalation, gist) stay in English. Placeholders: {0} max. -->
+    <RWAI_PromptConverseFieldGist>Gist: a summary of the encounter, in a short phrase of at most {0} characters.</RWAI_PromptConverseFieldGist>
+    <!-- A fact under the card of a person a conversation is about: who {0} is to the colony; {1} is already a phrase in this language (one of the colony, the colony's husky, an enemy of the colony, of the Filth Slickers, a visitor). Placeholders: {0} name, {1} side. -->
+    <RWAI_PromptConverseAboutSide>{0} is {1}.</RWAI_PromptConverseAboutSide>
+    <!-- A fact under the card of a person a conversation is about: what {0} did to the colony's people just before; {1} is already a list in this language of things done, each with how long ago (brought down Lester 2 hours ago and carried Watkins off 1 hour ago). Placeholders: {0} name, {1} did. -->
+    <RWAI_PromptConverseAboutDid>Just before, {0} {1}.</RWAI_PromptConverseAboutDid>
+    <!-- Introduces one colonist in a conversation prompt: {0}, {1} and {2}, then the card ({3}): the persona's words on how the colonist is and speaks, and on the next line who the colonist is. Placeholders: {0} name, {1} gender, {2} age, {3} card. -->
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <!-- Introduces one colonist in a conversation prompt when nothing more is known of them: {0}, {1} and {2}. Placeholders: {0} name, {1} gender, {2} age. -->
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <!-- Part of a conversation prompt: a pawn the speakers talk about who takes no part, with its card on the next line. Placeholders: {0} name, {1} card. -->
+    <RWAI_PromptConverseAbout>About {0}, who is spoken of and takes no part:\n{1}</RWAI_PromptConverseAbout>
+    <!-- Introduces a person the conversation is about who does not speak in it (someone who just died or fell, the deceased at a funeral): {0}, {1} (already a word in this language: male, female), then on the next line their card ({2}). Placeholders: {0} name, {1} gender, {2} card. -->
+    <RWAI_PromptConverseAboutGender>About {0} ({1}), who is spoken of and takes no part:\n{2}</RWAI_PromptConverseAboutGender>
+    <!-- Part of a conversation prompt: where and when the talk happens. Placeholders: {0} scene. -->
+    <RWAI_PromptConverseScene>Where and when it happens: {0}</RWAI_PromptConverseScene>
+    <!-- Part of a conversation prompt: the recent events the speakers share, already as lines. Placeholders: {0} shared. -->
+    <RWAI_PromptConverseShared>Lately between them: {0}</RWAI_PromptConverseShared>
+    <!-- Part of a conversation prompt: how one speaker is right now (mood, needs, activity). Placeholders: {0} name, {1} situation. -->
+    <RWAI_PromptConverseSituation>How {0} is right now: {1}</RWAI_PromptConverseSituation>
+    <!-- One line of a conversation's facts: how colonist {0} sees colonist {1}, in {0}'s own words from an earlier conversation ({2}, already in this language). Keep the names uninflected. Placeholders: {0} holder, {1} other, {2} impression. -->
+    <RWAI_PromptConverseImpression>How {0} sees {1}: {2}</RWAI_PromptConverseImpression>
+    <!-- Part of a conversation prompt: what happens, the sentence that sets the talk off. Placeholders: {0} seed. -->
+    <RWAI_PromptConverseSeed>What happens: {0}</RWAI_PromptConverseSeed>
+    <!-- A fact in a prompt about a colonist reacting to something that just happened: {0} saw it with their own eyes. Placeholders: {0} name. -->
+    <RWAI_PromptConverseSaw>{0} saw it happen.</RWAI_PromptConverseSaw>
+    <!-- A fact in a prompt about a colonist reacting to something that just happened: {0} did not see it, only heard it from nearby (shouts, shots, a fall), and may not know every detail. Placeholders: {0} name. -->
+    <RWAI_PromptConverseHeard>{0} did not see it, only heard it from nearby.</RWAI_PromptConverseHeard>
+    <!-- A fact in a prompt about a colonist reacting to something: {0} was not there to see it, but has just learned of it or is only now feeling what it means (a loss, someone taken), and it weighs on them. Placeholders: {0} name. -->
+    <RWAI_PromptConverseFelt>{0} did not see it; {0} has just taken it in, and feels it.</RWAI_PromptConverseFelt>
+    <!-- Part of a conversation prompt: who else is within earshot, as a list. Placeholders: {0} listeners. -->
+    <RWAI_PromptConverseHearing>Within earshot: {0}.</RWAI_PromptConverseHearing>
+    <!-- Heads the list of things one colonist ({0}) might bring up in a conversation; each item follows on its own line. Placeholders: {0} name. -->
+    <RWAI_PromptConverseTopicsHead>{0} might bring up:</RWAI_PromptConverseTopicsHead>
+    <!-- Heads the list of the pair's earlier conversations, newest first; each item follows on its own line with its id. -->
+    <RWAI_PromptConverseTalkedHead>Past interactions:</RWAI_PromptConverseTalkedHead>
+    <!-- One earlier conversation of the pair: {0} is its id in brackets (keep it exactly, like t1), {1} what they talked about as a short phrase, with how long ago it was. Placeholders: {0} id, {1} text. -->
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <!-- One item a colonist might bring up in a conversation: {0} is its id in brackets (keep it exactly, like t1), {1} says how it is offered (for example "shared, 2 days ago" or "a want"), {2} is the thing itself. Placeholders: {0} id, {1} label, {2} text. -->
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <!-- One item a colonist might bring up in a conversation, without a label: {0} is its id in brackets (keep it exactly, like t1), {1} the thing itself. Placeholders: {0} id, {1} text. -->
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided that it ends in a fist fight between them; the fight breaks out on the last line. -->
+    <RWAI_PromptConverseEndingBlows>How it ends: they come to blows, and the last line is where the fight breaks out.</RWAI_PromptConverseEndingBlows>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; {1} is the one who started the talk, {0} the other. The lines lead there. Here {1} makes a romantic advance and {0} returns it, so the two become lovers. Placeholders: {0} recipient, {1} initiator. -->
+    <RWAI_PromptConverseEndingRomanceAccepted>How it ends: {0} returns {1}'s feelings, and the two become lovers. Let the lines lead there, so the yes is plain from the words.</RWAI_PromptConverseEndingRomanceAccepted>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; {1} is the one who started the talk, {0} the other. The lines lead there. Here {1} makes a romantic advance and {0} turns it down. Placeholders: {0} recipient, {1} initiator. -->
+    <RWAI_PromptConverseEndingRomanceRebuffed>How it ends: {0} turns {1} down. Let the lines lead there, so the refusal is plain from the words.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; {0} is the one who started the talk, {1} the other. The lines lead there. Here {0} asks {1} to marry and {1} says yes. Placeholders: {0} initiator, {1} recipient. -->
+    <RWAI_PromptConverseEndingProposalAccepted>How it ends: {0} asks {1} to marry, and {1} says yes.</RWAI_PromptConverseEndingProposalAccepted>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; {0} is the one who started the talk, {1} the other. The lines lead there. Here {0} asks {1} to marry and {1} says no. Placeholders: {0} initiator, {1} recipient. -->
+    <RWAI_PromptConverseEndingProposalRejected>How it ends: {0} asks {1} to marry, and {1} says no.</RWAI_PromptConverseEndingProposalRejected>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; {0} is the one who started the talk, {1} the other. The lines lead there. Here {0} ends their love relationship with {1}. Placeholders: {0} initiator, {1} recipient. -->
+    <RWAI_PromptConverseEndingBrokeUp>How it ends: {0} ends the relationship with {1}, here and now, and the last line leaves no doubt of it.</RWAI_PromptConverseEndingBrokeUp>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; {0} is the one who started the talk, {1} the other. The lines lead there. Here {0} comes close to ending their love relationship with {1}, and they talk it through and stay together. Placeholders: {0} initiator, {1} recipient. -->
+    <RWAI_PromptConverseEndingTalkedOut>How it ends: {0} comes close to ending the relationship with {1}, and the two talk it through and stay together, for now.</RWAI_PromptConverseEndingTalkedOut>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; $initiator is the one who started the talk, {0} the other. The lines lead there. Here $initiator, a warden, talks with {0}, a prisoner, who agrees to join the colony. Placeholders: {0} recipient. -->
+    <RWAI_PromptConverseEndingRecruited>How it ends: {0} agrees to join the colony.</RWAI_PromptConverseEndingRecruited>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; $initiator is the one who started the talk, {0} the other. The lines lead there. Here $initiator, a warden, talks with {0}, a prisoner, whose will to resist joining gives way, though the prisoner has not said yes yet. Placeholders: {0} recipient. -->
+    <RWAI_PromptConverseEndingResistanceBroken>How it ends: {0} has no resistance left to joining, though {0} has not said yes yet.</RWAI_PromptConverseEndingResistanceBroken>
+    <!-- Told to the writer of a conversation between colonists when the game has already decided how it ends; $initiator is the one who started the talk, {0} the other. The lines lead there. Here $initiator, a warden, talks with {0}, a prisoner, who still refuses to join, a little less firmly than before. Placeholders: {0} recipient. -->
+    <RWAI_PromptConverseEndingResistanceWorn>How it ends: {0} still refuses to join, a little less firmly than before.</RWAI_PromptConverseEndingResistanceWorn>
+    <!-- One way a conversation between colonists may leave things: {0} is the word the reply chooses (keep it exactly as written), then what it means. Placeholders: {0} word. -->
+    <RWAI_PromptConverseNone>{0}: it passes, and nothing more comes of it</RWAI_PromptConverseNone>
+    <!-- One way a conversation between colonists may leave things: {0} is the word the reply chooses (keep it exactly as written), then what it means. Placeholders: {0} word. -->
+    <RWAI_PromptConverseColdShoulder>{0}: the offended one refuses to talk with the other for a while</RWAI_PromptConverseColdShoulder>
+    <!-- Heads the list of words for how a conversation between colonists may leave things; each follows on its own line with what it means. "escalation" in parentheses is the reply's field name: keep it in English. -->
+    <RWAI_PromptConverseEscalationsHead>How things may stand between them afterwards (escalation):</RWAI_PromptConverseEscalationsHead>
+    <!-- One way a conversation between colonists may leave things: {0} is the word the reply chooses (keep it exactly as written), then what it means. Placeholders: {0} word. -->
+    <RWAI_PromptConverseSocialFight>{0}: it comes to blows</RWAI_PromptConverseSocialFight>
+
+    <!-- The prompt of a translation job: the keyed texts, then the task. "Keys in brackets" are the [key] marks before each text. Placeholders: {0} texts. -->
+    <RWAI_PromptTranslate>Texts from the story of one person in a RimWorld colony, each after its key in brackets:\n{0}\n\nWrite each text again in the language of these instructions, under the same key. Keep everything it tells: every fact, detail and event, in the same order, the same person and the same voice, the way a storyteller at home in this language would tell it, with this language's own punctuation. Keep each text about as long as it is now, write a one-word text as one word, and add nothing.</RWAI_PromptTranslate>
+    <!-- Part of a translation prompt: the numbered markers that stand for names. Placeholders: {0} markers. -->
+    <RWAI_PromptTranslateNames>Each of {0} stands for a name. Copy every marker exactly as written, where the name belongs in the sentence, and write nothing in its place or beside it.</RWAI_PromptTranslateNames>
+    <!-- A fault reported back to the model: the text under this key lost a name marker. Placeholders: {0} key, {1} marker. -->
+    <RWAI_PromptTranslateLost>[{0}] lost the marker {1}</RWAI_PromptTranslateLost>
+    <!-- A fault reported back to the model: the text under this key has a marker it should not. Placeholders: {0} key, {1} marker. -->
+    <RWAI_PromptTranslateExtra>[{0}] has the marker {1}, which its text does not have</RWAI_PromptTranslateExtra>
+    <!-- A fault reported back to the model: the text under this key wrote a name beside its marker. Placeholders: {0} key, {1} marker. -->
+    <RWAI_PromptTranslateGlossed>[{0}] writes a name beside the marker {1}; write the marker alone</RWAI_PromptTranslateGlossed>
+
+    <!-- Asked of a server that can hold to no schema itself: the reply is one JSON object matching the schema that follows. Placeholders: {0} schema. -->
+    <RWAI_PromptJsonOnly>Reply with one JSON object only, nothing before or after it, matching this JSON schema exactly:\n{0}</RWAI_PromptJsonOnly>
+    <!-- The second ask after a reply that did not fit its shape: the validation error, then the instruction to answer again. Placeholders: {0} error. -->
+    <RWAI_PromptRetry>Your previous reply did not fit the required shape: {0}\nReply once more in exactly the shape asked for, with that corrected.</RWAI_PromptRetry>
+
+    <!-- The end of a list of names or things: {0} the ones before, {1} the last one. Placeholders: {0} items, {1} last. -->
+    <RWAI_PromptListAnd>{0} and {1}</RWAI_PromptListAnd>
+    <!-- A list of names or things: {0} the ones so far, {1} the next one. Placeholders: {0} items, {1} next. -->
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+
+    <!-- The time of an event in a colonist's records: the colony's day number and the hour (00 to 23), for example: day 4, 14h. Placeholders: {0} day, {1} hour. -->
+    <RWAI_PromptEventTime>day {0}, {1}h</RWAI_PromptEventTime>
+    <!-- The kind of an event in a colonist's records, shown before what happened: a note. -->
+    <RWAI_PromptKindNote>note</RWAI_PromptKindNote>
+    <!-- The kind of an event in a colonist's records: an artwork was given a description. -->
+    <RWAI_PromptKindArt>art described</RWAI_PromptKindArt>
+    <!-- The kind of an event in a colonist's records: a letter (a game notification) the colony received. -->
+    <RWAI_PromptKindLetter>letter</RWAI_PromptKindLetter>
+    <!-- The kind of an event in a colonist's records: a short game message to the colony. -->
+    <RWAI_PromptKindMessage>message</RWAI_PromptKindMessage>
+    <!-- The kind of an event in a colonist's records: someone died. -->
+    <RWAI_PromptKindDeath>death</RWAI_PromptKindDeath>
+    <!-- The kind of an event in a colonist's records: someone was carried away against their will (by raiders, kidnappers). -->
+    <RWAI_PromptKindCarriedOff>carried off</RWAI_PromptKindCarriedOff>
+    <!-- {0} a name, {1} what they were, {2} the one who picked them up and carried them away against their will. Placeholders: {0} pawn, {1} kind, {2} carrier. -->
+    <RWAI_PromptCarriedOff>{0} ({1}) was carried off by {2}</RWAI_PromptCarriedOff>
+    <!-- {0} a name, {1} what they were, {2} the one who carried them away against their will, {3} the carrier's faction (a raider group's name). Placeholders: {0} pawn, {1} kind, {2} carrier, {3} faction. -->
+    <RWAI_PromptCarriedOffOf>{0} ({1}) was carried off by {2} of {3}</RWAI_PromptCarriedOffOf>
+    <!-- The kind of an event in a colonist's records: someone was downed (collapsed, unable to move). -->
+    <RWAI_PromptKindDowned>downed</RWAI_PromptKindDowned>
+    <!-- The kind of an event in a colonist's records: someone fell into a mental state (a breakdown). -->
+    <RWAI_PromptKindMentalState>mental state</RWAI_PromptKindMentalState>
+    <!-- The kind of an event in a colonist's records: an incident such as a raid or a disease. -->
+    <RWAI_PromptKindIncident>incident</RWAI_PromptKindIncident>
+    <!-- The kind of an event in a colonist's records: a tale the colony remembers. -->
+    <RWAI_PromptKindTale>tale</RWAI_PromptKindTale>
+    <!-- The kind of an event in a colonist's records: a social interaction between two people. -->
+    <RWAI_PromptKindInteraction>interaction</RWAI_PromptKindInteraction>
+    <!-- The kind of an event in a colonist's records: a strong thought or feeling. -->
+    <RWAI_PromptKindThought>thought</RWAI_PromptKindThought>
+    <!-- The kind of an event in a colonist's records: words people said to each other. -->
+    <RWAI_PromptKindConversation>conversation</RWAI_PromptKindConversation>
+    <!-- How a colonist was part of an event: it was about them. -->
+    <RWAI_PromptRoleSubject>as subject</RWAI_PromptRoleSubject>
+    <!-- How a colonist was part of an event: they did it. -->
+    <RWAI_PromptRoleDoer>as doer</RWAI_PromptRoleDoer>
+    <!-- How a colonist was part of an event: it was done to them. -->
+    <RWAI_PromptRoleVictim>as victim</RWAI_PromptRoleVictim>
+    <!-- How a colonist was part of an event: they saw it. -->
+    <RWAI_PromptRoleWitness>as witness</RWAI_PromptRoleWitness>
+    <!-- How a colonist was part of an event: they heard it without seeing it. -->
+    <RWAI_PromptRoleHeard>heard it</RWAI_PromptRoleHeard>
+    <!-- How much an event mattered to a colonist, {0} from 0 to 10. Placeholders: {0} score. -->
+    <RWAI_PromptEventSalience>salience {0}</RWAI_PromptEventSalience>
+    <!-- One event in a colonist's records: {0} when, {1} the kind of event, {2} what happened. Placeholders: {0} time, {1} kind, {2} what. -->
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <!-- One event in a colonist's records: {0} when, {1} the kind of event, {2} what happened, {3} how the colonist was part of it or how much it mattered. Placeholders: {0} time, {1} kind, {2} what, {3} notes. -->
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <!-- Two notes on an event: {0} how the colonist was part of it, {1} how much it mattered. Placeholders: {0} role, {1} salience. -->
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <!-- A memory's weight: {0} from 0 to 10, {1} how long it lasts (one of the words fleeting, ordinary, lasting, permanent, translated). Placeholders: {0} score, {1} decay. -->
+    <RWAI_PromptMemoryNote>salience {0}, {1}</RWAI_PromptMemoryNote>
+    <!-- A memory's weight: {0} from 0 to 10, {1} how long it lasts, {2} why it matters. Placeholders: {0} score, {1} decay, {2} reason. -->
+    <RWAI_PromptMemoryNoteReason>salience {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <!-- How long a memory lasts: about a day. -->
+    <RWAI_PromptDecayFleeting>fleeting</RWAI_PromptDecayFleeting>
+    <!-- How long a memory lasts: about two weeks. -->
+    <RWAI_PromptDecayOrdinary>ordinary</RWAI_PromptDecayOrdinary>
+    <!-- How long a memory lasts: a season. -->
+    <RWAI_PromptDecayLasting>lasting</RWAI_PromptDecayLasting>
+    <!-- How long a memory lasts: for good. -->
+    <RWAI_PromptDecayPermanent>permanent</RWAI_PromptDecayPermanent>
+    <!-- An event: an artwork titled {0} was given a description. Placeholders: {0} title. -->
+    <RWAI_PromptArtDescribed>described the art "{0}"</RWAI_PromptArtDescribed>
+    <!-- A heading followed by its text, for example a letter's title and its body. Placeholders: {0} label, {1} text. -->
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <!-- {0} a name, {1} what they were (colonist, animal kind). Placeholders: {0} pawn, {1} kind. -->
+    <RWAI_PromptDeath>{0} ({1}) died</RWAI_PromptDeath>
+    <!-- {0} a name, {1} what they were, {2} the cause of death. Placeholders: {0} pawn, {1} kind, {2} cause. -->
+    <RWAI_PromptDeathOf>{0} ({1}) died of {2}</RWAI_PromptDeathOf>
+    <!-- {0} a name, {1} what they were, {2} who killed them. Placeholders: {0} pawn, {1} kind, {2} killer. -->
+    <RWAI_PromptDeathBy>{0} ({1}) died, killed by {2}</RWAI_PromptDeathBy>
+    <!-- {0} a name, {1} what they were, {2} the cause, {3} who killed them. Placeholders: {0} pawn, {1} kind, {2} cause, {3} killer. -->
+    <RWAI_PromptDeathOfBy>{0} ({1}) died of {2}, killed by {3}</RWAI_PromptDeathOfBy>
+    <!-- {0} a name, {1} what they were; downed means collapsed and unable to move. Placeholders: {0} pawn, {1} kind. -->
+    <RWAI_PromptDowned>{0} ({1}) was downed</RWAI_PromptDowned>
+    <!-- {0} a name, {1} what they were, {2} what downed them (a wound, pain). Placeholders: {0} pawn, {1} kind, {2} cause. -->
+    <RWAI_PromptDownedOf>{0} ({1}) was downed by {2}</RWAI_PromptDownedOf>
+    <!-- {0} a name, {1} what they were, {2} who downed them. Placeholders: {0} pawn, {1} kind, {2} attacker. -->
+    <RWAI_PromptDownedBy>{0} ({1}) was downed at the hands of {2}</RWAI_PromptDownedBy>
+    <!-- {0} a name, {1} what they were, {2} what downed them, {3} who did it. Placeholders: {0} pawn, {1} kind, {2} cause, {3} attacker. -->
+    <RWAI_PromptDownedOfBy>{0} ({1}) was downed by {2} at the hands of {3}</RWAI_PromptDownedOfBy>
+    <!-- {0} a name, {1} a mental state such as a berserk rage or a sad wander. Placeholders: {0} pawn, {1} state. -->
+    <RWAI_PromptMental>{0} went into {1}</RWAI_PromptMental>
+    <!-- {0} a name, {1} a mental state, {2} the person it was aimed at. Placeholders: {0} pawn, {1} state, {2} other. -->
+    <RWAI_PromptMentalAgainst>{0} went into {1} against {2}</RWAI_PromptMentalAgainst>
+    <!-- {0} a name, {1} a mental state, {2} what caused it. Placeholders: {0} pawn, {1} state, {2} reason. -->
+    <RWAI_PromptMentalReason>{0} went into {1} ({2})</RWAI_PromptMentalReason>
+    <!-- {0} a name, {1} a mental state, {2} the person it was aimed at, {3} what caused it. Placeholders: {0} pawn, {1} state, {2} other, {3} reason. -->
+    <RWAI_PromptMentalAgainstReason>{0} went into {1} against {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <!-- {0} an incident such as a raid, {1} the faction behind it. Placeholders: {0} label, {1} faction. -->
+    <RWAI_PromptIncidentBy>{0} by {1}</RWAI_PromptIncidentBy>
+    <!-- {0} an incident such as a raid, {1} its strength in the game's threat points. Placeholders: {0} label, {1} points. -->
+    <RWAI_PromptIncidentPoints>{0}, {1} points</RWAI_PromptIncidentPoints>
+    <!-- {0} an incident, {1} the faction behind it, {2} its strength in threat points. Placeholders: {0} label, {1} faction, {2} points. -->
+    <RWAI_PromptIncidentByPoints>{0} by {1}, {2} points</RWAI_PromptIncidentByPoints>
+    <!-- In a tale the colony remembers: {0} is the one who killed. Placeholders: {0} name. -->
+    <RWAI_PromptTaleKiller>killer {0}</RWAI_PromptTaleKiller>
+    <!-- In a tale the colony remembers: {0} is the victim. Placeholders: {0} name. -->
+    <RWAI_PromptTaleVictim>victim {0}</RWAI_PromptTaleVictim>
+    <!-- In a tale the colony remembers: {0} is a colonist. Placeholders: {0} name. -->
+    <RWAI_PromptTaleColonist>colonist {0}</RWAI_PromptTaleColonist>
+    <!-- In a tale the colony remembers: {0} is the animal. Placeholders: {0} name. -->
+    <RWAI_PromptTaleAnimal>animal {0}</RWAI_PromptTaleAnimal>
+    <!-- In a tale the colony remembers: {0} is the prisoner. Placeholders: {0} name. -->
+    <RWAI_PromptTalePrisoner>prisoner {0}</RWAI_PromptTalePrisoner>
+    <!-- In a tale the colony remembers: {0} organized it (a party, a ceremony). Placeholders: {0} name. -->
+    <RWAI_PromptTaleOrganizer>organizer {0}</RWAI_PromptTaleOrganizer>
+    <!-- In a tale the colony remembers: {0} sold someone. Placeholders: {0} name. -->
+    <RWAI_PromptTaleSeller>seller {0}</RWAI_PromptTaleSeller>
+    <!-- In a tale the colony remembers: {0} is the person. Placeholders: {0} name. -->
+    <RWAI_PromptTaleHuman>person {0}</RWAI_PromptTaleHuman>
+    <!-- In a tale the colony remembers: {0} gave the treatment. Placeholders: {0} name. -->
+    <RWAI_PromptTaleHealer>healer {0}</RWAI_PromptTaleHealer>
+    <!-- In a tale the colony remembers: {0} is the dead body. Placeholders: {0} name. -->
+    <RWAI_PromptTaleCorpse>corpse {0}</RWAI_PromptTaleCorpse>
+    <!-- In a tale the colony remembers: {0} is the child. Placeholders: {0} name. -->
+    <RWAI_PromptTaleChild>child {0}</RWAI_PromptTaleChild>
+    <!-- In a tale the colony remembers: {0} attended (a party, a ceremony). Placeholders: {0} name. -->
+    <RWAI_PromptTaleAttender>attender {0}</RWAI_PromptTaleAttender>
+    <!-- A social interaction: {0} who started it, {1} the kind of interaction. Placeholders: {0} initiator, {1} label. -->
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <!-- A social interaction: {0} who started it, {1} the kind, {2} who it was with. Placeholders: {0} initiator, {1} label, {2} recipient. -->
+    <RWAI_PromptInteractionWith>{0}: {1} with {2}</RWAI_PromptInteractionWith>
+    <!-- A social interaction, {0}, followed by how it ended, {1}. Placeholders: {0} line, {1} outcomes. -->
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <!-- How a social interaction ended. -->
+    <RWAI_PromptOutcomeSocialFightStarted>a social fight started</RWAI_PromptOutcomeSocialFightStarted>
+    <!-- How a romance attempt ended. -->
+    <RWAI_PromptOutcomeRomanceAccepted>the romance was accepted</RWAI_PromptOutcomeRomanceAccepted>
+    <!-- How a romance attempt ended. -->
+    <RWAI_PromptOutcomeRomanceRejected>the romance was rejected</RWAI_PromptOutcomeRomanceRejected>
+    <!-- How a marriage proposal ended. -->
+    <RWAI_PromptOutcomeProposalAccepted>the marriage proposal was accepted</RWAI_PromptOutcomeProposalAccepted>
+    <!-- How a marriage proposal ended. -->
+    <RWAI_PromptOutcomeProposalRejected>the marriage proposal was rejected</RWAI_PromptOutcomeProposalRejected>
+    <!-- How a marriage proposal ended. -->
+    <RWAI_PromptOutcomeProposalBrokeUp>the marriage proposal was rejected, and they broke up</RWAI_PromptOutcomeProposalBrokeUp>
+    <!-- How a recruitment attempt ended. -->
+    <RWAI_PromptOutcomeRecruitAccepted>the prisoner agreed to join</RWAI_PromptOutcomeRecruitAccepted>
+    <!-- How a recruitment attempt ended. -->
+    <RWAI_PromptOutcomeRecruitRejected>the prisoner refused to join</RWAI_PromptOutcomeRecruitRejected>
+    <!-- How an attempt to convert someone to a belief ended. -->
+    <RWAI_PromptOutcomeConvertSuccess>the conversion succeeded</RWAI_PromptOutcomeConvertSuccess>
+    <!-- How an attempt to convert someone to a belief ended. -->
+    <RWAI_PromptOutcomeConvertFail>the conversion failed</RWAI_PromptOutcomeConvertFail>
+    <!-- How an attempt to convert someone to a belief ended. -->
+    <RWAI_PromptOutcomeConvertResentment>the conversion failed and left resentment</RWAI_PromptOutcomeConvertResentment>
+    <!-- How an attempt to convert someone to a belief ended. -->
+    <RWAI_PromptOutcomeConvertFight>the conversion failed and came to blows</RWAI_PromptOutcomeConvertFight>
+    <!-- {0} a name, {1} a thought or feeling, {2} its effect on mood, a signed number such as -12. Placeholders: {0} pawn, {1} label, {2} mood. -->
+    <RWAI_PromptThought>{0} felt: {1} ({2} mood)</RWAI_PromptThought>
+    <!-- {0} a name, {1} a thought, {2} its effect on mood, {3} who it was about. Placeholders: {0} pawn, {1} label, {2} mood, {3} other. -->
+    <RWAI_PromptThoughtAbout>{0} felt: {1} ({2} mood) about {3}</RWAI_PromptThoughtAbout>
+    <!-- {0} the names of the people who talked, {1} the kind of talk. Placeholders: {0} speakers, {1} what. -->
+    <RWAI_PromptConvTalked>{0} talked ({1})</RWAI_PromptConvTalked>
+    <!-- {0} who talked, {1} the kind of talk, {2} the person they talked about. Placeholders: {0} speakers, {1} what, {2} about. -->
+    <RWAI_PromptConvTalkedAbout>{0} talked ({1}) about {2}</RWAI_PromptConvTalkedAbout>
+    <!-- The colonist overheard {0} talking; {1} the kind of talk. Placeholders: {0} speakers, {1} what. -->
+    <RWAI_PromptConvOverheard>overheard {0} ({1})</RWAI_PromptConvOverheard>
+    <!-- The colonist overheard {0} talking about {2}; {1} the kind of talk. Placeholders: {0} speakers, {1} what, {2} about. -->
+    <RWAI_PromptConvOverheardAbout>overheard {0} ({1}) about {2}</RWAI_PromptConvOverheardAbout>
+    <!-- A kind of talk between two people. -->
+    <RWAI_PromptConvDeepTalk>deep talk</RWAI_PromptConvDeepTalk>
+    <!-- A kind of talk: a small unkind remark. -->
+    <RWAI_PromptConvSlight>slight</RWAI_PromptConvSlight>
+    <!-- A kind of talk: an insult. -->
+    <RWAI_PromptConvInsult>insult</RWAI_PromptConvInsult>
+    <!-- A kind of talk: kind words. -->
+    <RWAI_PromptConvKindWords>kind words</RWAI_PromptConvKindWords>
+    <!-- A kind of talk: small talk. -->
+    <RWAI_PromptConvChitchat>chitchat</RWAI_PromptConvChitchat>
+    <!-- {0} the name of a person who spoke aloud alone, {1} the kind of moment. Placeholders: {0} speakers, {1} what. -->
+    <RWAI_PromptConvSpoke>{0} spoke aloud ({1})</RWAI_PromptConvSpoke>
+    <!-- A kind of talk between two people: one makes a romantic advance on the other. -->
+    <RWAI_PromptConvRomance>romance attempt</RWAI_PromptConvRomance>
+    <!-- A kind of talk between two people: one asks the other to marry. -->
+    <RWAI_PromptConvProposal>marriage proposal</RWAI_PromptConvProposal>
+    <!-- A kind of talk between two lovers: one raises ending the relationship. -->
+    <RWAI_PromptConvBreakup>talk of breaking up</RWAI_PromptConvBreakup>
+    <!-- A kind of talk: a warden asks a prisoner to join the colony. -->
+    <RWAI_PromptConvRecruit>recruitment talk</RWAI_PromptConvRecruit>
+    <!-- A kind of talk: two people talk right after a fist fight between them. -->
+    <RWAI_PromptConvFightAftermath>talk after a fist fight</RWAI_PromptConvFightAftermath>
+    <!-- A kind of moment: a person losing control of their mind says something aloud. -->
+    <RWAI_PromptConvMentalBreak>words during a mental break</RWAI_PromptConvMentalBreak>
+    <!-- How a talk between two lovers ended. -->
+    <RWAI_PromptOutcomeBrokeUp>they broke up</RWAI_PromptOutcomeBrokeUp>
+    <!-- How a talk between two lovers ended: one wanted to break up, but they stayed together. -->
+    <RWAI_PromptOutcomeTalkedOut>they talked it through and stayed together</RWAI_PromptOutcomeTalkedOut>
+    <!-- How a recruitment talk ended: the prisoner's resistance to joining is gone, though the prisoner has not joined yet. -->
+    <RWAI_PromptOutcomeResistanceBroken>the prisoner's resistance gave way</RWAI_PromptOutcomeResistanceBroken>
+    <!-- How a recruitment talk ended: the prisoner still refused, a little less firmly. -->
+    <RWAI_PromptOutcomeResistanceWorn>the prisoner still refused, less firmly</RWAI_PromptOutcomeResistanceWorn>
+    <!-- A conversation, {0}, followed by where it happened, {1}. Placeholders: {0} line, {1} place. -->
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <!-- A conversation, {0}, that ended with one refusing to talk to the other for a while. Placeholders: {0} line. -->
+    <RWAI_PromptConvColdShoulder>{0}; it ended in a cold shoulder</RWAI_PromptConvColdShoulder>
+    <!-- A conversation, {0}, that ended in a fist fight. Placeholders: {0} line. -->
+    <RWAI_PromptConvSocialFight>{0}; it came to blows</RWAI_PromptConvSocialFight>
+    <!-- One line said aloud: {0} the speaker, {1} the words, in quotation marks. Placeholders: {0} who, {1} text. -->
+    <RWAI_PromptConvSaid>{0}: "{1}"</RWAI_PromptConvSaid>
+    <!-- One line a colonist only thought and did not say aloud, from a past conversation: {0} the colonist, {1} the thought, between asterisks. Placeholders: {0} who, {1} text. -->
+    <RWAI_PromptConvThought>{0} thought: *{1}*</RWAI_PromptConvThought>
+    <!-- A conversation, {0}, followed by a line or two of what was said, {1}. Placeholders: {0} line, {1} said. -->
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <!-- A heading over what is known of a colonist now (memory, origin, persona, saga). -->
+    <RWAI_PromptAnchorsState>Current state:</RWAI_PromptAnchorsState>
+    <!-- A heading over a colonist's strongest memories. -->
+    <RWAI_PromptAnchorsMemories>Top memories, most salient first:</RWAI_PromptAnchorsMemories>
+    <!-- A heading over a colonist's latest events. -->
+    <RWAI_PromptAnchorsRecent>Recent events, newest first:</RWAI_PromptAnchorsRecent>
+    <!-- Shown under a heading that has nothing under it. -->
+    <RWAI_PromptAnchorsNone>none recorded</RWAI_PromptAnchorsNone>
+    <!-- A colonist's condensed memory, {0}. Placeholders: {0} text. -->
+    <RWAI_PromptStateMemory>Memory: {0}</RWAI_PromptStateMemory>
+    <!-- A colonist's life story before the colony, {0}. Placeholders: {0} text. -->
+    <RWAI_PromptStateOrigin>Origin: {0}</RWAI_PromptStateOrigin>
+    <!-- A colonist's personality, {0}. Placeholders: {0} persona. -->
+    <RWAI_PromptStatePersona>Persona: {0}</RWAI_PromptStatePersona>
+    <!-- A colonist's personality: three single words ({0}, {1} the way of speaking, {2}), then what they want, what they fear, and a small habit they keep when they can. Placeholders: {0} temperament, {1} speech, {2} outlook, {3} wants, {4} fears, {5} habit. -->
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; wants {3}; fears {4}; habit when able: {5}</RWAI_PromptPersonaLine>
+    <!-- The great deeds and losses of a colonist, {0}, oldest first. Placeholders: {0} entries. -->
+    <RWAI_PromptStateSaga>Saga: {0}</RWAI_PromptStateSaga>
+    <!-- Notes the player wrote about a colonist, {0}. Placeholders: {0} text. -->
+    <RWAI_PromptStateNotes>The player's notes: {0}</RWAI_PromptStateNotes>
+
+</LanguageData>

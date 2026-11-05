@@ -167,6 +167,13 @@
         <Compile Include="ServerProcess.cs" />
         <Compile Include="StableHash.cs" />
         <Compile Include="UpdateTaskTime.cs" />
+        <Compile Include="Prompts.cs" />
+        <Compile Include="PromptCatalogue.cs" />
+        <Compile Include="Phrasing\Punctuation.cs" />
+        <Compile Include="Phrasing\WholeSentences.cs" />
+        <Compile Include="Profiles\PhraseCase.cs" />
+        <Compile Include="Conversations\Gist.cs" />
+        <Compile Include="Ledger\Grounding.cs" />
     </ItemGroup>
 
     <ItemGroup>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Típus: {0}\nAlapanyag: {1}\nMinőség: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>A műalkotás, ahogy a játék leírja:\n{0}\nCím: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Az esemény, amelyet ábrázol, a kolónia feljegyzéseiből:\nEsemény: {0}\nDátum: {1}\nHelyszín: {2}\nSzemélyek: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Adj az alkotásnak egy új, néhány szóból álló címet, és írd meg a háttértörténetét: a jelenet mögötti sztorit három-hat mondatban. A játékbeli leírás festi le a jelenetet, ennek részletei a játék saját kitalációi; az eseményről szóló rekord írja le azt, ami valójában történt. Tartsd meg a személyeket, az eseményt és a dátumot pontosan úgy, ahogy a rekordban szerepelnek: minden benne lévő személy túléli az eseményt, kivéve, ha a rekord halálesetről számol be, és a dátum a kolónia saját naptárának hónapnevét úgy őrzi meg, ahogyan a rekord betűzi. Csak azt találd ki, amit a rekord nyitva hagy, mint például az indítékokat, a hangulatot és azt, hogy a kolónia mit szűrt le belőle. A hangnem kövesse a műalkotásét, a komolytól a fanyarig. A címet és a háttértörténetet ezen utasítások nyelvén írd meg.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Adj a műalkotásnak egy új, néhány szóból álló címet, és írd meg a háttértörténetét: a jelenet mögötti sztorit 3–6 mondatban. A jelenet a játék saját találmánya; építkezz arra, amit ábrázol, és találd ki a szereplők indítékait, a hangulatot, valamint azt, hogy miként vélekedett erről a kolónia. A hangnem kövesse a mű stílusát, a komolytól a fanyarig. A címet és a háttértörténetet ezen utasítások nyelvén írd meg.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>A művész, aki készítette: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Tükrözze a háttértörténet a művész keze nyomát, hűen ahhoz, amit ismerünk róla.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>A műalkotás megtartja a nevét: adja meg a címet pontosan úgy, ahogy a játék megadja, és írja meg a háttértörténetét (lore): az ábrázolt esemény mögötti történetet három-hat mondatban, a művet a saját nevén nevezve mindenhol, ahol a történet megnevezi. A játék leírása lefesti a jelenetet, és annak részletei a játék saját kitalációi; az eseményről szóló rekord mutatja meg, mi történt valójában. Tartsa meg a személyeket, az eseményt és a dátumot pontosan úgy, ahogy a rekord megadja: a benne szereplő mindegyik személy túléli az eseményt, hacsak a rekord nem számol be halálesetről, és a dátum a gyarmat saját naptárának hónapnevét úgy őrzi meg, ahogy a rekord betűzi. Csak azt találja ki, amit a rekord nyitva hagy, mint például az indítékokat, a hangulatot és azt, hogy a gyarmat miként vélekedett róla. A hangnem kövesse a mű jellegét, a komolytól az fanyarig. A háttértörténetet ezen utasítások nyelvén írja meg.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Műalkotás megtartja a nevét: adja meg a címet pontosan úgy, ahogy a játék adja, és írja meg a háttértörténetét: a rajta látható jelenet mögötti történetet három-hat mondatban, a nevén nevezve az alkotást mindenhol, ahol a háttértörténet megnevezi. A jelenet a játék saját találmánya; építsen arra, amit mutat, és találja ki az emberek indítékait, a hangulatot, és azt, hogy mit szólt hozzá a kolónia. A tónus kövesse a műalkotás hangulatát, a komolytól az ironikusig. A háttértörténetet ezen utasítások nyelvén írja meg.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Aki benne nyugszik: {0}\nElhunyt: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>A mű egy szarkofág táblája: a háttértörténete tisztelje azt, aki benne nyugszik, hűen ahhoz, amit tudni lehet róla.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>A könyv, ahogy a játék leírja:\nTípus: {0}\nMinőség: {1}\nCím: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Amit az olvasása ad:\nTanított képességek: {0}\nElőremozdított kutatás: {1}\nElőremozdított kutatás a sötét entitásokról: {2}\nOlvasási élmény: {3}\nIdegösszeomlás esélye olvasási óránként: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Nyomot rejt valamihez, amit érdemes felkutatni.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Adj a könyvnek egy új, néhány szóból álló címet, és írd meg a borítóján álló fülszöveget: két-négy mondatot arról, mi van benne, és miért érdemes elolvasni. A játék leírása a játék saját találmánya; építkezz rá szabadon. Pontosan tartsd meg, amit a könyv olvasása tanít és ad, és ebből fakadjon a könyv témája. A hangnem kövesse a könyv fajtáját, a száraztól a szenzációhajhászig. A címet és a fülszöveget ezen utasítások nyelvén írd meg.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Aki itt nyugszik:\nNév: {0}\nNem: {1}\nÉletkor: {2}\nElhunyt: {3}\nNyughely: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Hogyan halt meg: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Írd meg a nyughelyébe vésett sírfeliratot: egyetlen, legfeljebb 120 karakteres sort, amely tiszteletet ad az elhunytnak, és hű ahhoz, amit tudni lehet róla. A sírfeliratot ezen utasítások nyelvén írd meg.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Az ereklye:\nNév: {0}\nFajta: {1}\nAnyag: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Az ideoligió, amely szentként tiszteli:\nNév: {0}\nKultúra: {1}\nMémek: {2}\nIstenségek: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Az ideoligió saját szavai önmagáról:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Írd meg ennek az ereklyének a legendáját úgy, ahogy az ideoligió hívei mesélik: három-öt mondatban arról, honnan származik, és miért szent. A legendát ezen utasítások nyelvén írd meg.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Az ideoligió saját szavai a kánon: őrizz meg minden tényt, amelyet kimondanak, és a legendát ezek keretébe illeszd.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Az istenségeket csak úgy nevezd meg, ahogyan a fenti feljegyzés megadja őket.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Ön {0} emlékezete, aki egy RimWorld kolónia telepese. Kor: {1}. Nem: {2}. Jellemvonások: {3}. Jelenlegi hangulat: {4} a 100-ból.\n\n{0} korábbi emlékei:\n{5}\n\nÉbrenléte alatt {0} részt vett vagy felfigyelt erre a(z) {6} eseményre, a legrégebbitől kezdve. Mindegyik sor szögletes zárójelben adja meg az esemény számát, az időpontot, az esemény típusát, mi történt, és azt, hogy {0} hogyan volt jelen (elkövetőként, alanyként, áldozatként, tanúként vagy hallomásból).\n{7}\nA többi személy ezekben az eseményekben: {8}.\n\n{0} most pihen, és az elméje rendezi a napot. Menjen végig az eseményeken a megadott sorrendben. Mindegyikhez írja meg a következőket:\n- reason: egy rövid tagmondat {0} szemszögéből, elmondva, miért fontos az esemény {0} számára, vagy miért hagyja hidegen;\n- score: egy egész szám 0-tól 10-ig terjedő skálán arról, hogy az esemény mennyire számít {0} számára a korábbi emlékekhez képest, ahol a 0-t reggelre elfelejti, a 10 pedig megváltoztatja {0} életét;\n- decay: meddig marad meg az esemény {0} emlékezetében: fleeting (kb. egy napig), ordinary (kb. két hétig), lasting (egy évszakig), permanent (örökre);\n- open: vajon {0} felhozná-e ezt: open (bárkinek elmondaná), close (csak egy hozzá közel állónak), private (megtartja magának).\nEzután írjon egy memory részt: kettő-négy mondat saját szavaival megfogalmazva, amely {0} nevével kezdődik, végig harmadik személyben beszél {0} személyéről, és a mai eseményeket összefűzi a korábbi emlékekkel, megőrizve azt, ami még számít, és elengedve azt, ami elhalványult.\nA reason és a memory részeket ezen utasítások nyelvén írja meg, és a neveket pontosan úgy hagyja, ahogy le vannak írva.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Egy RimWorld kolónia mesélője vagy. Úgy mesélsz az ott élő emberekről, ahogyan egy játékmester mesél az asztalnál ülő karakterről: harmadik személyben, élénken és kézzelfoghatóan, kissé emelkedett hangnemben, és hűen a róluk készült feljegyzésekhez.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>{0} előtörténetének bejegyzése a gyarmatra való érkezése előtről. Kor: {1}. Nem: {2}. Jellemvonások: {3}.\n{4}\n\nÍrj egy szöveget: {0} eredetét, egyetlen, öt-hat mondatból álló, körülbelül 600 karakteres bekezdésben, {0} nevével indítva, ahogyan egy mesélő nyitja meg egy karakter történetét az asztalnál. {5}\nA bejegyzés adja az alapot; meséld el az életét frissen, saját szavaiddal és képeiddel, mondatonként egy pillanatot megragadva. A jellemvonások és képességek tükröződjenek abban, amit {0} tett, választott vagy mondott, és minden előtörténeti eseményt formálj saját jelenetté, saját helyszínnel, szereplőkkel és részletekkel. Nevezz meg embereket, helyeket és incidenseket, ahol a bejegyzés teret enged nekik, és tarts tiszteletben minden tényt, amit megad: mi történt az egyes előtörténetekben, a jellemvonásokat, a kapcsolatokat és a korokat.\nA jelen utasítások nyelvén írj, és a neveket hagyd pontosan úgy, ahogy le vannak írva.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Fonja egybe a gyermekkort és a felnőttkort egyetlen életté: hogyan vált a gyermekből felnőtt, mi történt a kettő között, és mi hozta {0}-t a kolóniára.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Meséld el {0} gyermekkorát mint az eddigi életét: honnan jött {0}, hogyan nőtt fel {0}, és mi hozta {0}-t a kolóniára.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Meséld el {0} születését a kolónián és az azt követő éveket, egészen addig a személyig, aki {0} ma.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Hol és hogyan találkoztál először {0} karakterével: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Sződd egyetlen életté a gyermekkort és a felnőttkort: hogyan vált a gyermek felnőtté, mi történt a kettő között, és mi vezette {0}-t arra a helyre, ahol {0}-val először találkoztál.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Meséld el {0} gyermekkorát mint egy eddigi életutat: honnan származik {0}, hogyan nőtt fel {0}, és mi vezette {0}-t arra a helyre, ahol először találkoztunk {0}-val.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Zárd a bekezdést azzal, hogy hol van most {0}, és hogyan került oda {0}, ahogyan azt az első találkozásról szóló feljegyzés elmeséli; ha a bekezdésben kevés a hely, korlátozd ezt egyetlen tagmondatra.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Hol és hogyan készült {0}: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0} karakterével sosem találkoztak: a kolónia készítette, ott építették, nyomtatták vagy növesztették. Meséld el a háttértörténeteket úgy, mint amivé {0} készült, és mint az emlékeket, amelyekkel {0} készült, és zárd a bekezdést {0} kolóniabeli elkészülésével és az ott töltött első napokkal, ahogyan a feljegyzés elmeséli; ha a bekezdésben kevés a hely, korlátozd ezt egyetlen tagmondatra.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>{0} eredete, kánon. Kor: {1}. Nem: {2}. Jellemvonások: {3}.\n{4}\n\nMeséld újra ezt az eredetet {0} háttértörténeti szövegeiként, a játék saját háttértörténet-leírásainak stílusában: tömör, harmadik személyű, egyenként két vagy három mondatos, kizárólag arra építve, amit az eredet az adott időszakról elmond.\n{5}\nÍrj a jelen utasítások nyelvén, és a neveket tartsd meg pontosan úgy, ahogy le vannak írva.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- gyermekkor: {0} gyermekévei, amely {0} nevével kezdődik.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- gyerekkor: {0} teljes élete a kolónia előtt, amely a(z) {0} névvel kezdődik.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: egyetlen szó az alábbi eredettörténet minden egyes számozott mondatához, összesen {0} darab, sorrendben: megemlítené-e ezt {1}: open (bárkinek elmondaná), close (csak valakinek, aki közel áll hozzá), private (megtartja magának).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- felnőttkor: {0} gyarmat előtti felnőtt élete, elnevezve {0} karaktert.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>RimWorld DM vagy. Személyiségeket találsz ki. Nem hivatkoznak az előtörténetre.\n\nEgyetlen kisbetűs szó:\nTemperament: hogyan éreznek és reagálnak.\nSpeech: hogyan beszélnek.\nOutlook: hogyan látják a előttük álló napokat.\n\nKét vagy három kisbetűs kifejezés:\nWants: mire vágynak a leginkább, a mély dolgoktól a hétköznapiakig.\nFears: mitől rettegnek a leginkább, a mély dolgoktól a pitiáner dolgokig.\n\nEgy rövid kisbetűs kifejezés:\nHabit: egy apró fura szokásuk a szolgálaton kívül.\nSecret: az oka valaminek, amit tettek, amit mindenki előtt titkolnak, kivéve a párjukat vagy egy közeli rokonukat.\n\nMindegyik kifejezés 60 karakter alatt marad. Címkézz minden vágyat, félelmet és szokást úgy, mint bárki számára nyitott (open), csak egy közeli személynek elmondott (close), vagy magánügyként kezelt (private).</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1} éves</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>{0}, egy gyarmatosító regéje. Kor: {1}. Nem: {2}. Jellemvonások: {3}.\n\n{0} eredete:\n{4}\n\n{0} személyisége: {5}\n\nAz eddigi rege, a legrégebbitől kezdve, az egyes bejegyzések száma zárójelben:\n{6}\n\nA pillanat, amit még évekig mesélnek majd {0} nevét említve:\n{7}\nKörülötte, ahogyan {0} megélte:\n{8}\nA többi szereplő ezekben az eseményekben: {9}.\n\nÍrj egy szöveget: a rege következő bejegyzését, egy vagy két mondatot, amely {0} nevével kezdődik, elmesélve ezt a pillanatot úgy, ahogyan egy játékosmegfejtő mesél el egy hőstettet az asztalnál. Tartsd magad a leírt eseményekhez, beleértve azt is, hogy ki mit tett kivel; a személyiség színezi, hogyan élte meg {0} ezt a pillanatot.\n{10}\nÍrj ezen utasítások nyelvén, és tartsd a neveket pontosan úgy, ahogy le vannak írva.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Ezután írd azt, hogy retire: null, mivel a sagában van még hely az új bejegyzésnek.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>A monda el érte a(z) {0} bejegyzéses korlátját, így egy bejegyzés átadja a helyét. Ezután írd be a retire szót: a {1} története szempontjából legkevésbé fontos bejegyzés zárójelben lévő számát, vagy a -1-et, ha úgy akarod hagyni a mondát, ahogy van, és elengeded az új pillanatot.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Egy RimWorld kalandmester (DM) vagy. Szerepjátékozol.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Témák: az interakcióban érintett listázott elemek azonosítói (id-k). A kevesebb több.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Az interakció: {0} kezdi; minden sor vagy hangosan kimondott (használj dupla idézőjeleket), vagy egy gondolat, amit az illető megtart magának, a saját szavaival (használj csillagokat), és ugyanaz a személy akár kétszer is jöhet egymás után. Írj az adott személy saját hangján és gondolataival, hűen ahhoz, ahogyan érez. Játszd le a pillanatot, hogy a végeredmény természetesnek hasson. Összesen legfejebb {1} karakter lehet közöttük.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Az interakció: {0} kezdi, aztán bárki megszólalhat közülük, tetszőleges sorrendben; minden sor vagy hangosan kimondott (használj dupla idézőjeleket), vagy egy gondolat, amit az adott személy megtart magának, a saját szavaival (használj csillagokat). Írj mindenki saját hangján és gondolataival, hűen ahhoz, ahogy érzik magukat, és hagyd, hogy minden egybegyűlt szóhoz jusson. Játszd le a pillanatot. Összesen legfeljebb {1} karakter lehet közöttük.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Az interakció: amit ez az egyetlen személy mond vagy gondol, egyedül; minden sor vagy hangosan kimondott (használj idézőjeleket), vagy egy magában tartott gondolat, a saját szavaival (használj csillagokat). Írj az adott személy saját hangján és gondolataival, hűen ahhoz, ahogyan érzi magát. Összesen legfeljebb {0} karakter.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Az interakció: hogyan reagál {0} a helyszínen arra, ami éppen történt, amint az meglepi őt; minden egyes sor vagy hangosan kimondott (használj idézőjeleket), vagy magában tartott gondolat, a saját szavaival (használj csillagokat). Reakció legyen, ne beszámoló: ne mesélje újra azt, amit mindenki láthatott. Hűen ahhoz, miként érez a dologgal és az érintettekkel kapcsolatban. Összesen legfeljebb {1} karakter.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Az interakció: {0} reagál először, a helyszínen, arra, ami épp most történt, a másik pedig válaszol: néhány gyors szó egymás között, ahogy hirtelen érinti őket; minden sor vagy hangosan elhangzik (használj idézőjeleket), vagy egy gondolat, amit az illető megtart magának, a saját szavaival (használj csillagokat). ez egy reakció, nem beszámoló: ne meséljék újra azt, amit mindketten láthattak. Hűen ahhoz, ahogyan az egyes felek éreznek ezzel és az érintettekkel kapcsolatban. Összesen legfeljebb {1} karakter lehet kettőjük között.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Változások: hogyan hatott az interakció az egyes felekre. Válassz reakciót az adott párhoz felkínált szavak közül, a véleményt pedig egy egész számként adja meg az adott gondolat tartományán belül; minél távolabb van a nullától, annál erősebb a hatás.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Eskaláció: az utána fennálló helyzet köztük, az adott címsor alatt felsorolt szavak egyikeként.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Tudja (knows): minden A→B párra, amit A most tud B-ről. tanult (learned): egy tartós tény B életéből, múltjából, terveiből vagy kívánságaiból, amit B elmondott vagy megmutatott ebben a beszélgetésben, és amely tíz nap múlva is érvényes lesz, egy legfeljebb {0} karakteres rövid mondatként, vagy egy üres lista. benyomás (impression): ahogy A látja B-t ezen beszélgetés után, A saját szavaival, egyetlen, legfeljebb {1} karakteres sorban.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Lényeg: a találkozás összefoglalása egy rövid kifejezésben, legfeljebb {0} karakterben.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} a következőt képviseli: {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Közvetlenül előtte {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>{0}-ról/ről, akiről szó van, de nem vesz részt:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>{0} ({1}) kapcsán, akiről szó van, de nem vesz részt a beszélgetésben:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Hol és mikor történik: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>Utóbb egymás közt: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Hogy van {0} jelenleg: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Ahogy {0} látja {1}-t: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Mi történik: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} a saját szemével látta.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} nem látta, csak hallotta a közelből.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} nem látta; {0} nemrég értesült róla, és most éli át a súlyát.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Hallótávolságon belül: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} a következőket hozhatja szóba:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Korábbi interakciók:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Hogyan végződik: egymásnak esnek, és az utolsó sorban tör ki a verekedés.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Ahogy végződik: {0} viszonozza {1} érzéseit, és a kettőjükből szerelmespár lesz. A párbeszéd vezessen ide, hogy az igent egyértelműen ki lehessen olvasni a szavakból.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Hogyan végződik: {0} visszautasítja {1} próbálkozását. A párbeszéd vezessen ide, hogy a elutasítás egyértelmű legyen a szavakból.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Ahogy véget ér: {0} megkéri {1} kezét, és {1} igent mond.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Hogyan végződik: {0} megkéri {1} kezét, de {1} nemet mond.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Hogyan ér véget: {0} itt és most véget vet a kapcsolatnak {1} kolóniatárssal, és az utolsó sor nem hagy kétséget afelől, hogy ez végleges.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Ahogy véget ér: {0} majdnem véget vet a kapcsolatának {1} felével, de a kettőjük megbeszéli a dolgot, és egyelőre együtt maradnak.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Ahogy végződik: {0} beleegyezik, hogy csatlakozik a kolóniához.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Ahogyan végződik: {0} ellenállása teljesen megtört a csatlakozással szemben, bár {0} még nem mondott igent.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Ahogy végződik: {0} még mindig nem hajlandó csatlakozni, de már egy kicsit kevésbé határozottan, mint korábban.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: elmúlik, és nem lesz belőle semmi több</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: a sértett fél egy ideig nem hajlandó beszélni a másikkal</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Hogy állhatnak a dolgok közöttük utána (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: tettlegességre kerül sor</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Szövegek egy RimWorld kolónia egyik lakójának történetéből, mindegyik a szögletes zárójelben lévő kulcsa után:\n{0}\n\nÍrd le újra az egyes szövegeket ezen utasítások nyelvén, ugyanazon kulcs alatt. Tarts meg mindent, amit elmond: minden tényt, részletet és eseményt, ugyanabban a sorrendben, ugyanabban a személyben és ugyanazon a hangon, ahogyan egy ebben a nyelvben otthonosan mozgó mesélő mondaná el, ennek a nyelvnek a saját központozásával. Tartsd meg az egyes szövegeket körülbelül olyan hosszan, mint most, az egyetlen szóból álló szöveget egyetlen szóként írd, és ne adj hozzá semmit.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>A(z) {0} mindegyike egy nevet jelöl. Másolj át minden jelölőt pontosan úgy, ahogy meg van írva, oda, ahova a név való a mondatban, és ne írj semmit a helyére vagy mellé.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] elveszítette a(z) {1} jelölőt</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] rendelkezik a(z) {1} jelölővel, amivel a szövege nem</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] nevet ír a(z) {1} jelölő mellé; csak a jelölőt írd</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Válaszolj kizárólag egyetlen JSON objektummal, semmi mással előtte vagy utána, pontosan illeszkedve erre a JSON sémára:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Az előző válaszod nem felelt meg a kért formátumnak: {0}\nVálaszolj még egyszer, pontosan a kért formátumban, kijavítva a hibát.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} és {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>{0}. nap, {1}h</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>jegyzettípus</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>műalkotás leírva</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>levél</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>üzenet</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>halál</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>elhurcolták</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}) elhurcolta {2}</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0} ({1}) nevű karaktert elhurcolta {2}, aki a(z) {3} tagja</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>cselekvőképtelenné vált</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>mentális állapot</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>incidens</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>történet</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>interakció</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>gondolat</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>beszélgetés</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>mint alany</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>mint elkövető</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>áldozatként</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>szemtanúként</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>hallotta</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>jelentőség: {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>fontosság: {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>fontosság {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>tiszavirág-életű</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>átlagos</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>tartós</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>örökre</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>leírást készített a(z) „{0}” című műalkotásról</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) meghalt</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) meghalt a következő miatt: {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) meghalt, gyilkosa: {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) meghalt a következő miatt: {2}. Gyilkosa: {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) cselekvőképtelenné vált</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) cselekvőképtelenné vált, oka: {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) cselekvőképtelenné vált {2} által</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0}-t ({1}) harcképtelenné tette {2}, melyet {3} okozott</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} {1} állapotba került</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} {1} állapotba került {2} ellenében</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} {1} állapotba került ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} {1} állapotba került {2} ellen ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{1} – {0}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} pont</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} – {1}, {2} pont</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>gyilkos {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>áldozat: {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>{0} telepes</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>{0} állat</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>{0} fogoly</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>szervező: {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>eladó: {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>{0} személy</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>Gyógyító: {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>{0} holtteste</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>gyermek: {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>résztvevő: {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} a következővel: {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>szociális dühkitörés robbant ki</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>a románckísérlet sikeres volt</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>a romantikus közeledést visszautasították</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>a házassági ajánlatot elfogadták</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>a házassági ajánlatot visszautasították</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>a házassági ajánlatot visszautasították, és szakítottak</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>a fogoly beleegyezett a csatlakozásba</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>a fogoly megtagadta a csatlakozást</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>a megtérítés sikerült</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>a megtérítés nem sikerült</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>a megtérítés nem sikerült, és csak neheztelést hagyott maga után</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>a megtérítés kudarcot vallott, és a felek egymásnak estek</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} ezt érezte: {1} ({2} hangulat)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} ezt érezte: {1} ({2} hangulat) {3} iránt</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} beszélgettek ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} beszélgetett ({1}) {2} személyéről</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>kihallgatta {0} beszélgetését ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>kihallgatta, ahogy {0} ({1}) a következőről beszél: {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>mély beszélgetés</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>apró beszólás</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>sértés</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>kedves szavak</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>csevegés</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} hangosan beszélt ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>romantikus közeledés</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>házassági ajánlat</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>szakításról szóló beszélgetés</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>toborzási beszélgetés</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>beszélgetés egy ökölharc után</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>egy elmeösszeomlás során kimondott szavak</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>szakítottak</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>átbeszélték a dolgot, és együtt maradtak</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>a fogoly ellenállása megtört</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>a fogoly még mindig visszautasította, de már kevésbé határozottan</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; azzal ért véget, hogy az egyik fél hátat fordított a másiknak</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; tettlegességig fajult a dolog</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: „{1}”</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} úgy gondolta: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Jelenlegi állapot:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Legmeghatározóbb emlékek, a legkiemelkedőbbekkel kezdve:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Legutóbbi események, a legújabbakkal kezdve:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>nincs rögzítve</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Emlék: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Eredet: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Személyiség: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; vágya: {3}; félelme: {4}; szokása, ha teheti: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Monda: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>A játékos megjegyzései: {0}</RWAI_PromptStateNotes>
+</LanguageData>

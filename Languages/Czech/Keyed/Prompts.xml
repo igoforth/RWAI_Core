@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Typ: {0}\nMateriál: {1}\nKvalita: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Umelecké dílo, jak ho popisuje hra:\n{0}\nNázev: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Událost, kterou zobrazuje, z záznamů kolonie:\nUdálost: {0}\nDatum: {1}\nMísto: {2}\nLidé: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Dají dílu nový název o několika slovech a napiš jeho příběh (lore): pozadí toho, co zobrazuje, ve třech až šesti větách. Popis hry vykresluje scénu a její detaily jsou vlastním vynálezem hry; záznam o události je to, co se skutečně stalo. Zachovej lidi, událost a datum přesně tak, jak je uvádí záznam: všichni v něm událost přežijí, pokud záznam nehovoří o smrti, a datum si zachovává název měsíce z vlastního kalendáře kolonie, jak je v záznamu napsán. Vymýšlej pouze to, co záznam nechat otevřené, jako jsou motivy, nálada a co z toho kolonie vyvodila. Nech tón odpovídat dílu, od vážného po ironický. Název a příběh napiš v jazyce těchto pokynů.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Dejte dílu nový název o několika slovech a napište k němu příběhové pozadí (lore): vyprávění o tom, co zobrazuje, v rozsahu tří až šesti vět. Scéna je vlastním vynálezem hry; rozvíjejte to, co zobrazuje, a vymyslete motivy lidí, náladu a to, jak se k tomu kolonie postavila. Nechte tón odpovídat samotnému dílu, od vážného po sarkastický. Název i lore napište v jazyce těchto pokynů.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Autor díla: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Nechť příběh odráží rukopis daného umělce a je věrný tomu, co je o něm známo.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Dílo si ponechá svůj název: uveďte název přesně tak, jak ho udává hra, a napište jeho příběh: pozadí toho, co zobrazuje, ve třech až šesti vetách, přičemž dílo tímto názvem pojmenovávejte všude, kde ho příběh zmíní. Popis ve hře vykresluje scénu a jeho detaily jsou vlastním výmyslem hry; záznam o události je to, co se skutečně stalo. Lidi, událost a datum zachovejte přesně tak, jak je uvádí záznam: všichni v něm událost přežijí, pokud záznam nehovorní o smrti, a datum si ponechá název měsíce vlastní kalendáře kolonie tak, jak ho záznam píše. Vymýšlejte pouze to, co záznam nechat otevřené, jako jsou motivy, nálada a to, co si z toho kolonie vzala. Nechte tón odpovídat dílu, od vážného po ironický. Příběh napište v jazyce těchto pokynů.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Dílo si ponechává svůj název: uveďte název přesně tak, jak ho uvádí hra, a napište k němu příběh: pozadí toho, co zobrazuje, ve třech až šesti větách, přičemž dílo tímto názvem pojmenovávejte všude, kde ho příběh jmenuje. Scéna je vlastním výtvorem hry; stavte na tom, co zobrazuje, a vymyslete motivy lidí, náladu a to, co si z toho kolonie vzala. Nechte tón odpovídat dílu, od vážného po ironický. Příběh napište v jazyce těchto pokynů.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Ten, kdo v něm leží: {0}\nZemřel(a): {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Dílo je deska sarkofágu: ať jeho lore vzdá čest tomu, kdo v něm leží, věrně tomu, co se o něm ví.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Kniha, jak ji popisuje hra:\nTyp: {0}\nKvalita: {1}\nNázev: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Co dává její četba:\nUčí dovednosti: {0}\nPosouvá výzkum: {1}\nPosouvá studium temných entit: {2}\nPotěšení ze čtení: {3}\nŠance na psychické zhroucení za hodinu čtení: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Skrývá stopu k něčemu, co stojí za to vyhledat.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Dejte knize nový název o několika slovech a napište text na její obálku: dvě až čtyři věty o tom, co je uvnitř a proč by ji člověk měl číst. Popis ze hry je vlastním vynálezem hry; volně na něm stavějte. Zachovejte přesně to, co četba knihy učí a dává, a nechte z toho vyplynout téma knihy. Nechte tón odpovídat druhu knihy, od suchého po senzační. Název i text na obálku napište v jazyce těchto pokynů.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Kdo zde leží:\nJméno: {0}\nPohlaví: {1}\nVěk: {2}\nZemřel(a): {3}\nMísto posledního odpočinku: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Jak zemřel(a): {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Napište epitaf vytesaný na místo posledního odpočinku: jeden řádek o nejvýše 120 znacích, který zesnulého uctí a zůstane věrný tomu, co je o něm známo. Epitaf napište v jazyce těchto pokynů.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Relikvie:\nJméno: {0}\nDruh: {1}\nMateriál: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Ideoligie, která ji uctívá jako posvátnou:\nJméno: {0}\nKultura: {1}\nMemy: {2}\nBožstva: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Vlastní slova ideoligie o sobě samé:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Napište legendu této relikvie tak, jak ji vyprávějí věřící této ideoligie: tři až pět vět o tom, odkud pochází a proč je posvátná. Legendu napište v jazyce těchto pokynů.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Vlastní slova ideoligie jsou závazným kánonem: zachovejte každou skutečnost, kterou uvádějí, a zasaďte legendu do jejich rámce.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Božstva jmenujte jen tak, jak je uvádí záznam výše.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Jsi vzpomínka postavy {0}, kolonisky či kolonisty v kolonii RimWorld. Věk: {1}. Pohlaví: {2}. Rysy: {3}. Nálada právě teď: {4} ze 100.\n\nDřívější vzpomínky postavy {0}:\n{5}\n\nBěhem bdění se {0} účastnil(a) nebo si všiml(a) těchto událostí ({6}), od nejstarší po nejnovější. Každý řádek obsahuje číslo události v hranatých závorkách, čas, druh události, co se stalo a jak u toho {0} figuruje (jako aktér, subjekt, oběť, svědek, nebo to jen slyšel(a)).\n{7}\nOstatní v těchto událostech: {8}.\n\n{0} právě odpočívá a mysl si třídí den. Projdi události v uvedeném pořadí. Ke každé napiš:\n- reason: jednu krátkou větu z pohledu postavy {0}, proč je tato událost pro postavu {0} důležitá nebo proč ji míjí;\n- score: celé číslo od 0 do 10 vyjadřující, jak moc na události postavě {0} záleží ve srovnání s dřívějšími vzpomínkami, kde 0 znamená, že bude do rána zapomenuta, a 10 mění postavě {0} život;\n- decay: jak dlouho událost v postavě {0} zůstane: fleeting (prchavá, asi na jeden den), ordinary (běžná, asi na dva týdny), lasting (trvalá, na jedno roční období), permanent (trvalá navždy);\n- open: zda by to {0} zmínil(a): open (řekne to komukoli), close (jen někomu blízkému), private (nechá si to pro sebe).\nPoté napiš memory: dvě až čtyři věty napsané znovu vlastními slovy, které začínají jménem {0} a mluví o postavě {0} celou dobu ve třetí osobě, a které včlení dnešní události do dřívějších vzpomínek – uchovají to, co je stále důležité, a pustí to, co vyprchalo.\nDůvody (reason) a vzpomínku (memory) napiš v jazyce těchto pokynů a jména ponech přesně tak, jak jsou napsána.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Jste vypravěčem kolonie v RimWorldu. Vyprávíte o jejích lidech tak, jako Pán jeskyně vypráví o postavě u stolu: ve třetí osobě, živě a konkrétně, trochu vznešeně a věrně jejich zaznamenané historii.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Záznam o postavě jménem {0} před příchodem do kolonie. Věk: {1}. Pohlaví: {2}. Povahové rysy: {3}.\n{4}\n\nNapište text: původ postavy {0}, jeden odstavec o pěti nebo šesti větách, přibližně 600 znaků, začínající jménem {0}, stejně jako když vypravěč zahajuje příběh postavy u stolu. {5}\nZáznam poskytuje základní kostru; vyprávějte tento život svěže, vlastními slovy a obrazy, co věta, to jeden okamžik. Nechte vlastnosti a dovednosti vyniknout skrze to, co {0} dělá, prožívá nebo říká, a proměňte každou událost z minulosti ve vlastní scénu s konkrétním místem, lidmi a detaily. Pojmenovávejte lidi, místa a události všude tam, kde pro ne záznam nechává prostor, a věrně dodržte všechna uvedená fakta: co se stalo v každé fázi minulosti, povahové rysy, vztahy i věk.\nPište v jazyce tohoto zadání a jména ponechte přesně tak, jak jsou napsána.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Propojte dětství a dospělost do jednoho života: jak se z dítěte stal dospělý člověk, co se mezi tím odehrálo a co přivedlo postavu {0} do kolonie.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Vyprávěj o dětství postavě {0} jako o jejím dosavadním životě: odkud {0} pochází, jak {0} vyrůstal/a a co přivedlo postavu {0} do kolonie.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Vyprávěj o narození postavy {0} v kolonii a o následujících letech, které tam strávila, až do podoby člověka, kterým je {0} dnes.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Kde a jak se {0} poprvé potkali: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Propleťte dětství a dospělost do jednoho života: jak se z dítěte stal dospělý, co se mezi tím stálo a co přivedlo postavu {0} na místo, kde se {0} poprvé objevuje.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Vyprávěj o dětství postavy {0} jako o dosavadním životě: odkud {0} pochází, jak {0} vyrůstal/a a co postavu {0} přivedlo na místo, kde jsme se poprvé setkali.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Odstavec zakončete zmínkou o tom, kde se {0} právě nachází a jak se tam {0} dostal/a, jak to popisuje záznam z onoho prvního setkání; pokud v odstavci není dost místa, zkraťte to do jedné věty.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Kde a jak byl/a {0} vytvořen/a: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>S postavou {0} se nikdo nesetkal: kolonie ji vytvořila, sestrojila, vytiskla nebo vypěstovala. Vyprávějte minulost jako to, k čemu byl/a {0} stvořen/a, a jako vzpomínky, se kterými byl/a {0} stvořen/a, a odstavec zakončete vznikem postavy {0} v kolonii a prvními dny tam, jak to popisuje záznam; pokud v odstavci není dost místa, zkraťte to do jedné věty.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>Původ postavy {0}, kánon. Věk: {1}. Pohlaví: {2}. Rysy: {3}.\n{4}\n\nPřevyprávějte tento původ jako texty příběhu pozadí postavy {0} ve stylu popisů ze samotné hry: stručně, ve třetí osobě, každý na dva nebo tři řádky, čerpající pouze z toho, co o daném období říká původ.\n{5}\nPište v jazyce těchto pokynů a jména ponechte přesně tak, jak jsou napsána.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- dětství: léta osoby {0} jako dítěte, začínající jménem {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- dětství: celý život postavy {0} před kolonií, začínající jménem {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: jedno slovo pro každou očíslovanou větu původu níže, celkem {0}, v pořadí podle toho, zda by to {1} zmínil(a): open (řekl(a) by to komukoliv), close (pouze někomu blízkému), private (nechává si to pro sebe).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- dospělost: dospělý život postavy {0} před kolonií, který dal postavě {0} jméno.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Jsi pán jeskyně pro RimWorld. Vymýšlíš osobnosti. Neodkazují na příběh z minulosti.\n\nJedno slovo malými písmeny:\nTemperament: jak se cítí a jak reagují.\nSpeech: jak mluví.\nOutlook: jak vidí nadcházející dny.\n\nDvě nebo tři fráze malými písmeny:\nWants: co si přejí nejvíce, od hlubokých toužeb po běžné věci.\nFears: čeho se děsí nejvíce, od hlubokých obav po malichernosti.\n\nJedna krátká fráze malými písmeny:\nHabit: jejich malá zvláštnost ve volném čase.\nSecret: důvod stojící za nečím, co udělali, utajovaný před všemi s výjimkou partnera nebo blízkého příbuzného.\n\nKaždá fráze má do 60 znaků. Označ každý want, fear a habit jako open to anyone, only told to someone close, nebo kept private.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Sága kolonisty jménem {0}. Věk: {1}. Pohlaví: {2}. Rysy: {3}.\n\nPůvod kolonisty {0}:\n{4}\n\nOsobnost kolonisty {0}: {5}\n\nDosavadní sága, od nejstaršího záznamu, každý záznam se svým číslem v závorce:\n{6}\n\nOkamžik, o kterém se bude o kolonistovi {0} vyprávět po léta:\n{7}\nOkolnosti, jak je {0} prožíval(a):\n{8}\nOstatní v těchto událostech: {9}.\n\nNapiš text: další záznam ságy, jednu nebo dvě věty začínající jménem {0}, které tento moment převyprávějí tak, jak vyprávěč deskových her popisuje hrdinský skutek u stolu. Drže se věrně napsaných událostí včetně toho, kdo co komu udělal; osobnost dokresluje, jak {0} tento moment přijal(a).\n{10}\nPiš v jazyce těchto pokynů a jména ponech přesně tak, jak jsou napsána.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Poté napište retire: null, protože sága má dostatek místa pro nový záznam.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Sága obsahuje {0} záznamů, což je její limit, takže jeden záznam musí ustoupit. Poté napište retire: číslo v závorce u záznamu, na kterém pro příběh postavy {1} záleží nejméně, nebo -1, pokud chcete ságu ponechat tak, jak je, a nový okamžik pustit.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Jsi DM v RimWorldu. Hraj roles.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Témata: ID uvedených položek zahrnutých v interakci. Méně je více.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Interakce: {0} ji začíná; každý řádek je buď vysloven nahlas (použij uvozovky), nebo jde o myšlenku, kterou si daná osoba nechá pro sebe, napsanou jejími vlastními slovy (použij hvězdičky), a tatáž osoba může mluvit dvakrát za sebou. Piš vlastním hlasem a myšlenkami dané postavy, věrně tomu, co cítí. Prožij ten moment naplno, aby výsledný konec působil přirozeně. Všechny řádky dohromady mohou mít maximálně {1} znaků.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Interakce: {0} ji zahájí, pak mluví kdokoli z nich, v libovolném pořadí; každý řádek je buď vysloven nahlas (použijte uvozovky), nebo jde o myšlenku, kterou si daná osoba nechá pro sebe, vlastními slovy (použijte hvězdičky). Pište hlasem a myšlenkami každé postavy, věrně tomu, co cítí, a dejte prostor všem shromážděným. Prožijte ten moment. Maximálně {1} postav mezi všemi dohromady.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Interakce: co tato jedna osoba říká nebo si myslí, o samotě; každý řádek je buď pronášen nahlas (použijte uvozovky), nebo jde o myšlenku pro sebe, vlastními slovy (použijte hvězdičky). Pište hlasem a myšlenkami dané osoby, věrně tomu, jak se cítí. Celkem max. {0} znaků.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Interakce: jak {0} reaguje přímo na místě na to, co se právě stalo, jak to na ně zapůsobilo; každý řádek je buď vyhrknut nahlas (použijte uvozovky), nebo myšlenka pro sebe, jejich vlastními slovy (použijte hvězdičky). Reakce, ne zpráva o události: žádné převyprávění toho, co všichni viděli. Věrné tomu, co si o tom myslí a co cítí k těm, kterých se to týkalo. Celkem maximálně {1} znaků.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Interakce: {0} reaguje jako první, přímo na místě, na to, co se právě stalo, a druhý odpovídá: pár rychlých slov mezi nimi, jak to na ně zapůsobilo; každý řádek je buď řeknut nahlas (použijte uvozovky), nebo jde o myšlenku, kterou si dotyčný nechá pro sebe, vlastními slovy (použijte hvězdičky). Reakce, ne vyprávění: žádné převyprávění toho, co oba viděli. Věrné tomu, co si o tom každý myslí a jaký má vztah k těm, kterých se to týkalo. Maximálně {1} znaků dohromady.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Změny: jak tato výměna každého z nich ovlivnila. Vyberte reakci ze nabízených slov pro daný pár a názor jako celé číslo v rozsahu dané myšlenky; čím dále od nuly, tím silnější je účinek.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: jak to mezi nimi vypadá potom, jako jedno ze slov uvedených pod tímto záhlavím.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Ví: pro každý pár A→B, co si A nyní myslí o B. naučil se: jeden fakt o životě, minulosti, plánech nebo přáních B, který B v této rozmluvě řekl nebo ukázal a který bude platit i za deset dní, jako krátká věta o maximálně {0} znacích, nebo prázdný seznam. dojem: jak A vidí B po této rozmluvě, vlastními slovy A, jeden řádek o maximálně {1} znacích.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Podstata: shrnutí setkání v krátké frázi o maximálně {0} znacích.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} je {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Krátce předtím {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>O postavě {0}, o níž se mluví a která se neúčastní:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>O osobě {0} ({1}), o které se mluví a která se neúčastní:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Kde a kdy se to odehrává: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>V poslední době mezi nimi: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Jak se {0} právě má: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Jak {0} vidí {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Co se stane: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} to viděl(a) na vlastní oči.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} to neviděl(a), pouze to slyšel(a) zblízka.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} u toho nebyl(a); {0} to právě zjistil(a) a plně si to uvědomuje.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>V doslechu: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} může nadnést tato témata:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Předchozí interakce:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Jak to skončí: dojde k pěstnímu souboji a na posledním řádku vypukne rvačka.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Jak to skončí: {0} opětuje city postavě {1} a ti dva se stanou milenci. Nechte repliky spět k tomuto konci, aby bylo z jejich slov jasné, že odpovídá ano.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Jak to skončí: {0} odmítne {1}. Nechte k tomu dospět samotné repliky, aby bylo odmítnutí z textu zcela jasné.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Jak to skončí: {0} požádá {1} o ruku a {1} odpoví ano.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Jak to skončí: {0} požádá postavu {1} o ruku a {1} odmítne.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Jak to skončí: Postava {0} ukončí vztah s postavou {1}, právě teď a zde, a poslední řádek o tom nenechá nikoho na pochybách.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Jak to skončí: Postava {0} se téměř odhodlá k ukončení vztahu s postavou {1}, ale oba si o tom promluví a prozatím zůstanou spolu.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Jak to skončí: Postava {0} souhlasí, že se připojí ke koloniaci.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Jak to skončí: {0} už nemá žádný odpor vůči připojení, i když {0} ještě neříká ano.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Jak to skončí: {0} stále odmítá se přidat, ale už o něco méně rozhodně než předtím.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: projde to a nic dalšího z toho nevzejde</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: uražená osoba odmítá s tou druhou po určitou dobu mluvit</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Jak to mezi nimi může vypadat potom (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: dojde na pěsti</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Texty ze příběhu jedné postavy z kolonie RimWorldu, každý za svým klíčem v závorce:\n{0}\n\nNapište každý text znovu v jazyce těchto pokynů, pod stejným klíčem. Zachovejte vše, co sděluje: každý fakt, detail a událost, ve stejném pořadí, ve stejné osobě a stejným hlasem, jak by jej vyprávěl vypravěč rodilý v tomto jazyce, s vlastní interpunkcí tohoto jazyka. Zachovejte každý text přibližně stejně dlouhý, jako je teď, jednoslovný textň napište jako jedno slovo a nic nepřidávejte.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Každá ze značek {0} představuje jméno. Kopírujte každou značku přesně tak, jak je napsána, tam, kam jméno ve vědě patří, a na její místo ani vedle ní nic nepište.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>Postava {0} ztratila značku {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] má značku {1}, kterou jeho text nemá</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] píše jméno vedle značky {1}; napište pouze značku</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Odpovězte pouze jedním objektem JSON, nic před ním ani za ním, přesně podle této schémy JSON:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Vaše předchozí odpověď neodpovídala požadovanému tvaru: {0}\nOdpovězte ještě jednou přesně v požadovaném tvaru s touto opravou.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} a {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>den {0}, {1}h</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>poznámka</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>umělecké dílo popsáno</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>dopis</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>Zpráva</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>úmrtí</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>odvlečen(a)</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{2} odnesl(a) postavu {0} ({1})</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>Postava {0} ({1}) byla unesena postavou {2} z frakce {3}</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>poražen</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>psychický stav</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>událost</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>příběh</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>sociální interakce</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>myšlenka</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>konverzace</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>jako subjekt</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>jako aktér</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>jako oběť</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>jako svědek</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>slyšel(a) o tom</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>významnost {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>významnost {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>významnost {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>prchavá</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>obyčejná</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>trvající jedno roční období</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>trvalá</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>popsal(a) dílo „{0}“</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) zemřel/a</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) zemřel(a) na {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) zemřel(a), zabil(a) ho/ji {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) zemřel(a) na {2}, zabil(a) ho/ji {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>Postava {0} ({1}) byla poražena</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) byl poražen k zemi: {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) postihlo bezvědomí rukou uživatele {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>Postava {0} ({1}) byla poražena: {2} (útočník: {3})</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} se dostal do stavu {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>Postava {0} přešla do stavu {1} vůči postavě {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} má stav: {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} se dostal(a) do stavu {1} vůči {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0} – {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} bodů</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0}: frakce {1}, body: {2}</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>vrah {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>oběť {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>kolonista {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>zvíře {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>vězeň {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>organizátor {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>prodejce {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>osoba {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>léčitel {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>mrtvola {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>dítě {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>účastník {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} – {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>začala sociální potyčka</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>románek byl přijat</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>románek byl odmítnut</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>žádost o ruku byla přijata</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>žádost o ruku byla odmítnuta</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>žádost o ruku byla odmítnuta a pár se rozpadl</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>Vězeň souhlasil, že se připojí</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>vězeň odmítl vstoupit</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>konverze byla úspěšná</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>obracení na víru selhalo</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>konverze selhala a zanechala vlnu nevraživosti</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>konverze selhala a došlo na pěstní souboj</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} cítí: {1} ({2} nálada)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} cítí: {1} ({2} nálada) ohledně postav(y) {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} mluvili ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} mluvili ({1}) o {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>zaslechnuto od {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>Zaslechnuto od {0} ({1}) o {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>hluboký rozhovor</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>drobná urážka</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>urážka</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>vlídná slova</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>klábosení</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} promluvil(a) nahlas ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>pokus o romanci</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>nabídka k sňatku</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>rozhovor o rozchodu</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>přesvědčovací rozhovor</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>rozhovor po pěstním souboji</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>slova během psychického zhroucení</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>rozešli se</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>promluvili si o tom a zůstali spolu</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>Odpor vězně polevil.</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>Vězeň stále odmítá, ale již méně rozhodně.</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; skončilo to ignorováním</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; došlo na pěsti</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: „{1}“</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} si myslel/a: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Současný stav:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Nejsilnější vzpomínky, nejvýraznější jako první:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Nedávné události, nejnovější první:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>žádné nezaznamenáno</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Vzpomínka: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Původ: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Osobnost: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; chce {3}; bojí se {4}; zvyk, když je to možné: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Sága: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Hráčovy poznámky: {0}</RWAI_PromptStateNotes>
+</LanguageData>

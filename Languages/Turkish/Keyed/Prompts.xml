@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Tip: {0}\nMalzeme: {1}\nKalite: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Oyundaki tanımıyla sanat eseri:\n{0}\nBaşlık: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Koloninin kayıtlarına göre tasvir ettiği olay:\nOlay: {0}\nTarih: {1}\nMekan: {2}\nKişiler: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Sanat eserine birkaç kelimelik yeni bir başlık verin ve arka plan hikayesini yazın: Gösterdiği şeyin ardındaki hikayeyi üç ila altı cümlede anlatın. Oyunun açıklaması sahneyi betimler ve ayrıntıları oyunun kendi kurgusudur; olayın kaydı ise gerçekten ne yaşandığıdır. Kişileri, olayı ve tarihi tam olarak kayıtta belirtildiği gibi tutun: Kayıtta bir ölümden bahsedilmediği sürece içindeki herkes olaydan sağ kurtulur ve tarih, koloni takvimindeki ay adını kayıtta yazıldığı şekliyle korur. Sadece kaydın açık bıraktığı güdüler, ruh hali ve koloninin bundan ne çıkardığı gibi şeyleri siz kurgulayın. Eserin üslubu ciddi veya alaycı olsun, parçaya uyum sağlasın. Başlığı ve arka plan hikayesini bu yönergelerin dilinde yazın.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Sanat eserine birkaç kelimeden oluşan yeni bir başlık verin ve irfanını (arkasındaki hikayeyi) üç ila altı cümlede yazın. Sahne tamamen oyunun kendi icadıdır; gösterdiği şeylerin üzerine koyarak ilerleyin, insanların güdülerini, ortamın ruh halini ve koloninin bundan ne çıkardığını hayal edin. Tonun, ciddiden alaycıya kadar eserin kendisine uymasına izin verin. Başlığı ve irfanı bu talimatların dilinde yazın.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Eseri yapan sanatçı: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Hikâye, sanatçı hakkında bilinenlere sadık kalarak sanatçının elinden bir şeyler göstersin.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Eser adını korur: başlığı tam olarak oyunun verdiği gibi yaz ve eserin hikâyesini yaz: gösterdiği şeyin ardındaki hikâyeyi üç ila altı cümleyle anlat ve hikâye esere her değindiğinde onu bu adla an. Oyunun betimlemesi sahneyi çizer ve ayrıntıları oyunun kendi uydurmasıdır; olayın kaydı ise gerçekte olandır. Kişileri, olayı ve tarihi tam olarak kaydın verdiği gibi koru: kayıt bir ölümden söz etmedikçe kayıttaki herkes olaydan sağ çıkar ve tarih, koloninin kendi takvimindeki ay adını kaydın yazdığı gibi korur. Yalnızca kaydın açık bıraktığı şeyleri uydur; örneğin güdüleri, havayı ve koloninin bundan ne çıkardığını. Üslup, ağırbaşlıdan alaycıya, eserin tonunu izlesin. Hikâyeyi bu talimatların dilinde yaz.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Eser adını korur: başlığı tam olarak oyunun verdiği gibi yaz ve eserin hikâyesini yaz: gösterdiği şeyin ardındaki hikâyeyi üç ila altı cümleyle anlat ve hikâye esere her değindiğinde onu bu adla an. Sahne oyunun kendi uydurmasıdır; gösterdiği şeyin üzerine kur ve insanların güdülerini, havayı ve koloninin bundan ne çıkardığını uydur. Üslup, ağırbaşlıdan alaycıya, eserin tonunu izlesin. Hikâyeyi bu talimatların dilinde yaz.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>İçinde yatan: {0}\nÖlüm tarihi: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Eser bir lahdin kitabesidir: hikâyesi, içinde yatanı onun hakkında bilinenlere sadık kalarak onurlandırsın.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Oyundaki tanımıyla kitap:\nTür: {0}\nKalite: {1}\nBaşlık: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Okumanın kazandırdıkları:\nÖğrettiği beceriler: {0}\nİlerlettiği araştırma: {1}\nİlerlettiği karanlık varlıklar araştırması: {2}\nOkuma keyfi: {3}\nOkunan saat başına zihinsel çöküş olasılığı: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Peşine düşmeye değer bir şeye giden bir ipucu barındırıyor.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Kitaba birkaç kelimelik yeni bir başlık verin ve kapağındaki tanıtım yazısını yazın: içinde ne olduğunu ve neden okunması gerektiğini anlatan iki ila dört cümle. Oyunun tanımı tamamen oyunun kendi icadıdır; üzerine özgürce ekleyin. Kitabı okumanın öğrettiklerini ve kazandırdıklarını tam olarak verildiği gibi koruyun ve kitabın konusunu bunlardan türetin. Tonun, kuru olandan çarpıcı olana kadar kitabın türüne uymasını sağlayın. Başlığı ve tanıtım yazısını bu talimatların dilinde yazın.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Burada yatan:\nAd: {0}\nCinsiyet: {1}\nYaş: {2}\nÖlüm tarihi: {3}\nSon istirahatgâh: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Nasıl öldü: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Son istirahatgâhına kazınmış mezar yazısını yazın: ölenin anısını onurlandıran, onun hakkında bilinenlere sadık kalan, en fazla 120 karakterlik tek bir satır. Mezar yazısını bu talimatların dilinde yazın.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Kutsal emanet:\nAd: {0}\nTür: {1}\nMalzeme: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Onu kutsal sayan ideoloji:\nAd: {0}\nKültür: {1}\nMemler: {2}\nTanrılar: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>İdeolojinin kendisi hakkındaki kendi sözleri:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Bu kutsal emanetin efsanesini, ideolojinin inananlarının anlattığı biçimde yazın: nereden geldiğini ve neden kutsal olduğunu anlatan üç ila beş cümle. Efsaneyi bu talimatların dilinde yazın.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>İdeolojinin kendi sözleri esastır: belirttikleri her gerçeği koruyun ve efsaneyi onların çerçevesine yerleştirin.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Tanrıları yalnızca yukarıdaki kaydın verdiği biçimde anın.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>RimWorld kolonisindeki {0} isimli bir koloninin hafızasısınız. Yaş: {1}. Cinsiyet: {2}. Kişilik Özellikleri: {3}. Şu anki ruh hali: 100 üzerinden {4}.\n\n{0} için daha önceki hafızalar:\n{5}\n\nUyanıkken, {0} en eskisi ilk sırada olmak üzere bu {6} olaya katıldı veya bunları fark etti. Her satır parantez içinde olay numarasını, zamanı, olayın türünü, ne olduğunu ve {0} kişisinin orada nasıl bulunduğunu (yapan, özne, kurban, tanık veya duyan olarak) verir.\n{7}\nBu olaylardaki diğer kişiler: {8}.\n\n{0} şu anda dinleniyor ve zihni günü düzene sokuyor. Verilen sırayla olayların üzerinden geçin. Her biri için şunları yazın:\n- reason: {0} açısından, olayın {0} için neden önemli olduğunu veya neden geçip gittiğini belirten kısa bir cümle;\n- score: daha önceki hafızalarla kıyaslandığında olayın {0} için ne kadar önemli olduğuna dair 0 ile 10 arasında bir tam sayı (0 sabaha unutulacak, 10 {0} kişinin hayatını değiştirecek anlamına gelir);\n- decay: olayın {0} ile ne kadar süre kalacağı: fleeting (yaklaşık bir gün için geçici), ordinary (yaklaşık iki hafta için sıradan), lasting (bir mevsim için kalıcı), permanent (temelli kalıcı);\n- open: {0} kişisinin bunu açıp açmayacağı: open (herkese anlatır), close (sadece yakın birine), private (kendine saklar).\nSonra memory kısmını yazın: {0} adıyla başlayan ve baştan sona {0} kişisinden üçüncü şahıs olarak bahseden, bugünün olaylarını daha önceki hafızalarla harmanlayan, hala önemli olanları koruyup solup gidenleri serbest bırakan, kendi kelimelerinizle yeni yazılmış iki ila dört cümle.\nGerekçeleri ve hafızayı bu talimatların dilinde yazın ve isimleri tam olarak yazıldığı gibi koruyun.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Bir RimWorld kolonisinin masalcısısın. Koloni halkını, bir oyun kurucunun masadaki bir karakteri anlattığı gibi anlatıyorsun: üçüncü şahıs ağzından, canlı ve somut, biraz yüce ve onların gerçek kayıtlarına sadık kalarak.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>{0} isimli kişinin koloniye katılmadan önceki kaydı. Yaş: {1}. Cinsiyet: {2}. Kişilik Özellikleri: {3}.\n{4}\n\nMetni yazın: {0} karakterinin kökeni, beş veya altı cümleden oluşan tek bir paragraf, yaklaşık 600 karakter, bir oyun yöneticisinin masada bir karakterin hikayesini başlattığı gibi {0} adıyla açılıyor. {5}\nKayıt sadece kaba taslağı verir; hayatı kendi kelimeleriniz ve imgelerinizle, her cümlede bir an olacak şekilde taze bir anlatımla aktarın. {0} adlı kişinin yaptıkları, seçtikleri veya söyledikleri aracılığıyla kişilik özelliklerinin ve yeteneklerinin ortaya çıkmasını sağlayın; geçmişteki her bir olayı kendi yeri, insanları ve detaylarıyla özgün bir sahneye dönüştürün. Kaydın açık bıraktığı her yerde insanları, yerleri ve olayları adlandırın ve verdiği her gerçeğe sadık kalın: geçmişteki her olayda ne olduğu, kişilik özellikleri, ilişkiler ve yaşlar.\nBu yönergelerin dilinde yazın ve isimleri tam olarak yazıldığı gibi koruyun.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Çocukluğu ve yetişkinliği tek bir yaşamda dokuyun: çocuğun nasıl bir yetişkine dönüştüğü, ikisi arasında nelerin yaşandığı ve {0} kişisini koloniye neyin getirdiği.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>{0} adlı kişinin çocukluğunu bugüne kadarki tek bir yaşam öyküsü olarak anlat: {0} nereden geldi, nasıl büyüdü ve {0} kişisini koloniye ne getirdi.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>{0} adlı kişinin kolonideki doğumunu ve takip eden yılları, bugün dönüştüğü {0} kişisine kadar anlat.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>{0} ile ilk nerede ve nasıl karşılaşıldı: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Çocukluğu ve yetişkinliği tek bir yaşamda dokuyun: çocuğun nasıl yetişkin hâline geldiğini, ikisi arasında nelerin yaşandığını ve {0} kişisini {0} ile ilk karşılaşılan yere neyin getirdiğini anlatın.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>{0} kişisinin çocukluğunu şu ana kadarki tek bir yaşam hikayesi olarak anlat: {0} nereden geldi, nasıl büyüdü ve {0} kişisini onunla ilk karşılaşılan yere getiren süreç neydi.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Paragrafı, ilk karşılaşmanın kaydında anlatıldığı şekliyle {0} kişisinin şu anda nerede olduğu ve oraya nasıl geldiğiyle kapatın; paragrafta yeterli yer yoksa bunu tek bir yan cümle ile sınırlı tutun.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>{0} nerede ve nasıl yapıldı: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0} ile hiç karşılaşılmadı: koloni {0} kişisini orada inşa ederek, basarak ya da büyüterek yaptı. Geçmiş hikâyelerini {0} kişisinin ne olmak üzere yapıldığı ve {0} kişisinin hangi anılarla yapıldığı olarak anlatın ve paragrafı, kaydında anlatıldığı şekliyle {0} kişisinin kolonide yapılışı ve oradaki ilk günleriyle kapatın; paragrafta yeterli yer yoksa bunu tek bir yan cümle ile sınırlı tutun.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>{0} adlı karakterin kökeni, kurgusal evrene uygun. Yaş: {1}. Cinsiyet: {2}. Kişilik Özellikleri: {3}.\n{4}\n\nBu kökeni, oyunun kendi geçmiş hikayesi açıklamaları tarzında {0} karakterinin geçmiş hikayesi metinleri olarak yeniden anlatın: sıkı bir anlatımla, üçüncü şahıs ağzından, her biri iki veya üç cümlelik ve yalnızca o döneme dair kökenin anlattıklarından yola çıkarak.\n{5}\nBu talimatların dilinde yazın ve isimleri aynen yazıldığı gibi koruyun.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- çocukluk: {0} adıyla başlayan, {0} kişisinin çocukluk yılları.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- çocukluk: {0} adıyla başlayan, koloni öncesindeki tüm {0} yaşamı.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: aşağıdaki geçmiş hikayesinin numaralandırılmış her bir cümlesi için sırasıyla toplam {0} adet olmak üzere bir kelime: {1} bundan bahseder miydi: open (herkese söylerdi), close (yalnızca yakın birine), private (kendine saklar).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- yetişkinlik: {0} adını taşıyarak, koloniden önce {0} isimli kişinin yaşadığı yetişkinlik hayatı.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Bir RimWorld DM'isisin. Kişilikler uydurursun. Bunlar geçmiş hikayesine atıfta bulunmaz.\n\nKüçük harfli tek bir kelime:\nTemperament: nasıl hissettikleri ve tepki verdikleri.\nSpeech: nasıl konuştukları.\nOutlook: gelecek günleri nasıl gördükleri.\n\nKüçük harfli iki veya üç ifade:\nWants: en derindeden en gündeliğe kadar, en çok istedikleri şey.\nFears: en derinden en önemsize kadar, en çok korktukları şey.\n\nKüçük harfli kısa bir ifade:\nHabit: görev dışındayken sahip oldukları küçük bir tuhaflık.\nSecret: yaptıkları bir şeyin arkasındaki, eşleri veya yakın akrabaları dışındaki herkesten sakladıkları neden.\n\nHer ifade 60 karakterin altındadır. Her bir isteği, korkuyu ve alışkanlığı herkese açık (open to anyone), yalnızca yakın birine söylenen (only told to someone close) veya gizli tutulan (kept private) olarak etiketle.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Bir koloni sakini olan {0} kişisinin destanı. Yaş: {1}. Cinsiyet: {2}. Kişilik Özellikleri: {3}.\n\n{0} kişisinin kökeni:\n{4}\n\n{0} kişisinin personası: {5}\n\nŞu ana kadarki destan, en eskiden yeniye, her girdi köşeli parantez içinde kendi numarasıyla:\n{6}\n\n{0} hakkında yıllarca anlatılacak o an:\n{7}\n{0} bunu yaşarken etrafında gelişenler:\n{8}\nBu olaylardaki diğer kişiler: {9}.\n\nMetni yazın: destanın bir sonraki girdisi, {0} ismiyle başlayan bir veya iki cümle olmalı ve bu anı bir oyun yöneticisinin masada bir kahramanlığı anlattığı üslupla aktarmalıdır. Kimin kime ne yaptığı da dahil olmak üzere yazılan olaylara sadık kalın; persona, {0} kişisinin bu anı nasıl karşıladığına renk katar.\n{10}\nBu talimatların dilinde yazın ve isimleri tam olarak yazıldığı gibi koruyun.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Ardından destanda yeni girdiye yer olduğundan retire: null yazın.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Destan maksimum sınırı olan {0} girdiyi tutuyor, bu yüzden bir girdi yerini devrediyor. Ardından retire yazın: {1} destanı için en az önem taşıyan girdinin parantez içindeki numarasını girin veya destanı olduğu gibi bırakıp yeni anın geçip gitmesine izin vermek için -1 yazın.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Bir RimWorld DM'sisin. Rol yaparsın.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Konular: Etkileşime dahil edilen listelenmiş öğelerin kimlikleri (id'leri). Azı karar çoğu zarar.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Etkileşim: Sohbeti {0} başlatır; her satır ya yüksek sesle söylenir (çift tırnak kullanın) ya da kişinin kendi içinde tuttuğu kendi sözleriyle bir düşüncedir (yıldız işareti kullanın) ve aynı kişi üst üste iki kez konuşabilir. O kişinin kendi sesi ve düşünceleriyle, hissettiklerine sadık kalarak yazın. Anı yaşatın, böylece sonuç doğal görünsün. Aralarında toplam en fazla {1} karakter olmalı.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Etkileşim: Sohbeti {0} başlatır, ardından sırayla veya karışık olarak herhangi biri konuşur; her bir satır ya yüksek sesle söylenir (çift tırnak kullanın) ya da kişinin kendi kelimeleriyle içinden geçirdiği bir düşüncedir (yıldız işareti kullanın). Her bir kişinin kendi sesi ve düşünceleriyle, hissettiklerine sadık kalarak yazın ve toplanan herkesin söz hakkı almasını sağlayın. Anı yaşatın. Aralarındaki toplam uzunluk en fazla {1} karakter olmalıdır.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Etkileşim: Bu tek kişinin kendi başına söylediği veya düşündüğü şey; her satır ya yüksek sesle söylenir (çift tırnak kullanın) ya da kendi kelimeleriyle içinden geçirdiği bir düşüncedir (yıldız işareti kullanın). O kişinin kendi ses tonu ve düşünceleriyle, hissettiklerine sadık kalarak yazın. Toplamda en fazla {0} karakter.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Etkileşim: {0} tam o anda yaşananlara, olayın sıcaklığıyla nasıl tepki veriyor; her cümle ya yüksek sesle söylenmiştir (çift tırnak kullanın) ya da içlerinden geçen bir düşüncedir (yıldız işareti kullanın), kendi kelimeleriyle olmalıdır. Bu bir tepkidir, rapor değil: herkesin gördüğü şeyleri yeniden anlatmak yok. Yaşananlara ve olayın muhataplarına karşı hissettikleriyle birebir uyumlu. Toplamda en fazla {1} karakter.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Etkileşim: {0} hemen oracıkta, henüz yeni yaşanan şeye ilk tepkiyi verir ve diğeri de cevaplar: olayın etkisiyle aralarında geçen birkaç hızlı kelime; her satır ya yüksek sesle söylenir (çift tırnak kullanın) ya da kişinin kendi içinde tuttuğu bir düşüncedir (yıldız işareti kullanın). Bir rapor değil, anlık bir tepki olmalı: her ikisinin de görebildiği bir şeyi yeniden anlatmak yok. Her birinin yaşanan şey hakkında ve olayın muhatapları hakkında ne hissettiğine sadık kalın. Aralarındaki toplam uzunluk en fazla {1} karakter olmalıdır.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Değişiklikler: etkileşimin her birini ne durumda bıraktığı. Bu çift için sunulan kelimeler arasından tepkiyi ve bu düşüncenin aralığında tam sayı olarak fikri seçin; sıfırdan ne kadar uzak olursa, etki o kadar güçlü olur.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: bu başlık altında listelenen kelimelerden biri olarak, sonrasında aralarındaki durumun ne aşamada olduğu.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Knows: her bir A→B çifti için, A'nın B hakkında artık ne bildiği. learned: B'nin bu etkileşimde söylediği veya gösterdiği ve on gün sonra da hâlâ geçerli olacak; hayatına, geçmişine, planlarına veya isteklerine dair tek bir gerçek; en fazla {0} karakterden oluşan kısa bir cümle ya da boş bir liste. impression: A'nın bu etkileşimden sonra B'yi nasıl gördüğü; A'nın kendi cümleleriyle, en fazla {1} karakterden oluşan tek bir satır.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Özet: Karşılaşmanın en fazla {0} karakterlik kısa bir ifadeyle özeti.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Hemen öncesinde {0}, {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>Sözü edilen ve müdahalede bulunmayan {0} hakkında:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Bahsedilen ve sohbetde yer almayan {0} ({1}) hakkında:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Nerede ve ne zaman gerçekleştiği: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>Son zamanlarda aralarında: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>{0} şu anda nasıl: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>{0}, {1} kişisini şöyle görüyor: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Ne olur: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} bunun gerçekleştiğini kendi gözleriyle gördü.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} bunu görmedi, yalnızca yakından duydu.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} bunu kendi gözleriyle görmedi; {0} bunu henüz yeni idrak etti ve acısını/etkisini içinde hissediyor.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Duymayacak kadar yakınlarda: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} şunları konuya getirebilir:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Geçmiş etkileşimler:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Nasıl bittiği: yumruk yumruğa kavga etmeye başlarlar ve son satır kavganın patlak verdiği yerdir.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Nasıl bitiyor: {0}, {1} kişisinin duygularına karşılık verir ve ikisi sevgili olurlar. Sözlerin buraya varmasını sağla, böylece 'evet' cevabı açıkça anlaşılsın.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Nasıl bitiyor: {0}, {1} kişisini reddediyor. Diyaloğu bu sona doğru yönlendir, böylece reddediliş sözlerden netçe anlaşılsın.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Nasıl biter: {0}, {1} kişisine evlenme teklif eder ve {1} evet der.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Nasıl bitiyor: {0}, {1} kişisine evlenme teklif ediyor ve {1} hayır diyor.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Nasıl biteceği: {0}, {1} ile olan ilişkisini tam burada ve şimdi sonlandırır ve son cümle bu konuda hiçbir şüphe bırakmaz.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Nasıl biter: {0}, {1} ile olan ilişkisini bitirme noktasına gelir ancak ikili bunu konuşarak çözer ve şimdilik birlikte kalmaya devam ederler.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Nasıl biter: {0} koloniye katılmayı kabul eder.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Nasıl biteceği: {0} katılması için gereken tüm direncini kaybetmiştir, ancak {0} henüz evet dememiştir.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Nasıl bitiyor: {0} katılmayı hâlâ reddediyor, ama eskisine göre biraz daha az kararlı.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: geçip gidiyor ve arkasından başka bir şey gelmiyor</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: gücenmiş olan taraf, diğer taraf ile bir süre konuşmayı reddeder</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Sonrasında aralarındaki durumun varabileceği nokta (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: iş yumruklaşmaya varır</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Bir RimWorld kolonisindeki bir kişinin hikayesinden metinler, her biri köşeli parantez içindeki anahtarından sonra gelir:\n{0}\n\nHer metni bu talimatların dilinde, aynı anahtar altında tekrar yazın. Anlattığı her şeyi koruyun: her gerçeği, detayı ve olayı, aynı sırayla, aynı kişi ve aynı sesle, bu dile hâkim bir hikâye anlatıcısının anlatacağı şekilde, bu dilin kendi noktalama işaretleriyle aktarın. Her metni yaklaşık olarak şu anki uzunluğunda tutun, tek kelimelik bir metni tek kelime olarak yazın ve hiçbir şey eklemeyin.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>{0} ifadelerinin her biri bir ismi temsil eder. Her işareti tam olarak yazıldığı gibi, ismin cümle içinde ait olduğu yere kopyalayın ve yerine ya da yanına hiçbir şey yazmayın.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] {1} işaretini kaybetti</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}], metninde bulunmayan {1} işaretine sahip</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] {1} işaretinin yanına bir isim yazar; işareti tek başına yazın</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Yalnızca tek bir JSON nesnesiyle yanıt verin, öncesinde veya sonrasında hiçbir şey olmasın, tam olarak bu JSON şemasıyla eşleşsin:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Önceki yanıtınız gerekli biçime uymadı: {0}\nLütfen istenen biçime tam olarak uyarak, düzeltilmiş şekilde bir kez daha yanıt verin.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} ve {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>gün {0}, {1} sa</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>not</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>sanat eseri betimlendi</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>mektup</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>mesaj</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>ölüm</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>kaçırıldı</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}), {2} tarafından kaçırıldı</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0} ({1}), {3} topluluğundan {2} tarafından kaçırıldı</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>yere serildi</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>zihinsel durum</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>olay</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>masal</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>etkileşim</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>düşünce</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>konuşma</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>özne olarak</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>yapan kişi olarak</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>kurban olarak</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>tanık olarak</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>duydu</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>önem derecesi {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>belirginlik {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>belirginlik {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>gelip geçici</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>sıradan</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>bir mevsim süren</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>kalıcı</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>"{0}" adlı sanat eserini betimledi</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) öldü</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}), {2} nedeniyle öldü</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) öldü, {2} tarafından öldürüldü</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}), {3} tarafından {2} nedeniyle öldürüldü</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) yere serildi</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}), {2} nedeniyle etkisiz hale geldi</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}), {2} tarafından yere serildi</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}), {3} tarafından {2} nedeniyle etkisiz hale getirildi</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0}, {1} durumuna girdi</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0}, {2} kişisine karşı {1} durumuna girdi</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} {1} ruh haline girdi ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0}, {2} kişisine karşı {1} durumuna girdi ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{1} tarafından {0}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} puan</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{1} tarafından {0}, {2} puan</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>katil {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>kurban {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>koloni sakini {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>hayvan {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>tutuklu {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>organizatör {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>satıcı {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>kisi {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>şifacı {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>{0} cesedi</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>çocuk {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>katılan {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {2} ile {1}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>sosyal bir kavga başladı</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>romantik ilişki teklifi kabul edildi</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>romantik girişim reddedildi</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>evlilik teklifi kabul edildi</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>evlilik teklifi reddedildi</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>evlilik teklifi reddedildi ve ayrıldılar</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>Mahkûm katılmayı kabul etti</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>Mahkûm katılmayı reddetti</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>dini yayma çabası başarılı oldu</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>dini yayma çabası başarısız oldu</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>dini/inancı değiştirme çabası başarısız oldu ve geriye kırgınlık bıraktı</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>İnanç değiştirme çabası başarısız oldu ve olay kavgaya dönüştü</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} şunu hissetti: {1} ({2} ruh hali)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0}, {3} hakkında şunu hissetti: {1} ({2} ruh hali)</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} konuştu ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0}, {2} hakkında konuştu ({1})</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>{0} kişisinin konuşmasına kulak misafiri oldu ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>{0} kişisinin {2} hakkında konuşmasına kulak misafiri oldu ({1})</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>derin sohbet</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>hafif iğneleme</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>hakaret</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>nazik sözler</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>sohbet</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} yüksek sesle konuştu ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>romantik girişim</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>evlilik teklifi</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>ayrılık konuşması</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>koloniye katılma konuşması</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>yumruk kavgasından sonraki konuşma</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>cinnet anındaki sözler</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>Ayrıldılar</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>konuşup meseleyi çözdüler ve birlikte kaldılar</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>Mahkûmun direnci kırıldı</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>mahkum, daha az kararlı bir şekilde de olsa reddetmeye devam etti</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; souk bir tavırla sona erdi</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; iş yumruklaşmaya vardı</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: "{1}"</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} şöyle düşündü: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Mevcut durum:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>En önemli anılar, en belirgin olanı en başta:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Son olaylar, en yeniden eskiye:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>hiçbiri kaydedilmedi</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Anı: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Köken: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Kişilik: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; {3} istiyor; {4} korkuyor; fırsat buldukça edindiği alışkanlık: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Destan: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Oyuncunun notları: {0}</RWAI_PromptStateNotes>
+</LanguageData>

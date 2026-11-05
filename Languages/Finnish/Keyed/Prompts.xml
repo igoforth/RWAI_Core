@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Tyyppi: {0}\nMateriaali: {1}\nLaatu: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Taideteos, kuten peli sen kuvailee:\n{0}\nOtsikko: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Sen kuvaama tapahtuma siirtokunnan arkistoista:\nTapahtuma: {0}\nPäivämäärä: {1}\nPaikka: {2}\nHenkilöt: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Anna taideteokselle uusi muutaman sanan mittainen nimi ja kirjoita sen taustatarina: sen näyttämän tapahtuman taustat kolmesta kuuteen lauseessa. Pelin kuvaus maalaa kohtauksen, ja sen yksityiskohdat ovat pelin omaa keksintöä; tapahtumamerkintä kertoo siitä, mitä todella tapahtui. Pidä henkilöt, tapahtuma ja päivämäärä täsmälleen sellaisina kuin merkintä ne esittää: jokainen siinä esiintyvä jää henkiin, ellei merkintä kerro kuolemasta, ja päivämäärässä säilyy siirtokunnan oman kalenterin kuukauden nimi sellaisena kuin merkintä sen kirjoittaa. Keksi vain se, minkä merkintä jättää avoimeksi, kuten motiivit, tunnelma ja se, mitä siirtokunta siitä tuumi. Anna äänensävyn seurata teosta vakavasta kuivaan huumoriin. Kirjoita nimi ja taustatarina näiden ohjeiden kielellä.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Anna taideteokselle uusi muutaman sanan mittainen nimi ja kirjoita sen taustatarina: mitä teoksessa tapahtuu, kolmesta kuuteensatalauseeseen. Kohtaus on pelin oma keksintö; rakenna sen pohjalle mitä se näyttää, ja keksi ihmisten motiivit, tunnelma ja mitä siirtokunta siitä tuumi. Anna äänensävyn seurata teosta, vakavasta purevaan. Kirjoita nimi ja taustatarina näiden ohjeiden kielellä.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Taiteilija, joka teki sen: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Anna taustatiedon heijastaa taiteilijan kädenjälkeä ja olla uskollinen sille, mitä hänestä tiedetään.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Taideteos säilyttää nimensä: anna otsikko täsmälleen sellaisena kuin peli sen antaa, ja kirjoita sen taustatarina: kuvan esittämän tapahtuman tausta 3–6 virkkeellä, kutsuen teosta kyseisellä nimellä aina kun taustatarinassa mainitaan sen nimi. Pelin kuvaus maalaa kohtauksen, ja sen yksityiskohdat ovat pelin omaa keksintöä; merkintä tapahtumasta kertoo, mitä todella tapahtui. Pidä henkilöt, tapahtuma ja päivämäärä täsmälleen sellaisina kuin merkintä ne antaa: jokainen siinä oleva elää tapahtuman läpi, ellei merkintä kerro kuolemasta, ja päivämäärä säilyttää siirtokunnan oman kalenterin kuukauden nimen sellaisena kuin merkintä sen kirjoittaa. Keksi vain se, minkä merkintä jättää avoimeksi, kuten motiivit, tunnelma ja mitä siirtokunta siitä tuumi. Anna äänensävyn seurata teosta vakavasta irvokkaaseen. Kirjoita taustatarina näiden ohjeiden kielellä.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Taideteos säilyttää nimensä: anna nimi täsmälleen sellaisena kuin peli sen antaa ja kirjoita sen taustatarina: kolmesta kuuteen lausetta siitä, mitä teos esittää, ja käytä teoksesta tätä nimeä aina kun se mainitaan taustatarinassa. Kohtaus on pelin omaa keksintöä; rakenna sen varaan, mitä siinä näkyy, ja keksi ihmisten motiivit, tunnelma ja se, mitä siirtokunta siitä ajatteli. Anna äänensävyn seurata teosta vakavasta kuivaan huumoriin. Kirjoita taustatarina näiden ohjeiden kielellä.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Siinä lepää: {0}\nKuollut: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Teos on sarkofagin laatta: anna sen taustatarinan kunnioittaa siinä lepäävää, uskollisena sille, mitä hänestä tiedetään.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Kirja, kuten peli sen kuvailee:\nTyyppi: {0}\nLaatu: {1}\nOtsikko: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Mitä sen lukeminen tekee:\nOpettaa taitoja: {0}\nEdistää tutkimusta: {1}\nEdistää pimeiden olentojen tutkimusta: {2}\nLukemisen ilo: {3}\nMielenterveyden murtumisen todennäköisyys lukutuntia kohden: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Siinä on johtolanka johonkin, jota kannattaa etsiä.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Anna kirjalle uusi muutaman sanan mittainen nimi ja kirjoita sen takakansiteksti: kahdesta neljään virkettä siitä, mitä kirja sisältää ja miksi sen lukisi. Pelin kuvaus on pelin oma keksintö; rakenna sen pohjalle vapaasti. Säilytä täsmälleen se, mitä kirjan lukeminen opettaa ja tekee, ja anna kirjan aiheen seurata siitä. Anna äänensävyn seurata kirjan lajia, kuivasta kohahduttavaan. Kirjoita nimi ja takakansiteksti näiden ohjeiden kielellä.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Kuka tässä lepää:\nNimi: {0}\nSukupuoli: {1}\nIkä: {2}\nKuollut: {3}\nLeposija: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Miten kuolema tuli: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Kirjoita leposijaan kaiverrettu hautakirjoitus: yksi enintään 120 merkin rivi, joka kunnioittaa vainajaa ja pysyy uskollisena sille, mitä hänestä tiedetään. Kirjoita hautakirjoitus näiden ohjeiden kielellä.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Pyhäinjäännös:\nNimi: {0}\nLaji: {1}\nMateriaali: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Ideoligioni, jolle se on pyhä:\nNimi: {0}\nKulttuuri: {1}\nMeemit: {2}\nJumaluudet: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Ideoligionin omat sanat itsestään:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Kirjoita tämän pyhäinjäännöksen legenda sellaisena kuin ideoligionin uskovat sen kertovat: kolmesta viiteen virkettä siitä, mistä se on peräisin ja miksi se on pyhä. Kirjoita legenda näiden ohjeiden kielellä.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Ideoligionin omat sanat ovat kaanonia: säilytä jokainen niiden mainitsema tosiasia ja sijoita legenda niiden puitteisiin.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Mainitse jumaluudet vain siten kuin yllä oleva kirjaus ne antaa.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Olet hahmon {0} muisti, joka on siirtolainen RimWorld-siirtokunnassa. Ikä: {1}. Sukupuoli: {2}. Luonteenpiirteet: {3}. Mieliala tällä hetkellä: {4} / 100.\n\nHahmon {0} aiemmat muistot:\n{5}\n\nOllessaan valveilla {0} osallistui tai pani merkille nämä {6} tapahtumaa, vanhin ensin. Jokaisella rivillä on tapahtuman numero hakasulkeissa, aika, tapahtuman tyyppi, mitä tapahtui ja miten {0} oli läsnä (tekijänä, kohteena, uhrina, todistajana tai kuuli siitä).\n{7}\nMuut henkilöt näissä tapahtumissa: {8}.\n\n{0} lepää nyt, ja mieli käy läpi päivän tapahtumia. Käy tapahtumat läpi annetussa järjestyksessä. Kirjoita jokaisesta:\n- reason: yksi lyhyt lause hahmon {0} näkökulmasta, jossa kerrotaan, miksi tapahtumalla on väliä hahmolle {0} tai miksi se ohitetaan;\n- score: kokonaisluku väliltä 0–10 siitä, kuinka paljon tapahtumalla on väliä hahmolle {0} suhteessa aiempiin muistoihin, missä 0 on unohdettu aamuun mennessä ja 10 muuttaa hahmon {0} elämän;\n- decay: kuinka kauan tapahtuma säilyy hahmon {0} mielessä: fleeting (ohikiitävä, noin päivän), ordinary (tavallinen, noin kaksi viikkoa), lasting (kestävä, yhden vuodenajan), permanent (pysyvä, ikuisesti);\n- open: toisiko {0} asian esille: open (kertoisiko kenelle vain), close (vain jollekulle läheiselle), private (pitää omana tietonaan).\nKirjoita sitten memory: kahdesta neljään virkettä omin sanoin, aloittaen nimellä {0} ja puhuen hahmosta {0} koko ajan kolmannessa persoonassa, yhdistäen tämän päivän tapahtumat aiempiin muistoihin, säilyttäen sen, mikä on edelleen tärkeää, ja päästäen irti siitä, mikä on haalistunut.\nKirjoita syyt (reason) ja muisto (memory) näiden ohjeiden kielellä ja pidä nimet täsmälleen siinä muodossa kuin ne on kirjoitettu.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Olet RimWorld-siirtokunnan tarinankertoja. Kerrot sen asukkaista samalla tavalla kuin pelinjohtaja kertoo hahmosta pelipöydän ääressä: kolmannessa persoonassa, elävästi ja konkreettisesti, hieman ylevöitetysti ja heistä pidettyä kirjaa kunnioittaen.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Tiedot henkilöstä {0} ennen siirtokuntaan liittymistä. Ikä: {1}. Sukupuoli: {2}. Luonteenpiirteet: {3}.\n{4}\n\nKirjoita teksti: henkilön {0} tausta, yksi viiden tai kuuden lauseen kappale, noin 600 merkkiä, joka alkaa nimellä {0}, samalla tavalla kuin pelinjohtaja aloittaa hahmon tarinan pelipöydän ääressä. {5}\nTiedot antavat raamit; kerro elämästä tuoreesti, omin sanoin ja kuvin, yksi hetki lausetta kohden. Anna luonteenpiirteiden ja taitojen näkyä sen läpi, mitä {0} teki, valitsi tai sanoi, ja muuta jokainen taustatarinan tapahtuma omaksi kohtauksekseen, jolla on oma paikkansa, ihmisensä ja yksityiskohtansa. Nimeä ihmisiä, paikkoja ja tapauksia aina kun tiedot jättävät sille tilaa, ja pidä jokainen sen antama tosiasia totuudenmukaisena: mitä kussakin taustatarinassa tapahtui, luonteenpiirteet, suhteet ja iät.\nKirjoita näiden ohjeiden kielellä ja pidä nimet täsmälleen siinä muodossa kuin ne on kirjoitettu.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Puno lapsuus ja aikuisuus yhteen elämään: miten lapsesta tuli aikuinen, mitä näiden kahden välillä tapahtui ja mikä toi henkilön {0} siirtokuntaan.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Kerro henkilön {0} lapsuudesta yhtenäisellä tarinasta tähän asti: mistä {0} tuli, miten {0} kasvoi ja mikä toi henkilön {0} siirtokuntaan.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Kerro hahmon {0} syntymästä siirtokunnassa ja sitä seuranneista vuosista siellä, aina siihen ihmiseen asti, joka {0} on tänään.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Missä ja miten {0} tavattiin ensimmäisen kerran: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Puno lapsuus ja aikuisuus yhdeksi elämäksi: miten lapsesta tuli aikuinen, mitä tapahtui niiden välillä ja mikä toi henkilön {0} paikkaan, josta {0} ensimmäisen kerran tavattiin.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Kerro henkilön {0} lapsuudesta yhtenä elämäntarinana tähän asti: mistä {0} tuli, miten {0} kasvoi ja mikä johti henkilön {0} siihen paikkaan, mistä {0} ensin löydettiin.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Päätä kappale siihen, missä {0} on nyt ja miten {0} päätyi sinne, kuten kyseisen ensimmäisen tapaamisen merkintä kertoo; jos kappaleessa on vähän tilaa, tiivistä tämä yhteen lauseeseen.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Missä ja miten {0} luotiin: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>Hahmoa {0} ei koskaan tavattu: siirtokunta loi hahmon {0}, rakensi, tulosti tai kasvatti sen siellä. Kerro taustatarinat siksi, miksi {0} luotiin, ja muistoiksi, joiden kanssa {0} luotiin, ja päätä kappale siihen, miten {0} luotiin siirtokunnassa, ja ensimmäisiin päiviin siellä, kuten merkintä siitä kertoo; jos kappaleessa on vähän tilaa, tiivistä tämä yhteen lauseeseen.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>Hahmon {0} tausta, kaanon. Ikä: {1}. Sukupuoli: {2}. Luonteenpiirteet: {3}.\n{4}\n\nKerro tämä tausta uudelleen hahmon {0} taustatarinateksteinä pelin omien taustatarinakuvauksien tyyliin: tiiviisti, kolmannessa persoonassa, kukin kaksi tai kolme lausetta, pohjautuen vain siihen, mitä tausta kertoo kyseisestä ajanjaksosta.\n{5}\nKirjoita näiden ohjeiden kielellä ja pidä nimet täsmälleen siinä muodossa kuin ne on kirjoitettu.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- lapsuus: hahmon {0} vuodet lapsena, alkaen nimellä {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- lapsuus: hahmon {0} koko elämä ennen siirtokuntaa, alkaen nimellä {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: yksi sana jokaiselle alla olevan taustan numeroidulle lauseelle, yhteensä {0}, järjestyksessä: ottaisiko {1} asian puheeksi: open (kertoisi kenelle vain), close (vain jollekulle läheiselle), private (pitää asian omana tietonaan).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- aikuisuus: hahmon {0} aikuiselämä ennen siirtokuntaa, antaa nimen hahmolle {0}.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Olet RimWorld-pelinjohtaja. Keksit persoonallisuuksia. Ne eivät viittaa taustatarinaan.\n\nYksi pienellä kirjoitettu sana:\nTemperament: miltä heistä tuntuu ja miten he reagoivat.\nSpeech: miten he puhuvat.\nOutlook: miten he näkevät tulevat päivät.\n\nKaksi tai kolme pienellä kirjoitettua lausetta:\nWants: mitä he haluavat eniten, syvällisistä asioista arkipäiväisiin.\nFears: mitä he pelkäävät eniten, syvällisistä asioista vähäpätöisiin.\n\nYksi lyhyt pienellä kirjoitettu lause:\nHabit: heidän pieni erikoisuutensa vapaa-ajalla.\nSecret: syy johonkin heidän tekemäänsä asiaan, salattu kaikilta paitsi kumppanilta tai läheiseltä sukulaiselta.\n\nKukin lause pysyy alle 60 merkissä. Merkitse jokainen halu, pelko ja tapa avoimeksi kenelle tahansa, kerrotuksi vain läheiselle tai pidettynä yksityisenä.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Tarina siirtokuntalaisesta nimeltä {0}. Ikä: {1}. Sukupuoli: {2}. Luonteenpiirteet: {3}.\n\nHahmon {0} alkuperä:\n{4}\n\nHahmon {0} persoona: {5}\n\nTarina tähän asti, vanhin ensin, kukin merkintä numeroituna hakasulkeissa:\n{6}\n\nHetki, josta tullaan kertomaan hahmosta {0} vuosia:\n{7}\nSen ympärillä, kuten {0} sen eli:\n{8}\nMuut näissä tapahtumissa: {9}.\n\nKirjoita teksti: tarinan seuraava merkintä, yksi tai kaksi lausetta, jotka alkavat nimellä {0}, kertoen tämän hetken samalla tavalla kuin pelinjohtaja kertaalisi urotekoa pöydän ääressä. Pysy tapahtumissa sellaisina kuin ne on kirjoitettu, mukaan lukien se, kuka teki mitä ja kelle; persoona värittää sitä, miten {0} kohtasi tämän hetken.\n{10}\nKirjoita näiden ohjeiden kielellä ja pidä nimet täsmälleen siinä muodossa kuin ne on kirjoitettu.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Kirjoita sitten retire: null, sillä tarinassa on tilaa uudelle merkinnälle.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Saaga sisältää jo {0} merkintää, mikä on sen enimmäismäärä, joten yhden merkinnän on väistyttävä. Kirjoita sitten retire: sen merkinnän suluissa oleva numero, jolla on vähiten merkitystä hahmon {1} tarinalle, tai -1 pitääksesi saagan sellaisena kuin se on ja päästääksesi uuden hetken menemään.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Olet RimWorld-pelinjohtaja. Eläydyt rooleihin.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Aiheet: vuorovaikutukseen sisältyvien lueteltujen kohteiden tunnisteet (id:t). Vähemmän on enemmän.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Vuorovaikutus: {0} aloittaa sen; jokainen rivi on joko ääneen puhuttu (käytä lainausmerkkejä) tai ajatus, jonka henkilö pitää omana tietonaan, omin sanoin (käytä tähtimerkkejä), ja sama henkilö voi olla vuorossa kahdesti peräkkäin. Kirjoita henkilön omalla äänellä ja ajatuksilla, uskollisena sille, miltä hänestä tuntuu. Elä hetki loppuun, jotta tulos tuntuu luonnolliselta. Enintään {1} merkkiä yhteensä.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Vuorovaikutus: {0} aloittaa sen, minkä jälkeen kuka tahansa heistä voi puhua missä järjestyksessä tahansa; jokainen rivi on joko ääneen sanottu (käytä lainausmerkkejä) tai ajatus, jonka henkilö pitää omana tietonaan, omin sanoin ilmaistuna (käytä tähtimerkkejä). Kirjoita jokaisen henkilön omalla äänellä ja ajatuksilla, uskonnollisena sille mitä he tuntevat, ja anna kaikkien kokoontuneiden sanoa sanottavansa. Elä hetki loppuun. Enintään {1} merkkiä heidän välillään yhteensä.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Vuorovaikutus: mitä tämä yksi henkilö sanoo tai ajattelee yksikseen; kukin rivi on joko ääneen sanottu (käytä lainausmerkkejä) tai ajatus, jonka he pitävät omana tietonaan, omin sanoin (käytä tähtimerkkejä). Kirjoita kyseisen henkilön omalla äänellä ja ajatuksilla, uskonnollisena sille, miltä heistä tuntuu. Enintään {0} merkkiä yhteensä.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Vuorovaikutus: miten {0} reagoi paikan päällä juuri tapahtuneeseen sen osuessa kohdalle; kukin rivi on joko ääneen möläytetty (käytä lainausmerkkejä) tai omana tietona pidetty ajatus omilla sanoilla ilmaistuna (käytä tähtimerkkejä). Reaktio, ei raportti: ei uudelleenkertomista siitä, minkä kaikki näkivät. Uskollinen sille, miltä heistä tuntuu asia ja ne, joille se tapahtui. Enintään {1} merkkiä yhteensä.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Vuorovaikutus: {0} reagoi ensin, paikan päällä, siihen mitä juuri tapahtui, ja toinen vastaa: muutamia nopeita sanoja heidän välillään asian osuttua kohdalle; kukin rivi on joko ääneen sanottu (käytä lainausmerkkejä) tai ajatus, jonka kyseinen henkilö pitää omana tietonaan, omin sanoin (käytä tähtimerkkejä). Reaktio, ei raportti: ei uudelleenkertomusta siitä, minkä molemmat näkivät. Uskollinen sille, mitä kumpikin tuntee tapahtuneesta ja niistä, joille se tapahtui. Enintään {1} merkkiä heidän välillään yhteensä.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Muutokset: miten vuorovaikutus vaikutti kumpaankin heistä. Valitse reaktio kyseiselle parille tarjotuista sanoista ja mielipide kokonaislukuna kyseisen ajatuksen vaihteluväliltä; mitä kauempana nollasta, sitä voimakkaampi vaikutus.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Eskalaatio: miten asiat ovat heidän välillään sen jälkeen, valittuna yhdeksi kyseisen otsikon alla luetelluista sanoista.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Tietää: jokaiselle parille A→B, mitä A nyt tietää B:stä. learned: yksi asia B:n elämästä, menneisyydestä, suunnitelmista tai toiveista, jonka B kertoi tai näytti tässä keskustelussa ja joka pätee vielä kymmenen päivän kuluttua, lyhyenä enintään {0} merkkiä pitkänä lauseena, tai tyhjä lista. impression: miten A näkee B:n tämän keskustelun jälkeen, A:n omin sanoin, yhdellä enintään {1} merkkiä pitkällä rivillä.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Ydin: tiivistelmä kohtaamisesta lyhyenä fraasina, enintään {0} merkkiä.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} on {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Vähän aikaa sitten {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>Koskien hahmoa {0}, josta puhutaan ja joka ei ota osaa:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Henkilöstä {0} ({1}), joka ei osallistu keskusteluun, mutta josta puhutaan:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Missä ja milloin se tapahtuu: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>Viime aikoina heidän välillään: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Miten {0} voi juuri nyt: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Kuten {0} näkee henkilön {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Mitä tapahtuu: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} näki sen tapahtuvan.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} ei nähnyt sitä, vaan kuuli sen vain lähistöltä.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} ei nähnyt sitä; {0} on juuri tajunnut sen ja tuntee sen painon.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Kuuloetäisyydellä: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} saattaa ottaa puheeksi:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Aiemmat keskustelut:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Miten se päättyy: he alkavat tappelun, ja käsirahka puhkeaa viimeisellä rivillä.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Keskustelun päätös: {0} vastaa tunteisiin, joita {1} osoittaa, ja heistä tulee rakastavaiset. Anna vuorosanojen johtaa tähän tulemaan, jotta myöntävä vastaus on selkeästi nähtävissä sanoista.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Miten se päättyy: {0} torjuu hahmon {1}. Anna vuorosanojen johtaa siihen, jotta kieltäytyminen on selkeää sanoista.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Miten se päättyy: {0} pyytää henkilöä {1} naimisiin kanssaan, ja {1} vastaa kyllä.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Miten se päättyy: {0} pyytää henkilöä {1} naimisiin, ja {1} kieltäytyy.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Miten se päättyy: {0} lopettaa suhteen {1}:n kanssa tässä ja nyt, eikä viimeinen lause jätä siitä mitään epäilystä.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Miten se päättyy: {0} on vähällä päättää suhteen henkilön {1} kanssa, mutta he puhuvat asiat selviksi ja pysyvät yhdessä, toistaiseksi.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Kuinka se päättyy: {0} suostuu liittymään yhdyskuntaan.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Miten se päättyy: Hengenelimen {0} vastustuskyky liittymistä kohtaan on murtunut täysin, vaikka {0} ei ole vielä sanonut kyllä.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Kuinka se päättyy: {0} kieltäytyy edelleen liittymästä, hieman vähemmän päättäväisesti kuin aiemmin.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: se menee ohi, eikä siitä seuraa sen enempää</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: loukkaantunut osapuoli kieltäytyy puhumasta toiselle hetkeen</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Miten asiat voivat olla heidän välillään jälkeenpäin (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: päättyy käsirysyyn</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Tekstejä yhden RimWorld-siirtokuntalaisen tarinasta, kukin hakakasuissa olevan avaimensa jälkeen:\n{0}\n\nKirjoita kukin teksti uudelleen näiden ohjeiden kielellä saman avaimen alle. Säilytä kaikki sen kertomat asiat: jokainen fakta, yksityiskohta ja tapahtuma, samassa järjestyksessä, samassa persoonassa ja samalla äänellä, kuten tätä kieltä äidinkielenään puhuva tarinankertoja sen kertoisi, tämän kielen omalla välimerkityksellä. Pidä kukin teksti noin yhtä pitkänä kuin se on nyt, kirjoita yksisatainen teksti yhtenä sanana äläkä lisää mitään.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Jokainen kohdista {0} edustaa nimeä. Kopioi jokainen merkki täsmälleen siinä muodossa kuin se on kirjoitettu siihen kohtaan lausetta, johon nimi kuuluu, äläkä kirjoita mitään sen tilalle tai sen viereen.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] kadotti merkinnän {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>Kohteella [{0}] on merkki {1}, jota sen tekstissä ei ole</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] kirjoittaa nimen merkin {1} viereen; kirjoita pelkkä merkki</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Vastaa vain yhdellä JSON-oliolla, ei mitään sitä ennen tai sen jälkeen, noudattaen täsmällisesti tätä JSON-skeemaa:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Edellinen vastauksesi ei vastannut vaadittua muotoa: {0}\nVastaa vielä kerran täsmälleen pyydetyssä muodossa korjattuna.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} ja {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>päivä {0}, klo {1}</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>merkintä</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>taideteos kuvailtu</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>kirje</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>viesti</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>kuolema</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>kaapattu mukaansa</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{2} kantoi kohteen {0} ({1}) pois</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{2} ryhmästä {3} kaappasi henkilön {0} ({1})</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>tuupertui</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>mielentila</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>tapaus</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>tarina</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>sosiaalinen kanssakäyminen</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>ajatus</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>keskustelu</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>aiheena</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>tekijänä</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>uhrina</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>todistajana</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>kuuli sen</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>merkityksellisyys {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>merkityksellisyys {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>merkityksellisyys {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>ohikiitävä</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>tavanomainen</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>kestävä</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>pysyvä</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>kuvaili taideteosta ”{0}”</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) kuoli</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) kuoli syyhyn: {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) kuoli, tappajana {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) kuoli syyhyn {2}, surmaajana {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) tuupertui</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{2} kaatoi hahmon {0} ({1})</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) tuupertui hahmon {2} käsissä</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{3} tyrmäsi hahmon {0} ({1}). Syy: {2}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} siirtyi tilaan {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} sai mielentilan {1} henkilöä {2} kohtaan</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} sai mielentilan {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} sai mielentilan {1} henkilöä {2} vastaan ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{1}: {0}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} pistettä</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} – ryhmittymältä {1}, {2} pistettä</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>tappaja {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>uhri {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>siirtolainen {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>eläin {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>vanki {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>järjestäjä {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>myyjä {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>henkilö {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>parantaja {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>vainaja {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>lapsi {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>osallistuja {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} henkilön {2} kanssa</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>sosiaalinen tappelu alkoi</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>romanssipyyntö hyväksyttiin</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>romanssi torjuttiin</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>kosinta hyväksyttiin</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>kosinta hylättiin</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>kosinta hylättiin, ja he erosivat</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>vanki suostui liittymään</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>vanki kieltäytyi liittymästä</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>käännyttäminen onnistui</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>käännyttäminen epäonnistui</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>käännyttäminen epäonnistui ja jätti jälkeensä kaunaa</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>käännytys epäonnistui ja johti käsirysyyn</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} tunti: {1} ({2} mieliala)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} tunsi: {1} ({2} mielialaan) kohteesta {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} puhuivat ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} puhuivat ({1}) henkilöstä {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>kuuli sivusta henkilöiden {0} puheen ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>kuuli sivusta, kun {0} ({1}) puhuivat aiheesta {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>syvällinen keskustelu</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>pieni loukkaus</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>solvaus</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>ystävällisiä sanoja</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>chitchat</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} puhui ääneen ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>romanttinen lähestymisyritys</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>kosinta</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>puhetta eroamisesta</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>rekrytointipuhe</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>keskustelu nyrkkitappelun jälkeen</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>sanottua mielen järkkymisen aikana</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>he erosivat</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>he puhuivat asiat halki ja pysyivät yhdessä</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>vangin vastarinta murtui</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>Vanki kieltäytyi edelleen, mutta ei yhtä jyrkästi.</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; se päättyi mykkäkouluun</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; se päättyi nyrkkitappeluun</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: ”{1}”</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} ajatteli: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Nykyinen tila:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Tärkeimmät muistot, merkittävin ensin:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Viimeisimmät tapahtumat, uusin ensin:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>ei merkintöjä</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Muisto: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Tausta: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Persoona: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; haluaa: {3}; pelkää: {4}; tapa kun mahdollista: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Saaga: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Pelaajan muistiinpanot: {0}</RWAI_PromptStateNotes>
+</LanguageData>
