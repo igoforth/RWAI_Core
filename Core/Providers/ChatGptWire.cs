@@ -114,9 +114,14 @@ public static class ChatGptWire
     }
 
     // The stream's server-sent events as parsed JSON objects, in order.
-    public static async IAsyncEnumerable<JsonObject> EventsAsync(TextReader reader, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken token = default)
+    public static IAsyncEnumerable<JsonObject> EventsAsync(TextReader reader, CancellationToken token = default)
     {
         ArgumentNullException.ThrowIfNull(reader);
+        return ReadEventsAsync(reader, token);
+    }
+
+    private static async IAsyncEnumerable<JsonObject> ReadEventsAsync(TextReader reader, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken token)
+    {
         var data = new List<string>();
         while (await reader.ReadLineAsync(token).ConfigureAwait(false) is { } line)
         {
@@ -294,7 +299,7 @@ public sealed class OptionMemory(ChatGptOption option)
     private readonly Dictionary<string, HashSet<string>> refused = new(StringComparer.Ordinal);
     private readonly HashSet<string> none = new(StringComparer.Ordinal);
 
-    public ChatGptOption Option => option;
+    public ChatGptOption Option { get; } = option;
 
     // The value to ask the model with for the one wanted; null leaves the setting out.
     public string? Value(string model, string? wanted)
@@ -306,7 +311,7 @@ public sealed class OptionMemory(ChatGptOption option)
     private string? ValueLocked(string model, string? wanted)
     {
         if (wanted is null || none.Contains(model)) return null;
-        var ladder = option.Ladder;
+        var ladder = Option.Ladder;
         var refusedHere = refused.TryGetValue(model, out var set) ? set : [];
         var at = ladder.IndexOf(wanted);
         if (at < 0) return refusedHere.Contains(wanted) ? null : wanted;
@@ -334,7 +339,7 @@ public sealed class OptionMemory(ChatGptOption option)
         ArgumentNullException.ThrowIfNull(error);
         var text = error.Message;
         var listed = SupportedValues.Match(text);
-        var named = listed.Success ? Quoted.Matches(listed.Groups["rest"].Value).Select(m => m.Groups["value"].Value).Where(value => option.Ladder.Contains(value, StringComparer.Ordinal)).ToArray() : [];
+        var named = listed.Success ? Quoted.Matches(listed.Groups["rest"].Value).Select(m => m.Groups["value"].Value).Where(value => Option.Ladder.Contains(value, StringComparer.Ordinal)).ToArray() : [];
         lock (gate)
         {
             if (named.Length > 0 && !named.Contains(sent, StringComparer.Ordinal)) supported[model] = named;

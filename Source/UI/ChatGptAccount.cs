@@ -16,6 +16,7 @@ public sealed class ChatGptAccount(Func<IChatGptAccount?> provider, Func<bool>? 
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
     private readonly Lock gate = new();
     private readonly Action<string> open = openUrl ?? (link => GameThread.Perform(() => Application.OpenURL(link)));
+    private readonly Func<bool>? running = active;
     private string? loginId;
     // Each sign-in attempt gets a number; a poll loop stops once a newer attempt or a cancel moved it on.
     private int attempt;
@@ -114,7 +115,7 @@ public sealed class ChatGptAccount(Func<IChatGptAccount?> provider, Func<bool>? 
     }
 
     // The ChatGPT provider's live status (usage, limit, model) while it is the provider running, else null.
-    public ProviderStatusWire? Live => active?.Invoke() == true ? provider()?.Status.ToWire() : null;
+    public ProviderStatusWire? Live => running?.Invoke() == true ? provider()?.Status.ToWire() : null;
 
     // Ask for a sign-in whatever the runtime's state; Pump starts it once ChatGPT is the provider running.
     public void RequestSignIn() => Ask(Request.SignIn);

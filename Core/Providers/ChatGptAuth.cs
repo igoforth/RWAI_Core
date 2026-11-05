@@ -555,6 +555,7 @@ public sealed record AuthAttempt(
     // (registered, the issued client id kept from that callback), or a first registration.
     public static AuthAttempt New(string redirect, string host, ChatGptCredentials? previous, string registered = "")
     {
+        ArgumentNullException.ThrowIfNull(registered);
         var (verifier, challenge) = ChatGptAuth.PkcePair();
         var clientId = previous?.ClientId ?? (registered.Length > 0 ? registered : ChatGptAuth.RegistrationClientId);
         return new AuthAttempt(
