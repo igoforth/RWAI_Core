@@ -1,26 +1,26 @@
+using AICore.Providers;
 using UnityEngine;
 using Verse;
 
 namespace AICore;
 
-// What the settings UI knows about Claude Code on this machine and what it drives there. Every hello reports the
-// server's probe of it (whether a copy runs and at what version, whether it is the player's own or the one the
-// server installed, how it is signed in, whether the Steam sandbox hides the player's own) and the Claude Code
-// server's heartbeat reports the live status (ready, a usage limit, the last error); the last of those stays known
-// across provider switches and while the server is stopped. Setting up is one request that the Claude Code server
-// carries out once it is up: install the official release when no copy runs (provider_install, polled), then sign
-// in through Claude Code's own login, which the server runs hidden and whose page the mod opens in the browser
-// (provider_login, polled like ChatGPT's). Signing out is the managed copy's own claude auth logout; uninstalling
-// removes the managed copy and its sign-in (provider_uninstall), which any provider's server does, since the copy is
-// files on disk. Everything runs on the thread pool against the server; the strip and the card read the fields each
-// frame under the lock.
-public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<string>? openUrl = null)
+// What the settings UI knows about Claude Code on this machine and what it drives there. The provider's probe of
+// the machine (whether a copy runs and at what version, whether it is the player's own or the one RimWorldAI
+// installed, how it is signed in, whether the Steam sandbox hides the player's own) is read as the account record,
+// and while Claude Code answers the jobs its live status (ready, a usage limit, the last error) is observed; the
+// last of those stays known across provider switches. Setting up is one request: install the official release when
+// no copy runs (polled), then sign in through Claude Code's own login, which the provider runs hidden and whose page
+// the mod opens in the browser (polled like ChatGPT's). Signing out is the managed copy's own claude auth logout;
+// uninstalling removes the managed copy and its sign-in, whichever provider answers, since the copy is files on
+// disk. Everything runs on the thread pool against the provider; the strip and the card read the fields each frame
+// under the lock.
+public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? live = null, Action<string>? openUrl = null)
 {
-    public const string WireName = "claude_cli";
+    public const string WireName = ClaudeCodeManaged.ProviderName;
 
     // The sign-in method the CLI reports for a Claude subscription, the only one RimWorldAI uses; the others
-    // (api_key and the rest) bill elsewhere, so the server treats them as not signed in.
-    public const string SubscriptionMethod = "claude.ai";
+    // (api_key and the rest) bill elsewhere, so the provider treats them as not signed in.
+    public const string SubscriptionMethod = ClaudeAuthStatus.SubscriptionMethod;
 
     // The method the CLI reports when nothing is signed in.
     public const string NoMethod = "none";
@@ -28,13 +28,12 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     // Where a subscriber sees the plan's usage.
     public const string UsagePage = "https://claude.ai/settings/usage";
 
-    private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(10);
-    private static readonly TimeSpan PendingGrace = TimeSpan.FromSeconds(3);
-    private readonly Func<IProviderServer?> server = server;
+    private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(30);
+    private readonly IClaudeCodeAccount account = account;
+    private readonly Func<bool> live = live ?? (static () => true);
     private readonly Action<string> openUrl = openUrl ?? (url => _ = GameThread.Perform(() => Application.OpenURL(url)));
     private readonly Lock gate = new();
     private Request pending;
-    private DateTime pendingSince;
     // Each run gets a number; a run stops once a newer one or a cancel moved it on.
     private int attempt;
     private string? loginId;
@@ -51,15 +50,15 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     public enum State
     {
         NotInstalled,
-        // the launcher exists in the player's home but the server, inside the Steam snap, cannot run it
+        // the launcher exists in the player's home but the game, inside the Steam snap, cannot run it
         OutsideSandbox,
         NotSignedIn,
         SignedIn,
         Limited,
     }
 
-    // What the account is doing: waiting for the server to come up, installing, waiting for the browser,
-    // uninstalling, or stopped on a failure that Error describes.
+    // What the account is doing: about to begin, installing, waiting for the browser, uninstalling, or stopped on a
+    // failure that Error describes.
     public enum Phase
     {
         Idle,
@@ -95,7 +94,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
 
     public bool Sandboxed { get; private set; }
 
-    // The copy that answers is the one the server installed; only that one is signed out from here.
+    // The copy that answers is the one RimWorldAI installed; only that one is signed out from here.
     public bool Managed { get; private set; }
 
     public bool SignedIn { get; private set; }
@@ -133,7 +132,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     // What the last failure stopped (the sign-in also stands for the sign-out).
     public Operation FailedOperation { get; private set; }
 
-    // A request asked for before its server was up: Pump begins it once it is.
+    // A request asked for and not yet begun: Pump begins it on the next frame.
     public bool Pending => pending != Request.None;
 
     public bool Busy => Activity is Phase.Starting or Phase.Installing or Phase.SigningIn or Phase.Uninstalling;
@@ -159,13 +158,13 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         _ => SetupStep.None,
     };
 
-    // The Claude Code server's live status, or null while the server up is not that one.
-    public ProviderStatusWire? Live => server() is { IsConnected: true, Provider: { Name: WireName } status } ? status : null;
+    // The provider's live status while Claude Code answers the jobs, or null while another provider does.
+    public ProviderStatusWire? Live => live() ? account.Status.ToWire() : null;
 
-    // What went wrong with the last request to the server, for the Details notice.
+    // What went wrong with the last request to the provider, for the Details notice.
     public string Error { get; private set; } = "";
 
-    // Install when no copy runs, then sign in when not signed in; begins once the Claude Code server is up.
+    // Install when no copy runs, then sign in when not signed in.
     public void RequestSetup() => Ask(Request.Setup);
 
     // Fetch the newest stable release over the managed copy.
@@ -174,7 +173,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
     // Sign the managed copy out through its own claude auth logout.
     public void RequestSignOut() => Ask(Request.SignOut);
 
-    // Remove the managed copy and its sign-in; begins once any server is up, whatever provider it runs.
+    // Remove the managed copy and its sign-in, whatever provider answers.
     public void RequestUninstall() => Ask(Request.Uninstall);
 
     private void Ask(Request request)
@@ -183,15 +182,15 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         {
             if (Busy && Activity != Phase.Starting) return;
             pending = request;
-            pendingSince = DateTime.UtcNow;
             Activity = Phase.Starting;
             Error = "";
         }
     }
 
-    // Called each frame by whoever draws the account: a pending request begins when its server is up (the Claude
-    // Code server, or any for an uninstall), and is dropped when the runtime has come to rest without one (after a
-    // short grace for the start to be queued).
+    // Reads the provider's record of the machine in the background, so the row says what is there.
+    public void Refresh() => _ = Task.Run(ReadRecordAsync, CancellationToken.None);
+
+    // Called each frame by whoever draws the account: a pending request begins.
     public void Pump(RuntimeState state)
     {
         Request begin;
@@ -199,16 +198,6 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         lock (gate)
         {
             if (pending == Request.None) return;
-            var up = pending == Request.Uninstall ? server() is { IsConnected: true } : Live is not null;
-            if (!up)
-            {
-                if (state is RuntimeState.Disabled or RuntimeState.Faulted && DateTime.UtcNow - pendingSince > PendingGrace)
-                {
-                    Fail(pending == Request.Uninstall ? Operation.Uninstall : Operation.SignIn, "RWAI_ProviderServerNotRunning".Translate());
-                    pending = Request.None;
-                }
-                return;
-            }
             begin = pending;
             pending = Request.None;
             mine = ++attempt;
@@ -216,8 +205,8 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         _ = Task.Run(() => RunAsync(begin, mine), CancellationToken.None);
     }
 
-    // Stop waiting: a pending request is dropped and a sign-in in the browser is cancelled on the server. An install
-    // that is downloading finishes on the server; the account stops following it.
+    // Stop waiting: a pending request is dropped and a sign-in in the browser is cancelled. An install that is
+    // downloading finishes on its own; the account stops following it.
     public void Cancel()
     {
         string? id;
@@ -232,7 +221,11 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             Error = "";
         }
         if (id is not null)
-            _ = Task.Run(async () => await Attempt(s => s.ProviderLoginCancelAsync(id, Token())).ConfigureAwait(false), CancellationToken.None);
+            _ = Task.Run(async () => await Attempt(async a =>
+            {
+                await a.LoginCancelAsync(id, Token()).ConfigureAwait(false);
+                return id;
+            }).ConfigureAwait(false), CancellationToken.None);
     }
 
     // The notice behind Show details: the limit's words when a limit stops requests, the failed step's otherwise.
@@ -273,7 +266,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         if (request == Request.Update || NextStep(Current) == SetupStep.Install)
         {
             if (!await InstallAsync(mine, request == Request.Update).ConfigureAwait(false)) return;
-            // the server probes again after an install; the record says whether the new copy is signed in
+            // the provider probes again after an install; the record says whether the new copy is signed in
             await ReadRecordAsync().ConfigureAwait(false);
         }
         if (request == Request.Setup && NextStep(Current) == SetupStep.SignIn)
@@ -296,7 +289,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             Activity = Phase.Installing;
             InstallPercent = 0;
         }
-        var status = await Attempt(s => s.ProviderInstallAsync(update, Token())).ConfigureAwait(false);
+        var status = await Attempt(a => a.InstallAsync(update, Token())).ConfigureAwait(false);
         while (true)
         {
             lock (gate)
@@ -323,12 +316,12 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
                 }
             }
             await Task.Delay(PollInterval / 2, CancellationToken.None).ConfigureAwait(false);
-            status = await Attempt(s => s.ProviderInstallStatusAsync(Token())).ConfigureAwait(false);
+            status = await Attempt(a => a.InstallStatusAsync(Token())).ConfigureAwait(false);
         }
     }
 
-    // Claude Code's own login, run hidden by the server: open the page it hands over and poll until the browser came
-    // back to the CLI, the CLI gave up, or the player cancelled.
+    // Claude Code's own login, run hidden by the provider: open the page it hands over and poll until the browser
+    // came back to the CLI, the CLI gave up, or the player cancelled.
     private async Task SignInAsync(int mine)
     {
         lock (gate)
@@ -336,7 +329,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             if (mine != attempt) return;
             Activity = Phase.SigningIn;
         }
-        var started = await Attempt(s => s.ProviderLoginAsync(Token())).ConfigureAwait(false);
+        var started = await Attempt(a => a.LoginAsync(Token())).ConfigureAwait(false);
         lock (gate)
         {
             if (mine != attempt) return;
@@ -356,7 +349,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             {
                 if (mine != attempt) return;
             }
-            var polled = await Attempt(s => s.ProviderLoginStatusAsync(started.LoginId, Token())).ConfigureAwait(false);
+            var polled = await Attempt(a => a.LoginStatusAsync(started.LoginId, Token())).ConfigureAwait(false);
             lock (gate)
             {
                 if (mine != attempt) return;
@@ -399,7 +392,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             if (mine != attempt) return;
             Activity = Phase.SigningIn;
         }
-        var done = await Attempt(s => s.ProviderLogoutAsync(Token())).ConfigureAwait(false);
+        var done = await Attempt(a => a.LogoutAsync(Token())).ConfigureAwait(false);
         lock (gate)
         {
             if (mine != attempt) return;
@@ -416,7 +409,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         }
     }
 
-    // The server stops whatever of the copy runs, signs it out and removes its files; the record it answers with
+    // The provider stops whatever of the copy runs, signs it out and removes its files; the record it answers with
     // says what is left (none, or the player's own install), which the row then shows.
     private async Task UninstallAsync(int mine)
     {
@@ -425,7 +418,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
             if (mine != attempt) return;
             Activity = Phase.Uninstalling;
         }
-        var done = await Attempt(s => s.ProviderUninstallAsync(Token())).ConfigureAwait(false);
+        var done = await Attempt(a => a.UninstallAsync(Token())).ConfigureAwait(false);
         if (done is not null) Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { [WireName] = done.Account });
         lock (gate)
         {
@@ -441,7 +434,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
 
     private async Task ReadRecordAsync()
     {
-        var record = await Attempt(s => s.ProviderAccountAsync(WireName, Token())).ConfigureAwait(false);
+        var record = await Attempt(a => a.AccountAsync(Token())).ConfigureAwait(false);
         if (record is not null) Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { [WireName] = record });
     }
 
@@ -456,20 +449,14 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
 
     private static CancellationToken Token() => new CancellationTokenSource(RequestTimeout).Token;
 
-    // One request on the live server; a missing server or a failed request becomes Error and null.
-    private async Task<T?> Attempt<T>(Func<IProviderServer, Task<T>> request) where T : class
+    // One request on the provider; a failed request becomes Error and null.
+    private async Task<T?> Attempt<T>(Func<IClaudeCodeAccount, Task<T>> request) where T : class
     {
-        var live = server();
-        if (live is null || !live.IsConnected)
-        {
-            lock (gate) Error = "RWAI_ProviderServerNotRunning".Translate();
-            return null;
-        }
         try
         {
-            return await request(live).ConfigureAwait(false);
+            return await request(account).ConfigureAwait(false);
         }
-        catch (Exception ex) when (ex is JsonRpcException or IOException or InvalidOperationException or OperationCanceledException)
+        catch (Exception ex) when (ex is ProviderException or IOException or InvalidOperationException or OperationCanceledException)
         {
             LogTool.Warning($"Claude Code account request failed: {ex.Message}");
             lock (gate) Error = ex.Message;
@@ -477,7 +464,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         }
     }
 
-    // The server's probe of the machine, as every hello reports it whatever provider the server runs.
+    // The provider's probe of the machine, as its account record reports it whatever provider answers.
     public void Observe(IReadOnlyDictionary<string, ProviderAccountWire> accounts)
     {
         ArgumentNullException.ThrowIfNull(accounts);
@@ -497,7 +484,7 @@ public sealed class ClaudeCodeAccount(Func<IProviderServer?> server, Action<stri
         }
     }
 
-    // The live status, as the Claude Code server's hello and heartbeat report it; another provider's says nothing
+    // The live status, as the Claude Code provider reports it while it answers; another provider's says nothing
     // here. Ready means installed and signed in; a sign-in asked for means installed; neither means not found.
     public void Observe(ProviderStatusWire status)
     {

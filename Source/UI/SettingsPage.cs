@@ -12,7 +12,7 @@ public sealed class SettingsPage(AICoreSettings settings, RuntimeSupervisor runt
     private readonly StatusBar bar = new(settings, runtime, commands);
     private readonly AccountsRow accounts = new(settings, runtime, commands,
         AICoreMod.ChatGptAccount ?? new ChatGptAccount(() => AICoreMod.Server?.Transport),
-        AICoreMod.ClaudeCodeAccount ?? new ClaudeCodeAccount(() => AICoreMod.Server?.Transport),
+        AICoreMod.ClaudeCodeAccount ?? new ClaudeCodeAccount(AICoreMod.ClaudeCode!),
         AICoreMod.CustomServerSetup ?? new CustomServerSetup(() => AICoreMod.CustomServer));
     private CardShelf? shelf;
     private bool openRuntimeCard;

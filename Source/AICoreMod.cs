@@ -25,6 +25,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static ServerProcess? Server { get; private set; }
     // A server the player runs, answered in process.
     public static CustomServerProvider? CustomServer { get; private set; }
+    // Claude Code on the player's machine, answered in process; also the account the settings UI drives.
+    public static ClaudeCodeProvider? ClaudeCode { get; private set; }
     // Who answers while the runtime is enabled, by the chosen provider, and the transport that runs their jobs.
     public static ModelHosts? Hosts { get; private set; }
     public static JobRunner? Runner { get; private set; }
@@ -77,6 +79,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var local = new LlamafileProvider(llamafile, http);
         var custom = new CustomServerProvider(layout.Providers, http);
         CustomServer = custom;
+        var claudeCode = new ClaudeCodeProvider(layout, new ProcessRunner(), http);
+        ClaudeCode = claudeCode;
         var modVersion = content.ModMetaData.ModVersion;
         var server = new ServerProcess(
             layout, Client,
@@ -87,9 +91,11 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var runner = new JobRunner(new Dictionary<Type, IJobBuilder>(), () => Ledger?.Session?.Query, fallback: () => server.Transport);
         Runner = runner;
         RuntimeSupervisor? supervisor = null;
+        ClaudeCodeAccount? claudeAccount = null;
         var slots = new Dictionary<ModelProvider, ProviderSlot>
         {
             [ModelProvider.Local] = new(local, llamafile),
+            [ModelProvider.ClaudeCode] = new(claudeCode, new ProviderHost(claudeCode, claudeCode.StartAsync, status => ClaudeStatus(status, claudeAccount, supervisor))),
             // while Starting the chip says the address is wanted rather than "busy"
             [ModelProvider.CustomServer] = new(custom, new ProviderHost(custom, custom.StartAsync, status => supervisor?.SignInNeeded(status.NeedsLogin))),
         };
@@ -98,32 +104,18 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var runtime = new RuntimeSupervisor(install, hosts, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
         supervisor = runtime;
         var chatGpt = new ChatGptAccount(() => server.Transport);
-        var claude = new ClaudeCodeAccount(() => server.Transport);
+        var claude = new ClaudeCodeAccount(claudeCode, () => ReferenceEquals(Hosts?.Active, claudeCode));
+        claudeAccount = claude;
         var customServer = new CustomServerSetup(() => custom, () => settings.Provider == ModelProvider.CustomServer && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted));
-        static string ClaudeNotInstalled() => "RWAI_ClaudeNotInstalled".Translate();
-        static string ClaudeNotReachable() => "RWAI_ClaudeNotReachable".Translate();
-        static string ClaudeInstalling() => "RWAI_ClaudeInstallingShort".Translate();
-        // one delegate each, since the supervisor republishes only when the waiting text changes
-        Func<string> claudeNotInstalled = ClaudeNotInstalled;
-        Func<string> claudeNotReachable = ClaudeNotReachable;
-        Func<string> claudeInstalling = ClaudeInstalling;
         server.ProviderChanged = status =>
         {
             chatGpt.Observe(status);
-            claude.Observe(status);
-            // what the chip says while Starting: Claude Code being installed, the sign-in the provider waits for, or
-            // the Claude Code the server could not find (the accounts strip has the details); anything else is "busy"
-            var isClaude = string.Equals(status.Name, AICore.ClaudeCodeAccount.WireName, StringComparison.Ordinal);
-            if (isClaude && claude.Activity == AICore.ClaudeCodeAccount.Phase.Installing) runtime.WaitingFor(claudeInstalling);
-            else if (status.NeedsLogin) runtime.SignInNeeded(true);
-            else if (isClaude && !status.Ready) runtime.WaitingFor(claude.Sandboxed ? claudeNotReachable : claudeNotInstalled);
+            if (status.NeedsLogin) runtime.SignInNeeded(true);
             else runtime.WaitingFor(null);
         };
-        server.AccountsReported = accounts =>
-        {
-            chatGpt.Observe(accounts);
-            claude.Observe(accounts);
-        };
+        server.AccountsReported = chatGpt.Observe;
+        // the row says what the machine has from the start, whichever provider answers
+        claude.Refresh();
         Runtime = runtime;
         ChatGptAccount = chatGpt;
         ClaudeCodeAccount = claude;
@@ -174,6 +166,24 @@ public class AICoreMod : Mod, ISettingsCardProvider
             ledger.Close(TimeSpan.FromSeconds(3));
             return true;
         };
+    }
+
+    private static readonly Func<string> ClaudeNotInstalled = static () => "RWAI_ClaudeNotInstalled".Translate();
+    private static readonly Func<string> ClaudeNotReachable = static () => "RWAI_ClaudeNotReachable".Translate();
+    private static readonly Func<string> ClaudeInstalling = static () => "RWAI_ClaudeInstallingShort".Translate();
+
+    // The Claude Code provider's status while it answers: the account follows it, and the chip says while Starting
+    // whether Claude Code is being installed, waits for a sign-in, or could not be found (the accounts strip has the
+    // details); anything else is "busy". One delegate each, since the supervisor republishes only when the text changes.
+    private static void ClaudeStatus(ProviderStatus status, ClaudeCodeAccount? account, RuntimeSupervisor? runtime)
+    {
+        if (account is null || runtime is null) return;
+        var wire = status.ToWire();
+        account.Observe(wire);
+        if (account.Activity == AICore.ClaudeCodeAccount.Phase.Installing) runtime.WaitingFor(ClaudeInstalling);
+        else if (status.NeedsLogin) runtime.SignInNeeded(true);
+        else if (!status.Ready) runtime.WaitingFor(account.Sandboxed ? ClaudeNotReachable : ClaudeNotInstalled);
+        else runtime.WaitingFor(null);
     }
 
     // Whether jobs that send what a notice version names may go out: always on this computer, else once the player has
