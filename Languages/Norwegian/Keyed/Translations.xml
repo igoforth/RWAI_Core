@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>omtrent {0} å laste ned</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Anbefalt for deg</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Beste kvalitet uten et sterkt skjermkort</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Se etter oppdateringer automatisk:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Inkluder testversjoner:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Testversjoner av AI-tjeneren gis ut før en versjon er klar for alle, og kan ha problemer. La denne være avslått med mindre du vil hjelpe til med å teste. Hvis du slår den av senere, beholder du versjonen du har til en vanlig versjon er nyere.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(testversjon)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Inkluder AI-minne i lagringsfiler:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Registrer kolonihendelser:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Vis RimWorldAI-bakgrunnshistorier:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>ChatGPT-abonnementet ditt inkluderer ikke bruk i andre apper; Go, Plus eller Pro kreves. «Se abonnementer» åpner ChatGPT sin abonnementsside; logg inn igjen når abonnementet tillater det.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Se planer</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Sjekken ble ikke fullført</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>Tjeneren kunne ikke nås eller godtok ikke sjekken. Kontroller at den kjører på den oppgitte adressen, og at nøkkelen er riktig hvis den krever en.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Serveren din kunne ikke nås eller godtok ikke sjekken. Sørg for at den kjører på den oppgitte adressen, og at nøkkelen, hvis den trenger en, er riktig.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Sjekk mislyktes</RWAI_CustomCheckFailed>
     <RWAI_Details>Detaljer</RWAI_Details>
     <RWAI_ShowDetails>Vis detaljer</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Ikke logget inn</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Logg inn</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Starter AI-serveren...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Starter...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Fullfører innlogging...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(i bruk)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ikke satt opp</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code rapporterer at bruksgrensen for planen din er nådd. Forespørsler gjenopptas når tidsvinduet tilbakestilles.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Bruker Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI Server på nett</RWAI_Online>
-    <RWAI_Busy>AI-server opptatt</RWAI_Busy>
+    <RWAI_Online>KI klar</RWAI_Online>
+    <RWAI_Busy>AI opptatt</RWAI_Busy>
     <RWAI_DownloadOf>av {0}</RWAI_DownloadOf>
-    <RWAI_Error>AI-serverfeil</RWAI_Error>
-    <RWAI_Offline>AI-server frakoblet</RWAI_Offline>
+    <RWAI_Error>AI-feil</RWAI_Error>
+    <RWAI_Offline>AI av</RWAI_Offline>
     <RWAI_Paused>Pauset</RWAI_Paused>
     <RWAI_Install>Installer</RWAI_Install>
     <RWAI_Start>Start</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Pause</RWAI_Pause>
     <RWAI_PauseTip>Slutter å sende forespørsler til {0}; ingenting sendes før du trykker på Start.</RWAI_PauseTip>
     <RWAI_Restart>Start på nytt</RWAI_Restart>
-    <RWAI_Update>Søk etter oppdateringer</RWAI_Update>
     <RWAI_ResetButton>Tilbakestill</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Åpne loggmappe</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Flere handlinger</RWAI_MoreActions>
     <RWAI_Back>Tilbake</RWAI_Back>
     <RWAI_RuntimeCard>Kjøretid</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Tjener {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automatiske oppdateringer på</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automatiske oppdateringer av</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Ikke installert</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Tjener {0}, {1} av filer på {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} med filer i {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ingen kjøretidsfiler ennå. De installeres i {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Flere RimWorldAI-moder vises her når de er installert.</RWAI_MoreModsHint>
     <RWAI_Provider>Svarene kommer fra:</RWAI_Provider>
@@ -156,8 +149,7 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_ProviderTermsChatGpt>Innlogging bruker OpenAIs egen side i nettleseren din. Bruken din dekkes av OpenAIs vilkår for Logg inn med ChatGPT og ChatGPT-vilkårene; bruken vises under Innstillinger &gt; Bruk på chatgpt.com, hvor du også kan angi en grense for denne appen eller koble den fra. RimWorldAI lagrer innloggingstokenet kun i RWAI-mappen på denne datamaskinen.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI kjører Claude Code, Anthropics program, nøyaktig slik Anthropic publiserer det: kopien du installerte selv, eller når spillet ikke kan kjøre en, en kopi det laster ned fra Anthropic for deg (omtrent 250 MB) og sjekker mot kontrollsummen Anthropic publiserer. Du logger inn på Anthropics egen side i nettleseren din; RimWorldAI leser eller lagrer aldri Claude-innloggingsopplysningene dine og sender ingenting til Anthropic selv. Bruken din dekkes av Anthropics vilkår for ditt abonnement (forbrukervilkårene på Pro og Max, de kommersielle vilkårene på Team og Enterprise) og deres brukspolicy. Anthropics vilkår lar deg velge bort trening på samtalene dine i Claude-innstillingene dine. Hver forespørsel gjelder som én tur mot abonnementets grenser eller, på Max- og Team-abonnementer, de månedlige API-kredittene som følger med; Anthropic oppgir at de kan endre dette med varsel. /usage i Claude Code viser grensene dine. RimWorldAI bruker kun et Claude-abonnement: hvis Claude Code er logget inn med en API-nøkkel, ber det deg om å logge inn med abonnementet ditt og sender ingenting før du gjør det.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Fortsett med ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Start AI-serveren, og logg inn her.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>AI-serveren kjører ikke.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI kjører ikke. Trykk Start, og prøv deretter igjen.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Venter på nettleseren...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Logg inn for å bruke ChatGPT-abonnementet ditt.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Logget inn som {0}, men ChatGPT tillot ikke denne modden å bruke abonnementet ditt. Logg inn på nytt og tillat det.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_ProviderSignOut>Logg ut</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Bruksgrense nådd</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT tar ikke imot forespørsler akkurat nå: {0}. Minner venter, og kunstbeskrivelser forblir som de er, inntil den gjør det.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Dette vil forsøke å fikse problemer ved å slette og laste ned AI-filene på nytt.</RWAI_Reset>
-    <RWAI_ResetTitle>Tilbakestille AI-kjøremiljøet?</RWAI_ResetTitle>
+    <RWAI_Reset>Dette sletter modellfilene og laster dem ned på nytt. Koloniens historikk og innloggingene dine blir bevart.</RWAI_Reset>
+    <RWAI_ResetTitle>Tilbakestill AI-filene?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Tilbakestill</RWAI_ResetConfirm>
     <RWAI_Continue>Fortsett</RWAI_Continue>
     <RWAI_Cancel>Avbryt</RWAI_Cancel>
     <RWAI_Close>Lukk</RWAI_Close>
     <RWAI_Info>Mer informasjon</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Når den er aktivert, sjekker RimWorldAI etter den nyeste versjonen på GitHub ved oppstart og laster ned en nyere AI-kjøretid hvis det finnes en. Tjeneren stopper under sjekken og kommer tilbake etterpå. Deaktiver dette for å holde spillet helt frakoblet; du kan fortsatt sjekke manuelt med Oppdater-knappen.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI lagrer det den genererer og husker i en protokoll ved siden av spillets konfigurasjonsmappe, ikke i lagringsfilen. Når dette er på, inneholder hver lagringsfil også en kompakt kopi av nåværende tilstand og de nyeste hendelsene (maksimalt rundt 2 MB), slik at kolonien kan fortsette på en annen datamaskin eller fra en skylagring. Slå det av for å holde lagringsfilene mindre; protokollen på denne datamaskinen påvirkes ikke.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI noterer hva som skjer i kolonien etter hvert som det skjer: brev og meldinger, dødsfall og slåtte pawner, sammenbrudd, raider og andre hendelser, historiene kunst lages av, merkverdige samtaler og sterke minner. Hvert notat går til hovedboken med pawner det gjelder, og det er dette minnene til hver pawn bygges av mens de sover. Opptak er billig og gjør aldri spillet tregere. Slå det av for å stoppe å legge til notater; det som allerede er tatt opp blir værende.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_ProfileSagaEntryRemove>Hva skjedde (la den stå tom for å fjerne denne oppføringen):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Notater om {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilen kan ikke lagres akkurat nå; koloniens arkiver er ikke åpne.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>AI-størrelsen velger hvilken språkmodell tjeneren kjører. Mini krever ca. 2 GB videominne, Small ca. 4 GB, Medium ca. 8 GB og Large ca. 20 GB; større modeller skriver bedre tekst og tar lengre tid å laste ned. Kun størrelsene skjermkortet ditt har plass til tilbys. Tilpasset kjører enhver .gguf-modellfil du plasserer i models-mappen i kjøremiljøkatalogen.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>AI-størrelsen velger hvilken språkmodell som kjører på datamaskinen din. Mini krever omtrent 2 GB skjermminne, Small omtrent 4 GB, Medium omtrent 8 GB og Large omtrent 20 GB; større modeller skriver bedre tekst og tar lengre tid å laste ned. Bare størrelsene skjermkortet ditt har plass til, tilbys. Custom kjører hvilken som helst .gguf-modellfil du plasserer i models-mappen i kjøretidskatalogen.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} gemytt</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} talemåte</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} framtidsutsikter</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Minner sorteres mens kolonistene sover, historier skrives når personer blir rel
     <RWAI_PatchesFailed>Noen deler kunne ikke starte, mest sannsynlig fordi en annen mod endrer den samme spillkoden: {0}. Spillets logg nevner hver av dem.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>en del av RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>velkomstvinduet og merket i hovedmenyen</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>servermerket på spillskjermen</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>KI-merket på spilleskjermen</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>lagringsnavn i koloniens historie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>bakgrunnsarbeid (minner, profiler og oversettelser)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonistenes minner om det som skjer</RWAI_FeatureMemories>

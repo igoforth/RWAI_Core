@@ -10,10 +10,6 @@
     <RWAI_WelcomeRecommended>Recommended for you</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Best quality without a strong GPU</RWAI_WelcomeNoGpu>
 
-    <RWAI_AutoUpdate>Check for Updates Automatically:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Include test versions:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Test versions of the AI server come out before a release is ready for everyone and may have problems. Leave this off unless you want to help test. Turning it off later keeps the version you have until a regular release is newer.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(test version)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Include AI memory in saves:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Record colony events:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Show RimWorldAI backstories:</RWAI_ShowBackstories>
@@ -34,13 +30,13 @@
     <RWAI_PlanNeededReason>Your ChatGPT plan doesn't include using it in other apps; Go, Plus or Pro is needed. "See plans" opens ChatGPT's plan page; sign in again once the plan allows it.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>See plans</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Check did not finish</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>The server could not be reached or did not accept the check. Make sure it is running at the address entered and that the key, if it needs one, is right.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Your server could not be reached or did not accept the check. Make sure it is running at the address entered and that the key, if it needs one, is right.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Check failed</RWAI_CustomCheckFailed>
     <RWAI_Details>Details</RWAI_Details>
     <RWAI_ShowDetails>Show details</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Not signed in</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Sign in</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Starting the AI server...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Starting...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Finishing sign-in...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(in use)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Not set up</RWAI_AccountNotSetUp>
@@ -84,11 +80,11 @@
     <RWAI_ClaudeLimitReason>Claude Code reports that your plan's usage limit is reached. Requests resume when the window resets.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Using Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI Server Online</RWAI_Online>
-    <RWAI_Busy>AI Server Busy</RWAI_Busy>
+    <RWAI_Online>AI ready</RWAI_Online>
+    <RWAI_Busy>AI busy</RWAI_Busy>
     <RWAI_DownloadOf>of {0}</RWAI_DownloadOf>
-    <RWAI_Error>AI Server Error</RWAI_Error>
-    <RWAI_Offline>AI Server Offline</RWAI_Offline>
+    <RWAI_Error>AI error</RWAI_Error>
+    <RWAI_Offline>AI off</RWAI_Offline>
     <RWAI_Paused>Paused</RWAI_Paused>
 
     <RWAI_Install>Install</RWAI_Install>
@@ -97,18 +93,17 @@
     <RWAI_Pause>Pause</RWAI_Pause>
     <RWAI_PauseTip>Stops sending requests to {0}; nothing is sent until you press Start.</RWAI_PauseTip>
     <RWAI_Restart>Restart</RWAI_Restart>
-    <RWAI_Update>Check for updates</RWAI_Update>
     <RWAI_ResetButton>Reset</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Open log folder</RWAI_OpenLogFolder>
     <RWAI_MoreActions>More actions</RWAI_MoreActions>
     <RWAI_Back>Back</RWAI_Back>
 
     <RWAI_RuntimeCard>Runtime</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automatic updates on</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automatic updates off</RWAI_AutoUpdateOff>
+    <!-- The Runtime card's status line for the local model: {0} is the installed llamafile release (a tag like 0.9.3), {1} the chosen size (Mini, Small, Medium, Large or Custom). -->
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Not installed</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Server {0}, {1} of files at {2}</RWAI_RuntimeFiles>
+    <!-- The Runtime card's files line: {0} is the installed llamafile release, {1} the size of the files (like "2.7 GB"), {2} the folder they are in. -->
+    <RWAI_RuntimeFiles>llamafile {0}, {1} of files at {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>No runtime files yet. They are installed to {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>More RimWorldAI mods appear here when installed.</RWAI_MoreModsHint>
 
@@ -170,8 +165,7 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProviderTermsChatGpt>Signing in uses OpenAI's own page in your browser. Your use is covered by OpenAI's Sign in with ChatGPT Terms and the ChatGPT terms; usage shows under Settings &gt; Usage on chatgpt.com, where you can also set a cap for this app or disconnect it. RimWorldAI keeps the sign-in token only in the RWAI folder on this computer.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI runs Claude Code, Anthropic's program, exactly as Anthropic publishes it: the copy you installed yourself or, when the game cannot run one, a copy it downloads from Anthropic for you (about 250 MB) and checks against the checksum Anthropic publishes. You sign in on Anthropic's own page in your browser; RimWorldAI never reads or stores your Claude credentials and sends nothing to Anthropic itself. Your use is covered by Anthropic's terms for your plan (the Consumer Terms on Pro and Max, the Commercial Terms on Team and Enterprise) and its Usage Policy. Anthropic's terms let you opt out of training on your conversations in your Claude settings. Each request is one turn against your plan's limits or, on Max and Team plans, the monthly API credits they include; Anthropic says it may change this with notice. /usage in Claude Code shows your limits. RimWorldAI uses only a Claude plan: if Claude Code is signed in with an API key, it asks you to sign in with your plan and sends nothing until you do.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continue with ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Start the AI server, then sign in here.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>The AI server is not running.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI is not running. Press Start, then try again.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Waiting for the browser...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Sign in to use your ChatGPT plan.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Signed in as {0}, but ChatGPT did not allow this mod to use your plan. Sign in again and allow it.</RWAI_ProviderPlanNotGranted>
@@ -194,14 +188,13 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProviderLimitDetail>ChatGPT is not taking requests right now: {0}. Memories wait, and art descriptions stay as they are, until it does.</RWAI_ProviderLimitDetail>
 
 
-    <RWAI_Reset>This will attempt to fix issues by deleting and redownloading the AI files.</RWAI_Reset>
-    <RWAI_ResetTitle>Reset the AI runtime?</RWAI_ResetTitle>
+    <RWAI_Reset>This deletes the model files and downloads them again. Your colonies' records and your sign-ins are kept.</RWAI_Reset>
+    <RWAI_ResetTitle>Reset the AI files?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Reset</RWAI_ResetConfirm>
     <RWAI_Continue>Continue</RWAI_Continue>
     <RWAI_Cancel>Cancel</RWAI_Cancel>
     <RWAI_Close>Close</RWAI_Close>
     <RWAI_Info>More information</RWAI_Info>
-    <RWAI_AutoUpdateInfo>When enabled, RimWorldAI checks the latest release on GitHub at startup and downloads a newer AI runtime when there is one. The server stops during the check and comes back afterwards. Disable this to keep the game fully offline; you can still check manually with the Update button.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI keeps what it generates and remembers in a ledger next to the game's config folder, not in the save. With this on, each save also carries a compact copy of the current state and the most recent events (about 2 MB at most), so the colony can continue on another computer or from a cloud save. Turn it off to keep saves smaller; the ledger on this computer is unaffected.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI notes what happens in the colony as it happens: letters and messages, deaths and downed pawns, mental breaks, raids and other incidents, the tales art is carved from, notable conversations and strong memories. Each note goes to the ledger with the pawns it involved, and it is what each pawn's memories are built from while they sleep. Recording is cheap and never slows the game. Turn it off to stop adding notes; what is already recorded stays.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profile</RWAI_ProfileTab>
@@ -247,7 +240,7 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_ProfileEditNotes>Notes on {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>The profile cannot be saved right now; the colony's records are not open.</RWAI_ProfileUnavailable>
 
-    <RWAI_ModelSizeInfo>The AI size picks which language model the server runs. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>The AI size picks which language model runs on your computer. Mini needs about 2 GB of video memory, Small about 4 GB, Medium about 8 GB and Large about 20 GB; larger models write better text and take longer to download. Only the sizes your graphics card can hold are offered. Custom runs any .gguf model file you place in the models folder of the runtime directory.</RWAI_ModelSizeInfo>
 
     <!-- In a short character description for a language model: {0} is a one-word temperament (calm, fierce). Example: calm temperament. -->
     <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
@@ -500,10 +493,10 @@ Memories are sorted while colonists sleep, stories are written as people come to
     <RWAI_PatchesFailed>Some parts could not start, most likely because another mod changes the same game code: {0}. The game's log names each one.</RWAI_PatchesFailed>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: a part the mod does not name more precisely. -->
     <RWAI_FeatureCore>a part of RimWorldAI Core</RWAI_FeatureCore>
-    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the first-run dialog and the small server status badge on the main menu. -->
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the first-run dialog and the small AI status badge on the main menu. -->
     <RWAI_FeatureWelcome>the welcome dialog and the main menu badge</RWAI_FeatureWelcome>
-    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the small server status badge in the bottom right corner while playing. When it cannot go into its usual place it is drawn beside it instead. -->
-    <RWAI_FeatureStatusChip>the server badge on the play screen</RWAI_FeatureStatusChip>
+    <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the small AI status badge in the bottom right corner while playing. When it cannot go into its usual place it is drawn beside it instead. -->
+    <RWAI_FeatureStatusChip>the AI badge on the play screen</RWAI_FeatureStatusChip>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: recording which save file each saved point of the colony's history belongs to. -->
     <RWAI_FeatureSaveNames>save names in the colony's history</RWAI_FeatureSaveNames>
     <!-- A part of the mod that could not start, in the list of RWAI_PatchesFailed: the work the mod does on its own while the game runs. -->

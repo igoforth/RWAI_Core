@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>indirmek için yaklaşık {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Sizin için önerilenler</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Güçlü bir GPU olmadan en iyi kalite</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Güncellemeleri Otomatik Olarak Kontrol Et:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Test sürümlerini dahil et:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Yapay zeka sunucusunun test sürümleri, bir güncelleme herkes için hazır olmadan önce yayınlanır ve sorunlar içerebilir. Test etmeye yardımcı olmak istemiyorsanız bunu kapalı tutun. Daha sonra kapatırsanız, normal bir sürüm daha yeni olana kadar elinizdeki sürüm korunur.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(test sürümü)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Yapay zeka hafızasını kayıtlara dahil et:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Koloni olaylarını kaydet:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>RimWorldAI geçmiş hikayelerini göster:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>ChatGPT planınız bunu diğer uygulamalarda kullanmayı kapsamıyor; Go, Plus veya Pro gerekiyor. "Planları gör" seçeneği ChatGPT'nin plan sayfasını açar; planınız izin verdiğinde tekrar giriş yapın.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Planları gör</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Denetim tamamlanmadı</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>Sunucuya ulaşılamadı veya doğrulama kabul edilmedi. Sunucunun girilen adreste çalıştığından ve gerekiyorsa anahtarın doğru olduğundan emin olun.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Sunucunuza erişilemedi veya denetim kabul edilmedi. Girilen adreste çalıştığından ve gerekiyorsa anahtarın doğru olduğundan emin olun.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Kontrol başarısız oldu</RWAI_CustomCheckFailed>
     <RWAI_Details>Detaylar</RWAI_Details>
     <RWAI_ShowDetails>Detayları göster</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Oturum açılmadı</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Oturum aç</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Yapay zeka sunucusu başlatılıyor...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Başlatılıyor...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Oturum açma tamamlanıyor...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(kullanımda)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ayarlanmadı</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code, planınızın kullanım sınırına ulaşıldığını bildiriyor. İstekler, süre sıfırlandığında yeniden başlayacak.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Claude Code Kullanarak</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI Sunucusu Çevrimiçi</RWAI_Online>
-    <RWAI_Busy>AI Sunucusu Meşgul</RWAI_Busy>
+    <RWAI_Online>YAPAY ZEKA hazır</RWAI_Online>
+    <RWAI_Busy>Yapay zeka meşgul</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
-    <RWAI_Error>Yapay Zeka Sunucu Hatası</RWAI_Error>
-    <RWAI_Offline>AI Sunucusu Çevrimdışı</RWAI_Offline>
+    <RWAI_Error>Yapay zeka hatası</RWAI_Error>
+    <RWAI_Offline>Yapay zeka kapalı</RWAI_Offline>
     <RWAI_Paused>Duraklatıldı</RWAI_Paused>
     <RWAI_Install>Yükle</RWAI_Install>
     <RWAI_Start>Başla</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Duraklat</RWAI_Pause>
     <RWAI_PauseTip>{0} adresine istek gönderilmesi durdurulur; siz Başlat'a basana kadar hiçbir şey gönderilmez.</RWAI_PauseTip>
     <RWAI_Restart>Yeniden Başlat</RWAI_Restart>
-    <RWAI_Update>Güncellemeleri kontrol et</RWAI_Update>
     <RWAI_ResetButton>Sıfırla</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Günlük klasörünü aç</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Daha fazla eylem</RWAI_MoreActions>
     <RWAI_Back>Geri</RWAI_Back>
     <RWAI_RuntimeCard>Çalışma Zamanı</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Sunucu {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>otomatik güncellemeler açık</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>otomatik güncellemeler kapalı</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Yüklü değil</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Sunucu {0}, dosyalardan {1} / {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {2} konumunda {1} dosya</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Henüz çalışma zamanı dosyası yok. {0} konumuna yüklendiler.</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Yüklendiğinde daha fazla RimWorldAI modu burada görünür.</RWAI_MoreModsHint>
     <RWAI_Provider>Cevapların geldiği kaynak:</RWAI_Provider>
@@ -156,8 +149,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProviderTermsChatGpt>Oturum açma işlemi, tarayıcınızda OpenAI'ın kendi sayfasını kullanır. Kullanımınız OpenAI'ın ChatGPT ile Oturum Açma Şartları ve ChatGPT şartlarına tabidir; kullanım chatgpt.com adresinde Ayarlar &gt; Kullanım altında görünür, burada ayrıca bu uygulama için bir sınır belirleyebilir veya bağlantısını kesebilirsiniz. RimWorldAI, oturum açma belirtecini yalnızca bu bilgisayardaki RWAI klasöründe tutar.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI, Anthropic'nin Claude Code programını tam olarak Anthropic'nin yayınladığı şekilde çalıştırır: Kendinizin yüklediği kopyayı veya oyun bir tane çalıştıramadığında sizin için Anthropic'ten indirdiği (yaklaşık 250 MB) ve Anthropic'nin yayınladığı sağlama toplamı (checksum) ile kontrol ettiği kopyayı kullanır. Tarayıcınızda Anthropic'nin kendi sayfasından oturum açarsınız; RimWorldAI asla Claude kimlik bilgilerinizi okumaz veya saklamaz ve Anthropic'ye doğrudan hiçbir şey göndermez. Kullanımınız, planınız için geçerli olan Anthropic şartlarına (Pro ve Max'te Tüketici Şartları, Team ve Enterprise'da Ticari Şartlar) ve Kullanım Politikasına tabidir. Anthropic'nin şartları, Claude ayarlarınızdan konuşmalarınızın eğitilmesini devre dışı bırakmanıza izin verir. Her istek, planınızın limitlerinden bir hak eksiltir veya Max ve Team planlarında dahil olan aylık API kredilerini kullanır; Anthropic bunu bildirimde bulunarak değiştirebileceğini belirtmektedir. Claude Code içindeki /usage komutu limitlerinizi gösterir. RimWorldAI yalnızca bir Claude planı kullanır: Claude Code bir API anahtarı ile oturum açmışsa sizden planınızla oturum açmanızı ister ve siz açana kadar hiçbir şey göndermez.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>ChatGPT ile devam et</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Yapay zeka sunucusunu başlatın, ardından buradan giriş yapın.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Yapay zeka sunucusu çalışmıyor.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI çalışmıyor. Başlat'a basın ve tekrar deneyin.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Tarayıcı bekleniyor...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>ChatGPT planınızı kullanmak için giriş yapın.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>{0} olarak giriş yapıldı, ancak ChatGPT bu modun planınızı kullanmasına izin vermedi. Tekrar giriş yapın ve izin verin.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProviderSignOut>Oturumu kapat</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Kullanım sınırına ulaşıldı</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT şu anda istek almıyor: {0}. Anılar bekletilir ve sanat tasvirleri o tekrar çalışana kadar olduğu gibi kalır.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Bu, sorunları çözmek için AI dosyalarını silip yeniden indirerek deneme yapacak.</RWAI_Reset>
-    <RWAI_ResetTitle>Yapay zeka çalışma zamanı sıfırlansın mı?</RWAI_ResetTitle>
+    <RWAI_Reset>Bu işlem model dosyalarını siler ve onları tekrar indirir. Kolonilerinizin kayıtları ve oturum açma bilgileriniz saklanır.</RWAI_Reset>
+    <RWAI_ResetTitle>Yapay zeka dosyaları sıfırlansın mı?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Sıfırla</RWAI_ResetConfirm>
     <RWAI_Continue>Devam Et</RWAI_Continue>
     <RWAI_Cancel>İptal</RWAI_Cancel>
     <RWAI_Close>Kapat</RWAI_Close>
     <RWAI_Info>Daha fazla bilgi</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Etkinleştirildiğinde, RimWorldAI başlangıçta GitHub'daki en son sürümü kontrol eder ve daha yeni bir yapay zeka çalışma zamanı (runtime) varsa indirir. Kontrol sırasında sunucu durur ve sonrasında tekrar açılır. Oyunu tamamen çevrimdışı tutmak için bunu devre dışı bırakın; Güncelle butonunu kullanarak manuel olarak da kontrol edebilirsiniz.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI, ürettiği ve hatırladığı verileri kayıt dosyasında değil, oyunun yapılandırma klasörünün yanında bir defterde saklar. Bu ayar açıldığında, her kayıt dosyası mevcut durumun ve en son olayların sıkıştırılmış bir kopyasını da taşır (en fazla yaklaşık 2 MB); böylece koloni başka bir bilgisayarda veya bulut kaydından devam edebilir. Kayıt dosyalarını daha küçük tutmak için bunu kapatın; bu bilgisayardaki defter bundan etkilenmez.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI, koloni içerisinde gerçekleşen olayları anında kaydeder: Mektuplar ve mesajlar, ölümler ve yere serilen piyonlar, zihinsel çöküşler, baskınlar ve diğer olaylar, sanat eserlerine işlenen hikayeler, dikkate değer konuşmalar ve güçlü anılar. Her not, ilgili piyonlarla birlikte deftere işlenir ve piyonlar uyurken anıları bu notlardan oluşturulur. Kayıt işlemi oldukça hafiftir ve oyunu asla yavaşlatmaz. Yeni not eklemeyi durdurmak için kapatabilirsiniz; zaten kaydedilmiş olanlar kalır.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_ProfileSagaEntryRemove>Ne oldu (bu girdiyi kaldırmak için boş bırakın):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>{0} Hakkında Notlar</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil şu anda kaydedilemiyor; koloninin kayıtları erişime açık değil.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>YAZI boyutu, sunucunun çalıştırdığı dil modelini seçer. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleğine ihtiyaç duyar; daha büyük modeller daha iyi metinler yazar ve indirilmeleri daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel, çalışma zamanı dizininin models klasörüne yerleştirdiğiniz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Yapay zeka boyutu, bilgisayarınızda hangi dil modelinin çalışacağını belirler. Mini yaklaşık 2 GB, Small yaklaşık 4 GB, Medium yaklaşık 8 GB ve Large yaklaşık 20 GB ekran kartı belleği gerektirir; daha büyük modeller daha iyi metinler yazar ve indirmesi daha uzun sürer. Yalnızca ekran kartınızın kaldırabileceği boyutlar sunulur. Özel seçeneği, çalışma zamanı dizinindeki modeller klasörüne koyduğunuz herhangi bir .gguf model dosyasını çalıştırır.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} mizaçlı</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} konuşma biçimi</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} bakış açısı</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikka
     <RWAI_PatchesFailed>Bazı bölümler başlatılamadı; büyük olasılıkla başka bir mod aynı oyun kodunu değiştiriyor: {0}. Oyunun günlüğü her birini adıyla belirtir.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>RimWorldAI Core'un bir bölümü</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>karşılama penceresi ve ana menü rozeti</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>oyun ekranındaki sunucu rozeti</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>oyun ekranındaki yapay zekâ rozeti</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>koloni geçmişindeki kayıt adları</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>arka plan işleri (anılar, profiller ve çeviriler)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonistlerin olup bitenlere dair anıları</RWAI_FeatureMemories>

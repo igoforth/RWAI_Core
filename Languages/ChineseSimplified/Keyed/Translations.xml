@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>下载大约还需 {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>为你推荐</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>无需强劲 GPU 即可获得的最佳画质</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>自动检查更新:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>包含测试版本：</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>AI 服务器的测试版本会在面向所有人正式发布前推出，可能存在一些问题。除非你想协助测试，否则请保持关闭状态。稍后关闭此选项将保留你当前拥有的版本，直到常规发布版本更新为止。</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>（测试版本）</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>在存档中包含AI记忆：</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>记录殖民地事件：</RWAI_RecordEvents>
     <RWAI_ShowBackstories>显示 RimWorldAI 背景故事：</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>你的 ChatGPT 订阅计划不包含在其他应用程序中使用的权限；需要 Go、Plus 或 Pro 计划。“查看计划”将打开 ChatGPT 的订阅计划页面；当你的计划允许使用后，请重新登录。</RWAI_PlanNeededReason>
     <RWAI_SeePlans>查看计划</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>检查未完成</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>无法连接至服务器或服务器未通过验证。请确保服务器正在输入的地址上运行，且密钥（如果需要）正确无误。</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>无法连接到您的服务器或服务器未接受验证。请确保服务器已在输入的地址运行，并且密钥（如果需要）正确无误。</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>检查失败</RWAI_CustomCheckFailed>
     <RWAI_Details>详情</RWAI_Details>
     <RWAI_ShowDetails>显示详细信息</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>未登录</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>登录</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>正在启动 AI 服务器...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>正在开始……</RWAI_AccountStarting>
     <RWAI_AccountFinishing>正在完成登录...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>（使用中）</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>未设置</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code 提示您的套餐已达使用上限。请求将在重置窗口开启后恢复。</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>使用 Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code，{0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI 服务器在线</RWAI_Online>
-    <RWAI_Busy>AI服务器繁忙</RWAI_Busy>
+    <RWAI_Online>AI 就绪</RWAI_Online>
+    <RWAI_Busy>AI 繁忙</RWAI_Busy>
     <RWAI_DownloadOf>共 {0} 个</RWAI_DownloadOf>
-    <RWAI_Error>AI服务器错误</RWAI_Error>
-    <RWAI_Offline>AI服务器离线</RWAI_Offline>
+    <RWAI_Error>AI错误</RWAI_Error>
+    <RWAI_Offline>AI关闭</RWAI_Offline>
     <RWAI_Paused>已暂停</RWAI_Paused>
     <RWAI_Install>安装</RWAI_Install>
     <RWAI_Start>开始</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>暂停</RWAI_Pause>
     <RWAI_PauseTip>停止向 {0} 发送请求；在你按下“开始”之前不会发送任何内容。</RWAI_PauseTip>
     <RWAI_Restart>重新开始</RWAI_Restart>
-    <RWAI_Update>检查更新</RWAI_Update>
     <RWAI_ResetButton>重置</RWAI_ResetButton>
     <RWAI_OpenLogFolder>打开日志文件夹</RWAI_OpenLogFolder>
     <RWAI_MoreActions>更多操作</RWAI_MoreActions>
     <RWAI_Back>返回</RWAI_Back>
     <RWAI_RuntimeCard>运行时</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>服务器 {0}，{1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>自动更新已开启</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>自动更新已关闭</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}，{1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>未安装</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>服务器 {0}，文件 {1}，位于 {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}，文件大小 {1}，位于 {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>尚无运行时文件。它们会被安装至 {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>安装后，此处将显示更多 RimWorldAI 模组。</RWAI_MoreModsHint>
     <RWAI_Provider>答案来自：</RWAI_Provider>
@@ -156,8 +149,7 @@
     <RWAI_ProviderTermsChatGpt>登录将在浏览器中转至 OpenAI 的官方页面。您的使用受 OpenAI 的“通过 ChatGPT 登录条款”及 ChatGPT 条款约束；使用情况将显示在 chatgpt.com 的“设置 &gt; 使用量”下，您也可以在该处为本应用设置额度上限或断开连接。RimWorldAI 仅将登录令牌保存在此电脑的 RWAI 文件夹中。</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI 运行的 Claude Code 是 Anthropic 发布的原版程序：要么使用您自己安装的版本；当游戏无法运行该版本时，则会为您从 Anthropic 下载一个副本（约 250 MB），并根据 Anthropic 发布的校验和进行验证。您将在浏览器中通过 Anthropic 的官方页面登录；RimWorldAI 绝不会读取或存储您的 Claude 登录凭据，也不会自行向 Anthropic 发送任何内容。您的使用受您所选订阅计划对应的 Anthropic 条款（Pro 和 Max 适用于个人条款，Team 和 Enterprise 适用于商业条款）及其使用策略的约束。Anthropic 的条款允许您在 Claude 设置中选择不将对话用于模型训练。每次请求都会消耗您订阅计划配额中的一次对话额度，或者对于 Max 和 Team 计划，消耗其包含的每月 API 积分；Anthropic 表示可能会在通知后对此进行更改。在 Claude Code 中输入 /usage 可查看您的配额限制。RimWorldAI 仅使用 Claude 订阅计划：如果 Claude Code 使用 API 密钥登录，它会提示您使用订阅计划登录，并且在您登录完成前不会发送任何内容。</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>使用 ChatGPT 继续</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>请先启动 AI 服务器，然后在此处登录。</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>AI 服务器未运行。</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI 未在运行。请点击“启动”，然后重试。</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>正在等待浏览器...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>登录以使用你的 ChatGPT 订阅计划。</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>已登录为 {0}，但 ChatGPT 不允许此 Mod 使用您的订阅计划。请重新登录并允许访问。</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@
     <RWAI_ProviderSignOut>退出登录</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>已达到使用限制</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT 目前无法处理请求：{0}。记忆和艺术描述将保持原样，直到它恢复响应。</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>这将尝试通过删除并重新下载AI文件来解决问题。</RWAI_Reset>
-    <RWAI_ResetTitle>重置 AI 运行时？</RWAI_ResetTitle>
+    <RWAI_Reset>这会删除模型文件并重新下载。您殖民地的记录和登录状态将被保留。</RWAI_Reset>
+    <RWAI_ResetTitle>重置 AI 文件？</RWAI_ResetTitle>
     <RWAI_ResetConfirm>重置</RWAI_ResetConfirm>
     <RWAI_Continue>继续</RWAI_Continue>
     <RWAI_Cancel>取消</RWAI_Cancel>
     <RWAI_Close>关闭</RWAI_Close>
     <RWAI_Info>更多信息</RWAI_Info>
-    <RWAI_AutoUpdateInfo>启用后，RimWorldAI 会在启动时检查 GitHub 上的最新版本，并在有更新时下载新的 AI 运行时。服务器会在检查期间暂停，并在完成后恢复。禁用此选项可使游戏保持完全离线；您仍可以通过“更新”按钮进行手动检查。</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI 会将其生成的内容和记忆保存在游戏配置文件夹旁边的账本中，而非存档内。开启此功能后，每个存档还会附带一份当前状态和最新事件的紧凑副本（最多约 2 MB），方便殖民地在另一台电脑上或通过云存档继续游戏。关闭此功能可减小存档体积；本台电脑上的账本不受影响。</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI 会实时记录殖民地发生的事情：信件和消息、殖民者倒地与死亡、精神崩溃、袭击和其他事件、艺术品雕刻所依据的故事、著名的对话以及深刻的记忆。每条记录都会与相关的殖民者一起存入账簿，并且这些记录也是殖民者睡眠时构建记忆的素材。记录过程的开销极低，绝不会拖慢游戏运行速度。将其关闭可停止添加新记录，已记录的内容仍会保留。</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>个人资料</RWAI_ProfileTab>
@@ -223,7 +214,7 @@
     <RWAI_ProfileSagaEntryRemove>发生了什么（留空以移除此条目）：</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>关于{0}的笔记</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>目前无法保存配置文件；殖民地的记录尚未开放。</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>AI 大小决定了服务器运行的语言模型。微型（Mini）需要约 2 GB 显存，小型（Small）需要约 4 GB，中型（Medium）需要约 8 GB，大型（Large）需要约 20 GB；模型越大，生成的文本质量越高，但下载时间也越长。系统仅提供显卡能容纳的模型大小。自定义（Custom）可以运行任何放置在运行时目录 models 文件夹中的 .gguf 模型文件。</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>AI 大小决定了在你电脑上运行的模型语言。Mini 大约需要 2 GB 显存，Small 大约需要 4 GB，Medium 大约需要 8 GB，Large 大约需要 20 GB；越大的模型撰写的文本质量越高，但下载时间也越长。系统仅提供你的显卡能够承受的大小选项。自定义模式则可以运行你放置在运行目录之 models 文件夹中的任何 .gguf 模型文件。</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>性情{0}</RWAI_CardTemperament>
     <RWAI_CardSpeech>说话{0}</RWAI_CardSpeech>
     <RWAI_CardOutlook>对未来{0}</RWAI_CardOutlook>
@@ -350,7 +341,7 @@
     <RWAI_PatchesFailed>有些部分未能启动，很可能是因为另一个模组修改了同一段游戏代码：{0}。游戏日志中列出了每一项。</RWAI_PatchesFailed>
     <RWAI_FeatureCore>RimWorldAI Core 的一部分</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>欢迎对话框和主菜单徽标</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>游戏画面上的服务器徽标</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>游戏界面上的 AI 徽章</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>殖民地历史中的存档名称</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>后台工作（记忆、档案和翻译）</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>殖民者对所发生之事的记忆</RWAI_FeatureMemories>

@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>примерно {0} для скачивания</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Рекомендуем вам</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Лучшее качество без мощной видеокарты</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Проверять обновления автоматически:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Включать тестовые версии:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Тестовые версии ИИ-сервера выходят до того, как релиз будет готов для всех, и могут содержать ошибки. Не включайте эту опцию, если только вы не хотите помочь с тестированием. Если вы отключите её позже, у вас останется текущая версия, пока обычный релиз не станет новее.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(тестовая версия)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Включать память ИИ в сохранения:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Записывать события поселения:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Показывать предыстории RimWorldAI:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Ваш план ChatGPT не включает использование в других приложениях; требуется Go, Plus или Pro. Кнопка «Посмотреть планы» откроет страницу планов ChatGPT; войдите снова, когда ваш план станет это позволять.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Просмотреть планы</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Проверка не была завершена</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>Сервер недоступен или отклонил проверку. Убедитесь, что он запущен по введенному адресу, и что ключ (если он требуется) указан верно.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Не удалось связаться с вашим сервером, или он отклонил проверку. Убедитесь, что он запущен по введенному адресу и что ключ, если он требуется, указан верно.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Проверка не пройдена</RWAI_CustomCheckFailed>
     <RWAI_Details>Подробности</RWAI_Details>
     <RWAI_ShowDetails>Показать подробности</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Вход не выполнен</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Войти</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Запуск ИИ-сервера...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Запуск...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Завершение входа...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(используется)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Не настроено</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code сообщает, что лимит использования вашего тарифного плана исчерпан. Запросы возобновятся после сброса лимита.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Использование Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>Сервер ИИ в сети</RWAI_Online>
-    <RWAI_Busy>Сервер ИИ занят</RWAI_Busy>
+    <RWAI_Online>ИИ готов</RWAI_Online>
+    <RWAI_Busy>ИИ занят</RWAI_Busy>
     <RWAI_DownloadOf>из {0}</RWAI_DownloadOf>
-    <RWAI_Error>Ошибка сервера ИИ</RWAI_Error>
-    <RWAI_Offline>Сервер ИИ недоступен</RWAI_Offline>
+    <RWAI_Error>Ошибка ИИ</RWAI_Error>
+    <RWAI_Offline>Выключить ИИ</RWAI_Offline>
     <RWAI_Paused>Пауза</RWAI_Paused>
     <RWAI_Install>Установить</RWAI_Install>
     <RWAI_Start>Старт</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Пауза</RWAI_Pause>
     <RWAI_PauseTip>Прекращает отправку запросов к {0}; ничего не отправляется, пока вы не нажмете "Старт".</RWAI_PauseTip>
     <RWAI_Restart>Перезапуск</RWAI_Restart>
-    <RWAI_Update>Проверить обновления</RWAI_Update>
     <RWAI_ResetButton>Сбросить</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Открыть папку журналов</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Больше действий</RWAI_MoreActions>
     <RWAI_Back>Назад</RWAI_Back>
     <RWAI_RuntimeCard>Время работы</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Сервер {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>автоматические обновления включены</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>автоматические обновления выкл.</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Не установлено</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Сервер {0}, {1} из файлов в {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} файлов в {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Файлы среды выполнения пока отсутствуют. Они устанавливаются в {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Здесь будут отображаться другие установленные моды RimWorldAI.</RWAI_MoreModsHint>
     <RWAI_Provider>Ответы поступают от:</RWAI_Provider>
@@ -156,8 +149,7 @@
     <RWAI_ProviderTermsChatGpt>Вход выполняется через собственную страницу OpenAI в вашем браузере. На использование распространяются Условия входа через ChatGPT и Условия использования ChatGPT от OpenAI; статистику использования можно посмотреть в разделе «Настройки» &gt; «Использование» на сайте chatgpt.com, где также можно установить лимит для этого приложения или отключить его. RimWorldAI хранит токен авторизации только в папке RWAI на этом компьютере.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI запускает Claude Code, программу от Anthropic, в точности так, как ее публикует Anthropic: копию, которую вы установили сами, или, если игра не может её запустить, копию, которую она скачивает с сайта Anthropic для вас (около 250 МБ) и проверяет по контрольной сумме, опубликованной Anthropic. Вы входите в систему на собственной странице Anthropic в вашем браузере; RimWorldAI никогда не читает и не хранит ваши учетные данные Claude и ничего не отправляет в Anthropic самостоятельно. На ваше использование распространяются условия Anthropic для вашего тарифного плана (Пользовательские условия для Pro и Max, Коммерческие условия для Team и Enterprise) и ее Политика использования. Условия Anthropic позволяют вам отказаться от обучения на ваших диалогах в настройках Claude. Каждый запрос — это один шаг в рамках лимитов вашего тарифного плана или, на планах Max и Team, ежемесячных кредитов API, которые в них входят; Anthropic заявляет, что может изменить это с предварительным уведомлением. Команда /usage в Claude Code показывает ваши лимиты. RimWorldAI использует только план Claude: если в Claude Code выполнен вход с помощью ключа API, она попросит вас войти с помощью вашего тарифного плана и ничего не отправит, пока вы этого не сделаете.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Продолжить с ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Запустите ИИ-сервер, затем войдите в систему здесь.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Сервер ИИ не запущен.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI не запущен. Нажмите «Старт» и попробуйте снова.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Ожидание браузера...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Войдите, чтобы использовать ваш план ChatGPT.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Вы вошли как {0}, но ChatGPT не разрешил этому моду использовать ваш тарифный план. Войдите снова и предоставьте разрешение.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@
     <RWAI_ProviderSignOut>Выйти</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Лимит использования достигнут</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>В данный момент ChatGPT не принимает запросы: {0}. Воспоминания ждут, а описания артов остаются без изменений, пока он снова не станет доступен.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Это попытается исправить проблемы, удалив и повторно загрузив файлы ИИ.</RWAI_Reset>
-    <RWAI_ResetTitle>Сбросить время выполнения ИИ?</RWAI_ResetTitle>
+    <RWAI_Reset>Это удалит файлы моделей и скачает их заново. Записи ваших колоний и данные для входа будут сохранены.</RWAI_Reset>
+    <RWAI_ResetTitle>Сбросить файлы ИИ?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Сброс</RWAI_ResetConfirm>
     <RWAI_Continue>Продолжить</RWAI_Continue>
     <RWAI_Cancel>Отмена</RWAI_Cancel>
     <RWAI_Close>Закрыть</RWAI_Close>
     <RWAI_Info>Подробности</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Если эта функция включена, RimWorldAI проверяет наличие последнего релиза на GitHub при запуске и скачивает более новую версию среды выполнения ИИ, если она доступна. На время проверки сервер останавливается, а затем возобновляет работу. Отключите эту функцию, чтобы игра оставалась полностью в автономном режиме; вы все равно сможете проверить наличие обновлений вручную с помощью кнопки «Обновить».</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI хранит сгенерированные данные и воспоминания в журнале рядом с папкой конфигурации игры, а не в сохранении. При включении этой функции каждое сохранение также содержит компактную копию текущего состояния и последних событий (не более 2 МБ), что позволяет продолжить игру за колонию на другом компьютере или из облачного сохранения. Отключите её, чтобы уменьшить размер сохранений; журнал на этом компьютере не пострадает.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI записывает происходящее в колонии по мере совершения: письма и сообщения, гибели и потери сознания поселенцев, нервные срывы, налёты и прочие инциденты, истории, на основе которых создаются произведения искусства, примечательные разговоры и яркие воспоминания. Каждая запись попадает в журнал вместе с участвовавшими в ней поселенцами, и именно из них формируются воспоминания каждого поселенца во время сна. Запись не требовательна к ресурсам и никогда не замедляет игру. Отключите её, чтобы прекратить добавление записей; то, что уже записано, сохранится.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Профиль</RWAI_ProfileTab>
@@ -223,7 +214,7 @@
     <RWAI_ProfileSagaEntryRemove>Что произошло (оставьте пустым, чтобы удалить эту запись):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Заметки о {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Нельзя сохранить профиль прямо сейчас; записи колонии закрыты.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Размер ИИ определяет, какую языковую модель использует сервер. Для Mini требуется около 2 ГБ видеопамяти, для Small — около 4 ГБ, для Medium — около 8 ГБ и для Large — около 20 ГБ; более крупные модели пишут текст качественнее, но их скачивание занимает больше времени. Доступны только те размеры, которые вмещает ваша видеокарта. Параметр Custom запускает любой файл модели в формате .gguf, помещенный в папку models в директории среды выполнения.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Размер ИИ определяет, какая языковая модель запускается на вашем компьютере. Для Mini требуется около 2 ГБ видеопамяти, для Small — около 4 ГБ, для Medium — около 8 ГБ и для Large — около 20 ГБ. Более крупные модели генерируют более качественный текст, но их скачивание занимает больше времени. Доступны только те размеры, которые вмещает ваша видеокарта. Вариант Custom запускает любой файл модели в формате .gguf, помещенный в папку models в каталоге среды исполнения.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} темперамент</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} речь</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} взгляд на будущее</RWAI_CardOutlook>
@@ -350,7 +341,7 @@
     <RWAI_PatchesFailed>Некоторые части не удалось запустить, скорее всего потому, что другой мод меняет тот же код игры: {0}. Журнал игры называет каждую из них.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>часть RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>окно приветствия и значок в главном меню</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>значок сервера на игровом экране</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>значок ИИ на экране игры</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>имена сохранений в истории колонии</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>фоновая работа (воспоминания, профили и переводы)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>воспоминания колонистов о происходящем</RWAI_FeatureMemories>

@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>přibližně {0} ke stažení</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Doporučeno pro vás</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Nejvyšší kvalita bez silné grafické karty</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Automaticky kontrolovat aktualizace:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Zahrnout testovací verze:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Testovací verze AI serveru vycházejí předtím, než je vydání připraveno pro všechny, a mohou mít problémy. Nechte tuto možnost vypnutou, pokud nechcete pomoci s testováním. Pokud ji vypnete později, zůstane vám stávající verze, dokud nebude běžné vydání novější.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(testovací verze)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Zahrnout paměť AI do uložených pozic:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Zaznamenat události kolonie:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Zobrazit příběhy RimWorldAI:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Váš tarif ChatGPT nezahrnuje jeho použití v jiných aplikacích; je vyžadován tarif Go, Plus nebo Pro. Tlačítko „Zobrazit tarify“ otevře stránku s tarify ChatGPT; jakmile to váš tarif umožní, přihlaste se znovu.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Zobrazit plány</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Kontrola nebyla dokončena</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>K serveru se nezdařilo připojit nebo nepřijal kontrolu. Ujistěte se, že běží na zadané adrese a že je klíč, pokud je vyžadován, správný.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>K vašemu serveru se nelze připojit nebo nepřijal kontrolu. Ujistěte se, že běží na zadané adrese a že je klíč, pokud je vyžadován, správný.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Kontrola selhala</RWAI_CustomCheckFailed>
     <RWAI_Details>Detaily</RWAI_Details>
     <RWAI_ShowDetails>Zobrazit podrobnosti</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Nepřihlášen</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Přihlásit se</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Spouštění AI serveru...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Spouštění...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Dokončování přihlášení...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(používá se)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Není nastaveno</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code hlásí, že jste dosáhli limitu využití vašeho tarifu. Žádosti budou opět dostupné, jakmile se okno obnoví.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Použití Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>Server AI online</RWAI_Online>
-    <RWAI_Busy>Server AI je zaneprázdněn</RWAI_Busy>
+    <RWAI_Online>AI připravena</RWAI_Online>
+    <RWAI_Busy>AI má pilno</RWAI_Busy>
     <RWAI_DownloadOf>z {0}</RWAI_DownloadOf>
-    <RWAI_Error>Chyba serveru AI</RWAI_Error>
-    <RWAI_Offline>AI server offline</RWAI_Offline>
+    <RWAI_Error>Chyba AI</RWAI_Error>
+    <RWAI_Offline>AI vypnuta</RWAI_Offline>
     <RWAI_Paused>Pozastaveno</RWAI_Paused>
     <RWAI_Install>Nainstalovat</RWAI_Install>
     <RWAI_Start>Start</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Pauza</RWAI_Pause>
     <RWAI_PauseTip>Zastaví odesílání požadavků do {0}; dokud nestisknete Start, nic se neodešle.</RWAI_PauseTip>
     <RWAI_Restart>Restartovat</RWAI_Restart>
-    <RWAI_Update>Zkontrolovat aktualizace</RWAI_Update>
     <RWAI_ResetButton>Obnovit</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Otevřít složku s protokoly</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Další akce</RWAI_MoreActions>
     <RWAI_Back>Zpět</RWAI_Back>
     <RWAI_RuntimeCard>Doba běhu</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automatické aktualizace zapnuty</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automatické aktualizace vypnuty</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Není nainstalováno</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Server {0}, {1} souborů na {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} souborů v {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Zatím žádné soubory pro spuštění. Jsou nainstalovány do {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Po nainstalování se zde zobrazí více módů RimWorldAI.</RWAI_MoreModsHint>
     <RWAI_Provider>Odpovědi pocházejí z:</RWAI_Provider>
@@ -156,8 +149,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProviderTermsChatGpt>Přihlášení využívá vlastní stránku OpenAI ve vašem prohlížeči. Na vaše použití se vztahují podmínky Služby Sign in with ChatGPT a podmínky ChatGPT; využití se zobrazuje v Nastavení &gt; Využití na chatgpt.com, kde můžete také nastavit limit pro tuto aplikaci nebo ji odpojit. RimWorldAI uchovává přihlašovací token pouze ve složce RWAI na tomto počítači.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI spouští Claude Code, program od společnosti Anthropic, přesně tak, jak jej Anthropic publikuje: buď kopii, kterou jste sami nainstalovali, nebo – pokud hra nemůže žádnou spustit – kopii, kterou pro vás stáhne přímo od Anthropicu (cca 250 MB) a ověří její kontrolní součet oproti údajům zveřejněným Anthropicem. Přihlašujete se na vlastní stránce Anthropicu ve svém prohlížeči; RimWorldAI nikdy nečte ani neukládá vaše přihlašovací údaje ke Claudovi a sám o sobě společnosti Anthropic nic neodesílá. Vaše používání se řídí podmínkami společnosti Anthropic pro váš tarif (Spotřebitelské podmínky pro Pro a Max, Komerční podmínky pro Team a Enterprise) a jejími Zásadami používání. Podmínky společnosti Anthropic vám umožňují odhlásit se z trénování modelů na vašich konverzacích v nastavení Clauad. Každý požadavek představuje jedno lượt v rámci limitů vašeho tarifu nebo, u tarifů Max a Team, z měsíčních API kreditů, které tyto tarify obsahují; Anthropic uvádí, že toto může po předchozím upozornění změnit. Příkaz /usage v Claude Code zobrazuje vaše limity. RimWorldAI využívá pouze tarif Claude: pokud je Claude Code přihlášen pomocí API klíče, požádá vás o přihlášení pomocí vašeho tarifu a dokud tak neučiníte, nic neodešle.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovat s ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Spusťte AI server a poté se zde přihlaste.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>AI server neběží.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI neběží. Stiskněte Spustit a zkusit to znovu.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Čeká se na prohlížeč...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Přihlaste se, abyste mohl(a) využívat svůj tarif ChatGPT.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Přihlášen/a jako {0}, ale ChatGPT tomuto módu neumožnil použít váš plán. Přihlaste se znovu a povolte to.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProviderSignOut>Odhlásit se</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Dosáhnuto limitu použití</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT právě nepřijímá žádosti: {0}. Vzpomínky čekají a popisy umění zůstávají v současném stavu, dokud se to nezmění.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Tím se pokusí vyřešit problémy odstraněním a opětovným stažením souborů AI.</RWAI_Reset>
-    <RWAI_ResetTitle>Resetovat běhové prostředí UI?</RWAI_ResetTitle>
+    <RWAI_Reset>Tímto se smažou soubory modelů a znovu se stáhnou. Záznamy vašich kolonií a vaše přihlášení zůstanou zachovány.</RWAI_Reset>
+    <RWAI_ResetTitle>Resetovat soubory UI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetovat</RWAI_ResetConfirm>
     <RWAI_Continue>Pokračovat</RWAI_Continue>
     <RWAI_Cancel>Zrušit</RWAI_Cancel>
     <RWAI_Close>Zavřít</RWAI_Close>
     <RWAI_Info>Více informací</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Pokud je tato možnost povolena, RimWorldAI při spuštění zkontroluje nejnovější verzi na GitHubu a v případě potřeby stáhne novější AI runtime. Server se během kontroly pozastaví a poté se opět spustí. Zakázáním této možnosti udržíte hru zcela offline; ruční kontrolu můžete stále provést pomocí tlačítka Aktualizovat.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI si to, co vygeneruje a zapamatuje, ukládá do hlavní knihy vedle složky s konfigurací hry, nikoli do pozice uložené hry. Je-li tato možnost zapnutá, každá uložená pozice s sebou nese také kompaktní kopii aktuálního stavu a nejnovějších událostí (nejvýše cca 2 MB), takže kolonie může pokračovat na jiném počítači nebo z cloudového uložení. Vypnutím zmenšíte velikost uložených pozic; hlavní kniha v tomto počítači zůstane nedotčena.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI zaznamenává dění v kolonii tak, jak k němu dochází: dopisy a zprávy, úmrtí a poražené postavy, mentální zhroucení, nájezdy a další incidenty, příběhy, z nichž se tvoří umění, pozoruhodné konverzace a silné vzpomínky. Každá poznámka se uloží do deníku k postavám, kterých se týkala, a právě z nich se během spánku vytvářejí vzpomínky jednotlivých postav. Nahrávání je nenáročné a hru nikdy nezpomaluje. Vypnutím zastavíte přidávání nových poznámek; to, co již bylo zaznamenáno, zůstane zachováno.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_ProfileSagaEntryRemove>Co se stalo (nechte prázdné pro odstranění této položky):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Poznámky k {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil nyní nelze uložit; záznamy kolonie nejsou přístupné.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Velikost UI určuje, který jazykový model server spouští. Verze Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou do vaší grafické karty. Možnost Custom spustí jakýkoli soubor modelu .gguf, který vložíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Velikost AI určuje, který jazykový model na vašem počítači poběží. Mini vyžaduje přibližně 2 GB grafické paměti, Small přibližně 4 GB, Medium přibližně 8 GB a Large přibližně 20 GB; větší modely píší lepší text a jejich stažení trvá déle. Nabízeny jsou pouze velikosti, které se vejdou na vaši grafickou kartu. Možnost Custom spustí jakýkoli modelový soubor .gguf, který umístíte do složky models v adresáři runtime.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} mluva</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} vyhliadky</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Vzpomínky se třídí, když kolonisté spí, příběhy se píší, když se l
     <RWAI_PatchesFailed>Některé části se nepodařilo spustit, nejspíš proto, že jiný mod mění stejný kód hry: {0}. Herní log uvádí každou z nich.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>část RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>uvítací okno a odznak v hlavní nabídce</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>odznak serveru na herní obrazovce</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>odznak UI na herní obrazovce</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>názvy uložených her v historii kolonie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>práce na pozadí (vzpomínky, profily a překlady)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>vzpomínky kolonistů na to, co se děje</RWAI_FeatureMemories>

@@ -46,6 +46,25 @@
     <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
     <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
     <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Kolonist {0} saaga. Vanus: {1}. Sugu: {2}. Iseloomujooned: {3}.
+
+Isiku {0} pärinevus:
+{4}
+
+Isiku {0} persona: {5}
+
+Saaga siiamaani, vanim enne, iga sissekanne koos selle numbriga nurksulgudes:
+{6}
+
+Hetk, millest isikust {0} räägitakse veel aastaid:
+{7}
+Selle ümber, kuidas {0} seda koges:
+{8}
+Teised nendes sündmustes: {9}.
+
+Kirjuta text: saaga järgmine sissekanne, üks või kaks lauset, mis algavad nimega {0}, jutustades sellest hetkest nii, nagu mängujuht meenutab tegu laua taga. Püsi sündmuste juures nii, nagu need on kirja pandud, sealhulgas kes mida kellele tegi; persona värvib seda, kuidas {0} sellele hetkele vastu astus.
+{10}
+Kirjuta nende juhiste keeles ja hoia nimed täpselt sellisena, nagu need on kirjutatud.</RWAI_PromptSaga>
     <RWAI_PromptSagaRoom>Seejärel kirjuta retire: null, kuna saagas on uue sissekande jaoks ruumi.</RWAI_PromptSagaRoom>
     <RWAI_PromptSagaFull>Saaga mahutab {0} sissekannet, mis on selle limiit, seega üks sissekanne peab tegema ruumi. Seejärel kirjuta retire: selle sissekande kantsulgudes olev number, mis on tegelase {1} loo jaoks kõige vähem oluline, või -1, et jätta saaga selliseks, nagu see on, ja uuest hetkest loobuda.</RWAI_PromptSagaFull>
     <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>

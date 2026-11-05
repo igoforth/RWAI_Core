@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>allalaadimiseks umbes {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Sulle soovitatud</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Parim kvaliteet ilma võimsa graafikakaardita</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Kontrolli värskendusi automaatselt:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Kaasa katseversioonid:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Tekoälyserveri testiversioonid ilmuvad enne, kui versioon on kõigi jaoks valmis, ning neis võib esineda probleeme. Jätke see väljalülitatuks, v.a juhul, kui soovite testimisel aidata. Selle hilisem väljalülitamine säilitab teie olemasoleva versiooni, kuni tavapärane väljaanne on sellest uuem.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(testversioon)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Kaasa tehisintellekti mälu salvestustesse:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Salvesta koloonia sündmused:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Näita RimWorldAI taustalugusid:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Sinu ChatGPT pakett ei sisalda selle kasutamist teistes rakendustes; vajalik on Go, Plus või Pro. "Vaata pakette" avab ChatGPT pakettide lehe; logi uuesti sisse, kui sinu pakett seda võimaldab.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Vaata plaane</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Kontroll ei lõppenud</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>Serveriga ei saadud ühendust või see ei võtnud kontrolli vastu. Veendu, et see töötab sisestatud aadressil ja et võti, kui see on vajalik, on õige.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Sinu serveriga ei saadud ühendust või see ei võtnud kontrolli vastu. Veendu, et see töötab sisestatud aadressil ja et võti, kui seda vaja on, on õige.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Kontroll ebaõnnestus</RWAI_CustomCheckFailed>
     <RWAI_Details>Üksikasjad</RWAI_Details>
     <RWAI_ShowDetails>Näita üksikasju</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Sisse logimata</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Logi sisse</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Tekoälyserveri käivitamine...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Alustamine...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Sisselogimise lõpuleviimine...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(kasutusel)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Seadistamata</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code teatab, et sinu paketikasutuse limiit on täis. Päringuid saab uuesti teha pärast akna taastumist.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Claude Code'i kasutamine</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>Tehisintellekti server on veebis</RWAI_Online>
-    <RWAI_Busy>AI server on hõivatud</RWAI_Busy>
+    <RWAI_Online>Tekoäly valmis</RWAI_Online>
+    <RWAI_Busy>TÖ hõivatud</RWAI_Busy>
     <RWAI_DownloadOf>{0}-st</RWAI_DownloadOf>
-    <RWAI_Error>AI serveri viga</RWAI_Error>
-    <RWAI_Offline>AI server on ühenduseta</RWAI_Offline>
+    <RWAI_Error>Tekoäly viga</RWAI_Error>
+    <RWAI_Offline>Teko intellect väljas</RWAI_Offline>
     <RWAI_Paused>Pausil</RWAI_Paused>
     <RWAI_Install>Paigalda</RWAI_Install>
     <RWAI_Start>Alusta</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Paus</RWAI_Pause>
     <RWAI_PauseTip>Peatab päringute saatmise kohale {0}; midagi ei saadeta enne, kui vajutad Start.</RWAI_PauseTip>
     <RWAI_Restart>Taaskäivita</RWAI_Restart>
-    <RWAI_Update>Otsi uuendusi</RWAI_Update>
     <RWAI_ResetButton>Lähtesta</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Ava logikaust</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Rohkem toiminguid</RWAI_MoreActions>
     <RWAI_Back>Tagasi</RWAI_Back>
     <RWAI_RuntimeCard>Täitmisaeg</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automaatsed uuendused sees</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automaatsed uuendused väljas</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Pole installitud</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Server {0}, {1} failidest asukohas {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} failidest asukohas {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Käitusfaile pole veel. Need installitakse asukohta {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Rohkem RimWorldAI mode ilmuvad siia, kui need on installitud.</RWAI_MoreModsHint>
     <RWAI_Provider>Vastused pärinevad:</RWAI_Provider>
@@ -156,8 +149,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProviderTermsChatGpt>Sisselogimiseks kasutatakse OpenAI enda lehte sinu brauseris. Sinu kasutusele kehtivad OpenAI teenuse Sign in with ChatGPT tingimused ja ChatGPT tingimused; kasutus kuvatakse veebilehel chatgpt.com jaotises Settings &gt; Usage, kus saad määrata sellele rakendusele limiidi või ühenduse katkestada. RimWorldAI säilitab sisselogimismärki ainult selle arvuti RWAI kaustas.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI käivitab programmi Claude Code (Anthropicu programm) täpselt nii, nagu Anthropic selle avaldab: kas sinu paigaldatud koopia või juhul, kui mäng ei saa seda käivitada, Anthropicu serverist sinu jaoks allalaaditud koopia (umbes 250 MB), mille vastavust kontrollitakse Anthropicu avaldatud kontrollsumma suhtes. Sisselogimine toimub sinu veebibrauseris Anthropicu enda lehel; RimWorldAI ei loe ega salvesta kunagi sinu Claude'i sisselogimisandmeid ega saada ise Anthropicule midagi. Sinu kasutusele kohalduvad sinu paketi kohased Anthropicu tingimused (Pro ja Max pakettide puhul tarbijatingimused, Team ja Enterprise pakettide puhul äritingimused) ja selle kasutuspoliitika. Anthropicu tingimused võimaldavad sul Claude'i seadetes loobuda oma vestluste kasutamisest mudelite treenimiseks. Iga päring läheb arvesse sinu paketi limiitide või – Max ja Team pakettide puhul – nendega kaasnevate igakuiste API-krediitide arvelt; Anthropic teatab, et võib seda ette teatamisega muuta. Käsk /usage Claude Code'is kuvab sinu limiidid. RimWorldAI kasutab ainult Claude'i paketti: kui Claude Code on sisse logitud API-võtmega, palub see sul sisse logida oma paketiga ega saada enne seda midagi.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jätka ChatGPT-ga</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Käivita tehisintellekti server ja logi seejärel siin sisse.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Tekoälyserver ei tööta.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI ei tööta. Vajuta Start ja proovi uuesti.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Võrgulehitseja ootamine...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Logi sisse, et kasutada oma ChatGPT paketti.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Sisse logitud kasutajana {0}, kuid ChatGPT ei lubanud sellel modil sinu paketti kasutada. Logi uuesti sisse ja luba see.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProviderSignOut>Logi välja</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Kasutuslimiit on täis</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT ei võta praegu päringuid vastu: {0}. Mälestused ootavad ja kunstikirjeldused jäävad selliseks, nagu nad on, kuni see muutub.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>See üritab probleeme lahendada AI-failide kustutamise ja uuesti allalaadimise teel.</RWAI_Reset>
-    <RWAI_ResetTitle>Kas taaskäivitada AI käituskeskkond?</RWAI_ResetTitle>
+    <RWAI_Reset>See kustutab mudelipõhised failid ja laadib need uuesti alla. Sinu kolooniate kirjed ja sisselogimised säilitatakse.</RWAI_Reset>
+    <RWAI_ResetTitle>Kas lähtestada tehisintellekti failid?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Lähtesta</RWAI_ResetConfirm>
     <RWAI_Continue>Jätka</RWAI_Continue>
     <RWAI_Cancel>Tühista</RWAI_Cancel>
     <RWAI_Close>Sulge</RWAI_Close>
     <RWAI_Info>Rohkem teavet</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Kui see on sisse lülitatud, kontrollib RimWorldAI käivitamisel GitHubis uusimat versiooni ja laadib uuema AI käituskeskkonna olemasolul selle alla. Server peatub kontrolli ajaks ja käivitub pärast seda uuesti. Keela see funktsioon, et hoida mäng täielikult võrguühenduseta; saad siiski käsitsi värskendusi kontrollida nupuga Uuenda.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI säilitab oma genereeritud andmed ja mälestused žurnaalis, mis asub mängu konfiguratsioonikausta kõrval, mitte salvestusfailis. Kui see on sisse lülitatud, kannab iga salvestus kaasas ka praeguse oleku ja viimaste sündmuste kompaktset koopiat (kuni 2 MB), et koloonia saaks jätkata teises arvutis või pilvesalvestusest. Lülita see välja, et hoida salvestusfailid väiksemana; selle arvuti žurnaali see ei mõjuta.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI märgib koloonias toimuvat reaalajas: kirjad ja teated, surmjuhtumid ja teadvuse kaotanud asunikud, vaimsed murdumised, rünnakud ja muud vahejuhtumid, lood, millest luuakse kunsti, tähelepanuväärsed vestlused ning tugevad mälestused. Iga märge läheb sissekandena nimekirja koos asjaomaste asunikega ja sellest kujunevad asunike mälestused magamise ajal. Salvestamine on ressursisäästlik ega aeglusta kunagi mängu. Lülita see välja, et peatada märkmete lisamine; juba salvestatud andmed jäävad alles.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profiil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_ProfileSagaEntryRemove>Mis juhtus (jätke see tühjaks, et see kirje eemaldada):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Märkmed objekti {0} kohta</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profiili ei saa praegu salvestada; koloonia kirjed ei ole avatud.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Tekoäly suurus määrab, millist keelemudelit server käitab. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ja nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart suudab mahutada. Valik Kohandatud (Custom) käitab ükskõik millist .gguf mudelifaili, mille asetad käitusaaja kataloogi kausta models.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>TÜ suurus määrab, millist keelemudelit sinu arvutis käitatakse. Mini vajab umbes 2 GB videomälu, Small umbes 4 GB, Medium umbes 8 GB ja Large umbes 20 GB; suuremad mudelid kirjutavad paremat teksti ning nende allalaadimine võtab kauem aega. Pakutakse ainult suurusi, mida sinu graafikakaart toetab. Valik Custom käitab mistahes .gguf-vormingus mudelifaili, mille asetad käituskeskkonna kausta "models".</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} temperamendiga</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} kõne</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} suhtumine tulevikku</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis
     <RWAI_PatchesFailed>Mõned osad ei saanud käivituda, tõenäoliselt seetõttu, et mõni teine mod muudab sama mängukoodi: {0}. Mängu logi nimetab igaüht neist.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>osa RimWorldAI Core'ist</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>tervitusaken ja põhimenüü märk</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>serveri märk mänguekraanil</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>tehisintellekti märk mänguekraanil</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>salvestuste nimed koloonia ajaloos</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>taustatöö (mälestused, profiilid ja tõlked)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>kolonistide mälestused toimuvast</RWAI_FeatureMemories>

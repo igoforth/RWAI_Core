@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>lataamiseen menee noin {0}</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Suositellaan sinulle</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Paras laatu ilman tehokasta näytönohjainta</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Tarkista päivitykset automaattisesti:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Sisällytä testiversiot:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Tekoälypalvelimen testiversiot julkaistaan ennen kuin päivitys on valmis kaikille, ja niissä voi olla ongelmia. Pidä tämä pois päältä, ellet halua auttaa testaamisessa. Sen ottaminen pois päältä myöhemmin säilyttää nykyisen versiosi, kunnes tavallinen julkaisu on sitä uudempi.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(testiversio)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Sisällytä tekoälyn muisti tallennuksiin:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Tallenna siirtokunnan tapahtumat:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Näytä RimWorldAI-taustatarinat:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>ChatGPT-tilauksesi ei sisällä sen käyttöä muissa sovelluksissa; Go-, Plus- tai Pro-tilaus vaaditaan. "Katso tilaukset" avaa ChatGPT:n tilaussivun; kirjautumisen jälkeen voit yrittää uudelleen, kun tilaus sallii sen.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Katso suunnitelmat</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Tarkistus ei valmistunut</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>Palvelimeen ei saatu yhteyttä tai se ei hyväksynyt tarkistusta. Varmista, että se on käynnissä syötettyssä osoitteessa ja että avain, jos sellaista tarvitaan, on oikein.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Palvelimeesi ei saatu yhteyttä tai se ei hyväksynyt tarkistusta. Varmista, että se on käynnissä syötetyssä osoitteessa ja että avain, jos sellainen tarvitaan, on oikein.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Tarkistus epäonnistui</RWAI_CustomCheckFailed>
     <RWAI_Details>Tiedot</RWAI_Details>
     <RWAI_ShowDetails>Näytä tiedot</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Ei kirjautuneena</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Kirjaudu sisään</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Käynnistetään tekoälypalvelinta...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Käynnistetään...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Viimeistellään sisäänkirjautumista...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(käytössä)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Ei määritetty</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code ilmoittaa, että tilauksesi käyttöraja on saavutettu. Pyyntöjen suorittamista jatketaan, kun nollausajanjakso päättyy.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Claude Coden käyttäminen</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI-palvelin verkossa</RWAI_Online>
-    <RWAI_Busy>AI-palvelin varattu</RWAI_Busy>
+    <RWAI_Online>Tekoäly valmis</RWAI_Online>
+    <RWAI_Busy>Tekoäly on varattu</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
-    <RWAI_Error>AI-palvelinvirhe</RWAI_Error>
-    <RWAI_Offline>AI-palvelin offline-tilassa</RWAI_Offline>
+    <RWAI_Error>Tekoälyvirhe</RWAI_Error>
+    <RWAI_Offline>Tekoäly pois</RWAI_Offline>
     <RWAI_Paused>Tauotettu</RWAI_Paused>
     <RWAI_Install>Asenna</RWAI_Install>
     <RWAI_Start>Aloita</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Tauko</RWAI_Pause>
     <RWAI_PauseTip>Lopettaa pyyntöjen lähettämisen kohteeseen {0}; mitään ei lähetetä ennen kuin painat Käynnistä.</RWAI_PauseTip>
     <RWAI_Restart>Käynnistä uudelleen</RWAI_Restart>
-    <RWAI_Update>Tarkista päivitykset</RWAI_Update>
     <RWAI_ResetButton>Nollaa</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Avaa lokikansio</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Lisää toimintoja</RWAI_MoreActions>
     <RWAI_Back>Takaisin</RWAI_Back>
     <RWAI_RuntimeCard>Ajoaika</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Palvelin {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automaattiset päivitykset käytössä</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automaattiset päivitykset pois päältä</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Ei asennettu</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Palvelin {0}, {1} tiedostoista sijainnissa {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} tiedostoja sijainnissa {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Ajoaikatiedostoja ei vielä ole. Ne asennetaan kohteeseen {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Lisää RimWorldAI-modeja ilmestyy tähän, kun ne on asennettu.</RWAI_MoreModsHint>
     <RWAI_Provider>Vastaukset tulevat lähteestä:</RWAI_Provider>
@@ -156,8 +149,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProviderTermsChatGpt>Kirjautuminen käyttää OpenAI:n omaa sivua selaimessasi. Käyttöäsi koskevat OpenAI:n Sign in with ChatGPT -ehdot sekä ChatGPT:n ehdot. Käyttö näkyy chatgpt.com-sivustolla kohdassa Asetukset &gt; Käyttö, jossa voit myös asettaa rajoituksen tälle sovellukselle tai katkaista sen yhteyden. RimWorldAI säilyttää kirjautumistunnisteen vain tämän tietokoneen RWAI-kansioissa.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI suorittaa Anthropicin Claude Code -ohjelmaa täsmälleen sellaisena kuin Anthropic sen julkaisee: joko itse asentamaasi kopiota tai, jos peli ei voi suorittaa sellaista, kopiota, jonka se lataa puolestasi Anthropicilta (noin 250 Mt) ja tarkistaa Anthropicin julkaisemaa tarkistussummaa vasten. Kirjaudut sisään Anthropicin omalla sivulla selaimessasi; RimWorldAI ei koskaan lue tai tallenna Claude-tunnuksiasi eikä lähetä mitään Anthropicille itselleen. Käyttöäsi koskevat Anthropicin ehdot tilaustasollesi (kuluttaja-ehdot Pro- ja Max-tasoilla, kaupalliset ehdot Team- ja Enterprise-tasoilla) sekä sen käyttöpolitiikka. Anthropicin ehtojen mukaan voit kieltää keskustelujesi käyttämisen koulutukseen Claude-asetuksissasi. Jokainen pyyntö on yksi vuoro tilaustasosi rajoja vasten tai, Max- ja Team-tasoilla, niihin sisältyviä kuukausittaisia API-krediittejä vasten; Anthropic ilmoittaa voivansa muuttaa tätä ilmoituksella. /usage Claude Codessa näyttää rajasi. RimWorldAI käyttää vain Claude-tilausta: jos Claude Codeen on kirjauduttu API-avaimella, se pyytää sinua kirjautumaan sisään tilauksellasi eikä lähetä mitään ennen kuin teet niin.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Jatka ChatGPT:llä</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Käynnistä tekoälypalvelin ja kirjaudu sitten sisään tässä.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Tekoälypalvelin ei ole käynnissä.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI ei ole käynnissä. Paina Aloita ja yritä uudelleen.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Odotetaan selainta...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Kirjaudu sisään käyttääksesi ChatGPT-tilaustasi.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Kirjautunut sisään käyttäjänä {0}, mutta ChatGPT ei sallinut tämän modin käyttää tilaustasi. Kirjaudu uudelleen sisään ja salli se.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProviderSignOut>Kirjaudu ulos</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Käyttöraja saavutettu</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT ei ota vastaan pyyntöjä juuri nyt: {0}. Muistot odottavat ja taidekuvaukset pysyvät sellaisinaan, kunnes se ottaa.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Tämä yrittää korjata ongelmat poistamalla ja lataamalla AI-tiedostot uudelleen.</RWAI_Reset>
-    <RWAI_ResetTitle>Nollataanko tekoälyn suoritusaika?</RWAI_ResetTitle>
+    <RWAI_Reset>Tämä poistaa mallitiedostot ja lataa ne uudelleen. Siirtokuntiesi tiedot ja kirjautumisesi säilytetään.</RWAI_Reset>
+    <RWAI_ResetTitle>Nollataanko tekoälytiedostot?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Nollaa</RWAI_ResetConfirm>
     <RWAI_Continue>Jatka</RWAI_Continue>
     <RWAI_Cancel>Peruuta</RWAI_Cancel>
     <RWAI_Close>Sulje</RWAI_Close>
     <RWAI_Info>Lisätietoja</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Kun tämä on käytössä, RimWorldAI tarkistaa uusimman julkaisun GitHubissa käynnistyksen yhteydessä ja lataa uudemman AI-suoritusympäristön, jos sellainen on saatavilla. Palvelin pysähtyy tarkistuksen ajaksi ja käynnistyy sen jälkeen uudelleen. Ota tämä pois käytöstä pätäksesi pelin täysin offline-tilassa; voit silti tarkistaa päivitykset manuaalisesti Päivitä-painikkeella.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI säilyttää luomansa ja muistamansa asiat lokissa pelin asetuskansion vieressä, ei tallennustiedostossa. Kun tämä on päällä, jokainen tallennus sisältää myös tiiviin kopion nykytilasta ja viimeisimmistä tapahtumista (enintään noin 2 Mt), jotta siirtokunta voi jatkaa toisella tietokoneella tai pilvitallennuksesta. Ota se pois päältä pitääksesi tallennukset pienempinä; tämän tietokoneen lokiin se ei vaikuta.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI kirjaa siirtokunnan tapahtumat sitä mukaa kun ne tapahtuvat: kirjeet ja viestit, kuolemat ja toimintakyvyn menetykset, henkiset romahtamiset, hyökkäykset ja muut tapaukset, tarinat joista taidetta veistetään, merkittävät keskustelut sekä voimakkaat muistot. Jokainen merkintä menee kirjanpitoon siihen liittyvien hahmojen kera, ja niistä rakentuvat kunkin hahmon muistot heidän nukkuessaan. Tallennus on kevyttä eikä koskaan hidasta peliä. Kytke se pois päältä lopettaaksesi merkintöjen lisäämisen; jo tallennetut tiedot säilyvät.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profiili</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_ProfileSagaEntryRemove>Mitä tapahtui (jätä tyhjäksi poistaaksesi tämän merkinnän):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Muistiinpanot kohteesta {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profiilia ei voi tallentaa juuri nyt; siirtokunnan tiedot eivät ole avoinna.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mitä kielimallia palvelin suorittaa. Mini vaatii noin 2 GB näytönohjaimen muistia, Small noin 4 GB, Medium noin 8 GB ja Large noin 20 GB. Suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, jotka mahtuvat näytönohjaimeesi. Custom suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat suoritusympäristön hakemiston models-kansioon.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Tekoälyn koko määrittää, mikä kielimalli tietokoneellasi suoritetaan. Mini vaatii noin 2 Gt näytönohjaimen muistia, Small noin 4 Gt, Medium noin 8 Gt ja Large noin 20 Gt; suuremmat mallit kirjoittavat parempaa tekstiä ja niiden lataaminen kestää kauemmin. Tarjolla on vain kokoja, joita näytönohjaimesi pystyy pyörittämään. Mukautettu (Custom) suorittaa minkä tahansa .gguf-mallitiedoston, jonka asetat ajonaikaisen hakemiston models-kansioon.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} temperamentti</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} puhetapa</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} suhtautuminen tulevaisuuteen</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Muistoja järjestellään siirtolaisten nukkuessa, tarinoita kirjoitetaan henkil
     <RWAI_PatchesFailed>Joitakin osia ei voitu käynnistää, todennäköisesti koska toinen modi muuttaa samaa pelin koodia: {0}. Pelin loki nimeää jokaisen.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>osa RimWorldAI Corea</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>tervetuloikkuna ja päävalikon merkki</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>palvelimen merkki pelinäkymässä</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>tekoälymerkki peliruudulla</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>tallennusten nimet siirtokunnan historiassa</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>taustatyö (muistot, profiilit ja käännökset)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>siirtolaisten muistot tapahtumista</RWAI_FeatureMemories>

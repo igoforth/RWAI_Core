@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>aproximadamente {0} para descargar</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Recomendado para ti</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>La mejor calidad sin necesidad de una GPU potente</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Buscar actualizaciones automáticamente:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Incluir versiones de prueba:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Las versiones de prueba del servidor de IA salen antes de que la versión final esté lista para todos y pueden tener problemas. Déjalo desactivado a menos que quieras ayudar a hacer pruebas. Si lo desactivas más tarde, mantendrás la versión que tengas hasta que salga una versión regular más reciente.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(versión de prueba)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Incluir memoria de la IA en las partidas guardadas:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Registrar eventos de la colonia:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Mostrar trasfondos de RimWorldAI:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Tu plan de ChatGPT no incluye su uso en otras aplicaciones; necesitas Go, Plus o Pro. "Ver planes" abre la página de planes de ChatGPT; vuelve a iniciar sesión cuando tu plan lo permita.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Ver planos</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>La comprobación no ha finalizado</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>No se ha podido conectar con el servidor o este no ha aceptado la comprobación. Asegúrate de que esté funcionando en la dirección introducida y de que la clave, si la necesita, sea correcta.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>No se ha podido acceder a tu servidor o no se ha aceptado la comprobación. Asegúrate de que esté ejecutándose en la dirección introducida y de que la clave, si la necesita, sea correcta.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Comprobación fallida</RWAI_CustomCheckFailed>
     <RWAI_Details>Detalles</RWAI_Details>
     <RWAI_ShowDetails>Mostrar detalles</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Sin iniciar sesión</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Iniciar sesión</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Iniciando el servidor de IA...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Iniciando...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Finalizando inicio de sesión...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(en uso)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Sin configurar</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code informa de que se ha alcanzado el límite de uso de tu plan. Las solicitudes se reanudarán cuando se restablezca la ventana.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Usando Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Código de Claude, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>Servidor de IA en línea</RWAI_Online>
-    <RWAI_Busy>Servidor de IA ocupado</RWAI_Busy>
+    <RWAI_Online>IA lista</RWAI_Online>
+    <RWAI_Busy>IA ocupada</RWAI_Busy>
     <RWAI_DownloadOf>de {0}</RWAI_DownloadOf>
-    <RWAI_Error>Error del servidor de IA</RWAI_Error>
-    <RWAI_Offline>Servidor de IA fuera de línea</RWAI_Offline>
+    <RWAI_Error>Error de IA</RWAI_Error>
+    <RWAI_Offline>IA desactivada</RWAI_Offline>
     <RWAI_Paused>En pausa</RWAI_Paused>
     <RWAI_Install>Instalar</RWAI_Install>
     <RWAI_Start>Empezar</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Pausa</RWAI_Pause>
     <RWAI_PauseTip>Deja de enviar solicitudes a {0}; no se enviará nada hasta que pulses Iniciar.</RWAI_PauseTip>
     <RWAI_Restart>Reiniciar</RWAI_Restart>
-    <RWAI_Update>Buscar actualizaciones</RWAI_Update>
     <RWAI_ResetButton>Restablecer</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Abrir carpeta de registros</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Más acciones</RWAI_MoreActions>
     <RWAI_Back>Atrás</RWAI_Back>
     <RWAI_RuntimeCard>Tiempo de ejecución</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Servidor {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>actualizaciones automáticas activadas</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>actualizaciones automáticas desactivadas</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>No instalado</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Servidor {0}, {1} de archivos en {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} de archivos en {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Aún no hay archivos de ejecución. Se instalan en {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Aquí aparecerán más mods de RimWorldAI cuando estén instalados.</RWAI_MoreModsHint>
     <RWAI_Provider>Las respuestas proceden de:</RWAI_Provider>
@@ -156,8 +149,7 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_ProviderTermsChatGpt>El inicio de sesión utiliza la propia página de OpenAI en tu navegador. Su uso está cubierto por los Términos de inicio de sesión con ChatGPT y los Términos de ChatGPT de OpenAI; el uso se muestra en Ajustes &gt; Uso en chatgpt.com, donde también puedes establecer un límite para esta aplicación o desconectarla. RimWorldAI guarda el token de inicio de sesión únicamente en la carpeta RWAI de este ordenador.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI ejecuta Claude Code, el programa de Anthropic, exactamente tal y como Anthropic lo publica: la copia que instalaste personalmente o, si el juego no puede ejecutar una, una copia que descarga desde Anthropic para ti (de unos 250 MB) y que verifica con la suma de comprobación que publica Anthropic. Inicias sesión en la propia página de Anthropic en tu navegador; RimWorldAI nunca lee ni almacena tus credenciales de Claude y no envía nada a Anthropic directamente. Tu uso está cubierto por las condiciones de Anthropic para tu plan (las Condiciones del consumidor en Pro y Max, las Condiciones comerciales en Team y Enterprise) y su Política de uso. Las condiciones de Anthropic te permiten desactivar el uso de tus conversaciones para el entrenamiento desde tus ajustes de Claude. Cada solicitud cuenta como un turno dentro de los límites de tu plan o, en los planes Max y Team, de los créditos de API mensuales que incluyen; Anthropic indica que puede cambiar esto previo aviso. /usage en Claude Code muestra tus límites. RimWorldAI solo utiliza un plan de Claude: si Claude Code ha iniciado sesión con una clave de API, te pedirá que inicies sesión con tu plan y no enviará nada hasta que lo hagas.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuar con ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Inicia el servidor de IA y, a continuación, inicia sesión aquí.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>El servidor de IA no se está ejecutando.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI no se está ejecutando. Pulsa Iniciar y vuelve a intentarlo.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Esperando al navegador...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Inicia sesión para usar tu plan de ChatGPT.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Has iniciado sesión como {0}, pero ChatGPT no ha permitido que este mod use tu plan. Inicia sesión de nuevo y permítelo.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_ProviderSignOut>Cerrar sesión</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Límite de uso alcanzado</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT no está aceptando solicitudes en este momento: {0}. Los recuerdos aguardan y las descripciones del arte permanecen igual hasta que lo haga.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Esto intentará solucionar problemas eliminando y volviendo a descargar los archivos de IA.</RWAI_Reset>
-    <RWAI_ResetTitle>¿Restablecer el entorno de ejecución de la IA?</RWAI_ResetTitle>
+    <RWAI_Reset>Esto elimina los archivos del modelo y los vuelve a descargar. Los registros de tus colonias y tus inicios de sesión se conservan.</RWAI_Reset>
+    <RWAI_ResetTitle>¿Restablecer los archivos de la IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Restablecer</RWAI_ResetConfirm>
     <RWAI_Continue>Continuar</RWAI_Continue>
     <RWAI_Cancel>Cancelar</RWAI_Cancel>
     <RWAI_Close>Cerrar</RWAI_Close>
     <RWAI_Info>Más información</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Si se activa, RimWorldAI buscará la última versión en GitHub al iniciar y descargará un entorno de ejecución de IA más reciente si hay uno disponible. El servidor se detendrá durante la comprobación y se reiniciará después. Desactívalo para mantener el juego totalmente fuera de línea; aún podrás buscar actualizaciones manualmente con el botón Actualizar.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI conserva lo que genera y lo recuerda en un registro situado junto a la carpeta de configuración del juego, no en la partida guardada. Con esto activado, cada partida guardada también incluye una copia compacta del estado actual y de los eventos más recientes (unos 2 MB como máximo), para que la colonia pueda continuar en otro ordenador o desde un guardado en la nube. Desactívalo para que las partidas guardadas sean más pequeñas; el registro de este ordenador no se verá afectado.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI registra lo que ocurre en la colonia a medida que sucede: cartas y mensajes, muertes y colonos abatidos, colapsos mentales, incursiones y otros incidentes, las historias con las que se esculpen las obras de arte, conversaciones destacadas y recuerdos profundos. Cada nota va al libro mayor junto a los colonos involucrados, y es a partir de esto que se construyen los recuerdos de cada colono mientras duerme. Grabar consume pocos recursos y nunca ralentiza el juego. Desactívalo para dejar de añadir notas; lo que ya esté registrado se conservará.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Perfil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_ProfileSagaEntryRemove>Qué ocurrió (déjalo vacío para eliminar esta entrada):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Notas sobre {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>El perfil no se puede guardar en este momento; los registros de la colonia no están abiertos.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>El tamaño de la IA elige qué modelo de lenguaje ejecuta el servidor. Mini necesita unos 2 GB de memoria de vídeo, Small unos 4 GB, Medium unos 8 GB y Large unos 20 GB; los modelos más grandes escriben mejor texto y tardan más en descargarse. Solo se ofrecen los tamaños que tu tarjeta gráfica pueda soportar. Personalizado ejecuta cualquier archivo de modelo .gguf que coloques en la carpeta «models» del directorio de ejecución.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>El tamaño de la IA elige qué modelo de lenguaje se ejecuta en tu ordenador. Mini necesita unos 2 GB de memoria de vídeo, Small unos 4 GB, Medium unos 8 GB y Large unos 20 GB; los modelos más grandes escriben mejor texto y tardan más en descargarse. Solo se ofrecen los tamaños que tu tarjeta gráfica pueda soportar. Personalizado ejecuta cualquier archivo de modelo .gguf que coloques en la carpeta «models» del directorio de ejecución.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>temperamento {0}</RWAI_CardTemperament>
     <RWAI_CardSpeech>habla {0}</RWAI_CardSpeech>
     <RWAI_CardOutlook>perspectiva {0}</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben
     <RWAI_PatchesFailed>Algunas partes no pudieron iniciarse, probablemente porque otro mod modifica el mismo código del juego: {0}. El registro del juego las nombra una a una.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>una parte de RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>la ventana de bienvenida y la insignia del menú principal</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>la insignia del servidor en la pantalla de juego</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>el distintivo de la IA en la pantalla de juego</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>los nombres de las partidas guardadas en la historia de la colonia</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>el trabajo en segundo plano (recuerdos, perfiles y traducciones)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>los recuerdos de los colonos sobre lo que sucede</RWAI_FeatureMemories>

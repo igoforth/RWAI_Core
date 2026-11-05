@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>aproximativ {0} de descărcat</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Recomandat pentru tine</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Cea mai bună calitate fără o placă video puternică</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Verifică automat pentru actualizări:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Include versiunile de test:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Versiunile de test ale serverului AI apar înainte ca o lansare să fie gata pentru toată lumea și pot avea probleme. Lasă această opțiune dezactivată doar dacă nu vrei să ajuți la testare. Dacă o dezactivezi mai târziu, vei păstra versiunea pe care o ai până când o lansare obișnuită va fi mai nouă.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(versiune de test)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Include memorie AI în salvări:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Înregistrează evenimentele coloniei:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Afișează poveștile de fundal RimWorldAI:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Planul tău ChatGPT nu include utilizarea acestuia în alte aplicații; este necesar abonamentul Go, Plus sau Pro. „Vezi planurile” deschide pagina cu planuri ChatGPT; Conectează-te din nou odată ce planul îți permite.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Vezi planurile</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Verificarea nu s-a finalizat</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>Serverul nu a putut fi contactat sau nu a acceptat verificarea. Asigură-te că rulează la adresa introdusă și că cheia, dacă are nevoie de una, este corectă.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Serverul tău nu a putut fi contactat sau nu a acceptat verificarea. Asigură-te că rulează la adresa introdusă și că cheia, dacă are nevoie de una, este corectă.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Verificarea a eșuat</RWAI_CustomCheckFailed>
     <RWAI_Details>Detalii</RWAI_Details>
     <RWAI_ShowDetails>Afișează detalii</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Neautentificat</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Conectare</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Se pornește serverul IA...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Se pornește...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Se finalizează autentificarea...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(în uz)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Neconfigurat</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code raportează că limita de utilizare a planului tău a fost atinsă. Cererile vor fi reluate când fereastra de timp se resetează.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Folosind Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Cod Claude, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>Server AI Online</RWAI_Online>
-    <RWAI_Busy>Server AI ocupat</RWAI_Busy>
+    <RWAI_Online>IA pregătită</RWAI_Online>
+    <RWAI_Busy>IA este ocupată</RWAI_Busy>
     <RWAI_DownloadOf>din {0}</RWAI_DownloadOf>
-    <RWAI_Error>Eroare server AI</RWAI_Error>
-    <RWAI_Offline>Serverul AI nu este disponibil.</RWAI_Offline>
+    <RWAI_Error>Eroare AI</RWAI_Error>
+    <RWAI_Offline>IA dezactivată</RWAI_Offline>
     <RWAI_Paused>Pauză</RWAI_Paused>
     <RWAI_Install>Instalează</RWAI_Install>
     <RWAI_Start>Start</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Pauză</RWAI_Pause>
     <RWAI_PauseTip>Oprește trimiterea de cereri către {0}; nu se trimite nimic până când nu apeși pe Start.</RWAI_PauseTip>
     <RWAI_Restart>Repornire</RWAI_Restart>
-    <RWAI_Update>Caută actualizări</RWAI_Update>
     <RWAI_ResetButton>Resetează</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Deschide folderul de jurnale</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Mai multe acțiuni</RWAI_MoreActions>
     <RWAI_Back>Înapoi</RWAI_Back>
     <RWAI_RuntimeCard>Timp de rulare</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>actualizări automate activate</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>actualizări automate dezactivate</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Neinstalat</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Serverul {0}, {1} din fișiere la {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} de fișiere în {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Niciun fișier de runtime încă. Acestea sunt instalate în {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Mai multe moduri RimWorldAI vor apărea aici când sunt instalate.</RWAI_MoreModsHint>
     <RWAI_Provider>Răspunsurile vin de la:</RWAI_Provider>
@@ -156,8 +149,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProviderTermsChatGpt>Autentificarea folosește propria pagină OpenAI din browserul tău. Utilizarea ta este acoperită de Termenii de Autentificare cu ChatGPT ai OpenAI și de termenii ChatGPT; consumul apare la Setări &gt; Utilizare pe chatgpt.com, unde poți seta, de asemenea, o limită pentru această aplicație sau o poți deconecta. RimWorldAI păstrează tokenul de autentificare doar în folderul RWAI de pe acest calculator.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI rulează Claude Code, programul Anthropic, exact așa cum îl publică Anthropic: copia pe care ați instalat-o singur sau, când jocul nu poate rula una, o copie pe care o descarcă de la Anthropic pentru dumneavoastră (aproximativ 250 MB) și o verifică folosind suma de control publicată de Anthropic. Vă conectați pe propria pagină a celor de la Anthropic în browserul dumneavoastră; RimWorldAI nu citește și nu stochează niciodată datele de conectare Claude și nu trimite nimic direct către Anthropic. Utilizarea dumneavoastră este acoperită de termenii Anthropic pentru planul dumneavoastră (Termenii pentru consumatori pe Pro și Max, Termenii comerciali pe Team și Enterprise) și de Politica de utilizare a acestuia. Termenii Anthropic vă permit să renunțați la antrenarea pe conversațiile dumneavoastră din setările Claude. Fiecare solicitare reprezintă o tură din limitele planului dumneavoastră sau, pe planurile Max și Team, din creditele lunare API incluse; Anthropic menționează că poate modifica acest lucru cu o notificare prealabilă. /usage în Claude Code vă afișează limitele. RimWorldAI folosește doar un plan Claude: dacă Claude Code este conectat cu o cheie API, vă va cere să vă conectați cu planul dumneavoastră și nu trimite nimic până nu o faceți.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Continuă cu ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Pornește serverul AI, apoi conectează-te aici.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Serverul AI nu rulează.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI nu rulează. Apasă Start, apoi încearcă din nou.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Se așteaptă browserul...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Conectează-te pentru a-ți utiliza planul ChatGPT.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Autentificat ca {0}, dar ChatGPT nu a permis acestui mod să îți folosească planul. Autentifică-te din nou și permite-i.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProviderSignOut>Deconectare</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Limita de utilizare a fost atinsă</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT nu preia cereri în acest moment: {0}. Amintirile așteaptă, iar descrierile artistice rămân așa cum sunt, până când își va reveni.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Aceasta va încerca să remedieze problemele prin ștergerea și descărcarea din nou a fișierelor AI.</RWAI_Reset>
-    <RWAI_ResetTitle>Resetați timpul de execuție al IA?</RWAI_ResetTitle>
+    <RWAI_Reset>Această acțiune șterge fișierele modelului și le descarcă din nou. Înregistrările coloniilor tale și autentificările sunt păstrate.</RWAI_Reset>
+    <RWAI_ResetTitle>Resetezi fișierele IA?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetează</RWAI_ResetConfirm>
     <RWAI_Continue>Continuă</RWAI_Continue>
     <RWAI_Cancel>Anulează</RWAI_Cancel>
     <RWAI_Close>Închide</RWAI_Close>
     <RWAI_Info>Mai multe informații</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Când este activată, RimWorldAI verifică cea mai recentă versiune pe GitHub la pornire și descarcă un AI runtime mai nou dacă există unul. Serverul se oprește în timpul verificării și repornește după aceea. Dezactivează această opțiune pentru a păstra jocul complet offline; poți verifica totuși manual folosind butonul Actualizare.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI păstrează ceea ce generează și își amintește într-un registru de lângă folderul de configurare al jocului, nu în salvare. Cu această opțiune activată, fiecare salvare conține, de asemenea, o copie compactă a stării curente și a celor mai recente evenimente (cel mult aproximativ 2 MB), astfel încât colonia să poată continua pe un alt computer sau dintr-o salvare în cloud. Dezactivați-o pentru a păstra salvările mai mici; registrul de pe acest computer nu este afectat.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI notează ce se întâmplă în colonie pe măsură ce are loc: scrisori și mesaje, decese și coloniști doborâți, căderi psihice, raiduri și alte incidente, poveștile din care este sculptată arta, conversații notabile și amintiri puternice. Fiecare notă ajunge în registru împreună cu coloniștii implicați și reprezintă materialul din care sunt create amintirile fiecărui colonist în timp ce doarme. Înregistrarea consumă puține resurse și nu încetinește niciodată jocul. Oprește-o pentru a nu mai adăuga note; ce este deja înregistrat rămâne păstrat.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_ProfileSagaEntryRemove>Ce s-a întâmplat (lăsați gol pentru a șterge această intrare):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Notițe despre {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profilul nu poate fi salvat acum; înregistrările coloniei nu sunt deschise.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Dimensiunea IA alege ce model de limbaj rulează serverul. Mini necesită aproximativ 2 GB de memorie video, Small aproximativ 4 GB, Medium aproximativ 8 GB, iar Large aproximativ 20 GB; modelele mai mari scriu text mai bun și durează mai mult să fie descărcate. Sunt oferite doar dimensiunile pe care le poate suporta placa ta grafică. Opțiunea Custom rulează orice fișier de model .gguf pe care îl pui în folderul models din directorul runtime.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Dimensiunea IA alege ce model de limbaj rulează pe computerul tău. Mini are nevoie de aproximativ 2 GB de memorie video, Small de aproximativ 4 GB, Medium de aproximativ 8 GB, iar Large de aproximativ 20 GB; modelele mai mari scriu text mai bun și durează mai mult să fie descărcate. Sunt oferite doar dimensiunile pe care le poate suporta placa ta grafică. Opțiunea Personalizat (Custom) rulează orice fișier model .gguf pe care îl pui în folderul „models” din directorul runtime.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>temperament {0}</RWAI_CardTemperament>
     <RWAI_CardSpeech>discurs {0}</RWAI_CardSpeech>
     <RWAI_CardOutlook>perspectivă {0}</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Amintirile sunt sortate în timp ce coloniștii dorm, poveștile sunt scrise pe 
     <RWAI_PatchesFailed>Unele părți nu au putut porni, cel mai probabil pentru că un alt mod modifică același cod al jocului: {0}. Jurnalul jocului le numește pe fiecare.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>o parte din RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>fereastra de bun venit și insigna din meniul principal</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>insigna serverului pe ecranul de joc</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>insigna IA pe ecranul de joc</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>numele salvărilor în istoria coloniei</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>munca din fundal (amintiri, profiluri și traduceri)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>amintirile coloniștilor despre ce se întâmplă</RWAI_FeatureMemories>

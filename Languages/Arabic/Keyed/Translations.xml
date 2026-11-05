@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>حوالي {0} للتنزيل</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>موصى به لك</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>أفضل جودة بدون وحدة معالجة رسوميات (GPU) قوية</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>التحقق من التحديثات تلقائيًا:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>تضمين الإصدارات التجريبية:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>تخرج الإصدارات التجريبية من خادم الذكاء الاصطناعي قبل أن يصبح الإصدار جاهزاً للجميع، وقد تحتوي على مشاكل. اترك هذا الخيار معطلاً ما لم تكن ترغب في المساعدة في الاختبار. إيقاف تشغيله لاحقاً يحتفظ بالإصدار الذي لديك حتى يصبح الإصدار العادي أحدث.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(نسخة تجريبية)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>تضمين ذاكرة الذكاء الاصطناعي في عمليات الحفظ:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>تسجيل أحداث المستعمرة:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>إظهار قصص RimWorldAI الخلفية:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>خطة ChatGPT الخاصة بك لا تتضمن استخدامها في تطبيقات أخرى؛ يلزم استخدام خطة Go أو Plus أو Pro. يؤدي النقر على "عرض الخطط" إلى فتح صفحة خطط ChatGPT؛ يرجى تسجيل الدخول مجددًا بمجرد أن تسمح خطتك بذلك.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>عرض الخطط</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>لم ينتهِ الفحص</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>تعذر الوصول إلى الخادم أو لم يقبل الفحص. تأكد من أنه يعمل على العنوان المدخل وأن المفتاح صحيح، إذا كان يتطلب واحدًا.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>تعذر الوصول إلى الخادم الخاص بك أو لم يقبل الفحص. تأكد من أنه يعمل على العنوان المدخل ومن أن المفتاح صحيح، إذا كان يتطلب مفتاحًا.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>فشل التحقق</RWAI_CustomCheckFailed>
     <RWAI_Details>التفاصيل</RWAI_Details>
     <RWAI_ShowDetails>إظهار التفاصيل</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>لم يتم تسجيل الدخول</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>تسجيل الدخول</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>جاري بدء تشغيل خادم الذكاء الاصطناعي...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>جاري البدء...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>جاري إكمال تسجيل الدخول...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(قيد الاستخدام)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>غير معيّن</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>يفيد Claude Code بأنه تم الوصول إلى حد الاستخدام لخطتك. تستأنف الطلبات عند إعادة ضبط النافذة.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>باستخدام Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>كود كلود، {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>الخادم الذكي على الإنترنت</RWAI_Online>
-    <RWAI_Busy>خادم الذكاء الاصطناعي مشغول</RWAI_Busy>
+    <RWAI_Online>الذكاء الاصطناعي جاهز</RWAI_Online>
+    <RWAI_Busy>الذكاء الاصطناعي مشغول</RWAI_Busy>
     <RWAI_DownloadOf>من {0}</RWAI_DownloadOf>
-    <RWAI_Error>خطأ في خادم الذكاء الاصطناعي</RWAI_Error>
-    <RWAI_Offline>خادم الذكاء الاصطناعي غير متصل بالإنترنت</RWAI_Offline>
+    <RWAI_Error>خطأ في الذكاء الاصطناعي</RWAI_Error>
+    <RWAI_Offline>إيقاف الذكاء الاصطناعي</RWAI_Offline>
     <RWAI_Paused>متوقف مؤقتاً</RWAI_Paused>
     <RWAI_Install>تثبيت</RWAI_Install>
     <RWAI_Start>بدء</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>إيقاف مؤقت</RWAI_Pause>
     <RWAI_PauseTip>يتوقف عن إرسال الطلبات إلى {0}؛ لن يتم إرسال أي شيء حتى تضغط على "بدء".</RWAI_PauseTip>
     <RWAI_Restart>إعادة التشغيل</RWAI_Restart>
-    <RWAI_Update>التحقق من وجود تحديثات</RWAI_Update>
     <RWAI_ResetButton>إعادة ضبط</RWAI_ResetButton>
     <RWAI_OpenLogFolder>فتح مجلد السجل</RWAI_OpenLogFolder>
     <RWAI_MoreActions>المزيد من الإجراءات</RWAI_MoreActions>
     <RWAI_Back>رجوع</RWAI_Back>
     <RWAI_RuntimeCard>وقت التشغيل</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>الخادم {0}، {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>التحديثات التلقائية مفعّلة</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>التحديثات التلقائية متوقفة</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}، {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>غير مثبت</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>الخادم {0}، {1} من الملفات في {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}، بحجم {1} من الملفات في {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>لا توجد ملفات تشغيل حتى الآن. يتم تثبيتها في {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>ستظهر المزيد من تعديلات RimWorldAI هنا عند تثبيتها.</RWAI_MoreModsHint>
     <RWAI_Provider>تأتي الإجابات من:</RWAI_Provider>
@@ -156,8 +149,7 @@
     <RWAI_ProviderTermsChatGpt>تستعين عملية تسجيل الدخول بصفحة OpenAI الخاصة في متصفحك. يرجع استخدامك لشروط تسجيل الدخول عبر ChatGPT وشروط ChatGPT الخاضعة لـ OpenAI؛ وتظهر نسبة الاستخدام ضمن الإعدادات &gt; الاستخدام على chatgpt.com، حيث يمكنك أيضًا وضع حد أقصى لهذا التطبيق أو فصله. يحتفظ RimWorldAI برمز تسجيل الدخول فقط في مجلد RWAI على هذا الكمبيوتر.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>يقوم RimWorldAI بتشغيل Claude Code، وهو برنامج من شركة Anthropic، تمامًا كما تنشره Anthropic: النسخة التي قمت بتثبيتها بنفسك، أو، عندما لا يتمكن المحرك من تشغيل واحدة، نسخة يقوم بتنزيلها من Anthropic لأجلك (حوالي 250 ميغابايت) ويتحقق منها مقابل المجموع التدقيقي الذي تنشره Anthropic. يمكنك تسجيل الدخول في صفحة Anthropic الخاصة في متصفحك؛ لا يقرأ RimWorldAI أبدًا بيانات اعتماد Claude الخاصة بك أو يخزنها ولا يرسل أي شيء إلى Anthropic بنفسه. استخدامك مغطى بشروط Anthropic الخاصة بخطتك (الشروط الاستهلاكية في Pro وMax، والشروط التجارية في Team وEnterprise) وسياسة الاستخدام الخاصة بها. تتيح لك شروط Anthropic إمكانية إلغاء الاشتراك في التدريب على محادثاتك في إعدادات Claude الخاصة بك. كل طلب يمثل دورة واحدة مقابل حدود خطتك، أو على خطط Max وTeam، رصيد واجهة برمجة التطبيقات (API) الشهرية الشاملة لها؛ تقول Anthropic إنها قد تغير هذا بإشعار مسبق. يعرض الأمر /usage في Claude Code حدودك. يستخدم RimWorldAI خطة Claude فقط: إذا تم تسجيل الدخول إلى Claude Code باستخدام مفتاح API، فسوف يطلب منك تسجيل الدخول باستخدام خطتك ولا يرسل أي شيء حتى تفعل ذلك.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>المتابعة باستخدام ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>قم بتشغيل خادم الذكاء الاصطناعي، ثم قم بتسجيل الدخول هنا.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>خادم الذكاء الاصطناعي لا يعمل.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>برنامج RimWorldAI لا يعمل. اضغط على "بدء"، ثم حاول مرة أخرى.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>في انتظار المتصفح...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>سجّل الدخول لاستخدام خطة ChatGPT الخاصة بك.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>تم تسجيل الدخول باسم {0}، لكن ChatGPT لم يسمح لهذا النمط (mod) باستخدام خطتك. يرجى تسجيل الدخول مرة أخرى والسماح بذلك.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@
     <RWAI_ProviderSignOut>تسجيل الخروج</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>تم الوصول إلى حد الاستخدام</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>لا يستقبل ChatGPT الطلبات حالياً: {0}. ستنتظر الذكريات، وستبقى أوصاف الفن كما هي، حتى يعود للعمل.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>سيحاول ذلك إصلاح المشكلات عن طريق حذف ملفات الذكاء الاصطناعي وإعادة تنزيلها.</RWAI_Reset>
-    <RWAI_ResetTitle>هل تريد إعادة ضبط وقت تشغيل الذكاء الاصطناعي؟</RWAI_ResetTitle>
+    <RWAI_Reset>يؤدي هذا إلى حذف ملفات النموذج وتنزيلها مرة أخرى. يتم الحفاظ على سجلات مستعمراتك وتغييرات تسجيل الدخول الخاصة بك.</RWAI_Reset>
+    <RWAI_ResetTitle>إعادة ضبط ملفات الذكاء الاصطناعي؟</RWAI_ResetTitle>
     <RWAI_ResetConfirm>إعادة ضبط</RWAI_ResetConfirm>
     <RWAI_Continue>متابعة</RWAI_Continue>
     <RWAI_Cancel>إلغاء</RWAI_Cancel>
     <RWAI_Close>إغلاق</RWAI_Close>
     <RWAI_Info>المزيد من المعلومات</RWAI_Info>
-    <RWAI_AutoUpdateInfo>عند التمكين، سيتحقق RimWorldAI من أحدث إصدار على GitHub عند بدء التشغيل وسيُنزّل بيئة تشغيل ذكاء اصطناعي أحدث إن أُتيحت. سيتوقف الخادم أثناء التحقق ثم يعود للعمل بعد ذلك. قم بتعطيل هذا الخيار لإبقاء اللعبة غير متصلة بالإنترنت تمامًا؛ حيث لا يزال بإمكانك التحقق يدويًا باستخدام زر التحديث.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>يحتفظ RimWorldAI بما يأنشئه ويتذكره في سجل بجوار مجلد تهيئة اللعبة، وليس في ملف الحفظ. عند تفعيل هذا الخيار، سيحمل كل ملف حفظ أيضًا نسخة مدمجة من الحالة الحالية وأحدث الأحداث (بحد أقصى 2 ميجابايت تقريبًا)، حتى تتمكن المستعمرة من الاستمرار على كمبيوتر آخر أو من حفظ سحابي. قم بإيقاف تشغيله للحفاظ على حجم ملفات الحفظ أصغر؛ ولن يتأثر السجل الموجود على هذا الكمبيوتر.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>تسجّل RimWorldAI ما يحدث في المستعمرة فور وقوعه: الرسائل والإشعارات، حالات الوفاة وسقوط المستعمرين، الانهيارات النفسية، الغارات والحوادث الأخرى، القصص التي يُستوحى منها الفن، المحادثات البارزة والذكريات القوية. تذهب كل ملاحظة إلى السجل مع المستعمرين المعنيين بها، وهي ما تُبنى عليه ذكريات كل مستعمر أثناء نومه. التسجيل منخفض التكلفة ولا يبطئ اللعبة أبداً. قم بإيقافه للتوقف عن إضافة الملاحظات؛ بينما يظل ما تم تسجيله بالفعل محفوظاً.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>الملف الشخصي</RWAI_ProfileTab>
@@ -223,7 +214,7 @@
     <RWAI_ProfileSagaEntryRemove>ما الذي حدث (اتركه فارغاً لإزالة هذا الإدخال):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>ملاحظات حول {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>لا يمكن حفظ الملف الشخصي الآن؛ سجلات المستعمرة ليست مفتوحة.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>يحدد حجم الذكاء الاصطناعي نموذج اللغة الذي يشغله الخادم. يحتاج النموذج المصغر (Mini) إلى حوالي 2 جيجابايت من ذاكرة الفيديو، والصغير (Small) إلى حوالي 4 جيجابايت، والمتوسط (Medium) إلى حوالي 8 جيجابايت، والكبير (Large) إلى حوالي 20 جيجابايت؛ وتكتب النماذج الأكبر نصوصاً أفضل ولكنها تستغرق وقتاً أطول في التنزيل. يتم عرض الأحجام التي يمكن لبطاقة الرسوميات الخاصة بك تحملها فقط. الخيار المخصص (Custom) يشغل أي ملف نموذج بنسق ‎.gguf تضعه في مجلد النماذج (models) ضمن دليل التشغيل.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>يحدد حجم الذكاء الاصطناعي نموذج اللغة الذي يعمل على جهازك. يحتاج حجم "Mini" إلى حوالي 2 جيجابايت من ذاكرة الفيديو، و"Small" إلى حوالي 4 جيجابايت، و"Medium" إلى حوالي 8 جيجابايت، و"Large" إلى حوالي 20 جيجابايت؛ حيث تكتب النماذج الأكبر نصوصًا أفضل وتستغرق وقتًا أطول في التنزيل. يتم عرض الأحجام التي يمكن لبطاقة الرسوميات لديك تحمّلها فقط. يتيح لك الخيار المخصص "Custom" تشغيل أي ملف نموذج بصيغة .gguf تضعه في مجلد النماذج "models" ضمن دليل وقت التشغيل.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>طبع {0}</RWAI_CardTemperament>
     <RWAI_CardSpeech>أسلوب حديث {0}</RWAI_CardSpeech>
     <RWAI_CardOutlook>نظرة {0}</RWAI_CardOutlook>
@@ -350,7 +341,7 @@
     <RWAI_PatchesFailed>تعذّر تشغيل بعض الأجزاء، والأرجح أن السبب تعديل آخر يغيّر شيفرة اللعبة نفسها: {0}. يذكر سجل اللعبة كل واحد منها.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>جزء من RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>نافذة الترحيب وشارة القائمة الرئيسية</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>شارة الخادم على شاشة اللعب</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>شارة الذكاء الاصطناعي في شاشة اللعب</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>أسماء الحفظ في تاريخ المستعمرة</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>العمل في الخلفية (الذكريات والملفات الشخصية والترجمات)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>ذكريات المستعمرين عمّا يحدث</RWAI_FeatureMemories>

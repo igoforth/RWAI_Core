@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>ongeveer {0} om te downloaden</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Aanbevolen voor jou</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Beste kwaliteit zonder een krachtige GPU</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Automatisch op updates controleren:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Testversies opnemen:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Testversies van de AI-server verschijnen voordat een release voor iedereen klaar is en kunnen problemen bevatten. Laat dit uitgeschakeld behalve als je wilt helpen testen. Als je het later uitschakelt, behoud je de versie die je hebt totdat een reguliere release nieuwer is.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(testversie)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>AI-geheugen opnemen in opslagbestanden:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Kolonie-gebeurtenissen vastleggen:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Toon RimWorldAI-Achtergronden:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Je ChatGPT-abonnement omvat geen gebruik in andere apps; Go, Plus of Pro is vereist. "Abonnementen bekijken" opent de abonnementspagina van ChatGPT; meld je opnieuw aan zodra het abonnement dit toestaat.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Plannen bekijken</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Controle is niet voltooid</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>De server kon niet worden bereikt of heeft de controle niet geaccepteerd. Zorg ervoor dat deze actief is op het ingevoerde adres en dat de sleutel, als er een nodig is, juist is.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Je server kon niet worden bereikt of heeft de controle niet geaccepteerd. Zorg ervoor dat deze draait op het ingevoerde adres en dat de sleutel, indien nodig, juist is.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Controle mislukt</RWAI_CustomCheckFailed>
     <RWAI_Details>Details</RWAI_Details>
     <RWAI_ShowDetails>Details tonen</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Niet ingelogd</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Aanmelden</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>De AI-server starten...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Bezig met starten...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Aanmelden voltooien...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(in gebruik)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Niet ingesteld</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code meldt dat de verbruikslimiet van je abonnement is bereikt. Verzoeken worden hervat wanneer het venster wordt gereset.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Claude Code gebruiken</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI Server Online</RWAI_Online>
-    <RWAI_Busy>AI-server bezig</RWAI_Busy>
+    <RWAI_Online>AI gereed</RWAI_Online>
+    <RWAI_Busy>AI bezig</RWAI_Busy>
     <RWAI_DownloadOf>van {0}</RWAI_DownloadOf>
-    <RWAI_Error>AI Serverfout</RWAI_Error>
-    <RWAI_Offline>AI-server offline</RWAI_Offline>
+    <RWAI_Error>AI-fout</RWAI_Error>
+    <RWAI_Offline>AI uit</RWAI_Offline>
     <RWAI_Paused>Gepauzeerd</RWAI_Paused>
     <RWAI_Install>Installeren</RWAI_Install>
     <RWAI_Start>Starten</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Pauzeer</RWAI_Pause>
     <RWAI_PauseTip>Stopt het verzenden van verzoeken naar {0}; er wordt niets verzonden totdat u op Start drukt.</RWAI_PauseTip>
     <RWAI_Restart>Opnieuw starten</RWAI_Restart>
-    <RWAI_Update>Controleren op updates</RWAI_Update>
     <RWAI_ResetButton>Resetten</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Logmap openen</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Meer acties</RWAI_MoreActions>
     <RWAI_Back>Terug</RWAI_Back>
     <RWAI_RuntimeCard>Runtime</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automatische updates aan</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automatische updates uit</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Niet geïnstalleerd</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Server {0}, {1} van bestanden op {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} aan bestanden op {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Nog geen runtime-bestanden. Ze zijn geïnstalleerd in {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Meer RimWorldAI-mods verschijnen hier wanneer ze geïnstalleerd zijn.</RWAI_MoreModsHint>
     <RWAI_Provider>Antwoorden komen van:</RWAI_Provider>
@@ -156,8 +149,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProviderTermsChatGpt>Aanmelden gebruikt de eigen pagina van OpenAI in je browser. Je gebruik valt onder de 'Sign in with ChatGPT Terms' en de ChatGPT-voorwaarden van OpenAI; het gebruik wordt weergegeven onder Instellingen &gt; Gebruik op chatgpt.com, waar je ook een limiet voor deze app kunt instellen of de verbinding kunt verbreken. RimWorldAI bewaart het aanmeldtoken alleen in de RWAI-map op deze computer.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI voert Claude Code uit, het programma van Anthropic, precies zoals Anthropic het publiceert: het exemplaar dat je zelf hebt geïnstalleerd of, wanneer de game er geen kan uitvoeren, een exemplaar dat het voor jou downloadt van Anthropic (ongeveer 250 MB) en controleert aan de hand van de checksum die Anthropic publiceert. Je meldt je aan op Anthropics eigen pagina in je browser; RimWorldAI leest of slaat je Claude-inloggegevens nooit op en stuurt zelf niets naar Anthropic. Je gebruik valt onder de voorwaarden van Anthropic voor jouw abonnement (de Consumentenvoorwaarden bij Pro en Max, de Commerciële voorwaarden bij Team en Enterprise) en het Gebruiksbeleid. Met de voorwaarden van Anthropic kun je je afmelden voor het trainen op je gesprekken in je Claude-instellingen. Elk verzoek is één beurt die telt voor de limieten van je abonnement of, bij Max- en Team-abonnementen, de maandelijkse API-credits die ze bevatten; Anthropic geeft aan dit met een kennisgeving te kunnen wijzigen. /usage in Claude Code toont je limieten. RimWorldAI gebruikt alleen een Claude-abonnement: als Claude Code is aangemeld met een API-sleutel, vraagt het je om je aan te melden met je abonnement en verstuurt het niets totdat je dat doet.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Doorgaan met ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Start de AI-server en meld u hier aan.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>De AI-server is niet actief.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI is niet actief. Druk op Start en probeer het opnieuw.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Wachten op de browser...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Meld je aan om je ChatGPT-abonnement te gebruiken.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Aangemeld als {0}, maar ChatGPT heeft deze mod geen toestemming gegeven om je abonnement te gebruiken. Meld je opnieuw aan en verleen toestemming.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProviderSignOut>Afmelden</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Gebruikslimiet bereikt</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT neemt op dit moment geen verzoeken aan: {0}. Herinneringen moeten wachten en kunstbeschrijvingen blijven zoals ze zijn, totdat het weer werkt.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Dit zal proberen problemen op te lossen door de AI-bestanden te verwijderen en opnieuw te downloaden.</RWAI_Reset>
-    <RWAI_ResetTitle>AI-runtime resetten?</RWAI_ResetTitle>
+    <RWAI_Reset>Dit verwijdert de modelbestanden en downloadt ze opnieuw. De gegevens van je kolonies en je aanmeldingen blijven behouden.</RWAI_Reset>
+    <RWAI_ResetTitle>De AI-bestanden resetten?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Resetten</RWAI_ResetConfirm>
     <RWAI_Continue>Doorgaan</RWAI_Continue>
     <RWAI_Cancel>Annuleren</RWAI_Cancel>
     <RWAI_Close>Sluiten</RWAI_Close>
     <RWAI_Info>Meer informatie</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Wanneer dit is ingeschakeld, controleert RimWorldAI bij het opstarten de nieuwste release op GitHub en downloadt een nieuwere AI-runtime als die er is. De server stopt tijdens de controle en komt daarna weer online. Schakel dit uit om het spel volledig offline te houden; je kunt nog steeds handmatig controleren met de Update-knop.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI bewaart wat het genereert en onthoudt in een grootboek naast de configuratiemap van het spel, niet in het opslagbestand. Als dit is ingeschakeld, bevat elk opslagbestand ook een compacte kopie van de huidige status en de meest recente gebeurtenissen (maximaal ongeveer 2 MB), zodat de kolonie kan worden voortgezet op een andere computer of via een cloudopslag. Schakel dit uit om opslagbestanden kleiner te houden; het grootboek op deze computer blijft ongewijzigd.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI legt gebeurtenissen in de kolonie vast terwijl ze plaatsvinden: brieven en berichten, het overlijden of uitgeschakeld raken van bewoners, mentale inzinkingen, overvallen en andere incidenten, de verhalen waar kunst uit wordt gesneden, opmerkelijke gesprekken en sterke herinneringen. Elke notitie komt in het grootboek bij de betrokken bewoners te staan, en vormt de basis waaruit de herinneringen van elke bewoner worden opgebouwd terwijl ze slapen. Het vastleggen kost nauwelijks rekenkracht en vertraagt het spel nooit. Schakel het uit om te stoppen met het toevoegen van notities; wat al is vastgelegd, blijft bewaard.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profiel</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_ProfileSagaEntryRemove>Wat is er gebeurd (laat dit leeg om deze vermelding te verwijderen):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Notities over {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Het profiel kan nu niet worden opgeslagen; de archieven van de kolonie zijn niet geopend.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel de server uitvoert. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en duren langer om te downloaden. Alleen de groottes die je videokaart aankan worden aangeboden. Custom voert elk .gguf-modelbestand uit dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>De AI-grootte bepaalt welk taalmodel op je computer draait. Mini heeft ongeveer 2 GB videogeheugen nodig, Small ongeveer 4 GB, Medium ongeveer 8 GB en Large ongeveer 20 GB; grotere modellen schrijven betere tekst en het downloaden duurt langer. Alleen de maten die je videokaart kan ondersteunen worden aangeboden. Aangepast draait elk .gguf-modelbestand dat je in de map models van de runtime-directory plaatst.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} manier van spreken</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} kijk op de toekomst</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Herinneringen worden gesorteerd terwijl kolonisten slapen, verhalen worden gesch
     <RWAI_PatchesFailed>Sommige onderdelen konden niet starten, waarschijnlijk omdat een andere mod dezelfde spelcode wijzigt: {0}. Het logboek van het spel noemt ze allemaal.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>een onderdeel van RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>het welkomstvenster en het label in het hoofdmenu</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>het serverlabel op het speelscherm</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>de KI-badge op het speelscherm</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>opslagnamen in de geschiedenis van de kolonie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>werk op de achtergrond (herinneringen, profielen en vertalingen)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>de herinneringen van kolonisten aan wat er gebeurt</RWAI_FeatureMemories>

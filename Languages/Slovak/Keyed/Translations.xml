@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>približne {0} na stiahnutie</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Odporúčané pre vás</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>Najlepšia kvalita bez silnej GPU</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Automaticky skontrolovať aktualizácie:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Zahrnúť testovacie verzie:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Testovacie verzie AI servera vychádzajú skôr, než je vydanie pripravené pre všetkých, a môžu obsahovať chyby. Nechajte túto možnosť vypnutú, kým nechcete pomôcť s testovaním. Ak ju neskôr vypnete, zostane vám nainštalovaná verzia, kým nebude novšia bežná verzia.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(testovacia verzia)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>Zahrnúť pamäť AI do uložení:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Zaznamenávať udalosti kolónie:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>Zobraziť príbehy pozadia RimWorldAI:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>Váš plán ChatGPT nezahŕňa jeho používanie v iných aplikáciách; vyžaduje sa plán Go, Plus alebo Pro. Tlačidlo „Zobraziť plány“ otvorí stránku s plánmi ChatGPT; keď to váš plán umožní, prihláste sa znova.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Zobraziť plány</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Kontrola sa nedokončila</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>K serveru sa nepodarilo pripojiť alebo neprijal overenie. Uistite sa, že beží na zadanej adrese a že kľúč, ak je potrebný, je správny.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>Váš server nebolo možné kontaktovať alebo neakceptoval kontrolu. Uistite sa, že beží na zadanej adrese a že kľúč, ak je potrebný, je správny.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Kontrola zlyhala</RWAI_CustomCheckFailed>
     <RWAI_Details>Detaily</RWAI_Details>
     <RWAI_ShowDetails>Zobraziť podrobnosti</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Neprihlásený</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Prihlásiť sa</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Spúšťa sa server AI...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Spúšťa sa...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Dokončuje sa prihlasovanie...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(používa sa)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Nenastavené</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>Claude Code hlási, že bol dosiahnutý limit využitia vášho programu. Žiadosti budú pokračovať po reštartovaní časového okna.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Používanie Claude Code</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>Server AI online</RWAI_Online>
-    <RWAI_Busy>Server umelou inteligenciou je zaneprázdnený</RWAI_Busy>
+    <RWAI_Online>AI je pripravená</RWAI_Online>
+    <RWAI_Busy>AI je zaneprázdnená</RWAI_Busy>
     <RWAI_DownloadOf>z {0}</RWAI_DownloadOf>
-    <RWAI_Error>Chyba AI servera</RWAI_Error>
-    <RWAI_Offline>Server AI je offline</RWAI_Offline>
+    <RWAI_Error>Chyba AI</RWAI_Error>
+    <RWAI_Offline>AI vypnutá</RWAI_Offline>
     <RWAI_Paused>Pozastavené</RWAI_Paused>
     <RWAI_Install>Nainštalovať</RWAI_Install>
     <RWAI_Start>Štart</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Pauza</RWAI_Pause>
     <RWAI_PauseTip>Zastaví odosielanie požiadaviek používateľovi {0}; nič sa neodošle, kým nestlačíte Štart.</RWAI_PauseTip>
     <RWAI_Restart>Reštartovať</RWAI_Restart>
-    <RWAI_Update>Skontrolovať aktualizácie</RWAI_Update>
     <RWAI_ResetButton>Resetovať</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Otvoriť priečinok s denníkom</RWAI_OpenLogFolder>
     <RWAI_MoreActions>Viac akcií</RWAI_MoreActions>
     <RWAI_Back>Späť</RWAI_Back>
     <RWAI_RuntimeCard>Čas spustenia</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Server {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automatické aktualizácie zapnuté</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automatické aktualizácie vypnuté</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Nenainštalované</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>Server {0}, {1} zo súborov v {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} súborov v {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Zatiaľ žiadne súbory runtime. Sú nainštalované do {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>Po nainštalovaní sa tu zobrazí viac módov RimWorldAI.</RWAI_MoreModsHint>
     <RWAI_Provider>Odpovede pochádzajú z:</RWAI_Provider>
@@ -156,8 +149,7 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProviderTermsChatGpt>Prihlásenie používa vlastnú stránku OpenAI vo vašom prehliadači. Na vaše používanie sa vzťahujú podmienky Sign in with ChatGPT od OpenAI a podmienky ChatGPT; využitie sa zobrazuje v Nastavenia &gt; Využitie na chatgpt.com, kde môžete tiež nastaviť limit pre túto aplikáciu alebo ju odpojiť. RimWorldAI ukladá prihlasovací token iba v priečinku RWAI v tomto počítači.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>RimWorldAI spúšťa Claude Code, program od spoločnosti Anthropic, presne tak, ako ho Anthropic publikuje: kópiu, ktorú ste si sami nainštalovali, alebo keď hra nemôže žiadnu spustiť, kópiu, ktorú pre vás stiahne od spoločnosti Anthropic (približne 250 MB) a skontroluje jej kontrolný súčet oproti tomu, ktorý Anthropic publikuje. Prihlasujete sa na vlastnej stránke spoločnosti Anthropic vo svojom prehliadači; RimWorldAI nikdy nečíta ani neukladá vaše prihlasovacie údaje ku Claude a sám nič neodosiela spoločnosti Anthropic. Na vaše používanie sa vzťahujú podmienky spoločnosti Anthropic pre váš plán (spotrebiteľské podmienky pre plány Pro a Max, komerčné podmienky pre plány Team a Enterprise) a jej zásady používania. Podmienky spoločnosti Anthropic vám umožňujú odhlásiť sa z trénovania na vašich konverzáciách v nastaveniach služby Claude. Každá požiadavka je jeden krok započítavaný do limitov vášho plánu alebo, pri plánoch Max a Team, do mesačných kreditov API, ktoré obsahujú; Anthropic uvádza, že to môže s upozornením zmeniť. Príkaz /usage v Claude Code zobrazuje vaše limity. RimWorldAI používa iba plán Claude: ak je Claude Code prihlásený pomocou kľúča API, požiada vás o prihlásenie pomocou vášho plánu a kým tak neurobíte, nič neodosle.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Pokračovať s ChatGPT</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Spustite server AI a potom sa tu prihláste.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Server umelej inteligencie nebeží.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>RimWorldAI nebeží. Stlačte Štart a potom to skúste znova.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Čaká sa na prehliadač...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Prihláste sa, aby ste mohli používať svoj plán ChatGPT.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Prihlásený ako {0}, ale služba ChatGPT neumožnila tomuto módu použiť váš plán. Prihláste sa znova a povoľte to.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProviderSignOut>Odhlásiť sa</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Dosiahnutý limit použitia</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>ChatGPT momentálne neprijíma požiadavky: {0}. Spomienky musia počkať a opisy umeleckých diel zostanú v súčasnom stave, kým nezačne opäť fungovať.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Týmto sa pokúsi vyriešiť problémy zmazaním a opätovným stiahnutím súborov AI.</RWAI_Reset>
-    <RWAI_ResetTitle>Resetovať runtime AI?</RWAI_ResetTitle>
+    <RWAI_Reset>Týmto sa vymažú súbory modelov a znova sa stiahnu. Záznamy vašich kolónií a vaše prihlásenia zostanú zachované.</RWAI_Reset>
+    <RWAI_ResetTitle>Resetovať súbory AI?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Reštartovať</RWAI_ResetConfirm>
     <RWAI_Continue>Pokračovať</RWAI_Continue>
     <RWAI_Cancel>Zrušiť</RWAI_Cancel>
     <RWAI_Close>Zatvoriť</RWAI_Close>
     <RWAI_Info>Viac informácií</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Keď je táto možnosť povolená, RimWorldAI pri spustení skontroluje najnovšiu verziu na GitHub-e a v prípade dostupnosti stiahne novšie AI prostredie. Server sa počas kontroly pozastaví a potom sa znova spustí. Zakážte túto možnosť, ak chcete hru udržiavať úplne offline; ručnú kontrolu môžete stále vykonať pomocou tlačidla Aktualizovať.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>RimWorldAI si uchováva to, čo vygeneruje a zapamätá, v registri vedľa priečinka s konfiguráciou hry, nie v uloženej pozícii. Keď je táto možnosť zapnutá, každá uložená pozícia si so sebou nesie aj kompaktnú kópiu aktuálneho stavu a najnovších udalostí (maximálne približne 2 MB), takže kolónia môže pokračovať na inom počítači alebo z cloudového uloženia. Vypnutím tejto možnosti zmenšíte veľkosť uložených pozícií; register v tomto počítači tým nebude ovplyvnený.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>RimWorldAI si zaznamenáva udalosť v kolónii presne vtedy, keď sa stane: listy a správy, úmrtia a bezvládne postavy, psychické zrútenia, nájazdy a iné incidenty, príbehy, z ktorých sa vyrezáva umenie, pozoruhodné rozhovory a silné spomienky. Každá poznámka sa uloží do účtovnej knihy k postavám, ktorých sa týkala, a práve z nich sa počas spánku vytvárajú spomienky každej postavy. Zaznamenávanie je nenáročné a nikdy nespoomaľuje hru. Vypnutím zastavíte pridávanie poznámok; to, čo je už zaznamenané, zostane.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_ProfileSagaEntryRemove>Čo sa stalo (nechajte prázdne pre odstránenie tejto položky):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Poznámky k {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>Profil zatiaľ nie je možné uložiť; záznamy kolónie nie sú dostupné.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Veľkosť AI určuje, ktorý jazykový model server spúšťa. Verzia Mini vyžaduje približne 2 GB grafickej pamäte, Small približne 4 GB, Medium približne 8 GB a Large približne 20 GB; väčšie modely píšu lepší text a ich sťahovanie trvá dlhšie. Ponúkajú sa len veľkosti, ktoré sa zmestia do vašej grafickej karty. Možnosť Vlastné spustí akýkoľvek súbor modelu .gguf, ktorý umiestnite do priečinka models v spúšťacom adresári.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Veľkosť AI určuje, ktorý jazykový model beží na vašom počítači. Mini vyžaduje približne 2 GB grafickej pamäte, Small približne 4 GB, Medium približne 8 GB a Large približne 20 GB; väčšie modely píšu lepší text a ich sťahovanie trvá dlhšie. Ponúkajú sa len veľkosti, ktoré sa zmestia na vašu grafickú kartu. Možnosť Custom spustí ľubovoľný súbor modelu .gguf, ktorý vložíte do priečinka models v adresári runtime.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} temperament</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} prejav</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} vyhliadky do budúcnosti</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
     <RWAI_PatchesFailed>Niektoré časti sa nepodarilo spustiť, najskôr preto, že iný mod mení rovnaký kód hry: {0}. Herný log uvádza každú z nich.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>časť RimWorldAI Core</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>uvítacie okno a odznak v hlavnej ponuke</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>odznak servera na hernej obrazovke</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>odznak AI na hernej obrazovke</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>názvy uložených hier v histórii kolónie</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>práca na pozadí (spomienky, profily a preklady)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>spomienky kolonistov na to, čo sa deje</RWAI_FeatureMemories>

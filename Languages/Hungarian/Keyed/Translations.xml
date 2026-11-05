@@ -8,10 +8,6 @@
     <RWAI_WelcomeDownload>kb. {0} a letöltésig</RWAI_WelcomeDownload>
     <RWAI_WelcomeRecommended>Neked ajánlott</RWAI_WelcomeRecommended>
     <RWAI_WelcomeNoGpu>A legjobb minőség erős GPU nélkül</RWAI_WelcomeNoGpu>
-    <RWAI_AutoUpdate>Automatikus frissítések keresése:</RWAI_AutoUpdate>
-    <RWAI_IncludePrereleases>Tesztverziók beleszámítása:</RWAI_IncludePrereleases>
-    <RWAI_IncludePrereleasesInfo>Az AI-szerver tesztverziói még az előtt megjelennek, hogy a kiadás mindenki számára készen állna, így problémák léphetnek fel velük. Hagyja ezt kikapcsolva, kivéve, ha segíteni szeretne a tesztelésben. Ha később kapcsolja ki, a meglévő verzió megmarad mindaddig, amíg egy rendes kiadás újabb nem lesz nála.</RWAI_IncludePrereleasesInfo>
-    <RWAI_TestVersion>(teszt verzió)</RWAI_TestVersion>
     <RWAI_IncludeSnapshot>AI-memória megmentése a mentésekben:</RWAI_IncludeSnapshot>
     <RWAI_RecordEvents>Kolóniaesemények rögzítése:</RWAI_RecordEvents>
     <RWAI_ShowBackstories>RimWorldAI háttértörténetek megjelenítése:</RWAI_ShowBackstories>
@@ -30,13 +26,13 @@
     <RWAI_PlanNeededReason>A ChatGPT-előfizetésed nem tartalmazza a más alkalmazásokban való használatot; Go, Plus vagy Pro csomag szükséges. A "Csomagok megtekintése" megnyitja a ChatGPT csomagok oldalát; jelentkezz be újra, amint az előfizetésed ezt lehetővé teszi.</RWAI_PlanNeededReason>
     <RWAI_SeePlans>Tervek megtekintése</RWAI_SeePlans>
     <RWAI_CheckFailedTitle>Az ellenőrzés nem fejeződött be</RWAI_CheckFailedTitle>
-    <RWAI_CheckFailedReason>A szerver nem érhető el, vagy nem fogadta el az ellenőrzést. Győződj meg róla, hogy a megadott címen fut, és ha kulcs szükséges hozzá, az helyes.</RWAI_CheckFailedReason>
+    <RWAI_CheckFailedReason>A szervered nem érhető el, vagy nem fogadta el az ellenőrzést. Győződj meg róla, hogy a megadott címen fut, és ha kulcs szükséges hozzá, az helyesen van-e megadva.</RWAI_CheckFailedReason>
     <RWAI_CustomCheckFailed>Ellenőrzés sikertelen</RWAI_CustomCheckFailed>
     <RWAI_Details>Részletek</RWAI_Details>
     <RWAI_ShowDetails>Részletek megjelenítése</RWAI_ShowDetails>
     <RWAI_AccountNotSignedIn>Nincs bejelentkezve</RWAI_AccountNotSignedIn>
     <RWAI_AccountSignIn>Bejelentkezés</RWAI_AccountSignIn>
-    <RWAI_AccountStarting>Az AI-szerver indítása...</RWAI_AccountStarting>
+    <RWAI_AccountStarting>Indítás...</RWAI_AccountStarting>
     <RWAI_AccountFinishing>Bejelentkezés befejezése...</RWAI_AccountFinishing>
     <RWAI_AccountInUse>(használatban)</RWAI_AccountInUse>
     <RWAI_AccountNotSetUp>Nincs beállítva</RWAI_AccountNotSetUp>
@@ -73,11 +69,11 @@
     <RWAI_ClaudeLimitReason>A Claude Code jelentése szerint elérted a csomagod felhasználási korlátját. A kérések a korlátozási időszak lejárta után folytatódnak.</RWAI_ClaudeLimitReason>
     <RWAI_ProviderUsingClaude>Claude Code használatával</RWAI_ProviderUsingClaude>
     <RWAI_RuntimeStatusClaude>Claude Code, {0}</RWAI_RuntimeStatusClaude>
-    <RWAI_Online>AI szerver online</RWAI_Online>
-    <RWAI_Busy>AI szerver foglalt</RWAI_Busy>
+    <RWAI_Online>AI készen áll</RWAI_Online>
+    <RWAI_Busy>Az MI elfoglalt</RWAI_Busy>
     <RWAI_DownloadOf>/ {0}</RWAI_DownloadOf>
-    <RWAI_Error>Mesterséges intelligencia szerverhiba</RWAI_Error>
-    <RWAI_Offline>AI Szerver Nem Elérhető</RWAI_Offline>
+    <RWAI_Error>MI-hiba</RWAI_Error>
+    <RWAI_Offline>MI ki</RWAI_Offline>
     <RWAI_Paused>Szüneteltetve</RWAI_Paused>
     <RWAI_Install>Telepítés</RWAI_Install>
     <RWAI_Start>Indítás</RWAI_Start>
@@ -85,17 +81,14 @@
     <RWAI_Pause>Szünet</RWAI_Pause>
     <RWAI_PauseTip>Kérések küldésének leállítása a következőnek: {0}; semmi sem kerül elküldésre, amíg meg nem nyomja az Indítás gombot.</RWAI_PauseTip>
     <RWAI_Restart>Újraindítás</RWAI_Restart>
-    <RWAI_Update>Frissítések keresése</RWAI_Update>
     <RWAI_ResetButton>Visszaállítás</RWAI_ResetButton>
     <RWAI_OpenLogFolder>Naplófájlok mappájának megnyitása</RWAI_OpenLogFolder>
     <RWAI_MoreActions>További műveletek</RWAI_MoreActions>
     <RWAI_Back>Vissza</RWAI_Back>
     <RWAI_RuntimeCard>Futásidő</RWAI_RuntimeCard>
-    <RWAI_RuntimeStatus>Szerver {0}, {1}</RWAI_RuntimeStatus>
-    <RWAI_AutoUpdateOn>automatikus frissítések bekapcsolva</RWAI_AutoUpdateOn>
-    <RWAI_AutoUpdateOff>automatikus frissítések kikapcsolva</RWAI_AutoUpdateOff>
+    <RWAI_RuntimeStatus>llamafile {0}, {1}</RWAI_RuntimeStatus>
     <RWAI_RuntimeNotInstalled>Nincs telepítve</RWAI_RuntimeNotInstalled>
-    <RWAI_RuntimeFiles>{0} szerver, a fájlok {1}-a/e itt: {2}</RWAI_RuntimeFiles>
+    <RWAI_RuntimeFiles>llamafile {0}, {1} fájlméret itt: {2}</RWAI_RuntimeFiles>
     <RWAI_RuntimeFilesMissing>Még nincsenek futtatási fájlok. Telepítésük helye: {0}</RWAI_RuntimeFilesMissing>
     <RWAI_MoreModsHint>A telepített RimWorldAI módok itt fognak megjelenni.</RWAI_MoreModsHint>
     <RWAI_Provider>Válaszok forrása:</RWAI_Provider>
@@ -156,8 +149,7 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProviderTermsChatGpt>A bejelentkezés az OpenAI saját oldalát használja a böngésződben. A használatra az OpenAI Sign in with ChatGPT feltételei és a ChatGPT feltételei vonatkoznak; a használat a chatgpt.com Beállítások &gt; Használat menüpontjában látható, ahol korlátot is beállíthatsz ehhez az alkalmazáshoz, vagy lecsatlakoztathatod azt. A RimWorldAI a bejelentkezési tokent csak a számítógépen található RWAI mappában őrzi meg.</RWAI_ProviderTermsChatGpt>
     <RWAI_ProviderTermsClaudeCode>A RimWorldAI pontosan úgy futtatja az Anthropic programját, a Claude Code-ot, ahogyan azt az Anthropic közzéteszi: az Ön által telepített példányt, vagy ha a játék nem tud ilyet futtatni, egy olyan példányt, amelyet az Anthropic oldaláról tölt le Önnek (kb. 250 MB), és ellenőriz az Anthropic által közzétett ellenőrzőösszeg alapján. A saját böngészőjében jelentkezik be az Anthropic saját oldalán; a RimWorldAI soha nem olvassa el és nem tárolja az Ön Claude hitelesítési adatait, és maga semmit nem küld az Anthropicnak. Az Ön használatára az Anthropic díjcsomagjára vonatkozó feltételei (a Pro és Max csomagoknál a Fogyasztói Feltételek, a Team és Enterprise csomagoknál a Kereskedelmi Feltételek) és a Használati Szabályzata vonatkoznak. Az Anthropic feltételei lehetővé teszik, hogy a Claude beállításaiban leiratkozzon a beszélgetései tanításra történő felhasználásáról. Minden egyes kérés egy fordulónak számít a díjcsomagja korlátaival szemben, vagy a Max és Team csomagok esetében a benne foglalt havi API-keret terhére; az Anthropic előzetes értesítéssel módosíthatja ezt. A Claude Code-ban a /usage parancs megmutatja a korlátait. A RimWorldAI kizárólag Claude díjcsomagot használ: ha a Claude Code-ba API-kulccsal jelentkeztek be, megkéri Önt, hogy jelentkezzen be a díjcsomagjával, és addig semmit sem küld, amíg ezt meg nem teszi.</RWAI_ProviderTermsClaudeCode>
     <RWAI_ContinueWithChatGpt>Folytatás a ChatGPT-vel</RWAI_ContinueWithChatGpt>
-    <RWAI_ProviderStartServer>Indítsa el az AI szervert, majd jelentkezzen be itt.</RWAI_ProviderStartServer>
-    <RWAI_ProviderServerNotRunning>Az AI-szerver nem fut.</RWAI_ProviderServerNotRunning>
+    <RWAI_ProviderServerNotRunning>A RimWorldAI nem fut. Nyomd meg a Start gombot, majd próbáld újra.</RWAI_ProviderServerNotRunning>
     <RWAI_ProviderWaitingForBrowser>Várakozás a böngészőre...</RWAI_ProviderWaitingForBrowser>
     <RWAI_ProviderSignIn>Jelentkezz be a ChatGPT-előfizetésed használatához.</RWAI_ProviderSignIn>
     <RWAI_ProviderPlanNotGranted>Bejelentkezve mint {0}, de a ChatGPT nem engedélyezte a mod használatát az előfizetéseddel. Jelentkezz be újra, és engedélyezd.</RWAI_ProviderPlanNotGranted>
@@ -174,14 +166,13 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProviderSignOut>Kijelentkezés</RWAI_ProviderSignOut>
     <RWAI_ProviderLimited>Elérted a használati korlátot</RWAI_ProviderLimited>
     <RWAI_ProviderLimitDetail>A ChatGPT jelenleg nem fogad kéréseket: {0}. Az emlékek várnak, és a művészeti leírások a jelenlegi állapotukban maradnak, amíg újra nem fogad.</RWAI_ProviderLimitDetail>
-    <RWAI_Reset>Ez megpróbálja kijavítani a problémákat azáltal, hogy törli és újratölti az AI fájlokat.</RWAI_Reset>
-    <RWAI_ResetTitle>Visszaállítod az MI futtatókörnyezetet?</RWAI_ResetTitle>
+    <RWAI_Reset>Ez törli a modellfájlokat, majd újból letölti őket. A gyarmataid adatai és a bejelentkezéseid megmaradnak.</RWAI_Reset>
+    <RWAI_ResetTitle>Visszaállítod az MI-fájlokat?</RWAI_ResetTitle>
     <RWAI_ResetConfirm>Visszaállítás</RWAI_ResetConfirm>
     <RWAI_Continue>Folytatás</RWAI_Continue>
     <RWAI_Cancel>Mégse</RWAI_Cancel>
     <RWAI_Close>Bezárás</RWAI_Close>
     <RWAI_Info>További információ</RWAI_Info>
-    <RWAI_AutoUpdateInfo>Ha engedélyezve van, a RimWorldAI az indításkor ellenőrzi a legújabb kiadást a GitHubon, és letölti az újabb AI-futtatókörnyezetet, ha van ilyen. A szerver az ellenőrzés idejére leáll, majd utána újraindul. Tiltsd le ezt, ha a játékot teljesen offline szeretnéd tartani; a manuális ellenőrzést továbbra is elvégezheted a Frissítés gombbal.</RWAI_AutoUpdateInfo>
     <RWAI_IncludeSnapshotInfo>A RimWorldAI a generált és megjegyzett adatokat a játék konfigurációs mappája melletti főkönyvben tárolja, nem a mentésben. Ha ez be van kapcsolva, minden mentés tartalmazza a jelenlegi állapot és a legutóbbi események tömörített másolatát is (legfeljebb kb. 2 MB), így a kolónia egy másik számítógépen vagy felhőalapú mentésből is folytatható. Kapcsold ki, ha kisebb mentési fájlokat szeretnél; ez a számítógépen lévő főkönyvet nem érinti.</RWAI_IncludeSnapshotInfo>
     <RWAI_RecordEventsInfo>A RimWorldAI feljegyzi a kolónia eseményeit, amint megtörténnek: a leveleket és üzeneteket, a haláleseteket és harcképtelenné válásokat, a mentális összeomlásokat, a rajtaütéseket és egyéb incidenseket, a műalkotások alapjául szolgáló történeteket, a figyelemreméltó beszélgetéseket és a mély emlékeket. Minden feljegyzés bekerül a főkönyvbe az érintett telepesekkel együtt, és a telepesek ebből építik fel az emlékeiket, miközben alszanak. A rögzítés erőforrás-igénye alacsony, és soha nem lassítja a játékot. Kapcsold ki a feljegyzések hozzáadásának leállításához; a már rögzített adatok megmaradnak.</RWAI_RecordEventsInfo>
     <RWAI_ProfileTab>Profil</RWAI_ProfileTab>
@@ -223,7 +214,7 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_ProfileSagaEntryRemove>Mi történt (hadd üresen a bejegyzés eltávolításához):</RWAI_ProfileSagaEntryRemove>
     <RWAI_ProfileEditNotes>Megjegyzések erről: {0}</RWAI_ProfileEditNotes>
     <RWAI_ProfileUnavailable>A profil jelenleg nem menthető; a kolónia nyilvántartása nem érhető el.</RWAI_ProfileUnavailable>
-    <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy a szerver melyik nyelvi modellt futtatja. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak a videokártyád által elbírt méretek érhetők el. A Custom opció bármilyen .gguf modellfájlt futtat, amelyet a futtatókörnyezet models mappájába helyezel.</RWAI_ModelSizeInfo>
+    <RWAI_ModelSizeInfo>Az MI mérete határozza meg, hogy melyik nyelvi modell fut a számítógépeden. A Mini kb. 2 GB videómemóriát igényel, a Small kb. 4 GB-ot, a Medium kb. 8 GB-ot, a Large pedig kb. 20 GB-ot; a nagyobb modellek szebb szöveget írnak, de a letöltésük tovább tart. Csak olyan méretek érhetők el, amelyek elférnek a videókártyádon. A Custom lehetőség bármilyen .gguf kiterjesztésű modellfájlt elindít, amelyet a futtatókörnyezet mappáján belüli models mappába helyezel.</RWAI_ModelSizeInfo>
     <RWAI_CardTemperament>{0} vérmérsékletű</RWAI_CardTemperament>
     <RWAI_CardSpeech>{0} beszédmód</RWAI_CardSpeech>
     <RWAI_CardOutlook>{0} jövőkép</RWAI_CardOutlook>
@@ -350,7 +341,7 @@ A(z) {2} megváltoztathatja ezeket a feltételeket. Amikor a RimWorldAI alkalmaz
     <RWAI_PatchesFailed>Néhány rész nem tudott elindulni, valószínűleg mert egy másik mod ugyanazt a játékkódot módosítja: {0}. A játék naplója mindegyiket megnevezi.</RWAI_PatchesFailed>
     <RWAI_FeatureCore>a RimWorldAI Core egy része</RWAI_FeatureCore>
     <RWAI_FeatureWelcome>az üdvözlőablak és a főmenü jelvénye</RWAI_FeatureWelcome>
-    <RWAI_FeatureStatusChip>a szerver jelvénye a játékképernyőn</RWAI_FeatureStatusChip>
+    <RWAI_FeatureStatusChip>az AI jelvény a játék képernyőn</RWAI_FeatureStatusChip>
     <RWAI_FeatureSaveNames>a mentések nevei a kolónia történetében</RWAI_FeatureSaveNames>
     <RWAI_FeatureBackground>a háttérmunka (emlékek, profilok és fordítások)</RWAI_FeatureBackground>
     <RWAI_FeatureMemories>a telepesek emlékei a történtekről</RWAI_FeatureMemories>
