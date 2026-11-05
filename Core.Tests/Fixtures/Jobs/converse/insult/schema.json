@@ -1,0 +1,162 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "object",
+ "properties": {
+  "interaction": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "properties": {
+     "pawn": {
+      "type": "string",
+      "enum": [
+       "Ada",
+       "Bo"
+      ]
+     },
+     "line": {
+      "type": "string",
+      "pattern": "^(\"[^\"*\\\\\\x00-\\x1f]{1,360}\"|\\*[^\"*\\\\\\x00-\\x1f]{1,360}\\*)$"
+     }
+    },
+    "required": [
+     "pawn",
+     "line"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "changes": {
+   "type": "object",
+   "properties": {
+    "Bo→Ada": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "insulted"
+        },
+        "opinion": {
+         "type": "integer",
+         "enum": [
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5
+         ]
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "slighted"
+        },
+        "opinion": {
+         "type": "integer",
+         "enum": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1
+         ]
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "Ada→Bo": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "none"
+        },
+        "opinion": {
+         "type": "integer",
+         "const": 0
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "object",
+       "properties": {
+        "reaction": {
+         "type": "string",
+         "const": "slighted"
+        },
+        "opinion": {
+         "type": "integer",
+         "enum": [
+          -3,
+          -2,
+          -1
+         ]
+        }
+       },
+       "required": [
+        "reaction",
+        "opinion"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    }
+   },
+   "required": [
+    "Bo→Ada",
+    "Ada→Bo"
+   ],
+   "additionalProperties": false
+  },
+  "escalation": {
+   "type": "string",
+   "enum": [
+    "none",
+    "cold_shoulder"
+   ]
+  },
+  "gist": {
+   "type": "string",
+   "pattern": "^[^\"\\\\\\x00-\\x1f]{3,90}$"
+  }
+ },
+ "required": [
+  "interaction",
+  "changes",
+  "escalation",
+  "gist"
+ ],
+ "additionalProperties": false
+}

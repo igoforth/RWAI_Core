@@ -1,0 +1,24 @@
+Ada (female, 34): Ada, blunt.
+
+Bo (male, 29): Bo, proud.
+
+Where and when it happens: Evening. The dining room.
+How Ada is right now: Ada is eating.
+How Bo is right now: Bo is tired.
+
+Past interactions:
+- [t1] the leaking roof (2 days ago).
+- [t2] who ate the last berries (5 days ago).
+
+Ada might bring up:
+- [t3] shared, 2 days ago: the raid; Bo carried her inside
+- [t4] her new knife
+
+Bo might bring up:
+- [t5] a want: a table where Ada eats beside him
+
+What happens: Ada insults Bo.
+
+How things may stand between them afterwards (escalation):
+- none: it passes, and nothing more comes of it
+- cold_shoulder: the offended one refuses to talk with the other for a while
