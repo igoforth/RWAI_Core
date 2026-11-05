@@ -187,7 +187,7 @@ public static class Grounding
         var spoken = lines.FindIndex(Own);
         if (spoken < 0) return [.. lines.Take(2)];
         var other = spoken > 0 ? spoken - 1 : spoken + 1;
-        return [.. new[] { spoken, other }.Distinct().Order().Where(i => i < lines.Count).Select(i => lines[i])];
+        return [.. new[] { spoken, other }.Distinct().Where(i => i < lines.Count).Order().Select(i => lines[i])];
     }
 
     // One line of facts for a payload. pawn is whose view the line is read from; names renders the placeholders of a
