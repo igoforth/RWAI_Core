@@ -64,6 +64,7 @@ public sealed class InstalledManifest
     // Drops the records of the named files; true when any was there.
     public bool Forget(params string[] fileNames)
     {
+        ArgumentNullException.ThrowIfNull(fileNames);
         var any = false;
         foreach (var name in fileNames) any |= _files.Remove(name);
         return any;

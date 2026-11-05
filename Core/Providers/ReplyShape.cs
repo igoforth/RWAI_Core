@@ -351,7 +351,7 @@ internal sealed class GrammarBody
     public override string ToString()
     {
         Flush();
-        return string.Join(" ", parts);
+        return string.Join(' ', parts);
     }
 
     private void Flush()

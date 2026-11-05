@@ -26,8 +26,7 @@ public static class OpenAiChat
         var message = first["message"] as JsonObject;
         if (message?["tool_calls"] is JsonArray { Count: > 0 } calls && calls[0] is JsonObject call)
             return (call["function"] as JsonObject)?["arguments"]?.GetValue<string>() ?? "";
-        var content = message?["content"];
-        if (content is null) throw new ProviderException("the reply carries no text", ProviderErrorCodes.Empty);
+        var content = message?["content"] ?? throw new ProviderException("the reply carries no text", ProviderErrorCodes.Empty);
         return content.GetValue<string>().Trim();
     }
 
