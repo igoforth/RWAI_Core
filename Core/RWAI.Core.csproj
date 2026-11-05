@@ -135,6 +135,12 @@
         <Compile Include="Perception\LullDetector.cs" />
         <Compile Include="Perception\Perceivers.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
+        <Compile Include="Providers\ClaudeCodeDiscovery.cs" />
+        <Compile Include="Providers\ClaudeCodeInstall.cs" />
+        <Compile Include="Providers\ClaudeCodeLogin.cs" />
+        <Compile Include="Providers\ClaudeCodeManaged.cs" />
+        <Compile Include="Providers\ClaudeCodeProvider.cs" />
+        <Compile Include="Providers\ClaudeCodeRequest.cs" />
         <Compile Include="Providers\CustomServerProvider.cs" />
         <Compile Include="Providers\DlopenHelper.cs" />
         <Compile Include="Providers\Efforts.cs" />
@@ -146,6 +152,7 @@
         <Compile Include="Providers\LlamafileProvider.cs" />
         <Compile Include="Providers\ModelHost.cs" />
         <Compile Include="Providers\OpenAiChat.cs" />
+        <Compile Include="Providers\ProcessRunner.cs" />
         <Compile Include="Providers\ReplyShape.cs" />
         <Compile Include="Providers\StructuredRequest.cs" />
         <Compile Include="Providers\Tiers.cs" />

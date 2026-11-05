@@ -35,6 +35,7 @@ public static partial class UnixProcessHelper
     [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
     private static partial int kill(int pid, int sig);
     private const int SIGINT = 2;
+    private const int SIGTERM = 15;
 
     public static bool SendSigINT(Process process)
     {
@@ -48,6 +49,13 @@ public static partial class UnixProcessHelper
             result = kill(process.Id, SIGINT);
         }
         return result == 0;
+    }
+
+    // SIGTERM to the process itself: the stop a child is asked for before it is killed.
+    public static bool SendSigTERM(Process process)
+    {
+        ArgumentNullException.ThrowIfNull(process);
+        return kill(process.Id, SIGTERM) == 0;
     }
 }
 
