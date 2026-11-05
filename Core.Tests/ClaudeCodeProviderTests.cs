@@ -221,12 +221,7 @@ public class ClaudeCodeProviderTests : IDisposable
     {
         var probes = 0;
         var clock = DateTimeOffset.UtcNow;
-        var provider = Make(new FakeProcessRunner(), probes: _ =>
-        {
-            probes++;
-            return Task.FromResult(ReadyProbe() with { TakenAt = clock });
-        });
-        provider = new ClaudeCodeProvider(Layout, new FakeProcessRunner(), _http, Parent, _ =>
+        var provider = new ClaudeCodeProvider(Layout, new FakeProcessRunner(), _http, Parent, _ =>
         {
             probes++;
             return Task.FromResult(ReadyProbe() with { TakenAt = clock });
@@ -604,12 +599,6 @@ public class ClaudeCodeProviderTests : IDisposable
         var waits = new List<TimeSpan>();
         var probes = new List<int>();
         var provider = MakeWaiting(runner, waits, TimeSpan.FromSeconds(20), probes);
-        var timeouts = new List<double>();
-        runner.Rules.Add(spec =>
-        {
-            if (FakeProcessRunner.IsJob(spec)) timeouts.Add(0);
-            return null;
-        });
         await provider.StartAsync(CancellationToken.None);
 
         var reply = await provider.CompleteAsync(Request(timeoutSeconds: 120), "Answer.", CancellationToken.None);

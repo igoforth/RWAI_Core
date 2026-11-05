@@ -51,6 +51,7 @@ public static class ProcessRunning
     public static async Task<ProcessResult> RunAsync(this IProcessRunner runner, ProcessSpec spec, TimeSpan timeout, TimeSpan grace, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(runner);
+        ArgumentNullException.ThrowIfNull(spec);
         using var child = runner.Start(spec);
         using var bounded = CancellationTokenSource.CreateLinkedTokenSource(token);
         bounded.CancelAfter(timeout);

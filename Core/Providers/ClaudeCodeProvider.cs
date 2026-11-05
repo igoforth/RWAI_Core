@@ -331,7 +331,7 @@ public sealed class ClaudeCodeProvider : IProvider, IClaudeCodeAccount, IDisposa
         Set(s => s.Counting(usage) with { Model = envelope.Model.Length > 0 ? envelope.Model : s.Model });
         if (envelope.IsError || !string.Equals(envelope.Subtype, "success", StringComparison.Ordinal))
         {
-            var text = envelope.Errors.Count > 0 ? string.Join(" ", envelope.Errors) : envelope.Result;
+            var text = envelope.Errors.Count > 0 ? string.Join(' ', envelope.Errors) : envelope.Result;
             var kind = ClaudeOutcomes.Classify(text, envelope.ApiErrorStatus);
             var message = $"claude {envelope.Subtype}: {ClaudeCodeDiscovery.Clip(text, 300)}".Trim();
             Apply(kind, message);

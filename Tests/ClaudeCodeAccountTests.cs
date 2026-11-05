@@ -172,7 +172,7 @@ public class ClaudeCodeAccountTests
         account.RequestSetup();
         Assert.Equal(ClaudeCodeAccount.Phase.Starting, account.Activity);
         Assert.True(account.Pending);
-        account.Pump(RuntimeState.Starting);
+        account.Pump();
         Settle(account);
 
         Assert.Equal(["install:False", "install_status", "install_status", "account", "login", "login_status:login-1", "login_status:login-1", "account"], provider.Calls);
@@ -192,7 +192,7 @@ public class ClaudeCodeAccountTests
         provider.LoginPolls.Enqueue(new("failed", "claude auth login exited 1: OAuth error: access denied", null));
 
         account.RequestSetup();
-        account.Pump(RuntimeState.Starting);
+        account.Pump();
         Settle(account);
 
         Assert.DoesNotContain(provider.Calls, call => call.StartsWith("install", StringComparison.Ordinal));
@@ -209,7 +209,7 @@ public class ClaudeCodeAccountTests
         provider.InstallPolls.Enqueue(new("failed", 100, 100, 100, "2.1.292", "Claude Code 2.1.292 did not verify (checksum mismatch); the download was discarded"));
 
         account.RequestSetup();
-        account.Pump(RuntimeState.Starting);
+        account.Pump();
         Settle(account);
 
         Assert.Equal(ClaudeCodeAccount.Phase.Failed, account.Activity);
@@ -227,7 +227,7 @@ public class ClaudeCodeAccountTests
         provider.KeepPending = true;
 
         account.RequestSetup();
-        account.Pump(RuntimeState.Online);
+        account.Pump();
         Assert.True(SpinWait.SpinUntil(() => provider.Calls.Contains("login", StringComparer.Ordinal), 5000));
         Assert.True(SpinWait.SpinUntil(() => provider.Calls.Contains("login_status:login-1", StringComparer.Ordinal), 5000));
         account.Cancel();
@@ -244,7 +244,7 @@ public class ClaudeCodeAccountTests
 
         account.RequestSignOut();
         Assert.True(account.Pending);
-        account.Pump(RuntimeState.Disabled);
+        account.Pump();
         Settle(account);
 
         Assert.Equal(["logout"], provider.Calls);
@@ -259,7 +259,7 @@ public class ClaudeCodeAccountTests
         provider.LogoutFailure = new ProviderException("the player's own Claude Code is signed out from Claude Code itself", ProviderErrorCodes.NotManaged);
 
         account.RequestSignOut();
-        account.Pump(RuntimeState.Online);
+        account.Pump();
         Settle(account);
 
         Assert.Equal(ClaudeCodeAccount.Phase.Failed, account.Activity);
@@ -285,7 +285,7 @@ public class ClaudeCodeAccountTests
 
         account.RequestUninstall();
         Assert.Equal(ClaudeCodeAccount.Phase.Starting, account.Activity);
-        account.Pump(RuntimeState.Online);
+        account.Pump();
         Settle(account);
 
         Assert.Equal(["uninstall"], provider.Calls);
@@ -304,7 +304,7 @@ public class ClaudeCodeAccountTests
         provider.UninstallFailure = new ProviderException("could not remove claude.exe: in use", ProviderErrorCodes.InUse);
 
         account.RequestUninstall();
-        account.Pump(RuntimeState.Online);
+        account.Pump();
         Assert.True(SpinWait.SpinUntil(() => account.Activity == ClaudeCodeAccount.Phase.Failed, 5000), $"still {account.Activity}");
 
         Assert.Equal(ClaudeCodeAccount.Operation.Uninstall, account.FailedOperation);

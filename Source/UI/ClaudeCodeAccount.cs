@@ -191,7 +191,7 @@ public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? li
     public void Refresh() => _ = Task.Run(ReadRecordAsync, CancellationToken.None);
 
     // Called each frame by whoever draws the account: a pending request begins.
-    public void Pump(RuntimeState state)
+    public void Pump()
     {
         Request begin;
         int mine;

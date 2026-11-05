@@ -112,7 +112,7 @@ public sealed class ClaudeCodeLogin(IProcessRunner runner, string executable, IR
         var output = child.Stdout + child.Stderr;
         if (output.Length > OutputLimit) output = output[^OutputLimit..];
         var lines = output.Split('\n').Select(line => PrintedUrlPattern.Replace(line, "<url>").Trim()).Where(line => line.Length > 0).ToList();
-        var tail = string.Join(" ", lines.Skip(Math.Max(0, lines.Count - 4)));
+        var tail = string.Join(' ', lines.Skip(Math.Max(0, lines.Count - 4)));
         return tail.Length > 400 ? tail[..400] : tail;
     }
 
