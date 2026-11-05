@@ -6,7 +6,6 @@ public class ServerStatusSnapshotTests
 
     [Theory]
     [InlineData(RuntimeState.Disabled, ServerStatus.Offline)]
-    [InlineData(RuntimeState.CheckingUpdate, ServerStatus.Busy)]
     [InlineData(RuntimeState.Installing, ServerStatus.Busy)]
     [InlineData(RuntimeState.Starting, ServerStatus.Busy)]
     [InlineData(RuntimeState.Online, ServerStatus.Online)]

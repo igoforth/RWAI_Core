@@ -8,27 +8,27 @@ public class DevLogExportTests
     public void A_line_carries_time_tick_thread_category_level_and_fields()
     {
         var ring = new TraceRing(8) { Tick = 1200, MainThreadId = Environment.CurrentManagedThreadId };
-        var category = new TraceCategory("Rpc", ring, LogLevel.Trace);
+        var category = new TraceCategory("Provider", ring, LogLevel.Trace);
         _ = ring.Write(category, LogLevel.Warning, TraceKind.Message, "slow\nsecond line", fields: [new TraceField("job", "4")]);
         var record = ring.ReadSince(0).Single();
 
         var line = DevLogExport.Line(record);
 
-        Assert.Equal($"{record.UtcTime:HH:mm:ss.fff} 1200 T{record.ThreadId}* Rpc WARNING slow\n    second line [job=4]", line);
+        Assert.Equal($"{record.UtcTime:HH:mm:ss.fff} 1200 T{record.ThreadId}* Provider WARNING slow\n    second line [job=4]", line);
     }
 
     [Fact]
     public void Span_lines_mark_the_kind_and_the_duration()
     {
         var ring = new TraceRing(8);
-        var category = new TraceCategory("Rpc", ring, LogLevel.Trace);
+        var category = new TraceCategory("Provider", ring, LogLevel.Trace);
         using (category.Method($"x"))
         {
         }
         var records = ring.ReadSince(0);
 
-        Assert.Contains(" Rpc DEBUG > ", DevLogExport.Line(records[0]), StringComparison.Ordinal);
-        Assert.Matches(@" Rpc DEBUG < \d+\.\dms ", DevLogExport.Line(records[1]));
+        Assert.Contains(" Provider DEBUG > ", DevLogExport.Line(records[0]), StringComparison.Ordinal);
+        Assert.Matches(@" Provider DEBUG < \d+\.\dms ", DevLogExport.Line(records[1]));
         Assert.Equal("-", DevLogExport.Line(records[0]).Split(' ')[1]);
     }
 

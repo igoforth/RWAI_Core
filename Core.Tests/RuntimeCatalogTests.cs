@@ -17,14 +17,12 @@ public class RuntimeCatalogTests
     }
 
     [Fact]
-    public void The_download_is_the_runtime_files_plus_the_tier_model_or_the_files_alone_for_a_hosted_provider()
+    public void The_download_is_llamafile_plus_the_tier_model_and_nothing_for_a_hosted_provider()
     {
-        var files = RuntimeCatalog.PythonExpectedBytes + RuntimeCatalog.Llamafile.ExpectedBytes + RuntimeCatalog.Server.ExpectedBytes;
-
-        Assert.Equal(files, RuntimeCatalog.RuntimeFilesBytes);
-        Assert.Equal(files, RuntimeCatalog.DownloadBytes(null));
-        Assert.Equal(files + RuntimeCatalog.Medium.ExpectedBytes, RuntimeCatalog.DownloadBytes(ModelSize.MEDIUM));
-        Assert.Equal(files + RuntimeCatalog.Mini.ExpectedBytes, RuntimeCatalog.DownloadBytes(ModelSize.CUSTOM));
+        Assert.Equal(RuntimeCatalog.Llamafile.ExpectedBytes, RuntimeCatalog.RuntimeFilesBytes);
+        Assert.Equal(0L, RuntimeCatalog.DownloadBytes(null));
+        Assert.Equal(RuntimeCatalog.Llamafile.ExpectedBytes + RuntimeCatalog.Medium.ExpectedBytes, RuntimeCatalog.DownloadBytes(ModelSize.MEDIUM));
+        Assert.Equal(RuntimeCatalog.Llamafile.ExpectedBytes + RuntimeCatalog.Mini.ExpectedBytes, RuntimeCatalog.DownloadBytes(ModelSize.CUSTOM));
     }
 
     [Theory]
@@ -33,7 +31,7 @@ public class RuntimeCatalogTests
     [InlineData(ModelSize.SMALL, "Qwen3.5-4B-Q4_K_M.gguf")]
     [InlineData(ModelSize.MINI, "Qwen3.5-2B-Q4_K_M.gguf")]
     [InlineData(ModelSize.CUSTOM, null)]
-    public void ModelFileFor_names_the_tier_file_and_leaves_custom_to_the_server(ModelSize size, string? expectedFile)
+    public void ModelFileFor_names_the_tier_file_and_leaves_custom_to_the_models_folder(ModelSize size, string? expectedFile)
     {
         Assert.Equal(expectedFile, RuntimeCatalog.ModelFileFor(size));
     }
@@ -78,34 +76,25 @@ public class RuntimeCatalogTests
         Assert.Equal(expected, RuntimeCatalog.UsesChineseDomains(language));
     }
 
-    [Theory]
-    [InlineData("llamafile-0.8.13", true)]
-    [InlineData("llamafile-0.8.13.zip", false)]     // the bare binary only; the .zip and -thin variants are not it
-    [InlineData("llamafile-bench-0.8.13", false)]
-    [InlineData("llamafiler-0.8.13", false)]
-    [InlineData("zipalign-0.8.13", false)]
-    public void Llamafile_asset_pattern(string assetName, bool matches)
+    [Fact]
+    public void Llamafile_is_pinned_to_one_release_asset()
     {
-        Assert.Equal(matches, RuntimeCatalog.Llamafile.NamePattern.IsMatch(assetName));
-    }
-
-    [Theory]
-    [InlineData("AIServer.pyz", true)]
-    [InlineData("bootstrap.py", false)]
-    [InlineData("AIServer.pyz.sha256", true)]
-    public void Server_asset_pattern(string assetName, bool matches)
-    {
-        Assert.Equal(matches, RuntimeCatalog.Server.NamePattern.IsMatch(assetName));
+        var llamafile = RuntimeCatalog.Llamafile;
+        Assert.Equal(RuntimeCatalog.LlamafileRelease, llamafile.Tag);
+        Assert.Equal($"https://github.com/mozilla-ai/llamafile/releases/download/{RuntimeCatalog.LlamafileRelease}/llamafile-{RuntimeCatalog.LlamafileRelease}", llamafile.Url.AbsoluteUri);
+        Assert.Equal(OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile", llamafile.FileName);
+        Assert.Matches(@"^\d+\.\d+\.\d+$", RuntimeCatalog.LlamafileRelease);
     }
 
     [Fact]
-    public void File_names_match_what_CheckConfigured_looks_for()
+    public void File_names_match_what_the_layout_looks_for()
     {
         var layout = new RuntimeLayout(Path.Combine(Path.GetTempPath(), "rwai-layout"));
-        Assert.Equal(Path.Combine(layout.Root, "bin", OperatingSystem.IsWindows() ? "python.exe" : "python"), layout.Python);
         Assert.Equal(Path.Combine(layout.Root, "bin", OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile"), layout.Llamafile);
-        Assert.Equal(Path.Combine(layout.Root, "AIServer.pyz"), layout.Server);
-        Assert.Equal(Path.Combine(layout.Root, ".version"), layout.Version);
+        Assert.Equal(Path.Combine(layout.Root, "installed.json"), layout.Installed);
+        Assert.Equal(Path.Combine(layout.Root, "providers"), layout.Providers);
+        Assert.Equal(Path.Combine(layout.Root, "tmp"), layout.Tmp);
         Assert.Equal(Path.Combine(layout.Root, "models", "Qwen3.5-2B-Q4_K_M.gguf"), layout.ModelPath(RuntimeCatalog.Mini));
+        Assert.Equal(layout.ModelPath(RuntimeCatalog.Mini), layout.ModelPath(RuntimeCatalog.Mini.FileName));
     }
 }

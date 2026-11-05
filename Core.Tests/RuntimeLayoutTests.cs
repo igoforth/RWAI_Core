@@ -11,8 +11,7 @@ public class RuntimeLayoutTests : IDisposable
     {
         Directory.CreateDirectory(_layout.Bin);
         Directory.CreateDirectory(_layout.Models);
-        foreach (var path in new[] { _layout.Python, _layout.Llamafile, _layout.Server, _layout.Version })
-            File.WriteAllText(path, "x");
+        File.WriteAllText(_layout.Llamafile, "x");
     }
 
     private void WriteModel(ModelSpec model, long bytes = 4096)
@@ -38,7 +37,7 @@ public class RuntimeLayoutTests : IDisposable
     }
 
     [Fact]
-    public void Runtime_files_without_a_model_are_incomplete()
+    public void Llamafile_without_a_model_is_incomplete()
     {
         WriteRuntimeFiles();
         Assert.True(_layout.HasRuntimeFiles);
@@ -61,7 +60,7 @@ public class RuntimeLayoutTests : IDisposable
     {
         WriteRuntimeFiles();
         WriteModel(RuntimeCatalog.Mini, bytes: 4096);
-        RecordAsInstalled(_layout.Python, _layout.Llamafile, _layout.Server, _layout.ModelPath(RuntimeCatalog.Mini));
+        RecordAsInstalled(_layout.Llamafile, _layout.ModelPath(RuntimeCatalog.Mini));
 
         Assert.True(_layout.IsComplete(RuntimeCatalog.Mini));
         Assert.True(_layout.HasRuntimeFiles);
@@ -72,14 +71,14 @@ public class RuntimeLayoutTests : IDisposable
     {
         WriteRuntimeFiles();
         WriteModel(RuntimeCatalog.Mini, bytes: 4096);
-        RecordAsInstalled(_layout.Python, _layout.Llamafile, _layout.Server, _layout.ModelPath(RuntimeCatalog.Mini));
+        RecordAsInstalled(_layout.Llamafile, _layout.ModelPath(RuntimeCatalog.Mini));
 
         File.WriteAllText(_layout.ModelPath(RuntimeCatalog.Mini), "truncated");
         Assert.False(_layout.IsComplete(RuntimeCatalog.Mini));
 
         WriteModel(RuntimeCatalog.Mini, bytes: 4096);
         Assert.True(_layout.IsComplete(RuntimeCatalog.Mini));
-        File.WriteAllText(_layout.Server, "xx");
+        File.WriteAllText(_layout.Llamafile, "xx");
         Assert.False(_layout.HasRuntimeFiles);
         Assert.False(_layout.IsComplete(RuntimeCatalog.Mini));
     }
@@ -89,7 +88,7 @@ public class RuntimeLayoutTests : IDisposable
     {
         WriteRuntimeFiles();
         WriteModel(RuntimeCatalog.Mini, bytes: 1);
-        RecordAsInstalled(_layout.Python);
+        RecordAsInstalled(_layout.Llamafile);
 
         Assert.True(_layout.IsComplete(RuntimeCatalog.Mini));
 
@@ -119,12 +118,53 @@ public class RuntimeLayoutTests : IDisposable
     }
 
     [Fact]
-    public void Missing_runtime_file_is_incomplete()
+    public void Missing_llamafile_is_incomplete()
     {
         WriteRuntimeFiles();
         WriteModel(RuntimeCatalog.Mini);
-        File.Delete(_layout.Version);
+        File.Delete(_layout.Llamafile);
         Assert.False(_layout.IsComplete(RuntimeCatalog.Mini));
+    }
+
+    [Fact]
+    public void Superseded_files_of_an_earlier_layout_are_removed_and_everything_else_kept()
+    {
+        WriteRuntimeFiles();
+        WriteModel(RuntimeCatalog.Mini);
+        Directory.CreateDirectory(_layout.Ledgers);
+        File.WriteAllText(Path.Combine(_layout.Ledgers, "world.db"), "ledger");
+        File.WriteAllText(Path.Combine(_layout.Bin, "python"), "cosmopolitan python");
+        File.WriteAllText(Path.Combine(_root, "AIServer.pyz"), "zip");
+        File.WriteAllText(Path.Combine(_root, ".version"), "v0.9.0");
+        Directory.CreateDirectory(Path.Combine(_root, "python-123456", "lib"));
+        File.WriteAllText(Path.Combine(_root, "python-123456", "lib", "x.pyc"), "x");
+        var installed = InstalledManifest.Load(_layout.Installed);
+        installed.Record(Path.Combine(_layout.Bin, "python"), 19, "https://cosmo.zip", DateTime.UtcNow);
+        installed.Record(Path.Combine(_root, "AIServer.pyz"), 3, "v0.9.0", DateTime.UtcNow);
+        installed.Record(_layout.Llamafile, 1, "0.10.6", DateTime.UtcNow);
+        installed.Save(_layout.Installed);
+
+        _layout.RemoveSuperseded();
+
+        Assert.False(File.Exists(Path.Combine(_layout.Bin, "python")));
+        Assert.False(File.Exists(Path.Combine(_root, "AIServer.pyz")));
+        Assert.False(File.Exists(Path.Combine(_root, ".version")));
+        Assert.False(Directory.Exists(Path.Combine(_root, "python-123456")));
+        Assert.True(File.Exists(_layout.Llamafile));
+        Assert.True(File.Exists(_layout.ModelPath(RuntimeCatalog.Mini)));
+        Assert.True(File.Exists(Path.Combine(_layout.Ledgers, "world.db")));
+        var after = InstalledManifest.Load(_layout.Installed);
+        Assert.Equal(["llamafile", OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile"], [after.Files.Keys.Single(), Path.GetFileName(_layout.Llamafile)]);
+    }
+
+    [Fact]
+    public void Removing_superseded_files_is_quiet_when_there_are_none()
+    {
+        _layout.RemoveSuperseded();
+        Assert.False(Directory.Exists(_root));
+        WriteRuntimeFiles();
+        _layout.RemoveSuperseded();
+        Assert.True(File.Exists(_layout.Llamafile));
     }
 
     public void Dispose()

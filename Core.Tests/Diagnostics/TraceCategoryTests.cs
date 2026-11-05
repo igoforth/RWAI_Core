@@ -148,8 +148,8 @@ public class TraceCategoryTests
         Assert.Same(a, b);
         Assert.Same(DevLog.Enable(), a.Ring);
         Assert.Contains(a, DevLog.Categories);
-        Assert.Contains(DevLog.Rpc, DevLog.Categories);
-        Assert.Equal("Rpc", DevLog.Rpc.Name);
+        Assert.Contains(DevLog.Provider, DevLog.Categories);
+        Assert.Equal("Provider", DevLog.Provider.Name);
         Assert.Equal("TraceCategoryTests", a.ToString());
     }
 

@@ -1,139 +1,96 @@
-using NuGet.Versioning;
-
 namespace AICore.Tests;
 
-public class RuntimeInstallTests
+public class RuntimeInstallTests : IDisposable
 {
-    [Theory]
-    [InlineData("v0.2.3-alpha", "0.2.3-alpha")]
-    [InlineData("0.2.3-alpha", "0.2.3-alpha")]
-    [InlineData("  v1.0.0\n", "1.0.0")]
-    public void ParseVersion_strips_the_v_prefix_and_whitespace(string raw, string expected)
-    {
-        Assert.Equal(SemanticVersion.Parse(expected), RuntimeInstall.ParseVersion(raw));
-    }
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "rwai-install-" + Guid.NewGuid().ToString("N"));
 
-    [Fact]
-    public void ParseVersion_orders_prereleases_before_releases()
+    private RuntimeLayout WriteLocalInstall(string llamafileTag = RuntimeCatalog.LlamafileRelease)
     {
-        Assert.True(RuntimeInstall.ParseVersion("v0.2.3-alpha") < RuntimeInstall.ParseVersion("v0.2.3"));
-        Assert.True(RuntimeInstall.ParseVersion("v0.2.3") < RuntimeInstall.ParseVersion("v0.3.0-alpha"));
-    }
-
-    [Fact]
-    public void ServerVersion_has_a_floor_before_install_and_reads_the_pin_after()
-    {
-        var root = Path.Combine(Path.GetTempPath(), "rwai-install-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(root);
-        try
-        {
-            var layout = new RuntimeLayout(root);
-            Assert.Equal("0.1.0-alpha", new RuntimeInstall(layout).ServerVersion);
-
-            File.WriteAllText(layout.Version, "v0.4.0\n");
-            Assert.Equal("0.4.0", new RuntimeInstall(layout).ServerVersion);
-        }
-        finally
-        {
-            Directory.Delete(root, recursive: true);
-        }
-    }
-
-    [Fact]
-    public async Task An_update_is_available_when_no_version_is_pinned()
-    {
-        var root = Path.Combine(Path.GetTempPath(), "rwai-install-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(root);
-        try
-        {
-            Assert.True(await new RuntimeInstall(new RuntimeLayout(root)).UpdateAvailableAsync(CancellationToken.None));
-        }
-        finally
-        {
-            Directory.Delete(root, recursive: true);
-        }
-    }
-
-    [Fact]
-    public void Delete_empties_the_runtime_directory_and_forgets_the_version()
-    {
-        var root = Path.Combine(Path.GetTempPath(), "rwai-install-" + Guid.NewGuid().ToString("N"));
-        var layout = new RuntimeLayout(root);
+        var layout = new RuntimeLayout(_root);
         Directory.CreateDirectory(layout.Bin);
-        File.WriteAllText(layout.Version, "v0.4.0");
-        var install = new RuntimeInstall(layout);
-        Assert.Equal("0.4.0", install.ServerVersion);
-        try
-        {
-            install.Delete();
-
-            Assert.True(Directory.Exists(root));
-            Assert.False(Directory.Exists(layout.Bin));
-            Assert.Equal("0.1.0-alpha", install.ServerVersion);
-        }
-        finally
-        {
-            Directory.Delete(root, recursive: true);
-        }
+        Directory.CreateDirectory(layout.Models);
+        File.WriteAllText(layout.Llamafile, "llamafile");
+        File.WriteAllText(layout.ModelPath(RuntimeCatalog.Mini), "weights");
+        var installed = InstalledManifest.Load(layout.Installed);
+        installed.Record(layout.Llamafile, 9, llamafileTag, DateTime.UtcNow);
+        installed.Record(layout.ModelPath(RuntimeCatalog.Mini), 7, RuntimeCatalog.Mini.FileName, DateTime.UtcNow);
+        installed.Save(layout.Installed);
+        return layout;
     }
 
     [Fact]
-    public void A_hosted_provider_is_complete_with_the_runtime_files_alone()
+    public void LlamafileVersion_is_empty_before_install_and_the_recorded_tag_after()
     {
-        var root = Path.Combine(Path.GetTempPath(), "rwai-install-" + Guid.NewGuid().ToString("N"));
-        try
-        {
-            var layout = new RuntimeLayout(root);
-            Directory.CreateDirectory(layout.Bin);
-            Directory.CreateDirectory(layout.Models);
-            foreach (var path in new[] { layout.Python, layout.Llamafile, layout.Server })
-                File.WriteAllText(path, "x");
-            File.WriteAllText(layout.Version, "v0.4.0");
+        var layout = new RuntimeLayout(_root);
+        Directory.CreateDirectory(_root);
+        Assert.Equal("", new RuntimeInstall(layout).LlamafileVersion);
 
-            var provider = ModelProvider.ChatGpt;
-            var install = new RuntimeInstall(layout, () => provider);
-            Assert.True(install.HasRuntimeFiles);
-            Assert.True(install.IsComplete(ModelSize.MINI));
-            provider = ModelProvider.Local;
-            Assert.False(install.IsComplete(ModelSize.MINI));
-            Assert.False(new RuntimeInstall(layout).IsComplete(ModelSize.MINI));
-
-            File.Delete(layout.Server);
-            provider = ModelProvider.ChatGpt;
-            Assert.False(install.IsComplete(ModelSize.MINI));
-        }
-        finally
-        {
-            Directory.Delete(root, recursive: true);
-        }
+        WriteLocalInstall();
+        Assert.Equal(RuntimeCatalog.LlamafileRelease, new RuntimeInstall(layout).LlamafileVersion);
     }
 
-    [Theory]
-    [InlineData("v0.9.0-alpha", false, false)] // a prerelease is installed, test versions off: v0.8.0 is below it, no downgrade
-    [InlineData("v0.9.0-alpha", true, true)]   // test versions on: v0.9.1-beta is above
-    [InlineData("v0.7.0", false, true)]        // a regular release above what is installed
-    [InlineData("v0.8.0", false, false)]       // nothing newer among regular releases
-    public async Task The_update_check_offers_only_what_the_installer_would_choose(string installed, bool includePrereleases, bool expected)
+    [Fact]
+    public void A_local_install_is_complete_only_at_the_pinned_llamafile_release()
     {
-        var root = Path.Combine(Path.GetTempPath(), "rwai-install-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(root);
-        try
-        {
-            var layout = new RuntimeLayout(root);
-            File.WriteAllText(layout.Version, installed);
-            var handler = new FakeHttpHandler().Json(GitHubReleaseClient.ReleasesUrl(RuntimeCatalog.ServerRepo), """
-                [ { "tag_name": "v0.9.1-beta", "prerelease": true, "assets": [ { "name": "AIServer.pyz", "browser_download_url": "https://example.test/beta" } ] },
-                  { "tag_name": "v0.8.0", "assets": [ { "name": "AIServer.pyz", "browser_download_url": "https://example.test/stable" } ] } ]
-                """);
-            using var http = handler.CreateClient();
-            var install = new RuntimeInstall(layout, http, includePrereleases: () => includePrereleases);
+        var layout = WriteLocalInstall();
+        Assert.True(new RuntimeInstall(layout).IsComplete(ModelSize.MINI));
+        Assert.False(new RuntimeInstall(layout).IsComplete(ModelSize.SMALL));
 
-            Assert.Equal(expected, await install.UpdateAvailableAsync(CancellationToken.None));
-            Assert.Equal(installed.Contains("-alpha", StringComparison.Ordinal), install.IsPrerelease);
-        }
-        finally
-        {
-            Directory.Delete(root, recursive: true);
-        }
+        WriteLocalInstall(llamafileTag: "0.9.3");
+        Assert.False(new RuntimeInstall(layout).IsComplete(ModelSize.MINI));
+    }
+
+    [Fact]
+    public void A_hosted_provider_is_complete_with_nothing_on_disk()
+    {
+        var layout = new RuntimeLayout(_root);
+        var provider = ModelProvider.ChatGpt;
+        var install = new RuntimeInstall(layout, () => provider);
+        Assert.True(install.IsComplete(ModelSize.MINI));
+        provider = ModelProvider.CustomServer;
+        Assert.True(install.IsComplete(ModelSize.MINI));
+        provider = ModelProvider.Local;
+        Assert.False(install.IsComplete(ModelSize.MINI));
+    }
+
+    [Fact]
+    public async Task Installing_for_a_hosted_provider_downloads_nothing()
+    {
+        var handler = new FakeHttpHandler();
+        using var http = handler.CreateClient();
+        var install = new RuntimeInstall(new RuntimeLayout(_root), http, () => ModelProvider.ClaudeCode);
+
+        await install.InstallAsync(ModelSize.MINI, _ => { }, CancellationToken.None);
+
+        Assert.Empty(handler.Requests);
+        Assert.False(Directory.Exists(_root));
+    }
+
+    [Fact]
+    public void Delete_removes_the_downloaded_files_and_keeps_the_ledgers_and_provider_records()
+    {
+        var layout = WriteLocalInstall();
+        Directory.CreateDirectory(layout.Ledgers);
+        Directory.CreateDirectory(layout.Providers);
+        File.WriteAllText(Path.Combine(layout.Ledgers, "world.db"), "ledger");
+        File.WriteAllText(Path.Combine(layout.Providers, "custom.json"), "{}");
+        var install = new RuntimeInstall(layout);
+
+        install.Delete();
+
+        Assert.True(Directory.Exists(_root));
+        Assert.False(Directory.Exists(layout.Bin));
+        Assert.False(Directory.Exists(layout.Models));
+        Assert.False(File.Exists(layout.Installed));
+        Assert.True(File.Exists(Path.Combine(layout.Ledgers, "world.db")));
+        Assert.True(File.Exists(Path.Combine(layout.Providers, "custom.json")));
+        Assert.Equal("", install.LlamafileVersion);
+        Assert.False(install.IsComplete(ModelSize.MINI));
+    }
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_root)) Directory.Delete(_root, recursive: true);
+        GC.SuppressFinalize(this);
     }
 }

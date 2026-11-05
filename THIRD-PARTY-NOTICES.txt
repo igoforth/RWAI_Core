@@ -1,25 +1,24 @@
 RimWorldAI Core: third-party notices
 
-AICore.dll (1.7/Assemblies/) contains the managed assemblies listed below,
-merged into it with ILRepack and left unmodified apart from being internalized.
-1.7/Native/<platform>/ holds the unmodified SQLite native libraries from
-SQLitePCLRaw.lib.e_sqlite3. Each component remains under its own licence,
+RWAI.Core.dll (1.7/Assemblies/) contains the managed assemblies listed below,
+merged into it with ILRepack and left unmodified apart from being internalized,
+and embeds llamafile's dlopen helper. 1.7/Native/<platform>/ holds the
+unmodified SQLite native libraries from SQLitePCLRaw.lib.e_sqlite3. Each component remains under its own licence,
 reproduced below. RimWorldAI Core's own licence is in LICENSE.
 
 ==============================================================================
-NuGet.Versioning
+llamafile dlopen helper (cosmo/dlopen-helper, cosmo/dlopen-helper.c)
 ==============================================================================
 
-Version:    6.14.0
+Version:    built 2026-10-13 from llamafile's helper source
 Licence:    Apache-2.0
-Copyright:  Copyright (c) .NET Foundation and Contributors. (package: (c) Microsoft Corporation)
-Project:    https://github.com/NuGet/NuGet.Client
-Shipped as: merged into 1.7/Assemblies/AICore.dll
+Copyright:  Copyright 2024 Mozilla Foundation (llamafile); Copyright 2023 Justine Alexandra Roberts Tunney (cosmopolitan)
+Project:    https://github.com/mozilla-ai/llamafile
+Shipped as: embedded in 1.7/Assemblies/RWAI.Core.dll, written to RWAI/tmp/.cosmo/ on Linux x86_64
 
-Copyright (c) .NET Foundation and Contributors.
-
-All rights reserved.
-
+The prebuilt helper executable and its source are the bootstrap cosmopolitan's
+dlopen() expects, compiled once so llamafile can load its GPU backends on a
+computer without a C compiler. Both are left unmodified.
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use
 these files except in compliance with the License. You may obtain a copy of the
@@ -144,7 +143,7 @@ Shipped as: compiled into 1.7/Native/<platform>/[lib]e_sqlite3.{dll,so,dylib}
 **    May you share freely, never taking more than you give.
 
 ==============================================================================
-Apache License 2.0 (NuGet.Versioning, SQLitePCLRaw)
+Apache License 2.0 (llamafile dlopen helper, SQLitePCLRaw)
 ==============================================================================
 
 
