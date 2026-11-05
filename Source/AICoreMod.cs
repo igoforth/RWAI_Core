@@ -25,6 +25,8 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static ServerProcess? Server { get; private set; }
     // A server the player runs, answered in process.
     public static CustomServerProvider? CustomServer { get; private set; }
+    // The player's ChatGPT plan, answered in process.
+    public static ChatGptProvider? ChatGpt { get; private set; }
     // Who answers while the runtime is enabled, by the chosen provider, and the transport that runs their jobs.
     public static ModelHosts? Hosts { get; private set; }
     public static JobRunner? Runner { get; private set; }
@@ -87,9 +89,11 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var runner = new JobRunner(new Dictionary<Type, IJobBuilder>(), () => Ledger?.Session?.Query, fallback: () => server.Transport);
         Runner = runner;
         RuntimeSupervisor? supervisor = null;
+        var (chatGpt, chatGptSlot) = ChatGptParts(layout, http, settings, () => supervisor);
         var slots = new Dictionary<ModelProvider, ProviderSlot>
         {
             [ModelProvider.Local] = new(local, llamafile),
+            [ModelProvider.ChatGpt] = chatGptSlot,
             // while Starting the chip says the address is wanted rather than "busy"
             [ModelProvider.CustomServer] = new(custom, new ProviderHost(custom, custom.StartAsync, status => supervisor?.SignInNeeded(status.NeedsLogin))),
         };
@@ -97,7 +101,6 @@ public class AICoreMod : Mod, ISettingsCardProvider
         Hosts = hosts;
         var runtime = new RuntimeSupervisor(install, hosts, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
         supervisor = runtime;
-        var chatGpt = new ChatGptAccount(() => server.Transport);
         var claude = new ClaudeCodeAccount(() => server.Transport);
         var customServer = new CustomServerSetup(() => custom, () => settings.Provider == ModelProvider.CustomServer && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted));
         static string ClaudeNotInstalled() => "RWAI_ClaudeNotInstalled".Translate();
@@ -174,6 +177,22 @@ public class AICoreMod : Mod, ISettingsCardProvider
             ledger.Close(TimeSpan.FromSeconds(3));
             return true;
         };
+    }
+
+    // The ChatGPT provider, the account as the settings UI drives it (told the record at once and every status the
+    // provider publishes while it runs), and the slot that runs it.
+    private static (ChatGptAccount Account, ProviderSlot Slot) ChatGptParts(RuntimeLayout layout, HttpClient http, AICoreSettings settings, Func<RuntimeSupervisor?> supervisor)
+    {
+        var provider = new ChatGptProvider(layout.Providers, http);
+        ChatGpt = provider;
+        var account = new ChatGptAccount(() => provider, () => settings.Provider == ModelProvider.ChatGpt && supervisor()?.State is not (null or RuntimeState.Disabled or RuntimeState.Faulted));
+        account.Observe(provider.Account);
+        var host = new ProviderHost(provider, provider.StartAsync, status =>
+        {
+            account.Observe(status.ToWire());
+            supervisor()?.SignInNeeded(status.NeedsLogin);
+        });
+        return (account, new ProviderSlot(provider, host));
     }
 
     // Whether jobs that send what a notice version names may go out: always on this computer, else once the player has
