@@ -135,6 +135,10 @@
         <Compile Include="Perception\LullDetector.cs" />
         <Compile Include="Perception\Perceivers.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
+        <Compile Include="Providers\ChatGptAuth.cs" />
+        <Compile Include="Providers\ChatGptLogin.cs" />
+        <Compile Include="Providers\ChatGptProvider.cs" />
+        <Compile Include="Providers\ChatGptWire.cs" />
         <Compile Include="Providers\CustomServerProvider.cs" />
         <Compile Include="Providers\DlopenHelper.cs" />
         <Compile Include="Providers\Efforts.cs" />
