@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>类型：{0}\n材料：{1}\n质量：{2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>游戏中所描述的艺术品：\n{0}\n标题：{1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>据殖民地记录记载，它所描绘的事件：\n事件：{0}\n日期：{1}\n地点：{2}\n人物：{3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>给这幅艺术作品起一个几个词的新标题，并编写它的背景故事：用三到六句话描述作品所展示画面背后的故事。游戏的描述勾勒了场景，其中的细节是游戏自身的创作；事件的记录则是实际发生的事。请严格保持记录中所给出的人员、事件和日期：除非记录提到了死亡，否则其中的每个人都在该事件中幸存了下来；日期的月份名称需与殖民地自身日历的拼写完全一致。仅在记录未提及的部分进行发挥，例如动机、情绪以及殖民地对此事的看法。整体基调请顺应作品本身，可严肃亦可诙谐。请用本说明所使用的语言撰写标题和背景故事。</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>给艺术品起一个新的几词短标题，并编写它的传说：用三到六句话描述画面背后的故事。该场景是游戏原创的；请在此基础上展开，构思人物的动机、氛围以及殖民地对此事的看法。让基调随作品而定，可严肃也可讽刺。请用本说明所使用的语言撰写标题和传说。</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>创作它的艺术家：{0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>让背景故事流露出艺术家的手笔，并忠于人们对其的了解。</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>这件艺术品保留它的名字：标题须与游戏给出的完全一致，并写出它的背景故事：用三到六句话讲述它所描绘之物背后的故事，故事中提到这件作品时都以这个名字称呼它。游戏的描述勾勒了场景，其中的细节是游戏自己的创作；事件的记录才是真实发生的事。人物、事件和日期须与记录完全一致：除非记录提到死亡，记录中的每个人都在事件中幸存，日期须保留殖民地自身历法中的月份名称，写法与记录相同。只创作记录未说明的部分，例如动机、氛围以及殖民地对此的看法。让语气贴合作品，从庄重到诙谐皆可。用这些指示所用的语言撰写背景故事。</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>这件艺术品保留它的名字：标题须与游戏给出的完全一致，并写出它的背景故事：用三到六句话讲述它所描绘之物背后的故事，故事中提到这件作品时都以这个名字称呼它。场景是游戏自己的创作；以它所展示的内容为基础，创作人物的动机、氛围以及殖民地对此的看法。让语气贴合作品，从庄重到诙谐皆可。用这些指示所用的语言撰写背景故事。</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>长眠于此者：{0}\n逝世日期：{1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>这件作品是一具石棺的铭板：让它的传说忠于人们对长眠于此者的了解，以此纪念此人。</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>游戏中所描述的书：\n类型：{0}\n质量：{1}\n标题：{2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>阅读它能带来什么：\n传授的技能：{0}\n推进的研究：{1}\n推进的黑暗实体研究：{2}\n阅读乐趣：{3}\n每小时阅读引发精神崩溃的几率：{4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>书中藏着一条线索，指向值得追寻的东西。</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>给这本书起一个几词短的新标题，并撰写它封面上的简介：用两到四句话讲述书中的内容以及为何值得一读。游戏中的描述是游戏原创的；请自由地在此基础上展开。阅读此书所传授和带来的东西请严格保持原样，并让书的主题由此而来。让基调随书的种类而定，从枯燥到耸动皆可。请用本说明所使用的语言撰写标题和简介。</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>长眠于此者：\n姓名：{0}\n性别：{1}\n年龄：{2}\n逝世日期：{3}\n安息之所：{4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>死因：{0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>写下刻在其安息之所上的墓志铭：一行不超过120个字符的文字，以缅怀逝者，并忠于关于其的已知事实。请用本说明所使用的语言撰写墓志铭。</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>圣物：\n名称：{0}\n种类：{1}\n材质：{2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>将其奉为神圣的信仰：\n名称：{0}\n文化：{1}\n信条：{2}\n神祇：{3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>该信仰对自身的自述：\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>按照该信仰的信徒所讲述的方式，写下这件圣物的传说：用三到五句话讲述它从何而来，以及它为何神圣。请用本说明所使用的语言撰写传说。</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>该信仰的自述即为正典：保留其中陈述的每一个事实，并让传说发生在它的框架之内。</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>提及神祇时，只使用上方记录所给出的样子。</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>你是 {0} 的记忆，{0} 是 RimWorld 殖民地中的一名殖民者。年龄：{1}。性别：{2}。特质：{3}。当前的 mood：{4}/100。\n\n{0} 更早的记忆：\n{5}\n\n清醒时，{0} 参与或注意到这 {6} 个事件，按时间从早到晚排列。每行在方括号内给出事件编号、时间、事件类型、发生的事情，以及 {0} 如何在场（作为执行者、主体、受害者、目击者或听说者）。\n{7}\n这些事件中的其他人：{8}。\n\n{0} 现在正在休息，大脑正在整理这一天。请按给出的顺序梳理这些事件。对于每一个事件，请写出：\n- reason：一短句，从 {0} 的视角说明为什么该事件对 {0} 重要，或者为什么它无关紧要；\n- score：从 0 到 10 的整数，对比早期的记忆来衡量该事件对 {0} 的重要程度，其中 0 代表到了早晨就会被遗忘，10 代表改变了 {0} 的一生；\n- decay：该事件在 {0} 记忆中保留多久：fleeting（大约一天）、ordinary（大约两周）、lasting（大约一季）、permanent（永久）；\n- open：{0} 是否会提及它：open（会告诉任何人）、close（只对亲近的人说）、private（埋在心底）。\n然后写下 memory：用你自己的话重新写出两到四句话，开头使用名字 {0}，且全程以第三人称称呼 {0}，将今天的事件融入到早期的记忆中，保留仍然重要的部分，放下已经淡忘的部分。\n请使用本说明的语言撰写理由（reasons）和记忆（memory），并完全保持名字原样不变。</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>你是边缘世界（RimWorld）殖民地故事的叙述者。你讲述这里人们的方式，就像跑团主持人讲述桌脊上的角色一样：使用第三人称，生动而具象，措辞带有少许史诗感，且忠实于他们的经历记录。</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>{0} 在加入殖民地之前的记录。年龄：{1}。性别：{2}。特质：{3}。\n{4}\n\n撰写文本：{0} 的来历，一段五到六句话，约600个字符，以 {0} 的名字开头，就像游戏主持人（GM）在桌前开启一个角色的故事那样。{5}\n这份记录只提供了骨架；请用你自己的语言和意象重新讲述这段人生，一句话描绘一个时刻。让特质和技能通过 {0} 的所作所为、选择或言语自然流露，并将背景故事中的每个事件转化为属于你自己的场景，带有具体地点、人物和细节。只要记录留有空间，就为人物、地点和事件命名，并确保记录中的每个事实都真实无误：每个背景故事中发生的事、特质、人际关系和年龄。\n用本说明的语言书写，并保持名称与原文完全一致。</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>将童年与成年融为一体：讲述这个孩子是如何长大成人的，期间经历了什么，以及是什么将{0}带到了这个殖民地。</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>讲述 {0} 迄今为止的前半生童年经历：{0} 来自哪里，如何长大，以及是什么让 {0} 来到了这个殖民地。</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>讲述 {0} 在殖民地的出生，以及随后几年里的生活，直到 {0} 成长为今天的模样。</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>首次遇到 {0} 的地点和方式：{1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>将童年与成年融为一体：讲述这个孩子是如何长大成人的，期间发生了什么，以及是什么引导 {0} 来到了最初与 {0} 相遇的地方。</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>讲述 {0} 截至目前的人生，即 {0} 的童年经历：{0} 来自何方，{0} 如何长大，以及是什么引导 {0} 来到了初次相遇的地方。</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>正如对那第一次相遇的记载所述，用 {0} 现在身在何处以及 {0} 是如何到达那里的内容来结束该段落；当段落空间不足时，将此内容缩减为一个从句。</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>{0} 被造出的地点和方式：{1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0} 并非相遇而来：是殖民地造出了 {0}，在那里组装、打印或培育而成。把背景故事讲成 {0} 被造来成为的样子，以及 {0} 被造出时便带有的记忆，并按照相关记载，以 {0} 在殖民地被造出及在那里的最初几天来结束该段落；当段落空间不足时，将此内容缩减为一个从句。</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>{0}的正史出身背景。年龄：{1}。性别：{2}。特质：{3}。\n{4}\n\n请以该游戏自身背景故事描述的风格，将此出身背景重述为{0}的背景故事文本：精炼、采用第三人称、每段两到三句话，且仅取材于该背景所讲述的对应时期内容。\n{5}\n请使用与本提示词相同的语言撰写，并保持所有专有名词与原文完全一致。</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- 童年：{0} 的童年时光，开篇需提及姓名 {0}。</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- 童年：{0} 入住殖民地之前的所有经历，开头必须包含名字 {0}。</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open：对下方履历中按顺序排列的每一个编号句子用一个词回答，共 {0} 个：{1} 是否会提及它：open（会告诉任何人）、close（仅对亲近的人）、private（只留给自己）。\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- 成年：{0} 在来到殖民地之前的成年生活，即 {0} 这个名字的由来。</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>你是《环世界》的主持人（DM）。你负责构思角色个性。个性不要提及背景故事。\n\n一个词：\nTemperament: 他们的感受和反应方式。\nSpeech: 他们的说话方式。\nOutlook: 他们如何看待未来的日子。\n\n两到三个短语：\nWants: 他们最想要什么，从内心深处渴望到日常诉求。\nFears: 他们最恐惧什么，从深层恐惧到微不足道的小事。\n\n一个简短短语：\nHabit: 他们在闲暇时的小习惯。\nSecret: 他们做某事的背后的原因，除了伴侣或至亲之外对所有人保密。\n\n每个短语保持在 60 个字符以内。将每个 want、fear 和 habit 标记为：公开（open to anyone）、仅告诉亲密之人（only told to someone close）或保密（kept private）。</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}，{1}岁</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}岁</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0}（{1}）：{2}。\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0}（{1}）。\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>殖民者{0}的传奇故事。年龄：{1}。性别：{2}。特质：{3}。\n\n{0}的出身：\n{4}\n\n{0}的性格：{5}\n\n迄今为止的传奇故事，按时间顺序排列，每条记录前带有方括号编号：\n{6}\n\n关于{0}的这一刻将被人们流传多年：\n{7}\n事件发生时，{0}亲身经历的背景：\n{8}\n这些事件中的其他人：{9}。\n\n撰写文本：传奇故事的下一条记录，用一两句话，以{0}的名字开头，像地下城主在桌前讲述英雄事迹那样呈现这一时刻。严格基于已写的事件，包括谁对谁做了什么；性格会展现出{0}如何面对这一时刻。\n{10}\n请使用此指令的语言书写，并保持所有名字与原文完全一致。</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>然后写入 retire: null，因为英雄事迹仍有空间容纳新条目。</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>英雄赞歌的容量已达上限 {0} 条，因此需要替换一条旧条目。请写出 retire:，后接括号中对 {1} 的故事最不重要的条目编号；或者写出 -1 以保持现有赞歌不变，放弃记录新的瞬间。</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}；{1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>你是一名《环世界》的跑团主持人（DM）。你需要进行角色扮演。</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Topics：互动中包含的列出项目的 id。越少越好。</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>互动内容：由 {0} 开头；每一行可以是说出口的话（使用双引号），或者是那个人藏在心里的想法，用他们自己的语言表述（使用星号），同一个人可以连续发言两次。请以那个人独特的语气和想法来写，真实反映他们的感受。自然地展现这一刻，使结果看起来顺理成章。所有人加起来的总字数不能超过 {1} 个字。</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>互动内容：由 {0} 开头，随后大家可以按任意顺序发言；每行可以是一句亲口说出的话（使用双引号），或者是该人在心中独白的想法（使用星号）。请用每个人独特的语气与心理活动来写，真实反映他们的感受，并让现场聚集的每个人都参与发言。把这一刻充分演绎出来。所有人发言的总字数不得超过 {1} 字。</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>互动内容：这一个人独自说的话或心中的想法；每一行要么是亲口说出来的（使用双引号），要么是藏在心里的想法，用他们自己的语言表达（使用星号）。请以该角色独有的语气和想法来写，真实反映他们的内心感受。总字数最多 {0} 字。</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>互动：{0} 对刚刚发生的事做出的即时反应，即他们当下的切身感受；每一句要么是脱口而出的直言（使用双引号 "），要么是藏在心里的想法，用他们自己的语言表述（使用星号 *）。这是一段反应，而非报告：无需复述大家都看得到的过程。要真实体现他们对此事以及相关人员的感受。所有内容总字数不得超过 {1} 字。</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>互动：{0} 先在现场对刚发生的事件做出反应，另一人回答：随着事件触动他们，两人之间交流几句简短的话；每行要么是说出口的话（使用双引号），要么是那个人心里想的、属于他们自己的想法（使用星号）。这是即时反应，而不是汇报：不要复述两人都能看到的事。要真实反映每个人对此事以及对涉事人员的感受。两人对话和想法的总字数最多 {1} 字。</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Changes：这次互动对他们各自产生的影响。从为该配对提供的词汇中选择 reaction，并将 opinion 设为该想法范围内的整数；数值离零越远，影响越强烈。</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation：代表两人在此之后的关系状况，需使用该标题下列出的其中一个词汇。</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>knows：对于每对 A→B，记录 A 目前对 B 的认知。learned：B 在本次交流中所表达或展示的、关于其生活、过去、计划或愿望的一个事实，且该事实在十天后依然成立；用一条不超过 {0} 个字符的短句表示，若无则为空列表。impression：本次交流后 A 对 B 的看法，用 A 自己的语气表达，为不超过 {1} 个字符的一行文本。</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Gist（要点）：简短总结本次互动，控制在最多 {0} 个字符以内。</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0}属于{1}。</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>就在刚才，{0}{1}。</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0}（{1}，{2} 岁）：{3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0}（{1}，{2}岁）。</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>关于{0}（仅被提及且未参与）：\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>关于{0}（{1}），提及此人但其未参与对话：\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>发生的地点与时间：{0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>近来在他们之间：{0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>{0} 当前的状态：{1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>{0} 对 {1} 的看法：{2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>发生情况：{0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} 亲眼目睹了这件事的发生。</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0}并没有亲眼看到，只是在附近听到了声音。</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0}并没有亲眼目睹；{0}刚刚得知这件事，并感受到了它的影响。</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>在听力范围内的有：{0}。</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} 可能会提及：</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>以往互动：</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}。</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}：{2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>结局：他们大打出手，最后一句对话即是冲突爆发的时刻。</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>结局：{0}回应了{1}的情感，两人成为了恋人。请让对话自然地引向这个结局，使得这声答应在言语中显而易见。</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>结局：{0} 拒绝了 {1}。请让对话朝着这个方向发展，使拒绝的意思在言语中显而易见。</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>结局：{0} 向 {1} 求婚，并且 {1} 同意了。</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>结局：{0} 向 {1} 求婚，但 {1} 拒绝了。</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>结束方式：{0} 此时此刻与 {1} 彻底结束了恋爱关系，最后一句台词对此毫无悬念。</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>结局：{0} 差点就结束了与 {1} 的恋爱关系，但两人开诚布公地谈了谈，决定暂时继续在一起。</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>结局：{0} 同意加入殖民地。</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>结局：{0} 对加入社区已不再抗拒，尽管 {0} 尚未明确答应。</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>结局：{0}仍然拒绝加入，但态度比之前略有软化。</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}：就此作罢，再无后续。</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}：受犯者在一段时间内拒绝与对方交谈</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>事后他们之间的关系可能会如何发展 (escalation)：</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}：兵戎相见</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>以下是 RimWorld 殖民地中某个人的故事文本，每段文本前都有括号括起的键：\n{0}\n\n请用本说明所使用的语言，在相同的键下再次写出每段文本。保留其中讲述的一切内容：每一个事实、细节和事件，保持相同的顺序、视角和语气，就像一位精通该语言的叙事者会讲述的那样，并使用该语言自带的标点符号。保持每段文本的长度与原文大致相当，单字文本仍写作单字，且切勿添加任何额外内容。</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>{0} 中的每一个都代表一个名称。请在句子中名称所对应的位置原样复制每一个标记，切勿在其位置上或旁边编写任何其他内容。</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] 失去了标记 {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] 带有标记 {1}，但其文本中并没有该标记</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] 在标记 {1} 旁写下一个名字；只填写该标记</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>请仅回复一个 JSON 对象，前后不要包含任何其他内容，且必须完全符合以下 JSON schema：\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>你先前的回复不符合要求的格式：{0}\n请严格按照要求的格式再次回复，并修正该问题。</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0}和{1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}、{1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>第 {0} 天 {1} 时</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>记录</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>艺术品已被描述</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>信件</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>消息</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>死亡</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>被掠走</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0}（{1}）被{2}带走了</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0}（{1}）被{3}的{2}掳走了</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>倒地</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>精神状态</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>事件</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>传说</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>社交互动</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>想法</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>对话</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>作为主角</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>作为执行者</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>作为受害者</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>作为目击者</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>听说</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>显著性 {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}：{1}：{2}（{3}）</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>记忆显著度 {0}，{1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>显著性 {0}，{1}：{2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>短暂的</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>普通的</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>持续一整季</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>永久</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>描绘了艺术品“{0}”</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}：{1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0}（{1}）已死亡</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0}（{1}）死于{2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0}（{1}）死了，被{2}所杀</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0}（{1}）死于{2}，杀手是{3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0}（{1}）倒地了</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0}（{1}）由于{2}倒下了</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0}（{1}）倒在了 {2} 手下</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0}（{1}）被{3}发动的{2}击倒了</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0}进入了{1}状态</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0}针对{2}进入了{1}状态</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0}进入了{1}状态（{2}）</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0}针对{2}进入了{1}状态（{3}）</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{1}发起的{0}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}，{1} 点</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{1}发生的{0}，威胁点数：{2}</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>凶手{0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>受害者：{0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>殖民者 {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>动物 {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>囚犯 {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>发起者：{0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>卖家{0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>人物 {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>医者 {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>{0} 的尸体</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>孩子 {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>参加者 {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}：{1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}：与 {2} 进行 {1}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0}（{1}）</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>引发了一场社交冲突</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>表白被接受了</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>表白被拒绝了</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>求婚被接受了</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>求婚被拒绝了</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>求婚被拒绝了，他们分手了</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>囚犯同意加入</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>囚犯拒绝加入</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>皈依成功</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>皈依失败</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>感化尝试失败了，并留下了怨恨</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>感化尝试失败并演变成了流血冲突</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0}感到：{1}（心情 {2}）</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0}感到：对{3}产生心理想法“{1}”（心情影响：{2}）</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0}进行了交谈（{1}）</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0}交谈了（{1}）关于{2}的事</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>偷听到 {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>偶然听到 {0} ({1}) 谈论关于 {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>深度交流</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>轻微的讽刺</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>侮辱</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>温馨话语</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>闲聊</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} 大声说了出来（{1}）</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>尝试调情</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>求婚</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>谈论分手</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>招募交谈</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>斗殴后的交谈</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>崩溃发疯时的呓语</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>他们分手了</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>他们开诚布公地谈了谈，最终决定继续在一起</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>囚犯的抵抗动摇了</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>囚犯仍然拒绝了，但态度没那么坚决了</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}，位于{1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}；最终以冷战告终</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}；最后演变成了殴斗</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}：“{1}”</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0}心里想：*{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>现状：</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>最深刻的记忆（按显著程度排序）：</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>最近发生的事件，按时间从近到远排序：</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>未记录</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>记忆：{0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>出身：{0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>人格特征：{0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}，{1}，{2}；渴望{3}；恐惧{4}；习惯（可行时）：{5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>英雄史诗：{0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>玩家的笔记：{0}</RWAI_PromptStateNotes>
+</LanguageData>

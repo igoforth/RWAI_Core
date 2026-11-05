@@ -149,10 +149,12 @@ public static class TextFrame
     {
         ArgumentNullException.ThrowIfNull(english);
         if (string.IsNullOrWhiteSpace(translated)) return english;
-        if (!Indices(english).SetEquals(Indices(translated))) return english;
+        var indices = Indices(english);
+        if (!indices.SetEquals(Indices(translated))) return english;
         try
         {
-            _ = string.Format(CultureInfo.InvariantCulture, translated, "a", "b", "c", "d", "e", "f", "g", "h");
+            var count = indices.Count == 0 ? 0 : indices.Max(i => int.Parse(i, CultureInfo.InvariantCulture)) + 1;
+            _ = string.Format(CultureInfo.InvariantCulture, translated, Enumerable.Repeat<object>("a", count).ToArray());
             return translated;
         }
         catch (FormatException)

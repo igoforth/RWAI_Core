@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Typ: {0}\nMaterial: {1}\nKvalitet: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Konstverket, som spelet beskriver det:\n{0}\nTitel: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Händelsen den avbildar, från kolonins register:\nHändelse: {0}\nDatum: {1}\nPlats: {2}\nPersoner: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Ge konstverket en ny titel på några få ord och skriv dess kunskap (lore): historien bakom vad det visar, i tre till sex meningar. Spelets beskrivning Målar upp scenen, och dess detaljer är spelets egen uppfinning; registret över händelsen är vad som faktiskt hände. Behåll personerna, händelsen och datumet exakt som registret anger dem: alla i det överlever händelsen om inte registret berättar om ett dödsfall, och datumet behåller månadsnamnet från kolonins egen kalender precis som registret stavar det. Uppfinn endast det som registret lämnar öppet, såsom motiv, stämning och vad kolonin tyckte om det. Låt tonen följa verket, från allvarlig till skämtsam. Skriv titeln och lore på samma språk som dessa instruktioner.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Ge konstverket en ny titel på några få ord och skriv dess kunskap (lore): historien bakom vad det visar, i tre till sex meningar. Scenen är spelets egen uppfinning; bygg vidare på vad den visar och uppfinn människornas motiv, stämningen och vad kolonin skapade av det. Låt tonen följa verket, från allvarlig till skämtsam. Skriv titeln och historien på samma språk som dessa instruktioner.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Konstnären som gjorde det: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Låt bakgrunden visa något av konstnärens hand, troget det som är känt om hen.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Konstverket behåller sitt namn: ange titeln exakt som spelet ger den, och skriv dess bakgrund: berättelsen bakom det som det visar, i tre till sex meningar, och kalla verket vid det namnet där berättelsen nämner det. Spelets beskrivning målar upp scenen, och dess detaljer är spelets eget påhitt; uppteckningen av händelsen är det som faktiskt hände. Behåll personerna, händelsen och datumet exakt som uppteckningen anger dem: alla i den överlever händelsen om inte uppteckningen berättar om ett dödsfall, och datumet behåller månadsnamnet i kolonins egen kalender så som uppteckningen stavar det. Hitta bara på det som uppteckningen lämnar öppet, som motiv, stämning och vad kolonin tyckte om det. Låt tonen följa verket, från allvarlig till torrt ironisk. Skriv bakgrunden på språket i dessa instruktioner.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Konstverket behåller sitt namn: ange titeln exakt som spelet ger den, och skriv dess bakgrund: berättelsen bakom det som det visar, i tre till sex meningar, och kalla verket vid det namnet där berättelsen nämner det. Scenen är spelets eget påhitt; bygg på det den visar, och hitta på människornas motiv, stämningen och vad kolonin tyckte om det. Låt tonen följa verket, från allvarlig till torrt ironisk. Skriv bakgrunden på språket i dessa instruktioner.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Den som vilar i den: {0}\nDöd: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Verket är plattan på en sarkofag: låt dess historia hedra den som vilar i den, trogen det man vet om personen.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Boken, som spelet beskriver den:\nTyp: {0}\nKvalitet: {1}\nTitel: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Vad läsningen ger:\nLär ut färdigheterna: {0}\nFör forskningen framåt: {1}\nFör studiet av mörka väsen framåt: {2}\nLäsglädje: {3}\nRisk för ett mentalt sammanbrott per timmes läsning: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Den rymmer ett spår till något som är värt att söka upp.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Ge boken en ny titel på några få ord och skriv texten på dess omslag: två till fyra meningar om vad den innehåller och varför man skulle läsa den. Spelets beskrivning är spelets egen uppfinning; bygg fritt vidare på den. Behåll exakt det som läsningen av boken lär ut och ger, och låt bokens ämne följa av det. Låt tonen följa bokens slag, från torr till sensationslysten. Skriv titeln och omslagstexten på samma språk som dessa instruktioner.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Vem som vilar här:\nNamn: {0}\nKön: {1}\nÅlder: {2}\nDöd: {3}\nViloplats: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Så kom döden: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Skriv gravskriften som är huggen i viloplatsen: en enda rad på högst 120 tecken som hedrar den döda och håller sig trogen det man vet om personen. Skriv gravskriften på samma språk som dessa instruktioner.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Reliken:\nNamn: {0}\nSlag: {1}\nMaterial: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Ideoligionen som håller den helig:\nNamn: {0}\nKultur: {1}\nMemer: {2}\nGudomar: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Ideoligionens egna ord om sig själv:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Skriv legenden om denna relik som ideoligionens troende berättar den: tre till fem meningar om var den kom ifrån och varför den är helig. Skriv legenden på samma språk som dessa instruktioner.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Ideoligionens egna ord är kanon: behåll varje faktum de anger och låt legenden utspela sig inom dem.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Nämn gudomarna bara så som uppteckningen ovan anger dem.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Du är minnet hos {0}, en kolonisatör i en RimWorld-koloni. Ålder: {1}. Kön: {2}. Drag: {3}. Humör just nu: {4} av 100.\n\nTidigare minnen hos {0}:\n{5}\n\nMedan {0} var vaken deltog eller lade {0} märke till dessa {6} händelser, den äldsta först. Varje rad anger händelsenumret inom hakparenteser, tidpunkten, typen av händelse, vad som hände och hur {0} var närvarande (som utförare, subjekt, offer, vittne eller hörde det).\n{7}\nDe andra i dessa händelser: {8}.\n\n{0} vilar nu, och sinnet sorterar dagen. Gå igenom händelserna i den ordning de anges. För varje händelse skriv:\n- reason: en kort sats, ur {0}:s perspektiv, som förklarar varför händelsen spelar roll för {0} eller varför den passerar förbi;\n- score: ett heltal från 0 till 10 för hur mycket händelsen betyder för {0}, bedömt mot de tidigare minnena, där 0 är glömt till morgonen och 10 förändrar {0}:s liv;\n- decay: hur länge händelsen stannar kvar hos {0}: fleeting i ungefär en dag, ordinary i ungefär två veckor, lasting i en årstid, permanent för alltid;\n- open: om {0} skulle ta upp det: open (skulle berätta för vem som helst), close (bara för någon närstående), private (håller det för sig själv).\nSkriv sedan memory: två till fyra meningar skrivna på nytt med dina egna ord, som inleds med namnet {0} och talar om {0} i tredje person alltigenom, som väver ihop dagens händelser med de tidigare minnena, behåller det som fortfarande betyder något och släpper det som har bleknat.\nSkriv anledningarna och minnet på samma språk som dessa instruktioner, och behåll namn exakt som de är skrivna.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Du är berättaren för en RimWorld-koloni. Du berättar om dess kolonisatörer på samma sätt som en spelledare berättar om en karaktär runt bordet: i tredje person, levande och konkret, en aning upphöjt och troget deras historia.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Registret för {0} innan kolonin nåddes. Ålder: {1}. Kön: {2}. Drag: {3}.\n{4}\n\nSkriv text: ursprunget för {0}, ett stycke på fem eller sex meningar, cirka 600 tecken, som inleds med namnet {0}, på samma sätt som en spelledare inleder berättelsen om en karaktär vid bordet. {5}\nRegistret ger stommen; berätta om livet på ett färskt sätt, med dina egna ord och bilder, ett ögonblick per mening. Låt drag och färdigheter lysa igenom vad {0} gjorde, valde eller sade, och förvandla varje händelse i bakgrundshistorien till en egen scen, med sin egen plats, sina människor och sina detaljer. Namnge personer, platser och händelser där registret lämnar utrymme för dem, och var trogen varje faktum det ger: vad som hände i varje bakgrundshistoria, dragen, relationerna och åldrarna.\nSkriv på samma språk som dessa instruktioner, och behåll namn exakt som de är skrivna.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Väv samman barndomen och vuxenlivet till ett enda liv: hur barnet blev den vuxna, vad som hände däremellan och vad som förde {0} till kolonin.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Berätta om barndomen för {0} som ett liv hittills: var {0} kom ifrån, hur {0} växte upp och vad som förde {0} till kolonin.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Berätta om när {0} föddes i kolonin och om åren som följde där, fram till den person {0} är i dag.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Var och hur {0} först träffades: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Väv samman barndomen och vuxenlivet till ett enda liv: hur barnet blev den vuxna, vad som hände däremellan och vad som ledde {0} till platsen där {0} först möttes.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Berätta om barndomen för {0} som ett liv hittills: var {0} kom ifrån, hur {0} växte upp och vad som ledde {0} till platsen där {0} först möttes.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Avsluta stycket med var {0} befinner sig nu och hur {0} hamnade där, såsom nedteckningen av det första mötet förtäljer; när stycket har ont om plats, begränsa detta till en enda huvudsats.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Var och hur {0} skapades: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>{0} möttes aldrig: kolonin skapade {0}, byggd, utskriven eller odlad där. Berätta bakgrundshistorierna som det {0} skapades för att vara och de minnen {0} skapades med, och avsluta stycket med skapandet av {0} i kolonin och de första dagarna där, såsom nedteckningen förtäljer; när stycket har ont om plats, begränsa detta till en enda huvudsats.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>Ursprunget för {0}, kanon. Ålder: {1}. Kön: {2}. Egenskaper: {3}.\n{4}\n\nÅterberätta detta ursprung som bakgrundshistorietexter för {0}, på samma sätt som spelets egna bakgrundsbeskrivningar: kompakt, i tredje person, två eller tre meningar vardera, enbart hämtade från vad ursprunget berättar om den perioden.\n{5}\nSkriv på samma språk som dessa instruktioner, och behåll namn exakt som de är skrivna.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- barndom: åren då {0} var ett barn, som inleds med namnet {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- barndom: hela livet för {0} innan kolonin, som inleds med namnet {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: ett ord för varje numrerad mening i bakgrunden nedan, totalt {0} stycken, i ordning: huruvida {1} skulle ta upp det: open (skulle berätta för vem som helst), close (endast för någon närstående), private (håller det för sig själv).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- vuxenliv: det vuxna livet för {0} före kolonin, namnger {0}.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Du är en RimWorld-spelledare. Du hittar på personligheter. De hänvisar inte till bakgrundshistorien.\n\nEtt ord med små bokstäver:\nTemperament: hur de känner sig och reagerar.\nSpeech: hur de talar.\nOutlook: hur de ser på framtiden.\n\nTvå eller tre fraser med små bokstäver:\nWants: vad de vill ha mest, från det djupa till det vardagliga.\nFears: vad de fruktar mest, från det djupa till det bagatellartade.\n\nEn kort fras med små bokstäver:\nHabit: en liten egenskap hos dem när de är lediga.\nSecret: orsaken bakom något de gjort, som hålls hemlig för alla utom en partner eller nära släkting.\n\nVarje fras hålls under 60 tecken. Märk varje want, fear och habit som öppen för vem som helst, bara berättad för någon nära, eller hållen privat.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Sagan om {0}, en kolonisatör. Ålder: {1}. Kön: {2}. Egenskaper: {3}.\n\n{0}:s ursprung:\n{4}\n\n{0}:s personlighet: {5}\n\nSagan hittills, äldst först, varje inlägg med sitt nummer i hakparenteser:\n{6}\n\nÖgonblicket som man kommer att tala om {0} i åratal:\n{7}\nKring detta, så som {0} upplevde det:\n{8}\nDe andra i dessa händelser: {9}.\n\nSkriv text: nästa inlägg i sagan, en eller två meningar som inleds med namnet {0}, och återge detta ögonblick på samma sätt som en spelledare berättar om en bragd vid bordet. Håll dig till händelserna som de står skrivna, inklusive vem som gjorde vad mot vem; personligheten sätter färg på hur {0} mötte ögonblicket.\n{10}\nSkriv på samma språk som dessa instruktioner, och behåll namn exakt som de är skrivna.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Skriv sedan retire: null, eftersom sagan har plats för den nya posten.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Sagan innehåller {0} poster, vilket är dess gräns, så en post måste ge vika. Skriv sedan retire: numret inom hakparenteser för den post som betyder minst för sagan om {1}, eller -1 för att behålla sagan som den är och låta det nya ögonblicket gå.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Du är en RimWorld-spelledare. Du rollspelar.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Ämnen: id:erna för de listade objekten som ingår i interaktionen. Mindre är mer.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Interaktionen: {0} inleder den; varje rad sänds antingen högt (använd citationstecken) eller är en tanke som personen håller för sig själv, med sina egna ord (använd asterisker), och samma person kan yttra sig två gånger i rad. Skriv med den personens egen röst och tankar, trogen hur de känner. Spela ut ögonblicket så att resultatet känns naturligt. Maximalt {1} tecken totalt för alla rader.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Interaktionen: {0} inleder den, sedan talar vem som helst av dem, i valfri ordning; varje rad sägs antingen högt (använd dubbla citationstecken) eller är en tanke som personen håller för sig själv, med sina egna ord (använd asterisker). Skriv med varje persons egen röst och tankar, trogen hur de känner, och låt alla som samlats få säga sitt. Spela ut ögonblicket. Max {1} tecken totalt mellan dem.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Interaktionen: vad denna enda person säger eller tänker, ensam; varje rad är antingen sagd högt (använd citationstecken) eller en tanke som de håller för sig själva, med sina egna ord (använd asterisker). Skriv med den personens egen röst och tankar, trogen hur de känner. Maximalt {0} tecken totalt.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Interaktionen: hur {0} reagerar på stående fot på det som just hände, precis när det träffar dem; varje rad är antingen utplumpad högt (använd citationstecken) eller en tanke för sig själv, med sina egna ord (använd astrisker). En reaktion, inte en rapport: ingen återberättelse av vad alla kunde se. Trogen hur de känner inför det och inför dem det hände. Max {1} tecken totalt.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Interaktionen: {0} reagerar först, på stående fot, på det som just hände, och den andra svarar: några snabba ord mellan dem medan det drabbar dem; varje rad uttalas antingen högt (använd dubbelcitationstecken) eller är en tanke som personen håller för sig själv, med sina egna ord (använd asterisker). En reaktion, inte en rapport: ingen återberättelse av det båda kunde se. Trogen hur var och en känner inför det och inför dem det drabbade. Max {1} tecken totalt mellan dem.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Förändringar: hur utbytet fick dem båda att känna. Välj reaktion från de ord som erbjuds för det paret och åsikt som ett heltal inom den tankens intervall; ju längre från noll, desto starkare effekt.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: hur saker och ting står mellan dem efteråt, som ett av orden som listas under den rubriken.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Vet: för varje par A→B, vad A nu vet om B. learned: ett faktum om B:s liv, förflutna, planer eller önskningar som B berättade eller visade i detta utbyte och som fortfarande stämmer om tio dagar, som en kort mening på högst {0} tecken, eller en tom lista. impression: hur A ser på B efter detta utbyte, med A:s egna ord, en rad på högst {1} tecken.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Huvudsak: en sammanfattning av Mötet, i en kort fras på högst {0} tecken.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} är {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Alldeles nyss {1} {0}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>Om {0}, som omtalas och inte deltar:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Om {0} ({1}), som omnämns och inte deltar:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Var och när det händer: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>Den senaste tiden dem emellan: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Hur {0} mår just nu: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Hur {0} ser på {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Vad som händer: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} såg det hända.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} såg det inte, utan hörde det bara i närheten.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} såg det inte; {0} har just tagit det till sig, och känner det.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Inom hörhåll: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} kan ta upp:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Tidigare interaktioner:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Hur det slutar: de råkar i luven på varandra, och på den sista raden bryter slagsmålet ut.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Så här slutar det: {0} besvarar {1}s känslor, och de två blir ett par. Låt replikerna leda dit, så att jaet framgår tydligt av orden.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Hur det slutar: {0} avvisar {1}. Låt replikerna leda dit, så att avslaget framgår tydligt av orden.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Hur det slutar: {0} ber {1} att gifta sig, och {1} säger ja.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Hur det slutar: {0} ber {1} att gifta sig, och {1} säger nej.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Hur det slutar: {0} avslutar relationen med {1}, här och nu, och den sista repliken lämnar inga tvivel om det.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Hur det slutar: {0} är nära att avsluta förhållandet med {1}, men de två pratar igenom det och stannar kvar hos varandra, för stunden.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Hur det slutar: {0} går med på att ansluta sig till kolonin.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Hur det slutar: {0} har inget motstånd kvar mot att gå med, även om {0} inte har sagt ja än.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Hur det slutar: {0} vägrar fortfarande att ansluta sig, men lite mindre bestämt än tidigare.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: det passerar, och inget mer händer med det</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: den kränkta vägrar att tala med den andra under en tid</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Hur saker och ting kan stå mellan dem efteråt (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: det urartar i handgemäng</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Texter från historien om en person i en RimWorld-koloni, var och en efter sin nyckel inom hakparenteser:\n{0}\n\nSkriv varje text igen på samma språk som dessa instruktioner, under samma nyckel. Behåll allt som berättas: varje faktum, detalj och händelse, i samma ordning, med samma person och samma röst, på det sätt som en berättare som är hemmastadd på detta språk skulle berätta det, och med detta språks egen interpunktion. Håll varje text ungefär lika lång som den är nu, skriv en text på ett ord som ett ord, och lägg inte till något.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Var och en av {0} står för ett namn. Kopiera varje markör exakt som den är skriven, där namnet hör hemma i meningen, och skriv ingenting på dess plats eller bredvid den.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] förlorade markören {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] har markören {1}, vilket dess text inte har</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] skriver ett namn bredvid markören {1}; skriv endast markören</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Svara endast med ett JSON-objekt, inget före eller efter det, som exakt matchar detta JSON-schema:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Ditt förra svar passade inte det kräva formatet: {0}\nSvara en gång till i exakt det format som begärdes, med detta korrigerat.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} och {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>dag {0}, {1}h</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>anteckning</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>konstverk beskrevs</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>brev</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>meddelande</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>död</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>bortförd</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}) blev bortburen av {2}</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0} ({1}) fördes bort av {2} från {3}</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>däckad</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>psykiskt tillstånd</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>händelse</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>berättelse</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>interaktion</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>tanke</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>samtal</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>som subjekt</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>som utförare</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>som offer</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>som vittne</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>hörde det</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>betydelse {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>betydelse {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>betydelse {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>flyktig</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>ordinär</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>som varar</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>permanent</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>beskrev konstverket "{0}"</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) dog</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) dog av {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) dog, dödad av {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) dog av {2}, dödad av {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) blev medvetslös</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) sövdes av {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) sänktes av {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}) blev oskadliggjord av {2} av {3}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} hamnade i {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} hamnade i {1} mot {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} fick ett {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} hamnade i {1} mot {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0} av {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} poäng</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} av {1}, {2} poäng</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>mördaren {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>offret {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>kolonist {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>djur {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>fången {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>arrangör {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>säljaren {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>personen {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>helaren {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>liket efter {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>barnet {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>deltagaren {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} med {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>ett socialt bråk började</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>romansen accepterades</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>romansen avslogs</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>frieriet accepterades</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>frieriet avslogs</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>frieriet avslogs, och de gjorde slut</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>fången gick med på att gå med</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>fången vägrade att gå med</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>omvändelsen lyckades</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>omvändelsen misslyckades</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>omvändelsen misslyckades och lämnade efter sig bitterhet</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>omvändelsen misslyckades och övergick i handgemäng</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} kände: {1} ({2} humör)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} kände: {1} ({2} humör) angående {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} pratade ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} pratade ({1}) om {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>tjuvlyssnade på {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>tjuvlyssnade på {0} ({1}) om {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>djupt samtal</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>pik</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>förolämpning</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>snälla ord</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>småprat</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} talade högt ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>romantiskt försök</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>frieri</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>prat om att göra slut</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>rekryteringssamtal</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>prat efter ett knytnävsslagsmål</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>ord under ett sammanbrott</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>de gjorde slut</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>de pratade igenom det och stannade tillsammans</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>fångens motstånd gav med sig</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>Fången vägrade fortfarande, men inte lika bestämt.</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; det slutade med kalla handen</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; det urartade till ett knytnävsslagfält</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: ”{1}”</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} tänkte: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Nuvarande tillstånd:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Viktigaste minnen, mest framträdande först:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Senaste händelser, nyaste först:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>inga registrerade</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Minne: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Ursprung: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Personlighet: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; vill ha {3}; fruktar {4}; vana när det går: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Saga: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Spelarens anteckningar: {0}</RWAI_PromptStateNotes>
+</LanguageData>

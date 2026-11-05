@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Tüüp: {0}\nMaterjal: {1}\nKvaliteet: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Kunstiteos, nagu mäng seda kirjeldab:\n{0}\nPealkiri: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Sündmus, mida see kujutab, asunduse sissekannete kohaselt:\nSündmus: {0}\nKuupäev: {1}\nKoht: {2}\nInimesed: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Anna kunstiteosele uus mõnesõnaline pealkiri ja kirjuta selle taustalugu: kolmes kuni kuues lauses lugu sellest, mida see kujutab. Mängu kirjeldus maalib stseeni ja selle üksikasjad on mängu enda väljamõeldis; sündmuse kirje on see, mis tegelikult juhtus. Hoia inimesed, sündmus ja kuupäev täpselt sellistena, nagu kirje need annab: kõik selles osalejad elavad sündmuse üle, välja arvatud juhul, kui kirje teatab surmast, ja kuupäev säilitab koloonia enda kalendri kuu nime täpselt nii, nagu kirje seda kirjutab. Mõtle välja ainult see, mille kirje jätab lahtiseks, näiteks motiivid, meeleolu ja see, mida koloonia sellest arvas. Lase toonil järgida teost, tõsisest kuni kuivalt pilkani. Kirjuta pealkiri ja taustalugu nendes juhistes kasutatud keeles.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Anna teosele uus, paarifraasiline pealkiri ja kirjuta selle taustalugu: lugu sellest, mida see kujutab, kolmes kuni kuues lauses. Stseen on mängu enda väljamõeldis; ehita sellele, mida see näitab, ning mõtle välja inimeste motiivid, meeleolu ja see, mida koloonia sellest arvas. Lase toonil järgida teost, alates tõsisest kuni kuivalt pilkani. Kirjuta pealkiri ja taustalugu selles samas juhendite keeles.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Selle valmistanud kunstnik: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Lase pärimusel peegeldada midagi kunstniku käekirjast, jäädes truuks sellele, mida tema kohta teatakse.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Kunstiteos säilitab oma nime: esita pealkiri täpselt nii, nagu mäng selle annab, ja kirjuta selle taustalugu: lugu kujutatava sündmuse taga, kolmes kuni kuues lauses, nimetades teost selle nimega igal pool, kus taustalugu seda nimetab. Mängu kirjeldus maalib stseeni ja selle detailid on mängu enda välja mõeldud; sündmuse sissekanne on see, mis tegelikult juhtus. Hoia inimesed, sündmus ja kuupäev täpselt sellistena, nagu sissekanne need annab: kõik selles osalejad elavad sündmuse üle, välja arvatud juhul, kui sissekanne räägib surmast, ja kuupäev säilitab koloonia enda kalendri kuu nime sellisena, nagu sissekanne seda kirjutab. Mõtle välja ainult see, mille sissekanne jätab lahtiseks, näiteks motiivid, meeleolu ja see, mida koloonia sellest arvas. Lase toonil järgida teost, tõsisest kuni muigamani. Kirjuta taustalugu nende juhiste keeles.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Kunstiteos säilitab oma nime: esita pealkiri täpselt nii, nagu mäng selle annab, ning kirjuta selle taustalugu: lugu sellest, mida see kujutab, kolmes kuni kuues lauses, nimetades teost selle nimega igal pool, kus taustalugu seda nimetab. Stseen on mängu enda väljamõeldis; ehita sellele, mida see kujutab, ning mõtle välja inimeste motiivid, meeleolu ja see, mida koloonia sellest arvas. Lase toonil järgida teost, tõsisest kuni muigvelsuiseni. Kirjuta taustalugu nende juhiste keeles.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>See, kes selles puhkab: {0}\nSuri: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Teos on sarkofaagi plaat: lase selle taustalool austada seda, kes selles puhkab, truult sellele, mida temast teatakse.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Raamat, nagu mäng seda kirjeldab:\nTüüp: {0}\nKvaliteet: {1}\nPealkiri: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Mida selle lugemine annab:\nÕpetab oskusi: {0}\nViib edasi uurimistööd: {1}\nViib edasi pimedate olendite uurimist: {2}\nLugemisrõõm: {3}\nVaimse murdumise tõenäosus lugemistunni kohta: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>See peidab vihjet millelegi, mida tasub otsida.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Anna raamatule uus, paarisõnaline pealkiri ja kirjuta selle kaanetekst: kaks kuni neli lauset sellest, mis seal sees on ja miks seda lugeda tasub. Mängu kirjeldus on mängu enda väljamõeldis; ehita sellele vabalt. Hoia täpselt alles see, mida raamatu lugemine õpetab ja annab, ning lase raamatu teemal sellest tuleneda. Lase toonil järgida raamatu liiki, kuivast kuni kõmulise. Kirjuta pealkiri ja kaanetekst nende juhendite keeles.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Kes siin puhkab:\nNimi: {0}\nSugu: {1}\nVanus: {2}\nSuri: {3}\nPuhkepaik: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Kuidas surm saabus: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Kirjuta hauakiri, mis on raiutud tema puhkepaika: üks rida kuni 120 tähemärki, mis austab lahkunut ja jääb truuks sellele, mida temast teatakse. Kirjuta hauakiri nende juhendite keeles.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Säilmed:\nNimi: {0}\nLiik: {1}\nMaterjal: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Ideoligioon, mille jaoks see on püha:\nNimi: {0}\nKultuur: {1}\nMeemid: {2}\nJumalused: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Ideoligiooni enda sõnad iseenda kohta:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Kirjuta nende säilmete legend nii, nagu ideoligiooni usklikud seda jutustavad: kolm kuni viis lauset sellest, kust need pärinevad ja miks need on pühad. Kirjuta legend nende juhendite keeles.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Ideoligiooni enda sõnad on kaanon: säilita iga fakt, mida need nimetavad, ja aseta legend nende raamidesse.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Nimeta jumalusi ainult nii, nagu ülaltoodud kirje neid esitab.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Oled asuniku {0} mälu RimWorldi koloonias. Vanus: {1}. Sugu: {2}. Iseloomujooned: {3}. Meeleolu praegu: {4} 100-st.\n\nTegelase {0} varasemad mälestused:\n{5}\n\nÄrkvel oleku ajal osales {0} või märkas neid {6} sündmust, vanim enne. Iga rida annab nurksulgudes sündmuse numbri, kellaaja, sündmuse tüübi, mis juhtus ja kuidas {0} seal viibis (tegijana, subjektina, ohvrina, tunnistajana või kuulis sellest).\n{7}\nTeised nendes sündmustes: {8}.\n\n{0} puhkab praegu ja mõistus korrastab päeva. Käi sündmused läbi antud järjekorras. Iga ühe kohta kirjuta:\n- reason: üks lühike lauseosa {0}'i vaatevinklist, mis ütleb, miks sündmus on {0}'ile oluline või miks see mööda libiseb;\n- score: täisarv 0-st 10-ni selle kohta, kui palju sündmus {0}'ile korda läheb, hinnatuna varasemate mälestuste taustal, kus 0 ununeb hommikuks ja 10 muudab {0}'i elu;\n- decay: kui kaua sündmus {0}'iga kaasa jääb: fleeting (umbes päeva), ordinary (umbes kaks nädalat), lasting (ühe aastaaja), permanent (igavesti);\n- open: kas {0} võtaks selle teemaks: open (räägiks kellele tahes), close (ainult kellelegi lähedasele), private (hoiab enda teada).\nSeejärel kirjuta memory: kaks kuni neli lauset, mis on kirjutatud värskelt sinu enda sõnadega, algavad nimega {0} ja räägivad tegelasest {0} läbivalt kolmandas isikus, põimides tänased sündmused varasemate mälestustega, hoides seda, mis on ikka oluline, ja lastes lahti sellest, mis on hääbunud.\nKirjuta põhjused ja mälestus selle juhendi keeles ning hoia nimed täpselt sellisena, nagu need on kirjutatud.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Oled RimWorldi koloonia jutustaja. Räägid selle inimestest nii, nagu mängujuht räägib tegelasest lauamängus: kolmandas isikus, elavalt ja konkreetselt, pisut ülevalt ning nende fikseeritud elukäigule truu olles.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Sissekandja {0} enne kolooniaga liitumist. Vanus: {1}. Sugu: {2}. Iseloomujooned: {3}.\n{4}\n\nKirjuta tekst: isiku {0} päritolu, üks viie või kuue lauseline lõik, umbes 600 märgiga, mis algab nimega {0}, nii nagu mängujuht alustab lauamängus tegelase lugu. {5}\nSissekanne annab vaid raamistiku; räägi elulugu värskelt, enda sõnade ja kujunditega, üks hetk lause kohta. Lase iseloomujoontel ja oskustel välja paista selle kaudu, mida {0} tegi, valis või ütles, ning muuda iga taustaloo sündmus omaette stseeniks koos oma koha, inimeste ja detailidega. Nimeta inimesi, kohti ja juhtumeid igal pool, kus sissekanne selleks ruumi jätab, ning pea kinni kõigist faktidest: mis juhtus igas taustaloos, iseloomujooned, suhted ja vanused.\nKirjuta nende juhiste keeles ja hoia nimed täpselt sellisena, nagu need on kirjutatud.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Põimige lapsepõlv ja täiskasvanuiga üheks eluks: kuidas lapsest sai täiskasvanu, mis juhtus nende kahe etapi vahel ja mis tõi tegelase {0} kolooniasse.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Jutusta tegelase {0} lapsepõlv tema senise eluloona: kust {0} pärineb, kuidas {0} üles kasvas ja mis tõi tegelase {0} kolooniasse.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Jutusta {0} sünnist koloonias ja sellele järgnenud aastatest seal kuni selleni, kes {0} on täna.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Kus ja kuidas isikut {0} esimest korda kohtati: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Punu lapsepõlv ja täiskasvanuiga üheks eluks: kuidas lapsest sai täiskasvanu, mis juhtus nende kahe vahel ja mis viis tegelase {0} kohta, kus teda esimest korda kohtasid.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Jutusta tegelase {0} lapsepõlvest kui seni elatud elust: kust {0} pärit on, kuidas {0} üles kasvas ja mis tõi tegelase {0} sellesse paika, kus teda esimest korda kohtati.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Lõpeta lõik sellega, kus {0} praegu on ja kuidas {0} sinna sattus, nagu selle esimese kohtumise sissekanne räägib; kui lõigus pole piisavalt ruumi, piirdu sellega ühes osalausepildis.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Kus ja kuidas isik {0} loodi: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>Isikuga {0} pole kunagi kohtutud: koloonia lõi isiku {0}, ehitas, trükkis või kasvatas ta seal. Jutusta taustalood kui see, milleks {0} loodi, ja mälestused, millega {0} loodi, ning lõpeta lõik isiku {0} loomisega koloonias ja esimeste päevadega seal, nagu sellekohane sissekanne räägib; kui lõigus pole piisavalt ruumi, piirdu sellega ühes osalauses.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>Tegelase {0} päritolu, kaanon. Vanus: {1}. Sugu: {2}. Iseloomuomadused: {3}.\n{4}\n\nJutusta see päritolu ümber tegelase {0} taustalugudena, järgides mängu enda taustalugude kirjelduste stiili: kompaktne, kolmandas isikus, igas osas kaks või kolm lauset, tuginedes vaid sellele, mida päritolu antud perioodi kohta räägib.\n{5}\nKirjuta selles keeles, milles on need juhised, ja säilita nimed täpselt sellisena, nagu need on kirjutatud.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- lapsepõlv: tegelase {0} lapseaastad, mis algavad nimega {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- lapsepõlv: kogu {0} elukäik enne kolooniat, mis algab nimega {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: üks sõna iga allpool oleva päritolu nummerdatud lause kohta, kokku {0}, järjekorras: kas {1} võtaks selle teemaks: open (räägiks kõigile), close (ainult kellelegi lähedasele), private (hoiab enda teada).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- täiskasvanuiga: tegelase {0} täiskasvanuelu enne kolooniat, mis andis tegelasele nime {0}.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Oled RimWorldi mängujuht. Sa mõtled välja isiksusi. Need ei viita taustaloole.\n\nÜks väiketähes sõna:\nTemperament: kuidas nad end tunnevad ja reageerivad.\nSpeech: kuidas nad räägivad.\nOutlook: kuidas nad näevad eelseisvaid päevi.\n\nKaks või kolm väiketähes fraasi:\nWants: mida nad kõige rohkem tahavad, sügavast kuni igapäevaseni.\nFears: mida nad kõige rohkem kardavad, sügavast kuni tühiseni.\n\nÜks lühike väiketähes fraas:\nHabit: nende väike iseärasus töövälisel ajal.\nSecret: põhjus millegi tehtu taga, mida varjatakse kõigi eest, välja arvatud partneri või lähedase sugulase eest.\n\nIga fraas jääb alla 60 märgi. Märgista iga soov, hirm ja harjumus kui kõigile avatud, räägitud vaid kellelegi lähedasele või hoitud saladuses.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSagaRoom>Seejärel kirjuta retire: null, kuna saagas on uue sissekande jaoks ruumi.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Saaga mahutab {0} sissekannet, mis on selle limiit, seega üks sissekanne peab tegema ruumi. Seejärel kirjuta retire: selle sissekande kantsulgudes olev number, mis on tegelase {1} loo jaoks kõige vähem oluline, või -1, et jätta saaga selliseks, nagu see on, ja uuest hetkest loobuda.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Oled RimWorldi mängujuht (DM). Mängid rollimängu.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Teemad: suhtluses sisalduvate loetletud üksuste ID-d. Vähem on rohkem.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Suhtlus: {0} alustab; iga rida on kas valjult öeldud (kasuta jutumärke) või mõte, mille see inimene jätab enda teada, oma sõnadega (kasuta tärne), ning sama inimene võib rääkida kaks korda järjest. Kirjuta selle inimese enda hääle ja mõtetega, truult sellele, mida ta tunneb. Mängi see hetk läbi, et tulemus mõjuks loomulikult. Nende peale kokku maksimaalselt {1} märki.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Vestlus: {0} alustab seda, seejärel räägib ükskõik kes neist, mistahes järjekorras; iga rida on kas valjusti öeldud (kasuta topeltjutumärke) või mõte, mille see inimene jätab enda teada, omaenda sõnadega (kasuta tärne). Kirjuta iga inimese enda hääle ja mõtetega, truult sellele, kuidas nad end tunnevad, ja lase kõigil kogunenutel sõna saada. Mängi see hetk lõpuni. Kokku maksimaalselt {1} märki.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Suhtlus: mida see üks inimene üksi ütleb või mõtleb; iga rida on kas valjult öeldud (kasuta jutumärke) või endamisi mõeldud mõte (kasuta tärne). Kirjuta selle inimese enda hääle ja mõtetega, truu sellele, mida ta tunneb. Kokku maksimaalselt {0} märke.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Interaktsioon: kuidas {0} kohapeal ja vahetu mulje mõjul juhtunule reageerib; iga rida on kas valjusti öeldud (kasuta jutumärke) või endamisi mõeldud mõte tema enda sõnadega (kasuta tärne). Reaktsioon, mitte aruanne: ei mingit ümberjutustamist sellest, mida kõik ise nägid. Truu sellele, mida ta juhtunu ja asjaosaliste suhtes tegelikult tunneb. Kokku maksimaalselt {1} märkki.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Suhtlus: {0} reageerib kohapeal esimesena sellele, mis just juhtus, ja teine vastab: mõned kiired sõnad omavahel, kui see neid tabab; iga rida on kas välja öeldud (kasuta jutumärke) või mõte, mille see inimene jätab enda teada, oma sõnadega (kasuta tärne). Reaktsioon, mitte ettekanne: ei mingit ümberjutustamist sellest, mida mõlemad nägid. Tõetruu sellele, mida kumbki tunneb juhtunu ja selle osaliste suhtes. Kokku nende peale maksimaalselt {1} märkki.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Muudatused: kuidas see suhtlus kummalegi mõjus. Vali reaktsioon antud paari jaoks pakutud sõnade hulgast ja arvamus täisarvuna selle mõtte vahemikus; mida kaugemal nullist, seda tugevam on mõju.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: kuidas asjad nende vahel pärast seda seisavad, ühe selle pealkirja all loetletud sõnana.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Teadmised: iga paari A→B kohta see, mida A nüüd B kohta teab. learned: üks fakt B elust, minevikust, plaanidest või soovidest, mida B selles vestluses rääkis või näitas ning mis kehtib veel ka kümne päeva pärast, lühikese lausena (maksimaalselt {0} märki), või tühi loend. impression: kuidas A näeb B-d pärast seda vestlust, A enda sõnadega, üks rida (maksimaalselt {1} märki).</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Tuum: kokkuvõte kohtumisest lühikese fraasina, milles on maksimaalselt {0} märki.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} on {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Just enne seda {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>{0} kohta, kellest räägitakse ja kes ei osale:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Isikust nimega {0} ({1}), kellest räägitakse ja kes ise ei osale:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Kus ja millal see toimub: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>Viimase aja sündmused nende vahel: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Kuidas {0} end praegu tunneb: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Kuidas {0} näeb isikut {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Mis juhtub: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} nägi seda oma silmaga.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} ei näinud seda, vaid ainult kuulis seda lähedalt.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} ei näinud seda; {0} sai sellest alles praegu teada ja tajub selle tähendust.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Kuuldekauguses: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} võib teemaks võtta:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Varasemad suhtlused:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Kuidas see lõpeb: nad lähevad käsitsi kokku ja viimase rea peal puhkeb kähmlus.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Kuidas see lõpeb: {0} vastab {1}-i tundetele ja neist saavad armukesed. Lase vestlusel sinna viia, et jah-sõna oleks sõnadest selgelt mõistetav.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Kuidas see lõpeb: {0} lükkab {1}-i tagasi. Las laused viivad selleni, et keeldumine oleks sõnadest selgesti mõistetav.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Kuidas see lõpeb: {0} palub {1}'i endale naiseks/meheks ja {1} vastab jah.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Kuidas see lõpeb: {0} palub kolooniakaaslast {1} endale naiseks/meheks, kuid {1} ütleb ei.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Kuidas see lõpeb: {0} lõpetab suhtes {1}-ga, siin ja praegu, ning viimane rida ei jäta selles mingit kahtlust.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Kuidas see lõpeb: {0} on lähedal suhte lõpetamisele tegelasega {1}, kuid nad räägivad asjad selgeks ja jäävad praegu kokku.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Kuidas see lõpeb: {0} nõustub asundusega liituma.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Kuidas see lõpeb: otsusega liituda pole kohal {0} enam mingit vastupanu, kuigi {0} pole veel jah öelnud.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Kuidas see lõpeb: {0} keeldub endiselt liitumast, kuid veidi vähem kindlalt kui varem.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: see möödub ja sellest ei tule midagi enamat</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: solvunu keeldub teisega mõnda aega rääkimast</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Kuidas asjad võivad nende vahel pärast seda olla (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: asi läheb käsikähmluseni</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Tekstid ühe RimWorldi asunduse elaniku loost, igaüks oma nurksulgedes võtme järel:\n{0}\n\nKirjuta iga tekst uuesti nendes juhistes kasutatud keeles, sama võtme alla. Säilita kõik, mida see räägib: iga fakt, detail ja sündmus, samas järjekorras, samas isikus ja samas hääles, nii nagu selle keele kodune jutustaja seda jutustaks, selle keele oma kirjavahemärkidega. Jäta iga tekst umbes sama pikaks, kui see on praegu, kirjuta ühe-sõnaline tekst ühe sõnana ja ära lisa midagi.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Iga kohahoidja {0} tähistab nime. Kopeeri iga kohahoidjat täpselt nii, nagu see on kirjutatud, sinna, kuhu nimi lauses kuulub, ja ära kirjuta selle kohale ega kõrvale midagi muud.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] kaotas tähise {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>Objektil [{0}] on tähis {1}, mida selle tekstil pole</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] kirjutab nime tähise {1} kõrvale; kirjuta tähis üksinda</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Vasta ainult ühe JSON-objektiga, ilma millegi muuta enne või pärast seda, vastates täpselt sellele JSON-skeemile:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Sinu eelmine vastus ei vastanud nõutud kujule: {0}\nVasta veel kord täpselt küsitud kujul, koos vajalike parandustega.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} ja {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>{0}. päev, {1}h</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>märkus</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>kunstitöö kirjeldati</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>kiri</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>teade</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>surm</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>ära viidud</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{2} viis isiku {0} ({1}) ära</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{2} fraktsioonist {3} viis {0}-i ({1}) minema</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>rivist väljas</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>vaimne seisund</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>vahejuhtum</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>lugu</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>suhtlus</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>mõte</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>vestlus</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>subjektina</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>tegijana</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>ohvrina</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>tunnistajana</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>kuulis seda</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>olulisus {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>tähtsus {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>tähtsus {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>ühepäevane</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>tavaline</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>kestev</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>püsiv</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>kirjeldas kunstiteost „{0}”</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) suri</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) suri põhjusel: {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) suri, tapjaks oli {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) suri põhjusel {2}, tapjaks {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) kukutati kokku</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) varises kokku ({2} tõttu)</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{2} kukutas nupu {0} ({1})</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{3} alistas isiku {0} ({1}), põhjustajaks {2}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} sattus seisundisse {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} langes seisundisse {1} isiku {2} vastu</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} sattus seisundisse {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} sattus seisundisse {1} isiku {2} vastu ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{1}: {0}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} punkti</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{1} korraldatud {0}, {2} punkti</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>tapja {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>ohver {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>kolonist {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>loom {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>vang {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>korraldaja {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>müüja {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>isik {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>ravitseja {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>{0}'i surnukeha</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>laps {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>osaleja {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} isikuga {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>algas sotsiaalne konflikt</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>romaanikutse võeti vastu</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>romaanilKatse lükati tagasi</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>abieluettepanek võeti vastu</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>abieluettepanek lükati tagasi</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>abieluettepanek lükati tagasi ja nad läksid lahku</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>vang nõustus liituma</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>Vang keeldus liitumast</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>pööramine õnnestus</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>uskupööramine ebaõnnestus</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>pööramine ebaõnnestus ning jättis õhku vindi</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>pööramine ebaõnnestus ja kasvas üle kähmluseks</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} tundis: {1} (mõju meeleolule: {2})</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} tundis: {1} (meeleolu {2}) isiku {3} suhtes</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} rääkisid ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} rääkisid ({1}) isikust {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>kuulis pealt keda: {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>kuulis pealt, kuidas {0} ({1}) rääkis teemal {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>sügav vestlus</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>nipsakas</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>haavamine</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>lahked sõnad</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>lobisemine</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} rääkis valjusti ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>romantiline lähenemiskatse</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>abieluettepanek</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>jutt lahku minemisest</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>värbamisvestlus</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>vestlus pärast rusikavõitlust</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>sõnad vaimse murdumise ajal</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>nad läksid lahku</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>nad rääkisid asjad selgeks ja jäid kokku</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>vangi vastupanu murdus</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>vangi keeldus endiselt, kuid vähem kindlalt</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; see lõppes külma suhtumisega</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; asi läks rusikavõitluseni</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: "{1}"</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} mõtles: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Hetkeseis:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Tähtsamad mälestused, kõige meeldejäävamad eespool:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Hiljutised sündmused, uusimad eespool:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>pole salvestatud</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Mälestus: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Päritolu: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Isiksus: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; soovib: {3}; kardab: {4}; harjumus võimalusel: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Saaga: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Mängija märkmed: {0}</RWAI_PromptStateNotes>
+</LanguageData>

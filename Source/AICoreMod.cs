@@ -59,6 +59,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
 #endif
         ModLog.Output = new GameLogOutput();
         UpdateLanguage.Install(GameLanguage.Current);
+        Prompts.Lookup = KeyedText.Text;
         LogTool.Debug("AICoreMod: Constructor called");
 
         Instance = this;

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>نوع: {0}  \nمادة: {1}  \nجودة: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>القطعة الفنية، كما يصفها المنظر:\n{0}\nالعنوان: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>الحدث الذي يجسده، من سجلات المستعمرة:\nالحدث: {0}\nالتاريخ: {1}\nالمكان: {2}\nالأشخاص: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>امنح العمل الفني عنوانًا جديدًا من بضع كلمات، واكتب قصته التراثية: القصة وراء ما يظهره، في ثلاث إلى ست جمل. يصف وصف اللعبة المشهد، وتفاصيله من ابتكار اللعبة الخاص؛ وسجل الحدث هو ما حدث بالفعل. احفظ الأشخاص والحدث والتاريخ تمامًا كما يذكرهم السجل: كل من فيه يعيش خلال الحدث ما لم يذكر السجل حالة وفاة، ويحتفظ التاريخ باسم الشهر من تقويم المستعمرة الخاص كما يمليه السجل. ابتكر فقط ما يتركه السجل مفتوحًا، مثل الدوافع والمزاج وما استخلصته المستعمرة من ذلك. دع النبرة تتبع القطعة الفنية، من المهيبة إلى التهكمية. اكتب العنوان والقصة التراثية بلغة هذه التعليمات.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>امنح العمل الفني عنوانًا جديدًا من بضع كلمات، واكتب قصته التأريخية: القصة وراء ما يظهره، في ثلاث إلى ست جمل. المشهد من ابتكار اللعبة نفسها؛ ابنِ على ما يظهره، وابتكر دوافع الشخصيات، والجو العام وما صنعه المستوطنون منه. اجعل النبرة تتبع العمل الفني، من الرصينة إلى الساخرة. اكتب العنوان والقصة التأريخية بلغة هذه التعليمات.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>الفنان الذي صنعها: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>اجعل القصة المرافقة تُظهر شيئًا من لمسة الفنان، وتكون معبرة بأمانة عما يُعرف عنه.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>تحتفظ التحفة الفنية باسمها: اذكر العنوان كما ورد في اللعبة تمامًا، واكتب قصتها: القصة التي تقف وراء ما تصوره، في ثلاث إلى ست جمل، وادعُ القطعة بهذا الاسم أينما أُطلق عليها اسم في القصة. يصف وصف اللعبة المشهد، وتفاصيله من ابتکار اللعبة نفسها؛ أما سجل الحدث فهو ما حدث بالفعل. حافظ على الأشخاص والحدث والتاريخ كما وردت في السجل تمامًا: كل من فيها يعيش خلال الحدث ما لم يذكر السجل حالة وفاة، ويحتفظ التاريخ باسم الشهر الخاص بتقويم المستعمرة كما يتهجاه السجل. ابتكر فقط ما تركه السجل مفتوحًا، مثل الدوافع والمزاج وما فهمته المستعمرة من ذلك. اجعل النبرة تتبع القطعة، من المهيبة إلى الساخرة. اكتب القصة بلغة هذه التعليمات.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>تحتفظ التحفة الفنية باسمها: اذكر العنوان تماماً كما يظهر في اللعبة، واكتب قصتها التراثية: القصة الخلفية لما تجسده، في ثلاث إلى ست جمل، مع الإشارة إلى القطعة الفنية بذلك الاسم كلما ورد ذكرها في القصة. المشهد من ابتكار اللعبة الخاص؛ ابنِ على ما يظهره، وابتكر دوافع الأشخاص، والجو العام، وما استنتجته المستعمرة منه. اجعل النبرة تتبع القطعة الفنية، من الجادة إلى الساخرة. اكتب القصة التراثية بلغة هذه التعليمات نفسها.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>من يرقد فيه: {0}\nتاريخ الوفاة: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>هذه القطعة لوحة تابوت حجري: اجعل قصتها تكرّم من يرقد فيه، وفيّةً لما هو معروف عنه.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>الكتاب، كما تصفه اللعبة:\nالنوع: {0}\nالجودة: {1}\nالعنوان: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>ما تمنحه قراءته:\nيعلّم المهارات: {0}\nيدفع البحث قُدمًا في: {1}\nيدفع دراسة الكيانات المظلمة قُدمًا في: {2}\nمتعة القراءة: {3}\nاحتمال الانهيار العقلي لكل ساعة قراءة: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>يحمل خيطًا يقود إلى شيء يستحق البحث عنه.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>امنح الكتاب عنوانًا جديدًا من بضع كلمات، واكتب النبذة المطبوعة على غلافه: من جملتين إلى أربع جمل عمّا يحويه ولماذا قد يقرؤه المرء. وصف اللعبة من ابتكارها الخاص؛ ابنِ عليه بحرية. حافظ على ما تعلّمه قراءة الكتاب وما تمنحه تمامًا كما ورد، واجعل موضوع الكتاب ينبع من ذلك. اجعل النبرة تتبع نوع الكتاب، من الجافة إلى المثيرة. اكتب العنوان والنبذة بلغة هذه التعليمات.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>من يرقد هنا:\nالاسم: {0}\nالجنس: {1}\nالعمر: {2}\nتاريخ الوفاة: {3}\nمثواه الأخير: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>كيف مات: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>اكتب شاهد القبر المنقوش على مثواه الأخير: سطرًا واحدًا لا يتجاوز 120 حرفًا يكرّمه، وفيًّا لما هو معروف عنه. اكتب شاهد القبر بلغة هذه التعليمات.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>الأثر المقدس:\nالاسم: {0}\nالنوع: {1}\nالمادة: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>العقيدة التي تقدّسه:\nالاسم: {0}\nالثقافة: {1}\nالميمات: {2}\nالآلهة: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>كلمات العقيدة نفسها عن ذاتها:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>اكتب أسطورة هذا الأثر المقدس كما يرويها أتباع العقيدة: من ثلاث إلى خمس جمل عن أصله وسبب قداسته. اكتب الأسطورة بلغة هذه التعليمات.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>كلمات العقيدة نفسها هي الأصل المعتمد: احفظ كل حقيقة تذكرها، واجعل الأسطورة تجري في إطارها.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>سمِّ الآلهة كما يذكرها السجل أعلاه فقط.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>أنت ذاكرة {0}، وهو مستوطن في مستعمرة RimWorld. العمر: {1}. الجنس: {2}. السمات: {3}. المزاج حالياً: {4} من 100.\n\nالذكريات السابقة لـ {0}:\n{5}\n\nأثناء الاستيقاظ، شارك {0} في هذه الأحداث الـ {6} أو لاحظها، الأقدم أولاً. يعرض كل سطر رقم الحدث بين قوسين، والوقت، ونوع الحدث، وما حدث، وكيف كان {0} هناك (كفاعل، أو موضوع، أو ضحية، أو شاهد، أو سمع به).\n{7}\nالآخرون في هذه الأحداث: {8}.\n\nيرتاح {0} الآن، والذهن يرتب أحداث اليوم. مر على الأحداث بالترتيب المعطى. واكتب لكل منها:\n- reason: عبارة قصيرة واحدة، من وجهة نظر {0}، تبين سبب أهمية الحدث لـ {0} أو سبب مروره دون اهتمام؛\n- score: رقم صحيح من 0 إلى 10 لمدى أهمية الحدث لـ {0}، بالقياس إلى الذكريات السابقة، حيث 0 يُنسى بحلول الصباح و10 يغير حياة {0}؛\n- decay: كم يستمر الحدث مع {0}: fleeting لنحو يوم، ordinary لنحو أسبوعين، lasting لفصل كامل، permanent للأبد؛\n- open: ما إذا كان {0} سيطرح الموضوع: open (سيخبر أي شخص)، close (فقط لشخص مقرب)، private (يحتفظ به لنفسه).\nثم اكتب memory: من جملتين إلى أربع جمل مكتوبة بأسلوبك الخاص، تبدأ باسم {0} وتتحدث عن {0} بضمير الغائب طوال الوقت، وتدمج أحداث اليوم في الذكريات السابقة، مع الحفاظ على ما يزال مهماً والتخلي عما تلاشى.\nاكتب الأسباب والذاكرة بلغة هذه التعليمات، واحتفظ بالأسماء كما هي مكتوبة تماماً.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>أنت راوي قصص مستعمرة RimWorld. أنت تحكي عن شعبها بالطريقة التي يحكي بها سيد اللعبة عن شخصية على الطاولة: بصيغة الغائب، بشكل حيوي وملموس، رفيع المستوى قليلاً، وصادق لسجل أحداثهم.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>سجل {0} قبل الانضمام إلى المستعمرة. العمر: {1}. الجنس: {2}. السمات: {3}.\n{4}\n\nاكتب نصًا: أصل {0}، فقرة واحدة من خمس أو ست جمل، حوالي 600 حرف، تبدأ باسم {0}، بالطريقة التي يفتتح بها راوي اللعبة حكاية شخصية على الطاولة. {5}\nيقدم السجل الخطوط العريضة؛ احكِ الحياة من جديد، بكلماتك وصورك الخاصة، لحظة واحدة في كل جملة. دع السمات والمهارات تظهر من خلال ما فعله {0} أو اختاره أو قاله، وحوّل كل حدث من الخلفية التراكمية إلى مشهد من صنعك، بمكانه وناسه وتفاصيله الخاصة. سمّ الأشخاص والأماكن والحوادث أينما ترك السجل مجالاً لها، وحافظ على صحة كل حقيقة يقدمها: ما حدث في كل خلفية تاريخية، والسمات، والعلاقات، والأعمار.\nاكتب بلغة هذه التعليمات، وحافظ على الأسماء كما هي مكتوبة تمامًا.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>اجمع بين طفولته ورشده في حياة واحدة: كيف أصبح الطفل بالغاً، وما الذي حدث بين التقاليد، وما الذي جلب {0} إلى المستعمرة.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>احكِ طفولة {0} كسيرة حياة واحدة حتى الآن: من أين جاء {0}، وكيف نشأ {0}، وما الذي أتى بـ {0} إلى المستعمرة.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>احكِ قصة ولادة {0} في المستعمرة والسنوات التي تلت ذلك هناك، وصولًا إلى الشخص الذي أصبحت عليه {0} اليوم.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>أين وكيف تَمَّ اللقاء الأول بـ {0}: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>اجمع بين طفولة {0} وسنوات رشده في حياة واحدة: كيف أصبح الطفل بالغاً، وما الذي حدث بين الحالتين، وما الذي قاد {0} إلى المكان الذي التُقي فيه بـ {0} لأول مرة.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>احكِ طفولة {0} كقصة حياة واحدة حتى الآن: من أين جاء {0}، وكيف نشأ {0}، وما الذي قاد {0} إلى المكان الذي التُقي فيه بـ {0} لأول مرة.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>اختتم الفقرة بذكر أين يوجد {0} الآن وكيف وصل {0} إلى هناك، كما يروي سجل ذلك اللقاء الأول؛ وعندما تفتقر الفقرة إلى المساحة الكافية، اختصر ذلك في جملة واحدة.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>أين وكيف صُنع {0}: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>لم يُلتقَ بـ {0} قط: بل صنعته المستعمرة، بُني أو طُبع أو نُمّي فيها. احكِ القصص الخلفية على أنها ما صُنع {0} ليكونه والذكريات التي صُنع بها، واختتم الفقرة بصنع {0} في المستعمرة وأيامه الأولى فيها، كما يروي سجل ذلك؛ وعندما تفتقر الفقرة إلى المساحة الكافية، اختصر ذلك في جملة واحدة.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>أصل {0}، رسمي. العمر: {1}. الجنس: {2}. السمات: {3}.\n{4}\n\nأعد سرد هذا الأصل كـ نصوص القصة الخلفية لـ {0}، بأسلوب وصف القصص الخلفية الخاص باللعبة نفسها: مقتضبة، بصيغة الغائب، من جملتين أو ثلاث جمل لكل منها، ومستمدة فقط مما يرويه الأصل عن تلك الفترة.\n{5}\nاكتب بلغة هذه التعليمات، وحافظ على الأسماء كما هي مكتوبة تمامًا.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- طفولته: سنوات {0} كطفل، تبدأ باسم {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- الطفولة: حياة {0} بالكامل قبل المستعمرة، وتبدأ باسم {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: كلمة واحدة لكل جملة مرقمة من الأصل أدناه، وعددها الإجمالي {0}، بالترتيب: ما إذا كان {1} سيثير هذا الموضوع: open (سيخبر به أي شخص)، close (فقط لشخص مقرب)، private (يحتفظ به لنفسه).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- سن الرشد: حياة {0} بعد النضج وقبل الانضمام إلى المستعمرة، والتي تمنح {0} اسمه.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>أنت مدير لعبة (DM) لـ RimWorld. أنت تبتكر الشخصيات. هي لا تشير إلى الخلفية القصصية.\n\nكلمة واحدة:\nTemperament: كيف يشعرون ويتفاعلون.\nSpeech: كيف يتحدثون.\nOutlook: كيف يرون الأيام القادمة.\n\nعبارتان أو ثلاث عبارات:\nWants: أكثر ما يرغبون فيه، من الأمور العميقة إلى اليومية.\nFears: أكثر ما يخشونه، من الأمور العميقة إلى التافهة.\n\nعبارة قصيرة واحدة:\nHabit: عادة صغيرة خاصة بهم أثناء وقت الراحة.\nSecret: السبب وراء شيء فعلوه، ومخفي عن الجميع باستثناء الشريك أو القريب المقرب.\n\nكل عبارة تبقى أقل من 60 حرفًا. صنف كل رغبة، وخوف، وعادة بأنها مفتوحة لأي شخص، أو تُقال فقط لشخص مقرب، أو تُبقى سرية.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}، {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>سيرة {0}، أحد المستوطنين. العمر: {1}. الجنس: {2}. السمات: {3}.\n\nأصل {0}:\n{4}\n\nشخصية {0}: {5}\n\nالسيرة حتى الآن، من الأقدم إلى الأحدث، كل مدخل برقمه بين قوسين:\n{6}\n\nاللحظة التي سيتناقلها الجميع عن {0} لسنوات:\n{7}\nمن حولها، كما عاشها {0}:\n{8}\nالآخرون في هذه الأحداث: {9}.\n\nاكتب نصًا: المدخل التالي من السيرة، في جملة أو جملتين تبدأ باسم {0}، وتستحضر هذه اللحظة بأسلوب راوٍ يروي إنجازًا على طاولة اللعب. التزم بالأحداث كما هي مكتوبة، بما في ذلك من فعل ماذا ولمن؛ شخصية {0} تضفي طابعها على كيفية مواجهته لهذه اللحظة.\n{10}\nاكتب بلغة هذه التعليمات، واحفظ الأسماء كما هي مكتوبة تمامًا.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>ثم اكتب retire: null، بما أن السلسلة تتسع للمدخل الجديد.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>تحتوي الملحمة على {0} من الإدخالات، وهو حدها الأقصى، لذا سيتم إفساح المجال لإدخال واحد. ثم اكتب retire: يليه رقم الإدخال بين قوسين الذي يقل أهمية عن غيره في قصة {1}، أو -1 للابتعاد عن التغيير والإبقاء على الملحمة كما هي والتفريط في اللحظة الجديدة.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}؛ {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>أنت مدير لعبة (DM) لـ RimWorld. أنت تقوم بتمثيل الأدوار.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>المواضيع: المعرفات (ids) للعناصر المدرجة المتضمنة في التفاعل. الأقل هو الأفضل.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>التفاعل: يبدأه {0}؛ كل سطر إما يُقال بصوت عالٍ (استخدم علامات الاقتباس المزدوجة) أو فكرة يحتفظ بها الشخص لنفسه، بكلماته الخاصة (استخدم النجمات)، وقد يتحدث نفس الشخص مرتين متتاليتين. اكتب بصوت ذلك الشخص وأفكاره الخاصة، بصدق لما يشعر به. اعرض اللحظة وتفاصيلها، بحيث تبدو النتيجة طبيعية. الحد الأقصى لمجموع الحروف بينهما هو {1} حرفًا.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>التفاعل: يبدأه {0}، ثم يتحدث أي منهم، بأي ترتيب؛ كل سطر إما أن يُقال بصوت عالٍ (باستخدام علامات الاقتباس المزدوجه) أو فكرة يحتفظ بها هذا الشخص لنفسه، بكلماته الخاصة (باستخدام النجمتين). اكتب بصوت كل شخص وأفكاره الخاصة، بما يطابق مشاعره الحقيقية، ودع كل من تجمعوا يشاركون بالحديث. اجعل اللحظة تأخذ مجراها. الحد الأقصى {1} حرفًا كإجمالي في مجموع الأسطر.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>التفاعل: ما يقوله أو يفكر فيه هذا الشخص بمفرده؛ كل سطر إما مسموع بصوت عالٍ (استخدم علامات الاقتباس المزدوجة) أو فكرة يحتفظ بها لنفسه، بكلماته الخاصة (استخدم النجمات). اكتب بصوت هذا الشخص وأفكاره الخاصة، بما يعبر بصدق عن مشاعره. {0} من الأحرف كحد أقصى في المجموع.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>التفاعل: كيف يستجيب {0} في التو واللحظة لما حدث للتو، كما يقع على مسامعهم أو أنظارهم؛ كل سطر إما صرخة ملء الفم (استخدم علامتي التنصيص المزدوجة) أو فكرة مكتومة في أنفسهم، بكلماتهم الخاصة (استخدم النجمتين). رد فعل، وليس تقريراً: لا إعادة لسرد ما يمكن للجميع رؤيته. صادق مع ما يشعرون به تجاه ما حدث وتجاه من حدث لهم ذلك. الحجم الأقصى هو {1} حرفاً في المجموع.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>التفاعل: يتفاعل {0} أولاً، في التو واللحظة، على ما حدث للتو، ويجيب الآخر: بضع كلمات سريعة بينهما كما تخطر لهما؛ كل سطر إما أن يُقال بصوت عالٍ (استخدم علامات الاقتباس المزدوجه) أو فكرة يحتفظ بها هذا الشخص لنفسه، بكلماته الخاصة (استخدم النجمتين). رد فعل، وليس تقريراً: لا إعادة سرد لما يمكن لكليهما رؤيته. صادق مع شعور كل منهما تجاه ما حدث وتجاه من حدث لهم. الحد الأقصى للأحرف بينهما هو {1} حرفاً.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>التغييرات: كيف أثر التبادل على كل منهما. اختر رد الفعل من الكلمات المعروضة لتلك الزوجية، والرأي كعدد صحيح ضمن نطاق تلك الفكرة؛ كلما ابتعدت عن الصفر، زاد تأثيرها.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>التصعيد: كيف تقف الأمور بينهما بعد ذلك، كواحدة من الكلمات المدرجة تحت ذلك العنوان.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>يعرف: لكل زوج أ←ب، ما يعرفه "أ" الآن عن "ب". حقيقة مكتسبة: حقيقة واحدة عن حياة "ب"، أو ماضيه، أو خططه، أو أمنياته التي أخبر بها "ب" أو أظهرها في هذا الحوار والتي ستظل قائمة بعد عشرة أيام، في شكل جملة قصيرة لا تتجاوز {0} حرفًا، أو قائمة فارغة. انطباع: كيف يرى "أ" "ب" بعد هذا الحوار، بكلمات "أ" الخاصة، في سطر واحد لا يتجاوز {1} حرفًا.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>الفكرة العامة: ملخص للمواجهة، في عبارة قصيرة لا تتجاوز {0} حرفًا.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} هو {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>قبل ذلك مباشرةً، {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}، {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}، {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>عن {0}، الذي يُتحدث عنه ولا يشارك:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>عن {0} ({1})، الذي يجري الحديث عنه ولا يشارك في الحوار:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>أين ومتى يحدث ذلك: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>مؤخرًا بينهما: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>كيف حال {0} الآن: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>كيف يرى {0} المستوطن {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>ماذا يحدث: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>رأى {0} ذلك يحدث بنفسه.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>لم يرَ {0} ذلك، بل سمعه فقط من مكان قريب.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>لم يرَ {0} ذلك؛ لقد استوعب {0} الأمر للتو، ويشعر بأثره.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>ضمن نطاق السمع: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>قد يطرح {0} الموضوعات التالية:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>التفاعلات السابقة:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>كيف تنتهي: يتطور الأمر بينهما إلى العراك بالأيدي، والسطر الأخير هو النقطة التي يندلع عندها الشجار.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>كيف تنتهي المحادثة: يبادل {0} {1} المشاعر، ويصبح الاثنان عاشقين. اجعل الحوار يقود إلى هذه النتيجة، بحيث يكون القبول واضحاً من الكلمات.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>كيف تنتهي المحادثة: يرفض {0} محاولة {1}. اجعل الحوار يمهد لهذه النتيجة، بحيث يكون الرفض واضحاً من خلال الكلمات.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>كيف ينتهي الأمر: يطلب {0} من {1} الزواج، ويوافق {1}.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>كيف تنتهي: يطلب {0} من {1} الزواج، ويجيب {1} بالرفض.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>كيف تنتهي المحادثة: ينهي {0} العلاقة مع {1}، هنا والآن، والسطر الأخير لا يدع مجالاً للشك في ذلك.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>كيف تنتهي المحادثة: يقترب {0} من إنهاء العلاقة مع {1}، لكنهما يتناقشان في الأمر ويتجاوزانه ليبقيا معاً، في الوقت الحالي.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>كيف ينتهي الأمر: يوافق {0} على الانضمام إلى المستعمرة.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>كيف تنتهي: لم تعد لدى {0} أي مقاومة للانضمام، على الرغم من أن {0} لم يوافق بعد.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>كيف تنتهي المحادثة: ما يزال {0} يرفض الانضمام، ولكن بتردد أكبر قليلاً من ذي قبل.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: تمرّ المسألة بسلام، ولا يحدث أي شيء آخر جراء ذلك</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: يرفض الطرف المتضرر التحدث مع الطرف الآخر لفترة من الوقت</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>كيف قد تصبح الأمور بينهم بعد ذلك (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: يصل الأمر إلى حد العراك</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>نصوص من قصة شخص واحد في مستعمرة ريم وورلد (RimWorld)، كل منها بعد مفتاحه بين قوسين مربعين:\n{0}\n\nاكتب كل نص مرة أخرى بلغة هذه التعليمات، تحت نفس المفتاح. حافظ على كل ما يرويه: كل حقيقة، وتفصيل، وحدث، وبنفس الترتيب، ونفس الشخص، ونفس النبرة، بالطريقة التي يرويها بها راوٍ خبير بهذه اللغة، مع استخدام علامات الترقيم الخاصة بهذه اللغة. حافظ على طول كل نص قريباً من طوله الحالي، واكتب النص المكون من كلمة واحدة ككلمة واحدة، ولا تضف أي شيء.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>كل علامة من {0} ترمز إلى اسم. قم بنسخ كل علامة كما هي تماماً في المكان الذي ينتمي إليه الاسم في الجملة، ولا تكتب أي شيء في مكانها أو بجانبها.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>فقد [{0}] العلامة {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>يحتوي [{0}] على العلامة {1}، وهو ما لا يحتويه نصه</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>يكتب [{0}] اسمًا بجانب العلامة {1}؛ اكتب العلامة بمفردها</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>رد بكائن JSON واحد فقط، لا شيء قبله ولا بعده، بحيث يطابق مخطط JSON هذا تمامًا:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>لم تتوافق إجابتك السابقة مع الشكل المطلوب: {0}\nأجب مرة أخرى بالشكل المطلوب تمامًا، مع تصحيح ذلك.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} و {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}، {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>اليوم {0}، الساعة {1}</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>ملاحظة</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>تم وصف العمل الفني</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>رسالة</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>رسالة</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>وفاة</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>تم اختطافه</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>تم اختطاف {0} ({1}) بواسطة {2}</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>تم اختطاف {0} ({1}) بواسطة {2} التابع لفصيل {3}</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>سقط عاجزاً</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>حالة نفسية</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>حادث</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>حكاية</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>تفاعل اجتماعي</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>فكرة</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>محادثة</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>كفاعل</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>بصفتهم الفاعل</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>كضحية</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>كشاهد</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>سمع عن ذلك</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>الأهمية {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}، {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>الأهمية: {0}، {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>الأهمية {0}، {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>عابر</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>عادي</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>تستمر</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>دائم</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>وصف القطعة الفنية "{0}"</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>مات {0} ({1})</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>مات {0} ({1}) بسبب {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>مات {0} ({1})، وُقتل على يد {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>مات {0} ({1}) بسبب {2}، وقُتل على يد {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>سقط(ت) {0} ({1}) أرضًا</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>سقط {0} ({1}) بسبب {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>تم إسقاط {0} ({1}) على يد {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>تم إسقاط {0} ({1}) بسبب {2} على يد {3}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>دخل {0} في حالة {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>دخل {0} في حالة {1} ضد {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>دخل {0} في حالة {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>دخل {0} في حالة {1} ضد {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0} بواسطة {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}، {1} نقطة</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} بواسطة {1}، نقاط: {2}</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>القاتل {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>الضحية {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>المستوطن {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>الحيوان {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>السجين {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>المنظم {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>البائع {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>الشخص {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>المعالج {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>جثة {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>الطفل {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>الحاضر {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} مع {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>بدأ شجار الاجتماعي</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>تم قبول الرومانسية</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>تم رفض المحاولة العاطفية</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>تم قبول عرض الزواج</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>تم رفض طلب الزواج</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>تم رفض طلب الزواج، وانفصلا</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>وافق السجين على الانضمام</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>رفض السجين الانضمام</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>نجحت عملية التحويل</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>فشلت عملية التحويل</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>فشلت محاولة التحويل وتركت ضغينة</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>فشلت محاولة الإقناع وتطور الأمر إلى شجار</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>شعرت {0}: {1} ({2} المزاج)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>شعر {0} بـ: {1} (مزاج {2}) تجاه {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>تحدث {0} ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>تحدث {0} ({1}) عن {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>استرق السمع إلى {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>سمع بالصدفة {0} ({1}) يتحدثون عن {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>حديث عميق</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>إهانة خفيفة</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>إهانة</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>كلمات لطيفة</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>دردشة</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>تحدث {0} بصوت عالٍ ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>محاولة مغازلة</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>طلب زواج</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>الحديث عن الانفصال</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>حادثة تجنيد</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>حديث بعد عراك بالأيدي</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>كلمات أُثناء انهيار عقلي</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>انفصلا</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>تحدثا في الأمر وتجاوزاه وبقيا معاً</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>انهارت مقاومة السجين</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>ما زال السجين يرفض، ولكن بصرامة أقل</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}، {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}؛ انتهى الأمر بتجاهل تام.</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}؛ وتطور الأمر إلى عراك بالأيدي</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: "{1}"</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>فكر {0}: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>الحالة الحالية:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>أبرز الذكريات، الأكثر أهمية أولاً:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>الأحداث الأخيرة، الأحدث أولاً:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>لم يتم تسجيل أي شيء</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>الذاكرة: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>المنشأ: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>الشخصية: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>‏{0}، {1}، {2}؛ يريد {3}؛ يخشى {4}؛ عادة عندما يستطيع: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>السيرة: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>ملاحظات اللاعب: {0}</RWAI_PromptStateNotes>
+</LanguageData>

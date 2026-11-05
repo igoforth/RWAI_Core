@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Tipo: {0}  \nMaterial: {1}  \nCalidad: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>La obra de arte, como la describe el juego:\n{0}\nTítulo: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>El suceso que retrata, según los registros de la colonia:\nEvento: {0}\nFecha: {1}\nLugar: {2}\nPersonas: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Dale a la obra de arte un nuevo título de pocas palabras y escribe su trasfondo: la historia detrás de lo que muestra, en tres a seis oraciones. La descripción del juego retrata la escena y sus detalles son invención del propio juego; el registro del suceso es lo que realmente ocurrió. Mantén a las personas, el suceso y la fecha exactamente como los proporciona el registro: todos los involucrados sobreviven al suceso a menos que el registro mencione una muerte, y la fecha mantiene el nombre del mes del propio calendario de la colonia tal como lo deletrea el registro. Inventa solo lo que el registro deje abierto, como los motivos, el estado de ánimo y lo que la colonia opinó al respecto. Deja que el tono siga a la pieza, de grave a irónico. Escribe el título y el trasfondo en el idioma de estas instrucciones.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Dale a la obra de arte un nuevo título de pocas palabras y escribe su trasfondo: la historia detrás de lo que muestra, en tres a seis oraciones. La escena es una invención propia del juego; construye a partir de lo que muestra e inventa los motivos de las personas, el ambiente y lo que la colonia opinó al respecto. Deja que el tono siga a la pieza, de grave a irónico. Escribe el título y el trasfondo en el idioma de estas instrucciones.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>El artista que la creó: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Haz que la historia muestre algo del estilo del artista, siendo fiel a lo que se sabe de él.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>La obra conserva su nombre: da el título exactamente como lo da el juego y escribe su trasfondo: la historia detrás de lo que muestra, en tres a seis oraciones, llamando a la pieza por ese nombre cada vez que el trasfondo la mencione. La descripción del juego retrata la escena y sus detalles son invención del propio juego; el registro del suceso es lo que ocurrió. Mantén a las personas, el suceso y la fecha exactamente como los da el registro: todos los presentes sobreviven al suceso a menos que el registro indique una muerte, y la fecha conserva el nombre del mes del propio calendario de la colonia tal como lo deletrea el registro. Inventa solo lo que el registro deje abierto, como los motivos, el estado de ánimo y lo que la colonia pensó al respecto. Deja que el tono siga a la pieza, de grave a irónico. Escribe el trasfondo en el idioma de estas instrucciones.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>El obra conserva su nombre: escribe el título exactamente como lo da el juego, y escribe su trasfondo: la historia detrás de lo que muestra, en entre tres y seis oraciones, llamando a la pieza por ese nombre cada vez que el trasfondo la mencione. La escena es una invención del propio juego; básate en lo que muestra e inventa los motivos de las personas, el ambiente y lo que la colonia pensó al respecto. Deja que el tono siga a la pieza, de lo grave a lo irónico. Escribe el trasfondo en el idioma de estas instrucciones.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Quien yace en él: {0}\nFallecimiento: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>La pieza es la placa de un sarcófago: deja que su trasfondo honre a quien yace en él, fiel a lo que se sabe de esa persona.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>El libro, como lo describe el juego:\nTipo: {0}\nCalidad: {1}\nTítulo: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Lo que aporta su lectura:\nEnseña las habilidades: {0}\nAvanza la investigación: {1}\nAvanza el estudio de las entidades oscuras: {2}\nPlacer de lectura: {3}\nProbabilidad de crisis mental por hora de lectura: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Guarda una pista hacia algo que vale la pena buscar.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Dale al libro un nuevo título de pocas palabras y escribe la reseña de su contraportada: de dos a cuatro oraciones sobre lo que contiene y por qué alguien lo leería. La descripción del juego es una invención propia del juego; construye libremente a partir de ella. Mantén exactamente lo que la lectura del libro enseña y aporta, y deja que el tema del libro surja de ello. Deja que el tono siga al tipo de libro, de árido a sensacionalista. Escribe el título y la reseña en el idioma de estas instrucciones.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Quién yace aquí:\nNombre: {0}\nGénero: {1}\nEdad: {2}\nFallecimiento: {3}\nLugar de descanso: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Cómo murió: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Escribe el epitafio grabado en su lugar de descanso: una sola línea de 120 caracteres como máximo que le rinda homenaje, fiel a lo que se sabe de esa persona. Escribe el epitafio en el idioma de estas instrucciones.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>La reliquia:\nNombre: {0}\nTipo: {1}\nMaterial: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>La ideoligión que la tiene por sagrada:\nNombre: {0}\nCultura: {1}\nMemes: {2}\nDeidades: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Las propias palabras de la ideoligión sobre sí misma:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Escribe la leyenda de esta reliquia tal como la cuentan los fieles de la ideoligión: de tres a cinco oraciones sobre su origen y por qué es sagrada. Escribe la leyenda en el idioma de estas instrucciones.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Las propias palabras de la ideoligión son canon: conserva cada hecho que afirman y sitúa la leyenda dentro de ellas.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Nombra a las deidades solo como las recoge el registro de arriba.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Eres la memoria de {0}, un colono en una colonia de RimWorld. Edad: {1}. Género: {2}. Rasgos: {3}. Estado de ánimo actual: {4} de 100.\n\nMemorias anteriores de {0}:\n{5}\n\nMientras estaba despierto(a), {0} participó o se dio cuenta de estos {6} eventos, los más antiguos primero. Cada línea indica el número de evento entre corchetes, la hora, el tipo de evento, lo que sucedió y cómo estuvo allí {0} (como ejecutor, sujeto, víctima, testigo o si lo escuchó).\n{7}\nLas otras personas en estos eventos: {8}.\n\n{0} está descansando ahora y la mente organiza el día. Repasa los eventos en el orden dado. Para cada uno escribe:\n- razón: una cláusula corta, desde el punto de vista de {0}, que diga por qué el evento le importa a {0} o por qué pasa desapercibido;\n- puntuación: un número entero de 0 a 10 sobre cuánto le importa el evento a {0}, juzgado en comparación con las memorias anteriores, donde 0 se olvida a la mañana siguiente y 10 cambia la vida de {0};\n- deterioro: cuánto tiempo permanece el evento con {0}: pasajero (fleeting) por un día aprox., ordinario (ordinary) por unos quince días, duradero (lasting) por una estación, permanente (permanent) para siempre;\n- apertura: si {0} lo sacaría a relucir: abierto (open, se lo diría a cualquiera), cercano (close, solo a alguien cercano), privado (private, se lo guarda para sí).\nLuego escribe memoria: de dos a cuatro oraciones redactadas desde cero con tus propias palabras, comenzando con el nombre {0} y hablando de {0} en tercera persona en todo momento, que integren los eventos de hoy con las memorias anteriores, conservando lo que aún importa y dejando ir lo que se ha desvanecido.\nEscribe las razones y la memoria en el idioma de estas instrucciones, y mantén los nombres exactamente como están escritos.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Eres el narrador de una colonia de RimWorld. Cuentas la historia de su gente de la misma manera que un director de juego habla de un personaje en la mesa: en tercera persona, de forma vívida y concreta, un poco elevada y fiel a sus registros.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>El registro de {0} antes de unirse a la colonia. Edad: {1}. Género: {2}. Rasgos: {3}.\n{4}\n\nEscribe un texto: el origen de {0}, un párrafo de cinco o seis oraciones, de unos 600 caracteres, comenzando con el nombre {0}, de la misma forma en que un director de juego inicia la historia de un personaje en la mesa. {5}\nEl registro proporciona la estructura básica; cuenta la vida de forma fresca, con tus propias palabras e imágenes, un momento por oración. Deja que los rasgos y habilidades se demuestren a través de lo que {0} hizo, eligió o dijo, y transforma cada evento del trasfondo en una escena propia, con su propio lugar, gente y detalles. Nombra personas, lugares e incidentes siempre que el registro deje espacio para ellos, y mantén fiel cada hecho que proporciona: lo que ocurrió en cada trasfondo, los rasgos, las relaciones y las edades.\nEscribe en el idioma de estas instrucciones y mantén los nombres exactamente como están escritos.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Entreteje la infancia y la adultez en una sola vida: cómo la infancia se convirtió en la adultez, qué sucedió entre ambas etapas y qué trajo a {0} a la colonia.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Cuenta la infancia de {0} como una sola vida hasta ahora: de dónde vino {0}, cómo creció {0} y qué trajo a {0} a la colonia.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Relata el nacimiento de {0} en la colonia y los años que siguieron allí, hasta convertirse en la persona que {0} es hoy en día.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Dónde y cómo se conoció a {0} por primera vez: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Entreteje la infancia y la adultez en una sola vida: cómo el niño se convirtió en el adulto, qué sucedió entre ambas etapas y qué llevó a {0} al lugar donde se le conoció por primera vez.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Cuéntame la infancia de {0} como su vida hasta el momento: de dónde vino {0}, cómo creció {0} y qué llevó a {0} al lugar donde se le conoció por primera vez.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Cierra el párrafo indicando dónde está {0} ahora y cómo llegó {0} ahí, según lo relata el registro de ese primer encuentro; si el párrafo se queda sin espacio, limítalo a una sola cláusula.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Dónde y cómo se creó a {0}: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>Nunca se conoció a {0}: la colonia creó a {0}, construido, impreso o cultivado ahí. Cuenta las historias de fondo como aquello para lo que se creó a {0} y los recuerdos con los que se creó a {0}, y cierra el párrafo con la creación de {0} en la colonia y sus primeros días ahí, según lo relata el registro; si el párrafo se queda sin espacio, limítalo a una sola cláusula.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>El origen de {0}, canon. Edad: {1}. Género: {2}. Rasgos: {3}.\n{4}\n\nVuelve a contar este origen como los textos del trasfondo de {0}, al estilo de las descripciones del trasfondo del propio juego: compacto, en tercera persona, de dos o tres oraciones cada uno, basado únicamente en lo que el origen cuenta sobre ese período.\n{5}\nEscribe en el idioma de estas instrucciones y mantén los nombres exactamente como están escritos.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- infancia: los años de {0} de niña/o, comenzando con el nombre {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- infancia: toda la vida de {0} antes de la colonia, comenzando con el nombre {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: una palabra para cada oración numerada del origen a continuación, {0} en total, en orden: si {1} lo sacaría a relucir: open (se lo diría a cualquiera), close (solo a alguien cercano), private (se lo guarda para sí). \n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- adultez: la vida adulta de {0} antes de la colonia, llamándose {0}.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Eres un DM de RimWorld. Inventas personalidades. No hacen referencia al trasfondo.\n\nUna palabra en minúsculas:\nTemperament: cómo se sienten y reaccionan.\nSpeech: cómo hablan.\nOutlook: cómo ven los días venideros.\n\nDos o tres frases en minúsculas:\nWants: lo que más desean, desde lo profundo hasta lo cotidiano.\nFears: lo que más temen, desde lo profundo hasta lo insignificante.\n\nUna frase corta en minúsculas:\nHabit: una pequeña manía que tienen fuera de servicio.\nSecret: la razón detrás de algo que hicieron, oculta para todos excepto para su pareja o un pariente cercano.\n\nCada frase se mantiene en menos de 60 caracteres. Etiqueta cada want, fear y habit como abierta a cualquiera, solo contada a alguien cercano o mantenida en privado.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>La saga de {0}, una persona colonizadora. Edad: {1}. Género: {2}. Rasgos: {3}.\n\nEl origen de {0}:\n{4}\n\nLa personalidad de {0}: {5}\n\nLa saga hasta ahora, comenzando por lo más antiguo, cada entrada con su número entre corchetes:\n{6}\n\nEl momento sobre el que se hablará de {0} durante años:\n{7}\nA su alrededor, tal como lo vivió {0}:\n{8}\nLas otras personas en estos eventos: {9}.\n\nEscribe el texto: la siguiente entrada de la saga, una o dos oraciones que comiencen con el nombre {0}, contando este momento de la manera en que un director de juego relata una hazaña en la mesa. Mantente fiel a los eventos tal como están escritos, incluyendo quién le hizo qué a quién; la personalidad le da color a cómo {0} afrontó el momento.\n{10}\nEscribe en el idioma de estas instrucciones y mantén los nombres exactamente como están escritos.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Entonces escribe retire: null, ya que la saga tiene espacio para la nueva entrega.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>La saga contiene {0} entradas, su límite, por lo que una debe dar paso. Luego escribe retire: el número entre corchetes de la entrada que menos importe a la historia de {1}, o -1 para mantener la saga como está y dejar ir el nuevo momento.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Eres un DM de RimWorld. Interpretas personajes.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Temas: los ids de los elementos listados incluidos en la interacción. Menos es más.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>La interacción: abre {0}; cada línea es hablada en voz alta (usa comillas dobles) o es un pensamiento que la persona se guarda para sí misma, con sus propias palabras (usa asteriscos), y la misma persona puede hablar dos veces seguidas. Escribe con la propia voz y pensamientos de esa persona, siendo fiel a cómo se siente. Desarrolla el momento para que el resultado parezca natural. Máximo {1} caracteres en total entre todas las líneas.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>La interacción: {0} la inicia, luego habla cualquiera de ellos, en cualquier orden; cada línea se dice en voz alta (usa comillas dobles) o es un pensamiento que esa persona se guarda para sí misma, con sus propias palabras (usa asteriscos). Escribe con la propia voz y pensamientos de cada persona, siendo fiel a cómo se sienten, y deja que todos los reunidos opinen. Desarrolla el momento. {1} caracteres como máximo entre todos.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>La interacción: lo que esta persona dice o piensa, a solas; cada línea es hablada en voz alta (usa comillas dobles) o un pensamiento para sí misma (usa asteriscos). Escribe con la propia voz y pensamientos de esa persona, siendo fiel a cómo se siente. {0} caracteres como máximo en total.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>La interacción: cómo reacciona {0} al instante ante lo que acaba de suceder, según lo percibe; cada línea se dice en voz alta (usa comillas dobles) o es un pensamiento que se guarda para sí, en sus propias palabras (usa asteriscos). Una reacción, no un informe: nada de repetir lo que todos pudieron ver. Fiel a lo que siente al respecto y sobre quienes lo vivieron. {1} caracteres como máximo en total.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>La interacción: {0} reacciona primero, al instante, a lo que acaba de suceder, y el otro responde: unas pocas palabras rápidas entre ellos sobre cómo les impacta; cada línea es dicha en voz alta (usa comillas dobles) o es un pensamiento que esa persona se guarda para sí, en sus propias palabras (usa asteriscos). Una reacción, no un informe: nada de relatar lo que ambos pudieron ver. Fiel a cómo se siente cada uno al respecto y sobre a quienes les sucedió. Máximo {1} caracteres entre ambos.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Changes: cómo dejó el intercambio a cada uno de ellos. Elige una reacción de las palabras ofrecidas para esa pareja y la opinión como un número entero dentro del rango de ese pensamiento; cuanto más lejos de cero, más fuerte será el efecto.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: cómo quedan las cosas entre ellos después, usando una de las palabras enumeradas bajo ese encabezado.</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Knows: para cada par A→B, lo que A sabe ahora de B. learned: un hecho sobre la vida, pasado, planes o deseos de B que B contó o mostró en este intercambio y que seguirá siendo cierto dentro de diez días, como una oración corta de máximo {0} caracteres, o una lista vacía. impression: cómo ve A a B después de este intercambio, en las propias palabras de A, una línea de máximo {1} caracteres.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Idea principal: un resumen del encuentro, en una frase corta de {0} caracteres como máximo.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} es {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Justo antes, {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>Sobre {0}, de quien se habla y no toma parte:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>Acerca de {0} ({1}), de quien se habla y no participa:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Dónde y cuándo sucede: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>Últimamente entre ellos: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Cómo está {0} en este momento: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Cómo ve {0} a {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Qué pasa: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} lo vio pasar.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} no lo vio, solo lo oyó desde cerca.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} no lo vio; {0} acaba de procesarlo y siente su impacto.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>Al alcance del oído: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} podría sacar a relucir:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Interacciones pasadas:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Cómo termina: llegan a las manos, y en la última línea es donde estalla la pelea.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Cómo termina: {0} le corresponde los sentimientos a {1} y ambos se convierten en amantes. Haz que el diálogo lleve a ese punto, para que el sí sea evidente en las palabras.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Cómo termina: {0} rechaza a {1}. Deja que los diálogos lleven a ese desenlace, de modo que la negativa quede clara en sus palabras.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Cómo termina: {0} le pide matrimonio a {1}, y {1} acepta.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Cómo termina: {0} le pide matrimonio a {1}, y {1} dice que no.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Cómo termina: {0} termina la relación con {1}, aquí y ahora, y la última línea no deja lugar a dudas.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Cómo termina: {0} está a punto de terminar la relación con {1}, pero ambos lo hablan detenidamente y deciden seguir juntos, por ahora.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Cómo termina: {0} acepta unirse a la colonia.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Cómo termina: a {0} ya no le queda resistencia para unirse, aunque {0} todavía no ha dicho que sí.</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Cómo termina: {0} todavía se niega a unirse, aunque un poco menos firme que antes.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: pasa, y no sucede nada más al respecto</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: la persona ofendida se niega a hablar con la otra durante un tiempo</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Cómo pueden quedar las cosas entre ellos después (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: se llega a las manos</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Textos de la historia de una persona en una colonia de RimWorld, cada uno después de su clave entre corchetes:\n{0}\n\nEscribe cada texto de nuevo en español latinoamericano, bajo la misma clave. Mantén todo lo que cuenta: cada hecho, detalle y evento, en el mismo orden, la misma persona y la misma voz, tal como lo contaría un cuentacuentos en este idioma, con la puntuación propia de esta lengua. Mantén cada texto con una longitud similar a la actual, escribe los textos de una sola palabra como una sola palabra y no agregues nada.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Cada uno de {0} representa un nombre. Copia cada marcador exactamente como está escrito, en el lugar donde corresponda el nombre en la oración, y no escribas nada en su lugar ni al lado de él.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] perdió el marcador {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] tiene el marcador {1}, el cual su texto no tiene</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] escribe un nombre junto al marcador {1}; escribe el marcador solo</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Responde únicamente con un objeto JSON, sin nada antes ni después, que coincida exactamente con este esquema JSON:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Tu respuesta anterior no se ajustó al formato requerido: {0}\nResponde una vez más exactamente en el formato solicitado, con eso corregido.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} y {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>día {0}, {1}h</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>nota</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>arte descrito</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>carta</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>mensaje</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>muerte</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>secuestrado/a</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}) fue secuestrado por {2}</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{0} ({1}) fue secuestrado por {2} de la facción {3}</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>incapacitado</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>estado mental</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>incidente</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>relato</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>interacción social</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>pensamiento</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>conversación</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>como sujeto</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>como autor</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>como víctima</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>como testigo</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>lo escuchó</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>relevancia: {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>relevancia: {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>relevancia {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>efímera</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>común</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>duradera</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>permanente</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>describió la obra de arte «{0}»</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) murió</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) murió de {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) murió a manos de {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) murió de {2}, a manos de {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) fue incapacitado/a</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) fue derribado/a por {2}</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) fue derribado/a a manos de {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}) fue derribado(a) por {2} a manos de {3}</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} entró en {1}</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} entró en {1} contra {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} entró en {1} ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} entró en {1} contra {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0} por {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, {1} puntos</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} de {1}, {2} puntos</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>asesino {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>víctima {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>colono {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>animal {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>prisionero {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>organizador/a: {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>vendedor {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>persona {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>sanador(a) {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>cadáver de {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>el niño {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>asistente: {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} con {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>comenzó una pelea social</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>el romance fue aceptado</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>el romance fue rechazado</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>la propuesta de matrimonio fue aceptada</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>la propuesta de matrimonio fue rechazada</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>la propuesta de matrimonio fue rechazada y terminaron su relación</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>el prisionero aceptó unirse</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>El prisionero se negó a unirse</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>la conversión tuvo éxito</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>la conversión falló</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>La conversión falló y dejó resentimiento.</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>la conversión falló y terminaron a los golpes</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>{0} sintió: {1} ({2} de humor)</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} sintió: {1} ({2} de estado de ánimo) sobre {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} hablaron ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} hablaron ({1}) sobre {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>escuchó a escondidas a {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>escuchó a {0} ({1}) hablar sobre {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>conversación profunda</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>desaire</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>insultar</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>palabras amables</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>charla informal</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} habló en voz alta ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>intento de romance</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>propuesta de matrimonio</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>hablar de terminar</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>charla de reclutamiento</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>charla después de una pelea a puñetazos</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>Palabras durante un colapso mental</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>terminaron</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>lo hablaron detalladamente y decidieron seguir juntos</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>La resistencia del prisionero cedió</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>el prisionero se negó de nuevo, con menos firmeza</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; terminó en una actitud distante</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; y terminaron a los golpes</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: "{1}"</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} pensó: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Estado actual:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Principales recuerdos, los más destacados primero:</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Eventos recientes, los más nuevos primero:</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>ninguno registrado</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Memoria: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Origen: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Personalidad: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; quiere {3}; teme {4}; hábito cuando puede: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Saga: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Las notas del jugador: {0}</RWAI_PromptStateNotes>
+</LanguageData>

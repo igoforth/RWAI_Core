@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RWAI_PromptArtShort>Тип: {0}\nМатериал: {1}\nКачество: {2}</RWAI_PromptArtShort>
+    <RWAI_PromptArt>Произведение искусства, каким его описывает игра:\n{0}\nНазвание: {1}\n{2}</RWAI_PromptArt>
+    <RWAI_PromptArtTale>Событие, которое на ней изображено, из записей поселения:\nСобытие: {0}\nДата: {1}\nМесто: {2}\nУчастники: {3}</RWAI_PromptArtTale>
+    <RWAI_PromptArtTaskTale>Дайте произведению новое название из нескольких слов и напишите его историю: сюжет того, что на нем изображено, в трех–шести предложениях. Игровое описание задает сцену, а его детали — вымысел самой игры; запись о событии показывает то, что произошло на самом деле. Сохраняйте участников, событие и дату точно в том виде, в каком они указаны в записи: все персонажи выживают в этом событии, если только в записи не говорится о смерти, а дата сохраняет название месяца из собственного календаря колонии точно так, как оно написано в записи. Придумывайте только то, что запись оставляет открытым, например мотивы, настроение и то, как к этому отнеслась колония. Пусть тон соответствует самому произведению — от мрачного до ироничного. Напишите название и историю на языке этих инструкций.</RWAI_PromptArtTaskTale>
+    <RWAI_PromptArtTask>Дайте произведению искусства новое название из нескольких слов и напишите его историю (лор): рассказ о том, что на нём изображено, объёмом от трёх до шести предложений. Сцена является собственным изобретением игры; опирайтесь на то, что на ней изображено, и придумайте мотивы людей, настроение и то, как к этому отнеслись в поселении. Пусть тон соответствует самому произведению — от мрачного до ироничного. Напишите название и историю на языке этих инструкций.</RWAI_PromptArtTask>
+    <RWAI_PromptArtAuthor>Художник, создавший его: {0}\n{1}</RWAI_PromptArtAuthor>
+    <RWAI_PromptArtTaskArtist>Пусть в истории проступит рука художника, верная тому, что о нём известно.</RWAI_PromptArtTaskArtist>
+    <RWAI_PromptArtTaskNamedTale>Произведение сохраняет своё название: укажи название точно так, как его даёт игра, и напиши его историю — то, что стоит за изображённым, в трёх–шести предложениях, называя произведение этим именем везде, где история о нём говорит. Описание игры рисует сцену, и его подробности — выдумка самой игры; запись о событии — это то, что произошло на самом деле. Сохрани людей, событие и дату точно такими, какими их даёт запись: все, кто в ней упомянут, переживают событие, если запись не говорит о смерти, а дата сохраняет название месяца из календаря колонии в написании записи. Придумывай только то, что запись оставляет открытым: мотивы, настроение и то, что колония из этого вынесла. Пусть тон следует за произведением — от торжественного до ироничного. Пиши историю на языке этих инструкций.</RWAI_PromptArtTaskNamedTale>
+    <RWAI_PromptArtTaskNamed>Произведение сохраняет своё название: укажи название точно так, как его даёт игра, и напиши его историю — то, что стоит за изображённым, в трёх–шести предложениях, называя произведение этим именем везде, где история о нём говорит. Сцена — выдумка самой игры; опирайся на то, что она показывает, и придумай мотивы людей, настроение и то, что колония из этого вынесла. Пусть тон следует за произведением — от торжественного до ироничного. Пиши историю на языке этих инструкций.</RWAI_PromptArtTaskNamed>
+    <RWAI_PromptArtDeceased>Кто в нём покоится: {0}\nДата смерти: {1}\n{2}</RWAI_PromptArtDeceased>
+    <RWAI_PromptArtTaskDeceased>Это произведение — плита саркофага: пусть его история почтит того, кто в нём покоится, оставаясь верной тому, что о нём известно.</RWAI_PromptArtTaskDeceased>
+    <RWAI_PromptBook>Книга, какой её описывает игра:\nТип: {0}\nКачество: {1}\nНазвание: {2}\n{3}</RWAI_PromptBook>
+    <RWAI_PromptBookEffects>Что даёт её чтение:\nОбучает навыкам: {0}\nПродвигает исследования: {1}\nПродвигает изучение тёмных сущностей: {2}\nУдовольствие от чтения: {3}\nШанс нервного срыва за час чтения: {4}</RWAI_PromptBookEffects>
+    <RWAI_PromptBookQuest>Она хранит след, ведущий к тому, что стоит отыскать.</RWAI_PromptBookQuest>
+    <RWAI_PromptBookTask>Дайте книге новое название из нескольких слов и напишите аннотацию на её обложке: от двух до четырёх предложений о том, что внутри и зачем её читать. Описание из игры — собственное изобретение игры; свободно развивайте его. Сохраните в точности то, чему учит и что даёт чтение книги, и пусть тема книги вытекает из этого. Пусть тон соответствует роду книги — от сухого до бульварного. Напишите название и аннотацию на языке этих инструкций.</RWAI_PromptBookTask>
+    <RWAI_PromptEpitaph>Кто здесь покоится:\nИмя: {0}\nПол: {1}\nВозраст: {2}\nДата смерти: {3}\nМесто упокоения: {4}\n{5}</RWAI_PromptEpitaph>
+    <RWAI_PromptEpitaphDeath>Как наступила смерть: {0}</RWAI_PromptEpitaphDeath>
+    <RWAI_PromptEpitaphTask>Напишите эпитафию, высеченную на месте упокоения: одну строку не длиннее 120 символов, которая чтит память умершего и верна тому, что о нём известно. Напишите эпитафию на языке этих инструкций.</RWAI_PromptEpitaphTask>
+    <RWAI_PromptRelic>Реликвия:\nНазвание: {0}\nВид: {1}\nМатериал: {2}</RWAI_PromptRelic>
+    <RWAI_PromptRelicIdeo>Идеология, для которой она священна:\nНазвание: {0}\nКультура: {1}\nМемы: {2}\nБожества: {3}</RWAI_PromptRelicIdeo>
+    <RWAI_PromptRelicScripture>Собственные слова идеологии о себе:\n{0}</RWAI_PromptRelicScripture>
+    <RWAI_PromptRelicTask>Напишите легенду этой реликвии так, как её рассказывают последователи идеологии: от трёх до пяти предложений о том, откуда она взялась и почему она священна. Напишите легенду на языке этих инструкций.</RWAI_PromptRelicTask>
+    <RWAI_PromptRelicTaskCanon>Собственные слова идеологии — канон: сохраните каждый факт, который в них утверждается, и поместите легенду в их рамки.</RWAI_PromptRelicTaskCanon>
+    <RWAI_PromptRelicTaskDeities>Называйте божеств только так, как их приводит запись выше.</RWAI_PromptRelicTaskDeities>
+    <RWAI_PromptConsolidate>Вы — память поселенца по имени {0} в колонии RimWorld. Возраст: {1}. Пол: {2}. Черты характера: {3}. Настроение прямо сейчас: {4} из 100.\n\nБолее ранние воспоминания {0}:\n{5}\n\nБодрствуя, {0} принимает участие или замечает следующие события ({6}), начиная с самого старого. Каждая строка содержит номер события в скобках, время, тип события, что произошло и роль {0} (исполнитель, субъект, жертва, свидетель или услышал об этом).\n{7}\nДругие участники этих событий: {8}.\n\n{0} сейчас отдыхает, и разум осмысливает прошедший день. Пройдите по событиям в указанном порядке. Для каждого укажите:\n- reason: одно короткое предложение с точки зрения {0} о том, почему это событие важно для {0} или почему оно проходит мимо;\n- score: целое число от 0 до 10, определяющее степень важности события для {0} по сравнению с более ранними воспоминаниями, где 0 — забыто к утру, а 10 — меняет жизнь {0};\n- decay: как долго событие остается с {0}: fleeting (около дня), ordinary (около двух недель), lasting (в течение сезона), permanent (навсегда);\n- open: станет ли {0} делиться этим: open (расскажет кому угодно), close (только кому-то близкому), private (сохранит в тайне).\nЗатем напишите memory: от двух до четырех предложений, сформулированных заново своими словами, начиная с имени {0} и говоря о {0} исключительно в третьем лице. Они должны переплетать сегодняшние события с более ранними воспоминаниями, сохраняя то, что все еще важно, и отпуская то, что угасло.\nПишите причины и итоговое воспоминание (memory) на языке этих инструкций и сохраняйте имена в точности так, как они написаны.</RWAI_PromptConsolidate>
+    <RWAI_PromptStoryteller>Вы — рассказчик колонии RimWorld. Вы повествуете о её жителях так, как ведущий настольной игры рассказывает о персонажах за столом: от третьего лица, живо и конкретно, немного возвышенно и строго следуя их истории.</RWAI_PromptStoryteller>
+    <RWAI_PromptOrigin>Запись о {0} до присоединения к колонии. Возраст: {1}. Пол: {2}. Черты характера: {3}.\n{4}\n\nНапишите текст: происхождение {0}, один абзац из пяти-шести предложений, около 600 символов, начинающийся с имени {0}, так, как ведущий за столом начинает историю персонажа. {5}\nЗапись дает лишь сухую выжимку; расскажите о жизни заново, своими словами и образами, посвящая каждому моменту по предложению. Пусть черты характера и навыки проявятся через действия, выбор или слова {0}, и превратите каждое событие из предыстории в самостоятельную сцену со своим местом, людьми и деталями. Называйте имена людей, названия мест и происшествия везде, где запись оставляет для этого место, и точно соблюдайте каждый указанный факт: происходившее в каждой предыстории, черты характера, отношения и возраст.\nПишите на языке этой инструкции и сохраняйте имена точно в том виде, в каком они написаны.</RWAI_PromptOrigin>
+    <RWAI_PromptOriginAdult>Сплетите детство и взрослую жизнь в единую историю: как ребенок стал взрослым, что произошло между этими этапами и что привело {0} в колонию.</RWAI_PromptOriginAdult>
+    <RWAI_PromptOriginChild>Расскажите о детстве {0} как едином жизненном пути к настоящему моменту: откуда {0} родом, как {0} рос и что привело {0} в колонию.</RWAI_PromptOriginChild>
+    <RWAI_PromptOriginBirth>Расскажите о рождении {0} в колонии и последующих годах, проведенных там, вплоть до того, кем {0} является сегодня.</RWAI_PromptOriginBirth>
+    <RWAI_PromptOriginEncounter>Где и как состоялась первая встреча с {0}: {1}</RWAI_PromptOriginEncounter>
+    <RWAI_PromptOriginAdultMet>Сплетите детство и взрослую жизнь в единую историю: как ребенок стал взрослым, что произошло между этими этапами и что привело {0} в то место, где состоялась ваша первая встреча.</RWAI_PromptOriginAdultMet>
+    <RWAI_PromptOriginChildMet>Расскажите о детстве персонажа по имени {0} как о пройденном отрезке жизни: откуда {0} родом, как проходило его детство и что привело {0} в то место, где произошла ваша первая встреча.</RWAI_PromptOriginChildMet>
+    <RWAI_PromptOriginClose>Завершите абзац описанием того, где сейчас находится {0} и как {0} там очутился, согласно записи о той первой встрече; если в абзаце мало места, ограничьте это односложной придаточной частью.</RWAI_PromptOriginClose>
+    <RWAI_PromptOriginMadeEncounter>Где и как был создан {0}: {1}</RWAI_PromptOriginMadeEncounter>
+    <RWAI_PromptOriginMade>С {0} никто не встречался: колония создала {0}, собрала, напечатала или вырастила на месте. Расскажите предыстории как то, кем {0} был создан быть, и как воспоминания, с которыми {0} был создан, и завершите абзац созданием {0} в колонии и первыми днями там, согласно записи об этом; если в абзаце мало места, ограничьте это одной придаточной частью.</RWAI_PromptOriginMade>
+    <RWAI_PromptSplit>Каноничное происхождение персонажа по имени {0}. Возраст: {1}. Пол: {2}. Черты характера: {3}.\n{4}\n\nПерескажите это происхождение как тексты предыстории для {0} в стиле собственных описаний предысторий в игре: компактно, от третьего лица, по два или три предложения на каждый период, основываясь только на том, что говорится в происхождении об этом периоде.\n{5}\nПишите на языке этих инструкций и сохраняйте имена в точности так, как они написаны.</RWAI_PromptSplit>
+    <RWAI_PromptSplitChildhood>- childhood: детские годы персонажа по имени {0}, начинающиеся с упоминания имени {0}.</RWAI_PromptSplitChildhood>
+    <RWAI_PromptSplitChild>- childhood: вся жизнь персонажа по имени {0} до прибытия в колонию, начинающаяся с имени {0}.</RWAI_PromptSplitChild>
+    <RWAI_PromptSplitOpen>- open: по одному слову для каждого пронумерованного предложения из истории происхождения ниже, всего {0}, по порядку: стал(а) бы {1} говорить об этом: open (рассказал(а) бы кому угодно), close (только кому-то близкому), private (сохранил(а) бы в тайне).\n{2}</RWAI_PromptSplitOpen>
+    <RWAI_PromptSplitAdulthood>- взрослая жизнь: взрослая жизнь персонажа по имени {0} до прибытия в поселение, дающая имя {0}.</RWAI_PromptSplitAdulthood>
+    <RWAI_PromptPersonaSystem>Вы — ведущий RimWorld. Вы придумываете личности. Они не ссылаются на предысторию.\n\nОдно слово в нижнем регистре:\nTemperament: как они себя чувствуют и как реагируют.\nSpeech: как они говорят.\nOutlook: каким они видят будущее.\n\nДве или три фразы в нижнем регистре:\nWants: чего они хотят больше всего, от глубинного до бытового.\nFears: чего они боятся больше всего, от глубинного до мелочного.\n\nОдна короткая фраза в нижнем регистре:\nHabit: их небольшая странность в свободное время.\nSecret: причина какого-то их поступка, скрываемая от всех, кроме партнёра или близких родичей.\n\nКаждая фраза должна быть короче 60 символов. Пометьте каждое желание, страх и привычку как open to anyone, only told to someone close или kept private.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
+    <RWAI_PromptPersonaWhoAge>{0} лет</RWAI_PromptPersonaWhoAge>
+    <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
+    <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
+    <RWAI_PromptSaga>Сага о поселенце по имени {0}. Возраст: {1}. Пол: {2}. Черты характера: {3}.\n\nПроисхождение {0}:\n{4}\n\nЛичность {0}: {5}\n\nСага на данный момент, начиная с самых старых событий, каждое событие со своим номером в скобках:\n{6}\n\nМомент, о котором будут рассказывать о {0} годами:\n{7}\nКонтекст происходившего вокруг {0}:\n{8}\nДругие участники этих событий: {9}.\n\nНапишите текст: следующую запись саги, одно или два предложения, начинающиеся с имени {0}, рассказывающие об этом моменте так, словно игровой мастер описывает подвиг за столом. Придерживайтесь описанных событий, включая то, кто и что сделал по отношению к кому; личность отражает то, как {0} встретил этот момент.\n{10}\nПишите на языке этих инструкций и сохраняйте имена точно в том виде, в котором они написаны.</RWAI_PromptSaga>
+    <RWAI_PromptSagaRoom>Затем напишите retire: null, так как в саге есть место для новой записи.</RWAI_PromptSagaRoom>
+    <RWAI_PromptSagaFull>Сага содержит {0} записей (это её предел), поэтому одна из них должна уступить место. Затем напишите retire: номер в скобках той записи, которая менее всего важна для истории персонажа по имени {1}, или -1, чтобы оставить сагу как есть и отпустить новый момент.</RWAI_PromptSagaFull>
+    <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
+    <RWAI_PromptConverseSystem>Вы — ведущий (DM) в RimWorld. Вы отыгрываете роли.</RWAI_PromptConverseSystem>
+    <RWAI_PromptConverseFieldTopics>Темы: идентификаторы перечисленных пунктов, затронутых в взаимодействии. Чем меньше, тем лучше.</RWAI_PromptConverseFieldTopics>
+    <RWAI_PromptConverseFieldInteraction>Диалог: {0} начинает его; каждая строка либо произносится вслух (используйте двойные кавычки), либо является мыслью, которую персонаж держит при себе, выраженной его собственными словами (используйте звездочки). Один и тот же человек может ходить два раза подряд. Пишите, передавая голос и мысли каждого персонажа, верно отражая их чувства. Разыграйте этот момент так, чтобы развязка выглядела естественной. Не более {1} символов суммарно на всех.</RWAI_PromptConverseFieldInteraction>
+    <RWAI_PromptConverseFieldInteractionGroup>Взаимодействие: {0} начинает разговор, затем может говорить любой из них в любом порядке; каждая реплика — это либо произнесенные вслух слова (используйте двойные кавычки), либо мысль, которую человек хранит про себя, выраженная своими словами (используйте звездочки). Пишите от лица каждого присутствующего, с его собственным голосом и мыслями, верно передавая его чувства, и дайте высказаться каждому собравшемуся. Вживитесь в этот момент. Максимум {1} символов на всех.</RWAI_PromptConverseFieldInteractionGroup>
+    <RWAI_PromptConverseFieldInteractionAlone>Взаимодействие: что этот человек говорит или думает наедине с собой; каждая строка либо произносится вслух (используйте двойные кавычки), либо остается мыслью про себя, выраженной своими словами (используйте звездочки). Пишите от лица этого человека, передавая его голос и мысли, верные его чувствам. Всего не более {0} символов.</RWAI_PromptConverseFieldInteractionAlone>
+    <RWAI_PromptConverseFieldInteractionRemark>Взаимодействие: как {0} реагирует на то, что только что произошло, по горячим следам; каждая строка — это либо выпаленная вслух фраза (используйте двойные кавычки), либо мысль про себя, своими словами (используйте звездочки). Это именно реакция, а не отчет: никакого пересказа того, что и так все видели. Верно передает их отношение к случившемуся и к тем, с кем это произошло. Максимум {1} символов на всё.</RWAI_PromptConverseFieldInteractionRemark>
+    <RWAI_PromptConverseFieldInteractionRemarkPair>Взаимодействие: {0} реагирует первым, прямо на месте, на то, что только что произошло, а второй отвечает: буквально пара быстрых фраз между ними по горячим следам; каждая реплика либо произносится вслух (используйте двойные кавычки), либо остаётся мыслью, которую человек держит при себе, своими словами (используйте звёздочки). Это именно реакция, а не отчёт: никакого пересказа того, что оба и так видели. В точности передаёт то, что каждый чувствует по этому поводу и по отношению к участникам события. Не более {1} символов суммарно на обоих.</RWAI_PromptConverseFieldInteractionRemarkPair>
+    <RWAI_PromptConverseFieldChanges>Изменения: как этот обмен повлиял на каждого из них. Выберите reaction из слов, предложенных для этой пары, и opinion в виде целого числа в пределах диапазона этой мысли; чем дальше от нуля, тем сильнее эффект.</RWAI_PromptConverseFieldChanges>
+    <RWAI_PromptConverseFieldEscalation>Escalation: каким стало положение дел между ними в итоге (одно из слов, перечисленных в этом разделе).</RWAI_PromptConverseFieldEscalation>
+    <RWAI_PromptConverseFieldKnows>Knows (Знания): для каждой пары А→Б то, что А теперь знает о Б. learned (узнал): один факт о жизни, прошлом, планах или желаниях Б, который Б сообщил или показал в этом разговоре и который будет актуален и через десять дней, в виде короткого предложения не длиннее {0} символов, либо пустой список. impression (впечатление): каким А видит Б после этого разговора, словами самого А, одна строка не длиннее {1} символов.</RWAI_PromptConverseFieldKnows>
+    <RWAI_PromptConverseFieldGist>Суть: краткая суть встречи, фраза не длиннее {0} символов.</RWAI_PromptConverseFieldGist>
+    <RWAI_PromptConverseAboutSide>{0} — {1}.</RWAI_PromptConverseAboutSide>
+    <RWAI_PromptConverseAboutDid>Совсем недавно {0} {1}.</RWAI_PromptConverseAboutDid>
+    <RWAI_PromptConverseCard>{0} ({1}, {2}): {3}</RWAI_PromptConverseCard>
+    <RWAI_PromptConverseCardBare>{0} ({1}, {2}).</RWAI_PromptConverseCardBare>
+    <RWAI_PromptConverseAbout>О персонаже по имени {0}, о котором говорят и который не принимает участия:\n{1}</RWAI_PromptConverseAbout>
+    <RWAI_PromptConverseAboutGender>О персонаже по имени {0} ({1}), о котором идет речь и который не участвует в разговоре:\n{2}</RWAI_PromptConverseAboutGender>
+    <RWAI_PromptConverseScene>Где и когда это происходит: {0}</RWAI_PromptConverseScene>
+    <RWAI_PromptConverseShared>В последнее время между ними: {0}</RWAI_PromptConverseShared>
+    <RWAI_PromptConverseSituation>Состояние {0} прямо сейчас: {1}</RWAI_PromptConverseSituation>
+    <RWAI_PromptConverseImpression>Как {0} видит {1}: {2}</RWAI_PromptConverseImpression>
+    <RWAI_PromptConverseSeed>Что происходит: {0}</RWAI_PromptConverseSeed>
+    <RWAI_PromptConverseSaw>{0} видел(а) это своими глазами.</RWAI_PromptConverseSaw>
+    <RWAI_PromptConverseHeard>{0} этого не видел(а), лишь слышал(а) неподалёку.</RWAI_PromptConverseHeard>
+    <RWAI_PromptConverseFelt>{0} не видел(а) этого своими глазами; {0} только что осознал(а) случившееся и чувствует тяжесть этого.</RWAI_PromptConverseFelt>
+    <RWAI_PromptConverseHearing>В зоне слышимости: {0}.</RWAI_PromptConverseHearing>
+    <RWAI_PromptConverseTopicsHead>{0} может поднять следующие темы:</RWAI_PromptConverseTopicsHead>
+    <RWAI_PromptConverseTalkedHead>Прошлые взаимодействия:</RWAI_PromptConverseTalkedHead>
+    <RWAI_PromptConverseTalkedItem>- [{0}] {1}.</RWAI_PromptConverseTalkedItem>
+    <RWAI_PromptConverseTopic>- [{0}] {1}: {2}</RWAI_PromptConverseTopic>
+    <RWAI_PromptConverseTopicBare>- [{0}] {1}</RWAI_PromptConverseTopicBare>
+    <RWAI_PromptConverseEndingBlows>Как всё заканчивается: они переходят к драке, и на последней строке вспыхивает бой.</RWAI_PromptConverseEndingBlows>
+    <RWAI_PromptConverseEndingRomanceAccepted>Чем всё закончится: {0} отвечает на чувства {1}, и они становятся любовниками. Пусть реплики приведут к этому развязке, чтобы их согласие было очевидным из слов.</RWAI_PromptConverseEndingRomanceAccepted>
+    <RWAI_PromptConverseEndingRomanceRebuffed>Чем всё заканчивается: {0} отвергает ухаживания {1}. Подведите диалог к этому исходу, чтобы отказ чётко следовал из сказанных слов.</RWAI_PromptConverseEndingRomanceRebuffed>
+    <RWAI_PromptConverseEndingProposalAccepted>Чем всё закончится: {0} делает {1} предложение руки и сердца, и {1} отвечает согласием.</RWAI_PromptConverseEndingProposalAccepted>
+    <RWAI_PromptConverseEndingProposalRejected>Чем всё закончится: {0} делает {1} предложение руки и сердца, но {1} отвечает отказом.</RWAI_PromptConverseEndingProposalRejected>
+    <RWAI_PromptConverseEndingBrokeUp>Чем всё заканчивается: {0} разрывает отношения с {1} прямо здесь и сейчас, и последняя фраза не оставляет в этом никаких сомнений.</RWAI_PromptConverseEndingBrokeUp>
+    <RWAI_PromptConverseEndingTalkedOut>Чем всё закончится: {0} близко подбирается к тому, чтобы разродиться расставанием с {1}, но они всё проговаривают и остаются вместе — пока что.</RWAI_PromptConverseEndingTalkedOut>
+    <RWAI_PromptConverseEndingRecruited>Чем всё закончится: {0} соглашается присоединиться к поселению.</RWAI_PromptConverseEndingRecruited>
+    <RWAI_PromptConverseEndingResistanceBroken>Чем это закончится: у {0} больше не осталось сил сопротивляться вступлению, хотя согласия {0} ещё не дал(а).</RWAI_PromptConverseEndingResistanceBroken>
+    <RWAI_PromptConverseEndingResistanceWorn>Чем всё заканчивается: {0} всё ещё отказывается присоединиться, но уже чуть менее уверенно, чем раньше.</RWAI_PromptConverseEndingResistanceWorn>
+    <RWAI_PromptConverseNone>{0}: всё проходит, и ничего из этого не выходит</RWAI_PromptConverseNone>
+    <RWAI_PromptConverseColdShoulder>{0}: обиженная сторона какое-то время отказывается разговаривать с другой</RWAI_PromptConverseColdShoulder>
+    <RWAI_PromptConverseEscalationsHead>Как всё может сложиться между ними в итоге (escalation):</RWAI_PromptConverseEscalationsHead>
+    <RWAI_PromptConverseSocialFight>{0}: дело доходит до драки</RWAI_PromptConverseSocialFight>
+    <RWAI_PromptTranslate>Тексты из истории одного поселенца в RimWorld, каждый после своего ключа в скобках:\n{0}\n\nНапишите каждый текст снова на языке этих инструкций, под тем же ключом. Сохраните всё, о чём в нём говорится: каждый факт, деталь и событие, в том же порядке, от того же лица и тем же тоном, как рассказал бы рассказчик, свободно владеющий этим языком, используя пунктуацию этого языка. Сохраняйте примерно ту же длину каждого текста, передавайте текст из одного слова одним словом и ничего не добавляйте.</RWAI_PromptTranslate>
+    <RWAI_PromptTranslateNames>Каждый из маркеров {0} означает имя. Скопируйте каждый маркер в точности так, как он написан, туда, где имя должно быть в предложении, и ничего не пишите на его месте или рядом с ним.</RWAI_PromptTranslateNames>
+    <RWAI_PromptTranslateLost>[{0}] утратил маркер {1}</RWAI_PromptTranslateLost>
+    <RWAI_PromptTranslateExtra>[{0}] имеет маркер {1}, которого нет в его тексте</RWAI_PromptTranslateExtra>
+    <RWAI_PromptTranslateGlossed>[{0}] пишет имя рядом с маркером {1}; напишите только маркер</RWAI_PromptTranslateGlossed>
+    <RWAI_PromptJsonOnly>Отвечайте только одним объектом JSON, без какого-либо текста до или после него, в точном соответствии с этой схемой JSON:\n{0}</RWAI_PromptJsonOnly>
+    <RWAI_PromptRetry>Ваш предыдущий ответ не соответствовал требуемой форме: {0}\nОтветьте еще раз точно в запрошенной форме, исправив это.</RWAI_PromptRetry>
+    <RWAI_PromptListAnd>{0} и {1}</RWAI_PromptListAnd>
+    <RWAI_PromptListComma>{0}, {1}</RWAI_PromptListComma>
+    <RWAI_PromptEventTime>день {0}, {1} ч.</RWAI_PromptEventTime>
+    <RWAI_PromptKindNote>заметка</RWAI_PromptKindNote>
+    <RWAI_PromptKindArt>создано описание произведения искусства</RWAI_PromptKindArt>
+    <RWAI_PromptKindLetter>письмо</RWAI_PromptKindLetter>
+    <RWAI_PromptKindMessage>сообщение</RWAI_PromptKindMessage>
+    <RWAI_PromptKindDeath>смерть</RWAI_PromptKindDeath>
+    <RWAI_PromptKindCarriedOff>похищение</RWAI_PromptKindCarriedOff>
+    <RWAI_PromptCarriedOff>{0} ({1}) похищен(а), {2} уносит его/ее с собой</RWAI_PromptCarriedOff>
+    <RWAI_PromptCarriedOffOf>{2} из фракции «{3}» уносит персонажа по имени {0} ({1})</RWAI_PromptCarriedOffOf>
+    <RWAI_PromptKindDowned>потеря сознания</RWAI_PromptKindDowned>
+    <RWAI_PromptKindMentalState>нервный срыв</RWAI_PromptKindMentalState>
+    <RWAI_PromptKindIncident>инцидент</RWAI_PromptKindIncident>
+    <RWAI_PromptKindTale>притча</RWAI_PromptKindTale>
+    <RWAI_PromptKindInteraction>социальное взаимодействие</RWAI_PromptKindInteraction>
+    <RWAI_PromptKindThought>мысль</RWAI_PromptKindThought>
+    <RWAI_PromptKindConversation>разговор</RWAI_PromptKindConversation>
+    <RWAI_PromptRoleSubject>как главный участник</RWAI_PromptRoleSubject>
+    <RWAI_PromptRoleDoer>как исполнитель</RWAI_PromptRoleDoer>
+    <RWAI_PromptRoleVictim>в качестве жертвы</RWAI_PromptRoleVictim>
+    <RWAI_PromptRoleWitness>как свидетель</RWAI_PromptRoleWitness>
+    <RWAI_PromptRoleHeard>слышал(а) об этом</RWAI_PromptRoleHeard>
+    <RWAI_PromptEventSalience>значимость: {0}</RWAI_PromptEventSalience>
+    <RWAI_PromptEventLine>{0}: {1}: {2}</RWAI_PromptEventLine>
+    <RWAI_PromptEventLineNoted>{0}: {1}: {2} ({3})</RWAI_PromptEventLineNoted>
+    <RWAI_PromptEventNotes>{0}, {1}</RWAI_PromptEventNotes>
+    <RWAI_PromptMemoryNote>значимость: {0}, {1}</RWAI_PromptMemoryNote>
+    <RWAI_PromptMemoryNoteReason>значимость {0}, {1}: {2}</RWAI_PromptMemoryNoteReason>
+    <RWAI_PromptDecayFleeting>мимолётное</RWAI_PromptDecayFleeting>
+    <RWAI_PromptDecayOrdinary>обычная</RWAI_PromptDecayOrdinary>
+    <RWAI_PromptDecayLasting>длительностью в</RWAI_PromptDecayLasting>
+    <RWAI_PromptDecayPermanent>навсегда</RWAI_PromptDecayPermanent>
+    <RWAI_PromptArtDescribed>описал(а) произведение искусства «{0}»</RWAI_PromptArtDescribed>
+    <RWAI_PromptLabelled>{0}: {1}</RWAI_PromptLabelled>
+    <RWAI_PromptDeath>{0} ({1}) погибает</RWAI_PromptDeath>
+    <RWAI_PromptDeathOf>{0} ({1}) погибает от: {2}</RWAI_PromptDeathOf>
+    <RWAI_PromptDeathBy>{0} ({1}) погибает от рук {2}</RWAI_PromptDeathBy>
+    <RWAI_PromptDeathOfBy>{0} ({1}) умер от {2}, убит {3}</RWAI_PromptDeathOfBy>
+    <RWAI_PromptDowned>{0} ({1}) теряет способность двигаться</RWAI_PromptDowned>
+    <RWAI_PromptDownedOf>{0} ({1}) повержен(а) ({2})</RWAI_PromptDownedOf>
+    <RWAI_PromptDownedBy>{0} ({1}) повержен(а), виновник — {2}</RWAI_PromptDownedBy>
+    <RWAI_PromptDownedOfBy>{0} ({1}) повержен: {2} (агрессор: {3})</RWAI_PromptDownedOfBy>
+    <RWAI_PromptMental>{0} переходит в состояние «{1}»</RWAI_PromptMental>
+    <RWAI_PromptMentalAgainst>{0} впадает в состояние «{1}» из-за {2}</RWAI_PromptMentalAgainst>
+    <RWAI_PromptMentalReason>{0} впадает в состояние «{1}» ({2})</RWAI_PromptMentalReason>
+    <RWAI_PromptMentalAgainstReason>{0} впадает в состояние "{1}", направленное на {2} ({3})</RWAI_PromptMentalAgainstReason>
+    <RWAI_PromptIncidentBy>{0}: фракция {1}</RWAI_PromptIncidentBy>
+    <RWAI_PromptIncidentPoints>{0}, очки: {1}</RWAI_PromptIncidentPoints>
+    <RWAI_PromptIncidentByPoints>{0} ({1}), очков: {2}</RWAI_PromptIncidentByPoints>
+    <RWAI_PromptTaleKiller>убийца {0}</RWAI_PromptTaleKiller>
+    <RWAI_PromptTaleVictim>жертва: {0}</RWAI_PromptTaleVictim>
+    <RWAI_PromptTaleColonist>поселенец {0}</RWAI_PromptTaleColonist>
+    <RWAI_PromptTaleAnimal>животное {0}</RWAI_PromptTaleAnimal>
+    <RWAI_PromptTalePrisoner>заключенный {0}</RWAI_PromptTalePrisoner>
+    <RWAI_PromptTaleOrganizer>организатор: {0}</RWAI_PromptTaleOrganizer>
+    <RWAI_PromptTaleSeller>продавец {0}</RWAI_PromptTaleSeller>
+    <RWAI_PromptTaleHuman>персонаж {0}</RWAI_PromptTaleHuman>
+    <RWAI_PromptTaleHealer>целитель {0}</RWAI_PromptTaleHealer>
+    <RWAI_PromptTaleCorpse>труп {0}</RWAI_PromptTaleCorpse>
+    <RWAI_PromptTaleChild>дитя {0}</RWAI_PromptTaleChild>
+    <RWAI_PromptTaleAttender>участник: {0}</RWAI_PromptTaleAttender>
+    <RWAI_PromptInteraction>{0}: {1}</RWAI_PromptInteraction>
+    <RWAI_PromptInteractionWith>{0}: {1} с {2}</RWAI_PromptInteractionWith>
+    <RWAI_PromptInteractionOutcome>{0} ({1})</RWAI_PromptInteractionOutcome>
+    <RWAI_PromptOutcomeSocialFightStarted>началась перепалка</RWAI_PromptOutcomeSocialFightStarted>
+    <RWAI_PromptOutcomeRomanceAccepted>романтический подкат был принят</RWAI_PromptOutcomeRomanceAccepted>
+    <RWAI_PromptOutcomeRomanceRejected>попытка завязать роман был отвергнута</RWAI_PromptOutcomeRomanceRejected>
+    <RWAI_PromptOutcomeProposalAccepted>предложение руки и сердца было принято</RWAI_PromptOutcomeProposalAccepted>
+    <RWAI_PromptOutcomeProposalRejected>предложение руки и сердца было отклонено</RWAI_PromptOutcomeProposalRejected>
+    <RWAI_PromptOutcomeProposalBrokeUp>предложение руки и сердца было отклонено, и они расстались</RWAI_PromptOutcomeProposalBrokeUp>
+    <RWAI_PromptOutcomeRecruitAccepted>заключенный согласился присоединиться</RWAI_PromptOutcomeRecruitAccepted>
+    <RWAI_PromptOutcomeRecruitRejected>заключенный отказался присоединиться</RWAI_PromptOutcomeRecruitRejected>
+    <RWAI_PromptOutcomeConvertSuccess>обращение прошло успешно</RWAI_PromptOutcomeConvertSuccess>
+    <RWAI_PromptOutcomeConvertFail>обращение не удалось</RWAI_PromptOutcomeConvertFail>
+    <RWAI_PromptOutcomeConvertResentment>попытка обращение провалилась и вызвала обиду</RWAI_PromptOutcomeConvertResentment>
+    <RWAI_PromptOutcomeConvertFight>Попытка обращения провалилась и переросла в драку.</RWAI_PromptOutcomeConvertFight>
+    <RWAI_PromptThought>Чувства персонажа по имени {0}: {1} (настроение: {2})</RWAI_PromptThought>
+    <RWAI_PromptThoughtAbout>{0} чувствует: {1} ({2} к настроению) в отношении {3}</RWAI_PromptThoughtAbout>
+    <RWAI_PromptConvTalked>{0} общались ({1})</RWAI_PromptConvTalked>
+    <RWAI_PromptConvTalkedAbout>{0} вели беседу ({1}) о {2}</RWAI_PromptConvTalkedAbout>
+    <RWAI_PromptConvOverheard>подслушано: {0} ({1})</RWAI_PromptConvOverheard>
+    <RWAI_PromptConvOverheardAbout>подслушан разговор {0} ({1}) на тему: {2}</RWAI_PromptConvOverheardAbout>
+    <RWAI_PromptConvDeepTalk>разговор по душам</RWAI_PromptConvDeepTalk>
+    <RWAI_PromptConvSlight>колкость</RWAI_PromptConvSlight>
+    <RWAI_PromptConvInsult>оскорбление</RWAI_PromptConvInsult>
+    <RWAI_PromptConvKindWords>добрые слова</RWAI_PromptConvKindWords>
+    <RWAI_PromptConvChitchat>болтовня</RWAI_PromptConvChitchat>
+    <RWAI_PromptConvSpoke>{0} вслух произносит следующее ({1})</RWAI_PromptConvSpoke>
+    <RWAI_PromptConvRomance>попытка флирта</RWAI_PromptConvRomance>
+    <RWAI_PromptConvProposal>предложение руки и сердца</RWAI_PromptConvProposal>
+    <RWAI_PromptConvBreakup>разговор о расставании</RWAI_PromptConvBreakup>
+    <RWAI_PromptConvRecruit>разговор о вербовке</RWAI_PromptConvRecruit>
+    <RWAI_PromptConvFightAftermath>разговор после драки на кулаках</RWAI_PromptConvFightAftermath>
+    <RWAI_PromptConvMentalBreak>слова во время нервного срыва</RWAI_PromptConvMentalBreak>
+    <RWAI_PromptOutcomeBrokeUp>они расстались</RWAI_PromptOutcomeBrokeUp>
+    <RWAI_PromptOutcomeTalkedOut>Они всё обсудили и остались вместе</RWAI_PromptOutcomeTalkedOut>
+    <RWAI_PromptOutcomeResistanceBroken>сопротивление заключенного было сломлено</RWAI_PromptOutcomeResistanceBroken>
+    <RWAI_PromptOutcomeResistanceWorn>заключенный все еще отказывался, но уже менее твердо</RWAI_PromptOutcomeResistanceWorn>
+    <RWAI_PromptConvPlace>{0}, {1}</RWAI_PromptConvPlace>
+    <RWAI_PromptConvColdShoulder>{0}; разговор закончился холодным молчанием</RWAI_PromptConvColdShoulder>
+    <RWAI_PromptConvSocialFight>{0}; всё закончилось дракой</RWAI_PromptConvSocialFight>
+    <RWAI_PromptConvSaid>{0}: «{1}»</RWAI_PromptConvSaid>
+    <RWAI_PromptConvThought>{0} подумал: *{1}*</RWAI_PromptConvThought>
+    <RWAI_PromptConvLines>{0}: {1}</RWAI_PromptConvLines>
+    <RWAI_PromptAnchorsState>Текущее состояние:</RWAI_PromptAnchorsState>
+    <RWAI_PromptAnchorsMemories>Главные воспоминания (сначала самые яркие):</RWAI_PromptAnchorsMemories>
+    <RWAI_PromptAnchorsRecent>Недавние события (сначала новые):</RWAI_PromptAnchorsRecent>
+    <RWAI_PromptAnchorsNone>ничего не записано</RWAI_PromptAnchorsNone>
+    <RWAI_PromptStateMemory>Воспоминание: {0}</RWAI_PromptStateMemory>
+    <RWAI_PromptStateOrigin>Происхождение: {0}</RWAI_PromptStateOrigin>
+    <RWAI_PromptStatePersona>Личность: {0}</RWAI_PromptStatePersona>
+    <RWAI_PromptPersonaLine>{0}, {1}, {2}; хочет: {3}; боится: {4}; привычка при возможности: {5}</RWAI_PromptPersonaLine>
+    <RWAI_PromptStateSaga>Сага: {0}</RWAI_PromptStateSaga>
+    <RWAI_PromptStateNotes>Заметки игрока: {0}</RWAI_PromptStateNotes>
+</LanguageData>

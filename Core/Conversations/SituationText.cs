@@ -250,8 +250,15 @@ public static class SituationText
     }
 
     // One UTF-16 unit's weight: UnspacedWeight for an unspaced script, 1 for anything else and for each half of a
-    // surrogate pair. The server's measure.weight is the same count (AIServer/src/AIServer/measure.py).
+    // surrogate pair.
     internal static double Weight(char c) => NameTokens.IsUnspaced(c) && !char.IsSurrogate(c) ? UnspacedWeight : 1.0;
+
+    // A measured length as a prompt in the language states it, in that language's own characters: a language set
+    // mostly in an unspaced script (Chinese, Japanese, Korean) states the measure divided by that script's weight.
+    public static int Stated(int length, SupportedLanguage language) =>
+        language is SupportedLanguage.ChineseSimplified or SupportedLanguage.ChineseTraditional or SupportedLanguage.Japanese or SupportedLanguage.Korean
+            ? (int)(length / UnspacedWeight)
+            : length;
 
     private static string Format(string frame, params object[] args) => TextFrame.Format(frame, args);
 
