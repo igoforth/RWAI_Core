@@ -1,0 +1,4 @@
+root ::= "{\"text\":\"" text "\",\"retire\":" retire "}"
+text ::= "Ana Reed" " " char{1,231}
+retire ::= "null"
+char ::= [^"\\\x00-\x1f]

@@ -1,0 +1,8 @@
+The relic:
+Name: The Quiet Crown
+Kind: crown
+
+The ideoligion that holds it sacred:
+Name: Silent Path
+
+Write the legend of this relic as the faithful of the ideoligion tell it: three to five sentences on where it came from and why it is holy. Write the legend in the language of these instructions.

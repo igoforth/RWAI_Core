@@ -24,6 +24,7 @@ public sealed class PersonaBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var persona = (Job.Persona)job;
         return new StructuredRequest(RequestName, Prompts.Text(Prompts.Storytelling.PersonaSystem), Prompt(persona), FixedShapes.Persona, context.Language, null, Tokens, StructuredRequest.DefaultTimeout);
@@ -43,6 +44,7 @@ public sealed class PersonaBuilder : IJobBuilder
 
     public JobResult Parse(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var persona = (Job.Persona)job;
         return new JobResult.Persona(persona.Pawn, ParseReply(reply, PhraseCase.KnownNames(persona.Facts.Name, persona.Background), context.Language));

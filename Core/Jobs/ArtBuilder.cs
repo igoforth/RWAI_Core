@@ -20,6 +20,7 @@ public sealed class ArtBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var art = (Job.ArtDescription)job;
         return new StructuredRequest(RequestName, Prompts.Text(Prompts.Storytelling.Storyteller), Prompt(art), FixedShapes.Art, context.Language, Sampling.Factual, Tokens, StructuredRequest.DefaultTimeout);
@@ -68,6 +69,7 @@ public sealed class ArtBuilder : IJobBuilder
 
     public JobResult Parse(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         var art = (Job.ArtDescription)job;
         var (title, description) = ParseReply(reply);
         if (art.KeepTitle) return new JobResult.ArtDescription(art.ThingHash, art.Title.Trim(), description);

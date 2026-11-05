@@ -1,0 +1,6 @@
+root ::= "{\"childhood\":\"" childhood "\",\"adulthood\":\"" adulthood "\",\"open\":" open-words "}"
+childhood ::= "Ana Reed" " " char{1,411}
+adulthood ::= char{1,420}
+open-words ::= "[" open-word ("," open-word){2} "]"
+open-word ::= "\"open\"" | "\"close\"" | "\"private\""
+char ::= [^"\\\x00-\x1f]

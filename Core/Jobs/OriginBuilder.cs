@@ -20,6 +20,7 @@ public sealed class OriginBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var origin = (Job.Origin)job;
         return new StructuredRequest(RequestName, Prompts.Text(Prompts.Storytelling.Storyteller), Prompt(origin), Shape(origin.Facts.Name), context.Language, Sampling.Factual, Tokens, StructuredRequest.DefaultTimeout);
@@ -53,7 +54,11 @@ public sealed class OriginBuilder : IJobBuilder
         return Prompts.Text(Prompts.Storytelling.Origin, name, facts.Age, JobText.Gender(facts.Gender), JobText.Traits(facts.Traits), draft, scope);
     }
 
-    public JobResult Parse(string reply, Job job, BuildContext context) => new JobResult.Origin(((Job.Origin)job).Pawn, ParseReply(reply));
+    public JobResult Parse(string reply, Job job, BuildContext context)
+    {
+        ArgumentNullException.ThrowIfNull(job);
+        return new JobResult.Origin(((Job.Origin)job).Pawn, ParseReply(reply));
+    }
 
     public static string ParseReply(string reply) =>
         JobText.Text(JobText.Reply(reply, RequestName), "text", ProfileLimits.MaxOrigin, MinKeptChars, RequestName);

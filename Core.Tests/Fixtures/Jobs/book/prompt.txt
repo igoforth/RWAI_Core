@@ -1,0 +1,14 @@
+The book, as the game describes it:
+Type: tome
+Quality: excellent
+Title: The Hollow Dream
+Pages of cramped script describe a voice beneath the world.
+
+What reading it does:
+Teaches the skills: Shooting, Melee
+Advances the study of dark entities: Bioferrite extraction
+Reading pleasure: +8
+Chance of a mental break per hour of reading: 2.5%
+It holds a lead to something worth seeking out.
+
+Give the book a new title of a few words, and write the blurb on its cover: two to four sentences on what lies inside and why one would read it. The game's description is the game's own invention; build on it freely. Keep what reading the book teaches and does exactly as given, and let the book's subject follow from it. Let the tone follow the kind of book, from dry to lurid. Write the title and the blurb in the language of these instructions.

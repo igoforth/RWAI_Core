@@ -1,0 +1,8 @@
+{
+  "name": "translate_texts",
+  "max_tokens": 1058,
+  "sampling": {
+    "temperature": 0.2,
+    "presence_penalty": 0.0
+  }
+}

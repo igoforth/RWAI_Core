@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "write_epitaph",
+  "description": "One epitaph: a single line carved on a resting place, opening with a word, its length bounded so a short or runaway reply never fits.",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "pattern": "^[^\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\x7f][^\"\\\\\\x00-\\x1f]{19,119}$"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "additionalProperties": false
+}

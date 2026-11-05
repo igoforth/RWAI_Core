@@ -29,6 +29,7 @@ public sealed class SagaBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var saga = (Job.Saga)job;
         var ledger = context.Ledger ?? throw new InvalidOperationException("a saga entry is written from an open ledger");
@@ -113,6 +114,7 @@ public sealed class SagaBuilder : IJobBuilder
 
     public JobResult Parse(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         var saga = (Job.Saga)job;
         var (text, retire) = ParseReply(reply, Retire(saga));
         return new JobResult.Saga(saga.Pawn, saga.EventSeq, text, retire);

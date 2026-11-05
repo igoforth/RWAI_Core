@@ -24,6 +24,7 @@ public sealed partial class TranslationBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var translation = (Job.Translation)job;
         var asked = Asked(translation, context.Language);
@@ -77,6 +78,7 @@ public sealed partial class TranslationBuilder : IJobBuilder
 
     public string? Fault(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var translation = (Job.Translation)job;
         var asked = Asked(translation, context.Language);
@@ -96,6 +98,7 @@ public sealed partial class TranslationBuilder : IJobBuilder
 
     public JobResult Parse(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var translation = (Job.Translation)job;
         var asked = Asked(translation, context.Language);

@@ -1,0 +1,8 @@
+Texts from the story of one person in a RimWorld colony, each after its key in brackets:
+[origin] ⟦1⟧ grew up among the reeds, and ⟦2⟧ taught her to hunt. ⟦1⟧ stayed.
+[temperament] calm
+[wants] a quiet workshop
+[acq.8.fact.0] ⟦2⟧ once lost a bet to ⟦1⟧
+
+Write each text again in the language of these instructions, under the same key. Keep everything it tells: every fact, detail and event, in the same order, the same person and the same voice, the way a storyteller at home in this language would tell it, with this language's own punctuation. Keep each text about as long as it is now, write a one-word text as one word, and add nothing.
+Each of ⟦1⟧, ⟦2⟧ stands for a name. Copy every marker exactly as written, where the name belongs in the sentence, and write nothing in its place or beside it.

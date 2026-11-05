@@ -1,0 +1,25 @@
+The saga of Ana Reed, a colonist. Age: 31. Gender: female. Traits: Kind, Tough.
+
+The origin of Ana Reed:
+Ana Reed grew up on a farm world. She became a hunter under Old Tamsin. Years later Morg's sling found her.
+
+The persona of Ana Reed: calm, terse, wary; wants a quiet workshop and her sister found; fears the sea; habit when able: hums while cooking
+
+The saga so far, oldest first, each entry with its number in brackets:
+[0] day 1, 00h: Ana Reed did the 0th deed.
+[1] day 1, 00h: Ana Reed did the 1th deed.
+
+The moment that will be told of Ana Reed for years:
+day 1, 01h: death: Morg (raider) died of a club, killed by Ana (as doer, salience 10); she killed Morgan herself
+Around it, as Ana Reed lived it:
+- day 1, 00h: downed: Raider0 (raider) was downed by a club (as witness)
+- day 1, 00h: downed: Raider1 (raider) was downed by a club (as witness)
+- day 1, 01h: downed: Raider2 (raider) was downed by a club (as witness)
+- day 1, 01h: downed: Raider3 (raider) was downed by a club (as witness)
+- day 1, 02h: downed: Raider4 (raider) was downed by a club (as witness)
+- day 1, 02h: downed: Raider5 (raider) was downed by a club (as witness)
+The others in these events: Morg (male), Raider0 (male), Raider1 (male), Raider2 (male), Raider3 (male), Raider4 (male), Raider5 (male).
+
+Write text: the next entry of the saga, one or two sentences opening with the name Ana Reed, telling this moment the way a game master recounts a deed at the table. Keep to the events as written, including who did what to whom; the persona colours how Ana Reed met the moment.
+Then write retire: null, since the saga has room for the new entry.
+Write in the language of these instructions, and keep names exactly as written.

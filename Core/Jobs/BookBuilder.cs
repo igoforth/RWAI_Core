@@ -17,6 +17,7 @@ public sealed class BookBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var book = (Job.BookDescription)job;
         return new StructuredRequest(RequestName, Prompts.Text(Prompts.Storytelling.Storyteller), Prompt(book), FixedShapes.Book, context.Language, Sampling.Factual, Tokens, StructuredRequest.DefaultTimeout);
@@ -49,6 +50,7 @@ public sealed class BookBuilder : IJobBuilder
 
     public JobResult Parse(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         var book = (Job.BookDescription)job;
         var (title, description) = ParseReply(reply);
         return new JobResult.BookDescription(book.ThingHash, title, JobText.Renamed(description, book.Title.Trim(), title));

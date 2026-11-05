@@ -30,7 +30,7 @@ public sealed record CharClass(string Pattern)
 // range bounded), ToGrammar the GBNF a local sampler follows, and the two accept the same replies. Build a shape
 // from the factories: Obj(fields in order), Str(min, max, chars, first), Enum, Const, Range, Arr, Nullable, and Custom
 // for the one case written out by hand on both sides.
-public abstract record ReplyShape
+public abstract partial record ReplyShape
 {
     public static ReplyShape Obj(params (string Key, ReplyShape Shape)[] fields) => new ObjectShape([.. fields]);
 
@@ -225,15 +225,17 @@ public abstract record ReplyShape
             writer.Rule(hint, string.Join(" | ", Values.Select(v => GrammarWriter.Literal(v.ToString(CultureInfo.InvariantCulture)))));
     }
 
-    private sealed record NamedShape(string Name, int Cap) : ReplyShape
+    private sealed partial record NamedShape(string Name, int Cap) : ReplyShape
     {
-        private static readonly Regex RegexSpecials = new(@"[\\^$.|?*+()\[\]{}]", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+        // The characters a regular expression gives a meaning, in the syntax JSON Schema and .NET share.
+        [GeneratedRegex(@"[\\^$.|?*+()\[\]{}]", RegexOptions.CultureInvariant, 1000)]
+        private static partial Regex RegexSpecials();
 
         // What follows the name and its space.
         private int Rest => Math.Max(1, Cap - Name.Length - 1);
 
         internal override JsonNode SchemaNode() =>
-            new JsonObject { ["type"] = "string", ["pattern"] = "^" + RegexSpecials.Replace(Name, m => "\\" + m.Value) + " " + CharClass.Text.Pattern + string.Create(CultureInfo.InvariantCulture, $"{{1,{Rest}}}") + "$" };
+            new JsonObject { ["type"] = "string", ["pattern"] = "^" + RegexSpecials().Replace(Name, m => "\\" + m.Value) + " " + CharClass.Text.Pattern + string.Create(CultureInfo.InvariantCulture, $"{{1,{Rest}}}") + "$" };
 
         internal override string GrammarTerm(GrammarWriter writer, string hint) =>
             writer.Rule(hint, "\"\\\"\" " + GrammarWriter.StringLiteral(Name + " ") + " " + writer.Class(CharClass.Text) + string.Create(CultureInfo.InvariantCulture, $"{{1,{Rest}}}") + " \"\\\"\"");

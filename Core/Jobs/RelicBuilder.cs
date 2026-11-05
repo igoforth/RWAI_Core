@@ -17,6 +17,7 @@ public sealed class RelicBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var relic = (Job.RelicLegend)job;
         return new StructuredRequest(RequestName, Prompts.Text(Prompts.Storytelling.Storyteller), Prompt(relic), FixedShapes.RelicLegend, context.Language, Sampling.Factual, Tokens, StructuredRequest.DefaultTimeout);
@@ -48,7 +49,11 @@ public sealed class RelicBuilder : IJobBuilder
         return details is null ? deity.Name.Trim() : $"{deity.Name.Trim()} ({details})";
     }
 
-    public JobResult Parse(string reply, Job job, BuildContext context) => new JobResult.RelicLegend(((Job.RelicLegend)job).Precept, ParseReply(reply));
+    public JobResult Parse(string reply, Job job, BuildContext context)
+    {
+        ArgumentNullException.ThrowIfNull(job);
+        return new JobResult.RelicLegend(((Job.RelicLegend)job).Precept, ParseReply(reply));
+    }
 
     // The legend, cut back to its whole sentences when the cap cut it.
     public static string ParseReply(string reply) =>

@@ -16,6 +16,7 @@ public sealed class EpitaphBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var epitaph = (Job.Epitaph)job;
         var death = context.Ledger?.DeathOf(epitaph.Pawn);
@@ -42,7 +43,11 @@ public sealed class EpitaphBuilder : IJobBuilder
         return string.Join("\n\n", parts);
     }
 
-    public JobResult Parse(string reply, Job job, BuildContext context) => new JobResult.Epitaph(((Job.Epitaph)job).Pawn, ParseReply(reply));
+    public JobResult Parse(string reply, Job job, BuildContext context)
+    {
+        ArgumentNullException.ThrowIfNull(job);
+        return new JobResult.Epitaph(((Job.Epitaph)job).Pawn, ParseReply(reply));
+    }
 
     // The epitaph as one line of single spaces, held to the cap.
     public static string ParseReply(string reply)

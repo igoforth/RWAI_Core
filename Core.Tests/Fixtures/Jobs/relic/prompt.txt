@@ -1,0 +1,17 @@
+The relic:
+Name: Ember of Gallows
+Kind: dagger
+Material: gold
+
+The ideoligion that holds it sacred:
+Name: Keepers of the Flame
+Culture: Corunan
+Memes: Ritualist, Supremacist
+Deities: Ashara (goddess of flame, female); Vel
+
+The ideoligion's own words about itself:
+We keep the first fire lit. Whoever lets it die is cast out until the thaw.
+
+Write the legend of this relic as the faithful of the ideoligion tell it: three to five sentences on where it came from and why it is holy. Write the legend in the language of these instructions.
+The ideoligion's own words are canon: keep every fact they state and set the legend within them.
+Name the deities only as the record above gives them.

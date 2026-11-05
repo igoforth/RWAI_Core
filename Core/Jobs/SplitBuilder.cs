@@ -26,6 +26,7 @@ public sealed class SplitBuilder : IJobBuilder
 
     public StructuredRequest Build(Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(context);
         var split = (Job.OriginSplit)job;
         var sentences = Sentences(split);
@@ -69,6 +70,7 @@ public sealed class SplitBuilder : IJobBuilder
 
     public JobResult Parse(string reply, Job job, BuildContext context)
     {
+        ArgumentNullException.ThrowIfNull(job);
         var split = (Job.OriginSplit)job;
         var (childhood, adulthood, openness) = ParseReply(reply, split.Facts.Adult, Sentences(split).Count);
         return new JobResult.OriginSplit(split.Pawn, childhood, adulthood, openness);

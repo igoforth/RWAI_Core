@@ -1,0 +1,8 @@
+{
+  "name": "describe_art",
+  "max_tokens": 1000,
+  "sampling": {
+    "temperature": 0.2,
+    "presence_penalty": 0.0
+  }
+}
