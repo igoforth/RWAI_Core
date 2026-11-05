@@ -26,7 +26,7 @@ public static class DevFeedRegistration
         if (registrations.Count > 0) return;
         AICoreMod.Client.Monitor.HistoryLimit = JobMonitor.DefaultHistoryLimit;
         registrations.Add(DevLog.RegisterBoard("Jobs",
-            () => JobBoardRows.ToDevBoard(AICoreMod.Client.Monitor.Board, DateTime.UtcNow, AICoreMod.Client.IsConnected),
+            () => JobBoardRows.ToDevBoard(AICoreMod.Client.Monitor.Board, DateTime.UtcNow, AICoreMod.Runtime?.Snapshot.Status == ServerStatus.Online),
             id =>
             {
                 if (uint.TryParse(id, NumberStyles.None, CultureInfo.InvariantCulture, out var jobId)) AICoreMod.Client.Cancel(jobId);
@@ -51,7 +51,7 @@ public static class DevFeedRegistration
         return
         [
             $"{snapshot?.State.ToString() ?? "?"} ({snapshot?.Text ?? "?"}), tier {settings?.ActiveModelSize.ToString() ?? "?"}, provider {settings?.Provider.ToString() ?? "?"}, VRAM {AICoreMod.VramMb.ToString(CultureInfo.InvariantCulture)} MB",
-            $"Jobs: {board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {board.InFlight.Count.ToString(CultureInfo.InvariantCulture)} in flight (at most {AICoreMod.Client.MaxConcurrentJobs.ToString(CultureInfo.InvariantCulture)}), {(AICoreMod.Client.IsConnected ? "connected" : "no connection")}",
+            $"Jobs: {board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {board.InFlight.Count.ToString(CultureInfo.InvariantCulture)} in flight (at most {AICoreMod.Client.MaxConcurrentJobs.ToString(CultureInfo.InvariantCulture)}), {(AICoreMod.Hosts?.Active is { } active ? active.Name + (active.Status.Ready ? " ready" : " not ready") : "no provider")}",
         ];
     }
 }

@@ -43,7 +43,7 @@ public static class StatusChipLayout
         new(screen.x - ColumnWidth - size.x - PlayScreenMargin, screen.y - BottomBar - size.y, size.x, size.y);
 }
 
-// The small "AI Server Online" badge drawn on the main menu and in the play-screen controls column.
+// The small AI status badge drawn on the main menu and in the play-screen controls column.
 [StaticConstructorOnStartup]
 public static class StatusChip
 {

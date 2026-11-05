@@ -13,14 +13,13 @@ public enum LogLevel
 }
 
 // A span writes two records: SpanStart with its arguments, SpanEnd or SpanFail with the result and the duration,
-// so a call that hangs is visible while it hangs. Server marks a line the Python server wrote.
+// so a call that hangs is visible while it hangs.
 public enum TraceKind
 {
     Message,
     SpanStart,
     SpanEnd,
     SpanFail,
-    Server,
 }
 
 // A structured key and value beside the message; search and filtering match on the value too.

@@ -5,10 +5,10 @@ namespace AICore.Bridge.Tests;
 
 public class TraceQueryTests
 {
-    private static (TraceRing Ring, TraceCategory Rpc, TraceCategory Ledger) Arrange()
+    private static (TraceRing Ring, TraceCategory Provider, TraceCategory Ledger) Arrange()
     {
         var ring = new TraceRing(64);
-        return (ring, new TraceCategory("Rpc", ring, LogLevel.Trace), new TraceCategory("Ledger", ring, LogLevel.Trace));
+        return (ring, new TraceCategory("Provider", ring, LogLevel.Trace), new TraceCategory("Ledger", ring, LogLevel.Trace));
     }
 
     [Fact]
@@ -23,13 +23,13 @@ public class TraceQueryTests
     [Fact]
     public void The_view_applies_level_category_and_search_and_reads_after_a_seq()
     {
-        var (ring, rpc, ledger) = Arrange();
-        rpc.Debug($"sending job 1");
-        rpc.Warning($"slow job 2");
+        var (ring, provider, ledger) = Arrange();
+        provider.Debug($"sending job 1");
+        provider.Warning($"slow job 2");
         ledger.Warning($"commit");
-        rpc.Error($"job 3 failed");
+        provider.Error($"job 3 failed");
 
-        var view = TraceQuery.Configure(ring, "warning", "Rpc", "job", ["Rpc", "Ledger"]);
+        var view = TraceQuery.Configure(ring, "warning", "Provider", "job", ["Provider", "Ledger"]);
         var all = TraceQuery.After(view, 0);
         var late = TraceQuery.After(view, all[0].Seq);
 
@@ -40,9 +40,9 @@ public class TraceQueryTests
     [Fact]
     public void A_record_shapes_into_flat_fields()
     {
-        var (ring, rpc, _) = Arrange();
+        var (ring, provider, _) = Arrange();
         ring.Tick = 77;
-        rpc.Info($"hello", new TraceField("job", "4"));
+        provider.Info($"hello", new TraceField("job", "4"));
         var record = ring.ReadSince(0).Single();
 
         var shape = TraceQuery.Shape(record);
@@ -50,7 +50,7 @@ public class TraceQueryTests
 
         Assert.Contains("\"seq\":1", text, StringComparison.Ordinal);
         Assert.Contains("\"tick\":77", text, StringComparison.Ordinal);
-        Assert.Contains("\"category\":\"Rpc\"", text, StringComparison.Ordinal);
+        Assert.Contains("\"category\":\"Provider\"", text, StringComparison.Ordinal);
         Assert.Contains("\"level\":\"Info\"", text, StringComparison.Ordinal);
         Assert.Contains("\"fields\":{\"job\":\"4\"}", text, StringComparison.Ordinal);
         Assert.Contains("\"spanId\":null", text, StringComparison.Ordinal);

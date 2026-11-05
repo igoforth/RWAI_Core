@@ -38,7 +38,6 @@ public static class DevLogExport
         TraceKind.SpanStart => ">",
         TraceKind.SpanEnd => "<",
         TraceKind.SpanFail => "!",
-        TraceKind.Server => "py",
         _ => "",
     };
 

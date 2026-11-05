@@ -174,7 +174,7 @@ public static class DevActionsRegistration
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
                 if (!ProfileService.Eligible(pawn)) throw new InvalidOperationException($"{pawn.LabelShort} gets no profile (not humanlike, or its race opts out)");
-                if (!profiles.ProfileNow(pawn)) throw new InvalidOperationException("no game, ledger session or online server, the pawn has a job in flight, or it cannot be reflected now");
+                if (!profiles.ProfileNow(pawn)) throw new InvalidOperationException("no game, ledger session or online model, the pawn has a job in flight, or it cannot be reflected now");
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Profiles is { } profiles
                 ? profiles.IsWriting(pawn.thingIDNumber) ? "writing" : profiles.GaveUp(pawn.thingIDNumber) ? "given up this session" : profiles.Persona(pawn.thingIDNumber) is null ? "no persona" : "has a persona"
@@ -240,7 +240,7 @@ public static class DevActionsRegistration
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one pawn first");
                 var profiles = AICoreMod.Profiles ?? throw new InvalidOperationException("no profile service");
                 if (!profiles.Translations.Now(pawn.thingIDNumber))
-                    throw new InvalidOperationException("its records are all in the current language already, a translation of them is running, or no ledger session or online server is there");
+                    throw new InvalidOperationException("its records are all in the current language already, a translation of them is running, or no ledger session or online model is there");
                 DevLog.Actions.Info($"{pawn.LabelShort}: translating its records into {RecordTranslator.Language}");
             },
             DevActions.Throttled(() =>

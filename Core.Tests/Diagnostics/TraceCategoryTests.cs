@@ -131,12 +131,12 @@ public class TraceCategoryTests
         var ring = new TraceRing(16);
         var category = new TraceCategory("Test", ring, LogLevel.Trace);
 
-        var seq = category.Write(LogLevel.Info, "from the server", kind: TraceKind.Server);
+        var seq = category.Write(LogLevel.Info, "a span's end", kind: TraceKind.SpanEnd);
 
         var record = ring.ReadSince(0).Single();
         Assert.Equal(seq, record.Seq);
-        Assert.Equal(TraceKind.Server, record.Kind);
-        Assert.Equal("from the server", record.Message);
+        Assert.Equal(TraceKind.SpanEnd, record.Kind);
+        Assert.Equal("a span's end", record.Message);
     }
 
     [Fact]

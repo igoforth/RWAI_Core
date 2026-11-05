@@ -7,7 +7,7 @@ public class RuntimeReportTests
     [Fact]
     public void The_payload_carries_every_field_with_camel_case_keys()
     {
-        var report = new RuntimeReport("Online", "Online", "AI Server Online", true, "ChatGpt", "chatgpt", new Dictionary<string, string>(StringComparer.Ordinal) { ["fast"] = "gpt-6-luna" }, "small", "0.9.0", "0.0.1.0", "1.7.4980", true,
+        var report = new RuntimeReport("Online", "Online", "AI ready", true, "ChatGpt", "chatgpt", new Dictionary<string, string>(StringComparer.Ordinal) { ["fast"] = "gpt-6-luna" }, "small", "0.9.0", "0.0.1.0", "1.7.4980", true,
             new AccountReport(true, "a@b.c", false, "ok", "", "", "gpt-6"));
 
         var payload = report.ToPayload();
@@ -15,7 +15,7 @@ public class RuntimeReportTests
         Assert.Equal("Online", payload["state"]);
         Assert.Equal("chatgpt", payload["providerWireName"]);
         Assert.Equal("gpt-6-luna", Assert.IsAssignableFrom<IReadOnlyDictionary<string, string>>(payload["tierModels"])["fast"]);
-        Assert.Equal(true, payload["connected"]);
+        Assert.Equal(true, payload["ready"]);
         var account = Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(payload["account"]);
         Assert.Equal(true, account["signedIn"]);
         Assert.Null(account["limitDetail"]);

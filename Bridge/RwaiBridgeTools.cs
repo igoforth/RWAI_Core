@@ -2,6 +2,7 @@ using System.Globalization;
 using AICore.Diagnostics;
 using AICore.Ledger;
 using AICore.Profiles;
+using AICore.Providers;
 using RimBridgeServer.Sdk;
 using RimWorld;
 using Verse;
@@ -17,7 +18,7 @@ public sealed class RwaiBridgeTools
     private const string NoSession = "no ledger session is open (load a game first)";
 
     [Tool("rwai/get_runtime_status",
-        Description = "RWAILib's runtime: the supervisor state and status text, the provider and tier, versions, the server connection, the hosted account, the job counts and the feed ring.",
+        Description = "RWAILib's runtime: the supervisor state and status text, the provider and tier, versions, whether the provider is ready, the hosted account, the job counts and the feed ring.",
         ResultDescription = "The runtime report with account, jobs and feed summaries.",
         Tags = ["rwai"])]
     public static object GetRuntimeStatus()
@@ -37,12 +38,12 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/runtime",
-        Description = "Drive the runtime: start, stop (pause on a hosted provider), restart, update, change_tier (mini, small, medium, large, custom) or change_provider (local, chatgpt, claude_cli, custom; the server picks the model for each task).",
+        Description = "Drive the runtime: start, stop (pause on a hosted provider), restart, change_tier (mini, small, medium, large, custom) or change_provider (local, chatgpt, claude_cli, custom; a hosted provider picks the model for each task).",
         ResultDescription = "The runtime report after the command.",
         Tags = ["rwai"])]
     public static async Task<object> Runtime(
         IRimBridgeContext ctx,
-        [ToolParameter(Description = "start | stop | restart | update | change_tier | change_provider", Required = true)] string action,
+        [ToolParameter(Description = "start | stop | restart | change_tier | change_provider", Required = true)] string action,
         [ToolParameter(Description = "The tier for change_tier")] string? tier = null,
         [ToolParameter(Description = "The provider for change_provider, by enum or wire name")] string? provider = null)
     {
@@ -63,9 +64,6 @@ public sealed class RwaiBridgeTools
                     return null;
                 case "RESTART":
                     commands.Run(RuntimeAction.Restart);
-                    return null;
-                case "UPDATE":
-                    commands.Run(RuntimeAction.Update);
                     return null;
                 case "CHANGE_TIER":
                     if (!Enum.TryParse<ModelSize>(tier ?? "", ignoreCase: true, out var size)) return $"unknown tier '{tier}'";
@@ -193,15 +191,15 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/list_jobs",
-        Description = "What the job client holds: the queue in order, every job in flight in the order sent (kind, subject, sent time, elapsed), up to the server's maxConcurrent at once, and the newest finished jobs (duration, outcome, result summary).",
-        ResultDescription = "queued, inFlight (a list), history, maxConcurrent and connected.",
+        Description = "What the job client holds: the queue in order, every job in flight in the order sent (kind, subject, sent time, elapsed), up to the provider's maxConcurrent at once, and the newest finished jobs (duration, outcome, result summary).",
+        ResultDescription = "queued, inFlight (a list), history, maxConcurrent and ready.",
         Tags = ["rwai"])]
     public static object ListJobs()
     {
         var board = AICoreMod.Client.Monitor.Board;
         var now = DateTime.UtcNow;
         return Reply.Ok(
-            ("connected", AICoreMod.Client.IsConnected),
+            ("ready", AICoreMod.Runtime?.Snapshot.Status == ServerStatus.Online),
             ("maxConcurrent", AICoreMod.Client.MaxConcurrentJobs),
             ("queued", board.Queued.Select(e => ShapeJob(e, now)).ToList()),
             ("inFlight", board.InFlight.Select(e => ShapeJob(e, now)).ToList()),
@@ -209,7 +207,7 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/cancel_job",
-        Description = "Cancels a job by id: a queued job is dropped, a job in flight is cancelled on the server through $/cancelRequest.",
+        Description = "Cancels a job by id: a queued job is dropped, a job in flight has its request to the provider cancelled.",
         Tags = ["rwai"])]
     public static object CancelJob([ToolParameter(Description = "The job id from rwai/list_jobs", Required = true)] uint jobId)
     {
@@ -218,7 +216,7 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/restart_game",
-        Description = "Restarts RimWorld the way its mod list does after a change (GenCommandLine.Restart): the game quits, stopping the AI server on the way, and relaunches with the same command line, which loads changed mod assemblies. Unsaved progress is lost, so save first when it matters. The endpoint goes away and comes back with the new process; poll rwai/get_runtime_status until it answers with a different pid.",
+        Description = "Restarts RimWorld the way its mod list does after a change (GenCommandLine.Restart): the game quits, stopping the local model on the way, and relaunches with the same command line, which loads changed mod assemblies. Unsaved progress is lost, so save first when it matters. The endpoint goes away and comes back with the new process; poll rwai/get_runtime_status until it answers with a different pid.",
         ResultDescription = "pid, the process that is about to exit.",
         Tags = ["rwai"])]
     public static object RestartGame()
@@ -314,7 +312,7 @@ public sealed class RwaiBridgeTools
     }
 
     [Tool("rwai/consolidate_now",
-        Description = "Starts a consolidation for a pawn now, whatever the lull rules say; the result lands in the ledger when the server answers (watch rwai/list_jobs and rwai/get_memory). With fromStart, re-sorts the pawn's whole history instead: windows of up to 40 events oldest first, each anchored only on what the run has written, one after another.",
+        Description = "Starts a consolidation for a pawn now, whatever the lull rules say; the result lands in the ledger when the model answers (watch rwai/list_jobs and rwai/get_memory). With fromStart, re-sorts the pawn's whole history instead: windows of up to 40 events oldest first, each anchored only on what the run has written, one after another.",
         ResultDescription = "pawn and waiting (events since the last consolidation), or with fromStart the window count.",
         Tags = ["rwai"])]
     public static async Task<object> ConsolidateNow(
@@ -333,12 +331,12 @@ public sealed class RwaiBridgeTools
             {
                 return consolidator.Reconsolidate(found) is { } windows
                     ? Reply.Ok(("pawn", PawnLookup.Describe(found)), ("fromStart", true), ("windows", windows))
-                    : Reply.Error("no game, ledger session or online server, or a rebuild or consolidation of this pawn is in flight");
+                    : Reply.Error("no game, ledger session or online model, or a rebuild or consolidation of this pawn is in flight");
             }
             var waiting = consolidator.Waiting(found);
             return consolidator.Consolidate(found)
                 ? Reply.Ok(("pawn", PawnLookup.Describe(found)), ("waiting", waiting))
-                : Reply.Error("no game, ledger session or online server for a consolidation, or one of this pawn is in flight");
+                : Reply.Error("no game, ledger session or online model for a consolidation, or one of this pawn is in flight");
         }).ConfigureAwait(false);
     }
 
@@ -404,7 +402,8 @@ public sealed class RwaiBridgeTools
         var runtime = AICoreMod.Runtime;
         var snapshot = runtime?.Snapshot;
         var layout = AICoreMod.Layout;
-        var serverVersion = layout is null ? "" : InstalledManifest.Load(layout.Installed).SourceOf(layout.Llamafile) ?? "";
+        var llamafileVersion = layout is null ? "" : InstalledManifest.Load(layout.Installed).SourceOf(layout.Llamafile) ?? "";
+        var active = AICoreMod.Hosts?.Active;
         var account = AICoreMod.ChatGptAccount;
         var live = account?.Live;
         return new RuntimeReport(
@@ -414,12 +413,12 @@ public sealed class RwaiBridgeTools
             runtime is not null && settings is not null && runtime.IsInstalled(settings.ActiveModelSize),
             settings?.Provider.ToString() ?? "",
             settings is null ? "" : ModelProviders.WireName(settings.Provider),
-            AICoreMod.Server?.Transport?.Provider?.TierModels?.ToDictionary(entry => entry.Tier, entry => entry.Model, StringComparer.Ordinal) ?? new Dictionary<string, string>(StringComparer.Ordinal),
+            active?.Status.TierModels?.ToDictionary(entry => Tiers.WireName(entry.Tier), entry => entry.Model, StringComparer.Ordinal) ?? new Dictionary<string, string>(StringComparer.Ordinal),
             settings?.ActiveModelSize.ToString() ?? "",
-            serverVersion,
+            llamafileVersion,
             AICoreMod.Instance?.Content.ModMetaData.ModVersion ?? "",
             VersionControl.CurrentVersionStringWithRev,
-            AICoreMod.Client.IsConnected,
+            active?.Status.Ready ?? false,
             account is null ? null : new AccountReport(account.SignedIn, account.AccountName, live?.NeedsLogin ?? !account.SignedIn, account.Limit, live?.LimitDetail ?? "", live?.LastError ?? "", live?.Model ?? ""));
     }
 

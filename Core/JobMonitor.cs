@@ -137,7 +137,7 @@ public sealed class JobMonitor
 }
 
 // How a job and its result read on the tab. A subject is clipped; a result or failure keeps its whole text (the
-// memory a consolidation wrote, the server's error), which the board truncates to its column and shows whole on hover.
+// memory a consolidation wrote, the provider's error), which the board truncates to its column and shows whole on hover.
 public static class JobSummary
 {
     public const int MaxLength = 120;
@@ -204,10 +204,10 @@ public static class JobSummary
 // The Jobs tab as the feed draws it: AICore registers a board that reads the monitor through this.
 public static class JobBoardRows
 {
-    public static DevBoard ToDevBoard(JobBoard board, DateTime now, bool connected)
+    public static DevBoard ToDevBoard(JobBoard board, DateTime now, bool ready)
     {
         ArgumentNullException.ThrowIfNull(board);
-        var status = $"{board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {board.InFlight.Count.ToString(CultureInfo.InvariantCulture)} in flight, {board.History.Count.ToString(CultureInfo.InvariantCulture)} finished, {(connected ? "connected" : "no connection")}";
+        var status = $"{board.Queued.Count.ToString(CultureInfo.InvariantCulture)} queued, {board.InFlight.Count.ToString(CultureInfo.InvariantCulture)} in flight, {board.History.Count.ToString(CultureInfo.InvariantCulture)} finished, {(ready ? "ready" : "not ready")}";
         return new DevBoard(
             [.. board.Queued.Select(e => Row(e, now))],
             [.. board.InFlight.Select(e => Row(e, now))],

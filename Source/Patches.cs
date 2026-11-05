@@ -77,7 +77,7 @@ public static class GlobalControls_GlobalControlsOnGUI_Patch
 
     private static List<CodeInstruction> Fallback(List<CodeInstruction> codes, string reason)
     {
-        LogTool.Warning($"The server badge could not be placed in the play screen's controls column ({reason}; another mod may change GlobalControls.GlobalControlsOnGUI); it is drawn beside the column instead");
+        LogTool.Warning($"The AI badge could not be placed in the play screen's controls column ({reason}; another mod may change GlobalControls.GlobalControlsOnGUI); it is drawn beside the column instead");
         return codes;
     }
 

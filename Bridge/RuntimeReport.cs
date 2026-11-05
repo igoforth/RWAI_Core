@@ -10,13 +10,15 @@ public sealed record RuntimeReport(
     bool Installed,
     string Provider,
     string ProviderWireName,
-    // the model each tier of jobs runs on (fast, balanced, strong), as the running server reports it
+    // the model each tier of jobs runs on (fast, balanced, strong), as the active provider reports it
     IReadOnlyDictionary<string, string> TierModels,
     string Tier,
-    string ServerVersion,
+    // the installed llamafile's release
+    string LlamafileVersion,
     string ModVersion,
     string GameVersion,
-    bool Connected,
+    // whether the active provider answers now
+    bool Ready,
     AccountReport? Account)
 {
     public IReadOnlyDictionary<string, object?> ToPayload() => new Dictionary<string, object?>(StringComparer.Ordinal)
@@ -29,10 +31,10 @@ public sealed record RuntimeReport(
         ["providerWireName"] = ProviderWireName,
         ["tierModels"] = TierModels,
         ["tier"] = Tier,
-        ["serverVersion"] = ServerVersion,
+        ["llamafileVersion"] = LlamafileVersion,
         ["modVersion"] = ModVersion,
         ["gameVersion"] = GameVersion,
-        ["connected"] = Connected,
+        ["ready"] = Ready,
         ["account"] = Account is null ? null : new Dictionary<string, object?>(StringComparer.Ordinal)
         {
             ["signedIn"] = Account.SignedIn,
