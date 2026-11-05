@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace AICore.Diagnostics;
 
-// One area of the code (Rpc, Ledger, ...) with its own capture level. A write below MinLevel costs the level check
+// One area of the code (Provider, Ledger, ...) with its own capture level. A write below MinLevel costs the level check
 // and nothing else: the interpolated message is never built. A category made before the feed is enabled has no
 // ring and sits at Off, so a Release build, which never enables the feed, pays one level check per write and
 // allocates nothing; Trace and Debug writes compile away there altogether without the DEVLOG symbol.

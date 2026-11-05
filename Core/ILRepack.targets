@@ -4,7 +4,6 @@
     <Target Name="ILRepacker" AfterTargets="Build">
         <ItemGroup>
             <ILRepackInput Include="$(OutputPath)$(AssemblyName).dll" />
-            <ILRepackInput Include="$(OutputPath)NuGet.Versioning.dll" />
             <ILRepackInput Include="$(OutputPath)Microsoft.Data.Sqlite.dll" />
             <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.core.dll" />
             <ILRepackInput Include="$(OutputPath)SQLitePCLRaw.provider.dynamic_cdecl.dll" />

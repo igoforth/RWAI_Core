@@ -1,4 +1,5 @@
 using AICore.Diagnostics;
+using AICore.Providers;
 
 namespace AICore;
 
@@ -15,7 +16,6 @@ public enum ServerStatus
 public enum RuntimeState
 {
     Disabled,
-    CheckingUpdate,
     Installing,
     Starting,
     Online,
@@ -54,35 +54,18 @@ public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Statu
     }
 }
 
-// The runtime files on disk: whether they are complete for a tier, whether GitHub has a newer server,
-// and how to (re)download them.
+// The runtime files on disk: whether they are complete for a tier, and how to (re)download them.
 public interface IRuntimeInstall
 {
     bool IsComplete(ModelSize size);
-    Task<bool> UpdateAvailableAsync(CancellationToken token);
     Task InstallAsync(ModelSize size, Action<InstallProgress> onProgress, CancellationToken token);
     void Delete();
 }
 
-public enum ServerExit
-{
-    // The stop token was honoured and the process is gone.
-    Stopped,
-    // The process could not start, crashed, exited on its own or lost its connection; nothing is running.
-    Failed,
-}
-
-// One server process from launch to exit. RunAsync returns only once the process is gone and the job
-// client's transport removed; onReady reports llamafile readiness as the server's hello and heartbeat see it.
-public interface IServerProcess
-{
-    Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken);
-}
-
 // The one owner of the runtime lifecycle. Three commands (Enable, Disable, Reinstall) drive a run through
-// CheckingUpdate -> Installing -> Starting -> Online; a run ends Disabled when it was asked to stop and
-// Faulted when a worker failed. Runs are chained, so a launch never overlaps the previous server's stop.
-public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess server, Func<ServerStatus, string> statusText, Func<string>? signInText = null)
+// Installing -> Starting -> Online; a run ends Disabled when it was asked to stop and Faulted when a worker
+// failed. Runs are chained, so a launch never overlaps the previous host's stop.
+public sealed class RuntimeSupervisor(IRuntimeInstall install, IModelHost host, Func<ServerStatus, string> statusText, Func<string>? signInText = null)
 {
     private readonly Lock _gate = new();
     private Run? _run;
@@ -152,9 +135,8 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
     }
 
-    // Starts a run unless one is already running or queued. With checkForUpdates a complete install is
-    // compared against the latest release first; an incomplete one is installed either way.
-    public void Enable(ModelSize size, bool checkForUpdates)
+    // Starts a run unless one is already running or queued; an incomplete install is installed first.
+    public void Enable(ModelSize size)
     {
         lock (_gate)
         {
@@ -163,7 +145,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
                 if (run.Size == size) return;
                 DisableLocked(); // a different tier: the new run starts once this one is down
             }
-            Queue(new Run(size, checkForUpdates, reinstall: false));
+            Queue(new Run(size, reinstall: false));
         }
     }
 
@@ -179,7 +161,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         lock (_gate)
         {
             DisableLocked();
-            Queue(new Run(size, checkForUpdates: false, reinstall: true));
+            Queue(new Run(size, reinstall: true));
         }
     }
 
@@ -195,7 +177,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
         if (task.IsCompleted) return true;
         if (task.Wait(timeout, CancellationToken.None)) return true;
-        LogTool.Warning($"AI Server was still shutting down after {timeout.TotalSeconds:0}s; it exits on its own once the game is gone.");
+        LogTool.Warning($"The model host was still shutting down after {timeout.TotalSeconds:0}s.");
         return false;
     }
 
@@ -233,14 +215,7 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
 
             if (run.Reinstall) install.Delete();
 
-            var complete = install.IsComplete(run.Size);
-            if (complete && run.CheckForUpdates)
-            {
-                Publish(RuntimeState.CheckingUpdate);
-                complete = !await install.UpdateAvailableAsync(token).ConfigureAwait(false);
-            }
-
-            if (!complete)
+            if (!install.IsComplete(run.Size))
             {
                 Publish(RuntimeState.Installing, 0);
                 await install.InstallAsync(run.Size, progress =>
@@ -248,16 +223,16 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
                     // a download that reports after the stop request must not pull the state back from Stopping
                     if (!token.IsCancellationRequested) Publish(RuntimeState.Installing, progress.Percent, progress.TotalBytes);
                 }, token).ConfigureAwait(false);
-                // A download that finished but left something missing must not launch a server.
+                // A download that finished but left something missing must not launch a host.
                 if (!install.IsComplete(run.Size))
                     throw new InvalidOperationException("the runtime install is still incomplete after downloading");
             }
 
             Publish(RuntimeState.Starting);
-            var exit = await server.RunAsync(run.Size, ready => ServerReady(run, ready), token).ConfigureAwait(false);
+            var exit = await host.RunAsync(run.Size, ready => HostReady(run, ready), token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
-            if (exit == ServerExit.Failed) LogTool.Warning("AI Server stopped on its own; press Start to launch it again.");
-            Finish(run, exit == ServerExit.Stopped ? RuntimeState.Disabled : RuntimeState.Faulted);
+            if (exit == HostExit.Failed) LogTool.Warning("The model stopped on its own; press Start to launch it again.");
+            Finish(run, exit == HostExit.Stopped ? RuntimeState.Disabled : RuntimeState.Faulted);
         }
         catch (OperationCanceledException)
         {
@@ -270,9 +245,9 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
     }
 
-    // Readiness is only meaningful while this run's server is up: a stop disconnects the transport,
-    // which reports not-ready, and that must not pull the state back from Stopping.
-    private void ServerReady(Run run, bool ready)
+    // Readiness is only meaningful while this run's host is up: a stop reports not-ready, and that must not pull
+    // the state back from Stopping.
+    private void HostReady(Run run, bool ready)
     {
         lock (_gate)
         {
@@ -306,10 +281,9 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IServerProcess se
         }
     }
 
-    private sealed class Run(ModelSize size, bool checkForUpdates, bool reinstall) : IDisposable
+    private sealed class Run(ModelSize size, bool reinstall) : IDisposable
     {
         public ModelSize Size { get; } = size;
-        public bool CheckForUpdates { get; } = checkForUpdates;
         public bool Reinstall { get; } = reinstall;
         public CancellationTokenSource Stop { get; } = new();
         public Task Task { get; set; } = Task.CompletedTask;

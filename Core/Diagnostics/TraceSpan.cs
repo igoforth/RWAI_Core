@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace AICore.Diagnostics;
 
-// A timed call in the feed: `using var span = DevLog.Rpc.Method($"{id} {job}");` writes SpanStart with the
+// A timed call in the feed: `using var span = DevLog.Provider.Method($"{id} {job}");` writes SpanStart with the
 // arguments at once and SpanEnd with the result and the duration when the method returns (span.Return(x), or
 // Dispose alone when there is no result to show) or SpanFail when it throws (`catch (Exception ex) when
 // (span.Fail(ex))`, a filter that records and returns false, so the throw continues untouched). Spans nest across

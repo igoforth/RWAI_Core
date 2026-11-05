@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <!-- The game-free part of the mod: the ledger, the job contract and transport, the runtime install and process
-         supervision, and the pure perception rules. It references no game assembly, so it builds and tests anywhere;
+    <!-- The game-free part of the mod: the ledger, the job contract, the model providers and the runner, the runtime
+         install and process supervision, and the pure perception rules. It references no game assembly, so it builds and tests anywhere;
          everything that touches Verse, RimWorld, Unity or Harmony lives in AICore.csproj. -->
     <PropertyGroup>
         <RimWorldVersion>1.7</RimWorldVersion>
@@ -56,7 +56,6 @@
     <ItemGroup Label="Runtime">
         <!-- Ships="true" marks a package whose code reaches the mod folder (merged into RWAI.Core.dll or copied into
              Native/); CheckThirdPartyNotices in Directory.Build.targets requires each one in THIRD-PARTY-NOTICES.txt. -->
-        <PackageReference Include="NuGet.Versioning" Version="6.14.0" Ships="true" />
         <!-- The ledger: Microsoft.Data.Sqlite over SQLitePCLRaw with the dynamic_cdecl provider, so the native SQLite is loaded
              from an explicit path (SqliteNative). The three managed assemblies are ILRepack inputs; the natives are copied by
              CopySqliteNatives into 1.7/Native/<rid>/ and never under Assemblies/, which the game loads as managed code. -->
@@ -106,7 +105,6 @@
         <Compile Include="Diagnostics\TraceRing.cs" />
         <Compile Include="Diagnostics\TraceSpan.cs" />
         <Compile Include="DownloadProgress.cs" />
-        <Compile Include="GitHubReleases.cs" />
         <Compile Include="HttpDownloader.cs" />
         <Compile Include="InstalledManifest.cs" />
         <Compile Include="JobClient.cs" />
@@ -137,6 +135,21 @@
         <Compile Include="Perception\LullDetector.cs" />
         <Compile Include="Perception\Perceivers.cs" />
         <Compile Include="ProcessInterruptHelper.cs" />
+        <Compile Include="Providers\CustomServerProvider.cs" />
+        <Compile Include="Providers\DlopenHelper.cs" />
+        <Compile Include="Providers\Efforts.cs" />
+        <Compile Include="Providers\FixedShapes.cs" />
+        <Compile Include="Providers\IProvider.cs" />
+        <Compile Include="Providers\JobGate.cs" />
+        <Compile Include="Providers\JobRunner.cs" />
+        <Compile Include="Providers\LlamafileProcess.cs" />
+        <Compile Include="Providers\LlamafileProvider.cs" />
+        <Compile Include="Providers\ModelHost.cs" />
+        <Compile Include="Providers\OpenAiChat.cs" />
+        <Compile Include="Providers\ReplyShape.cs" />
+        <Compile Include="Providers\StructuredRequest.cs" />
+        <Compile Include="Providers\Tiers.cs" />
+        <Compile Include="Providers\Validation.cs" />
         <Compile Include="Profiles\CleanPawn.cs" />
         <Compile Include="Profiles\ColonySeed.cs" />
         <Compile Include="Profiles\DraftPhrases.cs" />
@@ -171,6 +184,13 @@
 
     <ItemGroup>
         <Content Include="..\Directory.Build.props"><Link>%(Filename)%(Extension)</Link></Content>
+    </ItemGroup>
+
+    <!-- The prebuilt cosmopolitan dlopen helper and its source (llamafile's cosmo/, Apache-2.0), which DlopenHelper places
+         where llamafile looks for them on Linux x86_64. -->
+    <ItemGroup>
+        <EmbeddedResource Include="Resources\dlopen-helper" LogicalName="AICore.Resources.dlopen-helper" />
+        <EmbeddedResource Include="Resources\dlopen-helper.c" LogicalName="AICore.Resources.dlopen-helper.c" />
     </ItemGroup>
 
     <!-- The SQLite natives for the four platforms the game ships on, beside Assemblies/ rather than inside it. -->

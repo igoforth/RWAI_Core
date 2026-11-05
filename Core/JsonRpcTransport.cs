@@ -64,7 +64,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     {
         if (IsConnected) return;
 
-        using var span = DevLog.Rpc.Operation($"{Endpoint}");
+        using var span = DevLog.Provider.Operation($"{Endpoint}");
         JsonRpcConnection? connection = await ConnectWithRetryAsync(token).ConfigureAwait(false);
         try
         {
@@ -152,7 +152,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
         ArgumentNullException.ThrowIfNull(request);
         var connection = _connection ?? throw new InvalidOperationException("transport is not connected");
         var clock = Stopwatch.StartNew();
-        using var span = DevLog.Rpc.Operation($"job {request.JobId} {request.Job.GetType().Name}");
+        using var span = DevLog.Provider.Operation($"job {request.JobId} {request.Job.GetType().Name}");
 
         try
         {
@@ -346,7 +346,7 @@ public sealed class JsonRpcTransport(RpcEndpoint endpoint, string clientVersion,
     {
         var connection = _connection;
         if (connection is null || !connection.IsOpen) return false;
-        using var span = DevLog.Rpc.Operation($"{timeout}");
+        using var span = DevLog.Provider.Operation($"{timeout}");
         try
         {
             using var cts = new CancellationTokenSource(timeout);

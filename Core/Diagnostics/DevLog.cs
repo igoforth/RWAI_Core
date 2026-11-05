@@ -18,11 +18,10 @@ public static class DevLog
 
     public static TraceCategory Runtime { get; } = Category("Runtime");
     public static TraceCategory Process { get; } = Category("Process");
-    public static TraceCategory Rpc { get; } = Category("Rpc");
+    public static TraceCategory Provider { get; } = Category("Provider");
     public static TraceCategory Ledger { get; } = Category("Ledger");
     public static TraceCategory Perception { get; } = Category("Perception");
     public static TraceCategory UI { get; } = Category("UI");
-    public static TraceCategory Server { get; } = Category("Server");
     public static TraceCategory Harmony { get; } = Category("Harmony");
     public static TraceCategory Actions { get; } = Category("DevActions");
 

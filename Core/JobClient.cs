@@ -290,7 +290,7 @@ public sealed class JobClient : IAsyncDisposable
         Land(jobId);
         Monitor.Finished(jobId, JobOutcome.Ok, JobSummary.Result(response.Result));
 
-        using var span = DevLog.Rpc.Method($"callback {jobId}");
+        using var span = DevLog.Provider.Method($"callback {jobId}");
         try
         {
             await job.Callback(response).ConfigureAwait(false);

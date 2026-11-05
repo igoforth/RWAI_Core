@@ -58,6 +58,17 @@ public sealed class InstalledManifest
     public void Record(string filePath, long bytes, string source, DateTime installedAt) =>
         _files[Path.GetFileName(filePath)] = new InstalledFile(bytes, source, installedAt);
 
+    // Where the file at the path came from (a release tag, a model file name), or null without a record of it.
+    public string? SourceOf(string filePath) => _files.TryGetValue(Path.GetFileName(filePath), out var recorded) ? recorded.Source : null;
+
+    // Drops the records of the named files; true when any was there.
+    public bool Forget(params string[] fileNames)
+    {
+        var any = false;
+        foreach (var name in fileNames) any |= _files.Remove(name);
+        return any;
+    }
+
     // Whether the file at the path is the one that was downloaded: present at exactly the recorded size, or,
     // with no record of it, present and not empty.
     public bool Verifies(string filePath)

@@ -133,7 +133,7 @@ public sealed class JsonRpcConnection : IAsyncDisposable
         var id = Interlocked.Increment(ref _nextId);
         var pending = new Pending();
         _pending[id] = pending;
-        using var span = DevLog.Rpc.Method($"{method} #{id}");
+        using var span = DevLog.Provider.Method($"{method} #{id}");
 
         try
         {

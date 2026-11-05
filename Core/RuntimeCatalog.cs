@@ -1,10 +1,11 @@
-using System.Text.RegularExpressions;
-
 namespace AICore;
 
-// A file published as a GitHub release asset. NamePattern is matched against asset names from the
-// start, like Python's re.match, and the first matching asset of the latest release wins.
-public sealed record ReleaseAsset(string Repo, Regex NamePattern, string FileName, long ExpectedBytes);
+// A file published as a GitHub release asset, pinned to one release: Url is where the installer fetches it,
+// FileName where it lands under bin/.
+public sealed record ReleaseAsset(string Repo, string Tag, string AssetName, string FileName, long ExpectedBytes)
+{
+    public Uri Url => new($"https://github.com/{Repo}/releases/download/{Tag}/{AssetName}");
+}
 
 public enum ModelHub
 {
@@ -26,28 +27,17 @@ public sealed record ModelSpec(string Repo, string FileName, ModelSize Size, lon
 public static class RuntimeCatalog
 {
     public const string UserAgent = "igoforth/RWAILib";
-    private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
-    public const string ServerRepo = "igoforth/RWAILib";
     public const string LlamafileRepo = "mozilla-ai/llamafile"; // Mozilla-Ocho/llamafile redirects here since 2026
 
-    public static readonly Uri PythonUrl = new("https://cosmo.zip/pub/cosmos/v/3.9.2/bin/python");
-    public const long PythonExpectedBytes = 30_000_000;
-
-    public static string PythonFileName => OperatingSystem.IsWindows() ? "python.exe" : "python";
+    // The llamafile release the mod runs; it moves with the mod, so every player runs the one the mod was tested on.
+    public const string LlamafileRelease = "0.10.6";
 
     public static readonly ReleaseAsset Llamafile = new(
         LlamafileRepo,
-        new Regex(@"^llamafile-\d+\.\d+\.\d+$", RegexOptions.CultureInvariant, RegexTimeout),
+        LlamafileRelease,
+        "llamafile-" + LlamafileRelease,
         OperatingSystem.IsWindows() ? "llamafile.exe" : "llamafile",
         370_000_000);
-
-    public static readonly ReleaseAsset Server = new(
-        ServerRepo,
-        new Regex(@"^AIServer\.pyz", RegexOptions.CultureInvariant, RegexTimeout),
-        "AIServer.pyz",
-        103_300_000);
-
-    public const string VersionFileName = ".version";
 
     // Tiers by the GPU memory they need at an 8k context: file size plus KV cache plus about half a
     // gigabyte. Qwen3.5 covers 100+ languages; the large tier is a mixture-of-experts Gemma 4 with
@@ -93,21 +83,20 @@ public static class RuntimeCatalog
         return useChineseDomains ? model with { Hub = ModelHub.ModelScope } : model;
     }
 
-    // Claude Code's native release for one platform, which the server installs for a player who has no copy it can
-    // run (2.1.292 on linux-x64; the builds for the other platforms are within a few MB).
+    // Claude Code's native release for one platform, installed for a player who has no copy the mod can run
+    // (2.1.292 on linux-x64; the builds for the other platforms are within a few MB).
     public const long ClaudeCodeExpectedBytes = 251_456_696L;
 
-    // What an install downloads as the catalog estimates it: the runtime files every provider needs (python,
-    // llamafile, the server), plus the tier's model for this computer (none for a hosted provider). The welcome
-    // quotes these as rounded estimates before the player consents to any download; the sizes that count
-    // afterwards are the servers' (installed.json), never these.
-    public static long RuntimeFilesBytes => PythonExpectedBytes + Llamafile.ExpectedBytes + Server.ExpectedBytes;
+    // What an install downloads as the catalog estimates it: llamafile for this computer plus the tier's model;
+    // nothing for a hosted provider. The welcome quotes these as rounded estimates before the player consents to any
+    // download; the sizes that count afterwards are the servers' (installed.json), never these.
+    public static long RuntimeFilesBytes => Llamafile.ExpectedBytes;
 
     public static long DownloadBytes(ModelSize? size) =>
-        RuntimeFilesBytes + (size is { } tier ? SelectModel(tier, useChineseDomains: false).ExpectedBytes : 0L);
+        size is { } tier ? RuntimeFilesBytes + SelectModel(tier, useChineseDomains: false).ExpectedBytes : 0L;
 
-    // The file the server loads for a tier. CUSTOM returns null: the server then takes the largest .gguf
-    // under models/, which is whatever the player dropped in.
+    // The file llamafile loads for a tier. CUSTOM returns null: the largest .gguf under models/ is taken then, which
+    // is whatever the player dropped in.
     public static string? ModelFileFor(ModelSize size) =>
         size == ModelSize.CUSTOM ? null : SelectModel(size, useChineseDomains: false).FileName;
 }

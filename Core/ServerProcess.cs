@@ -2,13 +2,14 @@ using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text;
 using AICore.Diagnostics;
+using AICore.Providers;
 
 namespace AICore;
 
 // Launches one AIServer python process, wires its JSON-RPC transport into the job client, and takes
 // the process down again: politely over RPC, then SIGINT, then the whole process tree. The endpoint (a fresh pipe), the
-// provider and the server version the hello carries are asked for at each launch (funcs over the settings).
-public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> serverVersion, Func<ModelProvider>? chooseProvider = null) : IServerProcess
+// provider and the version the hello carries are asked for at each launch (funcs over the settings).
+public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<ServerEndpoint> chooseEndpoint, Func<string> clientVersion, Func<ModelProvider>? chooseProvider = null) : IModelHost
 {
     private static readonly TimeSpan ShutdownGrace = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan OrphanTimeout = TimeSpan.FromSeconds(5);
@@ -24,7 +25,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
     // provider the server runs.
     public Action<IReadOnlyDictionary<string, ProviderAccountWire>>? AccountsReported { get; set; }
 
-    public async Task<ServerExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
+    public async Task<HostExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
         ArgumentNullException.ThrowIfNull(onReady);
         var endpoint = chooseEndpoint();
@@ -75,7 +76,7 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
             LogTool.Message("AI Server started.");
             _ = launch.Return(process.Id);
 
-            transport = new JsonRpcTransport(endpoint.Connect, serverVersion())
+            transport = new JsonRpcTransport(endpoint.Connect, clientVersion())
             {
                 ReadyChanged = ready =>
                 {
@@ -110,22 +111,22 @@ public sealed class ServerProcess(RuntimeLayout layout, JobClient client, Func<S
             if (stopToken.IsCancellationRequested)
             {
                 LogTool.Message("AI Server shutdown.");
-                return ServerExit.Stopped;
+                return HostExit.Stopped;
             }
-            if (failed) return ServerExit.Failed;
+            if (failed) return HostExit.Failed;
             if (process.HasExited && process.ExitCode != 0)
             {
                 LogTool.Warning($"AI Server exited with non-zero code: {process.ExitCode}");
-                return ServerExit.Failed;
+                return HostExit.Failed;
             }
             LogTool.Warning("AI Server exited without being asked.");
-            return ServerExit.Failed;
+            return HostExit.Failed;
         }
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or PlatformNotSupportedException)
         {
             _ = launch.Fail(ex);
             LogTool.Error($"Could not start the AI Server: {ex}");
-            return ServerExit.Failed;
+            return HostExit.Failed;
         }
         finally
         {
