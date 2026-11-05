@@ -58,7 +58,7 @@ public sealed class ChatGptAccount(Func<IChatGptAccount?> provider, Func<bool>? 
     public bool Limited => !string.Equals(Limit, "ok", StringComparison.Ordinal);
 
     // The record on disk, as the provider reads it without the network.
-    public void Observe(ProviderAccountWire stored)
+    public void Observe(ProviderAccount stored)
     {
         ArgumentNullException.ThrowIfNull(stored);
         if (!string.Equals(stored.Name, WireName, StringComparison.Ordinal)) return;
@@ -71,14 +71,14 @@ public sealed class ChatGptAccount(Func<IChatGptAccount?> provider, Func<bool>? 
     }
 
     // The records every hosted provider reports by wire name; ChatGPT's is what the account knows.
-    public void Observe(IReadOnlyDictionary<string, ProviderAccountWire> accounts)
+    public void Observe(IReadOnlyDictionary<string, ProviderAccount> accounts)
     {
         ArgumentNullException.ThrowIfNull(accounts);
         if (accounts.TryGetValue(WireName, out var stored)) Observe(stored);
     }
 
     // The live status, as the ChatGPT provider reports it; another provider's status says nothing here.
-    public void Observe(ProviderStatusWire status)
+    public void Observe(ProviderStatusView status)
     {
         ArgumentNullException.ThrowIfNull(status);
         if (!string.Equals(status.Name, WireName, StringComparison.Ordinal)) return;
@@ -115,7 +115,7 @@ public sealed class ChatGptAccount(Func<IChatGptAccount?> provider, Func<bool>? 
     }
 
     // The ChatGPT provider's live status (usage, limit, model) while it is the provider running, else null.
-    public ProviderStatusWire? Live => running?.Invoke() == true ? provider()?.Status.ToWire() : null;
+    public ProviderStatusView? Live => running?.Invoke() == true ? provider()?.Status.ToView() : null;
 
     // Ask for a sign-in whatever the runtime's state; Pump starts it once ChatGPT is the provider running.
     public void RequestSignIn() => Ask(Request.SignIn);
@@ -253,7 +253,7 @@ public sealed class ChatGptAccount(Func<IChatGptAccount?> provider, Func<bool>? 
             }
             if (reopen is not null) open(reopen);
             if (polled.State == ChatGptLoginState.Pending) continue;
-            if (polled.State == ChatGptLoginState.Done && provider() is { } signedIn) Observe(signedIn.Status.ToWire());
+            if (polled.State == ChatGptLoginState.Done && provider() is { } signedIn) Observe(signedIn.Status.ToView());
             return;
         }
     }

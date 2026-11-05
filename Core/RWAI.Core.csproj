@@ -83,7 +83,6 @@
         <Compile Include="Conversations\ConversationJob.cs" />
         <Compile Include="Conversations\ConversationRules.cs" />
         <Compile Include="Conversations\ConversationScheduler.cs" />
-        <Compile Include="Conversations\ConverseWire.cs" />
         <Compile Include="Conversations\GroupRules.cs" />
         <Compile Include="Conversations\RemarkRules.cs" />
         <Compile Include="Conversations\SituationRules.cs" />
@@ -110,8 +109,6 @@
         <Compile Include="JobClient.cs" />
         <Compile Include="JobMonitor.cs" />
         <Compile Include="Jobs.cs" />
-        <Compile Include="JsonRpc.cs" />
-        <Compile Include="JsonRpcTransport.cs" />
         <Compile Include="LanguageMapping.cs" />
         <Compile Include="Ledger\EnvelopeProjection.cs" />
         <Compile Include="Ledger\EventEnvelope.cs" />
@@ -157,6 +154,7 @@
         <Compile Include="Providers\ModelHost.cs" />
         <Compile Include="Providers\OpenAiChat.cs" />
         <Compile Include="Providers\ProcessRunner.cs" />
+        <Compile Include="Providers\ProviderRecords.cs" />
         <Compile Include="Providers\ReplyShape.cs" />
         <Compile Include="Providers\StructuredRequest.cs" />
         <Compile Include="Providers\Tiers.cs" />
@@ -187,8 +185,6 @@
         <Compile Include="RuntimeInstaller.cs" />
         <Compile Include="RuntimeLayout.cs" />
         <Compile Include="RuntimeSupervisor.cs" />
-        <Compile Include="ServerEndpoint.cs" />
-        <Compile Include="ServerProcess.cs" />
         <Compile Include="StableHash.cs" />
         <Compile Include="UpdateTaskTime.cs" />
         <Compile Include="Prompts.cs" />

@@ -60,22 +60,14 @@ public class ModelHostsTests
     }
 
     [Fact]
-    public async Task A_provider_without_a_slot_runs_the_fallback_or_fails()
+    public async Task A_provider_without_a_slot_fails()
     {
         var client = new JobClient();
         var runner = new JobRunner(new Dictionary<Type, IJobBuilder>(), () => null);
-        var fallback = new FakeHost();
-        var hosts = new ModelHosts(() => ModelProvider.ChatGpt, new Dictionary<ModelProvider, ProviderSlot>(), runner, client, fallback);
-        using var stop = new CancellationTokenSource();
+        var hosts = new ModelHosts(() => ModelProvider.ChatGpt, new Dictionary<ModelProvider, ProviderSlot>(), runner, client);
 
-        var run = hosts.RunAsync(ModelSize.MINI, _ => { }, stop.Token);
-        await fallback.Started.Task.WaitAsync(Timeout);
+        Assert.Equal(HostExit.Failed, await hosts.RunAsync(ModelSize.MINI, _ => { }, CancellationToken.None));
         Assert.Null(client.Transport);
-        await stop.CancelAsync();
-        Assert.Equal(HostExit.Stopped, await run.WaitAsync(Timeout));
-
-        var bare = new ModelHosts(() => ModelProvider.ChatGpt, new Dictionary<ModelProvider, ProviderSlot>(), runner, client);
-        Assert.Equal(HostExit.Failed, await bare.RunAsync(ModelSize.MINI, _ => { }, CancellationToken.None));
         await client.DisposeAsync();
     }
 }

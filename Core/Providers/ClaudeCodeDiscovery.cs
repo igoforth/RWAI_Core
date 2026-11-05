@@ -58,7 +58,7 @@ public sealed record ClaudeProbe(ClaudeInstallation Installation, ClaudeAuthStat
         : $"Claude Code {Installation.Version} at {Installation.Path}";
 
     // What the settings UI knows of this machine, in the account record's shape.
-    public ProviderAccountWire Account(string name) => new(
+    public ProviderAccount Account(string name) => new(
         name,
         Ready,
         Auth.Label,

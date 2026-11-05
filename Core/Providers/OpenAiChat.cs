@@ -38,17 +38,17 @@ public static class OpenAiChat
     }
 
     // The models a listing names: data[].id with data[].name as the display name when present.
-    public static IReadOnlyList<ProviderModelWire> ListedModels(JsonNode? data)
+    public static IReadOnlyList<ProviderModel> ListedModels(JsonNode? data)
     {
         var listed = (data as JsonObject)?["data"] ?? data;
         if (listed is not JsonArray entries) return [];
-        var models = new List<ProviderModelWire>();
+        var models = new List<ProviderModel>();
         foreach (var entry in entries)
         {
             if (entry is not JsonObject model || model["id"] is not JsonValue id) continue;
             var slug = id.ToString();
             if (slug.Length == 0) continue;
-            models.Add(new ProviderModelWire(slug, model["name"]?.ToString() is { Length: > 0 } name ? name : slug));
+            models.Add(new ProviderModel(slug, model["name"]?.ToString() is { Length: > 0 } name ? name : slug));
         }
         return models;
     }

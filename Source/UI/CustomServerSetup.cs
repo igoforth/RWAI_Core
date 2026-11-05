@@ -44,14 +44,14 @@ public sealed class CustomServerSetup(Func<ICustomServerSetup?> provider, Func<b
         set => keyToSend = value;
     }
 
-    public IReadOnlyList<ProviderModelWire> Models { get; private set; } = [];
+    public IReadOnlyList<ProviderModel> Models { get; private set; } = [];
 
-    public ProviderStatusWire? Checked { get; private set; }
+    public ProviderStatusView? Checked { get; private set; }
 
     public string Error { get; private set; } = "";
 
     // The provider's live status while it is the one running, else null.
-    public ProviderStatusWire? Live => active?.Invoke() == true ? provider()?.Status.ToWire() : null;
+    public ProviderStatusView? Live => active?.Invoke() == true ? provider()?.Status.ToView() : null;
 
     // The saved server's address and model as the record last read; empty while none is saved.
     public string KnownAddress
@@ -128,7 +128,7 @@ public sealed class CustomServerSetup(Func<ICustomServerSetup?> provider, Func<b
                     return;
                 }
                 Current = Phase.Checked;
-                Checked = status.ToWire();
+                Checked = status.ToView();
                 Models = target.Models;
                 var record = target.Record;
                 Address = record.Address;

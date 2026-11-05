@@ -1,4 +1,5 @@
 using System.Globalization;
+using AICore.Providers;
 using UnityEngine;
 using Verse;
 
@@ -232,7 +233,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
 
     // The model row of a plan provider: the server picks the model for each task, and the grey line under it names
     // the three it uses, once the server has reported them.
-    private static void TaskModelLines(Listing_Standard listing, ProviderStatusWire live)
+    private static void TaskModelLines(Listing_Standard listing, ProviderStatusView live)
     {
         var label = "RWAI_TaskModel".Translate();
         var value = FieldRow(listing, label, "RWAI_TaskModelInfo".Translate());
@@ -247,14 +248,14 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     }
 
     // The names of the fast, balanced and strong tiers' models, or null until the server has named all three.
-    internal static (string Fast, string Balanced, string Strong)? TaskModelNames(ProviderStatusWire status)
+    internal static (string Fast, string Balanced, string Strong)? TaskModelNames(ProviderStatusView status)
     {
         ArgumentNullException.ThrowIfNull(status);
         string? Of(string tier) => status.TierModels?.FirstOrDefault(entry => string.Equals(entry.Tier, tier, StringComparison.Ordinal))?.Name;
         return Of("fast") is { } fast && Of("balanced") is { } balanced && Of("strong") is { } strong ? (fast, balanced, strong) : null;
     }
 
-    private static void UsageLines(Listing_Standard listing, string plan, ProviderStatusWire live)
+    private static void UsageLines(Listing_Standard listing, string plan, ProviderStatusView live)
     {
         GUI.color = ColoredText.SubtleGrayColor;
         _ = listing.Label(plan + " · " + "RWAI_ProviderUsage".Translate(live.Requests, live.TokensIn + live.TokensOut));

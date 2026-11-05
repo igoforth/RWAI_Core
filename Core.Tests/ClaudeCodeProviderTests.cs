@@ -197,7 +197,7 @@ public class ClaudeCodeProviderTests : IDisposable
     public void The_account_record_is_the_probe()
     {
         var account = ReadyProbe().Account("claude_cli");
-        Assert.Equal(new ProviderAccountWire("claude_cli", true, "player@example.com", "", "", true, "2.1.301", "claude.ai", false, "Claude Code 2.1.301 at /home/p/.local/bin/claude"), account);
+        Assert.Equal(new ProviderAccount("claude_cli", true, "player@example.com", "", "", true, "2.1.301", "claude.ai", false, "Claude Code 2.1.301 at /home/p/.local/bin/claude"), account);
 
         var outside = new ClaudeProbe(new ClaudeInstallation(Sandboxed: true, Detail: "Claude Code is installed on this computer, but the Steam sandbox cannot run it"), new ClaudeAuthStatus(), DateTimeOffset.UtcNow).Account("claude_cli");
         Assert.False(outside.SignedIn);

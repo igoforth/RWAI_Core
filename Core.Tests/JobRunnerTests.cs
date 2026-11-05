@@ -1,3 +1,4 @@
+using AICore.Profiles;
 using AICore.Providers;
 
 namespace AICore.Tests;
@@ -22,38 +23,9 @@ public class JobRunnerTests
             new JobResult.Epitaph(((Job.Epitaph)job).Pawn, System.Text.Json.Nodes.JsonNode.Parse(reply)!["text"]!.GetValue<string>());
     }
 
-    private sealed class FakeTransport : IJobTransport
-    {
-        public bool IsConnected { get; set; }
-
-        public int MaxConcurrentJobs => 3;
-
-        public List<JobRequest> Sent { get; } = [];
-
-        public Task ConnectAsync(CancellationToken token)
-        {
-            IsConnected = true;
-            return Task.CompletedTask;
-        }
-
-        public Task DisconnectAsync()
-        {
-            IsConnected = false;
-            return Task.CompletedTask;
-        }
-
-        public Task<JobResponse> SendAsync(JobRequest request, CancellationToken token)
-        {
-            Sent.Add(request);
-            return Task.FromResult(new JobResponse(request.JobId, TimeSpan.Zero, request.Language, new JobResult.RelicLegend(1, "legend")));
-        }
-
-        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
-    }
-
     private static Job.RelicLegend Legend() => new(1, new RelicFacts("Holy flag", "a flag", null), new IdeoFacts("Ideo", null, [], [], "desc"));
 
-    private static Job.Epitaph EpitaphJob() => new(7, new EpitaphFacts("Tam", "female", 40, "card", "died", "grave"), Names: new Dictionary<string, string>(StringComparer.Ordinal) { ["pawn:7"] = "Tam" });
+    private static Job.Epitaph EpitaphJob() => new(7, new EpitaphFacts("Tam", "female", 40, "card", "died", "grave"));
 
     private static JobRequest Request(Job job, uint id = 1) => new(id, DateTime.UtcNow, SupportedLanguage.German, job);
 
@@ -63,7 +35,7 @@ public class JobRunnerTests
         var builder = new EpitaphBuilder();
         var provider = new FakeProvider();
         provider.Replies.Enqueue(Fits);
-        var runner = new JobRunner(new Dictionary<Type, IJobBuilder> { [typeof(Job.Epitaph)] = builder }, () => null) { Provider = provider };
+        var runner = new JobRunner(new Dictionary<Type, IJobBuilder> { [typeof(Job.Epitaph)] = builder }, () => null, () => new NameDirectory(new Dictionary<string, string>(StringComparer.Ordinal) { ["pawn:7"] = "Tam" })) { Provider = provider };
         await runner.ConnectAsync(CancellationToken.None);
 
         var response = await runner.SendAsync(Request(EpitaphJob()), CancellationToken.None);
@@ -100,44 +72,12 @@ public class JobRunnerTests
         var provider = new FakeProvider();
         provider.Replies.Enqueue("{}");
         provider.Replies.Enqueue("[]");
-        var runner = new JobRunner(new Dictionary<Type, IJobBuilder> { [typeof(Job.Epitaph)] = new EpitaphBuilder() }, () => null, error => "FRAME " + error) { Provider = provider };
+        var runner = new JobRunner(new Dictionary<Type, IJobBuilder> { [typeof(Job.Epitaph)] = new EpitaphBuilder() }, () => null, retryFrame: error => "FRAME " + error) { Provider = provider };
 
         _ = await Assert.ThrowsAsync<StructuredReplyException>(() => runner.SendAsync(Request(EpitaphJob()), CancellationToken.None));
 
         Assert.Equal(2, provider.Prompts.Count);
         Assert.EndsWith("FRAME $ is missing text", provider.Prompts[1], StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public async Task A_kind_without_a_builder_goes_to_a_connected_fallback_and_fails_without_one()
-    {
-        var fallback = new FakeTransport();
-        var runner = new JobRunner(new Dictionary<Type, IJobBuilder>(), () => null, fallback: () => fallback) { Provider = new FakeProvider() };
-        var legend = Legend();
-        Assert.False(runner.IsConnected);
-
-        await runner.ConnectAsync(CancellationToken.None);
-        Assert.True(fallback.IsConnected);
-        var response = await runner.SendAsync(Request(legend), CancellationToken.None);
-        Assert.IsType<JobResult.RelicLegend>(response.Result);
-        Assert.Single(fallback.Sent);
-
-        await runner.DisconnectAsync();
-        Assert.False(fallback.IsConnected);
-        Assert.False(runner.IsConnected);
-        _ = await Assert.ThrowsAsync<InvalidOperationException>(() => runner.SendAsync(Request(legend), CancellationToken.None));
-    }
-
-    [Fact]
-    public async Task Without_a_provider_every_job_goes_to_the_fallback()
-    {
-        var fallback = new FakeTransport { IsConnected = true };
-        var runner = new JobRunner(new Dictionary<Type, IJobBuilder> { [typeof(Job.Epitaph)] = new EpitaphBuilder() }, () => null, fallback: () => fallback);
-
-        Assert.False(runner.Handles(EpitaphJob()));
-        Assert.Equal(3, runner.MaxConcurrentJobs);
-        _ = await runner.SendAsync(Request(EpitaphJob()), CancellationToken.None);
-        Assert.Single(fallback.Sent);
     }
 
     [Fact]
@@ -150,12 +90,5 @@ public class JobRunnerTests
         Assert.Equal(2, runner.MaxConcurrentJobs);
         runner.Provider = null;
         Assert.Equal(1, runner.MaxConcurrentJobs);
-    }
-
-    [Fact]
-    public void The_names_map_comes_from_the_job_kinds_that_carry_one()
-    {
-        Assert.Equal("Tam", JobRunner.Names(EpitaphJob())!["pawn:7"]);
-        Assert.Null(JobRunner.Names(Legend()));
     }
 }

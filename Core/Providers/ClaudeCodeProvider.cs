@@ -13,7 +13,7 @@ public interface IClaudeCodeAccount
 {
     ProviderStatus Status { get; }
 
-    Task<ProviderAccountWire> AccountAsync(CancellationToken token);
+    Task<ProviderAccount> AccountAsync(CancellationToken token);
 
     // Update true fetches the newest stable release over the installed one; false installs only when nothing is there.
     Task<ProviderInstallStatusResult> InstallAsync(bool update, CancellationToken token);
@@ -418,7 +418,7 @@ public sealed class ClaudeCodeProvider : IProvider, IClaudeCodeAccount, IDisposa
 
     // --- the account: install, sign in, sign out, uninstall -------------------------------------------------------
 
-    public async Task<ProviderAccountWire> AccountAsync(CancellationToken token)
+    public async Task<ProviderAccount> AccountAsync(CancellationToken token)
     {
         var seen = Probe;
         if (seen is null || seen.Stale(Now()))
@@ -447,10 +447,10 @@ public sealed class ClaudeCodeProvider : IProvider, IClaudeCodeAccount, IDisposa
         _ = worker.Start(ClaudeCodeInstaller.DefaultChannel, update);
         // the status is said again, so whoever watches the run sees the install begin
         Set(s => s);
-        return Task.FromResult(worker.Status.ToWire());
+        return Task.FromResult(worker.Status.ToResult());
     }
 
-    public Task<ProviderInstallStatusResult> InstallStatusAsync(CancellationToken token) => Task.FromResult(Installer().Status.ToWire());
+    public Task<ProviderInstallStatusResult> InstallStatusAsync(CancellationToken token) => Task.FromResult(Installer().Status.ToResult());
 
     // Starts claude auth login hidden and returns the login id and the page for the browser; one sign-in runs at a
     // time. The child finishes on the browser's return to its own loopback listener.
@@ -515,7 +515,7 @@ public sealed class ClaudeCodeProvider : IProvider, IClaudeCodeAccount, IDisposa
         {
             if (login is not { } pending || !string.Equals(pending.Id, loginId, StringComparison.Ordinal))
                 throw new ProviderException("no such sign-in", ProviderErrorCodes.UnknownLogin);
-            return Task.FromResult(new ProviderLoginStatusResult(pending.State, pending.Error, status.ToWire(), 1, pending.Login.Page));
+            return Task.FromResult(new ProviderLoginStatusResult(pending.State, pending.Error, status.ToView(), 1, pending.Login.Page));
         }
     }
 

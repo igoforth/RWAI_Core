@@ -37,12 +37,12 @@ public class InstalledManifestTests : IDisposable
     public void Saving_again_replaces_the_record_in_place()
     {
         var installed = new InstalledManifest();
-        installed.Record(Path.Combine(_root, "AIServer.pyz"), 10, "v1", DateTime.UtcNow);
+        installed.Record(Path.Combine(_root, "model.gguf"), 10, "v1", DateTime.UtcNow);
         installed.Save(ManifestPath);
-        installed.Record(Path.Combine(_root, "AIServer.pyz"), 20, "v2", DateTime.UtcNow);
+        installed.Record(Path.Combine(_root, "model.gguf"), 20, "v2", DateTime.UtcNow);
         installed.Save(ManifestPath);
 
-        Assert.Equal((20L, "v2"), (InstalledManifest.Load(ManifestPath).Files["AIServer.pyz"].Bytes, InstalledManifest.Load(ManifestPath).Files["AIServer.pyz"].Source));
+        Assert.Equal((20L, "v2"), (InstalledManifest.Load(ManifestPath).Files["model.gguf"].Bytes, InstalledManifest.Load(ManifestPath).Files["model.gguf"].Source));
     }
 
     [Fact]

@@ -159,7 +159,7 @@ public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? li
     };
 
     // The provider's live status while Claude Code answers the jobs, or null while another provider does.
-    public ProviderStatusWire? Live => live() ? account.Status.ToWire() : null;
+    public ProviderStatusView? Live => live() ? account.Status.ToView() : null;
 
     // What went wrong with the last request to the provider, for the Details notice.
     public string Error { get; private set; } = "";
@@ -419,7 +419,7 @@ public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? li
             Activity = Phase.Uninstalling;
         }
         var done = await Attempt(a => a.UninstallAsync(Token())).ConfigureAwait(false);
-        if (done is not null) Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { [WireName] = done.Account });
+        if (done is not null) Observe(new Dictionary<string, ProviderAccount>(StringComparer.Ordinal) { [WireName] = done.Account });
         lock (gate)
         {
             if (mine != attempt) return;
@@ -435,7 +435,7 @@ public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? li
     private async Task ReadRecordAsync()
     {
         var record = await Attempt(a => a.AccountAsync(Token())).ConfigureAwait(false);
-        if (record is not null) Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { [WireName] = record });
+        if (record is not null) Observe(new Dictionary<string, ProviderAccount>(StringComparer.Ordinal) { [WireName] = record });
     }
 
     // Called under the lock.
@@ -465,7 +465,7 @@ public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? li
     }
 
     // The provider's probe of the machine, as its account record reports it whatever provider answers.
-    public void Observe(IReadOnlyDictionary<string, ProviderAccountWire> accounts)
+    public void Observe(IReadOnlyDictionary<string, ProviderAccount> accounts)
     {
         ArgumentNullException.ThrowIfNull(accounts);
         if (!accounts.TryGetValue(WireName, out var stored)) return;
@@ -486,7 +486,7 @@ public sealed class ClaudeCodeAccount(IClaudeCodeAccount account, Func<bool>? li
 
     // The live status, as the Claude Code provider reports it while it answers; another provider's says nothing
     // here. Ready means installed and signed in; a sign-in asked for means installed; neither means not found.
-    public void Observe(ProviderStatusWire status)
+    public void Observe(ProviderStatusView status)
     {
         ArgumentNullException.ThrowIfNull(status);
         if (!string.Equals(status.Name, WireName, StringComparison.Ordinal)) return;

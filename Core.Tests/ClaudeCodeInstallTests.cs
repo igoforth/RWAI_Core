@@ -235,7 +235,7 @@ public class ClaudeCodeInstallTests : IDisposable
         Assert.False(worker.Start(), "one install at a time");
         await worker.WaitAsync();
 
-        Assert.Equal(new ProviderInstallStatusResult("done", 100, body.Length, body.Length, "2.1.292", ""), worker.Status.ToWire());
+        Assert.Equal(new ProviderInstallStatusResult("done", 100, body.Length, body.Length, "2.1.292", ""), worker.Status.ToResult());
         Assert.Equal(1, told);
 
         bucket.ChecksumOverride = new string('b', 64);

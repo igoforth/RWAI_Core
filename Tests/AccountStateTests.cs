@@ -6,10 +6,10 @@ namespace AICore.Tests;
 // the running provider's status, with no server behind the transport func.
 public class AccountStateTests
 {
-    private static ProviderStatusWire Status(string name, string account, bool needsLogin, string limit = "ok") =>
+    private static ProviderStatusView Status(string name, string account, bool needsLogin, string limit = "ok") =>
         new(name, !needsLogin, account, "gpt-a", 1, 10, 5, limit, "", "", needsLogin);
 
-    private static Dictionary<string, ProviderAccountWire> Accounts(bool chatGptSignedIn, string address = "") => new(StringComparer.Ordinal)
+    private static Dictionary<string, ProviderAccount> Accounts(bool chatGptSignedIn, string address = "") => new(StringComparer.Ordinal)
     {
         ["chatgpt"] = new("chatgpt", chatGptSignedIn, chatGptSignedIn ? "player@example.com" : "", "", ""),
         ["custom"] = new("custom", address.Length > 0, address, address.Length > 0 ? "qwen-local" : "", ""),
@@ -52,7 +52,7 @@ public class AccountStateTests
     {
         var account = new ChatGptAccount(() => null);
 
-        account.Observe(new Dictionary<string, ProviderAccountWire>(StringComparer.Ordinal) { ["chatgpt"] = new("chatgpt", false, "player@example.com", "", "") });
+        account.Observe(new Dictionary<string, ProviderAccount>(StringComparer.Ordinal) { ["chatgpt"] = new("chatgpt", false, "player@example.com", "", "") });
 
         Assert.False(account.SignedIn);
         Assert.Equal("player@example.com", account.AccountName);
@@ -63,7 +63,7 @@ public class AccountStateTests
     {
         public ProviderStatus Status { get; set; } = new("chatgpt", false, "", "gpt-a", NeedsLogin: true);
 
-        public ProviderAccountWire Account { get; set; } = new("chatgpt", false, "", "", "");
+        public ProviderAccount Account { get; set; } = new("chatgpt", false, "", "", "");
 
         public Queue<ChatGptLoginStatus> Polls { get; } = new();
 
@@ -164,7 +164,7 @@ public class AccountStateTests
 
         public ProviderConfigResult Record { get; set; } = new("", "", false, null, null);
 
-        public IReadOnlyList<ProviderModelWire> Models { get; set; } = [];
+        public IReadOnlyList<ProviderModel> Models { get; set; } = [];
 
         public List<(string Address, string? Key, string Model)> Configured { get; } = [];
 
@@ -175,7 +175,7 @@ public class AccountStateTests
             Configured.Add((address, key, model));
             Record = new ProviderConfigResult(address, model.Length > 0 ? model : "first-listed", key is null ? Record.HasKey : key.Length > 0, "json_schema", false);
             Status = new ProviderStatus("custom", true, address, Record.Model);
-            Models = [new ProviderModelWire("first-listed", "First")];
+            Models = [new ProviderModel("first-listed", "First")];
             return Task.FromResult(Status);
         }
     }

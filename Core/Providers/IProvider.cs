@@ -45,8 +45,8 @@ public sealed record ProviderStatus(
     }
 
     // The same status in the shape the settings UI reads.
-    public ProviderStatusWire ToWire() => new(Name, Ready, Account, Model, Requests, TokensIn, TokensOut, ProviderLimits.WireName(Limit), LimitDetail, LastError, NeedsLogin,
-        TierModels is null ? null : [.. TierModels.Select(t => t.ToWire())]);
+    public ProviderStatusView ToView() => new(Name, Ready, Account, Model, Requests, TokensIn, TokensOut, ProviderLimits.WireName(Limit), LimitDetail, LastError, NeedsLogin,
+        TierModels is null ? null : [.. TierModels.Select(t => t.ToView())]);
 }
 
 // The codes a ProviderException carries, so the settings UI and the notices keep one vocabulary across providers.

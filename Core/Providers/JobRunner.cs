@@ -1,12 +1,14 @@
 using System.Diagnostics;
 using AICore.Diagnostics;
 using AICore.Ledger;
+using AICore.Profiles;
 
 namespace AICore.Providers;
 
-// What a builder has besides the job: the open ledger's reader (null outside a game), the names map the job carries
-// (placeholder keys to rendered names), the language the prompt is written in, and whether the provider samples under
-// the grammar (Constrained), so a builder can read a reply as the local sampler shapes it.
+// What a builder has besides the job: the open ledger's reader (null outside a game), the current names by placeholder
+// key for the stored text it reads (a key the map lacks reads as the name the placeholder stored), the language the
+// prompt is written in, and whether the provider samples under the grammar (Constrained), so a builder can read a reply
+// as the local sampler shapes it.
 public sealed record BuildContext(LedgerQuery? Ledger, IReadOnlyDictionary<string, string>? Names, SupportedLanguage Language, bool Constrained = false);
 
 // One job kind's request and reply: Build turns the job's facts into a StructuredRequest, Parse reads the reply text
@@ -23,16 +25,15 @@ public interface IJobBuilder
     string? Fault(string reply, Job job, BuildContext context) => null;
 }
 
-// The in-process transport: builds each job's request with the builder for its kind, completes it on the active
-// provider under the gate, validates and parses the reply. A provider's refusal surfaces as the ProviderException itself,
-// which the job client reports as the job's failure. A kind without a builder goes to the fallback transport when one
-// is connected.
-public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, Func<LedgerQuery?> ledger, Func<string, string>? retryFrame = null, Func<IJobTransport?>? fallback = null) : IJobTransport
+// The job transport: builds each job's request with the builder for its kind, completes it on the active provider
+// under the gate, validates and parses the reply. A provider's refusal surfaces as the ProviderException itself, which
+// the job client reports as the job's failure. names gives the current names the builders render stored text with
+// (the game's directory; null renders every placeholder with the name it stored).
+public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, Func<LedgerQuery?> ledger, Func<NameDirectory?>? names = null, Func<string, string>? retryFrame = null) : IJobTransport
 {
     private readonly Func<string, string> retry = retryFrame ?? Validation.DefaultRetryFrame;
     private IProvider? provider;
     private JobGate gate = new(1);
-    private bool connected;
 
     // Who answers; set by the host for the run's length. Setting it resets the gate to the provider's concurrency.
     public IProvider? Provider
@@ -49,11 +50,10 @@ public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, F
 
     public IReadOnlyDictionary<Type, IJobBuilder> Builders => builders;
 
-    private IJobTransport? Fallback => fallback?.Invoke();
+    // Connected for the run's length, as the host sets it through the job client.
+    public bool IsConnected { get; private set; }
 
-    public bool IsConnected => connected || Fallback?.IsConnected == true;
-
-    public int MaxConcurrentJobs => provider?.MaxConcurrentJobs ?? Fallback?.MaxConcurrentJobs ?? 1;
+    public int MaxConcurrentJobs => provider?.MaxConcurrentJobs ?? 1;
 
     public bool Handles(Job job)
     {
@@ -61,26 +61,22 @@ public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, F
         return provider is not null && builders.ContainsKey(job.GetType());
     }
 
-    public async Task ConnectAsync(CancellationToken token)
+    public Task ConnectAsync(CancellationToken token)
     {
-        connected = true;
-        if (Fallback is { IsConnected: false } other) await other.ConnectAsync(token).ConfigureAwait(false);
+        IsConnected = true;
+        return Task.CompletedTask;
     }
 
-    public async Task DisconnectAsync()
+    public Task DisconnectAsync()
     {
-        connected = false;
-        if (Fallback is { } other) await other.DisconnectAsync().ConfigureAwait(false);
+        IsConnected = false;
+        return Task.CompletedTask;
     }
 
     public async Task<JobResponse> SendAsync(JobRequest request, CancellationToken token)
     {
         ArgumentNullException.ThrowIfNull(request);
-        if (!Handles(request.Job))
-        {
-            if (Fallback is { IsConnected: true } other) return await other.SendAsync(request, token).ConfigureAwait(false);
-            throw new InvalidOperationException($"nothing answers a {JobSummary.Kind(request.Job)} job");
-        }
+        if (!Handles(request.Job)) throw new InvalidOperationException($"nothing answers a {JobSummary.Kind(request.Job)} job");
         var active = provider!;
         var builder = builders[request.Job.GetType()];
         var clock = Stopwatch.StartNew();
@@ -102,24 +98,13 @@ public sealed class JobRunner(IReadOnlyDictionary<Type, IJobBuilder> builders, F
         }
     }
 
-    // The names map a job carries for the server-side rendering of stored text, where the kind has one.
-    internal static IReadOnlyDictionary<string, string>? Names(Job job) => job switch
+    // The names a job's builder renders with: the map the job carries where its kind has one (a translation's, which
+    // the reply is checked against), else the game's current names.
+    private IReadOnlyDictionary<string, string>? Names(Job job) => job switch
     {
-        Job.Epitaph epitaph => epitaph.Names,
-        Job.Consolidation consolidation => consolidation.Names,
-        Job.Saga saga => saga.Names,
         Job.Translation translation => translation.Names,
-        Job.Conversation conversation => FirstNames(conversation.Names),
-        _ => null,
+        _ => names?.Invoke()?.Current,
     };
-
-    // The first name a key has wins, as NameSet keeps the job's own pawn first.
-    private static Dictionary<string, string> FirstNames(IEnumerable<Profiles.NamedText> names)
-    {
-        var map = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var name in names) _ = map.TryAdd(name.Key, name.Name);
-        return map;
-    }
 
     public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 }

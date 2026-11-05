@@ -16,7 +16,7 @@ public enum Tier
 // The model a tier runs on: Model is what the provider is sent, Name what the player reads.
 public sealed record TierModel(Tier Tier, string Model, string Name)
 {
-    public TierModelWire ToWire() => new(Tiers.WireName(Tier), Model, Name);
+    public TierModelView ToView() => new(Tiers.WireName(Tier), Model, Name);
 }
 
 public static class Tiers

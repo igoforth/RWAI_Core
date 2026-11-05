@@ -1,8 +1,10 @@
+using AICore.Providers;
+
 namespace AICore.Tests;
 
 public class RuntimeCardTests
 {
-    private static ProviderStatusWire Status(IReadOnlyList<TierModelWire>? tiers) =>
+    private static ProviderStatusView Status(IReadOnlyList<TierModelView>? tiers) =>
         new("chatgpt", true, "player@example.com", "gpt-6.1-sol", 0, 0, 0, "ok", "", "", false, tiers);
 
     [Fact]

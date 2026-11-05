@@ -56,9 +56,8 @@ public sealed class ProviderHost(IProvider provider, Func<CancellationToken, Tas
 // A provider the runtime can run: who answers, and what runs while it does.
 public sealed record ProviderSlot(IProvider Provider, IModelHost Host);
 
-// The host the chosen provider needs, with the job client on the runner for the run's length. A provider with no
-// slot runs the fallback host, which installs its own transport.
-public sealed class ModelHosts(Func<ModelProvider> chooseProvider, IReadOnlyDictionary<ModelProvider, ProviderSlot> slots, JobRunner runner, JobClient client, IModelHost? fallback = null) : IModelHost
+// The host the chosen provider needs, with the job client on the runner for the run's length.
+public sealed class ModelHosts(Func<ModelProvider> chooseProvider, IReadOnlyDictionary<ModelProvider, ProviderSlot> slots, JobRunner runner, JobClient client) : IModelHost
 {
     // The provider of the run in progress, or null between runs.
     public IProvider? Active => runner.Provider;
@@ -68,12 +67,8 @@ public sealed class ModelHosts(Func<ModelProvider> chooseProvider, IReadOnlyDict
         var provider = chooseProvider();
         if (!slots.TryGetValue(provider, out var slot))
         {
-            if (fallback is null)
-            {
-                LogTool.Error($"Nothing can answer for {provider}.");
-                return HostExit.Failed;
-            }
-            return await fallback.RunAsync(size, onReady, stopToken).ConfigureAwait(false);
+            LogTool.Error($"Nothing can answer for {provider}.");
+            return HostExit.Failed;
         }
 
         runner.Provider = slot.Provider;

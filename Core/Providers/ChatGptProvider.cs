@@ -32,7 +32,7 @@ public interface IChatGptAccount
     ProviderStatus Status { get; }
 
     // The saved account as its record says, with no network: signed in once the plan permission was granted.
-    ProviderAccountWire Account { get; }
+    ProviderAccount Account { get; }
 
     Task<ChatGptLoginStart> LoginStartAsync(CancellationToken token);
 
@@ -171,7 +171,7 @@ public sealed class ChatGptProvider(string providersDirectory, HttpClient http, 
         }
     }
 
-    public ProviderAccountWire Account
+    public ProviderAccount Account
     {
         get
         {
@@ -186,8 +186,8 @@ public sealed class ChatGptProvider(string providersDirectory, HttpClient http, 
                 saved = null;
             }
             return saved is null
-                ? new ProviderAccountWire(Name, false, "", "", "")
-                : new ProviderAccountWire(Name, saved.PlanEnabled, saved.Email, "", ChatGptAuth.Timestamp(saved.ExpiresAt));
+                ? new ProviderAccount(Name, false, "", "", "")
+                : new ProviderAccount(Name, saved.PlanEnabled, saved.Email, "", ChatGptAuth.Timestamp(saved.ExpiresAt));
         }
     }
 

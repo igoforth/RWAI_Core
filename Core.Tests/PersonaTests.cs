@@ -105,15 +105,6 @@ public class PersonaTests
     }
 
     [Fact]
-    public void The_split_s_words_count_only_when_there_is_one_known_word_per_sentence()
-    {
-        Assert.Equal([MemoryOpenness.Open, MemoryOpenness.Private], JsonRpcTransport.SentenceOpenness(["open", "private"], 2));
-        Assert.Null(JsonRpcTransport.SentenceOpenness(["open"], 2));
-        Assert.Null(JsonRpcTransport.SentenceOpenness(["open", "hidden"], 2));
-        Assert.Null(JsonRpcTransport.SentenceOpenness(null, 1));
-    }
-
-    [Fact]
     public void A_translated_persona_keeps_whom_each_phrase_is_told_and_translates_the_secret()
     {
         var persona = new Persona("calm", "terse", "wary", [new PersonaPhrase("a home", MemoryOpenness.Close)], [new PersonaPhrase("fire", MemoryOpenness.Private)],

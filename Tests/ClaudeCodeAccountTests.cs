@@ -6,16 +6,16 @@ namespace AICore.Tests;
 // and its live status while Claude Code answers, over a fake of the provider's account surface.
 public class ClaudeCodeAccountTests
 {
-    private static ProviderAccountWire Record(bool installed, bool signedIn, string method = "claude.ai", bool sandboxed = false, string detail = "") =>
+    private static ProviderAccount Record(bool installed, bool signedIn, string method = "claude.ai", bool sandboxed = false, string detail = "") =>
         new("claude_cli", signedIn, signedIn && method == "claude.ai" ? "player@example.com" : signedIn ? method : "", "", "", installed, installed ? "2.1.301" : "", installed ? method : "", sandboxed, detail);
 
-    private static Dictionary<string, ProviderAccountWire> Accounts(ProviderAccountWire claude) => new(StringComparer.Ordinal)
+    private static Dictionary<string, ProviderAccount> Accounts(ProviderAccount claude) => new(StringComparer.Ordinal)
     {
         ["chatgpt"] = new("chatgpt", false, "", "", ""),
         ["claude_cli"] = claude,
     };
 
-    private static ProviderStatusWire Status(bool ready, bool needsLogin, string limit = "ok", string limitDetail = "", string lastError = "") =>
+    private static ProviderStatusView Status(bool ready, bool needsLogin, string limit = "ok", string limitDetail = "", string lastError = "") =>
         new("claude_cli", ready, ready ? "player@example.com" : "", "", 0, 0, 0, limit, limitDetail, lastError, needsLogin);
 
     private static ClaudeCodeAccount Idle(bool live = false) => new(new FakeClaudeCodeAccount(), () => live);
@@ -81,7 +81,7 @@ public class ClaudeCodeAccountTests
         var account = Idle();
         account.Observe(Accounts(Record(installed: true, signedIn: true)));
 
-        account.Observe(new ProviderStatusWire("chatgpt", true, "someone@example.com", "gpt-a", 0, 0, 0, "plan_cap", "", "", false));
+        account.Observe(new ProviderStatusView("chatgpt", true, "someone@example.com", "gpt-a", 0, 0, 0, "plan_cap", "", "", false));
         Assert.Equal(ClaudeCodeAccount.State.SignedIn, account.Current);
 
         account.Observe(Status(ready: true, needsLogin: false, limit: "plan_cap", limitDetail: "You've hit your usage limit"));
@@ -110,7 +110,7 @@ public class ClaudeCodeAccountTests
 
         answering = true;
 
-        var live = Assert.IsType<ProviderStatusWire>(account.Live);
+        var live = Assert.IsType<ProviderStatusView>(account.Live);
         Assert.Equal(("claude_cli", true, "player@example.com", 3), (live.Name, live.Ready, live.Account, live.Requests));
         Assert.Equal(["haiku", "sonnet", "opus"], live.TierModels!.Select(t => t.Model));
     }
@@ -132,7 +132,7 @@ public class ClaudeCodeAccountTests
     public void Setting_up_installs_when_no_copy_runs_and_signs_in_when_not_signed_in(ClaudeCodeAccount.State state, ClaudeCodeAccount.SetupStep step) =>
         Assert.Equal(step, ClaudeCodeAccount.NextStep(state));
 
-    private static (ClaudeCodeAccount Account, FakeClaudeCodeAccount Provider, List<string> Opened) Setup(ProviderAccountWire record)
+    private static (ClaudeCodeAccount Account, FakeClaudeCodeAccount Provider, List<string> Opened) Setup(ProviderAccount record)
     {
         var provider = new FakeClaudeCodeAccount();
         var opened = new List<string>();
@@ -268,7 +268,7 @@ public class ClaudeCodeAccountTests
         Assert.True(account.SignedIn);
     }
 
-    private static ProviderAccountWire Managed() =>
+    private static ProviderAccount Managed() =>
         new("claude_cli", true, "player@example.com", "", "", true, "2.1.292", "claude.ai", false, "the copy RimWorldAI installed, Claude Code 2.1.292", Managed: true);
 
     [Fact]
@@ -328,7 +328,7 @@ internal sealed class FakeClaudeCodeAccount : IClaudeCodeAccount
 
     public Queue<ProviderLoginStatusResult> LoginPolls { get; } = new();
 
-    public Queue<ProviderAccountWire> Records { get; } = new();
+    public Queue<ProviderAccount> Records { get; } = new();
 
     public bool KeepPending { get; set; }
 
@@ -356,8 +356,8 @@ internal sealed class FakeClaudeCodeAccount : IClaudeCodeAccount
         return result;
     }
 
-    public Task<ProviderAccountWire> AccountAsync(CancellationToken token) =>
-        Task.FromResult(Record("account", Records.Count > 0 ? Records.Dequeue() : new ProviderAccountWire("claude_cli", false, "", "", "")));
+    public Task<ProviderAccount> AccountAsync(CancellationToken token) =>
+        Task.FromResult(Record("account", Records.Count > 0 ? Records.Dequeue() : new ProviderAccount("claude_cli", false, "", "", "")));
 
     public Task<ProviderLoginResult> LoginAsync(CancellationToken token) => Task.FromResult(Record("login", new ProviderLoginResult("login-1", Page)));
 
@@ -385,7 +385,7 @@ internal sealed class FakeClaudeCodeAccount : IClaudeCodeAccount
         _ = Record("uninstall", 0);
         return UninstallFailure is { } failure
             ? Task.FromException<ProviderUninstallResult>(failure)
-            : Task.FromResult(new ProviderUninstallResult(true, new ProviderAccountWire("claude_cli", false, "", "", "", false, "", "", false, "no claude")));
+            : Task.FromResult(new ProviderUninstallResult(true, new ProviderAccount("claude_cli", false, "", "", "", false, "", "", false, "no claude")));
     }
 
     public Task<ProviderInstallStatusResult> InstallStatusAsync(CancellationToken token)

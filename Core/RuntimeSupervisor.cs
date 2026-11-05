@@ -25,7 +25,7 @@ public enum RuntimeState
 
 // What the UI shows: the state, the icon it maps to, its translated text, whether that text carries a download
 // percentage (the chip is wider then), and while Installing the download's total in bytes once every file's
-// server has reported its size (the status bar adds it after the text; the chip keeps the short form).
+// source has reported its size (the status bar adds it after the text; the chip keeps the short form).
 // Published as one object so a reader never sees a torn pair. Text is produced on first read: the first
 // snapshot exists before the game has an active language.
 public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Status, Func<string> TextFactory, bool ShowsProgress, long? TotalBytes = null)
@@ -42,7 +42,7 @@ public sealed record ServerStatusSnapshot(RuntimeState State, ServerStatus Statu
         _ => ServerStatus.Busy,
     };
 
-    // signInText, when given, replaces the Starting text: the server is up but its provider waits for the player's sign-in.
+    // signInText, when given, replaces the Starting text: the host is up but its provider waits for the player's sign-in.
     public static ServerStatusSnapshot From(RuntimeState state, int percent, Func<ServerStatus, string> statusText, Func<string>? signInText = null, long? totalBytes = null)
     {
         ArgumentNullException.ThrowIfNull(statusText);
@@ -89,11 +89,11 @@ public sealed class RuntimeSupervisor(IRuntimeInstall install, IModelHost host, 
         }
     }
 
-    // The running server's provider waits for the player to sign in (or stopped waiting): while Starting, the
+    // The running provider waits for the player to sign in (or stopped waiting): while Starting, the
     // snapshot says so instead of "busy". The flag is dropped when a run ends.
     public void SignInNeeded(bool needed) => WaitingFor(needed ? signInText : null);
 
-    // The running server's provider waits for the player to do something it names (install a program, sign in),
+    // The running provider waits for the player to do something it names (install a program, sign in),
     // or null when it stopped waiting: while Starting, the snapshot carries the text instead of "busy". Dropped
     // when a run ends.
     public void WaitingFor(Func<string>? text)

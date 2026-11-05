@@ -83,7 +83,7 @@ public interface ICustomServerSetup
 
     ProviderConfigResult Record { get; }
 
-    IReadOnlyList<ProviderModelWire> Models { get; }
+    IReadOnlyList<ProviderModel> Models { get; }
 
     Task LoadAsync(CancellationToken token);
 
@@ -108,7 +108,7 @@ public sealed class CustomServerProvider(string providersDirectory, HttpClient h
     private readonly Func<string, string> jsonOnly = jsonOnlyFrame ?? DefaultJsonOnlyFrame;
     private readonly Lock gate = new();
     private CustomServerConfig config = new();
-    private IReadOnlyList<ProviderModelWire> models = [];
+    private IReadOnlyList<ProviderModel> models = [];
     private ProviderStatus status = new(ModelProviders.WireName(ModelProvider.CustomServer), false, "", "", NeedsLogin: true);
 
     // The json-only frame in English; the mod installs the translated one.
@@ -145,7 +145,7 @@ public sealed class CustomServerProvider(string providersDirectory, HttpClient h
         }
     }
 
-    public IReadOnlyList<ProviderModelWire> Models
+    public IReadOnlyList<ProviderModel> Models
     {
         get
         {
@@ -266,7 +266,7 @@ public sealed class CustomServerProvider(string providersDirectory, HttpClient h
         if (found) LogTool.Message($"{current.Address} is llama.cpp; grammars will constrain its replies");
     }
 
-    private static IReadOnlyList<ProviderModelWire> ParseModels(string body)
+    private static IReadOnlyList<ProviderModel> ParseModels(string body)
     {
         try
         {

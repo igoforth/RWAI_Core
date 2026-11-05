@@ -22,7 +22,7 @@ public class TiersTests
     public void Tier_wire_names_are_the_lower_case_words()
     {
         Assert.Equal(["fast", "balanced", "strong"], Tiers.All.Select(Tiers.WireName));
-        Assert.Equal(new TierModelWire("fast", "haiku", "Haiku"), new TierModel(Tier.Fast, "haiku", "Haiku").ToWire());
+        Assert.Equal(new TierModelView("fast", "haiku", "Haiku"), new TierModel(Tier.Fast, "haiku", "Haiku").ToView());
     }
 
     [Fact]

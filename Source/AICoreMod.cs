@@ -21,20 +21,17 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static AICoreMod? Instance { get; private set; }
     public static AICoreSettings? Settings { get; private set; }
     public static RuntimeSupervisor? Runtime { get; private set; }
-    // The server process that still answers for ChatGPT and Claude Code, for the settings UI's account requests on its
-    // live transport.
-    public static ServerProcess? Server { get; private set; }
-    // A server the player runs, answered in process.
+    // A server the player runs.
     public static CustomServerProvider? CustomServer { get; private set; }
-    // The player's ChatGPT plan, answered in process.
+    // The player's ChatGPT plan.
     public static ChatGptProvider? ChatGpt { get; private set; }
-    // Claude Code on the player's machine, answered in process; also the account the settings UI drives.
+    // Claude Code on the player's machine; also the account the settings UI drives.
     public static ClaudeCodeProvider? ClaudeCode { get; private set; }
     // Who answers while the runtime is enabled, by the chosen provider, and the transport that runs their jobs.
     public static ModelHosts? Hosts { get; private set; }
     public static JobRunner? Runner { get; private set; }
 
-    // The builder for every job kind the runner answers in process.
+    // The builder for every job kind the runner answers.
     private static Dictionary<Type, IJobBuilder> Builders()
     {
         var table = new Dictionary<Type, IJobBuilder>();
@@ -92,14 +89,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         CustomServer = custom;
         var claudeCode = new ClaudeCodeProvider(layout, new ProcessRunner(), http);
         ClaudeCode = claudeCode;
-        var modVersion = content.ModMetaData.ModVersion;
-        var server = new ServerProcess(
-            layout, Client,
-            ServerProcess.ChooseEndpoint,
-            () => modVersion,
-            () => settings.Provider);
-        Server = server;
-        var runner = new JobRunner(Builders(), () => Ledger?.Session?.Query, fallback: () => server.Transport);
+        var runner = new JobRunner(Builders(), () => Ledger?.Session?.Query, () => GameNames.Directory);
         Runner = runner;
         RuntimeSupervisor? supervisor = null;
         var (chatGpt, chatGptSlot) = ChatGptParts(layout, http, settings, () => supervisor);
@@ -112,20 +102,13 @@ public class AICoreMod : Mod, ISettingsCardProvider
             // while Starting the chip says the address is wanted rather than "busy"
             [ModelProvider.CustomServer] = new(custom, new ProviderHost(custom, custom.StartAsync, status => supervisor?.SignInNeeded(status.NeedsLogin))),
         };
-        var hosts = new ModelHosts(() => settings.Provider, slots, runner, Client, server);
+        var hosts = new ModelHosts(() => settings.Provider, slots, runner, Client);
         Hosts = hosts;
         var runtime = new RuntimeSupervisor(install, hosts, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
         supervisor = runtime;
         var claude = new ClaudeCodeAccount(claudeCode, () => ReferenceEquals(Hosts?.Active, claudeCode));
         claudeAccount = claude;
         var customServer = new CustomServerSetup(() => custom, () => settings.Provider == ModelProvider.CustomServer && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted));
-        server.ProviderChanged = status =>
-        {
-            chatGpt.Observe(status);
-            if (status.NeedsLogin) runtime.SignInNeeded(true);
-            else runtime.WaitingFor(null);
-        };
-        server.AccountsReported = chatGpt.Observe;
         // the row says what the machine has from the start, whichever provider answers
         claude.Refresh();
         Runtime = runtime;
@@ -139,7 +122,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
         Ledger = ledger;
         var events = new EventFeed(() => ledger.Session, () => Settings?.RecordEvents ?? true);
-        // Memories are sorted on their own while the player plays whenever the server is Online, which on a hosted
+        // Memories are sorted on their own while the player plays whenever the runtime is Online, which on a hosted
         // provider means signed in and ready; the notice's Continue covers that use.
         var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
             () => runtime.Snapshot.Status == ServerStatus.Online,
@@ -190,7 +173,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         account.Observe(provider.Account);
         var host = new ProviderHost(provider, provider.StartAsync, status =>
         {
-            account.Observe(status.ToWire());
+            account.Observe(status.ToView());
             supervisor()?.SignInNeeded(status.NeedsLogin);
         });
         return (account, new ProviderSlot(provider, host));
@@ -206,7 +189,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
     private static void ClaudeStatus(ProviderStatus status, ClaudeCodeAccount? account, RuntimeSupervisor? runtime)
     {
         if (account is null || runtime is null) return;
-        var wire = status.ToWire();
+        var wire = status.ToView();
         account.Observe(wire);
         if (account.Activity == AICore.ClaudeCodeAccount.Phase.Installing) runtime.WaitingFor(ClaudeInstalling);
         else if (status.NeedsLogin) runtime.SignInNeeded(true);

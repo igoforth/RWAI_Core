@@ -122,7 +122,7 @@ public sealed record ClaudeInstallStatus(ClaudeInstallState State = ClaudeInstal
         _ => throw new ArgumentOutOfRangeException(nameof(state), state, null),
     };
 
-    public ProviderInstallStatusResult ToWire() => new(WireName(State), Percent, BytesDone, TotalBytes, Version, Error);
+    public ProviderInstallStatusResult ToResult() => new(WireName(State), Percent, BytesDone, TotalBytes, Version, Error);
 }
 
 // Installing Claude Code for the player: the official native release, fetched the way Anthropic's own installer
