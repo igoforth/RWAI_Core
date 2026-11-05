@@ -58,6 +58,105 @@ public class AccountStateTests
         Assert.Equal("player@example.com", account.AccountName);
     }
 
+    // The ChatGPT provider as the account drives it, with no network: a scripted sign-in and the record on disk.
+    private sealed class FakeChatGpt : IChatGptAccount
+    {
+        public ProviderStatus Status { get; set; } = new("chatgpt", false, "", "gpt-a", NeedsLogin: true);
+
+        public ProviderAccountWire Account { get; set; } = new("chatgpt", false, "", "", "");
+
+        public Queue<ChatGptLoginStatus> Polls { get; } = new();
+
+        public List<string> Cancelled { get; } = [];
+
+        public int Starts { get; private set; }
+
+        public int Logouts { get; private set; }
+
+        public Task<ChatGptLoginStart> LoginStartAsync(CancellationToken token)
+        {
+            Starts++;
+            return Task.FromResult(new ChatGptLoginStart("login-1", "https://auth.openai.com/first", 1));
+        }
+
+        public ChatGptLoginStatus LoginStatus(string loginId)
+        {
+            if (loginId != "login-1") throw new ProviderException("no such sign-in", "unknown_login");
+            var next = Polls.Count > 1 ? Polls.Dequeue() : Polls.Peek();
+            if (next.State == ChatGptLoginState.Done) Status = new ProviderStatus("chatgpt", true, "player@example.com", "gpt-a");
+            return next;
+        }
+
+        public Task LoginCancelAsync(string loginId)
+        {
+            Cancelled.Add(loginId);
+            return Task.CompletedTask;
+        }
+
+        public Task<bool> LogoutAsync(CancellationToken token)
+        {
+            Logouts++;
+            Status = new ProviderStatus("chatgpt", false, "", "gpt-a", NeedsLogin: true);
+            return Task.FromResult(true);
+        }
+    }
+
+    private static readonly ChatGptLoginStatus Pending = new(ChatGptLoginState.Pending, "", "", 1, "https://auth.openai.com/first");
+
+    [Fact]
+    public void A_sign_in_opens_each_leg_s_page_and_ends_signed_in_from_the_provider_s_status()
+    {
+        var fake = new FakeChatGpt();
+        fake.Polls.Enqueue(Pending);
+        fake.Polls.Enqueue(new ChatGptLoginStatus(ChatGptLoginState.Pending, "", "", 2, "https://auth.openai.com/second"));
+        fake.Polls.Enqueue(new ChatGptLoginStatus(ChatGptLoginState.Done, "", "", 2, "https://auth.openai.com/second"));
+        var opened = new List<string>();
+        var active = false;
+        var account = new ChatGptAccount(() => fake, () => active, opened.Add);
+        Assert.Null(account.Live);
+
+        account.RequestSignIn();
+        account.Pump(RuntimeState.Starting);
+        Assert.True(account.Pending, "a sign-in waits until ChatGPT is the provider running");
+        active = true;
+        account.Pump(RuntimeState.Starting);
+        Assert.False(account.Pending);
+        Assert.True(SpinWait.SpinUntil(() => account.Current == ChatGptAccount.Phase.Finishing, 5000), $"still {account.Current}");
+        Assert.True(SpinWait.SpinUntil(() => account.Current == ChatGptAccount.Phase.Idle, 5000), $"still {account.Current}");
+
+        Assert.Equal(["https://auth.openai.com/first", "https://auth.openai.com/second"], opened);
+        Assert.Equal((1, true, "player@example.com", ""), (fake.Starts, account.SignedIn, account.AccountName, account.Error));
+        Assert.Equal("player@example.com", account.Live!.Account);
+
+        account.RequestSignOut();
+        account.Pump(RuntimeState.Online);
+        Assert.True(SpinWait.SpinUntil(() => !account.SignedIn, 5000));
+        Assert.Equal((1, ""), (fake.Logouts, account.AccountName));
+    }
+
+    [Fact]
+    public void A_returning_leg_the_plan_cannot_finish_fails_with_the_plan_reason_and_a_cancel_reaches_the_provider()
+    {
+        var fake = new FakeChatGpt();
+        fake.Polls.Enqueue(Pending);
+        fake.Polls.Enqueue(new ChatGptLoginStatus(ChatGptLoginState.Failed, "this ChatGPT plan does not include using it in other apps (access_denied)", ProviderErrorCodes.PlanRequired, 2, ""));
+        var account = new ChatGptAccount(() => fake, () => true, _ => { });
+        account.BeginSignIn();
+        Assert.True(SpinWait.SpinUntil(() => account.Current == ChatGptAccount.Phase.Failed, 5000), $"still {account.Current}");
+        Assert.True(account.PlanNeeded);
+        Assert.Contains("access_denied", account.Error, StringComparison.Ordinal);
+        Assert.False(account.SignedIn);
+
+        fake.Polls.Clear();
+        fake.Polls.Enqueue(Pending);
+        account.BeginSignIn();
+        Assert.True(SpinWait.SpinUntil(() => account.Current == ChatGptAccount.Phase.WaitingForBrowser, 5000), $"still {account.Current}");
+        account.CancelSignIn();
+        Assert.Equal(ChatGptAccount.Phase.Idle, account.Current);
+        Assert.True(SpinWait.SpinUntil(() => fake.Cancelled.Count == 1, 5000));
+        Assert.Equal(["login-1"], fake.Cancelled);
+    }
+
     // A server the player runs as the setup reads it, with no network behind the provider.
     private sealed class FakeCustomServer : ICustomServerSetup
     {

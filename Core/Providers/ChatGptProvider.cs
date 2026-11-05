@@ -143,6 +143,26 @@ public sealed class ChatGptProvider(string providersDirectory, HttpClient http, 
         }
     }
 
+    // The background listing in flight or last run, for tests.
+    internal Task? Listing
+    {
+        get
+        {
+            lock (gate) return listing;
+        }
+    }
+
+    // The current leg's state and nonce of a sign-in in progress, for tests that play the browser.
+    internal string CurrentLoginState(string loginId)
+    {
+        lock (gate) return login is { } pending && string.Equals(pending.Id, loginId, StringComparison.Ordinal) ? pending.Login.Attempt?.State ?? "" : "";
+    }
+
+    internal string CurrentLoginNonce()
+    {
+        lock (gate) return login?.Login.Attempt?.Nonce ?? "";
+    }
+
     internal bool UsesTool
     {
         get
@@ -594,8 +614,10 @@ public sealed class ChatGptProvider(string providersDirectory, HttpClient http, 
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(prompt);
+        bool unlisted;
+        lock (gate) unlisted = credentials is not null && listed.Count == 0;
         // the known models answer meanwhile
-        if (Credentials is not null && listed.Count == 0) RelistLater();
+        if (unlisted) RelistLater();
         if (Status.Model.Length == 0)
         {
             _ = await BearerAsync(token).ConfigureAwait(false);
