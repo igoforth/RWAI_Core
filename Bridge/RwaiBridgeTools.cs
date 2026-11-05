@@ -404,15 +404,7 @@ public sealed class RwaiBridgeTools
         var runtime = AICoreMod.Runtime;
         var snapshot = runtime?.Snapshot;
         var layout = AICoreMod.Layout;
-        var serverVersion = "";
-        try
-        {
-            if (layout is not null && File.Exists(layout.Version)) serverVersion = File.ReadAllText(layout.Version).Trim();
-        }
-        catch (IOException)
-        {
-            serverVersion = "";
-        }
+        var serverVersion = layout is null ? "" : InstalledManifest.Load(layout.Installed).SourceOf(layout.Llamafile) ?? "";
         var account = AICoreMod.ChatGptAccount;
         var live = account?.Live;
         return new RuntimeReport(

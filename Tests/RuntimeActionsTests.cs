@@ -3,14 +3,14 @@ namespace AICore.Tests;
 public class RuntimeActionsTests
 {
     [Fact]
-    public void Disabled_and_installed_offers_start_with_update_and_reset_behind_the_menu()
+    public void Disabled_and_installed_offers_start_with_reset_behind_the_menu()
     {
         var actions = RuntimeActions.For(RuntimeState.Disabled, installed: true);
 
         Assert.Equal(RuntimeAction.Start, actions.Primary);
         Assert.True(actions.PrimaryActive);
         Assert.Null(actions.Secondary);
-        Assert.Equal([RuntimeAction.Update, RuntimeAction.Reset], actions.Overflow);
+        Assert.Equal([RuntimeAction.Reset], actions.Overflow);
         Assert.Equal(1, actions.ButtonCount);
     }
 
@@ -26,7 +26,6 @@ public class RuntimeActionsTests
     }
 
     [Theory]
-    [InlineData(RuntimeState.CheckingUpdate, true)]
     [InlineData(RuntimeState.Installing, false)]
     [InlineData(RuntimeState.Installing, true)]
     [InlineData(RuntimeState.Starting, true)]
@@ -41,13 +40,13 @@ public class RuntimeActionsTests
     }
 
     [Fact]
-    public void Online_offers_stop_and_restart_with_update_behind_the_menu()
+    public void Online_offers_stop_and_restart_and_nothing_behind_the_menu()
     {
         var actions = RuntimeActions.For(RuntimeState.Online, installed: true);
 
         Assert.Equal(RuntimeAction.Stop, actions.Primary);
         Assert.Equal(RuntimeAction.Restart, actions.Secondary);
-        Assert.Equal([RuntimeAction.Update], actions.Overflow);
+        Assert.Empty(actions.Overflow);
         Assert.Equal(2, actions.ButtonCount);
     }
 

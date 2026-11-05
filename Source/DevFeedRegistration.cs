@@ -6,7 +6,7 @@ using Verse;
 
 namespace AICore;
 
-// What AICore hands the feed in a Debug build: the feed itself (the ring), the Server jobs board over the client's
+// What AICore hands the feed in a Debug build: the feed itself (the ring), the Jobs board over the client's
 // monitor, the export's header sections and folder, and the dev actions. The feed names none of these; a Release
 // build compiles none of this and never enables the feed.
 public static class DevFeedRegistration
@@ -25,7 +25,7 @@ public static class DevFeedRegistration
     {
         if (registrations.Count > 0) return;
         AICoreMod.Client.Monitor.HistoryLimit = JobMonitor.DefaultHistoryLimit;
-        registrations.Add(DevLog.RegisterBoard("Server jobs",
+        registrations.Add(DevLog.RegisterBoard("Jobs",
             () => JobBoardRows.ToDevBoard(AICoreMod.Client.Monitor.Board, DateTime.UtcNow, AICoreMod.Client.IsConnected),
             id =>
             {

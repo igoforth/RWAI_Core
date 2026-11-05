@@ -9,15 +9,14 @@ public enum RuntimeAction
     Start,
     Stop,
     Restart,
-    Update,
     Reset,
     OpenLogFolder,
 }
 
 // Which actions the status bar offers for a runtime state: at most two buttons, the first of them
 // greyed while a stop is in flight, and the rest behind the overflow menu; and the words for them, which
-// follow the provider: stopping the server on a hosted provider pauses the sending of requests, so the
-// button reads Pause, with a tooltip, and the resting state reads Paused.
+// follow the provider: stopping on a hosted provider pauses the sending of requests, so the button reads
+// Pause, with a tooltip, and the resting state reads Paused.
 public sealed record RuntimeActions(RuntimeAction? Primary, bool PrimaryActive, RuntimeAction? Secondary, IReadOnlyList<RuntimeAction> Overflow)
 {
     public int ButtonCount => (Primary is null ? 0 : 1) + (Secondary is null ? 0 : 1);
@@ -29,7 +28,6 @@ public sealed record RuntimeActions(RuntimeAction? Primary, bool PrimaryActive, 
         RuntimeAction.Start => "RWAI_Start",
         RuntimeAction.Stop => provider == ModelProvider.Local ? "RWAI_Stop" : "RWAI_Pause",
         RuntimeAction.Restart => "RWAI_Restart",
-        RuntimeAction.Update => "RWAI_Update",
         RuntimeAction.Reset => "RWAI_ResetButton",
         RuntimeAction.OpenLogFolder => "RWAI_OpenLogFolder",
         _ => throw new ArgumentOutOfRangeException(nameof(action), action, null),
@@ -45,10 +43,10 @@ public sealed record RuntimeActions(RuntimeAction? Primary, bool PrimaryActive, 
 
     public static RuntimeActions For(RuntimeState state, bool installed) => state switch
     {
-        RuntimeState.Disabled when installed => new(RuntimeAction.Start, true, null, [RuntimeAction.Update, RuntimeAction.Reset]),
+        RuntimeState.Disabled when installed => new(RuntimeAction.Start, true, null, [RuntimeAction.Reset]),
         RuntimeState.Disabled => new(RuntimeAction.Install, true, null, []),
-        RuntimeState.CheckingUpdate or RuntimeState.Installing or RuntimeState.Starting => new(RuntimeAction.Stop, true, null, []),
-        RuntimeState.Online => new(RuntimeAction.Stop, true, RuntimeAction.Restart, [RuntimeAction.Update]),
+        RuntimeState.Installing or RuntimeState.Starting => new(RuntimeAction.Stop, true, null, []),
+        RuntimeState.Online => new(RuntimeAction.Stop, true, RuntimeAction.Restart, []),
         RuntimeState.Stopping => new(RuntimeAction.Stop, false, null, []),
         RuntimeState.Faulted => new(RuntimeAction.Restart, true, RuntimeAction.Stop, [RuntimeAction.Reset, RuntimeAction.OpenLogFolder]),
         _ => throw new ArgumentOutOfRangeException(nameof(state), state, null),
@@ -79,9 +77,6 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
                 runtime.Disable();
                 Start();
                 break;
-            case RuntimeAction.Update:
-                Update();
-                break;
             case RuntimeAction.Reset:
                 ConfirmReset();
                 break;
@@ -99,10 +94,10 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
         settings.ActiveModelSize = size;
         settings.Write();
         if (settings.Enabled && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted))
-            runtime.Enable(size, checkForUpdates: false);
+            runtime.Enable(size);
     }
 
-    // A new provider takes effect the same way; the server is launched for it, so a running one restarts, and one
+    // A new provider takes effect the same way; the host is launched for it, so a running one restarts, and one
     // at rest publishes its state again so its text follows the provider (Paused or Offline).
     public void ChangeProvider(ModelProvider provider)
     {
@@ -115,15 +110,15 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
         if (settings.Enabled && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted))
         {
             runtime.Disable();
-            runtime.Enable(settings.ActiveModelSize, checkForUpdates: false);
+            runtime.Enable(settings.ActiveModelSize);
         }
     }
 
-    // Start never runs the update check; Update does. With the install incomplete the run installs first.
+    // With the install incomplete the run installs first.
     private void Start()
     {
         Enable();
-        runtime.Enable(settings.ActiveModelSize, checkForUpdates: false);
+        runtime.Enable(settings.ActiveModelSize);
     }
 
     private void Stop()
@@ -131,14 +126,6 @@ public sealed class RuntimeCommands(AICoreSettings settings, RuntimeSupervisor r
         settings.Enabled = false;
         settings.Write();
         runtime.Disable();
-    }
-
-    // Stops the server so the check can replace its files, then comes back up on whatever is current.
-    private void Update()
-    {
-        Enable();
-        runtime.Disable();
-        runtime.Enable(settings.ActiveModelSize, checkForUpdates: true);
     }
 
     private void ConfirmReset()

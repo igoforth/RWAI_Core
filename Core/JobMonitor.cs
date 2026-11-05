@@ -10,7 +10,7 @@ public enum JobOutcome
     Failed,
 }
 
-// One job as the Server jobs tab sees it: queued (Sent is null), in flight (Sent set, Finished null) or done.
+// One job as the Jobs tab sees it: queued (Sent is null), in flight (Sent set, Finished null) or done.
 public sealed record JobEntry(
     uint JobId,
     string Kind,
@@ -34,7 +34,7 @@ public sealed record JobBoard(IReadOnlyList<JobEntry> Queued, IReadOnlyList<JobE
     public static JobBoard Empty { get; } = new([], [], []);
 }
 
-// The client's bookkeeping for the Server jobs tab. JobClient reports each step; readers take a Board, one
+// The client's bookkeeping for the Jobs tab. JobClient reports each step; readers take a Board, one
 // immutable object rebuilt only after a change. Finished jobs are kept only while HistoryLimit is above 0, which
 // the feed's registration sets in a Debug build.
 public sealed class JobMonitor
@@ -201,7 +201,7 @@ public static class JobSummary
     }
 }
 
-// The Server jobs tab as the feed draws it: AICore registers a board that reads the monitor through this.
+// The Jobs tab as the feed draws it: AICore registers a board that reads the monitor through this.
 public static class JobBoardRows
 {
     public static DevBoard ToDevBoard(JobBoard board, DateTime now, bool connected)

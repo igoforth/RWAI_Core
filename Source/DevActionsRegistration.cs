@@ -33,7 +33,7 @@ public static class DevActionsRegistration
             () =>
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one colonist first");
-                if (!(AICoreMod.Consolidator?.Consolidate(pawn) ?? false)) throw new InvalidOperationException("no game, ledger session or online server, or the pawn already has a consolidation in flight");
+                if (!(AICoreMod.Consolidator?.Consolidate(pawn) ?? false)) throw new InvalidOperationException("no game, ledger session or online model, or the pawn already has a consolidation in flight");
             },
             DevActions.Throttled(() => SelectedPawn() is { } pawn && AICoreMod.Consolidator is { } consolidator
                 ? $"{pawn.LabelShort}: {consolidator.Waiting(pawn)} events waiting" : "select a pawn", StatusInterval),
@@ -42,7 +42,7 @@ public static class DevActionsRegistration
             () =>
             {
                 var pawn = SelectedPawn() ?? throw new InvalidOperationException("select one colonist first");
-                var windows = AICoreMod.Consolidator?.Reconsolidate(pawn) ?? throw new InvalidOperationException("no game, ledger session or online server, or a rebuild or consolidation of this pawn is in flight");
+                var windows = AICoreMod.Consolidator?.Reconsolidate(pawn) ?? throw new InvalidOperationException("no game, ledger session or online model, or a rebuild or consolidation of this pawn is in flight");
                 DevLog.Actions.Info($"{pawn.LabelShort}: reconsolidating from the beginning in {windows} windows");
             },
             () => SelectedPawn() is { } pawn && AICoreMod.Consolidator?.Rebuilding(pawn) is { } progress

@@ -7,7 +7,7 @@ using Verse;
 namespace AICore;
 
 // The diagnostics feed: a dev-mode window over DevLog's ring with a Feed tab (filter, search, span folding, a
-// detail pane, copy and export), one tab per registered board (AICore's Server jobs: queued, in flight and
+// detail pane, copy and export), one tab per registered board (AICore's Jobs: queued, in flight and
 // finished, with cancel) and the Actions tab. It reads only what the feed holds and mods register. Draggable and resizable like the vanilla log, opened from the RWAI main button, the debug action or
 // the Runtime card. The view state is static so the window reopens where it was; the window reads the ring only
 // while it is open. Following is implicit: scrolled to the bottom, the listing stays pinned to the newest row;

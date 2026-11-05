@@ -6,32 +6,17 @@ namespace AICore;
 public class AICoreSettings : ModSettings
 {
     private bool enabled;
-    private bool autoUpdateCheck;
     private ModelSize activeModelSize;
     private bool includeSnapshotInSaves = true;
     private bool recordEvents = true;
     private ModelProvider provider;
     private int acceptedProviderNotice;
-    private bool includePrereleases;
     private bool showBackstories = true;
 
     public bool Enabled
     {
         get => enabled;
         set => enabled = value;
-    }
-
-    public bool AutoUpdateCheck
-    {
-        get => autoUpdateCheck;
-        set => autoUpdateCheck = value;
-    }
-
-    // Whether the installer and the update check may take a test version (a GitHub prerelease) of the server.
-    public bool IncludePrereleases
-    {
-        get => includePrereleases;
-        set => includePrereleases = value;
     }
 
     public ModelSize ActiveModelSize
@@ -64,7 +49,7 @@ public class AICoreSettings : ModSettings
     }
 
     // Who answers the jobs; a hosted provider is billed to a plan the player already has. A change applies through
-    // RuntimeCommands.ChangeProvider, which restarts the server on it.
+    // RuntimeCommands.ChangeProvider, which restarts the runtime on it.
     public ModelProvider Provider
     {
         get => provider;
@@ -83,7 +68,6 @@ public class AICoreSettings : ModSettings
     {
         ArgumentNullException.ThrowIfNull(result);
         enabled = result.Enabled;
-        autoUpdateCheck = result.AutoUpdate;
         activeModelSize = result.ModelSize;
         provider = result.Provider;
         Write();
@@ -94,13 +78,11 @@ public class AICoreSettings : ModSettings
         base.ExposeData();
 
         Scribe_Values.Look(ref enabled, "enabled", false);
-        Scribe_Values.Look(ref autoUpdateCheck, "autoUpdateCheck", false);
         Scribe_Values.Look(ref activeModelSize, "activeModelSize", ModelSize.MINI);
         Scribe_Values.Look(ref includeSnapshotInSaves, "includeSnapshotInSaves", true);
         Scribe_Values.Look(ref recordEvents, "recordEvents", true);
         Scribe_Values.Look(ref provider, "provider", ModelProvider.Local);
         Scribe_Values.Look(ref acceptedProviderNotice, "acceptedProviderNotice", 0);
-        Scribe_Values.Look(ref includePrereleases, "includePrereleases", false);
         Scribe_Values.Look(ref showBackstories, "showBackstories", true);
     }
 

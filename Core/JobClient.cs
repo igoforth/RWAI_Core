@@ -34,7 +34,7 @@ public sealed class JobClient : IAsyncDisposable
 
     public static JobClient Instance => _instance.Value;
 
-    // What is queued, in flight and recently finished, for the Server jobs tab.
+    // What is queued, in flight and recently finished, for the Jobs tab.
     public JobMonitor Monitor { get; } = new();
 
     public bool IsConnected => _transport?.IsConnected == true;

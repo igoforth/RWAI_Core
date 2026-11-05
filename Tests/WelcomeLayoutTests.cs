@@ -25,8 +25,7 @@ public class WelcomeLayoutTests
             Assert.Equal(Rect.zero, row.Picker);
             y += WelcomeLayout.RowHeight + WelcomeLayout.DescriptionHeight + WelcomeLayout.RowGap;
         }
-        Assert.Equal(new Rect(Extra.x, y, Extra.width, WelcomeLayout.CheckboxHeight), layout.Checkbox);
-        Assert.Equal(WelcomeLayout.Height(3, pickerShown: false), layout.Checkbox.yMax - Extra.y);
+        Assert.Equal(WelcomeLayout.Height(3, pickerShown: false), y - Extra.y);
     }
 
     [Fact]
@@ -39,7 +38,7 @@ public class WelcomeLayoutTests
         Assert.Equal(first.Picker.yMax + (2 * WelcomeLayout.RowGap), layout.Rows[1].Radio.y);
         Assert.Equal(Rect.zero, layout.Rows[1].Picker);
         Assert.Equal(Rect.zero, layout.Rows[2].Picker);
-        Assert.Equal(WelcomeLayout.Height(3, pickerShown: true), layout.Checkbox.yMax - Extra.y);
+        Assert.Equal(WelcomeLayout.Height(3, pickerShown: true), layout.Rows[2].Description.yMax + WelcomeLayout.RowGap - Extra.y);
         Assert.Equal(WelcomeLayout.PickerHeight + WelcomeLayout.RowGap, WelcomeLayout.Height(3, true) - WelcomeLayout.Height(3, false));
     }
 

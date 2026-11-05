@@ -4,10 +4,9 @@ using Verse;
 
 namespace AICore;
 
-// Core's own card. On the shelf it shows the server version and the update preference; behind it sit the
-// knobs the player rarely touches: automatic updates, the tier, where the files are, where the answers come
-// from and the chosen provider's settings. Every action (start, stop, update, reset, the accounts) lives in
-// the status bar and the accounts strip above the shelf.
+// Core's own card. On the shelf it shows the provider and its state; behind it sit the knobs the player rarely
+// touches: the tier, where the files are, where the answers come from and the chosen provider's settings. Every
+// action (start, stop, reset, the accounts) lives in the status bar and the accounts strip above the shelf.
 public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeInstall install, RuntimeCommands commands) : SettingsCardPage
 {
     private const float ButtonWidth = 180f;
@@ -15,7 +14,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     private readonly IReadOnlyDictionary<ModelSize, (string name, int vramMb)> tiers = ModelTiers.Available(AICoreMod.VramMb);
     private readonly ChatGptAccount account = AICoreMod.ChatGptAccount ?? new(() => AICoreMod.Server?.Transport);
     private readonly ClaudeCodeAccount claude = AICoreMod.ClaudeCodeAccount ?? new(() => AICoreMod.Server?.Transport);
-    private readonly CustomServerSetup setup = AICoreMod.CustomServerSetup ?? new(() => AICoreMod.Server?.Transport);
+    private readonly CustomServerSetup setup = AICoreMod.CustomServerSetup ?? new(() => AICoreMod.CustomServer);
     // What the key field shows: one mark per typed character; the key itself stays in the setup
     private string keyMask = "";
     // The directory walk is done once per runtime state while the page is open.
@@ -64,15 +63,15 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             var where = known is { SetUp: true } ? known.KnownAddress : "RWAI_ProviderNoAddress".Translate().ToString();
             return "RWAI_RuntimeStatusCustom".Translate(where);
         }
-        var updates = (settings.AutoUpdateCheck ? "RWAI_AutoUpdateOn" : "RWAI_AutoUpdateOff").Translate();
-        return "RWAI_RuntimeStatus".Translate(VersionLabel(install), updates);
+        var available = ModelTiers.Available(AICoreMod.VramMb);
+        return "RWAI_RuntimeStatus".Translate(VersionLabel(install), ("RWAI_Model" + ModelTiers.NameOf(available, settings.ActiveModelSize)).Translate());
     }
 
-    // The installed server's version, marked when it is a test version.
+    // The installed llamafile's release.
     public static string VersionLabel(RuntimeInstall install)
     {
         ArgumentNullException.ThrowIfNull(install);
-        return install.IsPrerelease ? install.ServerVersion + " " + "RWAI_TestVersion".Translate() : install.ServerVersion;
+        return install.LlamafileVersion;
     }
 
     public override void Draw(Rect inRect)
@@ -84,16 +83,6 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         Widgets.BeginScrollView(inRect, ref pageScroll, view, showScrollbars: needsBar);
         Listing_Standard listing = new();
         listing.Begin(view);
-
-        var autoUpdate = settings.AutoUpdateCheck;
-        var autoUpdateLabel = "RWAI_AutoUpdate".Translate();
-        InfoNotice.CheckboxWithInfo(listing, autoUpdateLabel, ref autoUpdate, autoUpdateLabel, "RWAI_AutoUpdateInfo".Translate());
-        settings.AutoUpdateCheck = autoUpdate;
-
-        var prereleases = settings.IncludePrereleases;
-        var prereleasesLabel = "RWAI_IncludePrereleases".Translate();
-        InfoNotice.CheckboxWithInfo(listing, prereleasesLabel, ref prereleases, prereleasesLabel, "RWAI_IncludePrereleasesInfo".Translate());
-        settings.IncludePrereleases = prereleases;
 
         var includeSnapshot = settings.IncludeSnapshotInSaves;
         var snapshotLabel = "RWAI_IncludeSnapshot".Translate();
@@ -164,7 +153,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
     }
 
     // Where the answers come from. A hosted choice shows the notice first, once per notice version; the change
-    // itself goes through RuntimeCommands so a running server restarts on it.
+    // itself goes through RuntimeCommands so a running host restarts on it.
     private void DrawProvider(Listing_Standard listing)
     {
         var label = "RWAI_Provider".Translate();
@@ -278,18 +267,11 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
         }
     }
 
-    // A server the player runs: the address, the key, the model, and Check, which saves the three through the
-    // server (the key goes into its owner-only record, never the settings file) and reports what it reached.
+    // A server the player runs: the address, the key, the model, and Check, which saves the three into the provider's
+    // owner-only record (never the settings file) and reports what it reached.
     private void DrawCustom(Listing_Standard listing)
     {
         listing.Gap(4f);
-        if (AICoreMod.Server?.Transport is null)
-        {
-            GUI.color = ColoredText.SubtleGrayColor;
-            _ = listing.Label("RWAI_ProviderStartServer".Translate());
-            GUI.color = Color.white;
-            return;
-        }
         setup.LoadOnce();
 
         var addressLabel = "RWAI_CustomAddress".Translate();
@@ -350,7 +332,7 @@ public sealed class RuntimeCardPage(AICoreSettings settings, RuntimeSupervisor r
             var technical = status.LimitDetail;
             Buttons(listing, [new ButtonSpec("RWAI_ShowDetails".Translate(), () => ErrorNotice.Show("RWAI_CheckFailedTitle".Translate(), "RWAI_CheckFailedReason".Translate(), technical))]);
         }
-        // a server that answered is the one used; its address, key and model live in the server's own record
+        // a server that answered is the one used; its address, key and model live in the provider's own record
         if (setup.Checked is { Ready: true } && settings.Provider != ModelProvider.CustomServer)
             commands.ChangeProvider(ModelProvider.CustomServer);
     }

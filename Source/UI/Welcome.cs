@@ -4,21 +4,19 @@ using Verse;
 
 namespace AICore;
 
-// What the welcome dialog hands back: the switch, the update preference, where answers come from and the tier to
-// install for this computer.
-public sealed record FirstRunResult(bool Enabled, bool AutoUpdate, ModelProvider Provider, ModelSize ModelSize);
+// What the welcome dialog hands back: the switch, where answers come from and the tier to install for this computer.
+public sealed record FirstRunResult(bool Enabled, ModelProvider Provider, ModelSize ModelSize);
 
-// The welcome dialog's state, free of any UI type: where answers come from, the tier for this computer and the
-// update preference. A saved tier this machine cannot run falls back to MINI.
+// The welcome dialog's state, free of any UI type: where answers come from and the tier for this computer. A saved
+// tier this machine cannot run falls back to MINI.
 public sealed class FirstRunChoices
 {
     private readonly ModelProvider savedProvider;
     private readonly ModelSize savedModelSize;
 
-    public FirstRunChoices(bool autoUpdate, ModelProvider provider, ModelSize modelSize, IReadOnlyDictionary<ModelSize, (string name, int vramMb)> availableTiers)
+    public FirstRunChoices(ModelProvider provider, ModelSize modelSize, IReadOnlyDictionary<ModelSize, (string name, int vramMb)> availableTiers)
     {
         ArgumentNullException.ThrowIfNull(availableTiers);
-        AutoUpdate = autoUpdate;
         savedProvider = provider;
         savedModelSize = modelSize;
         Provider = provider;
@@ -27,7 +25,6 @@ public sealed class FirstRunChoices
     }
 
     public ModelProvider Provider { get; set; }
-    public bool AutoUpdate { get; set; }
     public ModelSize ModelSize { get; set; }
     public IReadOnlyDictionary<ModelSize, (string name, int vramMb)> AvailableTiers { get; }
 
@@ -41,17 +38,17 @@ public sealed class FirstRunChoices
 
     public ModelProvider Recommended => RecommendedFor(AvailableTiers);
 
-    // What choosing a provider downloads, as the catalog estimates it: the runtime files, plus the chosen tier's
-    // model for this computer or Claude Code's release (installed only when no copy runs, which the welcome cannot
-    // know before the server is up). Nothing is asked of any server before the player presses Continue, so this is an
-    // estimate shown as one (DownloadSize.Estimate); the real sizes come with the download itself.
+    // What choosing a provider downloads, as the catalog estimates it: llamafile and the chosen tier's model for this
+    // computer, Claude Code's release (installed only when no copy runs, which the welcome cannot know beforehand),
+    // nothing for the other hosted providers. Nothing is asked of any server before the player presses Continue, so
+    // this is an estimate shown as one (DownloadSize.Estimate); the real sizes come with the download itself.
     public long DownloadBytes(ModelProvider provider) =>
         RuntimeCatalog.DownloadBytes(provider == ModelProvider.Local ? ModelSize : null) + (provider == ModelProvider.ClaudeCode ? RuntimeCatalog.ClaudeCodeExpectedBytes : 0L);
 
-    public FirstRunResult Enable() => new(true, AutoUpdate, Provider, ModelSize);
+    public FirstRunResult Enable() => new(true, Provider, ModelSize);
 
-    // Dismissing turns automatic checks off and leaves the saved choices alone, so nothing downloads until the player asks.
-    public FirstRunResult Dismiss() => new(false, false, savedProvider, savedModelSize);
+    // Dismissing leaves the saved choices alone, so nothing downloads until the player asks.
+    public FirstRunResult Dismiss() => new(false, savedProvider, savedModelSize);
 }
 
 // One provider's row: the radio line (the circle at Radio's left, the title after it, the tag after the title,
@@ -60,20 +57,19 @@ public sealed class FirstRunChoices
 public sealed record WelcomeRow(Rect Radio, Rect Title, Rect Tag, Rect Size, Rect Description, Rect Picker);
 
 // Where the welcome's choices go inside the notice's extra slot, with no drawing: one row per provider, the tier
-// picker's slot inside the first row while that row is chosen, and the auto-update checkbox at the bottom.
-public sealed record WelcomeLayout(IReadOnlyList<WelcomeRow> Rows, Rect Checkbox)
+// picker's slot inside the first row while that row is chosen.
+public sealed record WelcomeLayout(IReadOnlyList<WelcomeRow> Rows)
 {
     public const float RowHeight = 24f;
     public const float DescriptionHeight = 44f;
     public const float PickerHeight = 30f;
     public const float RowGap = 8f;
-    public const float CheckboxHeight = 24f;
     public const float Indent = 28f;
     public const float SizeWidth = 120f;
     public const float TagGap = 8f;
 
     public static float Height(int rows, bool pickerShown) =>
-        (rows * (RowHeight + DescriptionHeight + RowGap)) + (pickerShown ? PickerHeight + RowGap : 0f) + CheckboxHeight;
+        (rows * (RowHeight + DescriptionHeight + RowGap)) + (pickerShown ? PickerHeight + RowGap : 0f);
 
     public static WelcomeLayout Compute(Rect extra, IReadOnlyList<string> titles, bool pickerInFirstRow, Func<string, float> measure)
     {
@@ -100,7 +96,7 @@ public sealed record WelcomeLayout(IReadOnlyList<WelcomeRow> Rows, Rect Checkbox
             y += RowGap;
             rows.Add(new WelcomeRow(radio, title, tag, size, description, picker));
         }
-        return new WelcomeLayout(rows, new Rect(extra.x, y, extra.width, CheckboxHeight));
+        return new WelcomeLayout(rows);
     }
 }
 
@@ -129,8 +125,7 @@ public static class WelcomeBanner
     }
 }
 
-// Shown once per launch while the runtime install is incomplete (for a hosted provider: the runtime files). One
-// decision, where answers come from, as three rows; Continue installs for the choice and chains into its next
+// Shown once per launch while the runtime install is incomplete. One decision, where answers come from, as rows; Continue installs for the choice and chains into its next
 // step (the consent notice and the sign-in for ChatGPT, the Runtime card for a server the player runs), Cancel
 // leaves the mod off until the player presses Install on the settings page.
 public sealed class Welcome : Notice
@@ -151,7 +146,7 @@ public sealed class Welcome : Notice
         this.settings = settings;
         this.runtime = runtime;
         this.account = account;
-        choices = new FirstRunChoices(settings.AutoUpdateCheck, settings.Provider, settings.ActiveModelSize, ModelTiers.Available(AICoreMod.VramMb));
+        choices = new FirstRunChoices(settings.Provider, settings.ActiveModelSize, ModelTiers.Available(AICoreMod.VramMb));
     }
 
     private static bool offered;
@@ -197,10 +192,6 @@ public sealed class Welcome : Notice
         var titles = providers.Select(ProviderNotice.ProviderName).ToList();
         var layout = WelcomeLayout.Compute(rect, titles, PickerShown, label => Text.CalcSize(label).x);
         for (var i = 0; i < providers.Count; i++) DrawRow(layout.Rows[i], providers[i], titles[i]);
-
-        var autoUpdate = choices.AutoUpdate;
-        Widgets.CheckboxLabeled(layout.Checkbox, "RWAI_AutoUpdate".Translate(), ref autoUpdate);
-        choices.AutoUpdate = autoUpdate;
     }
 
     private void DrawRow(WelcomeRow row, ModelProvider provider, string title)
@@ -246,11 +237,11 @@ public sealed class Welcome : Notice
         var result = choices.Enable();
         settings.ApplyFirstRun(result);
         runtime.ForgetInstalled();
-        runtime.Enable(result.ModelSize, result.AutoUpdate);
+        runtime.Enable(result.ModelSize);
         switch (result.Provider)
         {
             case ModelProvider.ChatGpt:
-                // the same path the accounts strip runs: the notice once per version, then the sign-in waits for the server
+                // the same path the accounts strip runs: the notice once per version, then the sign-in waits for the provider
                 if (ProviderNotice.Needed(settings)) ProviderNotice.Show(ModelProvider.ChatGpt, settings, account.RequestSignIn);
                 else account.RequestSignIn();
                 break;

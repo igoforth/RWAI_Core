@@ -17,16 +17,21 @@ public interface IModelHost
 }
 
 // A hosted provider as a host: start runs its first check or sign-in probe, readiness follows its status, and the
-// run lasts until the stop is asked for.
-public sealed class ProviderHost(IProvider provider, Func<CancellationToken, Task> start) : IModelHost
+// run lasts until the stop is asked for. observe, when given, sees every status the run reports.
+public sealed class ProviderHost(IProvider provider, Func<CancellationToken, Task> start, Action<ProviderStatus>? observe = null) : IModelHost
 {
     public async Task<HostExit> RunAsync(ModelSize size, Action<bool> onReady, CancellationToken stopToken)
     {
         ArgumentNullException.ThrowIfNull(onReady);
-        provider.StatusChanged = status => onReady(status.Ready);
+        provider.StatusChanged = status =>
+        {
+            observe?.Invoke(status);
+            onReady(status.Ready);
+        };
         try
         {
             await start(stopToken).ConfigureAwait(false);
+            observe?.Invoke(provider.Status);
             onReady(provider.Status.Ready);
             await Task.Delay(Timeout.InfiniteTimeSpan, stopToken).ConfigureAwait(false);
         }

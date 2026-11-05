@@ -1,6 +1,7 @@
 using AICore.Ledger;
 using AICore.Perception;
 using AICore.Profiles;
+using AICore.Providers;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -19,8 +20,16 @@ public class AICoreMod : Mod, ISettingsCardProvider
     public static AICoreMod? Instance { get; private set; }
     public static AICoreSettings? Settings { get; private set; }
     public static RuntimeSupervisor? Runtime { get; private set; }
-    // The server process, for the settings UI's account requests on its live transport.
+    // The server process that still answers for ChatGPT and Claude Code, for the settings UI's account requests on its
+    // live transport.
     public static ServerProcess? Server { get; private set; }
+    // A server the player runs, answered in process.
+    public static CustomServerProvider? CustomServer { get; private set; }
+    // Who answers while the runtime is enabled, by the chosen provider, and the transport that runs their jobs.
+    public static ModelHosts? Hosts { get; private set; }
+    public static JobRunner? Runner { get; private set; }
+    // One HTTP client for the downloads and the providers, alive for the game's lifetime.
+    public static HttpClient Http { get; } = RuntimeInstall.CreateHttpClient();
     // The hosted providers' accounts as the settings UI drives them, shared by the accounts strip and the Runtime card.
     public static ChatGptAccount? ChatGptAccount { get; private set; }
     public static ClaudeCodeAccount? ClaudeCodeAccount { get; private set; }
@@ -59,18 +68,37 @@ public class AICoreMod : Mod, ISettingsCardProvider
 
         var layout = new RuntimeLayout(Path.Combine(Directory.GetParent(GenFilePaths.ConfigFolderPath).ToStringSafe(), "RWAI"));
         _ = Directory.CreateDirectory(layout.Root);
+        layout.RemoveSuperseded();
         Layout = layout;
-        install = new RuntimeInstall(layout, () => settings.Provider, () => settings.IncludePrereleases);
+        install = new RuntimeInstall(layout, () => settings.Provider);
+        var http = Http;
+        var llamafile = new LlamafileProcess(layout, http);
+        var local = new LlamafileProvider(llamafile, http);
+        var custom = new CustomServerProvider(layout.Providers, http);
+        CustomServer = custom;
+        var modVersion = content.ModMetaData.ModVersion;
         var server = new ServerProcess(
             layout, Client,
             ServerProcess.ChooseEndpoint,
-            () => install.ServerVersion,
+            () => modVersion,
             () => settings.Provider);
         Server = server;
-        var runtime = new RuntimeSupervisor(install, server, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
+        var runner = new JobRunner(new Dictionary<Type, IJobBuilder>(), () => Ledger?.Session?.Query, fallback: () => server.Transport);
+        Runner = runner;
+        RuntimeSupervisor? supervisor = null;
+        var slots = new Dictionary<ModelProvider, ProviderSlot>
+        {
+            [ModelProvider.Local] = new(local, llamafile),
+            // while Starting the chip says the address is wanted rather than "busy"
+            [ModelProvider.CustomServer] = new(custom, new ProviderHost(custom, custom.StartAsync, status => supervisor?.SignInNeeded(status.NeedsLogin))),
+        };
+        var hosts = new ModelHosts(() => settings.Provider, slots, runner, Client, server);
+        Hosts = hosts;
+        var runtime = new RuntimeSupervisor(install, hosts, status => RuntimeActions.StatusKey(status, settings.Provider).Translate(), () => "RWAI_SignInNeeded".Translate());
+        supervisor = runtime;
         var chatGpt = new ChatGptAccount(() => server.Transport);
         var claude = new ClaudeCodeAccount(() => server.Transport);
-        var customServer = new CustomServerSetup(() => server.Transport);
+        var customServer = new CustomServerSetup(() => custom, () => settings.Provider == ModelProvider.CustomServer && runtime.State is not (RuntimeState.Disabled or RuntimeState.Faulted));
         static string ClaudeNotInstalled() => "RWAI_ClaudeNotInstalled".Translate();
         static string ClaudeNotReachable() => "RWAI_ClaudeNotReachable".Translate();
         static string ClaudeInstalling() => "RWAI_ClaudeInstallingShort".Translate();
@@ -82,7 +110,6 @@ public class AICoreMod : Mod, ISettingsCardProvider
         {
             chatGpt.Observe(status);
             claude.Observe(status);
-            customServer.Observe(status);
             // what the chip says while Starting: Claude Code being installed, the sign-in the provider waits for, or
             // the Claude Code the server could not find (the accounts strip has the details); anything else is "busy"
             var isClaude = string.Equals(status.Name, AICore.ClaudeCodeAccount.WireName, StringComparison.Ordinal);
@@ -95,7 +122,6 @@ public class AICoreMod : Mod, ISettingsCardProvider
         {
             chatGpt.Observe(accounts);
             claude.Observe(accounts);
-            customServer.Observe(accounts);
         };
         Runtime = runtime;
         ChatGptAccount = chatGpt;
@@ -138,7 +164,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         {
             // Only a finished install starts on its own; otherwise the welcome dialog offers to install.
             if (Settings.Enabled && runtime.IsInstalled(Settings.ActiveModelSize))
-                runtime.Enable(Settings.ActiveModelSize, Settings.AutoUpdateCheck);
+                runtime.Enable(Settings.ActiveModelSize);
         });
 
         Application.wantsToQuit += () =>
