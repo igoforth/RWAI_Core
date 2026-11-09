@@ -198,7 +198,7 @@ public abstract partial record ReplyShape
         internal override string GrammarTerm(GrammarWriter writer, string hint)
         {
             if (Max < 1 || Max < Min) throw new InvalidOperationException($"an array holds up to at least one item within its bounds, not {Min}..{Max}");
-            var item = Item.GrammarTerm(writer, hint + "_item");
+            var item = Item.GrammarTerm(writer, hint + "-item");
             var body = new StringBuilder(GrammarWriter.Literal("[")).Append(' ');
             var items = new StringBuilder(item);
             if (Max > 1)
@@ -246,7 +246,7 @@ public abstract partial record ReplyShape
         internal override JsonNode SchemaNode() => new JsonObject { ["anyOf"] = new JsonArray(Inner.SchemaNode(), new JsonObject { ["type"] = "null" }) };
 
         internal override string GrammarTerm(GrammarWriter writer, string hint) =>
-            writer.Rule(hint, GrammarWriter.Literal("null") + " | " + Inner.GrammarTerm(writer, hint + "_value"));
+            writer.Rule(hint, GrammarWriter.Literal("null") + " | " + Inner.GrammarTerm(writer, hint + "-value"));
     }
 
     private sealed record CustomShape(JsonNode Schema, string GrammarRules, string RootRule) : ReplyShape
@@ -374,11 +374,12 @@ internal sealed class GrammarWriter
         }
     }
 
+    // llama.cpp reads a rule name as letters, digits and hyphens only; any other character ends the grammar.
     private static string Sanitize(string hint)
     {
         var kept = new StringBuilder();
         foreach (var ch in hint)
-            kept.Append(char.IsAsciiLetterOrDigit(ch) || ch is '_' or '-' ? ch : '_');
+            kept.Append(char.IsAsciiLetterOrDigit(ch) || ch == '-' ? ch : '-');
         if (kept.Length == 0 || !char.IsAsciiLetter(kept[0])) kept.Insert(0, 'r');
         return kept.ToString();
     }

@@ -12,8 +12,11 @@ namespace AICore.Tests;
 internal sealed class GbnfGrammar
 {
     private static readonly Regex Token = new(
-        """(?<space>\s+)|(?<literal>"(?:[^"\\]|\\.)*")|(?<cls>\[(?:[^\]\\]|\\.)*\])|(?<name>[A-Za-z_][A-Za-z0-9_-]*)|(?<repeat>\{\d+(?:,\d*)?\})|(?<op>[|*+?()])""",
+        """(?<space>\s+)|(?<literal>"(?:[^"\\]|\\.)*")|(?<cls>\[(?:[^\]\\]|\\.)*\])|(?<name>[A-Za-z0-9_-]+)|(?<repeat>\{\d+(?:,\d*)?\})|(?<op>[|*+?()])""",
         RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture, TimeSpan.FromSeconds(5));
+
+    // A rule name as llama.cpp's grammar parser reads one.
+    private static readonly Regex RuleName = new("^[A-Za-z0-9-]+$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(5));
 
     private readonly Dictionary<string, List<List<object>>> rules = new(StringComparer.Ordinal);
 
@@ -25,12 +28,14 @@ internal sealed class GbnfGrammar
             var at = line.IndexOf("::=", StringComparison.Ordinal);
             if (at < 0) throw new ArgumentException($"not a rule: {line}", nameof(text));
             var name = line[..at].Trim();
+            if (!RuleName.IsMatch(name)) throw new ArgumentException($"llama.cpp takes letters, digits and hyphens in a rule name, not: {name}", nameof(text));
             var tokens = new List<(string Kind, string Text)>();
             foreach (Match m in Token.Matches(line[(at + 3)..]))
             {
                 foreach (var kind in new[] { "space", "literal", "cls", "name", "repeat", "op" })
                 {
                     if (!m.Groups[kind].Success) continue;
+                    if (kind == "name" && !RuleName.IsMatch(m.Value)) throw new ArgumentException($"llama.cpp takes letters, digits and hyphens in a rule name, not: {m.Value}", nameof(text));
                     if (kind != "space") tokens.Add((kind, m.Value));
                     break;
                 }

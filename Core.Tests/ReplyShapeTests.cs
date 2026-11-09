@@ -188,13 +188,28 @@ public class ReplyShapeTests
     }
 
     [Fact]
-    public void Field_names_become_unique_rule_names()
+    public void Field_names_become_unique_rule_names_of_letters_digits_and_hyphens()
     {
         var shape = ReplyShape.Obj(("a b", ReplyShape.Str(1, 3)), ("a_b", ReplyShape.Str(1, 3)), ("root", ReplyShape.Str(1, 3)), ("1st", ReplyShape.Enum("x")));
         var grammar = new GbnfGrammar(shape.ToGrammar());
         Assert.Equal("root", grammar.RuleNames.First());
-        Assert.Equal(["a_b", "a_b2", "c", "r1st", "root", "root2"], grammar.RuleNames.Order(StringComparer.Ordinal));
+        Assert.Equal(["a-b", "a-b2", "c", "r1st", "root", "root2"], grammar.RuleNames.Order(StringComparer.Ordinal));
         Assert.True(grammar.Accepts("""{"a b":"xy","a_b":"z","root":"q","1st":"x"}"""));
+    }
+
+    // llama.cpp refuses a grammar whose rule names hold anything else ("failed to parse grammar"), an underscore included.
+    [Fact]
+    public void Nested_rules_are_named_with_hyphens()
+    {
+        var shape = ReplyShape.Obj(
+            ("acq.8.fact.0", ReplyShape.Str(1, 9)),
+            ("open", ReplyShape.Arr(ReplyShape.Enum("open", "close"), 2, 2)),
+            ("retire", ReplyShape.Nullable(ReplyShape.Range(0, 2))));
+        var grammar = new GbnfGrammar(shape.ToGrammar());
+        Assert.All(grammar.RuleNames, name => Assert.Matches("^[A-Za-z0-9-]+$", name));
+        Assert.Contains("open-item", grammar.RuleNames);
+        Assert.Contains("retire-value", grammar.RuleNames);
+        Assert.Throws<ArgumentException>(() => new GbnfGrammar("root ::= open_item\nopen_item ::= \"x\""));
     }
 
     [Fact]
