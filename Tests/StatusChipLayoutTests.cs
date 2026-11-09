@@ -5,11 +5,16 @@ namespace AICore.Tests;
 public class StatusChipLayoutTests
 {
     [Theory]
-    [InlineData(false, 160f)]
-    [InlineData(true, 180f)]
-    public void Chip_widens_while_a_percentage_is_shown(bool showsProgress, float width)
+    [InlineData(52f)]
+    [InlineData(131.4f)]
+    public void Chip_is_as_wide_as_its_icon_text_and_padding(float textWidth)
     {
-        Assert.Equal(new Vector2(width, StatusChipLayout.Height), StatusChipLayout.Size(showsProgress));
+        var size = StatusChipLayout.Size(textWidth);
+        var text = StatusChipLayout.TextRect(new Rect(0f, 0f, size.x, size.y));
+
+        Assert.Equal(StatusChipLayout.Height, size.y);
+        Assert.Equal(Mathf.Ceil(textWidth) + StatusChipLayout.IconSize + (3 * StatusChipLayout.IconPadding), size.x);
+        Assert.Equal(Mathf.Ceil(textWidth), text.width);
     }
 
     [Fact]
@@ -39,7 +44,7 @@ public class StatusChipLayoutTests
     [Fact]
     public void Main_menu_chip_hugs_the_bottom_right_corner()
     {
-        var size = StatusChipLayout.Size(false);
+        var size = StatusChipLayout.Size(52f);
         var rect = StatusChipLayout.MainMenuRect(new Vector2(1920f, 1080f), size);
 
         Assert.Equal(1920f - StatusChipLayout.MainMenuMargin, rect.xMax);
@@ -50,7 +55,7 @@ public class StatusChipLayoutTests
     [Fact]
     public void Play_screen_chip_hugs_the_right_edge_at_the_given_top()
     {
-        var size = StatusChipLayout.Size(true);
+        var size = StatusChipLayout.Size(131f);
         var rect = StatusChipLayout.PlayScreenRect(1920f, 700f, size);
 
         Assert.Equal(1920f - StatusChipLayout.PlayScreenMargin, rect.xMax);
@@ -61,7 +66,7 @@ public class StatusChipLayoutTests
     [Fact]
     public void Fallback_chip_sits_left_of_the_controls_column_at_its_foot()
     {
-        var size = StatusChipLayout.Size(false);
+        var size = StatusChipLayout.Size(52f);
         var rect = StatusChipLayout.FallbackRect(new Vector2(1920f, 1080f), size);
 
         Assert.Equal(1920f - StatusChipLayout.ColumnWidth - StatusChipLayout.PlayScreenMargin, rect.xMax);

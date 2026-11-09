@@ -12,8 +12,8 @@ public static class StatusChipLayout
     public const float MainMenuMargin = 10f;
     public const float PlayScreenMargin = 2f;
 
-    // Wider only while a download percentage is part of the text.
-    public static Vector2 Size(bool showsProgress) => new(showsProgress ? 180f : 160f, Height);
+    // As wide as the icon, the text and the padding around them, so a short status makes a short chip.
+    public static Vector2 Size(float textWidth) => new(Mathf.Ceil(textWidth) + IconSize + (3 * IconPadding), Height);
 
     public static Rect IconRect(Rect chip) =>
         new(chip.x + IconPadding, chip.y + ((chip.height - IconSize) / 2), IconSize, IconSize);
@@ -63,10 +63,28 @@ public static class StatusChip
     private static ServerStatusSnapshot Current =>
         AICoreMod.Runtime?.Snapshot ?? ServerStatusSnapshot.From(RuntimeState.Disabled, 0, status => ("RWAI_" + status).Translate());
 
+    // The last text measured and its width in the chip's font; the status text changes rarely, the chip draws each frame.
+    private static string? measuredText;
+    private static float measuredWidth;
+
+    private static Vector2 Size(ServerStatusSnapshot status)
+    {
+        var text = status.Text;
+        if (!string.Equals(text, measuredText, StringComparison.Ordinal))
+        {
+            var font = Text.Font;
+            Text.Font = GameFont.Small;
+            measuredWidth = Text.CalcSize(text).x;
+            Text.Font = font;
+            measuredText = text;
+        }
+        return StatusChipLayout.Size(measuredWidth);
+    }
+
     public static void DrawMainMenu()
     {
         var status = Current;
-        var size = StatusChipLayout.Size(status.ShowsProgress);
+        var size = Size(status);
         Draw(StatusChipLayout.MainMenuRect(new Vector2(UI.screenWidth, UI.screenHeight), size), status, backgroundAlpha: 0.8f);
     }
 
@@ -74,7 +92,7 @@ public static class StatusChip
     public static void DrawPlayScreen(ref float y)
     {
         var status = Current;
-        var size = StatusChipLayout.Size(status.ShowsProgress);
+        var size = Size(status);
         y -= size.y;
         Draw(StatusChipLayout.PlayScreenRect(UI.screenWidth, y, size), status, backgroundAlpha: 0.4f);
     }
@@ -83,7 +101,7 @@ public static class StatusChip
     public static void DrawFallback()
     {
         var status = Current;
-        var size = StatusChipLayout.Size(status.ShowsProgress);
+        var size = Size(status);
         Draw(StatusChipLayout.FallbackRect(new Vector2(UI.screenWidth, UI.screenHeight), size), status, backgroundAlpha: 0.4f);
     }
 
