@@ -63,22 +63,37 @@ public static class StatusChip
     private static ServerStatusSnapshot Current =>
         AICoreMod.Runtime?.Snapshot ?? ServerStatusSnapshot.From(RuntimeState.Disabled, 0, status => ("RWAI_" + status).Translate());
 
-    // The last text measured and its width in the chip's font; the status text changes rarely, the chip draws each frame.
+    // Widths in the chip's font: the last text measured, and the widest of the resting status words in the language
+    // and for the provider they were measured in. The chip keeps that widest width so it does not change size as the
+    // state changes, and grows past it only for a longer text (a download, a sign-in, Claude Code's install).
     private static string? measuredText;
     private static float measuredWidth;
+    private static LoadedLanguage? steadyLanguage;
+    private static ModelProvider steadyProvider;
+    private static float steadyWidth;
 
     private static Vector2 Size(ServerStatusSnapshot status)
     {
+        var font = Text.Font;
+        Text.Font = GameFont.Small;
         var text = status.Text;
         if (!string.Equals(text, measuredText, StringComparison.Ordinal))
         {
-            var font = Text.Font;
-            Text.Font = GameFont.Small;
             measuredWidth = Text.CalcSize(text).x;
-            Text.Font = font;
             measuredText = text;
         }
-        return StatusChipLayout.Size(measuredWidth);
+        var language = LanguageDatabase.activeLanguage;
+        var provider = AICoreMod.Settings?.Provider ?? ModelProvider.Local;
+        if (!ReferenceEquals(language, steadyLanguage) || provider != steadyProvider)
+        {
+            steadyWidth = 0f;
+            foreach (var resting in Enum.GetValues<ServerStatus>())
+                steadyWidth = Mathf.Max(steadyWidth, Text.CalcSize(RuntimeActions.StatusKey(resting, provider).Translate()).x);
+            steadyLanguage = language;
+            steadyProvider = provider;
+        }
+        Text.Font = font;
+        return StatusChipLayout.Size(Mathf.Max(measuredWidth, steadyWidth));
     }
 
     public static void DrawMainMenu()
