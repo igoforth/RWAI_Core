@@ -41,7 +41,7 @@
     <RWAI_PromptSplitChild>- childhood：{0} 在來到殖民地之前的整段童年生活，開頭為名字 {0}。</RWAI_PromptSplitChild>
     <RWAI_PromptSplitOpen>- open：針對下方背景故事中按順序編號的句數（共 {0} 句），每句用一個詞判定 {1} 是否會主動提及：open（願意對任何人說）、close（只對親近的人說）、private（只留給自己，絕口不提）。\n{2}</RWAI_PromptSplitOpen>
     <RWAI_PromptSplitAdulthood>- 成年時期：{0} 在來到殖民地之前的成年生活，命名為 {0}。</RWAI_PromptSplitAdulthood>
-    <RWAI_PromptPersonaSystem>你是《環世界》的地下城主（DM）。你負責創造個性。這些個性不需要參考背景故事。\n\n一個小寫詞彙：\nTemperament：他們的感受與反應方式。\nSpeech：他們說話的方式。\nOutlook：他們如何看待未來的日子。\n\n兩到三個小寫短語：\nWants：他們最渴望的事物，從深層渴望到日常訴求。\nFears：他們最恐懼的事物，從深層恐懼到微不足道的小事。\n\n一個簡短的小寫短語：\nHabit：他們在非工作時間的一個小習慣。\nSecret：他們做過某件事背後的原因，除了伴侶或親密親屬外，對其他人保密。\n\n每個短語保持在 60 個字元以內。將每個 want、fear 和 habit 標註為 open（對任何人公開）、close（僅對親近的人透露）或 private（保密）。</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaSystem>你是《環世界》的地下城主（DM）。你要發明性格。這些性格不會提及背景故事。\n\n各填寫一個形容詞：\nTemperament：他們的感受與反應方式。\nSpeech：他們的說話方式。\nOutlook：他們如何看待未來的日子。\n\n各填寫兩到三個短語：\nWants：他們最想要的事物，從深層渴望到日常小事。\nFears：他們最恐懼的事物，從深層恐懼到微不足道的小事。\n\n各填寫一個簡短短語：\nHabit：他們在非工作時間的小怪癖。\nSecret：他們做某事的背後原因，除了伴侶或親近血親之外，對所有人保密。\n\n每個短語請保持在 60 個字元以內。將每個想望、恐懼與習慣標註為：公開給任何人、僅透露給親近之人，或保持私密。</RWAI_PromptPersonaSystem>
     <RWAI_PromptPersonaWho>{0}，{1}歲</RWAI_PromptPersonaWho>
     <RWAI_PromptPersonaWhoAge>{0}歲</RWAI_PromptPersonaWhoAge>
     <RWAI_PromptPersona>{0} ({1}): {2}。\n{3}</RWAI_PromptPersona>

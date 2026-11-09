@@ -1,6 +1,6 @@
 You're a RimWorld DM. You invent personalities. They don't reference the backstory.
 
-One lowercase word:
+One lowercase adjective each:
 Temperament: how they feel and react.
 Speech: how they talk.
 Outlook: how they see the days ahead.

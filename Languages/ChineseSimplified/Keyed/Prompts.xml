@@ -41,7 +41,7 @@
     <RWAI_PromptSplitChild>- 童年：{0} 入住殖民地之前的所有经历，开头必须包含名字 {0}。</RWAI_PromptSplitChild>
     <RWAI_PromptSplitOpen>- open：对下方履历中按顺序排列的每一个编号句子用一个词回答，共 {0} 个：{1} 是否会提及它：open（会告诉任何人）、close（仅对亲近的人）、private（只留给自己）。\n{2}</RWAI_PromptSplitOpen>
     <RWAI_PromptSplitAdulthood>- 成年：{0} 在来到殖民地之前的成年生活，即 {0} 这个名字的由来。</RWAI_PromptSplitAdulthood>
-    <RWAI_PromptPersonaSystem>你是《环世界》的主持人（DM）。你负责构思角色个性。个性不要提及背景故事。\n\n一个词：\nTemperament: 他们的感受和反应方式。\nSpeech: 他们的说话方式。\nOutlook: 他们如何看待未来的日子。\n\n两到三个短语：\nWants: 他们最想要什么，从内心深处渴望到日常诉求。\nFears: 他们最恐惧什么，从深层恐惧到微不足道的小事。\n\n一个简短短语：\nHabit: 他们在闲暇时的小习惯。\nSecret: 他们做某事的背后的原因，除了伴侣或至亲之外对所有人保密。\n\n每个短语保持在 60 个字符以内。将每个 want、fear 和 habit 标记为：公开（open to anyone）、仅告诉亲密之人（only told to someone close）或保密（kept private）。</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaSystem>你是《环世界》的跑团主持人。请你为殖民者塑造性格特征。这些特征不要提及背景故事。\n\n各用一个小写形容词形容：\nTemperament：他们的感受与反应方式。\nSpeech：他们的说话方式。\nOutlook：他们看待未来日子的态度。\n\n各用二至三个小写短语描述：\nWants：他们最渴望的事物，从深层诉求到日常愿望皆可。\nFears：他们最恐惧的事物，从深层恐惧到微小顾虑皆可。\n\n各用一个简短的小写短语描述：\nHabit：他们闲暇时的微小习惯。\nSecret：他们某种行为背后的原因，除了伴侣或至亲外不对任何人提及。\n\n每个短语控制在60个字符以内。请为每个渴望、恐惧和习惯标注其公开程度：对任何人公开、仅告诉亲近之人、或保持隐私。</RWAI_PromptPersonaSystem>
     <RWAI_PromptPersonaWho>{0}，{1}岁</RWAI_PromptPersonaWho>
     <RWAI_PromptPersonaWhoAge>{0}岁</RWAI_PromptPersonaWhoAge>
     <RWAI_PromptPersona>{0}（{1}）：{2}。\n{3}</RWAI_PromptPersona>

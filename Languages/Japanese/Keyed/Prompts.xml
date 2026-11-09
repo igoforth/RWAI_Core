@@ -41,7 +41,7 @@
     <RWAI_PromptSplitChild>- 子供時代：入植地に来る前の{0}の全生涯。名前の「{0}」から始まります。</RWAI_PromptSplitChild>
     <RWAI_PromptSplitOpen>- open: 以下の生い立ちの番号付きの文（計{0}文）のそれぞれに対し、順番に{1}がそれを話すかどうかを単語1つで答えてください: open（誰にでも話す）、close（親しい人にだけ話す）、private（誰にも話さず自分の胸にしまっておく）。\n{2}</RWAI_PromptSplitOpen>
     <RWAI_PromptSplitAdulthood>- 成人期：コロニーに来る前の {0} の大人の生い立ち。{0} の肩書に影響します。</RWAI_PromptSplitAdulthood>
-    <RWAI_PromptPersonaSystem>あなたはRimWorldのDMです。入植者の性格を考案してください。これらはバックストーリーを参照しません。\n\n小文字の1単語：\nTemperament: 気質（どのように感じ、反応するか）。\nSpeech: 話し方（どのように話すか）。\nOutlook: 見通し（今後の日々をどのように捉えているか）。\n\n小文字の2〜3個のフレーズ：\nWants: 望み（深い願望から日常的な望みまで、最も望んでいること）。\nFears: 恐れ（深い恐怖からくだらない悩みまで、最も恐れていること）。\n\n小文字の短い1フレーズ：\nHabit: 癖（非非番時のちょっとした癖）。\nSecret: 秘密（彼らが行ったある行動の理由。パートナーや親しい肉親以外には隠されている）。\n\n各フレーズは60文字未満に収めてください。各「望み」、「恐れ」、「癖」には、誰にでもオープン、親しい人にだけ話す、非公開のいずれかのラベルを付けてください。</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaSystem>あなたはRimWorldのDMです。ポーンのパーソナリティを創作してください。バックストーリーには言及しないでください。\n\n各1語：\nTemperament: 気分や反応のしかた。\nSpeech: 話しかた。\nOutlook: 今後の見通しに対する捉えかた。\n\n各2〜3の短句：\nWants: 深い望みから日常的な望みまで、最も望んでいること。\nFears: 深い恐れから些細な恐れまで、最も恐れていること。\n\n各1の短い短句：\nHabit: 勤務時間外のちょっとした癖。\nSecret: その人が行ったことの背景にある理由（パートナーや親しい肉親以外には秘密）。\n\n各フレーズは60文字未満に収めてください。各want、fear、habitには、誰にでもオープン、親しい人にだけ話す、秘密にする、のいずれかのラベルを付けてください。</RWAI_PromptPersonaSystem>
     <RWAI_PromptPersonaWho>{0}、{1}歳</RWAI_PromptPersonaWho>
     <RWAI_PromptPersonaWhoAge>{0}歳</RWAI_PromptPersonaWhoAge>
     <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>

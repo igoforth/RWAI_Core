@@ -41,30 +41,12 @@
     <RWAI_PromptSplitChild>- lapsepõlv: kogu {0} elukäik enne kolooniat, mis algab nimega {0}.</RWAI_PromptSplitChild>
     <RWAI_PromptSplitOpen>- open: üks sõna iga allpool oleva päritolu nummerdatud lause kohta, kokku {0}, järjekorras: kas {1} võtaks selle teemaks: open (räägiks kõigile), close (ainult kellelegi lähedasele), private (hoiab enda teada).\n{2}</RWAI_PromptSplitOpen>
     <RWAI_PromptSplitAdulthood>- täiskasvanuiga: tegelase {0} täiskasvanuelu enne kolooniat, mis andis tegelasele nime {0}.</RWAI_PromptSplitAdulthood>
-    <RWAI_PromptPersonaSystem>Oled RimWorldi mängujuht. Sa mõtled välja isiksusi. Need ei viita taustaloole.\n\nÜks väiketähes sõna:\nTemperament: kuidas nad end tunnevad ja reageerivad.\nSpeech: kuidas nad räägivad.\nOutlook: kuidas nad näevad eelseisvaid päevi.\n\nKaks või kolm väiketähes fraasi:\nWants: mida nad kõige rohkem tahavad, sügavast kuni igapäevaseni.\nFears: mida nad kõige rohkem kardavad, sügavast kuni tühiseni.\n\nÜks lühike väiketähes fraas:\nHabit: nende väike iseärasus töövälisel ajal.\nSecret: põhjus millegi tehtu taga, mida varjatakse kõigi eest, välja arvatud partneri või lähedase sugulase eest.\n\nIga fraas jääb alla 60 märgi. Märgista iga soov, hirm ja harjumus kui kõigile avatud, räägitud vaid kellelegi lähedasele või hoitud saladuses.</RWAI_PromptPersonaSystem>
+    <RWAI_PromptPersonaSystem>Oled RimWorldi mängujuht. Mõtled välja isiksusi. Need ei viita taustaloole.\n\nIgaüks üks väiketähes omadussõna:\nTemperament: kuidas nad tunnevad ja reageerivad.\nSpeech: kuidas nad räägivad.\nOutlook: kuidas nad näevad tulevasi päevi.\n\nKaks või kolm väiketähes fraasi:\nWants: mida nad kõige rohkem tahavad, sügavast kuni igapäevaseni.\nFears: mida nad kõige rohkem kardavad, sügavast kuni tühiseni.\n\nÜks lühike väiketähes fraas:\nHabit: nende väike omapära teenistusest vabal ajal.\nSecret: põhjus millegi taga, mida nad tegid, varjatud kõigi eest peale partneri või lähedase sugulase.\n\nIga fraas jääb alla 60 märgi. Märgista iga want, fear ja habit kui open to anyone, only told to someone close või kept private.</RWAI_PromptPersonaSystem>
     <RWAI_PromptPersonaWho>{0}, {1}</RWAI_PromptPersonaWho>
     <RWAI_PromptPersonaWhoAge>{0}</RWAI_PromptPersonaWhoAge>
     <RWAI_PromptPersona>{0} ({1}): {2}.\n{3}</RWAI_PromptPersona>
     <RWAI_PromptPersonaUntraited>{0} ({1}).\n{2}</RWAI_PromptPersonaUntraited>
-    <RWAI_PromptSaga>Kolonist {0} saaga. Vanus: {1}. Sugu: {2}. Iseloomujooned: {3}.
-
-Isiku {0} pärinevus:
-{4}
-
-Isiku {0} persona: {5}
-
-Saaga siiamaani, vanim enne, iga sissekanne koos selle numbriga nurksulgudes:
-{6}
-
-Hetk, millest isikust {0} räägitakse veel aastaid:
-{7}
-Selle ümber, kuidas {0} seda koges:
-{8}
-Teised nendes sündmustes: {9}.
-
-Kirjuta text: saaga järgmine sissekanne, üks või kaks lauset, mis algavad nimega {0}, jutustades sellest hetkest nii, nagu mängujuht meenutab tegu laua taga. Püsi sündmuste juures nii, nagu need on kirja pandud, sealhulgas kes mida kellele tegi; persona värvib seda, kuidas {0} sellele hetkele vastu astus.
-{10}
-Kirjuta nende juhiste keeles ja hoia nimed täpselt sellisena, nagu need on kirjutatud.</RWAI_PromptSaga>
+    <RWAI_PromptSaga>Kolonist {0} saaga. Vanus: {1}. Sugu: {2}. Iseloomujooned: {3}.\n\nIsiku {0} pärinevus:\n{4}\n\nIsiku {0} persona: {5}\n\nSaaga siiamaani, vanim enne, iga sissekanne koos selle numbriga nurksulgudes:\n{6}\n\nHetk, millest isikust {0} räägitakse veel aastaid:\n{7}\nSelle ümber, kuidas {0} seda koges:\n{8}\nTeised nendes sündmustes: {9}.\n\nKirjuta text: saaga järgmine sissekanne, üks või kaks lauset, mis algavad nimega {0}, jutustades sellest hetkest nii, nagu mängujuht meenutab tegu laua taga. Püsi sündmuste juures nii, nagu need on kirja pandud, sealhulgas kes mida kellele tegi; persona värvib seda, kuidas {0} sellele hetkele vastu astus.\n{10}\nKirjuta nende juhiste keeles ja hoia nimed täpselt sellisena, nagu need on kirjutatud.</RWAI_PromptSaga>
     <RWAI_PromptSagaRoom>Seejärel kirjuta retire: null, kuna saagas on uue sissekande jaoks ruumi.</RWAI_PromptSagaRoom>
     <RWAI_PromptSagaFull>Saaga mahutab {0} sissekannet, mis on selle limiit, seega üks sissekanne peab tegema ruumi. Seejärel kirjuta retire: selle sissekande kantsulgudes olev number, mis on tegelase {1} loo jaoks kõige vähem oluline, või -1, et jätta saaga selliseks, nagu see on, ja uuest hetkest loobuda.</RWAI_PromptSagaFull>
     <RWAI_PromptMomentReason>{0}; {1}</RWAI_PromptMomentReason>
