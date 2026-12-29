@@ -2,7 +2,7 @@
   <name>RimWorldAI Core</name>
   <author>Trojan</author>
   <packageId>trojan.aicore</packageId>
-  <modVersion>0.0.21.0</modVersion>
+  <modVersion>0.0.22.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>

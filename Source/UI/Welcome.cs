@@ -252,7 +252,8 @@ public sealed class Welcome : Notice
                 else claude.RequestSetup();
                 break;
             case ModelProvider.CustomServer:
-                AICoreMod.OpenRuntimeCard();
+                if (ProviderNotice.Needed(settings)) ProviderNotice.Show(ModelProvider.CustomServer, settings, AICoreMod.OpenRuntimeCard);
+                else AICoreMod.OpenRuntimeCard();
                 break;
             default:
                 break;

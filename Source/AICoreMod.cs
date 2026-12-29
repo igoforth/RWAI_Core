@@ -85,7 +85,7 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var http = Http;
         var llamafile = new LlamafileProcess(layout, http);
         var local = new LlamafileProvider(llamafile, http);
-        var custom = new CustomServerProvider(layout.Providers, http);
+        var custom = new CustomServerProvider(layout.Providers, http, schema => Prompts.Text(Prompts.Replies.JsonOnly, schema));
         CustomServer = custom;
         var claudeCode = new ClaudeCodeProvider(layout, new ProcessRunner(), http);
         ClaudeCode = claudeCode;
@@ -122,10 +122,10 @@ public class AICoreMod : Mod, ISettingsCardProvider
         var ledger = new LedgerHost(new LedgerFiles(layout.Ledgers));
         Ledger = ledger;
         var events = new EventFeed(() => ledger.Session, () => Settings?.RecordEvents ?? true);
-        // Memories are sorted on their own while the player plays whenever the runtime is Online, which on a hosted
-        // provider means signed in and ready; the notice's Continue covers that use.
+        // Memories are sorted on their own while the player plays whenever the runtime is Online and the player has read
+        // the notice version that names them.
         var consolidator = new Consolidator(new LullDetector(), () => ledger.Session,
-            () => runtime.Snapshot.Status == ServerStatus.Online,
+            () => runtime.Snapshot.Status == ServerStatus.Online && NoticeRead(ProviderNotice.MemoriesVersion),
             () => Settings?.RecordEvents ?? true, Client);
         _ = events.Listen((_, envelope) => consolidator.Perceived(envelope));
         Events = events;

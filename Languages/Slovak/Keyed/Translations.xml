@@ -104,12 +104,13 @@
 - Texty kníh: druh knihy, jej kvalita, samotný názov a popis z hry a to, čo čítanie knihy naučí alebo spôsobí.
 - Epitafy: keď je niekto, koho kolónia poznala, uložený do hrobu, jeho meno, pohlavie, vek, dátum úmrtia a príbeh a to, ako zomrel, podľa záznamov kolónie.
 - Legendy relikvií: názov, druh a materiál relikvie a názov, kultúra, mémy, božstvá a popis jej ideológie.
+- Rozhovory kolonistov: mená hovoriacich, ich vek, pohlavie, príbehy, spomienky, nálady, myšlienky, potreby, zranenia, čomu sa venujú a ich vzájomné názory; čo o sebe vedia, spoločné nedávne udalosti alebo nebezpečenstvá a predchádzajúce rozhovory; ktokoľvek nablízku a čo robí, alebo ktokoľvek, o kom sa hovorí, spolu s jeho príbehom, stranou a nedávnymi činmi; miesto, počasie a denná doba; a čo rozhovor vyvolalo.
 - Spomienky kolonisov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich skoršie spomienky.
 - Príbehy ľudí: meno osoby, vek, pohlavie, črty, zručnosti, presvedčenie a príbehy z pozadia v hre pre príbeh o tom, odkiaľ pochádzajú a ako sa správajú; a pri veľkom skutku alebo strate aj daná udalosť s okolitými okolnosťami a doteraz napísaným príbehom.
 
 Čo nikdy neopustí váš počítač: vaše uloženia hry, záznam udalostí uchovávaný v tomto počítači, ID predmetov a cokolvek z iných módov.
 
-Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, umenie a knihy sa popisujú, keď ich otvoríte, epitafy sa píšu, keď je niekto pochovaný, a legendy relikvií, keď si relikviu pozriete, takže RimWorldAI posiela požiadavky samostatne počas hrania; Pokračovať to umožní.
+Rozhovory sa píšu, keď sa kolonisti rozprávajú, spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, umenie a knihy sa popisujú, keď ich otvoríte, epitafy sa píšu, keď je niekto pochovaný, a legendy relikvií, keď si relikviu pozriete, takže RimWorldAI posiela požiadavky samostatne počas hrania; Pokračovať to umožní.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Platia akékoľvek podmienky servera, na ktorý tento mód nasmerujete. Ak ide o program v tomto počítači, nič nejde ďalej než do daného programu; ak ide o váš stroj niekde inde, požiadavky putujú tam cez vašu sieť.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia do
 - Texty kníh: druh knihy, jej kvalita, samotný názov a popis z hry a to, čo čítanie knihy naučí alebo spôsobí.
 - Epitafy: keď je niekto, koho kolónia poznala, uložený do hrobu, jeho meno, pohlavie, vek, dátum úmrtia a príbeh a to, ako zomrel, podľa záznamov kolónie.
 - Legendy relikvií: názov, druh a materiál relikvie a názov, kultúra, mémy, božstvá a popis jej ideológie.
+- Rozhovory kolonistov: mená hovoriacich, ich vek, pohlavie, príbehy, spomienky, nálady, myšlienky, potreby, zranenia, čomu sa venujú a ich vzájomné názory; čo o sebe vedia, spoločné nedávne udalosti alebo nebezpečenstvá a predchádzajúce rozhovory; ktokoľvek nablízku a čo robí, alebo ktokoľvek, o kom sa hovorí, spolu s jeho príbehom, stranou a nedávnymi činmi; miesto, počasie a denná doba; a čo rozhovor vyvolalo.
 - Spomienky kolonistov: meno kolonistu, vek, pohlavie, črty a nálada; udalosti, ktoré prežili (listy a správy, úmrtia, zranenia, psychické zrútenia, nájazdy a iné incidenty, príbehy, rozhovory a silné myšlienky s menami ostatných zúčastnených kolonistov); a ich predchádzajúce spomienky.
 - Príbehy ľudí: meno osoby, vek, pohlavie, črty, zručnosti, presvedčenie a príbehy z pozadia v hre (o tom, odkiaľ pochádzajú a ako sa správajú); a v prípade veľkého skutku alebo straty aj daná udalosť s okolitým kontextom a doteraz napísaným príbehom.
 
 Čo nikdy neopúšťa váš počítač: vaše uloženia hry, záznam udalostí uložený v tomto počítači, ID predmetov, identita vášho účtu a čokoľvek z iných módov.
 
-Spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, umenie a knihy sa popisujú, keď ich otvoríte, epitafy sa píšu, keď je niekto pochovaný, a legendy relikvií, keď si relikviu pozriete. RimWorldAI teda posiela požiadavky automaticky počas hrania bez toho, aby sa zakaždým pýtal; tlačidlo Pokračovať to umožní.
+Rozhovory sa píšu, keď sa kolonisti rozprávajú, spomienky sa triedia, kým kolonisti spia, príbehy sa píšu, keď sa ľudia dostanú do pozornosti kolónie, umenie a knihy sa popisujú, keď ich otvoríte, epitafy sa píšu, keď je niekto pochovaný, a legendy relikvií, keď si relikviu pozriete. RimWorldAI teda posiela požiadavky automaticky počas hrania bez toho, aby sa zakaždým pýtal; tlačidlo Pokračovať to umožní.
 
 {1}
 

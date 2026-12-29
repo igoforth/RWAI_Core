@@ -104,12 +104,13 @@ Ami elhagyja a számítógépedet:
 - Könyvek szövegei: a könyv fajtája, minősége, a játék saját címe és leírása hozzá, valamint az, amit az olvasása tanít vagy kivált.
 - Sírfeliratok: amikor valakit, akit a kolónia ismert, sírba helyeznek, a neve, neme, kora, halálának dátuma és története, valamint az, hogyan halt meg a kolónia feljegyzései szerint.
 - Ereklyék legendái: az ereklye neve, fajtája és anyaga, valamint ideológiájának neve, kultúrája, mémjei, istenségei és leírása.
+- Telepesek beszélgetései: a beszélők neve, kora, neme, történetei, emlékei, hangulata, gondolatai, szükségletei, sérülései, éppen végzett tevékenysége és egymásról alkotott véleménye; mit tudnak egymásról, a közös közelmúltbeli események vagy veszélyek és a korábbi beszélgetések; bárki a közelben és amit éppen csinál, vagy bárki, akiről szó esik, a történetével, oldalával és közelmúltbeli tetteivel együtt; a helyszín, az időjárás és a napszak; valamint ami kiváltotta a beszélgetést.
 - Telepesek emlékei: a telepes neve, kora, neme, jellemvonásai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, jellemvonásai, jártasságai, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); hősies tettekről vagy veszteségekről szóló események a környező körülményekkel és az eddig megírt történettel együtt.
 
 Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgyak azonosítói (ID-k) és bármilyen más modból származó adat.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások és könyvek leírása a megnyitásukkor készül el, a sírfeliratok akkor íródnak, amikor valakit eltemetnek, az ereklyék legendái pedig akkor, amikor megnézel egy ereklyét, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
+A beszélgetések akkor íródnak, amikor a telepesek beszélgetnek, az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor az emberek a kolónia figyelmének középpontjába kerülnek, a műalkotások és könyvek leírása a megnyitásukkor készül el, a sírfeliratok akkor íródnak, amikor valakit eltemetnek, az ereklyék legendái pedig akkor, amikor megnézel egy ereklyét, így a RimWorldAI játék közben magától küld kéréseket; a Folytatás gomb ezt engedélyezi.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Bármilyen feltételek is érvényesek, azok annak a szervernek a feltételei, amelyre a modot irányítod. Ha ez egy program ezen a számítógépen, semmi sem jut túl azon a meglévő programon; ha a saját géped máshol, a kérések a hálózatodon keresztül utaznak oda.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Ami elhagyja a számítógépedet:
 - Könyvek szövegei: a könyv fajtája, minősége, a játék saját címe és leírása hozzá, valamint az, amit az olvasása tanít vagy kivált.
 - Sírfeliratok: amikor valakit, akit a kolónia ismert, sírba helyeznek, a neve, neme, kora, halálának dátuma és története, valamint az, hogyan halt meg a kolónia feljegyzései szerint.
 - Ereklyék legendái: az ereklye neve, fajtája és anyaga, valamint ideológiájának neve, kultúrája, mémjei, istenségei és leírása.
+- Telepesek beszélgetései: a beszélők neve, kora, neme, történetei, emlékei, hangulata, gondolatai, szükségletei, sérülései, éppen végzett tevékenysége és egymásról alkotott véleménye; mit tudnak egymásról, a közös közelmúltbeli események vagy veszélyek és a korábbi beszélgetések; bárki a közelben és amit éppen csinál, vagy bárki, akiről szó esik, a történetével, oldalával és közelmúltbeli tetteivel együtt; a helyszín, az időjárás és a napszak; valamint ami kiváltotta a beszélgetést.
 - Telepesek emlékei: a telepes neve, kora, neme, tulajdonságai és hangulata; a megélt események (levelek és üzenetek, halálesetek, sérülések, idegösszeomlások, rajtaütések és egyéb incidensek, történetek, beszélgetések és erős gondolatok, a többi érintett telepes nevével együtt); valamint a korábbi emlékeik.
 - Személyek történetei: egy személy neve, kora, neme, tulajdonságai, képességei, hite és a játék háttértörténetei (hogy honnan származik és hogyan viselkedik); illetve egy nagy tett vagy veszteség esetén maga az esemény a környező körülményekkel és az eddig megírt történettel együtt.
 
 Ami soha nem hagyja el a számítógépedet: a mentési fájljaid, az ezen a számítógépen tárolt eseménynapló, a tárgy-azonosítók, a fiókod azonosítója és bármi más modokból.
 
-Az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások és könyvek leírása a megnyitásukkor készül, a sírfeliratok akkor íródnak, amikor valakit eltemetnek, az ereklyék legendái pedig akkor, amikor megnézel egy ereklyét. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
+A beszélgetések akkor íródnak, amikor a telepesek beszélgetnek, az emlékek rendszerezése a telepesek alvása közben történik, a történetek akkor íródnak, amikor a személyek a kolónia figyelmébe kerülnek, a műalkotások és könyvek leírása a megnyitásukkor készül, a sírfeliratok akkor íródnak, amikor valakit eltemetnek, az ereklyék legendái pedig akkor, amikor megnézel egy ereklyét. Így a RimWorldAI magától küldi a kéréseket játék közben, anélkül, hogy minden alkalommal rákérdezne; a Folytatás gomb ezt engedélyezi.
 
 {1}
 

@@ -299,8 +299,6 @@ public static class Pronouns
 
     public static string GenderLabel(PawnGender gender) => gender switch { PawnGender.Male => "male", PawnGender.Female => "female", _ => "none" };
 
-    public static string Noun(PawnGender gender) => gender switch { PawnGender.Male => "man", PawnGender.Female => "woman", _ => "person" };
-
     public static string Capitalize(string text)
     {
         ArgumentNullException.ThrowIfNull(text);

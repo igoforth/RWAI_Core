@@ -104,12 +104,13 @@ Lo que sale de tu computadora:
 - Textos de libros: el tipo de libro, su calidad, el título y la descripción propios del juego y lo que enseña o provoca su lectura.
 - Epitafios: cuando alguien a quien la colonia conocía es depositado en una tumba, su nombre, género, edad, fecha de muerte e historia, y cómo murió según lo registró la colonia.
 - Leyendas de reliquias: el nombre, tipo y material de la reliquia, y el nombre, cultura, memes, deidades y descripción de su ideoligión.
+- Conversaciones de los colonos: los nombres, edades, géneros, historias, recuerdos, estados de ánimo, pensamientos, necesidades, heridas, lo que están haciendo y las opiniones mutuas de quienes hablan; lo que saben el uno del otro, eventos o peligros recientes compartidos y charlas anteriores; cualquier persona cercana y lo que está haciendo, o alguien de quien se hable con su historia, bando y actos recientes; el lugar, el clima y la hora del día; y qué inició la charla.
 - Recuerdos de colonos: el nombre del colono, edad, género, rasgos y estado de ánimo; los eventos que vivieron (cartas y mensajes, muertes, heridas, colapsos mentales, incursiones y otros incidentes, relatos, conversaciones y pensamientos intensos, con los nombres de otros colonos involucrados); y sus recuerdos anteriores.
 - Historias de personas: el nombre de la persona, edad, género, rasgos, habilidades, creencia y los trasfondos del juego, para la historia de dónde provienen y cómo actúan; y para una gran hazaña o pérdida, ese evento junto con los que lo rodean y la historia escrita hasta el momento.
 
 Lo que nunca sale de tu computadora: tus archivos de guardado, el registro de eventos guardado en esta computadora, las ID de los objetos y cualquier cosa de otros mods.
 
-Los recuerdos se ordenan mientras los colonos duermen, las historias se escriben a medida que la gente capta la atención de la colonia, el arte y los libros se describen cuando los abres, los epitafios se escriben cuando alguien es enterrado y las leyendas de las reliquias cuando miras una reliquia, por lo que RimWorldAI envía solicitudes por su cuenta mientras juegas; Continuar permite eso.
+Las conversaciones se escriben cuando los colonos hablan, los recuerdos se ordenan mientras los colonos duermen, las historias se escriben a medida que la gente capta la atención de la colonia, el arte y los libros se describen cuando los abres, los epitafios se escriben cuando alguien es enterrado y las leyendas de las reliquias cuando miras una reliquia, por lo que RimWorldAI envía solicitudes por su cuenta mientras juegas; Continuar permite eso.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Los términos que apliquen son los del servidor al que apunte el mod. Si se trata de un programa en esta computadora, nada va más allá de ese programa; si es una máquina tuya en otro lugar, las solicitudes viajan hasta allí a través de tu red.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Lo que sale de tu computadora:
 - Textos de libros: el tipo de libro, su calidad, el título y la descripción propios del juego y lo que enseña o provoca su lectura.
 - Epitafios: cuando alguien a quien la colonia conocía es depositado en una tumba, su nombre, género, edad, fecha de muerte e historia, y cómo murió según lo registró la colonia.
 - Leyendas de reliquias: el nombre, tipo y material de la reliquia, y el nombre, cultura, memes, deidades y descripción de su ideoligión.
+- Conversaciones de los colonos: los nombres, edades, géneros, historias, recuerdos, estados de ánimo, pensamientos, necesidades, heridas, lo que están haciendo y las opiniones mutuas de quienes hablan; lo que saben el uno del otro, eventos o peligros recientes compartidos y charlas anteriores; cualquier persona cercana y lo que está haciendo, o alguien de quien se hable con su historia, bando y actos recientes; el lugar, el clima y la hora del día; y qué inició la charla.
 - Recuerdos de los colonos: el nombre, edad, género, rasgos y estado de ánimo del colono; los eventos que vivieron (cartas y mensajes, muertes, heridas, colapsos mentales, incursiones y otros incidentes, relatos, conversaciones y pensamientos intensos, junto con los nombres de otros colonos involucrados); y sus recuerdos anteriores.
 - Historias de personas: el nombre, edad, género, rasgos, habilidades, creencia y los trasfondos del juego de una persona, para la historia de dónde viene y cómo actúa; y para una gran hazaña o pérdida, ese evento con los que lo rodean y la historia escrita hasta ahora.
 
 Lo que nunca sale de tu computadora: tus archivos de guardado, el registro de eventos guardado en esta computadora, las ID de los objetos, la identidad de tu cuenta y cualquier cosa de otros mods.
 
-Los recuerdos se clasifican mientras los colonos duermen, las historias se escriben a medida que las personas llaman la atención de la colonia, el arte y los libros se describen cuando los abres, los epitafios se escriben cuando alguien es enterrado y las leyendas de las reliquias cuando miras una reliquia, por lo que RimWorldAI envía solicitudes por su cuenta mientras juegas, sin avisar cada vez; Continuar permite eso.
+Las conversaciones se escriben cuando los colonos hablan, los recuerdos se clasifican mientras los colonos duermen, las historias se escriben a medida que las personas llaman la atención de la colonia, el arte y los libros se describen cuando los abres, los epitafios se escriben cuando alguien es enterrado y las leyendas de las reliquias cuando miras una reliquia, por lo que RimWorldAI envía solicitudes por su cuenta mientras juegas, sin avisar cada vez; Continuar permite eso.
 
 {1}
 

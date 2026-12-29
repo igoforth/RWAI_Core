@@ -5,7 +5,7 @@ namespace AICore;
 
 // The accounts strip under the status bar: one row per hosted provider the build offers, each with its state in
 // plain words and the one action that follows, visible whichever provider answers the jobs and in every runtime
-// state. Signing in or setting up from here selects that provider, starts the server when it is not running, and
+// state. Signing in or setting up from here selects that provider, starts the runtime when it is not running, and
 // shows the notice first when the player has not read this version of it.
 public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runtime, RuntimeCommands commands, ChatGptAccount account, ClaudeCodeAccount claude, CustomServerSetup setup)
 {
@@ -34,7 +34,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     }
 
     // The sign-in flow shared with the Runtime card: the notice first when it is due, then the account's request,
-    // which the strip and the card both pump until the right server is up.
+    // which the strip and the card both pump.
     public static void SignInToChatGpt(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime, ChatGptAccount account)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -56,8 +56,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
         account.RequestSignIn();
     }
 
-    // The sign-out: the record is the ChatGPT server's to delete, so the server is started when it is not up and
-    // the request waits for it the way a sign-in does.
+    // The sign-out: deletes the ChatGPT credentials and refreshes the provider's state.
     private static void SignOutOfChatGpt(AICoreSettings settings, RuntimeCommands commands, RuntimeSupervisor runtime, ChatGptAccount account)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -70,7 +69,7 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
     }
 
     // The account's state in plain words and the actions that follow; the limit and the sign-in phases come from
-    // the live ChatGPT server, the signed-in state from whatever was last reported about the record.
+    // the live ChatGPT provider, the signed-in state from whatever was last reported about the record.
     private void DrawChatGpt(Rect row)
     {
         var selected = settings.Provider == ModelProvider.ChatGpt;
@@ -114,11 +113,11 @@ public sealed class AccountsRow(AICoreSettings settings, RuntimeSupervisor runti
         DrawRow(row, "ChatGPT", text, selected, buttons);
     }
 
-    // Claude Code on this machine, as the server's probe last reported it (every hello) and the Claude Code server's
-    // status while it runs, with the install, sign-in or uninstall this row started. Install for you and Sign in
-    // select Claude Code, start its server when it is not running and ask the account to set up: the official release
-    // is installed when no copy runs, then Claude Code's own sign-in opens in the browser. Uninstall is offered for
-    // the copy RimWorldAI installed only; which provider answers is the Runtime card's "Answers come from".
+    // Claude Code on this machine, as the provider's probe last reported it and its live status while it runs,
+    // with the install, sign-in or uninstall this row started. Install for you and Sign in select Claude Code,
+    // start the runtime when it is not running and ask the account to set up: the official release is installed
+    // when no copy runs, then Claude Code's own sign-in opens in the browser. Uninstall is offered for the copy
+    // RimWorldAI installed only; which provider answers is the Runtime card's "Answers come from".
     private void DrawClaude(Rect row)
     {
         var selected = settings.Provider == ModelProvider.ClaudeCode;

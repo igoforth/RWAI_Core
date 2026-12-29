@@ -104,12 +104,13 @@ Co opuszcza Twój komputer:
 - Teksty książek: rodzaj książki, jej jakość, własny tytuł i opis z gry oraz to, czego uczy lub co powoduje jej lektura.
 - Epitafia: gdy ktoś, kogo kolonia znała, zostaje złożony w grobie, jego imię, płeć, wiek, data śmierci i historia oraz to, jak zginął według zapisów kolonii.
 - Legendy relikwii: nazwa, rodzaj i materiał relikwii oraz nazwa, kultura, memy, bóstwa i opis jej ideologii.
+- Rozmowy kolonistów: imiona rozmówców, ich wiek, płeć, historie, wspomnienia, nastroje, przemyślenia, potrzeby, obrażenia, bieżące zajęcie oraz wzajemne opinie; co o sobie wiedzą, wspólne niedawne wydarzenia lub zagrożenia i wcześniejsze rozmowy; osoby w pobliżu i to, co robią, lub osoby, o których mowa, wraz z ich historią, stroną i niedawnymi czynami; miejsce, pogoda i pora dnia; a także to, co zapoczątkowało rozmowę.
 - Wspomnienia kolonisów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); a także ich wcześniejsze wspomnienia.
 - Opowieści o ludziach: imię osoby, wiek, płeć, cechy, umiejętności, przekonania oraz życiorysy z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z towarzyszącymi mu okolicznościami oraz dotychczas spisaną historią.
 
 Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, rejestr wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów ani cokolwiek z innych modów.
 
-Wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dana osoba zwróci uwagę kolonii, dzieła sztuki i książki są opisywane po ich otwarciu, epitafia są pisane, gdy ktoś zostaje pochowany, a legendy relikwii, gdy oglądasz relikwię, więc RimWorldAI wysyła zapytania samoczynnie podczas gry; przycisk Kontynuuj na to zezwala.
+Rozmowy są pisane, gdy koloniści rozmawiają, wspomnienia są sortowane, gdy koloniści śpią, opowieści są pisane, gdy dana osoba zwróci uwagę kolonii, dzieła sztuki i książki są opisywane po ich otwarciu, epitafia są pisane, gdy ktoś zostaje pochowany, a legendy relikwii, gdy oglądasz relikwię, więc RimWorldAI wysyła zapytania samoczynnie podczas gry; przycisk Kontynuuj na to zezwala.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Zastosowanie mają takie warunki, jakie obowiązują na serwerze, na który wskazuje mod. Jeśli jest to program na tym komputerze, nic nie wychodzi poza ten program; jeśli jest to Twój serwer w innej lokalizacji, żądania przesyłane są tam przez Twoją sieć.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Co opuszcza Twój komputer:
 - Teksty książek: rodzaj książki, jej jakość, własny tytuł i opis z gry oraz to, czego uczy lub co powoduje jej lektura.
 - Epitafia: gdy ktoś, kogo kolonia znała, zostaje złożony w grobie, jego imię, płeć, wiek, data śmierci i historia oraz to, jak zginął według zapisów kolonii.
 - Legendy relikwii: nazwa, rodzaj i materiał relikwii oraz nazwa, kultura, memy, bóstwa i opis jej ideologii.
+- Rozmowy kolonistów: imiona rozmówców, ich wiek, płeć, historie, wspomnienia, nastroje, przemyślenia, potrzeby, obrażenia, bieżące zajęcie oraz wzajemne opinie; co o sobie wiedzą, wspólne niedawne wydarzenia lub zagrożenia i wcześniejsze rozmowy; osoby w pobliżu i to, co robią, lub osoby, o których mowa, wraz z ich historią, stroną i niedawnymi czynami; miejsce, pogoda i pora dnia; a także to, co zapoczątkowało rozmowę.
 - Wspomnienia kolonistów: imię kolonisty, wiek, płeć, cechy i nastrój; wydarzenia, które przeżyli (listy i wiadomości, śmierci, obrażenia, załamania psychiczne, najazdy i inne incydenty, opowieści, rozmowy i silne przemyślenia, wraz z imionami innych zaangażowanych kolonistów); oraz ich wcześniejsze wspomnienia.
 - Historie postaci: imię postaci, wiek, płeć, cechy, umiejętności, przekonania oraz tło fabularne z gry, na potrzeby historii o tym, skąd pochodzą i jak się zachowują; a w przypadku wielkiego czynu lub straty – to wydarzenie wraz z otaczającymi je okolicznościami i dotychczas napisaną historią.
 
 Co nigdy nie opuszcza Twojego komputera: Twoje pliki zapisów, zapis wydarzeń przechowywany na tym komputerze, identyfikatory przedmiotów, tożsamość Twojego konta oraz cokolwiek z innych modów.
 
-Wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy postaci zwracają na siebie uwagę kolonii, dzieła sztuki i książki są opisywane, gdy je otwierasz, epitafia są pisane, gdy ktoś zostaje pochowany, a legendy relikwii, gdy oglądasz relikwię, więc RimWorldAI wysyła zapytania samoczynnie podczas gry, bez wyświetlania monitu za każdym razem; kliknięcie „Kontynuuj” wyraża na to zgodę.
+Rozmowy są pisane, gdy koloniści rozmawiają, wspomnienia są porządkowane, gdy koloniści śpią, historie są pisane, gdy postaci zwracają na siebie uwagę kolonii, dzieła sztuki i książki są opisywane, gdy je otwierasz, epitafia są pisane, gdy ktoś zostaje pochowany, a legendy relikwii, gdy oglądasz relikwię, więc RimWorldAI wysyła zapytania samoczynnie podczas gry, bez wyświetlania monitu za każdym razem; kliknięcie „Kontynuuj” wyraża na to zgodę.
 
 {1}
 

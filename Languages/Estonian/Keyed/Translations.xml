@@ -104,12 +104,13 @@ Mis sinu arvutist lahkub:
 - Raamatute tekstid: raamatu liik, selle kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta ning see, mida selle lugemine õpetab või teeb.
 - Hauakirjad: kui keegi, keda koloonia tundis, sängitatakse hauda, tema nimi, sugu, vanus, surmakuupäev ja lugu ning see, kuidas ta suri, nagu koloonia selle üles kirjutas.
 - Reliikviate legendid: reliikvia nimi, liik ja materjal ning selle ideoloogia nimi, kultuur, meemid, jumalused ja kirjeldus.
+- Kolonistide vestlused: kõnelejate nimed, vanused, sugu, lood, mälestused, meeleolud, mõtted, vajadused, vigastused, käsilolev tegevus ja arvamused üksteisest; mida nad üksteisest teavad, ühised hiljutised sündmused või ohud ning varasemad jutuajamised; kõik läheduses viibijad ja nende tegevus või igaüks, kellest räägitakse, koos tema loo, poole ja hiljutiste tegudega; asukoht, ilm ja kellaaeg; ning see, mis vestluse algatas.
 - Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; läbielatud sündmused (kirjad ja teated, surmad, vigastused, vaimsed murdumised, rünnakud ja muud juhtumid, lood, vestlused ja tugevad mõtted koos teiste asjaomaste kolonistide nimedega); ning nende varasemad mälestused.
 - Inimeste lood: isiku nimi, vanus, sugu, iseloomujooned, oskused, veendumused ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
 Mis ei lahku kunagi sinu arvutist: sinu salvestusfailid, selles arvutis peetav sündmuste register, esemete ID-d ja mis tahes muu materjal teistest modifikatsioonidest.
 
-Mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, kunsti ning raamatuid kirjeldatakse nende avamisel, hauakirju kirjutatakse kellegi matmisel ja reliikviate legende siis, kui sa reliikviat vaatad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
+Vestlusi kirjutatakse siis, kui kolonistid omavahel räägivad, mälestusi sorteeritakse kolonistide magamise ajal, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, kunsti ning raamatuid kirjeldatakse nende avamisel, hauakirju kirjutatakse kellegi matmisel ja reliikviate legende siis, kui sa reliikviat vaatad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt; valik „Jätka“ lubab seda.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Kehtivad need tingimused, mis rakenduvad serverile, kuhu sa modi suunad. Kui see on selles arvutis olev programm, ei liigu miski sellest programmist kaugemale; kui see on sinu masin kuskil mujal, liiguvad päringud sinna läbi sinu võrgu.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Sinu arvutist väljub:
 - Raamatute tekstid: raamatu liik, selle kvaliteet, mängu enda pealkiri ja kirjeldus selle kohta ning see, mida selle lugemine õpetab või teeb.
 - Hauakirjad: kui keegi, keda koloonia tundis, sängitatakse hauda, tema nimi, sugu, vanus, surmakuupäev ja lugu ning see, kuidas ta suri, nagu koloonia selle üles kirjutas.
 - Reliikviate legendid: reliikvia nimi, liik ja materjal ning selle ideoloogia nimi, kultuur, meemid, jumalused ja kirjeldus.
+- Kolonistide vestlused: kõnelejate nimed, vanused, sugu, lood, mälestused, meeleolud, mõtted, vajadused, vigastused, käsilolev tegevus ja arvamused üksteisest; mida nad üksteisest teavad, ühised hiljutised sündmused või ohud ning varasemad jutuajamised; kõik läheduses viibijad ja nende tegevus või igaüks, kellest räägitakse, koos tema loo, poole ja hiljutiste tegudega; asukoht, ilm ja kellaaeg; ning see, mis vestluse algatas.
 - Kolonistide mälestused: kolonisti nimi, vanus, sugu, iseloomujooned ja meeleolu; sündmused, mida nad läbi elasid (kirjad ja teated, surmad, vigastused, vaimsed murdumised, haarangud ja muud vahejuhtumid, lood, vestlused ja tugevad mõtted koos teiste seotud kolonistide nimedega); ja nende varasemad mälestused.
 - Inimeste lood: inimese nimi, vanus, sugu, iseloomujooned, oskused, usk ja mängusisesed taustalood selle kohta, kust nad pärinevad ja kuidas nad käituvad; ning suure teo või kaotuse puhul see sündmus koos seda ümbritsevate sündmuste ja seni kirjutatud looga.
 
 Sinu arvutist ei välju kunagi: sinu salvestusfailid, selles arvutis peetav sündmuste register, esemete ID-d, sinu konto identiteet ega midagi muudest modifikatsioonidest.
 
-Mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, kunsti ning raamatuid kirjeldatakse siis, kui sa need avad, hauakirju kirjutatakse siis, kui keegi maetakse, ja reliikviate legende siis, kui sa reliikviat vaatad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; Jätka lubab seda.
+Vestlusi kirjutatakse siis, kui kolonistid omavahel räägivad, mälestusi sorteeritakse siis, kui kolonistid magavad, lugusid kirjutatakse siis, kui inimesed sattuvad koloonia tähelepanu alla, kunsti ning raamatuid kirjeldatakse siis, kui sa need avad, hauakirju kirjutatakse siis, kui keegi maetakse, ja reliikviate legende siis, kui sa reliikviat vaatad, seega saadab RimWorldAI mängimise ajal päringuid iseseisvalt ilma iga kord viipa kuvamata; Jätka lubab seda.
 
 {1}
 

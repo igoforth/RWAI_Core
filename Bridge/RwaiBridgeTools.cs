@@ -176,7 +176,7 @@ public sealed class RwaiBridgeTools
     public static object ListTrace(
         [ToolParameter(Description = "Only records with a seq after this")] long sinceSeq = 0,
         [ToolParameter(Description = "Trace, Debug, Info, Warning or Error; the lowest level shown")] string? level = null,
-        [ToolParameter(Description = "One category name, such as Rpc or RWAI Core")] string? category = null,
+        [ToolParameter(Description = "One category name, such as Provider or RWAI Core")] string? category = null,
         [ToolParameter(Description = "The feed window's search syntax")] string? search = null,
         [ToolParameter(Description = "At most this many records")] int limit = BridgePaging.DefaultLimit,
         [ToolParameter(Description = "Page offset")] int offset = 0)

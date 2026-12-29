@@ -104,12 +104,13 @@ Hvad der forlader din computer:
 - Bogtekster: bogens type, dens kvalitet, spillets egen titel og beskrivelse af den, og hvad læsningen af den lærer en eller gør.
 - Gravskrifter: når en, som kolonien kendte, lægges i en grav, deres navn, køn, alder, dødsdato og historie, og hvordan de døde, sådan som kolonien registrerede det.
 - Relikvielegender: relikviens navn, type og materiale samt dens ideoligions navn, kultur, memer, guddomme og beskrivelse.
+- Kolonisters samtaler: talernes navne, alder, køn, historier, minder, humør, tanker, behov, skader, hvad de laver, og deres meninger om hinanden; hvad de ved om hinanden, fælles nylige begivenheder eller farer og tidligere samtaler; alle i nærheden og hvad de laver, eller enhver der tales om med vedkommendes historie, side og nylige handlinger; stedet, vejret og tidspunktet på dagen; samt hvad der startede samtalen.
 - Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
 - Personhistorier: en persons navn, alder, køn, træk, færdigheder, tro og spillets baggrundshistorier, til historien om hvor de kommer fra og hvordan de opfører sig; og ved en stor dåd eller et tab, den begivenhed sammen med de omkringliggende samt den historie, der er skrevet indtil videre.
 
 Hvad der aldrig forlader din computer: dine gemte filer, fortegnelsen over begivenheder gemt på denne computer, genstands-id'er og alt fra andre mods.
 
-Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som folk fanger koloniens opmærksomhed, kunst og bøger beskrives, når du åbner dem, gravskrifter skrives, når nogen bliver begravet, og relikvielegender, når du ser på en relikvie, så RimWorldAI sender anmodninger af sig selv, mens du spiller; Fortsæt tillader dette.
+Samtaler skrives, når kolonister taler sammen, minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som folk fanger koloniens opmærksomhed, kunst og bøger beskrives, når du åbner dem, gravskrifter skrives, når nogen bliver begravet, og relikvielegender, når du ser på en relikvie, så RimWorldAI sender anmodninger af sig selv, mens du spiller; Fortsæt tillader dette.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>De vilkår, der måtte gælde, er dem for den server, du peger moddet mod. Hvis det er et program på denne computer, når intet videre end det program; hvis det er en af dine egne maskiner et andet sted, rejses anmodningerne dertil via dit netværk.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Hvad der forlader din computer:
 - Bogtekster: bogens type, dens kvalitet, spillets egen titel og beskrivelse af den, og hvad læsningen af den lærer en eller gør.
 - Gravskrifter: når en, som kolonien kendte, lægges i en grav, deres navn, køn, alder, dødsdato og historie, og hvordan de døde, sådan som kolonien registrerede det.
 - Relikvielegender: relikviens navn, type og materiale samt dens ideoligions navn, kultur, memer, guddomme og beskrivelse.
+- Kolonisters samtaler: talernes navne, alder, køn, historier, minder, humør, tanker, behov, skader, hvad de laver, og deres meninger om hinanden; hvad de ved om hinanden, fælles nylige begivenheder eller farer og tidligere samtaler; alle i nærheden og hvad de laver, eller enhver der tales om med vedkommendes historie, side og nylige handlinger; stedet, vejret og tidspunktet på dagen; samt hvad der startede samtalen.
 - Kolonisters minder: kolonistens navn, alder, køn, træk og humør; de begivenheder, de har oplevet (breve og beskeder, dødsfald, skader, sammenbrud, raids og andre hændelser, fortællinger, samtaler og stærke tanker, med navnene på de andre involverede kolonister); og deres tidligere minder.
 - Historier om personer: en persons navn, alder, køn, træk, færdigheder, tro og spillets baggrundshistorier til historien om, hvor de kommer fra, og hvordan de opfører sig; og ved en stor dåd eller et tab, den begivenhed sammen med de omkringliggende og den historie, der er skrevet indtil videre.
 
 Hvad der aldrig forlader din computer: dine gemte filer, registreringen af begivenheder gemt på denne computer, genstands-id'er, din kontoidentitet og alt fra andre modder.
 
-Minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som personer fanger koloniens opmærksomhed, kunst og bøger beskrives, når du åbner dem, gravskrifter skrives, når nogen bliver begravet, og relikvielegender, når du ser på en relikvie, så RimWorldAI sender anmodninger af sig selv, mens du spiller, uden en prompt hver gang; Fortsæt tillader dette.
+Samtaler skrives, når kolonister taler sammen, minder sorteres, mens kolonisterne sover, historier skrives, efterhånden som personer fanger koloniens opmærksomhed, kunst og bøger beskrives, når du åbner dem, gravskrifter skrives, når nogen bliver begravet, og relikvielegender, når du ser på en relikvie, så RimWorldAI sender anmodninger af sig selv, mens du spiller, uden en prompt hver gang; Fortsæt tillader dette.
 
 {1}
 

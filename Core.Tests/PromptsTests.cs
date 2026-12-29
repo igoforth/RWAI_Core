@@ -117,6 +117,48 @@ public class PromptsTests : IDisposable
         }
     }
 
+    [Fact]
+    public void Every_translated_ui_file_holds_only_frames_the_english_accepts()
+    {
+        var coreEnglish = FindUp(Path.Combine("Languages", "English", "Keyed", "Translations.xml"));
+        Assert.NotNull(coreEnglish);
+        var coreRoot = new DirectoryInfo(coreEnglish).Parent!.Parent!.Parent!.Parent!;
+        var roots = new List<string> { coreRoot.FullName };
+        if (coreRoot.Parent is { } superproject)
+        {
+            foreach (var sibling in new[] { "AIItems", "AIConversations" })
+            {
+                var candidate = Path.Combine(superproject.FullName, sibling);
+                if (Directory.Exists(Path.Combine(candidate, "Languages", "English", "Keyed"))) roots.Add(candidate);
+            }
+        }
+        foreach (var modRoot in roots)
+        {
+            var englishFile = Path.Combine(modRoot, "Languages", "English", "Keyed", "Translations.xml");
+            var byKey = XDocument.Load(englishFile).Root!.Elements()
+                .ToDictionary(e => e.Name.LocalName, e => e.Value.Replace("\\n", "\n", StringComparison.Ordinal), StringComparer.Ordinal);
+            var folders = Directory.GetDirectories(Path.Combine(modRoot, "Languages"))
+                .Where(dir => !dir.EndsWith("English", StringComparison.Ordinal))
+                .ToList();
+            Assert.Equal(26, folders.Count);
+            foreach (var folder in folders)
+            {
+                var file = Path.Combine(folder, "Keyed", "Translations.xml");
+                Assert.True(File.Exists(file), file);
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var element in XDocument.Load(file).Root!.Elements())
+                {
+                    var key = element.Name.LocalName;
+                    Assert.True(byKey.TryGetValue(key, out var english), $"{file}: unexpected key {key}");
+                    Assert.True(seen.Add(key), $"{file}: duplicate key {key}");
+                    var translated = element.Value.Replace("\\n", "\n", StringComparison.Ordinal);
+                    Assert.Same(translated, TextFrame.Checked(english, translated));
+                }
+                Assert.Equal(byKey.Count, seen.Count);
+            }
+        }
+    }
+
     private static string? FindUp(string relative)
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)

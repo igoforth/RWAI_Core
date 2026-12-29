@@ -173,4 +173,29 @@
         <XmlPoke XmlInputPath="$(MSBuildProjectDirectory)\..\About\About.xml" Query="//ModMetaData/modVersion" Value="$(ModVersion)" />
     </Target>
 
+    <!-- Dev/ holds the diagnostics main button def (whose worker compiles only under DEVLOG), so LoadFolders.xml includes
+         Dev only in a DEVLOG build and stays free of it in Release builds and Workshop zips. -->
+    <Target Name="StampLoadFolders" AfterTargets="Build">
+        <ItemGroup Condition="$(DefineConstants.Contains('DEVLOG'))">
+            <_LoadFoldersLine Include="&lt;%3Fxml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;%3F&gt;" />
+            <_LoadFoldersLine Include="&lt;loadFolders&gt;" />
+            <_LoadFoldersLine Include="%20%20&lt;v1.7&gt;" />
+            <_LoadFoldersLine Include="%20%20%20%20&lt;li&gt;/&lt;/li&gt;" />
+            <_LoadFoldersLine Include="%20%20%20%20&lt;li&gt;1.7&lt;/li&gt;" />
+            <_LoadFoldersLine Include="%20%20%20%20&lt;li&gt;Dev&lt;/li&gt;" />
+            <_LoadFoldersLine Include="%20%20&lt;/v1.7&gt;" />
+            <_LoadFoldersLine Include="&lt;/loadFolders&gt;" />
+        </ItemGroup>
+        <ItemGroup Condition="!$(DefineConstants.Contains('DEVLOG'))">
+            <_LoadFoldersLine Include="&lt;%3Fxml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;%3F&gt;" />
+            <_LoadFoldersLine Include="&lt;loadFolders&gt;" />
+            <_LoadFoldersLine Include="%20%20&lt;v1.7&gt;" />
+            <_LoadFoldersLine Include="%20%20%20%20&lt;li&gt;/&lt;/li&gt;" />
+            <_LoadFoldersLine Include="%20%20%20%20&lt;li&gt;1.7&lt;/li&gt;" />
+            <_LoadFoldersLine Include="%20%20&lt;/v1.7&gt;" />
+            <_LoadFoldersLine Include="&lt;/loadFolders&gt;" />
+        </ItemGroup>
+        <WriteLinesToFile File="$(MSBuildProjectDirectory)\..\LoadFolders.xml" Lines="@(_LoadFoldersLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    </Target>
+
 </Project>

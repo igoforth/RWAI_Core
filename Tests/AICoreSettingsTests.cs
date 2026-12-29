@@ -7,7 +7,8 @@ public class AICoreSettingsTests
     {
         var settings = new AICoreSettings { Provider = ModelProvider.ChatGpt, AcceptedProviderNotice = ProviderNotice.StoriesVersion };
 
-        // the stories of people were named at version 2; the artist only from version 3
+        // memories were named at version 1, the stories of people at version 2; the artist only from version 3
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.MemoriesVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.StoriesVersion));
         Assert.False(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
         Assert.True(ProviderNotice.Needed(settings));
@@ -17,19 +18,24 @@ public class AICoreSettingsTests
         Assert.False(ProviderNotice.Read(settings, ProviderNotice.BooksVersion));
         Assert.False(ProviderNotice.Read(settings, ProviderNotice.BuriedVersion));
 
+        // epitaphs and relic legends only from version 5; conversations only from version 6
+        settings.AcceptedProviderNotice = ProviderNotice.BooksVersion;
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.EpitaphsVersion));
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.RelicsVersion));
+        settings.AcceptedProviderNotice = ProviderNotice.RelicsVersion;
+        Assert.False(ProviderNotice.Read(settings, ProviderNotice.ConversationsVersion));
+        Assert.True(ProviderNotice.Needed(settings));
+
         settings.AcceptedProviderNotice = ProviderNotice.Version;
 
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.MemoriesVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.StoriesVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.ArtistsVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.BooksVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.BuriedVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.EpitaphsVersion));
         Assert.True(ProviderNotice.Read(settings, ProviderNotice.RelicsVersion));
+        Assert.True(ProviderNotice.Read(settings, ProviderNotice.ConversationsVersion));
         Assert.False(ProviderNotice.Needed(settings));
-
-        // epitaphs and relic legends only from version 5
-        settings.AcceptedProviderNotice = ProviderNotice.BooksVersion;
-        Assert.False(ProviderNotice.Read(settings, ProviderNotice.EpitaphsVersion));
-        Assert.False(ProviderNotice.Read(settings, ProviderNotice.RelicsVersion));
     }
 }

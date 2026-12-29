@@ -14,8 +14,6 @@ public sealed class PersonaBuilder : IJobBuilder
 {
     public const string RequestName = "write_persona";
 
-    public const int MinItems = 2;
-
     // the three words, the seven phrases at most (each with its JSON and openness word) and the secret
     public const int Tokens = 3 * FixedShapes.MaxWordChars + (2 * ProfileLimits.MaxPersonaItems + 2) * (FixedShapes.MaxPhraseChars + 12) + 60;
 

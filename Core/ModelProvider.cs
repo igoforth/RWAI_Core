@@ -1,7 +1,7 @@
 namespace AICore;
 
 // Who answers the jobs: the llamafile the runtime installs and launches, or a hosted model billed to a plan the
-// player already has. The server receives the wire name on its command line (--provider) and echoes it in hello.
+// player already has (or a server of the player's own).
 public enum ModelProvider
 {
     Local,
@@ -13,11 +13,7 @@ public enum ModelProvider
 
 public static class ModelProviders
 {
-    // A hosted provider answers from a plan or a server of the player's: no model file, and on ChatGPT and Claude
-    // Code the server picks the model for each task.
-    public static bool Hosted(ModelProvider provider) => provider != ModelProvider.Local;
-
-    // The names the server's --provider option accepts.
+    // The provider's short identifier in status snapshots and bridge tools.
     public static string WireName(ModelProvider provider) => provider switch
     {
         ModelProvider.Local => "local",

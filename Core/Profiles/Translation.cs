@@ -32,20 +32,6 @@ public enum TranslationKind
 
 public static class TranslationKinds
 {
-    public static string WireName(TranslationKind kind) => kind switch
-    {
-        TranslationKind.Origin => "origin",
-        TranslationKind.Bio => "bio",
-        TranslationKind.PersonaWord => "persona_word",
-        TranslationKind.PersonaPhrase => "persona_phrase",
-        TranslationKind.Saga => "saga",
-        TranslationKind.Memory => "memory",
-        TranslationKind.Reason => "reason",
-        TranslationKind.Fact => "fact",
-        TranslationKind.Impression => "impression",
-        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
-    };
-
     // The stored cap a translated text is cut to, the same the part keeps when it is first written.
     public static int Cap(TranslationKind kind) => kind switch
     {

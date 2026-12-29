@@ -27,7 +27,7 @@ public sealed record JobEntry(
     public TimeSpan Elapsed(DateTime now) => now - (Sent ?? Queued);
 }
 
-// What the client holds right now: the queue in order, the jobs on the server in the order they were sent, and the
+// What the client holds right now: the queue in order, the jobs in flight in the order they were sent, and the
 // newest finished jobs first.
 public sealed record JobBoard(IReadOnlyList<JobEntry> Queued, IReadOnlyList<JobEntry> InFlight, IReadOnlyList<JobEntry> History)
 {

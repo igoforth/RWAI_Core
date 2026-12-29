@@ -104,12 +104,13 @@ Bilgisayarınızdan ayrılanlar:
 - Kitap metinleri: kitabın türü, kalitesi, oyunun ona verdiği başlık ve betimleme, ve okumanın ne öğrettiği ya da ne yaptığı.
 - Mezar yazıtları: koloninin tanıdığı biri bir mezara konduğunda, kişinin adı, cinsiyeti, yaşı, ölüm tarihi ve hikayesi ile koloninin kaydettiği şekliyle nasıl öldüğü.
 - Kutsal emanet efsaneleri: kutsal emanetin adı, türü ve malzemesi ile ait olduğu ideolojinin adı, kültürü, memleri, tanrıları ve açıklaması.
+- Koloni sakini sohbetleri: konuşanların adları, yaşları, cinsiyetleri, hikayeleri, anıları, ruh halleri, düşünceleri, ihtiyaçları, yaralanmaları, ne yaptıkları ve birbirleri hakkındaki görüşleri; birbirleri hakkında bildikleri, paylaştıkları son olaylar veya tehlikeler ve önceki konuşmalar; yakındaki herkes ve ne yaptığı ya da hakkında konuşulan kişinin hikayesi, tarafı ve son eylemleri; yer, hava durumu ve günün saati; ve konuşmayı neyin başlattığı.
 - Koloni sakini hafızaları: Koloni sakininin adı, yaşı, cinsiyeti, kişilik özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, zihinsel çöküşler, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler, katılan diğer koloni sakinlerinin adlarıyla birlikte) ve daha önceki hafızaları.
 - Kişilerin hikayeleri: Nereden geldiklerinin ve nasıl davrandıklarının hikayesi için bir kişinin adı, yaşı, cinsiyeti, kişilik özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; büyük bir başarı veya kayıp durumunda ise, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış olan hikaye.
 
 Bilgisayarınızdan asla ayrılmayanlar: Kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID) ve diğer modlara ait hiçbir şey.
 
-Hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin dikkatini çektikçe yazılır, sanat eserleri ile kitaplar siz onları açtığınızda tasvir edilir, mezar yazıtları biri gömüldüğünde, kutsal emanet efsaneleri ise bir kutsal emanete baktığınızda yazılır, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
+Sohbetler koloni sakinleri konuşurken yazılır, hafızalar koloni sakinleri uyurken sıralanır, hikayeler kişiler koloninin dikkatini çektikçe yazılır, sanat eserleri ile kitaplar siz onları açtığınızda tasvir edilir, mezar yazıtları biri gömüldüğünde, kutsal emanet efsaneleri ise bir kutsal emanete baktığınızda yazılır, bu nedenle RimWorldAI siz oynarken kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
 
 {1}</RWAI_ProviderNoticeBodyCustom>
     <RWAI_ProviderTermsCustom>Geçerli olan şartlar, modu yönlendirdiğiniz sunucununkilerdir. Eğer bu bilgisayardaki bir programsa, hiçbir şey o programdan öteye gitmez; başka bir yerdeki size ait bir makineyse, istekler ağınız üzerinden oraya ulaşır.</RWAI_ProviderTermsCustom>
@@ -136,12 +137,13 @@ Bilgisayarınızdan dışarı çıkanlar:
 - Kitap metinleri: kitabın türü, kalitesi, oyunun ona verdiği başlık ve betimleme, ve okumanın ne öğrettiği ya da ne yaptığı.
 - Mezar yazıtları: koloninin tanıdığı biri bir mezara konduğunda, kişinin adı, cinsiyeti, yaşı, ölüm tarihi ve hikayesi ile koloninin kaydettiği şekliyle nasıl öldüğü.
 - Kutsal emanet efsaneleri: kutsal emanetin adı, türü ve malzemesi ile ait olduğu ideolojinin adı, kültürü, memleri, tanrıları ve açıklaması.
+- Koloni sakini sohbetleri: konuşanların adları, yaşları, cinsiyetleri, hikayeleri, anıları, ruh halleri, düşünceleri, ihtiyaçları, yaralanmaları, ne yaptıkları ve birbirleri hakkındaki görüşleri; birbirleri hakkında bildikleri, paylaştıkları son olaylar veya tehlikeler ve önceki konuşmalar; yakındaki herkes ve ne yaptığı ya da hakkında konuşulan kişinin hikayesi, tarafı ve son eylemleri; yer, hava durumu ve günün saati; ve konuşmayı neyin başlattığı.
 - Koloni sakini anıları: koloni sakininin adı, yaşı, cinsiyeti, özellikleri ve ruh hali; yaşadığı olaylar (mektuplar ve mesajlar, ölümler, yaralanmalar, sinir krizleri, baskınlar ve diğer olaylar, hikayeler, konuşmalar ve güçlü düşünceler ile olaya dahil olan diğer koloni sakinlerinin adları); ve önceki anıları.
 - Kişilerin hikayeleri: nereden geldikleri ve nasıl davrandıklarına dair hikaye için kişinin adı, yaşı, cinsiyeti, özellikleri, yetenekleri, inancı ve oyunun geçmiş hikayeleri; ve büyük bir başarı veya kayıp durumunda, etrafındakilerle birlikte o olay ve şimdiye kadar yazılmış hikaye.
 
 Bilgisayarınızdan asla çıkmayanlar: kayıt dosyalarınız, bu bilgisayarda tutulan olay kayıtları, eşya kimlikleri (ID), hesap kimliğiniz ve diğer modlara ait hiçbir şey.
 
-Anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikkatini çektiğinde yazılır, sanat eserleri ile kitaplar siz onları açtığınızda betimlenir, mezar yazıtları biri gömüldüğünde, kutsal emanet efsaneleri ise bir kutsal emanete baktığınızda yazılır; bu nedenle RimWorldAI, siz oynarken her seferinde bir komut beklemeden kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
+Sohbetler koloni sakinleri konuşurken yazılır, anılar koloni sakinleri uyurken düzenlenir, hikayeler kişiler koloninin dikkatini çektiğinde yazılır, sanat eserleri ile kitaplar siz onları açtığınızda betimlenir, mezar yazıtları biri gömüldüğünde, kutsal emanet efsaneleri ise bir kutsal emanete baktığınızda yazılır; bu nedenle RimWorldAI, siz oynarken her seferinde bir komut beklemeden kendi kendine istekler gönderir; Devam Et seçeneği buna izin verir.
 
 {1}
 

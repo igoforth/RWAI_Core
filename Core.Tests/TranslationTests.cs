@@ -181,7 +181,6 @@ public class TranslationTests
         Assert.True(translated.Origin!.Text.Length <= ProfileLimits.MaxOrigin);
         Assert.Equal(ProfileLimits.MaxOriginPart, TranslationKinds.Cap(TranslationKind.Bio));
         Assert.Equal(ConsolidationLimits.MaxReasonLength, TranslationKinds.Cap(TranslationKind.Reason));
-        Assert.Equal("persona_phrase", TranslationKinds.WireName(TranslationKind.PersonaPhrase));
     }
 
     [Fact]
